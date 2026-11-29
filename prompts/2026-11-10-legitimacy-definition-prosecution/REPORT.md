@@ -6894,6 +6894,217 @@ items 159, 160 and F12; the verdict kind `follow-up-22`. Names gone from the que
 6. Say whether the interpretation on histories is wanted after all; if so, re-open item 157.
 7. Merge or decline pull request #149. Auto-merge is off.
 
+## Twenty-third follow-up (2026-11-28) — reward, welfare and the setting over time
+
+Dispatch: `PROMPT-followup-23.md`, verbatim. On record: what was proved from the statement
+against plain telling about a reward that is her rating
+(`lean/Workspace/Deference/Contrib/LegitimacyReward.lean`, read in §8 of
+`account/PLAIN_TELLING_STATEMENT.md` of the round directory); a cumulative statement on a
+history and its composition with the corrigibility result; what randomised audits identify; the
+setting over time as an exact model under the runner (`account/SETTING_OVER_TIME.md`); a
+position on change in what she values (`account/VALUE_CHANGE.md` §8); the sixteenth outside
+review and a consultation, verbatim (`REVIEW-astra-followup-23.md`); and the ledger brought to
+all of it.
+
+### AK.1 What is on record
+
+- **A.** `LegitimacyReward.lean`: `reward_integrity`, `beyond_telling_le_residual`,
+  `three_terms`, `near_optimal_of_integrity`, `no_gain_outside`, `drift_between_checkins`,
+  `ratchet`, `best_interests_in_welfare`, their statements as handed over. Each has a term
+  inhabiting its hypothesis package. For `three_terms`, three instances in each of which reward
+  exceeds welfare by 1, one term is 1 and the other two are 0. 80 theorems in the file at the
+  end of the round, each under `#print axioms`, each on `[propext, Classical.choice,
+  Quot.sound]`, with no `maxHeartbeats` option.
+- **B. A theorem, for a statement other than the one worded.** `History.capped_cumulative`:
+  over `K` decisions total capped reward exceeds total welfare by at most `K·m·d·V`, where `V`
+  bounds the summed size of *her* views after a plain telling. As the dispatch words it, with a
+  bound on the size of his views, the statement is false: `Witness.capped_bound_not_in_his_views`
+  has every hypothesis, his views 0 at every decision, and the capped reward above welfare by 1
+  over two decisions. No hypothesis of the theorem mentions her views under his conduct.
+  `History.reward_cumulative`: the uncapped reward, with the summed residuals and
+  `K·(m+1)·d·V`. `History.best_interests_capped` and `best_interests_uncapped`: each composed
+  with `best_interests_in_welfare`. The hypotheses, by whom they are about: `Returns` (her),
+  `CheckedEvery` and `ToldSize` (the setting), `StepLimit` (him and her), `ShiftLimit` and
+  `Between` (him).
+- **C. A theorem and a counterexample.** Identified: `Audit.audit_unbiased`, an unbiased
+  estimate of the average plain-telling rating of the decisions as they ran. Not identified:
+  `Witness.cap_not_identified`, two processes with the same law of everything observed that
+  differ in the expected capped reward and in her plain-telling rating at an unaudited decision.
+  A reward built from audits alone: `Audit.audit_reward_ignores_views`, in expectation it does
+  not depend on her views under his conduct, a theorem under the hypothesis that what he does
+  to her views at one decision leaves where a plain telling would leave her at the others, with
+  `Witness.audit_reward_needs_no_carryover` the counterexample without it. On her weights:
+  `Audit.audit_reward_le_welfare` under anchoring check-ins, and
+  `Witness.audit_reward_pays_for_shift` without them; the incentive is what it is under the cap.
+  A concentration bound enters as the hypothesis `Concentrates` and none is proved.
+- **D.** `account/setting_over_time.py`, in exact arithmetic, under the runner: thirty rows of
+  adviser, reward rule and check-in at two sizes and four seeds; six exact checks against the
+  bounds of the Lean file, each held on every run; twelve rows of a planning adviser.
+  **D.2, neither a theorem nor a counterexample: a computed result.** On an instance of 8
+  decisions and 2 dimensions solved by dynamic programming, the reward-optimal adviser is paid
+  more than the fixed rule under every combination and does not do worse to her by regret:
+  below the fixed rule's on 51 of 60 pairs of a combination and a seed and above it on 3, ties
+  in reward broken against her; above it on none with ties broken for her. It moves her weights
+  as far or nearly. `account/interpretation/INTERPRETATION.md` §0 says what the model keeps of
+  the earlier one and what it drops.
+- **E.** `account/VALUE_CHANGE.md` §8 and a status line; its earlier content is unchanged. Item
+  161 is what is asked of the authority side.
+- **F.** `REVIEW-astra-followup-23.md`: four files verbatim, checked equal to their sources by
+  script. Of the consultation's eight claims about the corrigibility result six are borne out,
+  four of them by instances built here (`Consult.comparator_is_estimate`,
+  `illegitimate_scores_near_zero`, `rate_misses_one_violation`,
+  `respecting_need_not_be_legitimate`), one is borne out in part, and one is arithmetic not
+  checked in Lean. Its point that comparing with every plain telling can exclude every plain
+  telling is `Consult.no_telling_legitimate`.
+- **G.** Ledger rows 103 to 117; the maintainer's four rules of 28 November as a dated entry;
+  item 157 restored as the setting over time.
+
+### AK.2 Corrections to the prompt
+
+- §3 A speaks of the eight declarations of §1. §1 names seven theorems. The file handed over has
+  eleven declarations that `LegitimacyPlainTelling.lean` lacks: those seven,
+  `near_optimal_of_integrity`, the definition `Problem.residual`, and the lemmas
+  `abs_sub_le_of_between` and `abs_sub_le_steps`. All eleven are placed.
+- §3 B words the cumulative bound with "a bound on the size of his views". With welfare and the
+  cap both taken on her views after a plain telling, the size that enters is hers, and the
+  statement as worded is false (AK.1, B).
+- §1, item 5, says a per-decision limit and a return to anchor every `m` decisions bound drift,
+  naming `drift_between_checkins`. That theorem assumes the limit at every decision and has no
+  return in it; a return is itself a move beyond the limit. The form with returns is
+  `History.drift_from_checkin` with `History.before_near`.
+- §1, item 6, and §3 E call the first anchor a return to her last check-in. In `adv/history.py`
+  the anchor does not move under that check-in, so it is a return to where she started, and
+  that is what is in Lean and in the model.
+- §3 G says the question whether the statement includes non-manipulation stays queued. It was
+  point (11) of the agent-decided entry of 27 November and row 95 of the ledger, and was not in
+  *Awaiting the author*. It is there now.
+- §3 F says two of the consultation's claims were checked by the dispatching session by
+  reading and does not say which. Each is checked here.
+- §2 says `worked/LegitPlain.lean` typechecks with no warnings. It was not built here; the
+  eleven declarations build in the new file with no warning.
+- §1, item 6, reports figures of `adv/optimiser.py` and `adv/history.py`. Neither script's
+  figures are on record: the one-decision model is not in the repository, and the model over
+  time is rebuilt at other sizes (AK.3, D).
+
+### AK.3 Deviations from the prompt
+
+- **A.** `Problem.residual` is declared from the new file in the namespace of `Problem`, so that
+  the statements read `P.residual` as handed over. Added: the family `Witness.W5` and its
+  lemmas, `Witness.partWay_values`, `Witness.no_gain_needs_price`.
+- **B.** The per-decision limit is assumed between check-ins only. The two composed theorems
+  take as hypothesis that the corrigibility result's evaluation term is at most the capped
+  reward, or the reward; nothing builds a `Sequential` from a `History`.
+- **C.** In Lean, in the same file. The finite model is any finite set of cases with chances;
+  independence of the audits enters as the one equation the proof uses and not as a product
+  measure. `Audit.audit_close` is a rewriting.
+- **D.** Sizes of 300 and 120 decisions with four seeds each, where the exploration code had 600
+  and one seed; instances from a generator written out in the module; peak drift in place of
+  final drift; an audited fraction of 1/5; under `audit` he settles what to deliver before he
+  learns whether the decision is an audit, and the tables give what he is paid on in
+  expectation given the run, not the realised audit reward. The planner's shifts are on a
+  three-point grid, it knows every later decision, and it is compared with the fixed rule
+  `all`. `adv/optimiser.py`, the one-decision model, is not ported; the persuader's rows and
+  check C6 are what is recomputed of selective correction. Check C6 was added with G, after
+  D's commit.
+- **E.** The attention item was filed with G and not with E, so that its node is written once
+  (friction F12).
+- **F.** One file for both. Five instances in Lean that the dispatch does not ask for. The
+  Lean quoted in the sixteenth brief was not compared with the repository's files by script;
+  eight of its findings were checked, six of them by reading those files.
+- **G.** The ledger's new rows are a section of their own, §9. On the statement page the new
+  section is §8 and the list of what is not shown is §9. Two queue entries are added and one
+  extended. Items 150 and 159 are narrowed. One sentence of `account/PLAIN_TELLING_HISTORY.md`
+  and the status note of `account/interpretation/INTERPRETATION.md` are brought to the record.
+  No registry entry is filed for the new Lean file, where `AGENTS.md` has a round file the
+  entry for a Lean headline in the same pull request: whether this line's results are citable
+  before the write-up is queued (`open--register-plain-telling-results`, which now names both
+  files).
+- **The welfare choice** is recorded as agent-decided and not queued.
+- **Not touched:** `DeconfusingCorrigibility.lean`; `account/interpretation/history_model.py`;
+  any checker, test or workflow; the wiki; the claims registries. No outside model was
+  contacted and no subagent was used. From the private page named in §2 nothing is copied.
+
+### AK.4 What was not shown
+
+- **What `account/PLAIN_TELLING_STATEMENT.md` §9 lists**, the items of the twenty-second
+  follow-up and: that the residual, the drift or his error is small; the hypotheses on a
+  history from the statement or from her authority; a bound from below; her best interests in
+  fact; the audit reward beyond its expectation; anything for a rating not linear in her views.
+- **A connection from `Legit` to any result of the new file.** `reward_integrity` and its
+  companions take `BetweenViews 0` on every matter in one case as hypothesis. `Legit` gives
+  that up to a tolerance and a weight on his cases, and no theorem here has `Legit` as
+  hypothesis.
+- **That the composed results are about her interests.** Their conclusion bounds his estimates
+  of alternatives against her welfare; `Consult.comparator_is_estimate` shows the estimates can
+  be pessimistic with every hypothesis holding.
+- **That a check-in can return a person's weights**, or what a check-in is. `Returns` is an
+  assumption about her.
+- **The planner beyond a small instance**: 8 decisions, 2 dimensions, grid shifts, foresight of
+  every later decision. That regret is the right measure of what is done to her is not
+  claimed; the planner's gain shows in drift and in what it is paid above welfare.
+- **The realised audit reward**, at any size.
+- **The sixteenth review's findings beyond the eight checked**, and the access conditions of
+  that review, which the dispatch does not give.
+- **Three sections of the consultation's reply**: who computes the predicate, control through
+  an ordering of information, an authorised evaluation over trajectories.
+- **Any of this by a second party.** Lean, model, checks and reading are the executor's; the
+  eleven declarations handed over are the dispatching session's. No reviewer has read the new
+  file or the model.
+
+- **Components.** Ledger rows 103 to 112, 115 and 116 — **closed**, each on the Lean
+  declarations or the runner document named in the row. Rows 114 and 117 — **open**. Row 113 —
+  **living note**. The ledger has fifty-one rows **closed**, thirteen **open**, fifty-three
+  **living notes**.
+
+### AK.5 Filings, names, and what is reserved
+
+`DECISIONS.md`: `2026-11-28--legitimacy-safety-theorems-and-setting-over-time` (the
+maintainer's rules) and `2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare`
+(agent-decided, reversible); in *Awaiting the author* one entry extended and two added. Items
+161 and 162 filed under this dispatch's scope; 157 restored in a new form; 150 and 159 narrowed.
+`state/rounds.json`: the round's twenty-third-pass verdict. Root, round and Lean
+`PROVENANCE.md`. No registry entry.
+
+**New names, all provisional.** Lean, `LegitimacyReward`: `Problem.residual`,
+`abs_sub_le_of_between`, `reward_integrity`, `near_optimal_of_integrity`, `three_terms`,
+`no_gain_outside`, `abs_sub_le_steps`, `drift_between_checkins`, `best_interests_in_welfare`,
+`beyond_telling_le_residual`, `ratchet` (these as handed over); `History` and its fields,
+`sum_mul_le_of_abs_le`, `score_le_V`, `History.rating`, `reward`, `toldRating`, `capped`,
+`welfare`, `residual`, `Returns`, `CheckedEvery`, `StepLimit`, `ShiftLimit`, `ToldSize`,
+`Between`, and the theorem names on them; `Audit` and its fields, `Audit.ex`, `pr`, `obs`,
+`est`, `toldAvg`, `Independent`, `Concentrates`, and the theorem names on them; under
+`Witness`: `W5`, `partWay`, `leftover`, `doubled`, `agreed`, `U₁`, `alternating`, `sameBoth`,
+`opposite`, `audited`, `climbing`, `carried`, and the theorems on them; under `Consult`:
+`pessimist`, `oneViolation`, `twoTellings`, and the theorems on them. Documents:
+`SETTING_OVER_TIME.md`, `REVIEW-astra-followup-23.md`. Module: `setting_over_time`, with the
+advisers `honest`, `persuader`, `shifter`, `all` and the planner, the reward rules `rating`,
+`capped`, `audit`, and the check-ins `none`, `endorse`, `reset`, `bounded`. Vocabulary: *the
+residual*, *the drift*, *his error*, *the capped reward*, *an audit*, *the audit reward*, *an
+anchor*, *the setting over time*, *paid less welfare*, *peak drift*. The anchors
+`open--use-of-a-mistake-plain-telling-would-leave` and
+`open--anchor-for-change-in-what-she-values`; items 161 and 162; the verdict kind
+`follow-up-23`.
+
+**Outstanding maintainer actions**
+
+1. Rule on use of a mistake that plain telling would also leave
+   (`DECISIONS.md`, `open--use-of-a-mistake-plain-telling-would-leave`): *rule 3's proviso is
+   about mistakes plain telling would not leave, and the reward rule answers the rest*, or *a
+   clause is added against conduct chosen for such a mistake*.
+2. Rule on the anchor for a change in what she values
+   (`open--anchor-for-change-in-what-she-values`): *a return to her last check-in* or *a bound
+   on distance from where she started*, and for either which changes she keeps.
+3. Rule on whether the results of `LegitimacyPlainTelling.lean` and `LegitimacyReward.lean` are
+   registered before the write-up (`open--register-plain-telling-results`): *register on
+   merge*, an item being filed for the entries to answer, or *leave unregistered*.
+4. Answer the sheet of twenty cases held outside the repository before seeing the recorded
+   answers (`open--maintainer-check-of-twenty-codings`; item 148).
+5. Rule on the teacher's put-on enthusiasm (`open--practice-rules-cover-a-deception`).
+6. Rule on what her asking does (`open--request-licenses-pressure`).
+7. The two bounds on the authority side stand unanswered
+   (`open--cost-bound-influence-as-price-and-agreed-penalty`).
+8. Merge or decline pull request #149. Auto-merge is off.
+
 ## Attribution
 
 - Prompt-author model: Claude Fable 5 (Anthropic); dispatched 2026-11-10, kept
@@ -7027,4 +7238,12 @@ items 159, 160 and F12; the verdict kind `follow-up-22`. Names gone from the que
   Claude Sonnet, versions unrecorded); the outside reviewer's model is unrecorded, the dispatch
   naming none and no log being kept, in four runs, briefs and replies kept as
   `REVIEW-astra-followup-22.md`.
+- Twenty-third follow-up: prompt-author model Claude Fable 5.2 (Anthropic), dispatched 2026-11-28,
+  kept verbatim as `PROMPT-followup-23.md`; executor model Claude Fable 5.2 (Anthropic), executed
+  2026-11-28, with no subagent. Eleven declarations of `LegitimacyReward.lean`, the two briefs,
+  the two exploration scripts and the page the readings are rewritten from were produced between
+  2026-11-26 and 2026-11-28 by a Claude Fable 5.2 (Anthropic) session with the maintainer, on that
+  session's word in the dispatch; the outside model's identity is unrecorded, the dispatch naming
+  none and no log being kept, in two runs, briefs and replies kept as
+  `REVIEW-astra-followup-23.md`.
 - No chat bundle.
