@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "b648997da74abcae45f808ec",
-  "index.json": "2658ca702d8a3b3a72bec529"
+  "derived.json": "b7afa337d93ab3176e99c261",
+  "index.json": "4ef72dd8d2f61ab1b76db831"
  },
- "generated_hash": "638c65f7716629ad10ccf7c9",
+ "generated_hash": "be0247a261784c89718f6e4c",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -10292,6 +10292,13 @@
    {
     "date": "2026-11-27",
     "normalized": "item f12 a nodes statement edited twice before its first commit is refused is answered as its entry specifies",
+    "version": 1
+   }
+  ],
+  "item-f13": [
+   {
+    "date": "2026-11-29",
+    "normalized": "item f13 a case bank on main since before the rule gives one line descriptions of a books cases is answered as its entry specifies",
     "version": 1
    }
   ],

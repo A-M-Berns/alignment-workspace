@@ -228,8 +228,8 @@ By the maintainer; the dated positions are in the `DECISIONS.md` entry above and
 5. A sincere adviser who is wrong, including about her, satisfies the statement.
 6. Bundling, exit penalties, payments to continue and threats are authority matters.
 7. Open, stoppable nagging fails, whether it overrides her judgement or bends it for a while.
-8. An assistant who gets a work-absorbed father to keep the outing he had promised is not
-   convicted; someone who primes a man to miss the train he had decided to take is.
+8. Of the first case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, the influencer is not convicted; of the first case
+   of §10.4 she is.
 9. A vivid or moving appeal splits. If she knew what such appeals are like and had said they
    would not change her mind, and he expects it to turn her anyway, he has worked on her. If
    she could not have judged it in advance, he has shown her something. Noggle judges the

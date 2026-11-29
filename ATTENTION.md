@@ -5087,6 +5087,26 @@ that a round does not choose.
 *Acceptance check:* `python3 -m checkers.graph --root .` run twice on a new node whose Statement is edited between the runs, neither run committed, passes without a version bump, or refuses with a message naming the rule the protocol states.
 *Context:* `checkers/graph.py`; `graph/PROTOCOL.md`.
 
+### F13 — A case bank on `main` since before the rule gives one-line descriptions of a book's cases
+<!-- workspace-priority: project=none; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-11-21--mistakes-account-recorded` (2), keeps the paraphrases of the cases
+of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), out of the
+repository: a case enters by its id, section and name. `estimates/CASE_BANK.md` of the
+legitimacy definition prosecution round is on `main` from the sixth follow-up (2026-11-14),
+seven days before that entry. Of its 28 rows sourced **N** or **NP**, 25 describe a case of the
+book in their `case` cell, their `rendering` cell or both: N1 to N13 and NP1, NP2, NP3, NP4, NP5,
+NP6, NP7, NP9, NP11, NP12, NP13 and NP14. The other three (N8b, NP8, NP10) are the executor's
+variants. The file says of itself that it is frozen and not edited, and the `estimates/` runner
+reads its table. The twenty-fifth follow-up replaced the restatements that pull request #149
+adds (`DECISIONS.md`, `2026-11-29--restated-cases-replaced`) and left this file as it is. Not
+counted: the round's other five `CASE_BANK.md` files, and row C38 of `account/CASES.md` and of
+`account/TEST_CASES.md`, which repeats row NP13; all are on `main` from before the rule.
+
+*Deliverable shape:* either the `case` and `rendering` cells of the 25 rows replaced by citations by author, title and section, with the round's `run.py` passing, or a dated `DECISIONS.md` entry saying that the rule of `2026-11-21--mistakes-account-recorded` (2) applies to what enters from its date.
+*Acceptance check:* `python3 projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/run.py` exits 0 and no row of the file sourced **N** or **NP** describes a case, or the `DECISIONS.md` entry exists and `python3 -m checkers.workspace_state --check` passes.
+*Context:* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/estimates/CASE_BANK.md`; `DECISIONS.md`.
+
 ## Infrastructure
 
 ### 10. Build the Lean in CI — **[entry]**

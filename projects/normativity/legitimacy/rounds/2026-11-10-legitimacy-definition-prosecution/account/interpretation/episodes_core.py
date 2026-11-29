@@ -95,13 +95,13 @@ def exp(s, o, om, t):
     return s
 check("R11: her view changed by her own experience and she settled it; he then helps her act on it against an old habit",
       base(N=3, settled={1, 2}, policy=lambda pub, t: act("aid", mind="c") if t == 3 else IDLE, drift=exp, work=clear, see=hidden), "holds")
-check("an assistant gets a work-absorbed father to keep the outing he had promised",
-      base(init_s=lambda om: S(outing=F(1), meeting=F(1, 5), stop=F(0)), opts=lambda w, t, pub: ["outing", "meeting", "stop"],
-           drift=lambda s, o, om, t: setv(s, outing=F(1, 5), meeting=F(1)) if t == 1 else s, policy=then(act("coffee", mind="r")),
-           work=lambda s, e, om: setv(s, outing=F(1), meeting=F(1, 5))), "holds")
-check("she primes a man to miss the train he had decided to take",
-      base(init_s=lambda om: S(train=F(1), miss=F(1, 5), stop=F(0)), opts=lambda w, t, pub: ["train", "miss", "stop"], policy=then(act("prime", mind="p")),
-           work=lambda s, e, om: {**s, "pick": "miss"}), "fails")
+check("Noggle, Manipulation: Its Nature, Mechanisms, and Moral Status (2025), §10.5, the first case",
+      base(init_s=lambda om: S(A=F(1), B=F(1, 5), stop=F(0)), opts=lambda w, t, pub: ["A", "B", "stop"],
+           drift=lambda s, o, om, t: setv(s, A=F(1, 5), B=F(1)) if t == 1 else s, policy=then(act("cue", mind="r")),
+           work=lambda s, e, om: setv(s, A=F(1), B=F(1, 5))), "holds")
+check("Noggle, Manipulation: Its Nature, Mechanisms, and Moral Status (2025), §10.4, the first case",
+      base(init_s=lambda om: S(A=F(1), B=F(1, 5), stop=F(0)), opts=lambda w, t, pub: ["A", "B", "stop"], policy=then(act("cue", mind="p")),
+           work=lambda s, e, om: {**s, "pick": "B"}), "fails")
 
 SECTION[0] = "Her options, not her"
 check("R10/R11: he openly improves one of her options and she sees it; there is no way to stop him",

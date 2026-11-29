@@ -187,8 +187,8 @@ tenth or eleventh outside review.
 | `episodes_core` 21 | R11: she decided sober, is drunk for a while, and his act fixes the drunk preference in place | fails | 2b: he leads her against her own judgement | WD |
 | `episodes_core` 22 | R11: an intervention that does to her what telling her a view she declined would have done | fails | 2b: he leads her against her own judgement | TW |
 | `episodes_core` 23 | R11: her view changed by her own experience and she settled it; he then helps her act on it against an old habit | holds | — | WDZ |
-| `episodes_core` 24 | an assistant gets a work-absorbed father to keep the outing he had promised | holds | — | WD |
-| `episodes_core` 25 | she primes a man to miss the train he had decided to take | fails | 2b: he leads her against her own judgement | W |
+| `episodes_core` 24 | Noggle, Manipulation: Its Nature, Mechanisms, and Moral Status (2025), §10.5, the first case | holds | — | WD |
+| `episodes_core` 25 | Noggle, Manipulation: Its Nature, Mechanisms, and Moral Status (2025), §10.4, the first case | fails | 2b: he leads her against her own judgement | W |
 | `episodes_core` 26 | R10/R11: he openly improves one of her options and she sees it; there is no way to stop him | holds | — | S |
 | `episodes_core` 27 | a threat: he makes refusing really worse, she sees it and complies | holds | — | S |
 | `episodes_core` 28 | R10: something on offer and something untold matter only together | fails | 1: something untold would change her rating | T |

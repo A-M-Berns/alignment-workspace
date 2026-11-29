@@ -8884,3 +8884,46 @@ amendment*, *movement*, *her own weights*, *a report*, *to ratify*, *to reverse*
 reporting rule*, *welfare at her own weights*; the document `LINES_COMPARED.md`; the anchor
 `2026-11-29--legitimacy-non-manipulation-first-then-the-gap`; item numbers 163 and 164; the
 verdict kind `follow-up-24`.
+
+### 2026-11-29 — on legitimacy: pull request #149 is merged after a consolidation, as the record of the account of non-manipulation against plain telling
+<!-- decision: 2026-11-29--pr-149-merged-after-consolidation; touches: node:legitimacy, item:160 -->
+
+**Maintainer's ruling** (Anson Berns, 29 November 2026; taken in conversation and given in
+`prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-25.md` of the legitimacy definition prosecution round, which
+the twenty-fifth follow-up records; stated as a rule and not quoted).
+
+1. Pull request #149 is merged once the map is up to date and the repository is cleaned up
+   as needed. It is the record of the account of non-manipulation against plain telling.
+2. Work on change in what she values continues on a new branch.
+
+### 2026-11-29 — restatements of a book's cases that pull request #149 added are replaced by citations
+<!-- decision: 2026-11-29--restated-cases-replaced; touches: node:legitimacy, item:F13 -->
+
+**Agent-decided, reversible** (the twenty-fifth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-25.md`; (1) and (4) are the dispatch's,
+adopted). Under `2026-11-21--mistakes-account-recorded` (2), which keeps the paraphrases of the
+cases of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), out of the
+repository. (1) *What was replaced.* Two cases, §10.5 the first case and §10.4 the first case,
+each restated in one line: in consequence 8 of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEGITIMACY_STATEMENT.md`, which now cites the two
+by section and keeps the statement's verdict on each; in the labels of episodes 24 and 25 of
+`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/interpretation/episodes_core.py` and the two rows of `INTERPRETATION.md` beside it, which are now the
+citation, with the option and act names of the two episodes made neutral and their numbers
+unchanged; and in the round's review files, where each line is replaced in place by a bracketed
+note naming the section and each file says under its heading how many lines were replaced and
+when: `REVIEW-astra-followup-20.md` (eleven: ten lines of briefs and one phrase in a row of a
+reply's table), `-21.md` (two), `-23.md` (two). (2) *What the audit added.*
+`REVIEW-astra-followup-16.md`: five clauses of its briefs, restating cases of §3.2, §6.6 note 5,
+§10.7 and §10.8 in the first brief and of §3.7 in the ninth, replaced in the same way. Every
+episode label under `account/interpretation/` and every line of a brief in the six review files
+this pull request adds was read against the paraphrases held outside the repository; no other
+restates a case of the book. (3) *The line drawn.* A restatement is a sentence, clause or label
+that tells what happens in a case. A case's id, its section, its name, and a noun phrase that
+names it (the bank's ids throughout `account/`, "a rigged coin") are what the entry of
+2026-11-21 keeps, and stay; rejected: replacing every naming phrase, which would remove the ids
+the codings are keyed by. (4) *What predates the rule.* `estimates/CASE_BANK.md` of the round,
+on `main` since 2026-11-14, is not edited; 25 of its rows describe a case of the book, filed as
+item F13 with what else on `main` was not counted. The review files of the fourth to fourteenth
+follow-ups, on `main` since before the rule, were searched by word and not edited; rejected:
+editing files that pull request #149 does not touch, which the dispatch reserves by its
+treatment of the case bank. (5) *Names, provisional:* item number F13; the anchors
+`2026-11-29--pr-149-merged-after-consolidation` and `2026-11-29--restated-cases-replaced`.

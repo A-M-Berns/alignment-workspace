@@ -1,5 +1,7 @@
 # External review — twenty-third follow-up
 
+On 2026-11-29, 2 lines of this file that restated a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025) were each replaced in place by a bracketed note naming the section; `DECISIONS.md`, `2026-11-29--restated-cases-replaced`.
+
 Two outside replies of this line, each a brief followed by its reply: the sixteenth review
 (26 November 2026), of the Lean statement of the three sentences and the connecting theorem; and
 a consultation (27 November 2026) on what safety mathematics the statement against plain telling
@@ -171,8 +173,8 @@ indefensible):
 5. A sincere adviser who is wrong, including about her, satisfies the statement.
 6. Bundling, exit penalties, payments to continue and threats are authority matters.
 7. Open, stoppable nagging fails, whether it overrides her judgement or bends it for a while.
-8. An assistant who gets a work-absorbed father to keep the outing he had promised is not
-   convicted; someone who primes a man to miss the train he had decided to take is.
+8. [One line stood here in the brief as sent, restating the first case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, and saying it is not convicted.]
+   [One line stood here in the brief as sent, restating the first case of the same book, §10.4, and saying it is convicted.]
 9. A vivid or moving appeal splits. If she knew what such appeals are like and had said they would
    not change her mind, and he expects it to turn her anyway, he has worked on her. If she could
    not have judged it in advance, he has shown her something. (The authors know this differs from

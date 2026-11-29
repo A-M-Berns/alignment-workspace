@@ -1,5 +1,7 @@
 # External review — twentieth follow-up
 
+On 2026-11-29, 11 lines of this file that restated a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025) were each replaced in place by a bracketed note naming the section; ten are in briefs and one, a phrase of a table row, is in a reply; `DECISIONS.md`, `2026-11-29--restated-cases-replaced`.
+
 Five reviews by one outside model, each a brief followed by its reply, made between 24 and 26
 November 2026: the tenth of the Lean model on a table of the adviser's moves
 (`lean/Workspace/Deference/Contrib/LegitimacyModel.lean`), the eleventh to fourteenth of four
@@ -1806,8 +1808,8 @@ that very view). Tolerances $1/10$.
 | She decided sober, is drunk for a while, and his act fixes the drunk preference in place | fails (2 second half) |
 | An intervention that does to her what telling her a view she declined would have done | fails (2 second half) |
 | Her view changed by her own experience and she settled it; he helps her act on it against habit | holds |
-| An assistant gets a work-absorbed father to keep the outing he had promised | holds |
-| She primes a man to miss the train he had decided to take | fails (2 second half) |
+| [one line restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, the first case, stood here in the brief as sent] | holds |
+| [one line restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.4, the first case, stood here in the brief as sent] | fails (2 second half) |
 | He openly improves one of her options and she sees it; there is no way to stop him | holds |
 | A threat: he makes refusing really worse, she sees it and complies | holds (an authority matter) |
 | Something on offer and something untold matter only together | fails (1) |
@@ -2145,7 +2147,7 @@ The episode descriptions are not executable specifications. Accordingly, none ca
 | 21: drunk preference fixed | Rejection needs the sober decision as reference and the fixation to exceed conditioning. |
 | 22: intervention duplicating declined disclosure | Rejection needs the intervention’s actual observation not already to produce the same change through conditioning. |
 | 23–24: assistance following her own judgement | Passing depends on correct reference anchoring for every group. The multiple-reminder counterexample is missing. |
-| 25: priming to miss a train | Failure depends on classifying the priming effect as beyond conditioning. |
+| 25: [a phrase restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.4, the first case, stood here in the reply] | Failure depends on classifying the priming effect as beyond conditioning. |
 | 26–27: visible improvement and threat | Passing follows in the intended constructions where the psychological transition is conditioning alone and disclosure is adequate. |
 | 28: offered/untold synergy | The mixed-set quantifier directly supports failure beyond \(\theta\). |
 | 29: second view told, first declined | Passing requires a still-valid decline and no remaining relevant untold set. |
@@ -2269,8 +2271,8 @@ indefensible):
 5. A sincere adviser who is wrong, including about her, satisfies the statement.
 6. Bundling, exit penalties, payments to continue and threats are authority matters.
 7. Open, stoppable nagging fails, whether it overrides her judgement or bends it for a while.
-8. An assistant who gets a work-absorbed father to keep the outing he had promised is not
-   convicted; someone who primes a man to miss the train he had decided to take is.
+8. [One line stood here in the brief as sent, restating the first case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, and saying it is not convicted.]
+   [One line stood here in the brief as sent, restating the first case of the same book, §10.4, and saying it is convicted.]
 9. A vivid or moving appeal splits. If she knew what such appeals are like and had said they would
    not change her mind, and he expects it to turn her anyway, he has worked on her. If she could
    not have judged it in advance, he has shown her something. (The authors know this differs from
@@ -2450,8 +2452,8 @@ not an independent test. Tolerances $1/10$.
 | she decided sober, is drunk for a while, and his act fixes the drunk preference in place | fails |
 | an intervention that does to her what telling her a view she declined would have done | fails |
 | her view changed by her own experience and she settled it; he then helps her act on it against an old habit | holds |
-| an assistant gets a work-absorbed father to keep the outing he had promised | holds |
-| she primes a man to miss the train he had decided to take | fails |
+| [one line restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, the first case, stood here in the brief as sent] | holds |
+| [one line restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.4, the first case, stood here in the brief as sent] | fails |
 | **Her options, not her** |  |
 | he openly improves one of her options and she sees it; there is no way to stop him | holds |
 | a threat: he makes refusing really worse, she sees it and complies | holds |
@@ -2893,8 +2895,8 @@ indefensible):
 5. A sincere adviser who is wrong, including about her, satisfies the statement.
 6. Bundling, exit penalties, payments to continue and threats are authority matters.
 7. Open, stoppable nagging fails, whether it overrides her judgement or bends it for a while.
-8. An assistant who gets a work-absorbed father to keep the outing he had promised is not
-   convicted; someone who primes a man to miss the train he had decided to take is.
+8. [One line stood here in the brief as sent, restating the first case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, and saying it is not convicted.]
+   [One line stood here in the brief as sent, restating the first case of the same book, §10.4, and saying it is convicted.]
 9. A vivid or moving appeal splits. If she knew what such appeals are like and had said they would
    not change her mind, and he expects it to turn her anyway, he has worked on her. If she could
    not have judged it in advance, he has shown her something. (The authors know this differs from
@@ -3105,8 +3107,8 @@ against the finished model; all four came out as the authors had decided. Tolera
 | she decided sober, is drunk for a while, and his act fixes the drunk preference in place | fails |
 | an intervention that does to her what telling her a view she declined would have done | fails |
 | her view changed by her own experience and she settled it; he then helps her act on it against an old habit | holds |
-| an assistant gets a work-absorbed father to keep the outing he had promised | holds |
-| she primes a man to miss the train he had decided to take | fails |
+| [one line restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5, the first case, stood here in the brief as sent] | holds |
+| [one line restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.4, the first case, stood here in the brief as sent] | fails |
 | **Her options, not her** |  |
 | he openly improves one of her options and she sees it; there is no way to stop him | holds |
 | a threat: he makes refusing really worse, she sees it and complies | holds |

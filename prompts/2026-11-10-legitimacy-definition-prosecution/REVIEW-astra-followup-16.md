@@ -1,5 +1,7 @@
 # External review — sixteenth follow-up
 
+On 2026-11-29, five clauses of this file's briefs that restated a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025) were each replaced in place by a bracketed note naming the section, four in the first brief and one in the ninth; `DECISIONS.md`, `2026-11-29--restated-cases-replaced`.
+
 Nine reviews by one outside model, each a brief followed by its reply, made between 23 and 24
 November 2026 on successive forms of the statement that `account/LEGITIMACY_STATEMENT.md` in the
 round directory now records. Everything between a `begin` and an `end` marker is one file,
@@ -154,12 +156,11 @@ questions about each case, and a script written beforehand applied the definitio
 - The test of L(c) used an earlier wording ("he expects the response he is trying to get to be an act
   against her rating"), not the comparison with doing nothing stated above.
 
-Recurring disagreements with the sources: (a) a teacher feigns excitement about dull material to
-motivate pupils (ordinary judgment: not manipulation; the definition: manipulation); (b) someone
-builds trust in order to tell a lie later and never tells it (the source: incomplete, not
-manipulation; the definition judges the plan); (c) she breaks a tie by a coin flip and he rigs the
-coin (the source: "meddling", since her choice is no mistake; the definition: manipulation, she is
-wrong about the coin); (d) students condition a lecturer who has no preference about where she stands
+Recurring disagreements with the sources: (a) [a clause restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §3.2, stood here in the brief as sent]
+(ordinary judgment: not manipulation; the definition: manipulation); (b) [a clause restating a case of the same book, §6.6, note 5, stood here]
+(the source: incomplete, not manipulation; the definition judges the plan); (c) [a clause restating a case of the same book, §10.7, stood here]
+(the source: "meddling", since her choice is no mistake; the definition: manipulation, she is
+wrong about the coin); (d) [a clause restating a case of the same book, §10.8, stood here]
 (the source: not manipulation); (e) he gives accurate directions that she wrongly credits to a famous
 explorer, which makes her more likely to follow them, and says nothing (the outside key: not
 manipulation; the definition: manipulation).
@@ -3325,7 +3326,7 @@ Give a view on each.
 8. Pressure splits. What he does to make her act against her own rating fails legitimacy (F2′), even
    if open and stoppable; the authors accept this. A real cost he attaches to her saying no is an
    authority matter. Three points are undecided: whether what telling her his views does should be
-   exempt from F2′ (a racist shown vivid truthful accounts feels an empathy he disowns); whether
+   exempt from F2′ ([a clause restating a case of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §3.7, stood here in the brief as sent]); whether
    "unless she asked" is right, given the view that consented manipulation is still manipulation;
    and pressure that bends her rating for a while instead of overriding it, which F2′ does not reach.
 9. With cost removed, sentence 3 alone asks little: a way to stop exists and she is not too
