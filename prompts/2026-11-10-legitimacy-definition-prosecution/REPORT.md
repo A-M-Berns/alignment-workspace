@@ -7051,6 +7051,19 @@ all of it.
   eleven declarations handed over are the dispatching session's. No reviewer has read the new
   file or the model.
 
+- **Gates.** Under Python 3.13. `LegitimacyReward.lean` built through `safe-lake.sh` after
+  `resource-guard.sh check`, with no error and no warning in it and no `maxHeartbeats` option;
+  the whole library was not rebuilt with `lake build`. The axiom audit,
+  `python3 tests/audit_axioms.py`, started after the last change to a Lean file: 4677 results
+  across 135 files, all within the three axioms, exit 0. The round's runner, `python3 run.py`:
+  green, exit 0, on the final tree. `python3 tests/run.py`: a first run failed at one gate, the
+  self-test of `checkers.wiki_state_bindings`, because `state/views/NAMING_AUDIT.md` was stale
+  against the names this section lists; with the view regenerated, on the tree of the commit
+  that carries this section without this paragraph: all green over 81 projects, exit 0, the
+  Lean build skipped as that runner does by default. `python3 -m checkers.graph --root .`: OK at
+  2657 nodes, 2603 events, one warning, the standing one on decision anchors with no node.
+  `python3 -m checkers.workspace_state --check`: valid at 217 claims, 136 rounds and 175
+  priorities. The jobs that need a pull-request context run in CI on the pushed head.
 - **Components.** Ledger rows 103 to 112, 115 and 116 — **closed**, each on the Lean
   declarations or the runner document named in the row. Rows 114 and 117 — **open**. Row 113 —
   **living note**. The ledger has fifty-one rows **closed**, thirteen **open**, fifty-three
