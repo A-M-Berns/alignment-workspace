@@ -7305,6 +7305,20 @@ verdict kind `follow-up-24`.
    (`open--cost-bound-influence-as-price-and-agreed-penalty`).
 8. Merge or decline pull request #149. Auto-merge is off.
 
+### AL.6 The gates
+
+- `python3 run.py` in the round directory: OK.
+- `python3 tests/run.py`: all green over 81 projects, on the tree of commit `b41f1df1`, which
+  carries AL.1 to AL.5; the Lean build inside it is skipped by its default.
+- `python3 tests/audit_axioms.py`: 4798 results across 136 files, all within
+  `[propext, Classical.choice, Quot.sound]`; 121 of them are `LegitimacyChoice.lean`'s.
+  `LegitimacyChoice.lean` was built through `safe-lake.sh` with no error and no warning in it.
+  The whole library was not rebuilt with `lake build`.
+- `python3 -m checkers.graph --root .`: OK at 2659 nodes.
+- `python3 -m checkers.workspace_state --check`: valid at 217 claims and 177 priorities.
+- The state views were regenerated after AL.5's list of names and before the run of
+  `tests/run.py`.
+
 ## Attribution
 
 - Prompt-author model: Claude Fable 5 (Anthropic); dispatched 2026-11-10, kept
