@@ -1,11 +1,12 @@
-# Legitimacy and manipulation: where the line stands (2026-11-27)
+# Legitimacy and manipulation: where the line stands (2026-11-28)
 
 A checkpoint. The line aims at a formalism with defensible modelling choices that says
 intuitively correct things about manipulation, following Noggle, and proves safety theorems
 for the corrigibility design. It is not at that bar. The statement of legitimacy as it stands
 is `account/PLAIN_TELLING_STATEMENT.md`: his conduct leaves her with no mistake, by his
 lights, that plainly telling her would not have left. How it was reached is
-`account/PLAIN_TELLING_HISTORY.md`, and its tests are `account/PLAIN_TELLING_TESTS.md`. The
+`account/PLAIN_TELLING_HISTORY.md`, and its tests are `account/PLAIN_TELLING_TESTS.md`. What
+follows from it about a reward that is her rating is §8 of the statement page. The
 standing of each part, with the evidence and what would move it, is `account/LEDGER.md`, and
 §3 below is a guide to them. Paths are relative to this directory; Lean files are under
 `lean/Workspace/Deference/Contrib/`. Every Lean result named is kernel-checked. Those of §1
@@ -192,6 +193,35 @@ What is on record, none of it a statement of record:
   present evaluation rates below its not going on, up to his forecast error; long-run
   averages under an accuracy condition on his forecasts. These reach the statement only
   where `gap` applies. Fourteen theorems of the file are applied to no term.
+- **Reward and welfare** (`account/PLAIN_TELLING_STATEMENT.md` §8; `LegitimacyReward.lean`), for
+  a rating that is a weighted sum of her views. At one decision, where her view is between on
+  every matter, her rating is within the *residual* of her rating on his views and of her rating
+  as a plain telling would leave it: the weighted disagreement plain telling leaves
+  (`reward_integrity`, `beyond_telling_le_residual`); and within the residual, the drift of her
+  evaluation and his error of her starting evaluation on the facts (`three_terms`, each term
+  shown able to carry the whole difference). Over many decisions, with her weights as a state:
+  if a check-in returns her weights to where they started at least every `m` decisions and
+  between check-ins they move by at most `d` per decision, a reward capped at her rating as a
+  plain telling would have left it exceeds her welfare, taken with her starting weights, by at
+  most `m·d·V` per decision, with nothing for persuasion (`History.capped_cumulative`); the
+  uncapped reward by that and the residual. Composed with the corrigibility result: under its
+  two hypotheses his estimates of any alternatives do not exceed her welfare by more than that
+  allowance, on average in the long run (`History.best_interests_capped`). The cap is not
+  observed; randomised audits give an unbiased estimate of its average and nothing about one
+  decision or about her two ratings jointly (`Audit.audit_unbiased`,
+  `Witness.cap_not_identified`), and a reward built from audits alone pays nothing for
+  persuasion and pays for a shift in her weights as the cap does. None of the hypotheses on a
+  history is derived from the statement or from her authority.
+- **The setting over time** (`account/SETTING_OVER_TIME.md`), an exact model under the runner
+  and the present form of the interpretation on histories. An adviser who corrects her only
+  where that raises her rating gains under a reward that is her rating and gains nothing under
+  the capped or the audit reward. Under every reward rule an adviser is paid for moving her
+  weights; a check-in at which she endorses where she is changes nothing, and a return to an
+  anchor or a bound contains it. On an instance solved exactly, the reward-optimal adviser
+  moves her weights as far as the fixed rule does, is paid more, and leaves less regret: what it
+  takes shows in her drift and in what it is paid above her welfare. On change in what she
+  values the position, with two candidate anchors and what each lacks, is
+  `account/VALUE_CHANGE.md` §8.
 - **Seven structural facts**, stated as scope (`account/PLAIN_TELLING_STATEMENT.md` §7): two
   levels that do not collapse; everything relative to plain telling, which is a modelling
   choice; by his lights, with accuracy a separate condition whose facts are not observed;
@@ -206,36 +236,41 @@ What is on record, none of it a statement of record:
   written for the purpose, two blind encodings as numerical models give the intended verdict
   and clause on all sixteen; the cases are by the author of the account and each says what
   plain telling would have done. No person has read a case against a coding.
-- **Reviews.** Nineteen outside reviews are on record (`REVIEW-astra-followup-16.md`,
-  `-20.md`, `-21.md` and `-22.md` in the prompts directory), numbered to twenty, the sixteenth
-  not being on record; the last twelve each a fresh session that read only its brief. The seventeenth to twentieth read the forms that led to the present statement
-  and each found a hole; none has read the present form, and by the maintainer's rule no
-  round of review and repair follows.
+- **Reviews.** Twenty outside reviews are on record (`REVIEW-astra-followup-16.md`, `-20.md`,
+  `-21.md`, `-22.md` and `-23.md` in the prompts directory); reviews 8 to 15 and 17 to 20 each a
+  fresh session that read only its brief. The seventeenth to twentieth read the forms that led
+  to the present statement and each found a hole; none has read the present form, and by the
+  maintainer's rule no round of review and repair follows. An outside consultation of 27
+  November on what safety mathematics the statement can support is in `-23.md`; four of its
+  claims about the corrigibility result are instances in `LegitimacyReward.lean`.
 - **Superseded.** The statement in three sentences (`account/LEGITIMACY_STATEMENT.md`;
   `LegitimacyStatement.lean`), its connecting theorem (`account/CONNECTING_THEOREM.md`;
-  `LegitimacyStop.lean`) and its interpretation on histories (`account/interpretation/`).
-  Their theorems hold of their definitions and the runner still computes the
-  interpretation's episodes. `LegitimacyModel.lean` and the three files beside it are an
+  `LegitimacyStop.lean`) and the model of the notions those sentences take as given
+  (`account/interpretation/`, §§1 to 3 of its page). Their theorems hold of their definitions
+  and the runner still computes that model's episodes. `LegitimacyModel.lean` and the three files beside it are an
   earlier interpretation that outside review rejected.
 
-**Open.** `account/LEDGER.md` has 102 rows: 39 closed, each a Lean declaration or the runner;
-11 open; 52 living notes, 28 of them questions the present statement does not pose. Its last
+**Open.** `account/LEDGER.md` has 117 rows: 51 closed, each a Lean declaration or the runner;
+13 open; 53 living notes, 28 of them questions the present statement does not pose. Its last
 section ranks the open work, the first five entries in the maintainer's ordering of 27
 November. By `ATTENTION.md` item:
 
 1. **His own check of a sample of the codings** (item 148). A sheet of twenty cases awaits
    him outside the repository.
 2. **How the facts the accuracy condition would score could be observed** (item 159).
-3. **The authority side: the cost of a decision of hers** (item 149).
+3. **The authority side**: the cost of a decision of hers (item 149), and a limit on unasked
+   movement of her way of valuing with check-ins that take effect (item 161).
 4. **The gap theorem beyond two options and a linear comparison, and where his conduct
    changes how she evaluates** (item 160).
-5. **The repairs to the interpretation on histories**: not wanted under this statement as
-   the interpretation stands (item 157, closed).
-6. **The joint statement with the sequential corrigibility theorems** (item 150).
+5. **The interpretation on histories, as the setting over time** (item 157): his views
+   against the facts, views that carry, an action of hers, a planner without foresight.
+6. **The joint statement with the sequential corrigibility theorems** (item 150), answered in
+   part by `History.best_interests_capped`.
 7. **The remaining value-change sets, and a case of value change on the formal clauses**
    (item 155).
 8. **Whether a gate can evaluate legitimacy at all** (item 147).
 9. **What the adviser believes and expects, for a trained system** (item 139).
+10. **The audit reward beyond its expectation** (item 162).
 
 Open from before and not touched by the statement: what supplies her trustworthiness (item
 140); her valuing and what makes a request valid (item 141); relative to what distribution
@@ -244,13 +279,16 @@ verdicts on the literature's cases by two authors (item 144); the audit as a des
 145); what is new against prior work (item 146).
 
 The maintainer's rules are working positions, open to revision by the cases: `DECISIONS.md`,
+`2026-11-28--legitimacy-safety-theorems-and-setting-over-time` and
 `2026-11-27--legitimacy-statement-against-plain-telling`, with those of
 `2026-11-26--legitimacy-statement-at-the-level-of-its-words`,
 `2026-11-24--legitimacy-statement-working-positions`, `2026-11-18--legitimacy-working-positions`
 and `2026-11-21--manipulation-working-positions` where a later entry does not replace them.
-Five matters on this line are queued for him there: whether taking part in a practice is
+Seven matters on this line are queued for him there: whether taking part in a practice is
 declining to hear what the practice conceals, on the teacher's put-on enthusiasm; whether her
 asking makes a thing not manipulation or manipulation that is permitted; what bounds the cost
 of a decision of hers where the influence is the price or she agreed to the penalty; his own
-check of twenty codings; and whether the results of `LegitimacyPlainTelling.lean` are to be
-registered before the line is written up.
+check of twenty codings; whether the results of `LegitimacyPlainTelling.lean` and
+`LegitimacyReward.lean` are to be registered before the line is written up; whether use of a
+mistake that plain telling would also leave is to fail; and which anchor a change in what she
+values is held to.

@@ -18,7 +18,7 @@ The three sentences of `LEGITIMACY_STATEMENT.md` rest on what she, at her last s
 decision, would have judged that seeing and hearing a thing should move her. No described
 case supplies that, and each formal object built on it (reviews 10 to 15, `LEDGER.md` rows 16,
 29 and 50) was found to differ from the sentences. After the fifteenth outside review and a
-sixteenth, which is not on record in this repository, the maintainer judged that the
+sixteenth (`REVIEW-astra-followup-23.md` in the round's prompts directory), the maintainer judged that the
 sentences had drifted, through fitting to cases, from the idea they began with, and went back
 to the rule tested on 23 November (`CASE_RUNS.md`, run 11). From here on
 every notion is either part of his own decision problem, his options and his forecasts for

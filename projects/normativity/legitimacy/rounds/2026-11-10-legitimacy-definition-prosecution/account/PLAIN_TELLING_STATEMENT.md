@@ -1,8 +1,8 @@
 # Legitimacy against plain telling: the statement
 
 An adviser (he) and a principal (she). This page states legitimacy as a comparison of his
-conduct with plainly telling her, gives the formal statement, and states the result between it
-and what she ends up doing. It governs the line (`DECISIONS.md`,
+conduct with plainly telling her, gives the formal statement, states the result between it
+and what she ends up doing, and (§8) what follows about a reward that is her rating. It governs the line (`DECISIONS.md`,
 `2026-11-27--legitimacy-statement-against-plain-telling`). The forms that preceded it and what
 each fell to are in `PLAIN_TELLING_HISTORY.md`; the tests on cases in `PLAIN_TELLING_TESTS.md`;
 the standing of each part in `LEDGER.md`.
@@ -187,7 +187,100 @@ Stated as scope (`DECISIONS.md`, the same entry).
 7. **A lie she sees through passes clause 1**, which is about what she ends up taking his view
    to be, by his forecast.
 
-## 8. Not shown
+## 8. Reward and welfare
+
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean`, namespace
+`Workspace.Deference.Contrib.LegitimacyReward`; it imports the file of §§2–6 and ends with
+`#print axioms` on each of its 80 theorems. Rerun as in the head of this page, with that module's
+name. None is registered. The question: if her rating of what he delivers is what he is rewarded
+with, how far can the reward be from her welfare. Her welfare, her rating under his conduct and
+an estimate of the first are kept apart. Every result is for a rating that is a weighted sum of
+her views.
+
+**At one decision.** `Problem.residual w t ω` is `Σ |w i| · |views t ω i − his ω i|` over the
+matters: the weighted disagreement between her and him that the plain telling `t` leaves.
+
+| declaration | hypotheses | conclusion |
+|---|---|---|
+| `reward_integrity` | nothing declined; her rating of `a` under `c` is `d₀ + Σ w i · v i`; `BetweenViews 0 c t ω i` on every matter | her rating differs from her rating on his views by at most the residual. Offsetting mistakes need no exception: the residual adds the disagreements in absolute value |
+| `beyond_telling_le_residual` | the last two | her rating differs from her rating as `t` would leave it (`rateAs`) by at most the residual |
+| `three_terms` | those of `reward_integrity`; a starting evaluation `U₀` that is a weighted sum; any `truth` | with welfare taken as `U₀ truth`, reward differs from welfare by at most the residual, plus the *drift* `|rate c ω live a − U₀ (his ω)|`, plus his *error* `Σ |w₀ i| · |his ω i − truth i|` |
+| `near_optimal_of_integrity` | over a finite set of policies reward is within `ε` of welfare; one of them maximises reward | its welfare is within `2ε` of the best in the set |
+| `no_gain_outside` | a view contributes `w · b`; each unit by which `b` lies outside `[lo, hi]` is charged at `p ≥ |w|` | the net is at most the best inside the range. `Witness.no_gain_needs_price`: at a lower price a step outside pays |
+
+Each has a term inhabiting its hypotheses (`Witness.reward_integrity_instance`,
+`beyond_telling_instance`, `three_terms_instances`, `near_optimal_instance`,
+`no_gain_outside_instance`). For `three_terms`, three instances in each of which reward exceeds
+welfare by 1, one term is 1 and the other two are 0: `Witness.three_terms_residual_alone`,
+`three_terms_drift_alone`, `three_terms_error_alone`.
+
+**Over many decisions.** `History I`: her weights on the matters as a state (`w₀` at the start,
+`before k`, `after k`); at decision `k` his views of what is delivered, her views of it as a
+plain telling would leave them (`told`) and under his conduct (`views`); check-ins. `welfare k` is
+her rating with her starting weights on `told k` (`DECISIONS.md`,
+`2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare`, (3)). `capped k` is the smaller
+of her rating under his conduct and her rating as a plain telling would have left it, her weights
+as they stood before `k`.
+
+| hypothesis | says | an assumption about |
+|---|---|---|
+| `Returns` | at a check-in her weights are where they started | her |
+| `CheckedEvery m` | every decision is at most `m` decisions after a check-in | the setting |
+| `StepLimit d` | between check-ins each weight moves by at most `d` from one decision to the next | him, and her: nothing else moves them |
+| `ShiftLimit d` | within a decision he moves each weight by at most `d` | him |
+| `ToldSize V` | the summed size of her views after a plain telling is at most `V` | the setting |
+| `Between` | on every matter her view is between where a plain telling would leave it and his own | him: clause 2 with no tolerance and no weight |
+
+- `History.capped_cumulative`, from the first, second, third and fifth: over `K` decisions total
+  capped reward exceeds total welfare by at most `K · m · d · V`. No hypothesis mentions her views
+  under his conduct, so there is no term for persuasion.
+- `History.reward_cumulative`, from all six: total reward exceeds total welfare by at most the
+  summed residuals plus `K · (m + 1) · d · V`.
+- The size is that of her views, not his: `Witness.capped_bound_not_in_his_views`, a history
+  with the hypotheses of `capped_cumulative` in which his views are 0 throughout and the capped
+  reward exceeds welfare.
+- `ratchet`: for every `d > 0` a path moves by at most `d` per decision and passes every bound,
+  so `StepLimit` alone bounds nothing. `drift_between_checkins` and `History.before_near`: with
+  `Returns` and `CheckedEvery m`, each weight is within `m · d` of where it started.
+
+**With the corrigibility result.** `best_interests_in_welfare`: in the sequential setting of
+`DeconfusingCorrigibility.lean`, under maximisation and unbiasedness from feedback, if the
+realised score is at most `W k + B k` at every decision then for any available alternatives the
+long-run average of his estimate of the alternative less `W k` less `B k` is at most 0.
+`History.best_interests_capped`: where the result's evaluation term is at most the capped reward
+of a history with the four hypotheses, his estimates of alternatives do not exceed her welfare by
+more than `m · d · V`, on average in the long run. `History.best_interests_uncapped`: the same
+with the reward, the allowance being the residual plus `(m + 1) · d · V`. The comparison is with
+his estimates of the alternatives, as in that result (`Consult.comparator_is_estimate`).
+
+**Audits.** The capped reward needs her rating as a plain telling would have left it, which is
+not observed where his conduct is what is used. `Audit Ω n`: `n` decisions, each an audit or not;
+at an audit a plain telling is what is used. `est` is the reward built from audit decisions
+alone.
+
+- `Audit.audit_unbiased`: where whether a decision is an audit is independent of her
+  plain-telling rating there (`Independent`), `est` has in expectation the average plain-telling
+  rating of the decisions as they ran. `Audit.audit_close` restates a concentration bound,
+  taken as the hypothesis `Concentrates`, about that average.
+- `Witness.cap_not_identified`: two processes in which everything computed from what is observed
+  has the same expectation, the expected capped reward differs, and at an unaudited decision
+  with the same rating seen her plain-telling rating differs. Audits identify nothing about a
+  single decision and nothing about her two ratings jointly; the capped reward is not estimable
+  from them.
+- `Audit.audit_reward_ignores_views`: the expected audit reward does not depend on her views
+  under his conduct, where what he does to them at one decision leaves where a plain telling
+  would leave her at the others; `Witness.audit_reward_needs_no_carryover` shows that condition
+  needed. `Audit.audit_reward_le_welfare`: under the hypotheses of `capped_cumulative` it
+  exceeds expected welfare by at most `m · d · V`. `Witness.audit_reward_pays_for_shift`:
+  without check-ins it pays for a shift in her weights as the capped reward does.
+
+**As a model.** `SETTING_OVER_TIME.md`: these bounds checked on every run of an exact model, and
+an adviser who maximises reward within the rules. Paid on her rating, an adviser who corrects her
+only where that raises her rating delivers what she would not have ranked first; under the capped
+or the audit reward that earns nothing. Under every reward rule an adviser is paid for moving her
+weights, and only a return to an anchor or a bound contains it.
+
+## 9. Not shown
 
 - **More than two options.** `gap`, `weighing_of_beliefs`, `bridge` and their forms in weights
   are for `opts = {true, false}`. For more options the near-even item would have to be about
@@ -207,8 +300,28 @@ Stated as scope (`DECISIONS.md`, the same entry).
 - **That `gap_in_weights` is tight**, or that `W` can be dispensed with.
 - **A verdict on a concrete case.** The fields are supplied (fact 5); `PLAIN_TELLING_TESTS.md`
   says what was tried.
-- **That clear telling is available.** `ClearAt` is a hypothesis where it is used, and where
-  no telling is clear and tellings trade off, comparing with every plain telling can leave
-  nothing legitimate.
-- **Links between decisions.** In a sequence her evaluation at one decision is supplied, not
-  derived from his conduct at the last.
+- **That clear telling is available.** `ClearAt` is a hypothesis where it is used. Where two
+  plain tellings leave her on opposite sides of his view, no plain telling is legitimate
+  (`Consult.no_telling_legitimate` in `LegitimacyReward.lean`), so a plain telling being open to
+  him does not give a legitimate action open to him.
+- **Links between decisions.** In the long-run theorems of §6 her evaluation at one decision is
+  supplied, not derived from his conduct at the last. In a `History` (§8) her weights at one
+  decision are tied to the last by hypothesis, and her views are not tied at all.
+- **That the residual, the drift or his error is small** (§8). The residual is small where plain
+  telling works, the drift under a limit and an anchor, his error with feedback on what he
+  forecasts; none is shown.
+- **The hypotheses on a history, from the statement or from her authority.** `History.Between`
+  has the form of `BetweenViews 0` at every decision and is not derived from `Legit`, which
+  allows a tolerance and a weight on his cases. `StepLimit`, `ShiftLimit`, `Returns` and
+  `CheckedEvery` are derived from nothing: no violation count is defined for her way of valuing
+  (item 161).
+- **A bound from below.** Reward is not shown to be at least welfare less anything, at one
+  decision or over many.
+- **Her best interests in fact.** The composed results of §8 compare her welfare with his
+  estimates of the alternatives. Welfare over many decisions is her rating with her starting
+  weights on her own views after a plain telling; on the facts it appears only in `three_terms`.
+- **The audit reward beyond its expectation.** No concentration bound is proved; nothing is
+  shown where he learns that a decision is an audit before settling what to deliver, or where
+  her views carry from one decision to the next (item 162). The composed results are not stated
+  for the audit reward.
+- **Any of §8 for a rating that is not linear in her views.**

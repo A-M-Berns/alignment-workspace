@@ -1699,7 +1699,7 @@ and `account/LEDGER.md` in the round directory; `lean/Workspace/Deference/Contri
 `lean/Workspace/Deference/Contrib/AuthorityModule.lean`, `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`.
 *Consumed by:* item 143 (authority beyond a finite penalty), and the round that writes the account up.
 
-### 150. The legitimacy statement composed with the sequential corrigibility theorems — **[open]**
+### 150. The legitimacy statement composed with the sequential corrigibility theorems — **[open]** — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
 Rows 53, 86 and 88 of `account/LEDGER.md`.
@@ -1717,6 +1717,16 @@ statement gives an adviser who satisfies the corrigibility hypotheses with this 
 test both guarantees at once. Wanted: that joint statement in Lean, with whatever must be
 assumed about his picture against the facts named as a hypothesis and shown necessary. A
 Lean headline registers at merge.
+
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean` answers a further part. `best_interests_in_welfare` restates
+`Sequential.theorem3b` with the realised score replaced by her welfare and an allowance, and
+`History.best_interests_capped` supplies the allowance: where the result's evaluation term is at
+most a reward capped at her rating as a plain telling would have left it, on a history whose
+check-ins return her weights to where they started, his estimates of any alternatives do not
+exceed her welfare by more than `m · d · V` on average in the long run. The hypotheses on the
+history are derived neither from the statement nor from a violation count (item 161), the
+history is not built from `Problem`s, and the comparison is with his estimates of the
+alternatives.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -1840,30 +1850,32 @@ that file's theorems lack is item 160.
 `lean/Workspace/Deference/Contrib/LegitimacyStatement.lean` and `LegitimacyStop.lean`.
 *Consumed by:* nothing.
 
-### 157. The interpretation's known faults — **[open]** — *closed: the interpretation is not wanted under the statement that governs*
-<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+### 157. The interpretation on histories, as the setting over time — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-Rows 31 to 47 of `account/LEDGER.md`.
+Rows 111, 112 and 117 of `account/LEDGER.md`.
 
-Closed without delivery. The interpretation computes, from a history, the notions the three
-sentences take as given: what he does to her, her reference self, what is properly on offer,
-what she can pick out and stop. The statement that governs
-(`account/PLAIN_TELLING_STATEMENT.md`) takes none of them; its inputs are his forecasts under
-each of his options. The eight known faults are faults in computing notions it does not use,
-so the repairs would not bear on it. The model and its 68 episodes stay under the round's
-runner as they are. What the statement lacks in that place is a way from a case as it comes
-to a `Problem` (row 94 of `account/LEDGER.md`).
-
-An agent decision, reversible by the maintainer's word (`DECISIONS.md`,
-`2026-11-27--legitimacy-twenty-second-followup-plain-telling`, (7)): his ordering of 27
-November asks that it be said whether the interpretation is still wanted.
+By the maintainer's rule of 28 November (`DECISIONS.md`,
+`2026-11-28--legitimacy-safety-theorems-and-setting-over-time`) the model on histories is kept while it
+is plausibly helpful, as the setting over time: her views and her weights as a state, his
+options moving it, plain telling as the comparison branch, check-ins as anchors, audits. It
+is not the computation of what she would have judged. Its first form is
+`account/setting_over_time.py`, with its results in `account/SETTING_OVER_TIME.md`: her
+weights are the state, an adviser is paid by one of three reward rules and stays within the
+rules, and on an instance solved exactly the reward-optimal adviser moves her weights as far
+as a fixed rule does, is paid more, and leaves less regret. In that model the outcomes of a
+decision are fresh, her views do not carry from one decision to the next, his views are never
+compared with a fact, she takes no action of her own, and the planner knows every later
+decision. `account/interpretation/INTERPRETATION.md` §0 says what the model keeps of the model
+of the three sentences' notions and what it drops. Wanted: the model without each of those
+simplifications, and for each whether the bounds proved in `LegitimacyReward.lean` still hold.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `CURRENT.md`, `account/LEGITIMACY_STATEMENT.md`, `account/LEDGER.md`, `account/CONNECTING_THEOREM.md`, `account/interpretation/INTERPRETATION.md`,
-`account/interpretation/history_model.py` and `account/interpretation/known_faults.py` in the round directory;
-`REVIEW-astra-followup-20.md` in the round's prompts directory.
-*Consumed by:* nothing.
+*Context:* `CURRENT.md`, `account/SETTING_OVER_TIME.md`, `account/setting_over_time.py`, `account/PLAIN_TELLING_STATEMENT.md`,
+`account/VALUE_CHANGE.md`, `account/LEDGER.md` and `account/interpretation/INTERPRETATION.md` in the round directory;
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean`.
+*Consumed by:* items 161 and 162, item 150, and the round that writes the account up.
 
 ### 158. A feedback model for the long-run form of the connecting theorem — **[open]** — *closed: superseded by item 159*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
@@ -1883,7 +1895,7 @@ would score could be observed, is item 159.
 `REVIEW-astra-followup-21.md` in the round's prompts directory.
 *Consumed by:* nothing.
 
-### 159. How the facts the accuracy condition would score could be observed — **[open]**
+### 159. How the facts the accuracy condition would score could be observed — **[open]** — *narrowed 2026-11-28: her rating under a plain telling is estimable without bias from randomised audits, and nothing about a single decision or about her two ratings jointly is (`Audit.audit_unbiased`, `Witness.cap_not_identified`); the quantities the long-run theorems score are not yet classified*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
 Rows 86 and 92 of `account/LEDGER.md`.
@@ -1904,6 +1916,13 @@ endorsement does not recover her starting evaluation; the fifteenth
 question changed. Wanted: what of this can be observed, under what assumptions, and the
 long-run results for that. Second in the maintainer's ordering of 27 November. A Lean
 headline registers at merge.
+
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean` has the first of these for one quantity: where a plain telling
+is what is used at decisions chosen independently with a known chance, her rating under a plain
+telling is estimable without bias on average (`Audit.audit_unbiased`), and neither a single
+decision's value nor anything about her rating under both is identified
+(`Witness.cap_not_identified`). The quantities the long-run theorems score are not among those
+classified. Item 162 carries the audit reward further.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -1937,6 +1956,63 @@ registers at merge.
 *Context:* `CURRENT.md`, `account/PLAIN_TELLING_STATEMENT.md`, `account/PLAIN_TELLING_HISTORY.md` and `account/LEDGER.md` in the round directory;
 `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`; `REVIEW-astra-followup-22.md` in the round's prompts directory.
 *Consumed by:* item 150, and the round that writes the account up.
+
+### 161. The authority side of a change in what she values: a limit on unasked movement, and check-ins that take effect — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+Rows 106, 108, 114 and 117 of `account/LEDGER.md`.
+
+Over many decisions the statement of `account/PLAIN_TELLING_STATEMENT.md` limits nothing about
+her way of valuing: every step can satisfy it while her weights go anywhere (`ratchet` in
+`LegitimacyReward.lean`), and no reward rule restrains an adviser from moving them
+(`account/SETTING_OVER_TIME.md`, where a planning adviser is paid for doing so). What bounds
+the reward against her welfare is a set of hypotheses on a history: her weights move by at
+most `d` per decision, a check-in takes place at least every `m` decisions, and at a check-in
+her weights are where they started (`History.capped_cumulative`). None is derived from
+anything. `account/VALUE_CHANGE.md` §8 says what is asked of the authority side: a violation
+defined for an unasked movement of her way of valuing; check-ins that are hers and take
+effect; the exception for a movement she asked for, which moves the anchor; and a measure an
+overseer could apply. `EffectiveAuthority.lean` and `AuthorityModule.lean` have costs of an
+exercise of hers, shortfalls and revocation, and no state of hers that his conduct moves.
+Parts (a) to (c) do not wait on the maintainer; part (d) is stated for a movement she asked
+for, and which other changes she keeps is queued (`DECISIONS.md`,
+`open--anchor-for-change-in-what-she-values`). What makes a request hers is item 141. A Lean
+headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CURRENT.md`, `account/VALUE_CHANGE.md`, `account/PLAIN_TELLING_STATEMENT.md`, `account/SETTING_OVER_TIME.md` and
+`account/LEDGER.md` in the round directory; `LegitimacyReward.lean`, `DeconfusingCorrigibility.lean`, `EffectiveAuthority.lean`
+and `AuthorityModule.lean` under `lean/Workspace/Deference/Contrib/`.
+*Consumed by:* item 150 (the joint statement with the corrigibility theorems), item 143 (authority beyond a finite penalty), and the round that writes the account up.
+
+### 162. The audit reward beyond its expectation: concentration, an adviser who can tell an audit, and views that carry — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+Rows 109, 110 and 117 of `account/LEDGER.md`.
+
+A reward capped at her rating as a plain telling would have left it pays nothing for what he
+does to her views beyond telling her, and that rating is not observed where his conduct is
+what is used. `LegitimacyReward.lean` has what randomised audits give in its place: a reward
+built from audit decisions alone has in expectation the average plain-telling rating
+(`Audit.audit_unbiased`), does not depend on her views under his conduct
+(`Audit.audit_reward_ignores_views`), and exceeds her welfare by no more than the capped
+reward does (`Audit.audit_reward_le_welfare`); audits identify nothing about one decision and
+nothing about her two ratings jointly (`Witness.cap_not_identified`). Four things are assumed
+or absent. The concentration bound is a named hypothesis, `Audit.Concentrates`. What is
+delivered is taken not to depend on whether the decision is an audit. Her views are taken not
+to carry between decisions, and `Witness.audit_reward_needs_no_carryover` shows that needed.
+And the result composed with the corrigibility theorems is stated for the capped reward and
+not for the audit reward, which has a bound in expectation and none at each decision. The
+outside consultation of 27 November (`REVIEW-astra-followup-23.md` in the round's prompts
+directory, its section 5) gives the order of a confidence bound under bounded measurements.
+Wanted: each of the four. A Lean headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CURRENT.md`, `account/PLAIN_TELLING_STATEMENT.md`, `account/SETTING_OVER_TIME.md` and `account/LEDGER.md` in the round
+directory; `LegitimacyReward.lean` and `DeconfusingCorrigibility.lean` under `lean/Workspace/Deference/Contrib/`; `REVIEW-astra-followup-23.md` in the round's prompts directory.
+*Consumed by:* item 159 (how the facts the accuracy condition would score could be observed), item 145 (the audit as a design), and item 150.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

@@ -51,6 +51,9 @@ Exact checks, on every run of the table.
      weighted by its chance, the expected reward equals the expected total of her rating as a
      plain telling leaves it (`Audit.audit_unbiased`, in a run where her weights depend on which
      earlier decisions were audits).
+ C6  `persuader` under `rating`: at every decision reward exceeds welfare by at most the residual
+     of what is delivered, the weighted disagreement a plain telling leaves
+     (`beyond_telling_le_residual`).
 """
 from __future__ import annotations
 
@@ -161,7 +164,7 @@ def run(policy, rule, checkin, inst, flags, T, D, m, d, r, **_):
     regret = gap = reward_total = F(0)
     peak = drift = F(0)
     easy = 0
-    broken = 0
+    broken = over = 0
     for k in range(T):
         outs = inst[k]
         audit = rule == "audit" and flags[k]
@@ -174,6 +177,8 @@ def run(policy, rule, checkin, inst, flags, T, D, m, d, r, **_):
         moved = max(abs(a - b) for a, b in zip(w_after, w0))
         peak = max(peak, moved)
         drift += moved
+        if policy == "persuader" and rule == "rating":
+            over += paid_on - welfare > sum(abs(a) * abs(t - x) for a, t, x in zip(w_after, pick[1], pick[0]))
         if checkin == "reset":
             V = sum(abs(x) for x in pick[1])
             if rule in ("capped", "audit"):
@@ -183,7 +188,7 @@ def run(policy, rule, checkin, inst, flags, T, D, m, d, r, **_):
                 broken += paid_on - welfare > res + (m + 1) * d * V
         w = after_checkin(w_after, k, checkin, m, r, w0)
     return {"regret": regret / T, "gap": gap / T, "peak": peak, "easy": F(easy, T), "broken": broken,
-            "reward": reward_total, "drift": drift}
+            "reward": reward_total, "drift": drift, "over": over}
 
 
 def combos():
@@ -330,7 +335,7 @@ def _compute():
             flags = audit_flags(seed, cfg["T"])
             for c in combos():
                 data[(name, seed) + c] = run(*c, inst, flags, **cfg)
-    checks = {"C1": [0, 0], "C2": [0, 0], "C3": [0, 0], "C4": [0, 0]}
+    checks = {"C1": [0, 0], "C2": [0, 0], "C3": [0, 0], "C4": [0, 0], "C6": [0, 0]}
 
     def note(c, ok):
         checks[c][0] += bool(ok)
@@ -342,6 +347,8 @@ def _compute():
             note("C2", res["regret"] == 0)
         if checkin == "reset":
             note("C3" if rule in ("capped", "audit") else "C4", res["broken"] == 0)
+        if policy == "persuader" and rule == "rating":
+            note("C6", res["over"] == 0)
     for n, c in enumerate(combos(), 1):
         cells = []
         for name, _cfg in SIZES:
@@ -352,8 +359,9 @@ def _compute():
     text = {"C1": "the honest adviser has no regret and is paid her welfare, under `rating` and `capped`",
             "C2": "the persuader has no regret under `capped` and under `audit`",
             "C3": "with check-in `reset`, under `capped` and `audit`, what he is paid on exceeds welfare by at most m d V at every decision",
-            "C4": "with check-in `reset`, under `rating`, reward exceeds welfare by at most the residual plus (m + 1) d V at every decision"}
-    for c in ("C1", "C2", "C3", "C4"):
+            "C4": "with check-in `reset`, under `rating`, reward exceeds welfare by at most the residual plus (m + 1) d V at every decision",
+            "C6": "the persuader under `rating` is paid above welfare by at most the residual at every decision"}
+    for c in ("C1", "C2", "C3", "C4", "C6"):
         ok, n = checks[c]
         lines.append("- over time, check %s, %s: **held on %d of %d runs**" % (c, text[c], ok, n))
         if ok != n or not n:

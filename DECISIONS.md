@@ -564,7 +564,8 @@ commit.
   <!-- decision: open--maintainer-check-of-twenty-codings; touches: node:legitimacy, item:148; status: open -->
 
 - **Are the results of `LegitimacyPlainTelling.lean` to be registered before the line is written up? (2026-11-27).**
-  The theorems of `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean` are
+  The theorems of `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`, and those of
+  `lean/Workspace/Deference/Contrib/LegitimacyReward.lean` beside it since 28 November, are
   kernel-checked and unregistered, and the patch that prepared the three-sentence
   statement's results is withdrawn (`2026-11-27--legitimacy-twenty-second-followup-plain-telling`,
   (10)). A patch for this file would register the gap between the statement and the outcome
@@ -577,6 +578,37 @@ commit.
   *Turns on:* whether the statement is to be cited as it stands before it is written up:
   where the program is going and what a paper needs.
   <!-- decision: open--register-plain-telling-results; touches: node:legitimacy; status: open -->
+
+- **Is use of a mistake that plain telling would also leave to fail? (2026-11-28).**
+  By rule 3 of `2026-11-27--legitimacy-statement-against-plain-telling` the definition may be
+  wider than non-manipulation provided it includes it. It does not in one respect: conduct
+  that makes use of a mistake of hers which every plain telling would also leave, with nothing
+  hidden, satisfies the statement of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md` (its sixth structural fact;
+  `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md`, row 95). In the model of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/SETTING_OVER_TIME.md` that conduct is the adviser who
+  corrects her only where correcting raises her rating: paid on her rating he delivers what she
+  would not have ranked first after a plain telling (row F04), what he gains is at most the
+  weighted disagreement plain telling leaves (`beyond_telling_le_residual` in
+  `lean/Workspace/Deference/Contrib/LegitimacyReward.lean`), and under a reward capped at her
+  plain-telling rating or built from audits he gains nothing. Decision required: *the proviso
+  of rule 3 is read as about mistakes that plain telling would not leave, and the reward rule
+  is what answers the rest*, or *a clause is added against conduct chosen for a mistake he
+  knows plain telling would leave*, which needs his aim to enter the definition.
+  *Turns on:* whether such use is manipulation in the sense the line means to exclude, and
+  whether an aim of his may enter the definition: which of the maintainer's own rules gives way.
+  <!-- decision: open--use-of-a-mistake-plain-telling-would-leave; touches: node:legitimacy; status: open -->
+
+- **Which anchor is a change in what she values held to? (2026-11-28).**
+  Over many decisions the statement limits nothing about her way of valuing, and no reward rule
+  restrains an adviser from moving it; an anchor does (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/VALUE_CHANGE.md` §8). Two candidates: *a
+  return to her last check-in*, which is in Lean for a return to where she started and undoes
+  changes she would welcome unless some are kept, with no criterion yet for a kept change that
+  is not her endorsement at the time; *a bound on distance from where she started*, which
+  needs a distance between ways of valuing and leaves a standing displacement inside the
+  bound. Item 161 can state the first for a return to where she started without an answer.
+  Decision required: which, and for either, which changes she keeps.
+  *Turns on:* what of her later selves is hers: a judgement the round does not have, and where
+  the program's authority component is going.
+  <!-- decision: open--anchor-for-change-in-what-she-values; touches: node:legitimacy, item:161; status: open -->
 
 ## Settled
 
@@ -8715,3 +8747,72 @@ modules `plain_telling_tests` and `plain_telling_adv`; the data files of runs 18
 of `adv/`; the anchors `open--maintainer-check-of-twenty-codings` and
 `open--register-plain-telling-results`; item numbers 159 and 160; the verdict kind
 `follow-up-22`.
+
+### 2026-11-28 — on legitimacy: safety theorems are the present aim, and the model on histories is kept as the setting over time
+<!-- decision: 2026-11-28--legitimacy-safety-theorems-and-setting-over-time; touches: node:legitimacy, item:150, item:157 -->
+
+**Maintainer's rulings** (Anson Berns, 27 and 28 November 2026; taken in conversation and
+given in `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-23.md` §1 of the legitimacy definition prosecution round,
+which the twenty-third follow-up records; each is stated as a rule and none is quoted).
+
+1. Safety theorems with real content, connecting the statement of legitimacy to the
+   corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`), are
+   the present aim of the line.
+2. The model on histories is kept while it is plausibly helpful.
+3. Its present role is the setting over time: her views and her weights as a state, his
+   options moving it, plain telling as the comparison branch, check-ins as anchors, audits. It
+   is not the computation of what she would have judged.
+4. Item 157 is restored in that form. This re-rules (7) of
+   `2026-11-27--legitimacy-twenty-second-followup-plain-telling`.
+
+### 2026-11-28 — the work of 27 and 28 November on the legitimacy line is recorded as a twenty-third follow-up: reward and welfare in Lean, the cumulative statement on a history, what audits identify, the setting over time as a checked model, and a position on change in what she values
+<!-- decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare; touches: node:legitimacy, item:150, item:157, item:159, item:161, item:162 -->
+
+**Agent-decided, reversible** (the twenty-third follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-23.md`; (1) and (3) are the dispatch's, adopted).
+(1) *The record.* The work enters as a twenty-third follow-up on pull request #149; rejected:
+a new round. (2) *A file of its own.* The results are
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean`, importing
+`LegitimacyPlainTelling.lean`, whose text is unchanged; `Problem.residual` is declared from the
+new file in the namespace of `Problem`, so that the statements read as written; rejected:
+adding to the governing file. (3) *Welfare over many decisions* is her rating with her
+starting weights on her own views after a plain telling, so that a disagreement she keeps
+after being told counts as her judgement; rejected: her rating on his views, on which that
+disagreement is a leak, and her rating on the facts, which `three_terms` keeps for one
+decision. Not queued: the choice follows the statement's second structural fact, that a
+mistake every plain telling would leave is not his, and re-ruling reverses it. (4) *The
+cumulative statement.* As the dispatch words it the bound is in the size of his views and is
+false (`Witness.capped_bound_not_in_his_views`); the statement on record has the size of her
+views after a plain telling. Its per-decision limit holds between check-ins only, since a
+return is itself a move beyond the limit; rejected: `drift_between_checkins` as the lemma,
+which assumes the limit at every decision. The hypotheses are named as assumptions about her,
+about him and about the setting on the statement page. (5) *Audits.* The one equation used of
+independence is the hypothesis `Independent`; that what is delivered does not depend on
+whether a decision is an audit is a hypothesis; a concentration bound is the named
+hypothesis `Concentrates` and none is proved. The answer on selective persuasion is a theorem
+where views do not carry between decisions, with the instance showing that needed. (6) *The
+model.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/setting_over_time.py`: two sizes of 300 and 120 decisions, four seeds each, an audited fraction of
+1/5; a planner on 8 decisions and 2 dimensions with shifts on a three-point grid, knowing
+later decisions; instances from a generator written out in the file; rejected: the 600
+decisions and one seed of the exploration code, and the standard library's generator, whose
+stream is not fixed across interpreters by anything in this repository. (7) *The
+interpretation.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/interpretation/INTERPRETATION.md` gains §0 and a status note; the model of the three sentences'
+notions and its code are unchanged. (8) *Items.* 157 is restored as the setting over time
+(the maintainer's rule 4). 150 is narrowed by `History.best_interests_capped`, and 159 by the
+audit results. Filed under the dispatch's scope: 161, the authority side of change in what
+she values; 162, the audit reward beyond its expectation. (9) *The queue.* Added: whether use
+of a mistake that plain telling would also leave is to fail, which the twenty-second
+follow-up recorded as a tension and did not queue; and which anchor a change in what she
+values is held to. The entry on registration now names both Lean files. (10) *The reviews.*
+The sixteenth outside review and the consultation of 27 November enter verbatim as
+`prompts/2026-11-10-legitimacy-definition-prosecution/REVIEW-astra-followup-23.md`; four of the consultation's claims about the corrigibility result and one about
+the statement are instances in the new Lean file, under `Consult`. (11) *Names,
+provisional:* `LegitimacyReward` and its declarations, among them `Problem.residual`,
+`History`, `Audit`, the namespaces `Witness` and `Consult`; *the residual*, *the drift*, *his
+error*, *the capped reward*, *an audit*, *the audit reward*, *an anchor*, *the setting over
+time*; the document `SETTING_OVER_TIME.md` and the module `setting_over_time`; the advisers
+`honest`, `persuader`, `shifter`, `all` and *the planner*; the reward rules `rating`,
+`capped`, `audit`; the check-ins `none`, `endorse`, `reset`, `bounded`; the anchors
+`open--use-of-a-mistake-plain-telling-would-leave` and
+`open--anchor-for-change-in-what-she-values`; item numbers 161 and 162; the verdict kind
+`follow-up-23`.

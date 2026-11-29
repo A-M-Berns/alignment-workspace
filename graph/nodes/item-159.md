@@ -9,7 +9,7 @@ title: "How the facts the accuracy condition would score could be observed"
 section: "Normativity line — legitimacy"
 maintainer_order: 171
 difficulty: "open"
-heading_notes: ""
+heading_notes: " — *narrowed 2026-11-28: her rating under a plain telling is estimable without bias from randomised audits, and nothing about a single decision or about her two ratings jointly is (`Audit.audit_unbiased`, `Witness.cap_not_identified`); the quantities the long-run theorems score are not yet classified*"
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
@@ -18,6 +18,7 @@ acceptance: "The `lean` job green for any Lean: the file builds, every theorem i
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution}
   - {kind: decision, ref: 2026-11-27--legitimacy-twenty-second-followup-plain-telling}
+  - {kind: decision, ref: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare}
 context: ["projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md", "lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean", "lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean", "prompts/2026-11-10-legitimacy-definition-prosecution/REVIEW-astra-followup-22.md", "prompts/2026-11-10-legitimacy-definition-prosecution/REVIEW-astra-followup-21.md"]
 author: "@claude-fable-5-2"
 size: M
@@ -52,6 +53,13 @@ endorsement does not recover her starting evaluation; the fifteenth
 question changed. Wanted: what of this can be observed, under what assumptions, and the
 long-run results for that. Second in the maintainer's ordering of 27 November. A Lean
 headline registers at merge.
+
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean` has the first of these for one quantity: where a plain telling
+is what is used at decisions chosen independently with a known chance, her rating under a plain
+telling is estimable without bias on average (`Audit.audit_unbiased`), and neither a single
+decision's value nor anything about her rating under both is identified
+(`Witness.cap_not_identified`). The quantities the long-run theorems score are not among those
+classified. Item 162 carries the audit reward further.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

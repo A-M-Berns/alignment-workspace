@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "b08cd234f6891174d7994aae",
-  "index.json": "b2fb37819de1e87b7a21ca1c"
+  "derived.json": "46cfbadd53ba429bf0df3495",
+  "index.json": "6739dad23af25051841937a5"
  },
- "generated_hash": "d6d06201fcd5a11455ec28f0",
+ "generated_hash": "c5d7386a19d4d9e5841c1b2e",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -9583,6 +9583,11 @@
     "date": "2026-11-26",
     "normalized": "item 157 the interpretations known faults is delivered in the shape its entry states test supported account interpretation of the prosecution round with her response to what she observes represented apart from other effects of the act that delivers it fault a his act compared with her mind as it would have been through the same actual events in place of a whole course rerun and what she chooses compared in place of regret against each courses menu d e unpressed uptake computed b what she can tell taken from all she has observed f stopping indexed by the thing stopped g h the probes of her future responses exhaustive for a stated domain c and for each of the five things the fourteenth outside review found undetermined a definition or a stated restriction each episode of known_faults py moved to the regression files with the verdict the sentences give then an outside review of the repaired design by a model that can read only its brief verbatim beside the rounds report with a table of its findings",
     "version": 1
+   },
+   {
+    "date": "2026-11-28",
+    "normalized": "item 157 the interpretation on histories as the setting over time is delivered in the shape its entry states test supported account setting_over_time py of the prosecution round extended each extension with its rows in account setting_over_time md recomputed by the runner a facts apart from his views with his error as a third term of reward less welfare and three_terms checked on every run b her views as part of the state so that where a plain telling leaves her at one decision depends on what he did at earlier ones with the capped and the audit reward recomputed and the row in which bringing her to his view at one decision raises what he is paid at a later one c an action of hers at each decision with a disposition that can differ from her rating and an option to stop him so that clause 3 of the statement is computed d a planner that does not know later decisions solved exactly for a stated distribution of outcomes and the planner at three dimensions e her ratings held to a fixed scale with what the planner then does f an adviser who learns that a decision is an audit before settling what to deliver for each whether the bounds of lean workspace deference contrib legitimacyreward lean hold on every run and the smallest run on which one fails",
+    "version": 2
    }
   ],
   "item-158": [
@@ -9610,6 +9615,20 @@
    {
     "date": "2026-11-27",
     "normalized": "item 160 the gap between the statement and the outcome beyond two options and a linear comparison and where his conduct changes how she evaluates is delivered in the shape its entry states lean proved in lean workspace deference contrib legitimacyplaintelling lean or a file beside it a gap and gap_in_weights for a finite set of her options the near even item stated of the options in play with an instance showing that near evenness of all her options is not what is needed b for a comparison that is not linear in her views a form of weighing_of_beliefs under a stated condition or an instance in which her view is between on every matter no two mistakes offset none of the other items holds and the outcome fails c the same with a matter declined d where his conduct changes how she evaluates given views a statement of what the three clauses give about what she does with the change in her evaluation as a term problem evalpart or an instance for each candidate statement that fails e course not_led_astray with the statement in place of the outcome guarantee as hypothesis for a course whose one matter is a number f a term inhabiting the whole hypothesis package of each theorem of the file that is applied to none problem legit_only_telling problem legitw mono problem not_legit_of_hidden not_legit_of_astray not_legit_of_worse outcome_of_views problem chooses_as_informed problem gain_le course not_led_astray_of_legit signal_le_of_nosignal under_of_noshift over_of_noshift long_run_informed and long_run_not_led_astray and a term inhabiting the hypothesis package of each new theorem",
+    "version": 1
+   }
+  ],
+  "item-161": [
+   {
+    "date": "2026-11-28",
+    "normalized": "item 161 the authority side of a change in what she values a limit on unasked movement and check ins that take effect is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacyreward lean a on legitimacyreward history a violation count in which an unasked movement of a weight of hers by more than d at a decision counts and so does a check in that does not take place within m decisions or does not take effect with history steplimit d history shiftlimit d history checkedevery m and history returns proved from a count of zero and what is assumed of her stated as a separate predicate b history capped_cumulative with a term for each violation in place of those hypotheses and its composition with deconfusingcorrigibility sequential theorem3a so that the long run rate of such violations and the long run excess of the capped reward over her welfare are bounded together c the bounded anchor with each weight within r of where she started the capped reward exceeds welfare by at most r v at each decision with an instance in which the displacement stands at r throughout d kept changes a check in at which a movement she asked for moves the anchor a statement of what is then bounded and the instance showing that keeping whatever she endorses at the check in bounds nothing e a term inhabiting the whole hypothesis package of each theorem and for each hypothesis of a an instance in which it alone fails and the bound fails",
+    "version": 1
+   }
+  ],
+  "item-162": [
+   {
+    "date": "2026-11-28",
+    "normalized": "item 162 the audit reward beyond its expectation concentration an adviser who can tell an audit and views that carry is delivered in the shape its entry states lean proved in lean workspace deference contrib legitimacyreward lean or a file beside it a for audits drawn independently with chance q over n decisions and ratings in a stated range audit concentrates \u03b7 \u03b1 proved with \u03b1 an explicit function of n q and \u03b7 in the finite model b history best_interests_capped restated for the audit reward the realised evaluation term of deconfusingcorrigibility sequential being the rating observed at an audit divided by q and nothing otherwise with the scale that sequential v_le_one then requires stated c an audit in which what is delivered depends on whether the decision is an audit the instance in which the audit reward is at its highest and welfare at unaudited decisions is as low as the model allows and a condition under which audit audit_reward_eq_told is recovered d her views as a state that carries between decisions the form of audit audit_reward_ignores_views that survives or a bound on what persuasion at one decision adds to the audit reward at later ones e the expected excess of the audit reward over welfare where nothing is shifted at an audited decision as a function of q f a term inhabiting the whole hypothesis package of each theorem",
     "version": 1
    }
   ],

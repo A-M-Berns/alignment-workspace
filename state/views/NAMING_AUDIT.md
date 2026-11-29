@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1489 names, 825 of them Lean only
+## deference — 1526 names, 848 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -1013,7 +1013,7 @@ change, and the count of those is the size of the free choice remaining.
 | `prob` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.Supplied.prob` |
 | `rateD` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.rateD` |
 | `rateD2` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.rateD2` |
-| `rating` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.Supplied.rating` |
+| `rating` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.Supplied.rating` |
 | `slip` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.slip` |
 | `still` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.still` |
 | `twoOffers` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.twoOffers` |
@@ -1087,6 +1087,43 @@ change, and the count of those is the size of the free choice remaining.
 | `toProblem` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Course.toProblem` |
 | `viewsPart` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.viewsPart` |
 | `wt` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.wt` |
+| `Audit` | structure | unrecorded | wiki, prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit` |
+| `Between` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.Between` |
+| `CheckedEvery` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.CheckedEvery` |
+| `Concentrates` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.Concentrates` |
+| `History` | structure | unrecorded | note, prose | `Workspace.Deference.Contrib.LegitimacyReward.History` |
+| `Independent` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.Independent` |
+| `Returns` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.Returns` |
+| `ShiftLimit` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.ShiftLimit` |
+| `StepLimit` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.StepLimit` |
+| `ToldSize` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.ToldSize` |
+| `U₁` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.U₁` |
+| `W5` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.W5` |
+| `_root_.Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.residual` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward._root_.Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.residual` |
+| `agreed` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.Witness.agreed` |
+| `alternating` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating` |
+| `audited` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.Witness.audited` |
+| `capped` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.capped` |
+| `carried` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.Witness.carried` |
+| `climbing` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.climbing` |
+| `doubled` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.doubled` |
+| `est` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Audit.est` |
+| `ex` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Audit.ex` |
+| `leftover` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.leftover` |
+| `obs` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.obs` |
+| `oneViolation` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Consult.oneViolation` |
+| `opposite` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.opposite` |
+| `partWay` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.partWay` |
+| `pessimist` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Consult.pessimist` |
+| `pr` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Audit.pr` |
+| `rating` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.rating` |
+| `residual` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.LegitimacyReward.History.residual` |
+| `reward` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.reward` |
+| `sameBoth` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.sameBoth` |
+| `toldAvg` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Audit.toldAvg` |
+| `toldRating` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.History.toldRating` |
+| `twoTellings` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Consult.twoTellings` |
+| `welfare` | def | unrecorded | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.welfare` |
 | `CanStop` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyStatement.Episode.CanStop` |
 | `Episode` | structure | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyStatement.Episode` |
 | `Legit` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.LegitimacyStatement.Episode.Legit` |

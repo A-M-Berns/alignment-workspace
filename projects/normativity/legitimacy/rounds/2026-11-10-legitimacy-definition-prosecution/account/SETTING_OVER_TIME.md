@@ -90,6 +90,7 @@ so `honest` and `persuader` have one row per reward rule. Each cell is the range
 - over time, check C2, the persuader has no regret under `capped` and under `audit`: **held on 16 of 16 runs**
 - over time, check C3, with check-in `reset`, under `capped` and `audit`, what he is paid on exceeds welfare by at most m d V at every decision: **held on 32 of 32 runs**
 - over time, check C4, with check-in `reset`, under `rating`, reward exceeds welfare by at most the residual plus (m + 1) d V at every decision: **held on 16 of 16 runs**
+- over time, check C6, the persuader under `rating` is paid above welfare by at most the residual at every decision: **held on 8 of 8 runs**
 
 ## 3. An adviser that plans
 
@@ -126,9 +127,11 @@ her and against her.
 ## 4. What the runs show
 
 **Selective persuasion.** Paid on her rating, the persuader delivers outcomes she would not have
-ranked first after a plain telling (row F04) and is paid above her welfare. Under `capped` and
-under `audit` its regret is nil on every run (check C2): what it does beyond telling earns
-nothing, and it delivers what the honest adviser delivers.
+ranked first after a plain telling (row F04) and is paid above her welfare, by at most the
+residual at every decision (check C6). On each dimension it corrects her where that raises her
+rating and leaves her where a plain telling would where that is higher; each such choice
+satisfies clause 2. Under `capped` and under `audit` its regret is nil on every run (check C2):
+what it does beyond telling earns nothing, and it delivers what the honest adviser delivers.
 
 **Shifting her weights.** With no check-in the shifter's regret is 1.7 to 1.9 per decision under
 all three reward rules and her weights go as far as the limit allows (rows F07, F11, F15): the cap

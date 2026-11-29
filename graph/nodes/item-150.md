@@ -9,7 +9,7 @@ title: "The legitimacy statement composed with the sequential corrigibility theo
 section: "Normativity line — legitimacy"
 maintainer_order: 162
 difficulty: "open"
-heading_notes: ""
+heading_notes: " — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s*"
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
@@ -19,6 +19,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution}
   - {kind: decision, ref: 2026-11-26--legitimacy-statement-at-the-level-of-its-words}
   - {kind: decision, ref: 2026-11-27--legitimacy-twenty-second-followup-plain-telling}
+  - {kind: decision, ref: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare}
 context: ["projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md", "lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean", "lean/Workspace/Deference/Contrib/LegitimacyGate.lean", "lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -50,6 +51,16 @@ statement gives an adviser who satisfies the corrigibility hypotheses with this 
 test both guarantees at once. Wanted: that joint statement in Lean, with whatever must be
 assumed about his picture against the facts named as a hypothesis and shown necessary. A
 Lean headline registers at merge.
+
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean` answers a further part. `best_interests_in_welfare` restates
+`Sequential.theorem3b` with the realised score replaced by her welfare and an allowance, and
+`History.best_interests_capped` supplies the allowance: where the result's evaluation term is at
+most a reward capped at her rating as a plain telling would have left it, on a history whose
+check-ins return her weights to where they started, his estimates of any alternatives do not
+exceed her welfare by more than `m · d · V` on average in the long run. The hypotheses on the
+history are derived neither from the statement nor from a violation count (item 161), the
+history is not built from `Problem`s, and the comparison is with his estimates of the
+alternatives.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
