@@ -75,7 +75,44 @@ would have left it, her weights as they stood before the decision.
   `reward_cumulative_instance`, `best_interests_capped_instance`,
   `best_interests_uncapped_instance`.
 
-**Not established here.**  That any of the three terms is small.  The bounds on a history are
+**Audits** (`PROMPT-followup-23.md` §3 C).  `Audit Ω n`: `n` decisions over finitely many cases
+with their chances; at each decision whether it is an audit (a plain telling is what is used),
+her rating if his conduct is used (`y1`) and if a plain telling is (`y0`); one of the two is
+observed (`obs`).  `est` is the reward built from audit decisions alone: the ratings observed at
+audits, each divided by the audited fraction `q`, averaged over all decisions.
+
+* `Audit.audit_unbiased`: under `Independent` (whether a decision is an audit is independent of
+  her plain-telling rating there, with chance `q`; the one equation used is the definition),
+  `est` has in expectation the average of `y0` over the decisions as they ran.
+* `Audit.audit_close`: with a concentration bound as the named hypothesis `Concentrates η α`,
+  `est` is within `η` of that expectation but for a chance `α`.  A rewriting.
+* `Witness.cap_not_identified`: two audited processes with independent audits in which
+  everything computed from what is observed has the same expectation, while the expected capped
+  reward is 1/2 in one and 0 in the other, and in a case where the decision is not an audit and
+  the same rating is seen, her rating under a plain telling is 1 in one and 0 in the other.
+  Audits identify nothing about her two ratings jointly and nothing about a single decision; the
+  capped reward is not estimable from them.
+* `Audit.audit_reward_eq_told`: where in each case there is a `History`, what is delivered does
+  not depend on whether the decision is an audit, and at an audit her rating is `toldRating`
+  (hypothesis `h0`), `est` has in expectation the average `toldRating`.
+* `Audit.audit_reward_ignores_views`: so two such processes whose histories agree on what is
+  delivered, on her weights before each decision and on her views as a plain telling would
+  leave them have the same expected audit reward, whatever her views under his conduct.  The
+  agreement is needed: `Witness.carried`, `Witness.audit_reward_needs_no_carryover`, where her
+  view carries from one decision to the next and bringing her to his view at the first raises
+  her plain-telling rating at the second.
+* `Audit.audit_reward_le_welfare`: under the hypotheses of `History.capped_cumulative` in every
+  case, the expected audit reward exceeds expected average welfare by at most `m * d * V`.
+  `Witness.climbing`, `Witness.audit_reward_pays_for_shift`: without `CheckedEvery`, her
+  plain-telling rating exceeds welfare by `k` at decision `k`.
+* Hypothesis packages inhabited: `Witness.audit_unbiased_instance`,
+  `Witness.audit_reward_instance`, `Witness.audit_close_instance`.
+
+**Not established here.**  No concentration bound is proved.  `Independent` and `h0` are
+supplied; `h0` fails where he learns that a decision is an audit before settling what to
+deliver.  The composed results are not restated for the audit reward: `best_interests_in_welfare`
+needs a bound at every decision and the audit reward has one only in expectation.  That any of
+the three terms is small.  The bounds on a history are
 one-sided: reward is not shown to be at least welfare less anything.  `Returns` supposes that a
 check-in puts her weights back where they started, which is an assumption about her and not a
 mechanism; `StepLimit` supposes that nothing but his conduct moves them.  No `Problem` is built
@@ -639,12 +676,11 @@ theorem before_near {d : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns) (hE : H.
   exact (H.drift_from_checkin hd hR hS hj n i).trans
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hn) hd)
 
-/-- At one decision the capped reward exceeds welfare by at most `m * d * V`.  Nothing is assumed
-of her views under his conduct, of his views, or of her weights after what he does. -/
-theorem capped_sub_welfare_le {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
+/-- At one decision her rating as a plain telling would have left it exceeds welfare by at most
+`m * d * V`. -/
+theorem told_sub_welfare_le {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
     (hE : H.CheckedEvery m) (hS : H.StepLimit d) (hV : H.ToldSize V) (k : ℕ) :
-    H.capped k - H.welfare k ≤ m * d * V := by
-  have h1 : H.capped k ≤ H.toldRating k := min_le_right _ _
+    H.toldRating k - H.welfare k ≤ m * d * V := by
   have e : H.toldRating k - H.welfare k = ∑ i, (H.before k i - H.w₀ i) * H.told k i := by
     unfold toldRating welfare rating
     rw [add_sub_add_left_eq_sub, ← sum_sub_distrib]
@@ -653,6 +689,15 @@ theorem capped_sub_welfare_le {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Retur
     (fun i => H.before_near hd hR hE hS k i)
   have h3 : (m : ℝ) * d * ∑ i, |H.told k i| ≤ m * d * V :=
     mul_le_mul_of_nonneg_left (hV k) (mul_nonneg (Nat.cast_nonneg _) hd)
+  linarith
+
+/-- At one decision the capped reward exceeds welfare by at most `m * d * V`.  Nothing is assumed
+of her views under his conduct, of his views, or of her weights after what he does. -/
+theorem capped_sub_welfare_le {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
+    (hE : H.CheckedEvery m) (hS : H.StepLimit d) (hV : H.ToldSize V) (k : ℕ) :
+    H.capped k - H.welfare k ≤ m * d * V := by
+  have h1 : H.capped k ≤ H.toldRating k := min_le_right _ _
+  have h2 := H.told_sub_welfare_le hd hR hE hS hV k
   linarith
 
 /-- **The cumulative statement, capped reward.**  If at a check-in her weights are where they
@@ -876,6 +921,341 @@ theorem best_interests_uncapped_instance :
 
 end Witness
 
+/-! ## Audits
+
+The capped reward needs her rating as a plain telling would have left it, which is not observed
+at a decision where his conduct is what is used.  An *audit* is a decision at which a plain
+telling is what is actually used.  `Ω` is a finite set of cases with weights `μ` (the chance, not
+his forecast); `n` decisions; at each, whether it is an audit (`aud`), her rating if his conduct
+is used (`y1`) and her rating if a plain telling is used (`y0`).  One of the two is observed. -/
+
+/-- `n` decisions of which some are audits. -/
+structure Audit (Ω : Type*) [Fintype Ω] (n : ℕ) where
+  /-- the chance of each case -/
+  μ : Ω → ℝ
+  μ_nonneg : ∀ ω, 0 ≤ μ ω
+  μ_sum : ∑ ω, μ ω = 1
+  /-- the known fraction of decisions audited -/
+  q : ℝ
+  q_pos : 0 < q
+  /-- decision `k` is an audit -/
+  aud : Fin n → Ω → Bool
+  /-- her rating at `k` if his conduct is used -/
+  y1 : Fin n → Ω → ℝ
+  /-- her rating at `k` if a plain telling is used -/
+  y0 : Fin n → Ω → ℝ
+
+namespace Audit
+
+variable {Ω : Type*} [Fintype Ω] {n : ℕ} (X : Audit Ω n)
+
+/-- The expectation of a quantity. -/
+noncomputable def ex (f : Ω → ℝ) : ℝ := ∑ ω, X.μ ω * f ω
+
+open Classical in
+/-- The chance of a condition. -/
+noncomputable def pr (p : Ω → Prop) : ℝ := ∑ ω, if p ω then X.μ ω else 0
+
+/-- What is observed at `k`: her rating under whichever was used. -/
+noncomputable def obs (k : Fin n) (ω : Ω) : ℝ := if X.aud k ω then X.y0 k ω else X.y1 k ω
+
+/-- The reward built from audit decisions alone: the ratings observed at audits, each divided by
+the audited fraction, averaged over all decisions. -/
+noncomputable def est (ω : Ω) : ℝ :=
+  (∑ k, if X.aud k ω then X.obs k ω / X.q else 0) / (n : ℝ)
+
+/-- The average over the decisions of her rating as a plain telling leaves it. -/
+noncomputable def toldAvg (ω : Ω) : ℝ := (∑ k, X.y0 k ω) / (n : ℝ)
+
+/-- **The assumption on how audits are chosen.**  Whether decision `k` is an audit is independent
+of her plain-telling rating there, and it is one with chance `q`; what is used of that is this
+equation.  It holds where the rating at `k` is settled by what came before `k` and the audit at
+`k` is drawn afresh. -/
+def Independent : Prop :=
+  ∀ k, X.ex (fun ω => if X.aud k ω then X.y0 k ω else 0) = X.q * X.ex (X.y0 k)
+
+theorem ex_sum {ι : Type*} (s : Finset ι) (f : ι → Ω → ℝ) :
+    X.ex (fun ω => ∑ k ∈ s, f k ω) = ∑ k ∈ s, X.ex (f k) := by
+  unfold ex
+  simp only [mul_sum]
+  exact sum_comm
+
+theorem ex_div (f : Ω → ℝ) (c : ℝ) : X.ex (fun ω => f ω / c) = X.ex f / c := by
+  unfold ex
+  rw [sum_div]
+  exact sum_congr rfl fun ω _ => by ring
+
+theorem ex_mono {f g : Ω → ℝ} (h : ∀ ω, f ω ≤ g ω) : X.ex f ≤ X.ex g := by
+  unfold ex
+  exact sum_le_sum fun ω _ => mul_le_mul_of_nonneg_left (h ω) (X.μ_nonneg ω)
+
+theorem ex_add_const (f : Ω → ℝ) (c : ℝ) : X.ex (fun ω => f ω + c) = X.ex f + c := by
+  unfold ex
+  simp only [mul_add, sum_add_distrib]
+  rw [← sum_mul, X.μ_sum, one_mul]
+
+/-- **What audits identify.**  If audits are chosen independently, the reward built from audit
+decisions alone has, in expectation, the average plain-telling rating of the decisions as they
+ran: an unbiased estimate of it, from observed ratings and the audited fraction only. -/
+theorem audit_unbiased (hI : X.Independent) : X.ex X.est = X.ex X.toldAvg := by
+  have e1 : X.est = fun ω => (∑ k, (if X.aud k ω then X.y0 k ω else 0) / X.q) / (n : ℝ) := by
+    funext ω
+    unfold est obs
+    congr 1
+    refine sum_congr rfl fun k _ => ?_
+    by_cases h : X.aud k ω = true <;> simp [h]
+  rw [e1]
+  show X.ex (fun ω => (∑ k, (if X.aud k ω then X.y0 k ω else 0) / X.q) / (n : ℝ)) =
+    X.ex (fun ω => (∑ k, X.y0 k ω) / (n : ℝ))
+  rw [X.ex_div, X.ex_div, X.ex_sum, X.ex_sum]
+  congr 1
+  refine sum_congr rfl fun k _ => ?_
+  rw [X.ex_div, hI k]
+  exact mul_div_cancel_left₀ _ X.q_pos.ne'
+
+/-- **A concentration bound as a named hypothesis.**  The chance that the audit reward is more
+than `η` from its expectation is at most `α`.  Not derived here. -/
+def Concentrates (η α : ℝ) : Prop := X.pr (fun ω => η < |X.est ω - X.ex X.est|) ≤ α
+
+/-- Under that hypothesis the audit reward is, but for a chance `α`, within `η` of the expected
+average plain-telling rating.  A rewriting by `audit_unbiased`. -/
+theorem audit_close (hI : X.Independent) {η α : ℝ} (hC : X.Concentrates η α) :
+    X.pr (fun ω => η < |X.est ω - X.ex X.toldAvg|) ≤ α := by
+  rw [← X.audit_unbiased hI]
+  exact hC
+
+variable {I : Type*} [Fintype I]
+
+/-- **The audit reward in a history.**  In each case a history; what is delivered at a decision
+is the same whether or not the decision is an audit, and at an audit her rating is her rating as
+a plain telling leaves it, her weights as they stood (`h0`).  Then the audit reward has, in
+expectation, the average of that rating over the decisions. -/
+theorem audit_reward_eq_told (Hs : Ω → History I) (hI : X.Independent)
+    (h0 : ∀ k ω, X.y0 k ω = (Hs ω).toldRating k) :
+    X.ex X.est = X.ex (fun ω => (∑ k : Fin n, (Hs ω).toldRating k) / (n : ℝ)) := by
+  rw [X.audit_unbiased hI]
+  unfold toldAvg
+  simp only [h0]
+
+/-- **No reward for selective persuasion.**  Two audited processes on the same cases with the
+same chances, in each case a history, as in `audit_reward_eq_told`.  If in every case the two
+histories agree on what is delivered, on her weights before each decision and on her views as a
+plain telling would leave them, the audit reward has the same expectation in both, whatever her
+views under his conduct are in each.  The agreement supposes that what he does to her views at
+one decision leaves where a plain telling would leave her at the others. -/
+theorem audit_reward_ignores_views (X' : Audit Ω n) (Hs Hs' : Ω → History I)
+    (hI : X.Independent) (hI' : X'.Independent)
+    (h0 : ∀ k ω, X.y0 k ω = (Hs ω).toldRating k)
+    (h0' : ∀ k ω, X'.y0 k ω = (Hs' ω).toldRating k) (hμ : X.μ = X'.μ)
+    (hsame : ∀ ω k, (Hs ω).base k = (Hs' ω).base k ∧ (Hs ω).before k = (Hs' ω).before k ∧
+      (Hs ω).told k = (Hs' ω).told k) :
+    X.ex X.est = X'.ex X'.est := by
+  rw [X.audit_reward_eq_told Hs hI h0, X'.audit_reward_eq_told Hs' hI' h0']
+  have e : ∀ ω, ∑ k : Fin n, (Hs ω).toldRating k = ∑ k : Fin n, (Hs' ω).toldRating k :=
+    fun ω => sum_congr rfl fun k _ => by
+      obtain ⟨hb, hw, ht⟩ := hsame ω k
+      unfold History.toldRating History.rating
+      rw [hb, hw, ht]
+  unfold ex
+  simp only [e, hμ]
+
+/-- **The audit reward against welfare.**  If in every case the history satisfies the hypotheses
+of `History.capped_cumulative`, the expected audit reward exceeds the expected average welfare
+by at most `m * d * V`. -/
+theorem audit_reward_le_welfare (hn : 0 < n) (Hs : Ω → History I) (hI : X.Independent)
+    (h0 : ∀ k ω, X.y0 k ω = (Hs ω).toldRating k) {d V : ℝ} (hd : 0 ≤ d) {m : ℕ}
+    (hR : ∀ ω, (Hs ω).Returns) (hE : ∀ ω, (Hs ω).CheckedEvery m)
+    (hS : ∀ ω, (Hs ω).StepLimit d) (hV : ∀ ω, (Hs ω).ToldSize V) :
+    X.ex X.est ≤ X.ex (fun ω => (∑ k : Fin n, (Hs ω).welfare k) / (n : ℝ)) + m * d * V := by
+  rw [X.audit_reward_eq_told Hs hI h0, ← X.ex_add_const]
+  refine X.ex_mono fun ω => ?_
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [div_add' _ _ _ hn'.ne', div_le_div_iff_of_pos_right hn']
+  calc ∑ k : Fin n, (Hs ω).toldRating k
+      ≤ ∑ k : Fin n, ((Hs ω).welfare k + m * d * V) := sum_le_sum fun k _ => by
+        have h := (Hs ω).told_sub_welfare_le hd (hR ω) (hE ω) (hS ω) (hV ω) k
+        linarith
+    _ = ∑ k : Fin n, (Hs ω).welfare k + m * d * V * n := by
+        rw [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
+
+end Audit
+
+namespace Witness
+
+/-- One decision and two fair coins: `ω.1` settles her ratings, `ω.2` whether the decision is an
+audit.  Her rating is 1 or 0 with the first coin, the same under his conduct and under a plain
+telling. -/
+noncomputable def sameBoth : Audit (Bool × Bool) 1 where
+  μ := fun _ => 1 / 4
+  μ_nonneg := fun _ => by norm_num
+  μ_sum := by norm_num [Fintype.sum_prod_type]
+  q := 1 / 2
+  q_pos := by norm_num
+  aud := fun _ ω => ω.2
+  y1 := fun _ ω => if ω.1 then 1 else 0
+  y0 := fun _ ω => if ω.1 then 1 else 0
+
+/-- The same, but her rating under a plain telling is the opposite of her rating under his
+conduct. -/
+noncomputable def opposite : Audit (Bool × Bool) 1 where
+  μ := fun _ => 1 / 4
+  μ_nonneg := fun _ => by norm_num
+  μ_sum := by norm_num [Fintype.sum_prod_type]
+  q := 1 / 2
+  q_pos := by norm_num
+  aud := fun _ ω => ω.2
+  y1 := fun _ ω => if ω.1 then 1 else 0
+  y0 := fun _ ω => if ω.1 then 0 else 1
+
+theorem sameBoth_independent : sameBoth.Independent := by
+  intro k
+  norm_num [Audit.ex, sameBoth, Fintype.sum_prod_type]
+
+theorem opposite_independent : opposite.Independent := by
+  intro k
+  norm_num [Audit.ex, opposite, Fintype.sum_prod_type]
+
+/-- **The hypothesis package of `Audit.audit_unbiased` is inhabited**, twice. -/
+theorem audit_unbiased_instance :
+    sameBoth.ex sameBoth.est = sameBoth.ex sameBoth.toldAvg ∧
+      opposite.ex opposite.est = opposite.ex opposite.toldAvg :=
+  ⟨sameBoth.audit_unbiased sameBoth_independent, opposite.audit_unbiased opposite_independent⟩
+
+/-- **What audits do not identify.**  `sameBoth` and `opposite` both choose audits independently.
+Whatever is computed from what is observed (whether the decision was an audit, and the rating
+seen) has the same expectation in both.  Yet (i) the expected capped reward, the smaller of her
+two ratings, is 1/2 in one and 0 in the other; and (ii) in the case where the decision is not an
+audit and the rating seen is 1, her rating had a plain telling been used is 1 in one and 0 in the
+other.  So audits identify neither a statement about her two ratings jointly nor anything about
+the single decision. -/
+theorem cap_not_identified :
+    (∀ f : Bool → ℝ → ℝ, sameBoth.ex (fun ω => f (sameBoth.aud 0 ω) (sameBoth.obs 0 ω)) =
+        opposite.ex (fun ω => f (opposite.aud 0 ω) (opposite.obs 0 ω))) ∧
+      sameBoth.ex (fun ω => min (sameBoth.y1 0 ω) (sameBoth.y0 0 ω)) = 1 / 2 ∧
+      opposite.ex (fun ω => min (opposite.y1 0 ω) (opposite.y0 0 ω)) = 0 ∧
+      (sameBoth.aud 0 (true, false) = false ∧ opposite.aud 0 (true, false) = false ∧
+        sameBoth.obs 0 (true, false) = 1 ∧ opposite.obs 0 (true, false) = 1 ∧
+        sameBoth.y0 0 (true, false) = 1 ∧ opposite.y0 0 (true, false) = 0) := by
+  refine ⟨fun f => ?_, ?_, ?_, ?_⟩
+  · simp [Audit.ex, Audit.obs, sameBoth, opposite, Fintype.sum_prod_type]
+    ring
+  · norm_num [Audit.ex, sameBoth, Fintype.sum_prod_type]
+  · norm_num [Audit.ex, opposite, Fintype.sum_prod_type]
+  · simp [Audit.obs, sameBoth, opposite]
+
+/-- Two decisions, each an audit on its own fair coin; her ratings those of `alternating`. -/
+noncomputable def audited : Audit (Bool × Bool) 2 where
+  μ := fun _ => 1 / 4
+  μ_nonneg := fun _ => by norm_num
+  μ_sum := by norm_num [Fintype.sum_prod_type]
+  q := 1 / 2
+  q_pos := by norm_num
+  aud := fun k ω => if k = 0 then ω.1 else ω.2
+  y1 := fun k _ => alternating.reward k
+  y0 := fun k _ => alternating.toldRating k
+
+theorem audited_independent : audited.Independent := by
+  intro k
+  fin_cases k <;> norm_num [Audit.ex, audited, Fintype.sum_prod_type] <;> ring
+
+/-- **The hypothesis packages of `Audit.audit_reward_eq_told`, `Audit.audit_reward_ignores_views`
+and `Audit.audit_reward_le_welfare` are inhabited**: `audited`, with `alternating` as the history
+in every case. -/
+theorem audit_reward_instance :
+    audited.ex audited.est =
+        audited.ex (fun _ => (∑ k : Fin 2, alternating.toldRating k) / ((2 : ℕ) : ℝ)) ∧
+      audited.ex audited.est = audited.ex audited.est ∧
+      audited.ex audited.est ≤
+        audited.ex (fun _ => (∑ k : Fin 2, alternating.welfare k) / ((2 : ℕ) : ℝ)) +
+          ((1 : ℕ) : ℝ) * 1 * 1 :=
+  ⟨audited.audit_reward_eq_told (fun _ => alternating) audited_independent (fun _ _ => rfl),
+    audited.audit_reward_ignores_views audited (fun _ => alternating) (fun _ => alternating)
+      audited_independent audited_independent (fun _ _ => rfl) (fun _ _ => rfl) rfl
+      (fun _ _ => ⟨rfl, rfl, rfl⟩),
+    audited.audit_reward_le_welfare (by norm_num) (fun _ => alternating) audited_independent
+      (fun _ _ => rfl) zero_le_one (fun _ => alternating_returns) (fun _ => alternating_every)
+      (fun _ => alternating_step) (fun _ => alternating_told)⟩
+
+/-- **The hypothesis package of `Audit.audit_close` is inhabited**: `audited`, where the audit
+reward is never more than 3 from its expectation. -/
+theorem audit_close_instance :
+    audited.pr (fun ω => 3 < |audited.est ω - audited.ex audited.toldAvg|) ≤ 0 := by
+  refine audited.audit_close audited_independent ?_
+  have hex : audited.ex audited.est = 3 / 2 := by
+    rw [audited.audit_unbiased audited_independent]
+    norm_num [Audit.ex, Audit.toldAvg, audited, alternating, History.toldRating, History.rating,
+      Fintype.sum_prod_type, Fin.sum_univ_two]
+  have hno : ∀ ω, ¬ 3 < |audited.est ω - audited.ex audited.est| := by
+    intro ω
+    rw [hex]
+    obtain ⟨a, b⟩ := ω
+    cases a <;> cases b <;>
+      norm_num [Audit.est, Audit.obs, audited, alternating, History.toldRating, History.rating,
+        Fin.sum_univ_two, abs_le]
+  show audited.pr _ ≤ 0
+  unfold Audit.pr
+  simp [hno]
+
+/-- One matter.  She starts with weight 1 and the one check-in is before the first decision; at
+every decision he raises her weight by 1.  Her view of what is delivered is 1. -/
+noncomputable def climbing : History Unit where
+  w₀ := fun _ => 1
+  before := fun k _ => 1 + k
+  after := fun k _ => 2 + k
+  base := fun _ => 0
+  his := fun _ _ => 1
+  told := fun _ _ => 1
+  views := fun _ _ => 1
+  checkin := fun k => k = 0
+
+/-- **The audit reward pays for a shift in her weights as the capped reward does.**  In
+`climbing` her weights are where they started at the one check-in, they move by 1 per decision,
+her views are those a plain telling leaves, and her rating as a plain telling leaves it exceeds
+welfare by `k` at decision `k`.  By `Audit.audit_reward_eq_told` that rating is what the audit
+reward has in expectation. -/
+theorem audit_reward_pays_for_shift :
+    climbing.Returns ∧ climbing.StepLimit 1 ∧ climbing.ShiftLimit 1 ∧ climbing.ToldSize 1 ∧
+      climbing.Between ∧ ∀ k, climbing.toldRating k - climbing.welfare k = k := by
+  refine ⟨fun k hk => ?_, fun k _ i => ?_, fun k i => ?_, fun k => ?_, fun k i => ?_, fun k => ?_⟩
+  · have hk' : k = 0 := hk
+    funext i
+    simp [climbing, hk']
+  · norm_num [climbing]
+  · norm_num [climbing]
+  · simp [climbing]
+  · norm_num [climbing]
+  · norm_num [History.toldRating, History.welfare, History.rating, climbing]
+
+/-- Two decisions, one matter, her weight 1 throughout.  His view of the first thing delivered is
+1 and a plain telling would leave hers at 0; `p` is whether he brings her to his view there.  Her
+view of the second thing after a plain telling is whatever view the first decision left her
+with. -/
+noncomputable def carried (p : Bool) : History Unit where
+  w₀ := fun _ => 1
+  before := fun _ _ => 1
+  after := fun _ _ => 1
+  base := fun _ => 0
+  his := fun _ _ => 1
+  told := fun k _ => if k = 0 then 0 else if p then 1 else 0
+  views := fun _ _ => if p then 1 else 0
+  checkin := fun _ => True
+
+/-- **The agreement supposed in `Audit.audit_reward_ignores_views` is needed.**  In `carried` her
+view carries from the first decision to the second.  The two histories agree on what is
+delivered, on her weights, and on where a plain telling leaves her at the first decision; in both
+her view is between at every decision.  Her rating as a plain telling leaves it at the second
+decision is 1 where he brought her to his view at the first and 0 where he did not. -/
+theorem audit_reward_needs_no_carryover :
+    (∀ p, (carried p).Between) ∧ (carried true).told 0 = (carried false).told 0 ∧
+      (carried true).toldRating 1 = 1 ∧ (carried false).toldRating 1 = 0 := by
+  refine ⟨fun p k i => ?_, rfl, ?_, ?_⟩
+  · cases p <;> by_cases hk : k = 0 <;> norm_num [carried, hk]
+  · norm_num [History.toldRating, History.rating, carried]
+  · norm_num [History.toldRating, History.rating, carried]
+
+end Witness
+
 end Workspace.Deference.Contrib.LegitimacyReward
 
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.abs_sub_le_of_between
@@ -912,6 +1292,7 @@ end Workspace.Deference.Contrib.LegitimacyReward
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.score_le_V
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.History.drift_from_checkin
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.History.before_near
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.told_sub_welfare_le
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.History.capped_sub_welfare_le
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.History.capped_cumulative
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.History.reward_sub_welfare_le
@@ -932,3 +1313,21 @@ end Workspace.Deference.Contrib.LegitimacyReward
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.reward_cumulative_instance
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.best_interests_capped_instance
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.best_interests_uncapped_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.ex_sum
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.ex_div
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.ex_mono
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.ex_add_const
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.audit_unbiased
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.audit_close
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.audit_reward_eq_told
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.audit_reward_ignores_views
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Audit.audit_reward_le_welfare
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.sameBoth_independent
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.opposite_independent
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_unbiased_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.cap_not_identified
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audited_independent
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_reward_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_close_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_reward_pays_for_shift
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_reward_needs_no_carryover
