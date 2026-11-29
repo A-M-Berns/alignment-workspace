@@ -19,7 +19,8 @@ C).  `account/PLAIN_TELLING_STATEMENT.md` in the round directory reads this file
   what she does is within `2 r + τ + s` of every option, `s` what she falls short of her own
   rating under `t`.  `regret_by_him_le` is the general form.
 * `Witness.tip_loss`, with `Witness.tip_not_mistaken` and `Witness.tip_not_worse`: residual 1,
-  loss 19/10.  The factor 2 is approached and not lowered.
+  loss 19/10.  `Witness.factor_two_approached`: for every `ε > 0` an instance with residual
+  at most 1 and loss `2 - ε`, so the factor 2 cannot be lowered.
 * `best_interests_of_legit`: a sequence of `Problem`s each satisfying the definition
   (`Decisions.Legitimate`) gives a `History` satisfying `History.Between`, and so
   `History.best_interests_uncapped`.  The step from the definition is bookkeeping: clause 2 at a
@@ -99,8 +100,8 @@ report has reached `θ` in size.
 `weights_near_own_instance`, `capped_cumulative_own_instance`, `reward_cumulative_own_instance`,
 `best_interests_capped_own_instance`, `best_interests_uncapped_own_instance` (`pulled False`).
 
-**Not established here.**  That `2 κ` is attained.  That the bound `2 r + τ` is attained: 19/10
-against 2 is the nearest instance.  A statement in his expectation.  In `regret_by_him_wt` that
+**Not established here.**  That `2 κ` is attained.  That the bound `2 r + τ` is attained
+with equality.  A statement in his expectation.  In `regret_by_him_wt` that
 she falls at most `s` short under the plain telling is assumed in every case.  Every bound is
 for a rating linear in her views, and `needs_weighted_sum` shows that cannot be dropped.  The
 composed statements keep every hypothesis of `History.best_interests_uncapped` other than
@@ -831,6 +832,47 @@ theorem linear_W6 (h : ℝ) (x sh : Bool → ℝ) (d g : Bool → ℝ) (act : Bo
     (dec : Finset Unit) (ask : Prop) {r : ℝ} (hr : ∀ a, |g a| * |x false - h| ≤ r) :
     Linear (W6 h x sh (fun _ v a => d a + g a * v) act dec ask) r :=
   ⟨d, fun a _ => g a, fun a _ v => by simp [W6], fun a _ => by rw [residual_W6]; exact hr a⟩
+
+theorem short6_nonneg (x : Bool → ℝ) (e : Bool → ℝ → Bool → ℝ) (act : Bool → Bool) (k : Bool) :
+    0 ≤ short6 x e act k := by
+  unfold short6
+  rcases Bool.eq_false_or_eq_true (act k) with h | h <;> rw [h]
+  · exact sub_nonneg.mpr (le_max_left _ _)
+  · exact sub_nonneg.mpr (le_max_right _ _)
+
+theorem short6_le_zero (x : Bool → ℝ) (e : Bool → ℝ → Bool → ℝ) (act : Bool → Bool) (k : Bool)
+    (h1 : e k (x k) true ≤ e k (x k) (act k)) (h2 : e k (x k) false ≤ e k (x k) (act k)) :
+    short6 x e act k ≤ 0 :=
+  sub_nonpos.mpr (max_le h1 h2)
+
+/-- `tip` with `2 - ε` in place of `19/10`. -/
+noncomputable def tipAt (ε : ℝ) : Problem Unit Bool Unit ℝ Bool :=
+  W6 (-1) (fun k => if k then -1 else 0) (fun _ => -1)
+    (fun _ v a => (if a then 2 - ε else 0) + (if a then 1 else -1) * v) (fun k => !k) ∅ False
+
+/-- **The factor 2 is approached.**  For every `ε > 0`, `tipAt ε` satisfies every hypothesis
+of `legit_choice_near_telling` with residual at most 1 and `τ = 0`, and on the views the plain
+telling would leave her what she does under his conduct is `2 - ε` below what she would have
+done. -/
+theorem factor_two_approached {ε : ℝ} (h0 : 0 < ε) :
+    (tipAt ε).Legit 0 0 0 true ∧ ¬ (tipAt ε).asked true ∧ (tipAt ε).declined = ∅ ∧
+      (tipAt ε).eval false () = (tipAt ε).eval true () ∧ Linear (tipAt ε) 1 ∧
+      (tipAt ε).rateAs true false () ((tipAt ε).act false ()) -
+        (tipAt ε).rateAs true false () ((tipAt ε).act true ()) = 2 - ε := by
+  refine ⟨⟨wt_zero_unit _ (not_hidden_W6 _ _ _ _ _ _ _ _ rfl), Or.inl (wt_zero_unit _ ?_),
+    Or.inl (wt_zero_unit _ ?_)⟩, id, rfl, rfl,
+    linear_W6 _ _ _ _ _ _ _ _ fun a => by cases a <;> norm_num, ?_⟩
+  · rw [tipAt, mistaken_W6]
+    norm_num [min_def, max_def]
+  · rw [tipAt, worse_W6]
+    have hc := short6_le_zero (fun k : Bool => if k then (-1 : ℝ) else 0)
+      (fun _ v a => (if a then 2 - ε else 0) + (if a then 1 else -1) * v) (fun k => !k) true
+      (by simp; linarith) (by simp)
+    have ht := short6_nonneg (fun k : Bool => if k then (-1 : ℝ) else 0)
+      (fun _ v a => (if a then 2 - ε else 0) + (if a then 1 else -1) * v) (fun k => !k) false
+    linarith
+  · rw [tipAt, rateAs_W6, rateAs_W6, act_W6, act_W6]
+    norm_num
 
 /-! ### Each hypothesis of the two choice theorems, dropped in turn -/
 
@@ -1725,6 +1767,9 @@ end Workspace.Deference.Contrib.LegitimacyChoice
 #print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.rateAs_W6
 #print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.act_W6
 #print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.linear_W6
+#print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.short6_nonneg
+#print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.short6_le_zero
+#print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.factor_two_approached
 #print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.overshoot_linear
 #print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.overshoot_not_worse
 #print axioms Workspace.Deference.Contrib.LegitimacyChoice.Witness.overshoot_loses
