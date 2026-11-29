@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1553 names, 839 of them Lean only
+## deference — 1557 names, 843 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -1075,6 +1075,10 @@ change, and the count of those is the size of the free choice remaining.
 | `transport` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.LegitimacyModel.Model.transport` |
 | `untold` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Model.untold` |
 | `wt` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Model.wt` |
+| `creep` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyOwnValues.creep` |
+| `delayed` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyOwnValues.delayed` |
+| `delayedConduct` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyOwnValues.delayedConduct` |
+| `delayedTelling` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyOwnValues.delayedTelling` |
 | `Beliefs` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Beliefs` |
 | `Between` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Between` |
 | `BetweenViews` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.BetweenViews` |

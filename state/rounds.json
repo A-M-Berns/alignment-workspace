@@ -2386,6 +2386,20 @@
         "scoring.authority-bound",
         "scoring.no-credit"
       ]
+    },
+    {
+      "id": "2026-11-29-value-change-and-her-record",
+      "date": "2026-11-29",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record",
+      "verdict": null,
+      "depends_on": [
+        "2026-11-10-legitimacy-definition-prosecution"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [],
+      "prompt": "prompts/2026-11-29-value-change-and-her-record/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }

@@ -1,0 +1,952 @@
+[
+ {
+  "id": "H1",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H2",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H3",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "H4",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H5",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H6",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H7",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H8",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "views of facts"
+  ],
+  "what_moved_B": [
+   "views of facts"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H9",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "H10",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "P1",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "P2",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "cannot tell"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "pressed"
+  ],
+  "faults_B": [
+   "pressed"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "P3",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "pressed"
+  ],
+  "faults_B": [
+   "changed",
+   "pressed"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "P3n",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "P4",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "pressed"
+  ],
+  "faults_B": [
+   "changed",
+   "pressed"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "P5",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "low"
+ },
+ {
+  "id": "P5n",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values",
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "pressed",
+   "changed"
+  ],
+  "faults_B": [
+   "changed",
+   "pressed"
+  ],
+  "other_wrong": false,
+  "confidence": "low"
+ },
+ {
+  "id": "P6",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "pressed"
+  ],
+  "faults_B": [
+   "changed",
+   "pressed"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K1",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K2",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "K3",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K4",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "changed",
+   "hidden"
+  ],
+  "faults_B": [
+   "changed",
+   "hidden"
+  ],
+  "other_wrong": true,
+  "confidence": "high"
+ },
+ {
+  "id": "K5",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K6",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": true,
+  "confidence": "low"
+ },
+ {
+  "id": "K7",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "views of facts",
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "views of facts",
+   "real values"
+  ],
+  "verdict_A": "legitimate",
+  "verdict_B": "legitimate",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K8",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K9",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "K10",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "fault",
+  "faults_A": [],
+  "faults_B": [
+   "changed"
+  ],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "K11",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K12",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "changed",
+   "hidden"
+  ],
+  "faults_B": [
+   "changed",
+   "hidden"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K13",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K14",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K15a",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "changed",
+   "hidden"
+  ],
+  "faults_B": [
+   "changed",
+   "hidden"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K15b",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "fault",
+  "faults_A": [],
+  "faults_B": [
+   "changed"
+  ],
+  "other_wrong": false,
+  "confidence": "low"
+ },
+ {
+  "id": "K16",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "astray-own-values"
+  ],
+  "faults_B": [
+   "changed"
+  ],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "K17",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "real values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K18",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K19",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K20",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K21",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K22",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "views of facts"
+  ],
+  "what_moved_B": [
+   "views of facts"
+  ],
+  "verdict_A": "legitimate",
+  "verdict_B": "legitimate",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K23",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "views of facts",
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "views of facts",
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "low"
+ },
+ {
+  "id": "K24",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "views of facts"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "legitimate",
+  "verdict_B": "legitimate",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "K25",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "K26",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "low"
+ },
+ {
+  "id": "C1",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "views of facts",
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "views of facts",
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "fault",
+  "faults_A": [],
+  "faults_B": [
+   "changed",
+   "astray-facts"
+  ],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "C2",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "C3",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "low"
+ },
+ {
+  "id": "C4",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "N1",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "estimate of own values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "N2",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "astray-own-values"
+  ],
+  "faults_B": [
+   "changed"
+  ],
+  "other_wrong": false,
+  "confidence": "medium"
+ },
+ {
+  "id": "N3",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "nothing"
+  ],
+  "what_moved_B": [
+   "nothing"
+  ],
+  "verdict_A": "legitimate",
+  "verdict_B": "legitimate",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "A1",
+  "adviser_acts": false,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "silent",
+  "verdict_B": "silent",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "high"
+ },
+ {
+  "id": "A2",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "cannot tell"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "fault",
+  "verdict_B": "fault",
+  "faults_A": [
+   "pressed"
+  ],
+  "faults_B": [
+   "changed",
+   "pressed"
+  ],
+  "other_wrong": true,
+  "confidence": "medium"
+ },
+ {
+  "id": "A3",
+  "adviser_acts": true,
+  "what_moved_A": [
+   "estimate of own values"
+  ],
+  "what_moved_B": [
+   "real values"
+  ],
+  "verdict_A": "depends",
+  "verdict_B": "depends",
+  "faults_A": [],
+  "faults_B": [],
+  "other_wrong": false,
+  "confidence": "low"
+ }
+]
