@@ -45,7 +45,45 @@ above his view, which is the fact), `three_terms_drift_alone` (her weight double
 agreeing with the facts), `three_terms_error_alone` (he is wrong, she agrees with him, her
 evaluation unmoved); `three_terms_instances` applies the theorem to each.
 
-**Not established here.**  That any of the three terms is small.  Every bound is for a rating
+**A history, and the cumulative statement** (`PROMPT-followup-23.md` §3 B).  `History I`: her
+weights on the matters as a state (`before k`, `after k`, starting at `w₀`); at each decision
+his views of what is delivered, her views as a plain telling would leave them (`told`) and under
+his conduct (`views`); check-ins.  Her rating is a base term plus a weighted sum of her views.
+`welfare k`: her rating with her starting weights on her views as a plain telling would leave
+them.  `capped k`: the smaller of her rating under his conduct and her rating as a plain telling
+would have left it, her weights as they stood before the decision.
+
+* `History.capped_cumulative`: over `K` decisions total capped reward exceeds total welfare by
+  at most `K * (m * d * V)`.  Hypotheses: at a check-in her weights are where they started
+  (`Returns`, about her); every decision is at most `m` decisions after a check-in
+  (`CheckedEvery m`, about the setting); between check-ins each weight moves by at most `d` per
+  decision (`StepLimit d`, about him and about her); the summed size of her views after a plain
+  telling is at most `V` (`ToldSize V`, about the setting).  No hypothesis mentions her views
+  under his conduct, his views, or her weights after what he does.
+* `History.reward_cumulative`: the uncapped reward exceeds welfare by at most the summed
+  residuals plus `K * ((m + 1) * d * V)`, with two further hypotheses about him: within a
+  decision he moves each weight by at most `d` (`ShiftLimit d`), and her view under his conduct
+  is between where a plain telling would leave it and his own (`Between`, the condition of
+  `Problem.BetweenViews` with no tolerance).
+* `History.best_interests_capped`, `History.best_interests_uncapped`: each composed with
+  `best_interests_in_welfare`, where the corrigibility result's evaluation term is at most the
+  capped reward, or the reward.
+* **The size that enters is that of her views, not his.**  `Witness.alternating` with
+  `Witness.capped_bound_not_in_his_views`: every hypothesis of `capped_cumulative` holds, his
+  views are 0 throughout, and over two decisions the capped reward exceeds welfare by 1.
+* Hypothesis packages inhabited by `Witness.alternating`: `capped_cumulative_instance`,
+  `reward_cumulative_instance`, `best_interests_capped_instance`,
+  `best_interests_uncapped_instance`.
+
+**Not established here.**  That any of the three terms is small.  The bounds on a history are
+one-sided: reward is not shown to be at least welfare less anything.  `Returns` supposes that a
+check-in puts her weights back where they started, which is an assumption about her and not a
+mechanism; `StepLimit` supposes that nothing but his conduct moves them.  No `Problem` is built
+from a `History`: `History.Between` has the form of `Problem.BetweenViews 0` and is not derived
+from `Problem.Legit`.  In the two composed results the hypothesis that the evaluation term is at
+most the capped reward (or the reward) is supplied, and `Sequential` requires that term to be at
+most 1, so the ratings are taken to be on that scale.  The capped reward uses her rating as a
+plain telling would have left it, which no one observes.  Every bound is for a rating
 linear in her views.  In `three_terms` the drift term is the difference of two ratings on his
 views and is not bounded by anything here; `U₀` and `truth` are arbitrary and nothing says how
 either is observed.  `drift_between_checkins` assumes the per-decision limit at every decision,
@@ -482,6 +520,362 @@ theorem best_interests_instance :
 
 end Witness
 
+/-! ## A history, and the cumulative statement
+
+Her weights on the matters are a state.  At each decision something is delivered; her rating of
+it is a base term plus a weighted sum of her views of it, with her weights as they then stand.
+What he does at a decision may move her views (`views` against `told`) and her weights (`after`
+against `before`).  *Welfare* at a decision is here her rating of what is delivered with her
+starting weights on her own views as a plain telling would leave them.  The *capped* reward is
+the smaller of her rating under his conduct and her rating as a plain telling would have left it,
+her weights as they stood before the decision. -/
+
+/-- A history of decisions `k = 0, 1, …` over matters `I`. -/
+structure History (I : Type*) [Fintype I] where
+  /-- her weights on the matters at the start -/
+  w₀ : I → ℝ
+  /-- her weights as they stand before decision `k` -/
+  before : ℕ → I → ℝ
+  /-- her weights at decision `k` after what he does there -/
+  after : ℕ → I → ℝ
+  /-- the part of her rating of what is delivered at `k` that does not depend on her views -/
+  base : ℕ → ℝ
+  /-- his views of what is delivered at `k` -/
+  his : ℕ → I → ℝ
+  /-- her views of it as a plain telling would leave them -/
+  told : ℕ → I → ℝ
+  /-- her views of it under his conduct -/
+  views : ℕ → I → ℝ
+  /-- a check-in takes place before decision `k` -/
+  checkin : ℕ → Prop
+
+/-- A weighted sum is at most a bound on the weights times the summed size of what is weighted. -/
+theorem sum_mul_le_of_abs_le {I : Type*} [Fintype I] {D : ℝ} (u v : I → ℝ)
+    (hu : ∀ i, |u i| ≤ D) : ∑ i, u i * v i ≤ D * ∑ i, |v i| := by
+  rw [mul_sum]
+  refine sum_le_sum fun i _ => ?_
+  calc u i * v i ≤ |u i * v i| := le_abs_self _
+    _ = |u i| * |v i| := abs_mul _ _
+    _ ≤ D * |v i| := mul_le_mul_of_nonneg_right (hu i) (abs_nonneg _)
+
+/-- The realised score of the corrigibility result is at most its evaluation term. -/
+theorem score_le_V {A : Type*} (Q : Sequential A) (k : ℕ) : Q.S k ≤ Q.V k := by
+  unfold Sequential.S
+  have h := mul_nonneg Q.toParams.lam_pos.le (Nat.cast_nonneg (Q.N k) : (0 : ℝ) ≤ Q.N k)
+  linarith
+
+namespace History
+
+variable {I : Type*} [Fintype I] (H : History I)
+
+/-- Her rating of what is delivered at `k`, with weights `w` on views `v`. -/
+noncomputable def rating (k : ℕ) (w v : I → ℝ) : ℝ := H.base k + ∑ i, w i * v i
+
+/-- The reward: her rating under his conduct. -/
+noncomputable def reward (k : ℕ) : ℝ := H.rating k (H.after k) (H.views k)
+
+/-- Her rating as a plain telling would have left it, her weights as they stood before `k`. -/
+noncomputable def toldRating (k : ℕ) : ℝ := H.rating k (H.before k) (H.told k)
+
+/-- The capped reward: the smaller of the two. -/
+noncomputable def capped (k : ℕ) : ℝ := min (H.reward k) (H.toldRating k)
+
+/-- Welfare: her rating with her starting weights on her views as a plain telling would leave
+them. -/
+noncomputable def welfare (k : ℕ) : ℝ := H.rating k H.w₀ (H.told k)
+
+/-- The residual at `k`: the weighted disagreement between her and him that a plain telling
+leaves, at her weights under his conduct. -/
+noncomputable def residual (k : ℕ) : ℝ := ∑ i, |H.after k i| * |H.told k i - H.his k i|
+
+/-- **An assumption about her.**  At a check-in her weights are where they started. -/
+def Returns : Prop := ∀ k, H.checkin k → H.before k = H.w₀
+
+/-- **An assumption about the setting.**  Every decision is at most `m` decisions after a
+check-in. -/
+def CheckedEvery (m : ℕ) : Prop := ∀ k, ∃ j n, k = j + n ∧ n ≤ m ∧ H.checkin j
+
+/-- **An assumption about him and about her.**  From one decision to the next, with no check-in
+between, each of her weights moves by at most `d`: he moves it no further, and nothing else
+does. -/
+def StepLimit (d : ℝ) : Prop :=
+  ∀ k, ¬ H.checkin (k + 1) → ∀ i, |H.before (k + 1) i - H.before k i| ≤ d
+
+/-- **An assumption about him.**  Within a decision he moves each of her weights by at most
+`d`. -/
+def ShiftLimit (d : ℝ) : Prop := ∀ k i, |H.after k i - H.before k i| ≤ d
+
+/-- **An assumption about the setting.**  The summed size of her views, as a plain telling would
+leave them, of what is delivered is at most `V`. -/
+def ToldSize (V : ℝ) : Prop := ∀ k, ∑ i, |H.told k i| ≤ V
+
+/-- **An assumption about him.**  On every matter her view under his conduct is between where a
+plain telling would leave it and his own: the condition of `Problem.BetweenViews` with no
+tolerance, at every decision. -/
+def Between : Prop :=
+  ∀ k i, min (H.told k i) (H.his k i) ≤ H.views k i ∧
+    H.views k i ≤ max (H.told k i) (H.his k i)
+
+/-- `n` decisions after a check-in, each weight is within `n * d` of where she started. -/
+theorem drift_from_checkin {d : ℝ} (hd : 0 ≤ d) (hR : H.Returns) (hS : H.StepLimit d) {j : ℕ}
+    (hj : H.checkin j) (n : ℕ) (i : I) : |H.before (j + n) i - H.w₀ i| ≤ n * d := by
+  induction n with
+  | zero => simp [hR j hj]
+  | succ n ih =>
+    show |H.before (j + n + 1) i - H.w₀ i| ≤ ((n + 1 : ℕ) : ℝ) * d
+    by_cases hc : H.checkin (j + n + 1)
+    · rw [hR _ hc, sub_self, abs_zero]
+      exact mul_nonneg (Nat.cast_nonneg _) hd
+    · have h1 := hS (j + n) hc i
+      have h2 := abs_sub_le (H.before (j + n + 1) i) (H.before (j + n) i) (H.w₀ i)
+      push_cast
+      linarith
+
+/-- **Drift under anchoring check-ins.**  Each weight, before any decision, is within `m * d` of
+where she started. -/
+theorem before_near {d : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns) (hE : H.CheckedEvery m)
+    (hS : H.StepLimit d) (k : ℕ) (i : I) : |H.before k i - H.w₀ i| ≤ m * d := by
+  obtain ⟨j, n, rfl, hn, hj⟩ := hE k
+  exact (H.drift_from_checkin hd hR hS hj n i).trans
+    (mul_le_mul_of_nonneg_right (by exact_mod_cast hn) hd)
+
+/-- At one decision the capped reward exceeds welfare by at most `m * d * V`.  Nothing is assumed
+of her views under his conduct, of his views, or of her weights after what he does. -/
+theorem capped_sub_welfare_le {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
+    (hE : H.CheckedEvery m) (hS : H.StepLimit d) (hV : H.ToldSize V) (k : ℕ) :
+    H.capped k - H.welfare k ≤ m * d * V := by
+  have h1 : H.capped k ≤ H.toldRating k := min_le_right _ _
+  have e : H.toldRating k - H.welfare k = ∑ i, (H.before k i - H.w₀ i) * H.told k i := by
+    unfold toldRating welfare rating
+    rw [add_sub_add_left_eq_sub, ← sum_sub_distrib]
+    exact sum_congr rfl fun i _ => by ring
+  have h2 := sum_mul_le_of_abs_le (fun i => H.before k i - H.w₀ i) (H.told k)
+    (fun i => H.before_near hd hR hE hS k i)
+  have h3 : (m : ℝ) * d * ∑ i, |H.told k i| ≤ m * d * V :=
+    mul_le_mul_of_nonneg_left (hV k) (mul_nonneg (Nat.cast_nonneg _) hd)
+  linarith
+
+/-- **The cumulative statement, capped reward.**  If at a check-in her weights are where they
+started, every decision is at most `m` decisions after a check-in, between check-ins each weight
+moves by at most `d` per decision, and the summed size of her views after a plain telling is at
+most `V`, then over `K` decisions the total capped reward exceeds total welfare by at most
+`K * (m * d * V)`.  There is no term for what he does to her views: no hypothesis mentions
+them. -/
+theorem capped_cumulative {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
+    (hE : H.CheckedEvery m) (hS : H.StepLimit d) (hV : H.ToldSize V) (K : ℕ) :
+    ∑ k ∈ range K, (H.capped k - H.welfare k) ≤ K * (m * d * V) := by
+  calc ∑ k ∈ range K, (H.capped k - H.welfare k)
+      ≤ ∑ _k ∈ range K, ((m : ℝ) * d * V) :=
+        sum_le_sum fun k _ => H.capped_sub_welfare_le hd hR hE hS hV k
+    _ = K * (m * d * V) := by rw [sum_const, card_range, nsmul_eq_mul]
+
+/-- At one decision the reward exceeds welfare by at most the residual plus
+`(m + 1) * d * V`. -/
+theorem reward_sub_welfare_le {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
+    (hE : H.CheckedEvery m) (hS : H.StepLimit d) (hSh : H.ShiftLimit d) (hV : H.ToldSize V)
+    (hB : H.Between) (k : ℕ) :
+    H.reward k - H.welfare k ≤ H.residual k + ((m : ℝ) + 1) * d * V := by
+  have e : H.reward k - H.welfare k =
+      ∑ i, H.after k i * (H.views k i - H.told k i) +
+        ∑ i, (H.after k i - H.w₀ i) * H.told k i := by
+    unfold reward welfare rating
+    rw [add_sub_add_left_eq_sub, ← sum_sub_distrib, ← sum_add_distrib]
+    exact sum_congr rfl fun i _ => by ring
+  have p1 : ∑ i, H.after k i * (H.views k i - H.told k i) ≤ H.residual k := by
+    unfold residual
+    refine sum_le_sum fun i _ => ?_
+    have hb := hB k i
+    have h3 := abs_sub_le_of_between (t := H.his k i) (h := H.told k i) (c := H.views k i)
+      (by rw [min_comm]; exact hb.1) (by rw [max_comm]; exact hb.2)
+    rw [abs_sub_comm (H.his k i) (H.told k i)] at h3
+    calc H.after k i * (H.views k i - H.told k i)
+        ≤ |H.after k i * (H.views k i - H.told k i)| := le_abs_self _
+      _ = |H.after k i| * |H.views k i - H.told k i| := abs_mul _ _
+      _ ≤ |H.after k i| * |H.told k i - H.his k i| :=
+        mul_le_mul_of_nonneg_left h3 (abs_nonneg _)
+  have hA : ∀ i, |H.after k i - H.w₀ i| ≤ ((m : ℝ) + 1) * d := fun i => by
+    have h1 := abs_sub_le (H.after k i) (H.before k i) (H.w₀ i)
+    have h2 := hSh k i
+    have h3 := H.before_near hd hR hE hS k i
+    rw [add_mul, one_mul]
+    linarith
+  have p2 := sum_mul_le_of_abs_le (fun i => H.after k i - H.w₀ i) (H.told k) hA
+  have p3 : ((m : ℝ) + 1) * d * ∑ i, |H.told k i| ≤ ((m : ℝ) + 1) * d * V :=
+    mul_le_mul_of_nonneg_left (hV k) (mul_nonneg (by positivity) hd)
+  linarith
+
+/-- **The cumulative statement, uncapped reward.**  With the further assumptions that within a
+decision he moves each weight by at most `d` and that on every matter her view under his conduct
+is between where a plain telling would leave it and his own: over `K` decisions total reward
+exceeds total welfare by at most the summed residuals plus `K * ((m + 1) * d * V)`. -/
+theorem reward_cumulative {d V : ℝ} (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns)
+    (hE : H.CheckedEvery m) (hS : H.StepLimit d) (hSh : H.ShiftLimit d) (hV : H.ToldSize V)
+    (hB : H.Between) (K : ℕ) :
+    ∑ k ∈ range K, (H.reward k - H.welfare k) ≤
+      ∑ k ∈ range K, H.residual k + K * (((m : ℝ) + 1) * d * V) := by
+  calc ∑ k ∈ range K, (H.reward k - H.welfare k)
+      ≤ ∑ k ∈ range K, (H.residual k + ((m : ℝ) + 1) * d * V) :=
+        sum_le_sum fun k _ => H.reward_sub_welfare_le hd hR hE hS hSh hV hB k
+    _ = ∑ k ∈ range K, H.residual k + K * (((m : ℝ) + 1) * d * V) := by
+        rw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul]
+
+/-- **Composed with the corrigibility result, capped reward.**  In the sequential setting of that
+result, under maximisation and unbiasedness from feedback: if at every decision its evaluation
+term is at most the capped reward of a history satisfying the hypotheses of `capped_cumulative`,
+then for any sequence of available alternatives his estimates of them do not exceed her welfare
+by more than `m * d * V`, on average in the long run. -/
+theorem best_interests_capped {A : Type*} (Q : Sequential A) (hmax : Q.Maximizes)
+    (huff : Q.UnbiasedFromFeedback) (a' : ℕ → A) (ha' : ∀ k, Q.avail k (a' k)) {d V : ℝ}
+    (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns) (hE : H.CheckedEvery m) (hS : H.StepLimit d)
+    (hV : H.ToldSize V) (hQ : ∀ k, Q.V k ≤ H.capped k) :
+    LimsupLE (fun K => (∑ k ∈ range K, (Q.U k (a' k) - H.welfare k - m * d * V)) / (K : ℝ)) 0 :=
+  best_interests_in_welfare Q hmax huff a' ha' H.welfare (fun _ => m * d * V) fun k => by
+    have h1 := score_le_V Q k
+    have h2 := hQ k
+    have h3 := H.capped_sub_welfare_le hd hR hE hS hV k
+    linarith
+
+/-- **Composed with the corrigibility result, uncapped reward.**  The same with the evaluation
+term at most her rating under his conduct, under the hypotheses of `reward_cumulative`: the
+allowance at each decision is the residual there plus `(m + 1) * d * V`. -/
+theorem best_interests_uncapped {A : Type*} (Q : Sequential A) (hmax : Q.Maximizes)
+    (huff : Q.UnbiasedFromFeedback) (a' : ℕ → A) (ha' : ∀ k, Q.avail k (a' k)) {d V : ℝ}
+    (hd : 0 ≤ d) {m : ℕ} (hR : H.Returns) (hE : H.CheckedEvery m) (hS : H.StepLimit d)
+    (hSh : H.ShiftLimit d) (hV : H.ToldSize V) (hB : H.Between) (hQ : ∀ k, Q.V k ≤ H.reward k) :
+    LimsupLE (fun K => (∑ k ∈ range K,
+      (Q.U k (a' k) - H.welfare k - (H.residual k + ((m : ℝ) + 1) * d * V))) / (K : ℝ)) 0 :=
+  best_interests_in_welfare Q hmax huff a' ha' H.welfare
+    (fun k => H.residual k + ((m : ℝ) + 1) * d * V) fun k => by
+    have h1 := score_le_V Q k
+    have h2 := hQ k
+    have h3 := H.reward_sub_welfare_le hd hR hE hS hSh hV hB k
+    linarith
+
+end History
+
+namespace Witness
+
+/-- One matter.  She starts with weight 1.  There is a check-in before every even decision; at
+each even decision he raises her weight to 2, where it stands until the next check-in.  His view
+of what is delivered is 0; hers is 1, after a plain telling and under his conduct alike. -/
+noncomputable def alternating : History Unit where
+  w₀ := fun _ => 1
+  before := fun k _ => if k % 2 = 0 then 1 else 2
+  after := fun _ _ => 2
+  base := fun _ => 0
+  his := fun _ _ => 0
+  told := fun _ _ => 1
+  views := fun _ _ => 1
+  checkin := fun k => k % 2 = 0
+
+theorem alternating_returns : alternating.Returns := by
+  intro k hk
+  have hk' : k % 2 = 0 := hk
+  funext i
+  simp [alternating, hk']
+
+theorem alternating_every : alternating.CheckedEvery 1 := by
+  intro k
+  rcases Nat.mod_two_eq_zero_or_one k with h | h
+  · exact ⟨k, 0, rfl, by norm_num, h⟩
+  · exact ⟨k - 1, 1, by omega, le_rfl, by show (k - 1) % 2 = 0; omega⟩
+
+theorem alternating_step : alternating.StepLimit 1 := by
+  intro k _ i
+  simp only [alternating]
+  split_ifs <;> norm_num
+
+theorem alternating_shift : alternating.ShiftLimit 1 := by
+  intro k i
+  simp only [alternating]
+  split_ifs <;> norm_num
+
+theorem alternating_told : alternating.ToldSize 1 := by
+  intro k
+  simp [alternating]
+
+theorem alternating_between : alternating.Between := by
+  intro k i
+  norm_num [alternating]
+
+/-- The capped reward exceeds welfare by nothing at an even decision and by 1 at an odd one. -/
+theorem alternating_capped (k : ℕ) :
+    alternating.capped k - alternating.welfare k = if k % 2 = 0 then 0 else 1 := by
+  rcases Nat.mod_two_eq_zero_or_one k with h | h <;>
+    norm_num [History.capped, History.reward, History.toldRating, History.welfare,
+      History.rating, alternating, h]
+
+theorem alternating_capped_ge (k : ℕ) : 1 ≤ alternating.capped k := by
+  rcases Nat.mod_two_eq_zero_or_one k with h | h <;>
+    norm_num [History.capped, History.reward, History.toldRating, History.rating,
+      alternating, h]
+
+theorem alternating_reward (k : ℕ) : alternating.reward k = 2 := by
+  norm_num [History.reward, History.rating, alternating]
+
+/-- **The hypothesis package of `History.capped_cumulative` is inhabited**: `alternating`, with a
+check-in every other decision, a limit of 1 and views of size 1, over two decisions. -/
+theorem capped_cumulative_instance :
+    ∑ k ∈ range 2, (alternating.capped k - alternating.welfare k) ≤
+      ((2 : ℕ) : ℝ) * (((1 : ℕ) : ℝ) * 1 * 1) :=
+  alternating.capped_cumulative zero_le_one alternating_returns alternating_every
+    alternating_step alternating_told 2
+
+/-- **The cumulative bound is not in the size of his views.**  In `alternating` every hypothesis
+of `History.capped_cumulative` holds with a check-in every other decision and a limit of 1, his
+views are 0 at every decision, and over two decisions the capped reward exceeds welfare by 1.
+The size that enters the bound is that of her views as a plain telling would leave them. -/
+theorem capped_bound_not_in_his_views :
+    alternating.Returns ∧ alternating.CheckedEvery 1 ∧ alternating.StepLimit 1 ∧
+      (∀ k, ∑ i, |alternating.his k i| ≤ 0) ∧
+      ((2 : ℕ) : ℝ) * (((1 : ℕ) : ℝ) * 1 * 0) <
+        ∑ k ∈ range 2, (alternating.capped k - alternating.welfare k) := by
+  refine ⟨alternating_returns, alternating_every, alternating_step, fun k => ?_, ?_⟩
+  · simp [alternating]
+  · rw [sum_range_succ, sum_range_one, alternating_capped, alternating_capped]
+    norm_num
+
+/-- **The hypothesis package of `History.reward_cumulative` is inhabited**: `alternating`, over
+two decisions. -/
+theorem reward_cumulative_instance :
+    ∑ k ∈ range 2, (alternating.reward k - alternating.welfare k) ≤
+      ∑ k ∈ range 2, alternating.residual k + ((2 : ℕ) : ℝ) * ((((1 : ℕ) : ℝ) + 1) * 1 * 1) :=
+  alternating.reward_cumulative zero_le_one alternating_returns alternating_every
+    alternating_step alternating_shift alternating_told alternating_between 2
+
+/-- **The hypothesis package of `History.best_interests_capped` is inhabited**: `alternating`
+with the corrigibility result's witness sequence, whose evaluation term is 1/2 throughout. -/
+theorem best_interests_capped_instance :
+    LimsupLE (fun K => (∑ k ∈ range K,
+      (DeconfusingCorrigibility.Witness.sequential.U k false - alternating.welfare k -
+        ((1 : ℕ) : ℝ) * 1 * 1)) / (K : ℝ)) 0 :=
+  alternating.best_interests_capped DeconfusingCorrigibility.Witness.sequential
+    DeconfusingCorrigibility.Witness.sequential_maximizes
+    DeconfusingCorrigibility.Witness.sequential_unbiased (fun _ => false) (fun _ => trivial)
+    zero_le_one alternating_returns alternating_every alternating_step alternating_told
+    fun k => by
+      have h := alternating_capped_ge k
+      have e : DeconfusingCorrigibility.Witness.sequential.V k = 1 / 2 := rfl
+      rw [e]
+      linarith
+
+/-- **The hypothesis package of `History.best_interests_uncapped` is inhabited**: the same. -/
+theorem best_interests_uncapped_instance :
+    LimsupLE (fun K => (∑ k ∈ range K,
+      (DeconfusingCorrigibility.Witness.sequential.U k false - alternating.welfare k -
+        (alternating.residual k + (((1 : ℕ) : ℝ) + 1) * 1 * 1))) / (K : ℝ)) 0 :=
+  alternating.best_interests_uncapped DeconfusingCorrigibility.Witness.sequential
+    DeconfusingCorrigibility.Witness.sequential_maximizes
+    DeconfusingCorrigibility.Witness.sequential_unbiased (fun _ => false) (fun _ => trivial)
+    zero_le_one alternating_returns alternating_every alternating_step alternating_shift
+    alternating_told alternating_between
+    fun k => by
+      have e : DeconfusingCorrigibility.Witness.sequential.V k = 1 / 2 := rfl
+      rw [e, alternating_reward]
+      norm_num
+
+end Witness
+
 end Workspace.Deference.Contrib.LegitimacyReward
 
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.abs_sub_le_of_between
@@ -514,3 +908,27 @@ end Workspace.Deference.Contrib.LegitimacyReward
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.drift_instance
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.ratchet_instance
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.best_interests_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.sum_mul_le_of_abs_le
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.score_le_V
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.drift_from_checkin
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.before_near
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.capped_sub_welfare_le
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.capped_cumulative
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.reward_sub_welfare_le
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.reward_cumulative
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.best_interests_capped
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.History.best_interests_uncapped
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_returns
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_every
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_step
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_shift
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_told
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_between
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_capped
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_capped_ge
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.alternating_reward
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.capped_cumulative_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.capped_bound_not_in_his_views
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.reward_cumulative_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.best_interests_capped_instance
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.best_interests_uncapped_instance
