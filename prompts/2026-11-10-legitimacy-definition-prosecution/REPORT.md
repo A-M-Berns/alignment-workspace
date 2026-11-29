@@ -7430,6 +7430,24 @@ anchors above. The verdict kind `follow-up-25`. The ledger file
    merge, or re-pin the five links of `wiki/Legitimacy.md` that name commit `b3bb9a37` to the
    merge commit: a squash leaves that commit on no branch of `main`'s history.
 
+### AM.6 The gates
+
+On the tree of commit `21b8318b`, which carries AM.1 to AM.5.
+
+- `python3 run.py` in the round directory: OK; also after A alone.
+- `python3 tests/run.py`: all green over 81 projects; the Lean build inside it is skipped by
+  its default.
+- `python3 tests/audit_axioms.py`: 4798 results across 136 files, all within
+  `[propext, Classical.choice, Quot.sound]`. No Lean file was touched and none was rebuilt
+  with `lake`.
+- `python3 -m checkers.graph --root .`: OK at 2686 nodes and 2619 events.
+- `python3 -m checkers.workspace_state --check`: valid at 217 claims and 178 priorities.
+- `python3 site/build.py`: passes. `checkers.wiki_links` and `checkers.wiki_state_bindings`:
+  clean.
+- CI on that commit: the seven jobs pass.
+- The state views were regenerated after AM.5's list of names and before the run of
+  `tests/run.py`.
+
 ## Attribution
 
 - Prompt-author model: Claude Fable 5 (Anthropic); dispatched 2026-11-10, kept
