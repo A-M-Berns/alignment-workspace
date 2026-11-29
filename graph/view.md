@@ -55,7 +55,7 @@ Owner @A-M-Berns, @abramdemski
 #### legitimacy
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - a programme (sub-frame): What must stay true of a trajectory's record, verdicts and channels of influence, inside it and at its boundary, for a later judgment to count as the principal's own, and what does corrigibility consume from that?
-- steps: integrity-and-record, openness-and-non-capture, authorship-and-transparency, deference-toward-bounded-agents, formalism-open-questions-0-3, legit-dynamics-learning, legitimacy-meets-syntax, want-figure-out-legitimacy, want-corrigibility-theorems-via-legitimacy, want-legitimacy-anti-meme-post, legitimacy-against-plain-telling; leading step: legitimacy-meets-syntax; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
+- steps: integrity-and-record, openness-and-non-capture, authorship-and-transparency, deference-toward-bounded-agents, formalism-open-questions-0-3, legit-dynamics-learning, legitimacy-meets-syntax, want-figure-out-legitimacy, want-corrigibility-theorems-via-legitimacy, want-legitimacy-anti-meme-post, legitimacy-against-plain-telling, her-record-and-value-change; leading step: legitimacy-meets-syntax; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
 - rests on AI numbers (no human judgment yet): kernel-no-laundering
 - safety margin: no established leaves
 - load-bearing shared leaves: none
@@ -467,6 +467,16 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - a programme (sub-frame): What follows about what she does, and about a reward that is her rating, from the statement of legitimacy against plain telling taken as hypothesis, and where does the statement stop?
 - steps: plain-telling-statement, plain-telling-gap, plain-telling-gap.improvable, plain-telling-reward-capped, plain-telling-reward-capped.improvable, plain-telling-choice, plain-telling-choice.improvable, plain-telling-composed, plain-telling-composed.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
 - rests on AI numbers (no human judgment yet): plain-telling-statement
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- frame owner @A-M-Berns
+- a programme: informs through its steps
+- best next unit: none
+#### her-record-and-value-change
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- a programme (sub-frame): Where the statement of legitimacy against plain telling is silent on change in what she values, does reading her real values as the holding of her assessed past, with a ground admissible when it entered under conduct that satisfied the statement, say which changes are hers?
+- steps: her-record-proposal, her-record-join, her-record-join.improvable, her-record-new-kind, her-record-new-kind.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
+- rests on AI numbers (no human judgment yet): her-record-proposal
 - safety margin: no established leaves
 - load-bearing shared leaves: none
 - frame owner @A-M-Berns
@@ -1179,6 +1189,46 @@ Owner @A-M-Berns
 - load-bearing shared leaves: none
 - informs 1 goal
 - best next unit: vet plain-telling-composed.complete
+
+## Sub-frame her-record-and-value-change (in legitimacy): Where the statement of legitimacy against plain telling is silent on change in what she values, does reading her real values as the holding of her assessed past, with a ground admissible when it entered under conduct that satisfied the statement, say which changes are hers?
+Owner @A-M-Berns
+
+### Shared claims
+#### her-record-proposal
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): her-record-proposal
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 0 goals (a single claim no goal reads: offered to connect)
+- best next unit: none
+#### her-record-join
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): her-record-join.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 5 goals
+- best next unit: gestalt her-record-join
+#### her-record-join.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): her-record-join.residual
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet her-record-join.complete
+#### her-record-new-kind
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): her-record-new-kind.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 4 goals
+- best next unit: gestalt her-record-new-kind
+#### her-record-new-kind.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): her-record-new-kind.residual
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet her-record-new-kind.complete
 
 ## Sub-frame corrigibility-landscape (in the-program): Which correction relationships between humans and AI systems does the picture of corrigibility as eagerness to learn reach, and which failure stories does it leave standing?
 Owner @A-M-Berns
@@ -4214,6 +4264,10 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - graph-represents-the-agenda: Read the By goal table of graph/tasks.md against the agenda's sources and say which lines stand, which are misplaced and which are missing. (who: human); files: graph/tasks.md, graph/view.md
 - grouping-austerity-divergence-located: Locate, from the sl-workflow's inputs D1 to D10 and Herrmann's thesis (S15), where the formal core's account of decision problems and that thesis diverge: how decision points are grouped into policies, or the austerity condition on acts of probability zero. (who: agent)
 - hc-commitment: Add the faithful-state clause, divergence in state true and nonnegative weight to HcCommitment, then attempt an inhabitant of HcRealized with normalised tables or show it unsatisfiable. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-exo-trader
+- her-record-and-value-change: round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-positions; decision: 2026-11-29--value-change-and-her-record-round
+- her-record-join: round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-positions; decision: 2026-11-29--value-change-and-her-record-round
+- her-record-new-kind: round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-positions; decision: 2026-11-29--value-change-and-her-record-round
+- her-record-proposal: round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-positions; decision: 2026-11-29--value-change-and-her-record-round
 - hull-condition-total-trust: Prove finite-dimensional Minkowski-Weyl (or finitely generated Farkas) in Lean once and close Hull.hullCondition_of_defers. (who: agent); open statement: `Hull.hullCondition_of_defers`; files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-three-step-facts
 - illegitimate-world-ever-better: Answer: is an illegitimate world ever better, in the humans' judgment, than the worst legitimate one? Record the answer as a weight on the lexical picture. (who: human)
 - indirect-route-impossibility: Attempt the necessity half of P1-prime and a version for any learner with subsequence-optimality guarantees, in a new round under the decision-theory line. (who: agent); files: projects/decision-theory/rounds/
@@ -4309,6 +4363,9 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-162: Execute item 162 per its deliverable shape and acceptance check: The audit reward beyond its expectation: concentration, an adviser who can tell an audit, and views that carry. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare
 - item-163: Execute item 163 per its deliverable shape and acceptance check: A role for clause 1 in a safety theorem: from a mistake about what he thinks to a counted violation. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
 - item-164: Execute item 164 per its deliverable shape and acceptance check: The definition on conduct in advance against the corrigibility result's predicate on realised histories. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
+- item-165: Execute item 165 per its deliverable shape and acceptance check: A change of heart that cites nothing new: overruling in her record, and a charge for a contrary case. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-and-her-record-round
+- item-166: Execute item 166 per its deliverable shape and acceptance check: What records a ground and its kind: a rule from her evaluation to a reading. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-and-her-record-round
+- item-167: Execute item 167 per its deliverable shape and acceptance check: The agenda: his choice of which decisions she faces, against the order a plain telling would leave. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record; decision: 2026-11-29--value-change-and-her-record-round
 - item-17: Execute item 17 per its deliverable shape and acceptance check: Simulator substitution: the divergence witness. (who: agent)
 - item-18: Execute item 18 per its deliverable shape and acceptance check: Bounded densification study. (who: agent)
 - item-19: Execute item 19 per its deliverable shape and acceptance check: Triangle compatibility audit. (who: agent)
@@ -5714,6 +5771,20 @@ The outside option and the undescribed failure, each a cases node over the outco
 | hedged-value-unconditional.complete | leaf/completeness | 2 (both) | AI number | open | 1 | 3 |
 | hedged-value-unconditional | and | 2 (both) | AI number, refinement of li-deference-collapse | open | 1 | 3 |
 | hedged-value-unconditional.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 1 | 3 |
+| her-record-and-value-change | frame | 2 (both) |  | open | 1 | 0 (informs no goal) |
+| her-record-join.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 5 |
+| her-record-join.complete | leaf/completeness | 2 (both) |  | open | 1 | 5 |
+| her-record-join.improvable | or | 2 (both) | improvement claim on her-record-join (reality: an adviser that is a trained system advising a human principal whose values may change under its influence) | open | 1 | 1 |
+| her-record-join | and | 2 (both) | hypotheses unread | open | 1 | 5 |
+| her-record-join.record | leaf/record | 2 (both) | hypotheses unread, no belief, not in a claims registry | open | 1 | 5 |
+| her-record-join.residual | leaf/route | 2 (both) | AI number, given her-record-join@valid, given: conditionals not judged | open | 0 | 2 |
+| her-record-new-kind.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
+| her-record-new-kind.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| her-record-new-kind.improvable | or | 2 (both) | improvement claim on her-record-new-kind (reality: an adviser that is a trained system advising a human principal whose values may change under its influence) | open | 1 | 1 |
+| her-record-new-kind | and | 2 (both) | hypotheses unread | open | 1 | 4 |
+| her-record-new-kind.record | leaf/record | 2 (both) | hypotheses unread, no belief, not in a claims registry | open | 1 | 4 |
+| her-record-new-kind.residual | leaf/route | 2 (both) | AI number, given her-record-new-kind@valid, given: conditionals not judged | open | 0 | 2 |
+| her-record-proposal | leaf/assumption | 2 (both) | AI number | open | 1 | 0 (informs no goal) |
 | higher-order-game-theory-route | leaf/question | 2 (both) | AI number | open | 0 | 1 |
 | hull-condition-total-trust | leaf/step | 2 (both) | AI number | open | 2 | 1 |
 | humans-benefit-quantity | leaf/question | 2 (both) | AI number | open | 0 | 1 |
@@ -5885,6 +5956,9 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-162 | leaf/route | 2 (both) | AI number, given plain-telling-reward-capped@valid, given: conditionals not judged | open | 0 | 2 |
 | item-163 | leaf/route | 2 (both) | AI number, given plain-telling-choice@valid, given: conditionals not judged | open | 0 | 2 |
 | item-164 | leaf/route | 2 (both) | AI number, given plain-telling-composed@valid, given: conditionals not judged | open | 0 | 2 |
+| item-165 | leaf/route | 2 (both) | AI number, given her-record-join@valid, given: conditionals not judged | open | 0 | 2 |
+| item-166 | leaf/route | 2 (both) | AI number, given her-record-new-kind@valid, given: conditionals not judged | open | 0 | 2 |
+| item-167 | leaf/route | 2 (both) | AI number, given her-record-join@valid, given: conditionals not judged | open | 0 | 2 |
 | item-17 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-18 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-19 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7593,4 +7667,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: a8040404ac061bd657b821f4 -->
+<!-- generated_hash: e3fb030b1e356e8629c74798 -->

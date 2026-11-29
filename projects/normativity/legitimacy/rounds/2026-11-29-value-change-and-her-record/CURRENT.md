@@ -17,3 +17,46 @@ unless they begin with `lean/`, `prompts/` or `DECISIONS.md`. Nothing here is re
 The arithmetic of version D is kept as bounds on numbers
 (`CASE_TESTS.md` §5); `values_not_the_whole_state` is the instance against reading the result
 over time as a guarantee.
+
+## 2. A proposal: her record
+
+Her real values as the holding of her assessed past (`HER_RECORD.md`;
+`lean/Workspace/Deference/Contrib/LegitimacyRecord.lean`). On six abstract cases the holding
+says what an account of real values should on four, and on two it cannot tell a change of heart
+from a capture. Each weakness the dispatch lists is a theorem or an instance: a ground of a kind
+never outweighed permits any decision at any strength (`new_kind_permits`); the order of
+decisions fixes the holding; her verdicts are bound only where her past speaks; the holding
+gives no magnitudes, and some rationalizable records are decided by no additive weighting;
+nothing is ever overruled; a record with a cycle has no holding and nothing nearest to one.
+
+## 3. The join, tested
+
+A ground admissible when it entered under conduct that satisfied the statement; a change hers
+when every ground it cites is admissible and her record stays rationalizable (`JOIN.md`;
+`lean/Workspace/Deference/Contrib/LegitimacyAdmissible.lean`).
+
+- **Its first consequence is false as worded.** Conduct satisfying `Legit 0 0 0` can leave her
+  doing what her record forbids where a plain telling would not (`Witness.one_moved`, one view
+  moved toward his). The nearest true statement is `Decision.permitted_of_legit`, with an
+  instance for each of four hypotheses.
+- **The criterion as worded** separates a reversal on an induced ground from one on a ground
+  reached under conduct satisfying the statement, which the holding alone does not. It
+  reproduces none of positions 3 to 5 in full; a test on the ground alone reproduces 4 and 5
+  and is the working form (`DECISIONS.md`, `2026-11-29--value-change-and-her-record-round`,
+  (3)).
+- **Outside it**: a change of heart that cites nothing new (item 165); who records a ground
+  and its kind (item 166); his choice of which decisions she faces (item 167).
+
+## 4. Standing of each part
+
+| part | standing | carried by |
+|---|---|---|
+| `Problem.Legit` | unchanged | the earlier round |
+| version C, version D as accounts | living note: tried and not kept | §1 |
+| the bounds of version D on numbers | open: kernel-checked, unregistered | `LegitimacyOwnValues.lean` |
+| her record as her real values | open: a proposal | §2 |
+| the first consequence as worded | open: refuted by kernel-checked instances, unregistered | §3 |
+| `Decision.permitted_of_legit` | open: kernel-checked, unregistered | §3 |
+| the criterion | open | §3; items 165 to 167 |
+
+No component is closed: no declaration of this round is registered.

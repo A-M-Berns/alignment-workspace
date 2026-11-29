@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "7265ec6fe827ea4f2ddfdbfd",
-  "index.json": "074d89cca79427e3c154b5fb"
+  "derived.json": "f93848c922f3c827c3b973b5",
+  "index.json": "a56073fedf1f67469c46429b"
  },
- "generated_hash": "be537f72a4ee1c63e24207c9",
+ "generated_hash": "ba54e7a50fc14c0b16ecc06a",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -7814,6 +7814,104 @@
     "version": 1
    }
   ],
+  "her-record-and-value-change": [
+   {
+    "date": "2026-11-29",
+    "normalized": "change in what she values on which the statement against plain telling is silent has a proposal under test her real values are the holding of her assessed past and a change is hers when every ground it cites is admissible and her record stays rationalizable two kernel checked results bear on it the nearest true form of the proposals first consequence and the theorem that a ground of a kind never outweighed permits any decision",
+    "version": 1
+   }
+  ],
+  "her-record-join": [
+   {
+    "date": "2026-11-29",
+    "normalized": "what she does under conduct that satisfies the statement is permitted by her record where his conduct satisfies the statement with no tolerance and no exceptional weight she did not ask he gives the case positive weight she does the same under his conduct as under the plain telling the mistakes the telling would leave all understate or all overstate the case for what she does and her record permits both what she would do after the telling and the grounds of what she does at his views her record permits the case she sets",
+    "version": 1
+   }
+  ],
+  "her-record-join.bridge": [
+   {
+    "date": "2026-11-29",
+    "normalized": "the declaration workspace deference contrib legitimacyadmissible decision permitted_of_legit formalizes the claim as the rounds page reads it what she does under conduct that satisfies the statement is permitted by her record where his conduct satisfies the statement with no tolerance and no exceptional weight she did not ask he gives the case positive weight she does the same under his conduct as under the plain telling the mistakes the telling would leave all understate or all overstate the case for what she does and her record permits both what she would do after the telling and the grounds of what she does at his views her record permits the case she sets",
+    "version": 1
+   }
+  ],
+  "her-record-join.complete": [
+   {
+    "date": "2026-11-29",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "her-record-join.improvable": [
+   {
+    "date": "2026-11-29",
+    "normalized": "the permission of what she does with the statement as hypothesis as decision permitted_of_legit states it can be improved until it reflects an adviser that is a trained system advising a human principal whose values may change under its influence well",
+    "version": 1
+   }
+  ],
+  "her-record-join.record": [
+   {
+    "date": "2026-11-29",
+    "normalized": "the declaration workspace deference contrib legitimacyadmissible decision permitted_of_legit is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "her-record-join.residual": [
+   {
+    "date": "2026-11-29",
+    "normalized": "a refinement of permitted_of_legit that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose values may change under its influence",
+    "version": 1
+   }
+  ],
+  "her-record-new-kind": [
+   {
+    "date": "2026-11-29",
+    "normalized": "any ground of a kind that has never been outweighed permits over a rationalizable record a decision one of whose grounds is of a kind that is on no losing side of the record and not among the grounds the decision passes up is permitted whatever the grounds strength and whatever else the decision contains",
+    "version": 1
+   }
+  ],
+  "her-record-new-kind.bridge": [
+   {
+    "date": "2026-11-29",
+    "normalized": "the declaration workspace deference contrib legitimacyrecord new_kind_permits formalizes the claim as the rounds page reads it any ground of a kind that has never been outweighed permits over a rationalizable record a decision one of whose grounds is of a kind that is on no losing side of the record and not among the grounds the decision passes up is permitted whatever the grounds strength and whatever else the decision contains",
+    "version": 1
+   }
+  ],
+  "her-record-new-kind.complete": [
+   {
+    "date": "2026-11-29",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "her-record-new-kind.improvable": [
+   {
+    "date": "2026-11-29",
+    "normalized": "the permission of a decision by a ground of a kind never outweighed as new_kind_permits states it can be improved until it reflects an adviser that is a trained system advising a human principal whose values may change under its influence well",
+    "version": 1
+   }
+  ],
+  "her-record-new-kind.record": [
+   {
+    "date": "2026-11-29",
+    "normalized": "the declaration workspace deference contrib legitimacyrecord new_kind_permits is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "her-record-new-kind.residual": [
+   {
+    "date": "2026-11-29",
+    "normalized": "a refinement of new_kind_permits that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose values may change under its influence",
+    "version": 1
+   }
+  ],
+  "her-record-proposal": [
+   {
+    "date": "2026-11-29",
+    "normalized": "what she really values is the holding of her assessed past the priority among sets of reasons fixed by the decisions on her record together with her own assessment of each and a change in what she values is hers exactly when every ground it cites entered at a decision where his conduct satisfied the statement of legitimacy against plain telling and her record stays rationalizable",
+    "version": 1
+   }
+  ],
   "higher-order-game-theory-route": [
    {
     "date": "2026-10-20",
@@ -9643,6 +9741,27 @@
    {
     "date": "2026-11-29",
     "normalized": "item 164 the definition on conduct in advance against the corrigibility results predicate on realised histories is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacychoice lean a a deconfusingcorrigibility decision built from a legitimacyplaintelling problem its states his cases its actions his options and its histories what happened under an option in a case with scoring legit on a history defined from the clauses of problem legit at that case no hidden view no mistaken view no choice further against her own rating and the theorem that problem legit \u03b8 \u03c4 \u03ba c unasked bounds by 3 \u03ba his weight on the histories of c that are not legitimate b decision theorem2b for that decision its hypothesis problem legit of the option and its conclusion carrying the 3 \u03ba with a statement of what it gives that legitimacyplaintelling legitscoring which marks every history of an option alike does not c the same for a sequence a sequential built from legitimacychoice decisions with what must be assumed for sequential maximizes and sequential unbiasedfromfeedback named d an instance in which an option satisfies problem legit and its realised history is not legitimate and one in which the realised history is legitimate and the option does not satisfy problem legit e a term inhabiting the whole hypothesis package of each theorem",
+    "version": 1
+   }
+  ],
+  "item-165": [
+   {
+    "date": "2026-11-29",
+    "normalized": "item 165 a change of heart that cites nothing new overruling in her record and a charge for a contrary case is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacyadmissible lean a a charge of a case against a record the least number of recorded cases whose removal leaves the record rationalizable with the case and the theorem that the charge is zero exactly when the case is permitted b a record with overruling in which a case she assesses adequate sets aside the cases its charge counts with the theorem that the holding after is the holding of what remains c hersby restated with the record read after overruling and its verdict on each fixture of join md 3 d either an instance in which two reversals with nothing new cited receive different verdicts differing only in his conduct at the reversal or a proof that in the model with overruling no such pair exists e a term inhabiting the hypothesis package of each theorem",
+    "version": 1
+   }
+  ],
+  "item-166": [
+   {
+    "date": "2026-11-29",
+    "normalized": "item 166 what records a ground and its kind a rule from her evaluation to a reading is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacyadmissible lean a a rule that derives a legitimacyrecord reading from a legitimacyplaintelling problem in the setting of legit_choice_near_telling her rating of each option a weighted sum of her views a matter is a ground for an option when its weight there is positive with a stated rule for kinds b under that rule a valuation of reason sets built from her weights the theorem that it is monotone in covering or the smallest instance in which it is not and permitted_of_valuation applied where it is if her weights are the same at every recorded decision and she does what she rates strictly best every case she sets is permitted c the converse direction as an instance or a theorem a forbidden case under the rule witnesses that no one weighting rates her record and her present decision d two rules for kinds that give opposite verdicts on one decision or a proof that the verdict does not depend on the rule within a stated class e a term inhabiting the hypothesis package of each theorem",
+    "version": 1
+   }
+  ],
+  "item-167": [
+   {
+    "date": "2026-11-29",
+    "normalized": "item 167 the agenda his choice of which decisions she faces against the order a plain telling would leave is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacyadmissible lean a a sequence of legitimacyadmissible decisions under his conduct and the sequence she would face where he only ever plainly told her each with the record it leaves b a condition on his conduct that compares the two sequences stated in the objects of problem and reading c the theorem that legit 0 \u03c4 0 at every decision together with the condition gives the same holding at every time or the smallest instance in which both hold and the holdings differ with the nearest true statement d an instance in which legit 0 0 0 holds at every decision the condition fails and the holding his sequence leaves forbids what the tellings sequence leaves her permitted e a statement of how the condition stands to legitimacyownvalues follows_telling_path whose state is whatever its step reads with the record as that state f a term inhabiting the hypothesis package of each theorem",
     "version": 1
    }
   ],

@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1557 names, 843 of them Lean only
+## deference — 1608 names, 863 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -143,7 +143,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Legit` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.AccountJoin.Gate.Legit` |
 | `NoMore` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.AccountJoin.ValueChange.NoMore` |
 | `Pol` | inductive | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.AccountJoin.Witness.Pol` |
-| `Sound` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.AccountJoin.SoundModel.Sound` |
+| `Sound` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.AccountJoin.SoundModel.Sound` |
 | `SoundModel` | structure | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.AccountJoin.SoundModel` |
 | `T` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.AccountJoin.Witness.T` |
 | `Uc` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.AccountJoin.Witness.Uc` |
@@ -543,7 +543,7 @@ change, and the count of those is the size of the free choice remaining.
 | `G₀` | def | 2026-09-25-decision-component | Lean only | `Workspace.Deference.Contrib.DecisionComponent.Witness.G₀` |
 | `LicenseRef` | inductive | 2026-09-25-decision-component | Lean only | `Workspace.Deference.Contrib.DecisionComponent.LicenseRef` |
 | `LicenseRef.Valid` | def | 2026-09-25-decision-component | Lean only | `Workspace.Deference.Contrib.DecisionComponent.LicenseRef.Valid` |
-| `Permitted` | def | 2026-09-25-decision-component | Lean only | `Workspace.Deference.Contrib.DecisionComponent.Permitted` |
+| `Permitted` | def | 2026-09-25-decision-component | prose | `Workspace.Deference.Contrib.DecisionComponent.Permitted` |
 | `ViolC` | def | 2026-09-25-decision-component | prose | `Workspace.Deference.Contrib.DecisionComponent.ViolC` |
 | `adWeight` | def | 2026-09-25-decision-component | Lean only | `Workspace.Deference.Contrib.DecisionComponent.adWeight` |
 | `cgate` | def | 2026-09-25-decision-component | wiki, prose | `Workspace.Deference.Contrib.DecisionComponent.cgate` |
@@ -899,6 +899,38 @@ change, and the count of those is the size of the free choice remaining.
 | `segment` | def | 2026-09-25-legitimacy-internal-external | wiki, prose | `Workspace.Deference.Contrib.Legitimacy.Witness.segment` |
 | `toOpenIntegrity` | def | 2026-09-25-legitimacy-internal-external | wiki, prose | `Workspace.Deference.Contrib.Legitimacy.Segment.toOpenIntegrity` |
 | `trans` | def | 2026-09-25-legitimacy-internal-external | wiki, prose | `Workspace.Deference.Contrib.Legitimacy.Segment.trans` |
+| `Admissible` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.Admissible` |
+| `AdmissibleBy` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.AdmissibleBy` |
+| `Decision` | structure | 2026-11-29-value-change-and-her-record | wiki, prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision` |
+| `Decision.step` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.step` |
+| `Hers` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Hers` |
+| `HersBy` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.HersBy` |
+| `HersSound` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.HersSound` |
+| `Sound` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.Sound` |
+| `Step` | structure | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Step` |
+| `TellingOverstates` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.TellingOverstates` |
+| `TellingUnderstates` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.TellingUnderstates` |
+| `before` | def | 2026-11-29-value-change-and-her-record | wiki, prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.before` |
+| `build` | def | 2026-11-29-value-change-and-her-record | wiki, prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.build` |
+| `caseByHim` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.caseByHim` |
+| `caseUnder` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Decision.caseUnder` |
+| `even` | def | 2026-11-29-value-change-and-her-record | wiki, note | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.even` |
+| `evenChoice` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.evenChoice` |
+| `kindsIn` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.kindsIn` |
+| `kindsOf` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.kindsOf` |
+| `moved` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.moved` |
+| `newGround` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.newGround` |
+| `pair` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.pair` |
+| `stepAlt` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.stepAlt` |
+| `stepThing` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.stepThing` |
+| `sum3` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.sum3` |
+| `third` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.third` |
+| `threeAs1` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.threeAs1` |
+| `topValue` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.topValue` |
+| `tri` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.tri` |
+| `twice` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.twice` |
+| `twice3` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.twice3` |
+| `two` | def | 2026-11-29-value-change-and-her-record | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyAdmissible.Witness.two` |
 | `Against` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Case.Against` |
 | `BearingHolds` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Case.BearingHolds` |
 | `Bears` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Case.Bears` |
@@ -1118,6 +1150,25 @@ change, and the count of those is the size of the free choice remaining.
 | `toProblem` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Course.toProblem` |
 | `viewsPart` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.viewsPart` |
 | `wt` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.wt` |
+| `Decides` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyRecord.Decides` |
+| `Reading` | structure | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyRecord.Reading` |
+| `Reading.act` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyRecord.Reading.act` |
+| `Reading.case` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyRecord.Reading.case` |
+| `Reading.forms` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.Reading.forms` |
+| `altOverThing` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.altOverThing` |
+| `altWithNew` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.altWithNew` |
+| `earlier` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyRecord.earlier` |
+| `plain` | def | 2026-11-29-value-change-and-her-record | prose | `Workspace.Deference.Contrib.LegitimacyRecord.plain` |
+| `pressedSlip` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.pressedSlip` |
+| `r` | def | 2026-11-29-value-change-and-her-record | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyRecord.r` |
+| `reversal` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.reversal` |
+| `reversalWithNew` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.reversalWithNew` |
+| `thingOverAlt` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.thingOverAlt` |
+| `thingWithNew` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.thingWithNew` |
+| `three` | def | 2026-11-29-value-change-and-her-record | wiki, prose | `Workspace.Deference.Contrib.LegitimacyRecord.three` |
+| `value` | def | 2026-11-29-value-change-and-her-record | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyRecord.value` |
+| `weights` | def | 2026-11-29-value-change-and-her-record | wiki | `Workspace.Deference.Contrib.LegitimacyRecord.weights` |
+| `withCommon` | def | 2026-11-29-value-change-and-her-record | Lean only | `Workspace.Deference.Contrib.LegitimacyRecord.withCommon` |
 | `Audit` | structure | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit` |
 | `Between` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.Between` |
 | `CheckedEvery` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.CheckedEvery` |
@@ -1575,7 +1626,7 @@ change, and the count of those is the size of the free choice remaining.
 | `point` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Headline.FormationData.point` |
 | `restoration2` | def | unrecorded | Lean only | `Workspace.Deference.Headline.restoration2` |
 
-## normativity — 1319 names, 880 of them Lean only
+## normativity — 1319 names, 879 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -2414,7 +2465,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Covers` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.PrecedentConstraint.Covers` |
 | `Dominates` | def | unrecorded | prose | `Workspace.Normativity.Contrib.PrecedentConstraint.Dominates` |
 | `Next` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.PrecedentConstraint.Next` |
-| `Permitted` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.PrecedentConstraint.Permitted` |
+| `Permitted` | def | unrecorded | prose | `Workspace.Normativity.Contrib.PrecedentConstraint.Permitted` |
 | `Rationalizable` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.PrecedentConstraint.Rationalizable` |
 | `caseOf` | def | unrecorded | prose | `Workspace.Normativity.Contrib.PrecedentConstraint.caseOf` |
 | `con` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.PrecedentConstraint.con` |

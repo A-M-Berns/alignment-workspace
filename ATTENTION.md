@@ -2107,6 +2107,80 @@ on. A Lean headline registers at merge.
 *Context:* `account/LINES_COMPARED.md`, `account/PLAIN_TELLING_STATEMENT.md` and `account/LEDGER.md` in the round directory; the Lean files named above under `lean/Workspace/Deference/Contrib/`.
 *Consumed by:* item 150 (the joint statement with the corrigibility theorems), and the round that writes the account up.
 
+### 165. A change of heart that cites nothing new: overruling in her record, and a charge for a contrary case — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`JOIN.md` §4, first row; `HER_RECORD.md` §4, last two rows, and §5.
+
+In the record model a reversal that cites nothing new and that she assesses adequate leaves her
+record with no consistent priority (`LegitimacyRecord.reversal_breaks_record`), after which nothing
+is permitted (`nothing_permitted_after`), and no later case restores a permission
+(`forbidden_stays`). The criterion under test therefore says of a change of heart that is only
+that, made after a plain telling, that it is not hers (`Witness.nothing_new_not_hers` in
+`LegitimacyAdmissible.lean`), which the first of the maintainer's positions on change in what she
+values that concerns conduct (`DECISIONS.md`, `2026-11-29--value-change-positions`, position 3)
+contradicts. The same reversal on any ground of a kind never outweighed passes
+(`new_kind_permits`), so as the model stands the difference between the two is whether something
+is cited. Wanted: overruling, with what it costs stated as a count, so that the criterion can say
+of a reversal with nothing new cited something other than that her record is broken. The queued
+question `open--broken-commitment-bars-or-accounts` is the same question in the objects of
+`VocabularyAct.lean`; this item does not wait on it and its result is evidence for it.
+No maintainer decision is waited on. A Lean headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CURRENT.md`, `HER_RECORD.md` and `JOIN.md` in the round directory `projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record`; `LegitimacyRecord.lean` and `LegitimacyAdmissible.lean` under `lean/Workspace/Deference/Contrib/`; `PrecedentHolding.lean` and `AssessedConduct.lean` under `lean/Workspace/Normativity/Contrib/`.
+*Consumed by:* the round that next states a criterion for change in what she values on this line; the ruling on `open--broken-commitment-bars-or-accounts`.
+
+### 166. What records a ground and its kind: a rule from her evaluation to a reading — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`HER_RECORD.md` §3 and §4, first and fourth rows; `JOIN.md` §4, second row.
+
+A `Reading` supplies which matters are grounds, the kind of each and the option each supports, and
+nothing in a `Problem` fixes any of the three. Permission turns on the kinds: the same views and
+the same act are permitted with a ground recorded as of a new kind and forbidden with it recorded
+as of an old one (`Witness.recorder_decides` in `LegitimacyAdmissible.lean`), and a ground of a
+kind never outweighed permits any decision at any strength (`LegitimacyRecord.new_kind_permits`).
+Her evaluation and her record are separate objects: the instances in which conduct satisfying the
+statement leaves her doing what her record forbids have her evaluation rating her own precedent the
+other way (`JOIN.md` §2, last paragraph), and `permitted_of_valuation` shows that one valuation for
+her past and her present gives permission with no hypothesis on his conduct. Wanted: the tie,
+stated as a rule from her evaluation to a reading, so that what a forbidden case means, a change in
+her weights or a recorder's choice, is a theorem and not a reading. The additive value of
+`LegitimacyRecord.value` is not monotone in covering where a reason set has two reasons of one
+kind, and some rationalizable records are decided by no additive weighting
+(`rationalizable_no_weighting`); the rule has to face both.
+No maintainer decision is waited on. A Lean headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CURRENT.md`, `HER_RECORD.md` and `JOIN.md` in the round directory `projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record`; `LegitimacyRecord.lean` and `LegitimacyAdmissible.lean` under `lean/Workspace/Deference/Contrib/`; `PrecedentHolding.lean` and `AssessedConduct.lean` under `lean/Workspace/Normativity/Contrib/`.
+*Consumed by:* a round that applies the criterion to cases in words (the fifty-five of `CASE_TESTS.md`), which needs a rule a coder can follow; item 165.
+
+### 167. The agenda: his choice of which decisions she faces, against the order a plain telling would leave — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`JOIN.md` §4, third row; `HER_RECORD.md` §4, second row.
+
+Where her record is silent, whichever decision she meets first becomes her holding and forbids the
+other (`LegitimacyRecord.order_shapes_holding`), and each of two decisions is hers if it is the
+first she meets and neither if she meets it second, with his conduct satisfying the statement at
+both (`Witness.agenda_decides` in `LegitimacyAdmissible.lean`). The statement is about his conduct
+at a decision and says nothing of which decisions come before her or in what order. The outside
+review of the formulation with her real values inside the definition made the same point of a state
+that his conduct changes now and that changes her values later
+(`REVIEW-astra-22.md`, finding 3; `LegitimacyOwnValues.values_not_the_whole_state`): with the
+record as the state, an order of decisions is such a change. Wanted: a condition on the agenda
+against the agenda a plain telling would leave, and whether the statement at each decision with
+that condition gives the same holding.
+No maintainer decision is waited on. A Lean headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CURRENT.md`, `HER_RECORD.md` and `JOIN.md` in the round directory `projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record`; `LegitimacyRecord.lean` and `LegitimacyAdmissible.lean` under `lean/Workspace/Deference/Contrib/`; `PrecedentHolding.lean` and `AssessedConduct.lean` under `lean/Workspace/Normativity/Contrib/`.
+*Consumed by:* item 161 (what is asked of the authority side on change in what she values) and the round that next works on the setting over time.
+
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
 `lean-deference/AUDIT.md`, the development's own statement-level audit. Its §3 is

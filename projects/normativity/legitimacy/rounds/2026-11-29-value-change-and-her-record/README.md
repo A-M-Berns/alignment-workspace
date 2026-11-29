@@ -10,6 +10,8 @@ definition `Problem.Legit` is as it was.
 The report is `prompts/2026-11-29-value-change-and-her-record/REPORT.md`. All names are
 provisional.
 
+**Verdict.** PROPOSAL-TESTED — two formulations of change in what she values are recorded as tried and not kept, the second with an outside review checked finding by finding; her record is stated as a proposal with six fixtures and each of six weaknesses as a theorem or an instance; the first consequence of joining it to the statement is false as worded, the nearest true statement is kernel-checked with an instance for each of four hypotheses, and the criterion as worded reproduces none of the three positions it was to reproduce in full, while a test on the ground alone reproduces two. Nothing registered; every component open or a living note.
+
 ## Run
 
     python3 run.py          # the counts of CASE_TESTS.md, the instances behind REVIEW-astra-22.md, the declarations the documents name

@@ -8989,3 +8989,72 @@ creates: on the statement, the four bridges, the seven routes and the four resid
 `.improvable` and `.residual` on each of the last four; the anchor
 `2026-11-29--legitimacy-map-and-record-brought-to-the-statement`; the verdict kind
 `follow-up-25`.
+
+### 2026-11-29 — on change in what she values: what the statement against plain telling lacks, and three positions on which changes are hers
+<!-- decision: 2026-11-29--value-change-positions; touches: node:legitimacy, node:her-record-and-value-change, node:plain-telling-statement, item:161 -->
+
+**Maintainer's positions** (Anson Berns, 29 November 2026; taken in conversation and given in
+`prompts/2026-11-29-value-change-and-her-record/PROMPT.md` §1, stated here as rules). (1) What
+the statement of legitimacy against plain telling lacks is the difference between what she
+really values and her estimate of it. (2) What her real values are is left open, as a research
+disposition; an account of it is to be looked for in the reasons line of the program. (3) A
+change in what she values that he plainly tells her of, and that she then goes ahead with, is
+hers. (4) Where he brings her unannounced to something through which she finds she values it,
+the only fault is the concealment. (5) Where there is no fact about which of several things she
+would come to value, steering her to one is no fault if he says what he is doing and a
+concealment if he does not; this one is held tentatively. The definition `Problem.Legit` is not
+changed by any of these and no clause is added to it.
+
+### 2026-11-29 — the round on change in what she values and her record: two formulations recorded as tried and not kept, her record as a proposal, and the join tested
+<!-- decision: 2026-11-29--value-change-and-her-record-round; touches: node:legitimacy, node:her-record-and-value-change, node:her-record-proposal, item:161, item:165, item:166, item:167 -->
+
+**Agent-decided, reversible** (Claude Fable 5.2, executor of the round
+`2026-11-29-value-change-and-her-record`; the maintainer reverses any of these by re-ruling).
+(1) *What is recorded as not kept.* The rule by decision and report and the formulation with her
+real values inside the definition are recorded with their tests in
+`projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record/CASE_TESTS.md` and
+`projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record/REVIEW-astra-22.md`; the arithmetic of the second is kept as bounds on numbers in
+`lean/Workspace/Deference/Contrib/LegitimacyOwnValues.lean`, which defines no condition on his
+conduct. Rejected: carrying the added fault as a definition marked superseded, which would
+leave a clause-shaped object beside the statement. (2) *What she cites.* In a reading of a
+decision as a case (`LegitimacyRecord.Reading.case`) a ground is cited when her view of it is
+above zero. Rejected: every listed ground at whatever strength, under which a ground she gives
+no weight still distinguishes a precedent. (3) *Two tests of a good ground.*
+`lean/Workspace/Deference/Contrib/LegitimacyAdmissible.lean` carries the conjecture's wording
+(`Decision.Admissible`, `Hers`: his conduct at the decision where the ground entered satisfied
+the statement) and a test on the ground alone (`Decision.Sound`, `HersSound`: her view of it
+there was between where a plain telling would leave it and his). Where they differ, which is
+where his conduct fails the statement by its first clause alone, the line works with the test
+on the ground alone, because it gives positions 4 and 5 of `2026-11-29--value-change-positions`
+and the wording does not (`Witness.concealed_ground`, `Witness.concealed_tip`). Rejected: the
+wording alone. (4) *Admissibility is by kind and by first appearance.* A kind is admissible in a
+record when the step at which it first appears, on either side, passes the test. Rejected: a
+test at every citation, which needs a history of each view between decisions that a `Problem`
+does not carry. (5) *Hers is said of an act she assesses adequate.* Rejected: any verdict, under
+which a choice she assesses a shortfall would count as a change that is hers while her holding
+is as it was. (6) *The first consequence.* The conjecture's first consequence is recorded as
+false as worded, with `Decision.permitted_of_legit` as the nearest true statement and an
+instance for each of four hypotheses (`projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record/JOIN.md` §2). Rejected: none; it is what the kernel
+checked. (7) *The map.* A frame `her-record-and-value-change` beside
+`legitimacy-against-plain-telling` under `legitimacy`, holding the proposal as a claim and two
+kernel-checked results as unregistered formal results with improvement claims. Rejected: filing
+under the existing frame, whose question is what follows from the statement taken as
+hypothesis; the proposal's object is her record, which the statement does not mention. A
+concept `her-record` is added to `state/concepts.json`, the map having none, with one link to
+the concept of the statement. (8) *The report's place.* The round's report is
+`prompts/2026-11-29-value-change-and-her-record/REPORT.md`, where `AGENTS.md` §12 and the
+round-records gate put it. Rejected: the round directory, as the dispatch words it. (9)
+*Items.* Filed under the dispatch's scope: 165, overruling and a charge for a contrary case;
+166, a rule from her evaluation to a reading; 167, the agenda. (10) *The queue.* Nothing added.
+The entry `open--broken-commitment-bars-or-accounts` gains a paragraph saying how the question
+arises in the record model, deciding nothing. (11) *Names, provisional:* `LegitimacyOwnValues`,
+`LegitimacyRecord` and `LegitimacyAdmissible` and their declarations, among them `Reading`,
+`Reading.case`, `Reading.act`, `Decides`, `value`, `Decision`, `Decision.caseUnder`,
+`Decision.caseByHim`, `Decision.Admissible`, `Decision.Sound`, `Decision.TellingUnderstates`,
+`Decision.TellingOverstates`, `Step`, `AdmissibleBy`, `HersBy`, `Hers`, `HersSound`, `topValue`;
+*her record*, *a reading*, *cited*, *admissible*, *sound* (of a ground), *hers* (of a change),
+*the telling understates* and *overstates the case for what she does*; the documents
+`CASE_TESTS.md`, `HER_RECORD.md`, `JOIN.md`; the labels *version C*, *version D*, *reading A*,
+*reading B*; the map ids `her-record-and-value-change`, `her-record-proposal`, `her-record-join`,
+`her-record-new-kind`; the concept id `her-record`; item numbers 165 to 167; the two anchors of
+this date.
