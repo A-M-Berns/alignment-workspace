@@ -7319,6 +7319,117 @@ verdict kind `follow-up-24`.
 - The state views were regenerated after AL.5's list of names and before the run of
   `tests/run.py`.
 
+## Twenty-fifth follow-up (2026-11-29) — consolidation before the merge of pull request #149
+
+Dispatch: `PROMPT-followup-25.md`, verbatim. No new result; no definition, theorem or Lean
+file changed. The paths below are relative to the round directory unless they begin with
+`prompts/`, `graph/`, `state/`, `wiki/` or `lean/`.
+
+### AM.1 What was done
+
+- **A. Restated cases.** Under `DECISIONS.md`, `2026-11-21--mistakes-account-recorded` (2).
+  Two cases of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), §10.5
+  the first case and §10.4 the first case, were each restated in one line in six files, and
+  each is now a citation: consequence 8 of `account/LEGITIMACY_STATEMENT.md`; the labels of
+  episodes 24 and 25 of `account/interpretation/episodes_core.py` and their rows in
+  `INTERPRETATION.md`; and, as bracketed notes in place,
+  `prompts/2026-11-10-legitimacy-definition-prosecution/REVIEW-astra-followup-20.md` (eleven lines), `-21.md` (two) and `-23.md` (two).
+  The audit added `REVIEW-astra-followup-16.md`: five clauses of its first and ninth briefs,
+  restating cases of §3.2, §6.6 note 5, §10.7, §10.8 and §3.7. Twenty-six replacements in
+  seven files. `estimates/CASE_BANK.md` is not edited: 25 of its 28 rows sourced **N** or
+  **NP** describe a case of the book, filed as item F13.
+- **B. The map.** `state/concepts.json`: the blurb of `manipulation-as-induced-mistake`
+  states the statement against plain telling; three of its edges change relation, three keep
+  it with the reason restated, one is added. `graph/`: the frame
+  `legitimacy-against-plain-telling`, a plan root of `legitimacy`, holds the statement as a
+  claim, four kernel-checked results as formal results with unread hypotheses and no registry
+  entry (`gap`, `History.best_interests_capped`, `legit_choice_near_telling`,
+  `best_interests_of_legit`), and beside each an improvement claim whose routes are items 160;
+  159, 161, 162; 163; 150, 164. Sixteen estimates, each with its reasoning, are in
+  `graph/events/claude-fable-5-2.jsonl`. `wiki/Legitimacy.md`: the section *Manipulation:
+  legitimate as distinct from sound* states the account from its paragraph on the statement
+  to its end. The site builds.
+- **C. The record.** `CURRENT.md` was checked against the tree and nothing in it is false:
+  the ledger's counts (131 rows; 60 closed, 16 open, 55 living notes) and the seven queued
+  matters are as it says. `account/LEDGER.md` rows 14 and 48; `VERDICTS.md`;
+  `state/rounds.json`; the root and round `PROVENANCE.md` (the Lean directory's has no row to
+  add). The maintainer's ruling of 29 November is
+  `2026-11-29--pr-149-merged-after-consolidation`.
+
+### AM.2 Corrections to the prompt
+
+1. §1.2 calls `appraisal.*`, `scoring.*` and `legitimacy.line3-range` unregistered. Each is
+   registered `lean-proved` in `projects/normativity/CLAIMS.md`.
+2. §2 B.2 asks that a held node stating an earlier account of this line as though current be
+   corrected. None does: the Statement of each of those nodes is its theorem, which holds of
+   its definitions.
+3. §1.2 and §2 B.3 speak of one passage of `wiki/Legitimacy.md` near a quoted phrase. The
+   account is described by a section of 54 lines, from that paragraph to the section's end.
+4. §1.1 lists six files. A seventh, `REVIEW-astra-followup-16.md`, restates five further
+   cases; and one of the eleven lines of `-20.md` is in a reply, not a brief.
+5. §3 says this worktree's hook refuses compound shell commands and heredocs. Both ran.
+
+### AM.3 Deviations from the prompt
+
+1. In `episodes_core.py` the option and act names of episodes 24 and 25 were made neutral
+   as well as the labels, since they named details of the two cases. The verdicts and the
+   runner's output are otherwise unchanged.
+2. The phrase in a reply of `REVIEW-astra-followup-20.md` was replaced though §2 A.1 speaks
+   of briefs: it restated the same case.
+3. The audit of the review files was a search by a list of words drawn from the paraphrases,
+   each hit read, over the six review files this pull request adds; §2 A.2 asks for each line
+   of a brief. The review files of the fourth to fourteenth follow-ups, on `main` since
+   before the rule, were searched the same way and not edited.
+4. The whole section of the wiki page was replaced, at 66 lines for 54, where §2 B.3 asks
+   for one passage at about its present length; the paragraph on what legitimacy is for is
+   unchanged. A paragraph naming the registered results about her condition is kept.
+5. One edge was added to the concept (*uses*, from `deconfusing-corrigibility`), where §2 B.1
+   asks only which edges are false.
+6. Four results were filed as formal results, not every theorem of the three files.
+
+### AM.4 What was not shown
+
+- **That no restatement remains.** The search finds a restatement only if it uses a word of
+  the list. A name of a case, its id, and a noun phrase naming it were kept by rule
+  (`2026-11-29--restated-cases-replaced` (3)); where a naming phrase ends and a restatement
+  begins is the executor's line.
+- **The count of 25.** It is one reading of the bank's rows against the paraphrases. The
+  round's other five `CASE_BANK.md` files and row C38 of `account/CASES.md` and
+  `account/TEST_CASES.md` were not counted.
+- **Anything about the filed results beyond their signatures.** Their hypotheses are unread.
+  Each bridge estimate compares the signature with the statement page; the definitions the
+  signatures use were not opened. Every number is an AI number at J 0.
+- **That the frame's decomposition is its owner's.** It is drawn from the rules recorded in
+  `DECISIONS.md`.
+- **That the wiki's new pins outlive the branch.** They name commit `b3bb9a37` of this
+  branch, as 33 of the wiki's other 34 pinned commits name commits off `main`; `checkers/wiki_links.py`
+  resolves a pin against any ref of the clone, so the pins hold while a ref of the repository
+  reaches that commit.
+
+### AM.5 Filings, names, and what is reserved
+
+`DECISIONS.md`: `2026-11-29--pr-149-merged-after-consolidation` (the maintainer's ruling),
+`2026-11-29--restated-cases-replaced` and
+`2026-11-29--legitimacy-map-and-record-brought-to-the-statement` (agent-decided, reversible).
+`ATTENTION.md`: item F13, under *Workspace friction*, through its node. Nothing is added to
+*Awaiting the author*; its seven entries on this line stand as the twenty-fourth follow-up
+left them. `state/rounds.json`: the round's twenty-fifth-pass verdict. No registry entry.
+
+**New names, all provisional.** Node ids: `legitimacy-against-plain-telling`,
+`plain-telling-statement`, `plain-telling-gap`, `plain-telling-reward-capped`,
+`plain-telling-choice`, `plain-telling-composed`, with `.record`, `.bridge`, `.complete`,
+`.improvable` and `.residual` on each of the last four; `item-f13`. Item number F13. The three
+anchors above. The verdict kind `follow-up-25`. The ledger file
+`graph/events/claude-fable-5-2.jsonl`, named by the checker's rule from the model's slug.
+
+**Outstanding maintainer actions**
+
+1. Merge pull request #149 after CI, by the dispatching session
+   (`2026-11-29--pr-149-merged-after-consolidation`). Auto-merge is off. Keep the branch
+   `round/2026-11-10-legitimacy-definition-prosecution-followup-15` on `origin` after the
+   merge, or re-pin the five links of `wiki/Legitimacy.md` that name commit `b3bb9a37` to the
+   merge commit: a squash leaves that commit on no branch of `main`'s history.
+
 ## Attribution
 
 - Prompt-author model: Claude Fable 5 (Anthropic); dispatched 2026-11-10, kept
@@ -7466,4 +7577,7 @@ verdict kind `follow-up-24`.
   `LegitimacyChoice.lean` and the problem `tip` with its four theorems were produced on
   2026-11-29 by a Claude Fable 5.2 (Anthropic) session with the maintainer, on that session's
   word in the dispatch.
+- Twenty-fifth follow-up: prompt-author model Claude Fable 5.2 (Anthropic), dispatched 2026-11-29,
+  kept verbatim as `PROMPT-followup-25.md`; executor model Claude Fable 5.2 (Anthropic), executed
+  2026-11-29, with no subagent and no outside model.
 - No chat bundle.

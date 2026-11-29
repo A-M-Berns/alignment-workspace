@@ -8914,9 +8914,10 @@ when: `REVIEW-astra-followup-20.md` (eleven: ten lines of briefs and one phrase 
 reply's table), `-21.md` (two), `-23.md` (two). (2) *What the audit added.*
 `REVIEW-astra-followup-16.md`: five clauses of its briefs, restating cases of §3.2, §6.6 note 5,
 §10.7 and §10.8 in the first brief and of §3.7 in the ninth, replaced in the same way. Every
-episode label under `account/interpretation/` and every line of a brief in the six review files
-this pull request adds was read against the paraphrases held outside the repository; no other
-restates a case of the book. (3) *The line drawn.* A restatement is a sentence, clause or label
+episode label under `account/interpretation/` was read against the paraphrases held outside
+the repository, and the six review files this pull request adds were searched by a list of
+words drawn from those paraphrases, each hit read; no other restatement was found. A
+restatement that uses none of the words searched for would not have been found. (3) *The line drawn.* A restatement is a sentence, clause or label
 that tells what happens in a case. A case's id, its section, its name, and a noun phrase that
 names it (the bank's ids throughout `account/`, "a rigged coin") are what the entry of
 2026-11-21 keeps, and stay; rejected: replacing every naming phrase, which would remove the ids
