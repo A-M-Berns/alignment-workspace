@@ -67,6 +67,18 @@ commit.
   test — whether a later stage that drops an earlier commitment and says so has recollected it —
   and what the program's account of error is to be; and, for the split, what makes an obligation
   live across a change of vocabulary, which the docket does not record.  None is a theorem's.
+
+  *Added 2026-11-29 by the round `2026-11-29-value-change-and-her-record`, deciding nothing.*  The
+  same question arises in the precedent model read as her record
+  (`projects/normativity/legitimacy/rounds/2026-11-29-value-change-and-her-record/HER_RECORD.md`
+  §5).  There a commitment is a priority of the holding, not a row, and the change is a decision
+  of hers, not a change of vocabulary: a reversal with nothing new cited that she assesses
+  adequate is a later stage dropping an earlier commitment and saying so.  The model implements
+  *bars*, by the definition of `Permitted` and not by a result: the reversal is forbidden, endorsed
+  it leaves no holding, and nothing is permitted after (`LegitimacyRecord.sour_forbidden`,
+  `reversal_breaks_record`, `nothing_permitted_after`).  It has no *accounted* reading; one would
+  need a charge for a contrary case, which is overruling, and overruling is not modelled
+  (`forbidden_stays`).  A ruling here would say which of the two the record model should carry.
   <!-- decision: open--broken-commitment-bars-or-accounts; touches: item:134, item:135; status: open -->
 
 - **What a research round files for itself on the map — F10 (2026-11-10).**  The protocol
