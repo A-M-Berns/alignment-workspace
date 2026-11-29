@@ -1,7 +1,8 @@
 ---
 id: item-161
 kind: leaf
-leaf_kind: task
+leaf_kind: route
+given: plain-telling-reward-capped@valid
 action: "Execute item 161 per its deliverable shape and acceptance check: The authority side of a change in what she values: a limit on unasked movement, and check-ins that take effect."
 who: agent
 item: "161"

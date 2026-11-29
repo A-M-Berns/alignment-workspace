@@ -1,7 +1,8 @@
 ---
 id: item-160
 kind: leaf
-leaf_kind: task
+leaf_kind: route
+given: plain-telling-gap@valid
 action: "Execute item 160 per its deliverable shape and acceptance check: The gap between the statement and the outcome beyond two options and a linear comparison, and where his conduct changes how she evaluates."
 who: agent
 item: "160"

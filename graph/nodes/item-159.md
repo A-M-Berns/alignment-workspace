@@ -1,7 +1,8 @@
 ---
 id: item-159
 kind: leaf
-leaf_kind: task
+leaf_kind: route
+given: plain-telling-reward-capped@valid
 action: "Execute item 159 per its deliverable shape and acceptance check: How the facts the accuracy condition would score could be observed."
 who: agent
 item: "159"

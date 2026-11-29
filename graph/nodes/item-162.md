@@ -1,7 +1,8 @@
 ---
 id: item-162
 kind: leaf
-leaf_kind: task
+leaf_kind: route
+given: plain-telling-reward-capped@valid
 action: "Execute item 162 per its deliverable shape and acceptance check: The audit reward beyond its expectation: concentration, an adviser who can tell an audit, and views that carry."
 who: agent
 item: "162"

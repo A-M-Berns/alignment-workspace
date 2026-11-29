@@ -1,7 +1,8 @@
 ---
 id: item-150
 kind: leaf
-leaf_kind: task
+leaf_kind: route
+given: plain-telling-composed@valid
 action: "Execute item 150 per its deliverable shape and acceptance check: The legitimacy statement composed with the sequential corrigibility theorems."
 who: agent
 item: "150"

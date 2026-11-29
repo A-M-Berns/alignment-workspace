@@ -1,7 +1,8 @@
 ---
 id: item-164
 kind: leaf
-leaf_kind: task
+leaf_kind: route
+given: plain-telling-composed@valid
 action: "Execute item 164 per its deliverable shape and acceptance check: The definition on conduct in advance against the corrigibility result's predicate on realised histories."
 who: agent
 item: "164"

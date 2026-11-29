@@ -55,11 +55,11 @@ Owner @A-M-Berns, @abramdemski
 #### legitimacy
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - a programme (sub-frame): What must stay true of a trajectory's record, verdicts and channels of influence, inside it and at its boundary, for a later judgment to count as the principal's own, and what does corrigibility consume from that?
-- steps: integrity-and-record, openness-and-non-capture, authorship-and-transparency, deference-toward-bounded-agents, formalism-open-questions-0-3, legit-dynamics-learning, legitimacy-meets-syntax, want-figure-out-legitimacy, want-corrigibility-theorems-via-legitimacy, want-legitimacy-anti-meme-post; leading step: legitimacy-meets-syntax; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
+- steps: integrity-and-record, openness-and-non-capture, authorship-and-transparency, deference-toward-bounded-agents, formalism-open-questions-0-3, legit-dynamics-learning, legitimacy-meets-syntax, want-figure-out-legitimacy, want-corrigibility-theorems-via-legitimacy, want-legitimacy-anti-meme-post, legitimacy-against-plain-telling; leading step: legitimacy-meets-syntax; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
 - rests on AI numbers (no human judgment yet): kernel-no-laundering
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns, @abramdemski; holds 126 node(s); owner has not confirmed (drafted from the wiki)
+- frame owner @A-M-Berns, @abramdemski; holds 119 node(s); owner has not confirmed (drafted from the wiki)
 - a programme: informs through its steps
 - best next unit: re-examine legitimacy-as-local-rules
 #### corrigibility-landscape
@@ -390,7 +390,7 @@ Owner @A-M-Berns
 Owner @A-M-Berns; unspelled: no roots yet (its unit is spell-out)
 
 ## Sub-frame legitimacy (in the-program): What must stay true of a trajectory's record, verdicts and channels of influence, inside it and at its boundary, for a later judgment to count as the principal's own, and what does corrigibility consume from that?
-Owner @A-M-Berns, @abramdemski; holds 126 node(s)
+Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 
 ### Plans
 #### integrity-and-record
@@ -462,6 +462,16 @@ Owner @A-M-Berns, @abramdemski; holds 126 node(s)
 - frame owner @A-M-Berns, @abramdemski
 - a programme: informs through its steps
 - best next unit: re-examine legitimacy-as-local-rules
+#### legitimacy-against-plain-telling
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- a programme (sub-frame): What follows about what she does, and about a reward that is her rating, from the statement of legitimacy against plain telling taken as hypothesis, and where does the statement stop?
+- steps: plain-telling-statement, plain-telling-gap, plain-telling-gap.improvable, plain-telling-reward-capped, plain-telling-reward-capped.improvable, plain-telling-choice, plain-telling-choice.improvable, plain-telling-composed, plain-telling-composed.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
+- rests on AI numbers (no human judgment yet): plain-telling-statement
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- frame owner @A-M-Berns
+- a programme: informs through its steps
+- best next unit: none
 
 ### Wants
 #### want-figure-out-legitimacy
@@ -528,7 +538,6 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - item-147 (leaf/task)
 - item-148 (leaf/task)
 - item-149 (leaf/task)
-- item-150 (leaf/task)
 - item-151 (leaf/task)
 - item-152 (leaf/task)
 - item-153 (leaf/task)
@@ -537,12 +546,6 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - item-156 (leaf/task)
 - item-157 (leaf/task)
 - item-158 (leaf/task)
-- item-159 (leaf/task)
-- item-160 (leaf/task)
-- item-161 (leaf/task)
-- item-162 (leaf/task)
-- item-163 (leaf/task)
-- item-164 (leaf/task)
 - appraisal.mse-split (and)
 - appraisal.three-channels (and)
 - appraisal.cost-of-mistakes (and)
@@ -1108,6 +1111,74 @@ Owner @A-M-Berns, @abramdemski
 - its units: re-examine legitimacy-as-local-rules, do task-harmony-theorem, do task-gli-hosts-informality, do task-syntactic-legitimacy-soundness, spell-out want-legitimacy-meets-syntax
 - informs 1 goal
 - best next unit: re-examine legitimacy-as-local-rules
+
+## Sub-frame legitimacy-against-plain-telling (in legitimacy): What follows about what she does, and about a reward that is her rating, from the statement of legitimacy against plain telling taken as hypothesis, and where does the statement stop?
+Owner @A-M-Berns
+
+### Shared claims
+#### plain-telling-statement
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): plain-telling-statement
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 0 goals (a single claim no goal reads: offered to connect)
+- best next unit: none
+#### plain-telling-gap
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): plain-telling-gap.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 4 goals
+- best next unit: gestalt plain-telling-gap
+#### plain-telling-gap.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): item-160
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet plain-telling-gap.complete
+#### plain-telling-reward-capped
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): plain-telling-reward-capped.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 6 goals
+- best next unit: gestalt plain-telling-reward-capped
+#### plain-telling-reward-capped.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): item-159
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet plain-telling-reward-capped.complete
+#### plain-telling-choice
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): plain-telling-choice.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 4 goals
+- best next unit: gestalt plain-telling-choice
+#### plain-telling-choice.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): item-163
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet plain-telling-choice.complete
+#### plain-telling-composed
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): plain-telling-composed.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 5 goals
+- best next unit: gestalt plain-telling-composed
+#### plain-telling-composed.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): item-150
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet plain-telling-composed.complete
 
 ## Sub-frame corrigibility-landscape (in the-program): Which correction relationships between humans and AI systems does the picture of corrigibility as eagerness to learn reach, and which failure stories does it leave standing?
 Owner @A-M-Berns
@@ -4376,6 +4447,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - legit-relax-to-li-register: Construct, or obstruct, a computable process that is a logical inductor between pushes and satisfies band-grade L-conditioned Total Trust toward its own continuation and toward a teacher process, with legitimacy a generable weighting (Open problem 3 of the legitimacy-general note, the existence core); file it as a clean-room-style package. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/sources/corrigibility/workflow-2026-09-14b/develop/legitimacy-general-final.md, projects/deference/faf-cleanroom-2026-10-02/packages/corr-legit-general/corr-legit-general-report.md
 - legit-repairable: Model partial and total-but-reversed corruption with an explicit reversal mechanism and compute when repair occurs; compare the endpoint-preservation note's ratchet (off-fragment drift permanent once grandfathered) with the public theory's restart property and state where they disagree. (who: agent); files: projects/deference/note-dump-2026-08-11/notes/legitimacy-theory-v1.md, wiki/Legitimacy.md
 - legit-rule-learning-model: Build a model of rule learning from legitimate-branch feedback and measure the bias the conditioning results predict for learned rules. (who: agent)
+- legitimacy-against-plain-telling: round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-statement-against-plain-telling; decision: 2026-11-29--legitimacy-non-manipulation-first-then-the-gap; decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement
 - legitimacy-reasons-programme: decision: 2026-10-22--map-canonical-index-program-maintainer-handles
 - legitimacy.answerable: round: projects/normativity/legitimacy/rounds/2026-09-07-final-pressure-pass; work order: ATTENTION #78
 - legitimacy.endpoint-only-insufficient: round: projects/normativity/legitimacy/rounds/2026-09-07-final-pressure-pass; decision: 2026-09-25--legitimacy-internal-external-robust-openness-external; work order: ATTENTION #78
@@ -4481,6 +4553,11 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - per-sentence-whole-belief-page: Write a wiki page on per-sentence versus whole-belief trust principles, citing lit-ddb-facts' Convexity.lean and its lexHalf examples. (who: agent); files: wiki/
 - permissive-morphisms-wanted: Define a notion of morphism more general than condensation's single-source maps and check by hand on the coin-bias example and the xor triple whether it preserves perfect condensation. (who: agent)
 - persistent-push-steers: Prove persistent_push_steers (T10.1) or its existential fallback from the footholds push_pins_day_price and the alternating-schedule refutation. (who: agent); open statement: `persistent_push_steers`; files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-exo-trader
+- plain-telling-choice: round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-statement-against-plain-telling; decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement
+- plain-telling-composed: round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-statement-against-plain-telling; decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement
+- plain-telling-gap: round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-statement-against-plain-telling; decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement
+- plain-telling-reward-capped: round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-statement-against-plain-telling; decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement
+- plain-telling-statement: round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-statement-against-plain-telling; decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement
 - planned-pages-resolved: Write or delete each of the 17 unlinked names in the wiki index. (who: agent); files: projects/deference/note-dump-2026-08-11/wiki/index.md
 - policy-grouping-argument: Outline an argument, from the Smoking Lesion inputs D1 to D10, that grouping decision points into policies is justified, quoting published writing for any position attributed to a person. (who: agent)
 - policy-level-total-trust: Write a page on policy-level trust: a policy as a sequence of actions the novice observes, trust in the policy as Value over the menus it induces, and where the selection to condition on disappears, ending in a precise question or a reason none can be stated. (who: agent)
@@ -5792,7 +5869,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-148 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-149 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-15 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
-| item-150 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
+| item-150 | leaf/route | 2 (both) | AI number, given plain-telling-composed@valid, given: conditionals not judged | open | 0 | 2 |
 | item-151 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-152 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-153 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
@@ -5801,13 +5878,13 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-156 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-157 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-158 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
-| item-159 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
+| item-159 | leaf/route | 2 (both) | AI number, given plain-telling-reward-capped@valid, given: conditionals not judged | open | 0 | 2 |
 | item-16 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
-| item-160 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
-| item-161 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
-| item-162 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
-| item-163 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
-| item-164 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
+| item-160 | leaf/route | 2 (both) | AI number, given plain-telling-gap@valid, given: conditionals not judged | open | 0 | 2 |
+| item-161 | leaf/route | 2 (both) | AI number, given plain-telling-reward-capped@valid, given: conditionals not judged | open | 0 | 2 |
+| item-162 | leaf/route | 2 (both) | AI number, given plain-telling-reward-capped@valid, given: conditionals not judged | open | 0 | 2 |
+| item-163 | leaf/route | 2 (both) | AI number, given plain-telling-choice@valid, given: conditionals not judged | open | 0 | 2 |
+| item-164 | leaf/route | 2 (both) | AI number, given plain-telling-composed@valid, given: conditionals not judged | open | 0 | 2 |
 | item-17 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-18 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-19 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -6094,6 +6171,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | legit-v1-improvable.residual | leaf/route | 2 (both) | AI number | open | 0 | 2 |
 | legit-weighted-objective-improvable | or | 2 (both) | AI number, held by legitimacy, improvement claim on legit-objective-proposals (reality: how legitimacy considerations enter an AI's choices) | open | 0 | 1 |
 | legit-weighted-objective-improvable.residual | leaf/route | 2 (both) | AI number | open | 0 | 2 |
+| legitimacy-against-plain-telling | frame | 2 (both) |  | open | 1 | 0 (informs no goal) |
 | legitimacy-as-local-rules | or | 2 (both) | AI number | open | 2 | 2 |
 | legitimacy-blocks-wireheading | leaf/step | 2 (both) | AI number, given wirehead-decline-toy | open | 1 | 1 |
 | legitimacy-conditioned-reflection.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, given legitimate-versus-legitimizing | open | 1 | 2 |
@@ -6655,6 +6733,31 @@ The outside option and the undescribed failure, each a cases node over the outco
 | pic-wrapper-needed | leaf/picture | 2 (both) | AI number | open | 0 | 0 (informs no goal) |
 | pic-wrapper-piecemeal-suffices | leaf/picture | 2 (both) | AI number | open | 0 | 0 (informs no goal) |
 | pic-wrapper-residual | leaf/picture | 2 (both) | AI number | open | 0 | 0 (informs no goal) |
+| plain-telling-choice.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
+| plain-telling-choice.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| plain-telling-choice.improvable | or | 2 (both) | improvement claim on plain-telling-choice (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
+| plain-telling-choice | and | 2 (both) | hypotheses unread | open | 1 | 4 |
+| plain-telling-choice.record | leaf/record | 2 (both) | hypotheses unread, no belief, not in a claims registry | open | 1 | 4 |
+| plain-telling-choice.residual | leaf/route | 2 (both) | AI number, given plain-telling-choice@valid, given: conditionals not judged | open | 0 | 2 |
+| plain-telling-composed.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 5 |
+| plain-telling-composed.complete | leaf/completeness | 2 (both) |  | open | 1 | 5 |
+| plain-telling-composed.improvable | or | 2 (both) | improvement claim on plain-telling-composed (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
+| plain-telling-composed | and | 2 (both) | hypotheses unread | open | 1 | 5 |
+| plain-telling-composed.record | leaf/record | 2 (both) | hypotheses unread, no belief, not in a claims registry | open | 1 | 5 |
+| plain-telling-composed.residual | leaf/route | 2 (both) | AI number, given plain-telling-composed@valid, given: conditionals not judged | open | 0 | 2 |
+| plain-telling-gap.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
+| plain-telling-gap.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| plain-telling-gap.improvable | or | 2 (both) | improvement claim on plain-telling-gap (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
+| plain-telling-gap | and | 2 (both) | hypotheses unread | open | 1 | 4 |
+| plain-telling-gap.record | leaf/record | 2 (both) | hypotheses unread, no belief, not in a claims registry | open | 1 | 4 |
+| plain-telling-gap.residual | leaf/route | 2 (both) | AI number, given plain-telling-gap@valid, given: conditionals not judged | open | 0 | 2 |
+| plain-telling-reward-capped.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 6 |
+| plain-telling-reward-capped.complete | leaf/completeness | 2 (both) |  | open | 1 | 6 |
+| plain-telling-reward-capped.improvable | or | 2 (both) | improvement claim on plain-telling-reward-capped (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
+| plain-telling-reward-capped | and | 2 (both) | hypotheses unread | open | 1 | 6 |
+| plain-telling-reward-capped.record | leaf/record | 2 (both) | hypotheses unread, no belief, not in a claims registry | open | 1 | 6 |
+| plain-telling-reward-capped.residual | leaf/route | 2 (both) | AI number, given plain-telling-reward-capped@valid, given: conditionals not judged | open | 0 | 2 |
+| plain-telling-statement | leaf/assumption | 2 (both) | AI number | open | 1 | 0 (informs no goal) |
 | planned-pages-resolved | leaf/task | 2 (both) | AI number | open | 1 | 1 |
 | pointwise-law-not-forceable | leaf/step | 2 (both) | AI number | open | 0 | 1 |
 | policy-fairness-hypothesis | leaf/hypothesis | 2 (both) | AI number | open | 0 | 8 |
@@ -7490,4 +7593,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 1a03b10db7f4934455af929c -->
+<!-- generated_hash: a8040404ac061bd657b821f4 -->

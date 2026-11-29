@@ -8927,3 +8927,52 @@ follow-ups, on `main` since before the rule, were searched by word and not edite
 editing files that pull request #149 does not touch, which the dispatch reserves by its
 treatment of the case bank. (5) *Names, provisional:* item number F13; the anchors
 `2026-11-29--pr-149-merged-after-consolidation` and `2026-11-29--restated-cases-replaced`.
+
+### 2026-11-29 — the map, the wiki and the round's record are brought to the statement against plain telling
+<!-- decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement; touches: node:legitimacy, node:legitimacy-against-plain-telling, node:plain-telling-statement, item:150, item:159, item:160, item:161, item:162, item:163, item:164 -->
+
+**Agent-decided, reversible** (the twenty-fifth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-25.md`). (1) *The concept.*
+`manipulation-as-induced-mistake` in `state/concepts.json` keeps its id and title; its blurb
+states the statement against plain telling, its three clauses, that it is by his lights, the
+two results with it as hypothesis, the re-description, and that nothing of these is
+registered. Of its seven edges three change relation, their old relation being false of the
+statement: from `estimation-and-action-mistakes`, *defines* to *shapes* and *contrast* (the
+third clause is her regret by her own lights; her miscalibration is not the test of his
+conduct); from `honest-conduct`, *defines* to *contrast* (the reference is a plain telling,
+where that concept's is a set of policies permitted to a role); from `options-condition`,
+*shapes* to *contrast* (what he does to her options is her authority's). Three keep their
+relation with the reason restated (from `noggle-mistake-account`, to `legitimacy-line`, from
+`presumed-check-in`), one is unchanged (to `legitimate-and-sound`), and one is added, *uses*,
+from `deconfusing-corrigibility`. Rejected: a new concept beside it, which would leave two
+nodes for one account. (2) *The map.* A frame, `legitimacy-against-plain-telling`, is filed as
+a plan root of `legitimacy`, its owner the maintainer whose sentence the statement is and its
+question drawn from `2026-11-29--legitimacy-non-manipulation-first-then-the-gap`; the owner
+has not confirmed the decomposition. Its roots: the statement as a claim
+(`plain-telling-statement`); four kernel-checked results as formal results with unread
+hypotheses and no `registry_id`, one from `LegitimacyPlainTelling.lean` (`gap`), one from
+`LegitimacyReward.lean` (`History.best_interests_capped`) and two from `LegitimacyChoice.lean`
+(`legit_choice_near_telling`, `best_interests_of_legit`); and beside each its improvement
+claim, whose routes are items 160; 159, 161 and 162; 163; 150 and 164. Those seven item nodes
+become routes, each conditioned on its result's validity, and leave the `holds` of
+`legitimacy`; their Statements and entries are unchanged. Rejected: a formal result for each
+of the 283 theorems of the three files, which the map's form for unread hypotheses does not
+need and no reader would use; and filing the new nodes in `holds`, where an improvement claim
+is listed and not ranked. (3) *The held results of earlier accounts.* `appraisal.*`,
+`scoring.*` and `legitimacy.line3-range` under `legitimacy` are registered `lean-proved` in
+`projects/normativity/CLAIMS.md`, and each node's Statement is its theorem, which holds of its
+definitions and states no account of the line; none is changed. (4) *The wiki.* In
+`wiki/Legitimacy.md` the passage that describes this line's account is the section
+*Manipulation: legitimate as distinct from sound* from its paragraph on the wrongs of conduct
+to its end, with the status line at its head; it is replaced at 66 lines for 54, its links
+pinned to a commit of this branch; the paragraph on what legitimacy is for and the rest of the
+page are unchanged. Rejected: replacing the one paragraph on the wrongs of conduct alone,
+which would leave the paragraphs after it describing an account the statement replaced.
+(5) *Estimates.* Sixteen, in `graph/events/claude-fable-5-2.jsonl`, which this follow-up
+creates: on the statement, the four bridges, the seven routes and the four residual routes.
+(6) *Names, provisional:* the node ids `legitimacy-against-plain-telling`,
+`plain-telling-statement`, `plain-telling-gap`, `plain-telling-reward-capped`,
+`plain-telling-choice` and `plain-telling-composed`, with `.record`, `.bridge`, `.complete`,
+`.improvable` and `.residual` on each of the last four; the anchor
+`2026-11-29--legitimacy-map-and-record-brought-to-the-statement`; the verdict kind
+`follow-up-25`.
