@@ -20,5 +20,5 @@ cases, when a number or a status in a document is not the one computed, when a t
 runner reads is empty, or when a document names a Lean declaration its file does not declare.
 Python 3.9+ standard library; exact rationals; no network. `tests/run.py` hands over to
 `run.py` so the repository-level runner finds it. The Lean, from `lean/`:
-`~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.LegitimacyOwnValues` (in CI,
-the `lean` job).
+`~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.LegitimacyAdmissible` (it
+imports `LegitimacyRecord`), and the same with `LegitimacyOwnValues` (in CI, the `lean` job).
