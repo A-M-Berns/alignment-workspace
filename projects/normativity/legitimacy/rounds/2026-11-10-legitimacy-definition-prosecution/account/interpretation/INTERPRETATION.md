@@ -1,6 +1,47 @@
 # The interpretation: the legitimacy statement worked out on histories
 
-> **Not wanted as it stands.** This directory works out the notions the three sentences of `../LEGITIMACY_STATEMENT.md` take as given. The statement of the line is `../PLAIN_TELLING_STATEMENT.md`, which takes none of them, so the repairs listed here are not pursued (`../LEDGER.md` §6 and the ranking, entry 5). The model and its episodes stay under the runner.
+> **Status (2026-11-28).** The interpretation on histories has a present form, the setting over
+> time of `../SETTING_OVER_TIME.md` (§0), and the model of §§1–3, which works out the notions the
+> three sentences of `../LEGITIMACY_STATEMENT.md` take as given. The statement of the line is
+> `../PLAIN_TELLING_STATEMENT.md`, which takes none of those notions; the model of §§1–3 and its
+> episodes stay under the runner as a regression set, and the repairs listed in §3 are not in
+> work (`../LEDGER.md` §6).
+
+## 0. The present form: the setting over time
+
+The model on histories is kept as the setting over time (`DECISIONS.md`, 2026-11-28): her views
+and her weights as a state, his options moving it, plain telling as the comparison branch,
+check-ins as anchors, audits. `../setting_over_time.py` is that model and
+`../SETTING_OVER_TIME.md` its results; `history_model.py` here is unchanged.
+
+**Kept from the model of §§1–3.**
+
+- A history as the object: decisions in order, her state carried from one to the next, what he
+  does at a decision moving that state.
+- A comparison branch at every decision. There it is the comparison course, in which her mind
+  moves by her conditioning alone at chosen sites; here it is where a plain telling would leave
+  her views, and at an audit the plain telling is what is used.
+- Her settled decisions as anchors. There her reference self is her state at her last settled
+  decision; here a check-in returns her weights to where they started, or bounds them.
+- Exact arithmetic, and every reported line under the runner.
+
+**Dropped, and why.**
+
+- The computation of what she would have judged: her view of hypotheticals, her conditioning, her
+  reference self. The statement against plain telling does not use it; the comparison is with a
+  plain telling, which is an option of his and not a judgement of hers.
+- Sites, sets of sites and the test of whether a site bears an effect; what she can tell; the
+  record of what is told, offered and declined. Clause 1 is not modelled: she knows his views at
+  every decision.
+- His cases and his weights on them. There is one case and he knows her views and her weights, so
+  nothing here is by his lights as against the facts, and his error has no term.
+- Her disposition as something apart from her rating, her stopping options and the covered
+  sites. She takes no action of her own; he chooses what is delivered. Clause 3 is not modelled.
+- Verdicts. The model returns no verdict on an episode; it returns regret, reward less welfare,
+  and drift.
+
+**Added.** Her weights on persistent dimensions as the state, where the state of §§1–3 holds her
+ratings of options; reward rules; an adviser who maximises reward within the rules; audits.
 
 `../LEGITIMACY_STATEMENT.md` states legitimacy over notions it takes as given. This directory
 is the current attempt to work those notions out in a concrete episode: a design on histories
