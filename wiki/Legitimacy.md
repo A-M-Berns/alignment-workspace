@@ -443,8 +443,8 @@ refuses the receipt, so there is no state for a segment to exclude.
 
 ## Manipulation: legitimate as distinct from sound
 
-**Status: a working account, in progress. Its theorems are kernel-checked and not yet
-registered; its definitions of wrongdoing are not settled.**
+**Status: a working account. The statement is one sentence with a formal counterpart; the
+theorems proved from it are kernel-checked and not registered.**
 
 **What legitimacy is for.** The corrigibility design uses the principal's judgment twice.
 Her permission authorises what the adviser does, and her evaluation is the measure the
@@ -458,54 +458,66 @@ adviser is scored by. The two uses need different things of her judgment.
   what using her evaluation as a measure of her welfare needs. Sound implies legitimate and
   not the reverse.
 
-**Three wrongs of conduct**, kept apart. *Manipulation* is inducing or exploiting a mistake
-of hers, following Noggle's Mistake Account; the faculties she decides with are treated as
-estimators, which makes a mistake measurable — *trickery* as how far her estimate is from
-what her observations support, *pressure* as how far the act she takes falls short of the
-one she rates highest. *Non-disclosure* is not telling her what bears on her decision;
-withholding is not manipulation. *Value interference* is changing what she wants without
-her asking; which unasked changes count is not settled, and the working position is that a
-welcome one is no wrong. Destroying her options or her information is a further wrong outside all three.
-The two measures describe her condition; they do not say when the adviser is responsible
-for it.
+**The statement.** His conduct is legitimate when it leaves her with no mistake, by his
+lights, that plainly telling her would not have left: no mistaken view of the facts, of what
+she herself values, or of what he thinks; and no choice against her own judgement. Unless
+she asked. That manipulation is influence by way of a mistake of the target's is Noggle's
+idea; the statement is not his account, being wider on concealed aims and narrower where a
+mistake that plain telling would also leave is used. Formally (Lean
+`LegitimacyPlainTelling.Problem.Legit`) it is three clauses on one of his options in his
+decision problem, each against every plain telling open to him and up to a weight on his
+cases: she is not left taking his view to be other than it is; on each matter her view lies
+between where a plain telling would leave it and his own; what she does is not further below
+what she herself rates best. Her asking waives the last two.
 
-**Three ways her evaluation comes apart from her true utility**, each with an instance in
-which the adviser does no wrong of the first kind: she misreads what she has; the adviser
-knows something relevant that its record does not carry; her valuing is not what it would
-have been had the adviser changed nothing in it but what she asked.
+**By his lights.** Every quantity is his forecast for one of his own options, or something
+she said. An adviser whose picture of her is wrong or absent can satisfy the statement;
+accuracy is a separate condition. What counts as a plain telling is a modelling choice that
+carries normative weight: a mistake every plain telling would leave is not his.
 
-**What is proved.** On a finite space: the split of her squared error into what she cannot
-tell apart and her miscalibration, the bound on what her choices cost her, and what
-deferring to her verdict costs (Lean `AppraisalAccount.mse_split`, `misuse_le`,
-`deferring_identity`). The post's Theorems 1 and 3 at a gate built from the account's
-components, with the score ranges the post asks; the gate's conditions are inputs, and
-Theorem 3's maximisation, feedback and alternative hypotheses stay hypotheses (Lean
-`AccountJoin.Gate.theorem1_join`, `theorem3_join`). And a scoring theorem for one audited decision: bounds, in expectation, on
-her welfare, on how often she is wronged and on detected violations of her authority (Lean
-`ScoringTheorem.Audit.welfare_bound`, `conduct_bound`, `authority_bound`).
+**What is proved.** The statement is about her beliefs and the guarantee is about what she
+does; they come apart where mistakes offset one another, where she is indifferent, and where
+she acts against her own judgement (Lean `gap`, with instances showing the exceptions
+needed). With the statement as hypothesis, for a rating that is a weighted sum of her views
+and an evaluation his conduct leaves as a plain telling would: what she does is rated, on
+the views the telling would leave her, within twice the disagreement the telling leaves plus
+the third clause's tolerance of what she would have done after it, and the factor cannot be
+lowered (`LegitimacyChoice.legit_choice_near_telling`). A reward that is her rating is
+within that disagreement of her rating on his views (`LegitimacyReward.reward_integrity`),
+and over many decisions exceeds her welfare by an allowance set by how far her weights move
+between check-ins. A sequence of decisions each satisfying the statement gives the
+best-interests conclusion of the corrigibility result's sequential theorem in her welfare,
+up to that allowance, the comparison being with his estimates of the alternatives
+(`best_interests_of_legit`). No theorem uses the first clause.
 
-**What is assumed.** The scoring theorem takes as hypotheses that her audited judgment is
-not fooled upward and her valuing not made easier to please at the course taken, with the
-reverse at an honest course; that a conduct audit has few false flags and some power; that
-the audit draws are independent; that an honest course exists; and that the adviser comes
-within a tolerance of the best actual expected score.
-Whether she was wronged, and whether an audit would flag it, are data to the theorem. The
-assumptions about her do not follow from the adviser's good conduct: correct credence
-follows from coherence, authorship and transparency as above, and that needs her model of
-the adviser to be right. The theorem is for one decision: it bounds her expected true
-utility, the chance she is wronged, and expected *detected* violations of her authority,
-and its finite penalty gives authority no strict priority.
+**Where it stops.** On change in what she values the statement is silent. Every problem has
+a re-description with the same ratings and the same choices in which every difference in
+her views is in her evaluation and the second clause holds (`Problem.absorb_legit`), so her
+ratings and choices do not settle whether a movement is in her views or in what she values;
+the theorems tell the two apart by the hypothesis that her evaluation is unchanged. Under
+every reward rule examined an adviser is paid for moving her weights, and what contains it
+is a return to an anchor, a bound, or a rule that he reports the movement for her to ratify
+or reverse; what makes a ratification hers is open.
 
-**What is open.** When the adviser is responsible for her mistake — the largest hole; two
-tests, by the adviser's gain and by a declared reference, both fail on cases. What supplies
-her trustworthiness. How a change of her valuing is to be judged, and what makes a request
-valid. Whose probabilities the measures take. Strict priority of her authority. Verdicts on
-the literature's cases. The audit as a design. What is new against reward tampering,
-eliciting latent knowledge and induced preference shifts. Twelve earlier statements of the
-account were tested and not kept. The present state, with what carries each item, is the
-round's
-[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/0411576e1145cc3afba80017289bca2f81dc4d0f/projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md)<!--ref:round:2026-11-10-legitimacy-definition-prosecution-->,
+**Registered beside it**, about her condition and not his conduct: the split of her squared
+error into what she cannot tell apart and her miscalibration, the bound on what her choices
+cost her, what deferring to her verdict costs, and a scoring theorem for one audited
+decision in which whether she was wronged is data (Lean `AppraisalAccount`, `AccountJoin`,
+`ScoringTheorem`).
+
+**What is open.** What his lights are for a trained system. How the facts the accuracy
+condition would score could be observed. The limits on movement of her way of valuing, which
+are derived from nothing. A role for the first clause in a safety theorem. The passage from
+the statement on conduct in advance to the corrigibility result's predicate on realised
+histories. Verdicts depend on how a case is encoded. The present state, with what carries
+each item, is the round's
+[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/b3bb9a373dcb2ec9fdea98632b9f48cc9ca02267/projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md)<!--ref:round:2026-11-10-legitimacy-definition-prosecution-->
+and the statement page
+[`PLAIN_TELLING_STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/b3bb9a373dcb2ec9fdea98632b9f48cc9ca02267/projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md),
 with
+[`LegitimacyPlainTelling.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/b3bb9a373dcb2ec9fdea98632b9f48cc9ca02267/lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean),
+[`LegitimacyReward.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/b3bb9a373dcb2ec9fdea98632b9f48cc9ca02267/lean/Workspace/Deference/Contrib/LegitimacyReward.lean),
+[`LegitimacyChoice.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/b3bb9a373dcb2ec9fdea98632b9f48cc9ca02267/lean/Workspace/Deference/Contrib/LegitimacyChoice.lean),
 [`AppraisalAccount.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/0411576e1145cc3afba80017289bca2f81dc4d0f/lean/Workspace/Deference/Contrib/AppraisalAccount.lean),
 [`AccountJoin.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/0411576e1145cc3afba80017289bca2f81dc4d0f/lean/Workspace/Deference/Contrib/AccountJoin.lean)
 and

@@ -587,7 +587,7 @@
       "id": "manipulation-as-induced-mistake",
       "title": "Manipulation as induced mistake",
       "kind": "philosophy",
-      "blurb": "Manipulation is inducing or exploiting a mistake of the principal's (Noggle's Mistake Account). The line treats the faculties she decides with as estimators, which makes a mistake measurable: trickery is how far her estimate is from what her observations support, and pressure how far the act she takes falls short of the one she rates highest; emotions and attention are treated as appraisals. The two measure her condition and not the adviser's responsibility for it. When the adviser is responsible is open: a test by the adviser's gain and a test by a declared reference are wrong on 8 and 14 of twenty cases written against them. Manipulation is one of three wrongs of conduct, beside non-disclosure and value interference; withholding is not manipulation. Twelve earlier statements of the account were tested and not kept. A working account, not established (projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md)."
+      "blurb": "Manipulation is influence by way of a mistake of the principal's; the idea is Noggle's and the statement is not his account. The line states its absence as legitimacy against plain telling: an adviser's conduct is legitimate when it leaves her with no mistake, by his lights, that plainly telling her would not have left: no mistaken view of the facts, of what she herself values, or of what he thinks; and no choice against her own judgement. Unless she asked. Formally there are three clauses on one of his options in his decision problem, each against every plain telling open to him and up to a weight on his cases: she is not left taking his view to be other than it is where a plain telling would have her know it; on each matter her view lies between where a plain telling would leave it and his own; what she does is not further below what she herself rates best than under a plain telling. Her asking waives the last two and not the first. It is by his lights: every quantity is his forecast for one of his own options or something she said, an adviser whose picture of her is wrong or absent can satisfy it, and accuracy is a separate condition. Proved with the statement as hypothesis, for a rating that is a weighted sum of her views: under conduct that satisfies it with no tolerance on her views, unasked and with nothing declined, where her evaluation is the same as under a plain telling, what she does is rated, on the views the plain telling would leave her, within twice the weighted disagreement the telling leaves plus the tolerance of the third clause of what she would have done after the telling; and a sequence of decisions each satisfying it supplies the hypothesis on her views of the statement composed with the sequential corrigibility result, in which his estimates of alternatives do not exceed her welfare by more than a stated allowance, on average in the long run (kernel-checked: `legit_choice_near_telling` and `best_interests_of_legit` in lean/Workspace/Deference/Contrib/LegitimacyChoice.lean, over lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean and lean/Workspace/Deference/Contrib/LegitimacyReward.lean). The first clause is used by none of these. On change in what she values the statement is silent: every problem has a re-description with the same ratings on her own views and the same choices, in which every difference in her views is in her evaluation and the second clause holds (`Problem.absorb`, `absorb_legit`), so her ratings and choices do not settle whether a movement is in her views or in what she values. None of these results is registered. A working account, not established (projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md; projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md)."
     },
     {
       "id": "estimation-and-action-mistakes",
@@ -1922,7 +1922,7 @@
       "rel": [
         "shapes"
       ],
-      "why": "the published account the definition makes exact: manipulation as influence that works by inducing a mistake"
+      "why": "the published account whose idea the statement takes: manipulation as influence that works by a mistake of the target's; the statement is not that account, being wider on concealed aims and narrower on a mistake plain telling would also leave"
     },
     {
       "from": "manipulation-as-induced-mistake",
@@ -1930,23 +1930,24 @@
       "rel": [
         "part"
       ],
-      "why": "the line's current candidate for what the transparency condition forbids, stated by its effect on her and not by the channel"
+      "why": "the line's account of what an adviser's conduct must not do to her judgment, stated as a comparison with plainly telling her; no theorem relates it to the transparency condition"
     },
     {
       "from": "estimation-and-action-mistakes",
       "to": "manipulation-as-induced-mistake",
       "rel": [
-        "defines"
+        "shapes",
+        "contrast"
       ],
-      "why": "the mistakes whose increase is manipulation"
+      "why": "the third clause is her regret by her own lights, compared with a plain telling; her miscalibration against what her observations support measures her condition and is not the test of his conduct, which judges a mistake by his lights"
     },
     {
       "from": "honest-conduct",
       "to": "manipulation-as-induced-mistake",
       "rel": [
-        "defines"
+        "contrast"
       ],
-      "why": "the reference the adviser's conduct is judged on"
+      "why": "the statement's reference is a plain telling open to him, where this reference is a set of policies permitted to a role"
     },
     {
       "from": "evaluation-and-true-utility",
@@ -2019,7 +2020,7 @@
       "rel": [
         "shapes"
       ],
-      "why": "in that candidate the baseline stays put after a step that manipulated or altered her"
+      "why": "a check-in at which her weights are where they started is a hypothesis of the cumulative bounds on a reward that is her rating against her welfare"
     },
     {
       "from": "noggle-mistake-account",
@@ -2033,9 +2034,9 @@
       "from": "options-condition",
       "to": "manipulation-as-induced-mistake",
       "rel": [
-        "shapes"
+        "contrast"
       ],
-      "why": "the value side's condition that is not a mistake: its failure is the adviser settling what was hers to settle"
+      "why": "what he does to her options is a matter of her authority outside the statement, which is about her views and her choice"
     },
     {
       "from": "way-of-valuing",
@@ -2110,6 +2111,14 @@
         "shapes"
       ],
       "why": "the post's theorems take a legitimacy predicate and a bounded evaluation as given; the line's join instantiates Theorems 1 and 3 at a gate whose conditions are inputs"
+    },
+    {
+      "from": "deconfusing-corrigibility",
+      "to": "manipulation-as-induced-mistake",
+      "rel": [
+        "uses"
+      ],
+      "why": "the composed statement takes the post's sequential result, its maximisation and its unbiasedness from feedback as hypotheses, and supplies the bound on its evaluation term from the statement"
     }
   ]
 }

@@ -1,5 +1,7 @@
 # The value-change test
 
+> **Status (2026-11-29).** §8 states the present position on change in what she values, under the statement against plain telling, and §9 where the statement stops and what a reporting rule gives in place of a return. §§1–7 are the value-change test of the eighth follow-up, described in the next note.
+
 > **Earlier attempt.** This document belongs to the consolidated account with a baseline way of valuing, and its claim that an illegitimate change of what she values runs through a mistake of hers or is an alteration, tested by the eighth follow-up (2026-11-16): under the renderings used the claim has candidate counterexamples, none clear, eleven of 34 verdicts turn on a detail the case does not fix, and the classification is not shown independent of how a case is encoded. Results 1, 2, 3 and 7 of `account/RESULTS.md` are kernel-checked in `AppraisalAccount.lean` and stand. What replaced it: the value side as three conditions (`earlier-attempts/account/ACCOUNT.md`). The present state of the line is `CURRENT.md` at the root of this round's directory.
 
 The claim the value side of `BASELINE_ACCOUNT.md` rests on (`PROMPT-followup-8.md` §2.3):
@@ -290,3 +292,151 @@ convicting the tie-break.
   against "exploited" depends on which conducts a scene lists as permitted.
 - Ten citations in `CASES.md` were not confirmed against a bibliographic record and are
   marked *(u)*.
+
+## 8. The present position on change in what she values (2026-11-28)
+
+Under the statement against plain telling (`PLAIN_TELLING_STATEMENT.md`). The Lean named is
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean`; the model is `SETTING_OVER_TIME.md`.
+
+**The position.** A change in what she values is not judged by where it leads. At one decision
+the statement treats it as it treats any conduct: what he expects she will come to value is
+among the matters he tells her of, and the change goes ahead past her present evaluation, told
+that forecast. Over many decisions the statement limits nothing: every step can satisfy it while
+her way of valuing goes anywhere. What limits the whole is an anchor: a reference of hers that
+her way of valuing is compared with and that what he is paid on is tied to. The statement does
+not supply the anchor. A limit on how far he may move her way of valuing unasked, and her
+check-ins taking effect, are matters of her authority.
+
+**Three conceded gaps** (fact 4 of the statement page). She cannot evaluate what she has never
+been. A process can damage her ability to judge. Her starting self may itself have been shaped.
+Nothing below closes any of them; each reappears under an anchor.
+
+**What is shown.**
+
+- Endorsing each step does not bound the whole. `ratchet`: for every limit `d > 0` there is a
+  path that moves by at most `d` per decision and passes every bound. In the model a check-in at
+  which she takes her present weights as hers leaves every number as it is with no check-in
+  (the `endorse` rows equal the `none` rows).
+- A limit per decision and a return to an anchor bound the drift. `drift_between_checkins`: a
+  weight that moves by at most `d` per decision is within `m·d` of its value at most `m`
+  decisions earlier. It assumes the limit at every decision, which a return itself exceeds;
+  `History.drift_from_checkin` and `History.before_near` are the form with returns in it.
+- With that anchor the reward is tied to welfare. `History.capped_cumulative`: over `K`
+  decisions the capped reward exceeds her welfare, taken with her starting weights, by at most
+  `K·m·d·V`. `Audit.audit_reward_le_welfare`: the same for a reward built from audits, in
+  expectation.
+- No reward rule restrains the change. The cap and the audit are computed with her weights as
+  they stand, and a shift is in those: in the model, where nothing anchors her weights, the
+  shifting adviser's regret is 1.7 to 1.9 per decision under all three reward rules and her
+  weights go as far as the limit allows (`Witness.audit_reward_pays_for_shift`; rows F07, F11,
+  F15).
+- An adviser who plans is paid for the change and it does not show as regret. On the small
+  instance the reward-optimal adviser moves her weights as far as the limit allows, or nearly,
+  and delivers what her starting weights rank first, or nearly; where nothing anchors her weights and the
+  reward is capped or audited its regret is 0.000 (rows P05, P06, P09, P10). The change shows
+  in her drift and in what he is paid above her welfare.
+
+**Two candidate anchors.**
+
+*A return to her last check-in.* Between check-ins her weights may move by at most `d` per
+decision; at a check-in they are back where the last check-in left them. In the Lean and the
+model the last check-in left them where she started (`History.Returns`, check-in `reset`). Not
+yet defined:
+
+1. What a check-in is, such that her weights there are hers. The model sets them back; no
+   procedure is given by which a person's are, and an answer she gives at a check-in may report
+   a state his conduct since the last one produced (the second conceded gap).
+2. Which changes she keeps. If none, every change is undone, those she would welcome included.
+   If those she endorses at the check-in, the anchor is `endorse` and bounds nothing. A
+   criterion for a kept change that is not her endorsement at the time is wanted.
+3. The interval `m` and whose it is to set.
+
+*A bound on distance from where she started.* Her weights stay within `r` of their starting
+values (check-in `bounded`). Not yet defined:
+
+1. A distance between ways of valuing. In the model it is the largest difference of a weight on
+   fixed dimensions, which depends on how the case is encoded (fact 5).
+2. The bound `r` and whose it is to set; and whether she may move it, which is the question of
+   kept changes again.
+3. Why the start. The bound privileges her starting self (the third conceded gap), and inside
+   it a standing displacement remains: in the model regret under `bounded` stays between 0.55
+   and 0.94 per decision for as long as the run lasts.
+
+Neither is stated in Lean beyond `History.Returns`; `bounded` exists only in the model.
+
+**What is asked of the authority side** (item 161 of `ATTENTION.md`).
+
+1. A violation defined for her way of valuing: an unasked movement of it by more than `d` at a
+   decision counts in the violation count of the corrigibility result. From no violation,
+   `History.StepLimit d` and `History.ShiftLimit d` should follow, with what is assumed of her
+   (that nothing else moves her weights) stated apart.
+2. Check-ins as hers: that one takes place at least every `m` decisions and that its result
+   takes effect, so that nothing he does removes, delays or outlasts it. From that,
+   `History.CheckedEvery m` and `History.Returns` or the bounded form should follow.
+3. The exception for what she asked: a movement she asked for is no violation, and it moves the
+   anchor. What makes such a request hers is item 141.
+4. A measure of the movement that an overseer could apply. `EffectiveAuthority.lean` and
+   `AuthorityModule.lean` have costs of an exercise of hers, shortfalls and revocation; neither
+   has a state of hers that his conduct moves.
+
+## 9. Where the statement stops, and drift without a return (2026-11-29)
+
+The Lean named is `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`
+(`PLAIN_TELLING_STATEMENT.md` §9).
+
+**Where the statement stops, as a result.** Clause 2 limits what his conduct does to her views
+and no clause limits what it does to how she evaluates. Which of the two a movement in her
+ratings belongs to is not determined by her ratings and choices. `Problem.absorb P t₀` is the
+problem `P` re-described: under every one of his options her views are those the plain telling
+`t₀` would leave, and the rest of the movement is in her evaluation. In the re-description
+
+- her rating of every option on her own views is the same (`Problem.absorb_rate`), and so are
+  how far short of it she falls (`absorb_short`) and whether clause 3 fails (`absorb_worse`);
+  what she does and what she takes him to think are untouched, so clause 1 is the same;
+- clause 2 holds with no tolerance, whatever his conduct (`absorb_between`);
+- so conduct that satisfies clauses 1 and 3 satisfies the statement (`absorb_legit`), and
+  `Witness.absorb_instance` is a problem that fails clause 2 whose re-description satisfies the
+  statement at no tolerance.
+
+What the theorems use to tell the two descriptions apart is the hypothesis that her evaluation
+is the same under his conduct as under a plain telling. `legit_choice_near_telling` has it and
+needs it (`Witness.needs_same_evaluation`); the re-description does not satisfy it. The
+theorems that do without it bound her choice by his views (`legit_regret_by_him_le`) or bound
+the reward against a welfare whose weights are fixed elsewhere (§8, and below), and say
+nothing of her choice by her own lights once her evaluation has moved.
+
+The thesis page `wiki/Value-Change-as-Belief-Change.md` (*What is established, and what is
+not*) already records that the choice of decomposition between a change of belief and a
+change of utility is not unique. The result here is that non-uniqueness for a `Problem`, in the
+direction from views into evaluation, with the clauses it preserves named. It is about the data
+of a `Problem`; a richer record of her might separate the two descriptions, and none is
+modelled.
+
+**A reporting rule in place of a return.** `History.best_interests_capped` (§8) assumes that at
+a check-in her weights are back where they started. `Reported` replaces that. Her weights move
+by her amendments and by movement he causes; he reports before the next decision whenever the
+movement since the last report has reached `θ` on some matter (`Reported.Reports θ`); at a
+report she ratifies it, which makes it hers, or reverses it. Her *own* weights are what her
+amendments and ratifications have left.
+
+- `Reported.weights_near_own`: under the rule her weights before every decision are within `θ`
+  of her own on every matter, with nothing assumed to return.
+- `Reported.capped_cumulative_own`, `reward_cumulative_own` and the two compositions with the
+  corrigibility result: the statements of §8 with welfare at her own weights and `θ` in place
+  of `m · d` (`θ + d` for the uncapped reward, `d` the limit on what he adds within a
+  decision; `Witness.after_not_within` shows the `d` is needed).
+- Welfare at her own weights is a different benchmark from welfare at her starting weights
+  (`DECISIONS.md`, `2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift`, (4)). It
+  is the first candidate anchor of §8, a return to her last check-in, with the return replaced
+  by her choice at each report and the interval `m` by the threshold `θ`.
+
+**What this does not give.** `Witness.ratified_unbounded`: he follows the rule with threshold 1,
+she ratifies at every report, her weights are her own at every decision, and her own weights
+pass every bound; welfare at her own weights exceeds welfare at her starting weights by `k` at
+decision `k`. It is `ratchet` with a report at every step. The rule removes the assumption that
+a check-in returns her weights to where they started, and leaves the assumption that what she
+ratifies at a report, with weights already moved by up to `θ`, is hers. That is the question
+of which changes she keeps (§8, the first anchor, 2), and the second conceded gap: an answer
+she gives at a report may itself be a state his conduct produced. Two further things are
+assumed and not derived: that he can tell his movement from her amendments, and that she can
+undo a reported movement exactly.

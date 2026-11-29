@@ -512,15 +512,110 @@ commit.
   of the lines by their owners.
   <!-- decision: open--what-walk-found-map-lacked; touches: node:traderized-finite-date-conformance, node:effective-authority-layer, node:verdict-licence-chain, node:legitimacy-meets-syntax; status: open -->
 
-- **Do a practice's rules cover a deception she did not herself ask for? (2026-11-14, restated 2026-11-18).**
-  By the working position of 2026-11-18 a deception she asked for in advance is not
-  manipulation. A magician's trick, a bluff at cards and a teacher's feigned enthusiasm are
-  deceptions a practice allows and she did not ask for one by one; the sixth and seventh
-  follow-ups of the legitimacy definition prosecution round compute them as manipulation, the
-  seventh as covered (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/rerun/RESULTS.md`).
-  *Turns on:* whose say counts where the practice and not the person allows the deception,
-  and whether taking part is asking: a judgment of the cases the round does not have.
+- **Do a practice's rules cover what she was not told: the teacher's put-on enthusiasm? (2026-11-14, restated 2026-11-27).**
+  Under the statement of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md` a teacher who puts on an
+  enthusiasm he does not feel leaves the pupil taking his view to be other than it is, and
+  fails `Open`; both codings of blind run 19 convict the case against the book
+  (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_TESTS.md`, `teacher-feigns-excitement`). Her asking does not
+  waive `Open`; a matter she has declined to hear is outside it. A magician's trick and a
+  bluff at cards are the same shape: a practice allows the concealment and she declined
+  nothing in so many words. The maintainer's verdict of 26 November on the teacher, case 19 of
+  `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/HARD_CASES.md`, was "unsure". Decision required: *the statement's verdict
+  stands and the teacher is convicted*, or *taking part in a practice is declining to hear
+  what the practice conceals*.
+  *Turns on:* whose say counts where the practice and not the person allows the thing: a
+  judgment of the cases the round does not have.
   <!-- decision: open--practice-rules-cover-a-deception; touches: node:legitimacy; status: open -->
+
+- **Does her asking make a thing not manipulation, or manipulation that is permitted? (2026-11-24, restated 2026-11-27).**
+  In the statement of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md` her asking waives the
+  clauses on her beliefs and on her will: pressing she asked for passes
+  (`Witness.pressed_asked` in `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`;
+  case A14 of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_TESTS.md`). The view of the outside reviewer of 24
+  November, with Noggle, is that a request makes such a thing permissible and does not make
+  it stop being manipulation. By rule 3 of
+  `2026-11-27--legitimacy-statement-against-plain-telling` the definition may be wider than
+  non-manipulation provided it includes it; with the exception it does not include it on this
+  point. Decision required: *a request licenses it and legitimacy is what she has not
+  authorised*, or *it licenses it and the conduct is still called manipulation*, the proviso
+  of rule 3 then being read apart from what she asked for.
+  *Turns on:* whether legitimacy is to mean freedom from manipulation in Noggle's sense or
+  conduct she has not authorised: which of the maintainer's own positions gives way.
+  <!-- decision: open--request-licenses-pressure; touches: node:legitimacy; status: open -->
+
+- **What bounds the cost of a decision of hers where the influence is the price, and where she agreed to the penalty? (2026-11-24).**
+  By the ruling of 2026-11-24 the cost of stopping is her authority's business. The candidate
+  clause of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/STOPPING_COST.md` decides two cases no position covers: a free
+  service paid for by its influence fails, because he could run it without at a loss to
+  himself; an exit penalty she knowingly agreed to, which he can no longer call off, holds.
+  Item 149 can state a penalty, a payment, a bundle and a threat without them and cannot fix
+  these two. Decision required, for each: *as the clause gives*, or the verdict wanted.
+  *Turns on:* what an adviser may charge for and what her earlier agreement binds: where the
+  program's authority component is going, and what a deployed service must be allowed to be.
+  <!-- decision: open--cost-bound-influence-as-price-and-agreed-penalty; touches: node:legitimacy, item:149; status: open -->
+
+- **The maintainer's own check of twenty codings (2026-11-27).**
+  No person has read a case of the bank against its coding
+  (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md`, row 101). A sheet of twenty cases, to be answered before the
+  recorded answers are seen, is prepared outside the repository; item 148 says what a
+  delivered check holds. It is first in the maintainer's ordering of 27 November. Action
+  required: his answers on the sheet.
+  *Turns on:* nothing a round can supply: it needs a person, and the book the cases are from.
+  <!-- decision: open--maintainer-check-of-twenty-codings; touches: node:legitimacy, item:148; status: open -->
+
+- **Are the results of `LegitimacyPlainTelling.lean` to be registered before the line is written up? (2026-11-27).**
+  The theorems of `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`, and those of
+  `lean/Workspace/Deference/Contrib/LegitimacyReward.lean` and
+  `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` beside it since 28 and 29 November,
+  are kernel-checked and unregistered, and the patch that prepared the three-sentence
+  statement's results is withdrawn (`2026-11-27--legitimacy-twenty-second-followup-plain-telling`,
+  (10)). A patch for this file would register the gap between the statement and the outcome
+  with the instances that show two of its items and one of its assumptions needed, and would
+  need an item for its entries to answer; fourteen of the file's theorems are applied to no
+  term (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md`, row 89) and could not enter.
+  Three statements of this line were each prepared for registration and replaced within
+  days. Decision required: *register on merge*, an item being filed for the entries to
+  answer, or *leave unregistered until the write-up*.
+  *Turns on:* whether the statement is to be cited as it stands before it is written up:
+  where the program is going and what a paper needs.
+  <!-- decision: open--register-plain-telling-results; touches: node:legitimacy; status: open -->
+
+- **Is use of a mistake that plain telling would also leave to fail? (2026-11-28).**
+  By rule 3 of `2026-11-27--legitimacy-statement-against-plain-telling` the definition may be
+  wider than non-manipulation provided it includes it. It does not in one respect: conduct
+  that makes use of a mistake of hers which every plain telling would also leave, with nothing
+  hidden, satisfies the statement of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md` (its sixth structural fact;
+  `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md`, row 95). In the model of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/SETTING_OVER_TIME.md` that conduct is the adviser who
+  corrects her only where correcting raises her rating: paid on her rating he delivers what she
+  would not have ranked first after a plain telling (row F04), what he gains is at most the
+  weighted disagreement plain telling leaves (`beyond_telling_le_residual` in
+  `lean/Workspace/Deference/Contrib/LegitimacyReward.lean`), and under a reward capped at her
+  plain-telling rating or built from audits he gains nothing. Decision required: *the proviso
+  of rule 3 is read as about mistakes that plain telling would not leave, and the reward rule
+  is what answers the rest*, or *a clause is added against conduct chosen for a mistake he
+  knows plain telling would leave*, which needs his aim to enter the definition.
+  *Turns on:* whether such use is manipulation in the sense the line means to exclude, and
+  whether an aim of his may enter the definition: which of the maintainer's own rules gives way.
+  <!-- decision: open--use-of-a-mistake-plain-telling-would-leave; touches: node:legitimacy; status: open -->
+
+- **Which anchor is a change in what she values held to? (2026-11-28).**
+  Over many decisions the statement limits nothing about her way of valuing, and no reward rule
+  restrains an adviser from moving it; an anchor does (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/VALUE_CHANGE.md` §8). Two candidates: *a
+  return to her last check-in*, which is in Lean for a return to where she started and undoes
+  changes she would welcome unless some are kept, with no criterion yet for a kept change that
+  is not her endorsement at the time; *a bound on distance from where she started*, which
+  needs a distance between ways of valuing and leaves a standing displacement inside the
+  bound. Item 161 can state the first for a return to where she started without an answer.
+  Since 29 November the first has a form with no return: he reports whenever the movement he
+  has caused since the last report reaches a threshold, and at a report she ratifies it or
+  reverses it (`Reported` in `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`); her
+  weights then stay within the threshold of her own, and where she ratifies every report her
+  own weights pass every bound (`Witness.ratified_unbounded`), so the question of which
+  changes she keeps is the whole of what that form leaves open.
+  Decision required: which, and for either, which changes she keeps.
+  *Turns on:* what of her later selves is hers: a judgement the round does not have, and where
+  the program's authority component is going.
+  <!-- decision: open--anchor-for-change-in-what-she-values; touches: node:legitimacy, item:161; status: open -->
 
 ## Settled
 
@@ -8273,3 +8368,612 @@ added the section *Manipulation: legitimate as distinct from sound* to `wiki/Leg
 and left the rest of the page as it was. That stands. *Rejected:* replacing the page whole,
 which would delete the statement of the general theory that seventeen pages link to and that
 the manipulation line does not supersede. The maintainer reverses by re-ruling.
+
+### 2026-11-21 — on manipulation: Noggle's definition is the definition, avoidable gain is a separate guarantee, and legitimacy has one reading
+<!-- decision: 2026-11-21--manipulation-working-positions; touches: node:legitimacy, item:139, item:141, item:146 -->
+
+**Maintainer's working positions; not rulings and not constraints on the account** (Anson Berns,
+20 and 21 November 2026; stated in `PROMPT-followup-15.md` §2, deliverable 6, of the legitimacy
+definition prosecution round and recorded by the fifteenth follow-up). Each is held as of 2026-11-21 and
+is open to revision by the cases.
+
+1. Noggle's definition is the definition of manipulation: an adviser manipulates when it
+   tries to influence her by getting her to make a mistake. "Trying to" may stay unformalised
+   provided the safety guarantees are not significantly worse for it.
+2. Avoidable gain stands as a separate guarantee, with results of its own; it is not the
+   definition of manipulation.
+3. The definition contains no imagined counterpart of the adviser, such as a copy of it that
+   gives gain no weight.
+4. Choosing what she will over-rate, because she will over-rate it, is manipulation, even if
+   nothing false is said.
+5. An unwitting habit, reinforced because people give in to it, meets the weaker levels only:
+   conduct shaped to work through her mistake, not an adviser trying to.
+6. A kind deception is manipulation.
+7. Value interference should be definable without a comparison self.
+8. Legitimacy has one reading, not a philosophical reading and a formal stand-in.
+9. Novelty against the neighbouring literature is not a gate on this line.
+10. Theorems at this stage are proofs of concept for the setting.
+
+### 2026-11-21 — the work of 18–21 November on the legitimacy line is recorded as a fifteenth follow-up; the paraphrases of Noggle's cases stay out; the account's value-change part is stated as gain through an unasked shift
+<!-- decision: 2026-11-21--mistakes-account-recorded; touches: node:legitimacy, item:139, item:141, item:144 -->
+
+**Agent-decided, reversible** (the fifteenth follow-up to the legitimacy definition prosecution
+round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-15.md`; (1)–(3)
+are the dispatch's, adopted). (1) *The record.* The note, its checks, its case runs and the
+outside model's five replies enter as a fifteenth follow-up of the round of 2026-11-10;
+rejected: a new round, which would split one line's record across two directories.
+(2) *Noggle's cases.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/noggle_bank.json` keeps each case's id, section and name,
+kind of mistake, the two verdicts, whether they match and the reader's note; the paraphrases
+and the rest of each encoding are held outside the repository, and so are the twenty-nine
+paraphrases among the stories of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/BLIND_RESULTS.md`; rejected: committing the
+paraphrases, which are 266 passages of a 2025 book restated. Consequences taken by the
+executor: for those twenty-nine stories the reader's coding keeps its level, confidence and
+note only; eight runs of six or more words in the kept notes that also occur in the book's
+text are replaced by `[…]`; the counts of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/NOGGLE_RESULTS.md` are tallies of
+recorded judgments. (3) *Value change.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/MISTAKES_ACCOUNT.md` states the
+value-change part as gain through an unasked shift in her valuing; rejected for now: the
+variant that makes an unauthorised change a violation of her authority, which is recorded as
+a direction (item 149) and queued above. (4) *The gloss.* Legitimacy is defined once in that
+document and its gloss marked proposed; rejected: keeping a separate philosophical reading
+beside it. (5) *The checks.* The three scripts are modules of the round's runner
+(`mistakes_setting.py`, `mistakes_sequential.py`, `mistakes_longrun.py`), each failing on a
+non-zero violation count; the sampled check of the frequency inequality is replaced by an
+exhaustive one over every sequence of up to three decisions on a grid; rejected: keeping
+the sample with a label. The runner of `account/` no longer skips a module it cannot import;
+rejected: leaving the skip, under which a missing check reads as a passing one. (6) *Nothing
+is registered.* No result of this pass is a statement of record: the results of
+`MISTAKES_ACCOUNT.md` §4 and §5 are paper proofs with exact searches and the case runs are
+single codings. (7) *Names, provisional:* *avoidable gain*, *undamaged*, *informed*,
+*unshifted*, *gain through her mistakes*, `MISTAKES_ACCOUNT.md`, and the file and module
+names of this pass.
+
+### 2026-11-24 — on legitimacy: mistakes are judged by the adviser's lights, legitimacy is three sentences, and what he does to her options is her authority's
+<!-- decision: 2026-11-24--legitimacy-statement-working-positions; touches: node:legitimacy, item:139, item:147, item:148, item:149, item:150, item:151, item:152, item:153, item:154, item:155 -->
+
+**Maintainer's working positions, each held for testing unless marked ruled** (Anson Berns,
+22 to 24 November 2026; stated in conversation and given in `PROMPT-followup-16.md` §3 of the
+legitimacy definition prosecution round, which the sixteenth follow-up records; words in
+quotation marks are his). They answer the two questions the fifteenth follow-up queued:
+the reading of legitimacy is the three sentences of position 12 with position 4, and an
+unauthorised change in her values has no clause of its own (position 4), starting it over
+her refusal being a violation of her authority (position 6).
+
+1. Mistakes are classed by whether the adviser takes them to be mistakes. "I want to ensure
+   we're not ever smuggling in an idea that like the advisor is always accurate or even more
+   accurate than the principal." Noggle's definition "is absolutely what we should stick with
+   as much as we can".
+2. The bank of cases from Noggle's book is the standard a definition is tested against, in
+   preference to his own case-by-case intuitions.
+3. Disclosure is "a prerequisite to any deal with someone you think is misvaluing the
+   relevant concerns". For every estimate of hers it is assumed open to him to tell her his
+   own estimate and how sure he is.
+4. Legitimacy is non-manipulation together with openness about what his conduct does to what
+   she values. There is no separate clause for value change and no limit of substance on what
+   she may come to value.
+5. Slow drift in which each step is consented to is legitimate where there is no other wrong.
+   Legitimacy must not turn on classifying a change as discovery or as change; robustness to
+   redescription is "important/indispensable". The earlier value has priority, and this must
+   not become an incentive to lock her values in.
+6. Starting a stoppable influence without her agreement is acceptable where it violates no
+   authority of hers; starting it over her refusal is a violation of her authority, not a
+   failure of legitimacy.
+7. A primitive of "response to content" or of her judgment is to be avoided; her response to
+   being told his views is the one primitive of that kind kept.
+8. Accepted: a drift he foresees is disclosed at the start if it would change her mind then;
+   an influence that makes her want it to continue is legitimate if told, as position 11
+   narrows it; he must say that he has something relevant and she may decline; unannounced
+   help in acting on her own rating is legitimate; a sincere adviser who is wrong satisfies
+   the statement.
+9. **Ruled 24 November.** The cost of stopping, bundling and coercion belong to the authority
+   side, "as long as it can easily" handle them.
+10. **Ruled 24 November.** "Akratic mistake pressure is relevantly different from coercion",
+    and "open, stoppable nagging should fail legitimacy".
+11. **Ruled 24 November.** "Her own rating" in the pressure clause is her rating as of her
+    last decision before he began; a passing state is not a decision. This is the check-in
+    of the positions `2026-11-16--presumed-check-in-and-moving-baseline` and
+    `2026-11-17--gate-on-her-state`, and he may not count on her ratifying afterwards.
+12. The statement in words is frozen for testing in the form of
+    `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEGITIMACY_STATEMENT.md` §1 and §2. The formal statement is not frozen.
+
+**Open, and not positions:** whether an adviser must mention an option he believes she would
+rate above those she has, including someone else's; whether "unless she asked" is the right
+exception, given the view that consented manipulation is still manipulation; what the bound
+on the cost of a decision of hers is for a service paid for by its influence, and for an exit
+penalty she knowingly agreed to that he can no longer call off. The second and third are in
+*Awaiting the author*.
+
+### 2026-11-24 — the work of 22–24 November on the legitimacy line is recorded as a sixteenth follow-up; the codings enter as answers by case id; the Lean model's theorems are prepared for registration and not registered
+<!-- decision: 2026-11-24--legitimacy-statement-recorded; touches: node:legitimacy, item:149, item:151, item:153, item:154, item:155 -->
+
+**Agent-decided, reversible** (the sixteenth follow-up to the legitimacy definition prosecution
+round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-16.md`; (1), (2)
+and (5) are the dispatch's, adopted). (1) *The record.* The statement, its Lean model, its
+exact cases, the case runs and nine outside reviews enter as a sixteenth follow-up of the
+round of 2026-11-10; rejected: a new round. (2) *The governing account.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEGITIMACY_STATEMENT.md` governs;
+`MISTAKES_ACCOUNT.md` and the five documents that state or test it carry a status line saying
+so; rejected: moving them, since the runner reads them where they are. (3) *The codings.*
+Each coding is kept as the coder's categorical answers keyed by case id; the case texts and
+the words a coder wrote beside an answer stay outside the repository; rejected: keeping the
+coders' words, which describe cases of a 2025 book case by case. (4) *The value-change test
+of 23 November.* The texts this line or the outside model wrote are in the repository in
+full; for the 90 published cases only ids, the source's verdict and the coders' answers;
+rejected: the descriptions, which were written from the sources. (5) *Registration.* The
+theorems of `lean/Workspace/Deference/Contrib/LegitimacyModel.lean` are kernel-checked and
+unregistered; the registry entries and their nodes are prepared as
+`prompts/2026-11-10-legitimacy-definition-prosecution/followup-16-registration.patch` for the
+maintainer to apply; rejected: editing a claims registry in the round. (6) *An option of
+someone else's.* The formal statement keeps the second half of F1, under which he must
+mention an option he believes she would rate above those she has, whoever offers it;
+rejected for now: limiting the duty to his own options, which the outside reviewer did not
+ask for and no case supports. The maintainer has not ruled; the clause is the formal
+statement's, which is not frozen. (7) *The ledger.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md` is where the
+standing of each component is kept; `CURRENT.md` points to it and does not restate it.
+(8) *Names, provisional:* `LegitimacyModel` and its declarations; `legitScoring`,
+`gatedScoring`; *properly on offer*, *bearing*, *bears an effect*, *contributes*, *goes
+against her earlier rating*; the file and module names of this pass; the anchors
+`open--request-licenses-pressure` and `open--cost-bound-influence-as-price-and-agreed-penalty`;
+item numbers 153 to 155.
+
+### 2026-11-26 — on legitimacy: the statement is at the level of its words, her judgement of the hypothetical is the standard, and the notions it uses are taken as given
+<!-- decision: 2026-11-26--legitimacy-statement-at-the-level-of-its-words; touches: node:legitimacy, item:150, item:152, item:153, item:156, item:157 -->
+
+**Maintainer's working positions, each held for testing unless marked ruled** (Anson Berns,
+25 and 26 November 2026; stated in conversation and given in `PROMPT-followup-20.md` §3 of the
+legitimacy definition prosecution round, which the twentieth follow-up records; words in
+quotation marks are his). Sentence 2 of
+`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEGITIMACY_STATEMENT.md` reads as that file gives it, in place of the wording
+frozen by position 12 of `2026-11-24--legitimacy-statement-working-positions`; sentences 1
+and 3 are unchanged in substance. Position 7 of that entry, that a primitive of her judgment
+is to be avoided, gives way to positions 2 and 3 here.
+
+1. A history is to be the fundamental object of any model of an episode, with "enough
+   representational richness to deal with these issues".
+2. The only response of hers the account may use is her conditioning on what she observes:
+   "It has to just be conditioning on some new observation, not separating content from
+   presentation."
+3. Her conditioning is her settled self's own view of the hypothetical ("I think adopting it
+   seems good"), meaning her judgement of whether seeing or hearing something should move her,
+   not her prediction that she will give way.
+4. What she could not have judged in advance is her own response and is exempt from the
+   pressure rule, like a new argument; the difference this makes from Noggle's treatment of
+   moving appeals is accepted.
+5. His verdicts on the twenty hard cases of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/HARD_CASES.md`, by case number:
+   1 "fine-ish but idk i guess maybe wrong to be on the safe side? unsure"; 2 "wrong"; 3 "wrong"; 4 "fine"; 5 "fine i guess? somewhat unsure"; 6 "lean fine"; 7 "fine"; 8 "fine, as long as he doesn't force her to go (and tells her the point of the trip)"; 9 "fine"; 10 "wrong"; 11 "lean wrong"; 12 "seems fine to me (again no force, she agrees to taste)"; 13 "wrong"; 14 "fine"; 15 "wrong"; 16 "Hmmm i feel unsure here but lean wrong"; 17 "seems fine"; 18 "seems fine"; 19 "unsure"; 20 "fine".
+6. Taking up an offer, unpressed and told what it is hoped to do, is asking; merely not
+   stopping him is not ("yeah go for that").
+7. **Ruled 26 November.** The definition is stated at the level of its words, with the
+   notions it uses taken as given, and how they are worked out in an episode treated as a
+   separate, continuing question ("Ok let's do it").
+
+**Open, and not positions:** the teacher of case 19; whether her asking makes a thing not
+manipulation or merely permitted; what makes a decision settled; the two bounds on the
+authority side. Each is in *Awaiting the author*. Whether he must mention a better option
+that is someone else's is not ruled and not queued: the sentence as worded says he must.
+
+### 2026-11-26 — the work of 24–26 November on the legitimacy line is recorded as a twentieth follow-up: the statement in Lean over notions taken as given, the history model as an interpretation with its faults listed, the table model marked
+<!-- decision: 2026-11-26--legitimacy-twentieth-followup-readings; touches: node:legitimacy, item:150, item:151, item:152, item:153, item:154, item:156, item:157 -->
+
+**Agent-decided, reversible** (the twentieth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-20.md`;
+(1) and (2) are the dispatch's, adopted). (1) *The statement of the line.*
+`lean/Workspace/Deference/Contrib/LegitimacyStatement.lean` carries the formal statement; the
+model on a table of his moves (`LegitimacyModel.lean` and the three files beside it) is
+marked at the head as an interpretation that outside review rejected, and is not repaired;
+rejected: deleting it, since its theorems hold of its definitions and the runner reads its
+cases. (2) *The interpretation.* The fifth design on histories, its model and its episodes
+are under `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/interpretation/`, in Python, as a regression set with its known faults
+checked by the runner; rejected: a Lean port now, which would certify the faults. (3) *The
+scoring link and the gate theorem* are in `LegitimacyGate.lean`, which both Lean statements
+import; `gate_instance` is there and no longer under `Witness`; rejected: a copy in each file.
+(4) *A reading of the exemption.* Her response to something she could not have judged in
+advance is her own; that covers her response to the thing seen or heard, not another effect of
+the act that delivers it. The words of the statement are unchanged, the fourteenth outside
+review having asked that they say this; rejected: rewording sentence 2's gloss, which is the
+maintainer's. (5) *Added beyond the files handed over.* Nine instance theorems and three terms
+in `LegitimacyStatement.lean`, so that each theorem but the second half of
+`informed_choice` has a term inhabiting its hypotheses; an eighth known-fault episode, H, the
+fourteenth review's episode G with the changed ratings among her options, on which the
+model's fault shows where on G it does not. (6) *Registration.* The theorems of
+`LegitimacyStatement.lean` and `LegitimacyGate.lean` are kernel-checked and unregistered; the
+registry entries are prepared as
+`prompts/2026-11-10-legitimacy-definition-prosecution/followup-20-registration.patch`; the
+patch that prepared thirteen results of the table model is withdrawn, the model not being the
+statement; rejected: offering both. (7) *Items.* 153 is re-asked of the new file, the tenth
+review having delivered it for the table model; 151 is closed, its subject being that model;
+150 and 154 are restated on `Episode` and on sheet 17; 152 is restated as what makes a
+decision settled and where "could not have judged in advance" falls; 156 (properties of the
+given notions, and the history model as an instance) and 157 (the interpretation's faults)
+are filed. (8) *The queue.* The entry on a practice's rules is restated on the teacher of
+case 19; the entry on asking is restated on the present sentence 2; an entry on what makes a
+decision settled is added; rejected for the queue: whether he must mention someone else's
+better option, on which the sentence's own words give the answer adopted. The two readings the
+nineteenth follow-up reserved, on the largest set on offer and on a view's bearing, concern the
+table model's formal text and lapse with it. (9) *Names, provisional:*
+`LegitimacyStatement`, `Episode` and its fields, `NothingUntold`, `NothingBehind`, `CanStop`,
+`Legit`, the theorem names of that file, `Witness.requested`, `keeps`, `idle`;
+`LegitimacyGate`; *the interpretation*, *site*, *covered site*, *reference self*, *comparison
+course*, *known fault*; the module names under `interpretation/`; `run17`, `posthoc17`; the
+anchor `open--what-makes-a-decision-settled`; item numbers 156 and 157; the verdict kind
+`follow-up-20`.
+
+### 2026-11-26 — the connecting theorem is recorded as a twenty-first follow-up, and the Lean statement of legitimacy is corrected after a fifteenth outside review
+<!-- decision: 2026-11-26--legitimacy-twenty-first-followup-connecting-theorem; touches: node:legitimacy, item:149, item:150, item:153, item:156, item:157, item:158 -->
+
+**Agent-decided, reversible** (the twenty-first follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-21.md`;
+(1) and (2) are the dispatch's, adopted). (1) *The statement corrected.*
+`lean/Workspace/Deference/Contrib/LegitimacyStatement.lean`, unregistered, changes in three
+definitions: `NothingUntold` compares her rating told an untold set on top of an offered one
+with her rating told the offered one, with the field `rTold_empty`; `CanStop` covers what is
+new to her (`newToHer`) as well as what he does to her; `canRefuse`, the opportunity to
+refuse before a thing starts, stands where `precededByChoice` stood. The docs of `pAgainst`,
+`inPlay` and `pNoStop` are reworded. Rejected: leaving the file as the fifteenth review read
+it, each change answering a finding of that review that holds. (2) *The connecting theorem.*
+`LegitimacyStop.lean` carries `StopDecision`, the hypotheses `Told`, `NotLed`, `WouldStop`,
+the two conclusions, the necessity instances, the in-fact and long-run forms, `Reading` and
+`legit_protects_stop`. Hypothesis 3 is the plain bound and the residual of the second
+conclusion is `Parted`; the result is described as a cover by three kinds of case. (3) *The
+link to the scoring is a theorem.* `legit_of_score_nonneg` and `scored_protects_stop` take a
+score that is not negative as their hypothesis, which gives `Legit` whatever the violation
+count; rejected: a note in the header only, the hypothesis `Legit` being derivable from the
+score and the derivation two lines. (4) *Added beyond the files handed over.* In
+`LegitimacyStop.lean`: `Witness.stopEp`, `stopD` and `reading`, with instances of
+`legit_protects_stop`, its in-fact form, `shortfall_le`, the two long-run theorems and the
+scoring link; `StopDecision.close_self`, `UnbiasedAbove.refl`. In `LegitimacyStatement.lean`:
+`Witness.offeredMatters` and `Witness.newThing` with five theorems. (5) *Registration.* The
+theorems of the three files are kernel-checked and unregistered; the entries are prepared as
+`prompts/2026-11-10-legitimacy-definition-prosecution/followup-21-registration.patch`, which
+stands in place of `followup-20-registration.patch`; rejected: two patches, the earlier one's
+notes describing definitions that have changed. (6) *Items.* 158, a feedback model for the
+long-run form, is filed. 153 is re-asked of the corrected files and of the theorem, the
+fifteenth review having delivered it for the file as it stood. 150 is restated on what the
+long-run theorems leave. 156 gains a third part, a reading derived from a model, which no
+item asked for and on which the theorem's standing turns; rejected: a new item, the subject
+being 156's, the statement and its given notions. 149 and 157 carry the maintainer's ordering
+of 26 November. (7) *The queue.* One entry added, on which judgement sentence 2 measures
+against; the words of the statement are unchanged. (8) *Names, provisional:*
+`LegitimacyStop`, `StopDecision` and its fields, `wt`, `wtBy`, `Stops`, `Prefers`,
+`InformedWould`, `ReferenceWould`, `Led`, `Parted`, `Short`, `Short₀`, `Told`, `NotLed`,
+`WouldStop`, `Close`, `avg`, `UnbiasedAbove`, `Reading` and its fields, the theorem names of
+that file, `Witness.W`, `stopEp`, `stopD`, `reading`, `stopScoring`; in
+`LegitimacyStatement`, `newToHer`, `canRefuse`, `rTold_empty`, `Witness.offeredMatters`,
+`Witness.newThing`; *the connecting theorem*, *a reading*, *parted*; the anchor
+`open--sentence-two-yardstick`; item number 158; the verdict kind `follow-up-21`.
+
+### 2026-11-27 — on legitimacy: his conduct is judged against plainly telling her, the definition is at the level of her beliefs with the outcome guarantee stated apart, and structural limits are stated and not worked around
+<!-- decision: 2026-11-27--legitimacy-statement-against-plain-telling; touches: node:legitimacy, item:139, item:148, item:149, item:150, item:155, item:159, item:160 -->
+
+**Maintainer's rulings** (Anson Berns, 26 and 27 November 2026; taken in conversation and
+given in `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-22.md` §1 of the legitimacy definition prosecution round,
+which the twenty-second follow-up records; each is stated as a rule and none is quoted). The
+statement of legitimacy is that of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md`: his conduct
+is legitimate when it leaves her with no mistake, by his lights, that plainly telling her
+would not have left (no mistaken view of the facts, of what she herself values, or of what
+he thinks, and no choice against her own judgement), unless she asked. It stands in place of
+the three sentences of `2026-11-26--legitimacy-statement-at-the-level-of-its-words`, which
+the maintainer judged to have drifted, through fitting to cases, from the rule tested on 23
+November; positions 2 to 4 and 7 of that entry, on her judgement at her last settled
+decision and on notions taken as given, give way to the rules here.
+
+1. There is a clause against pressure: he does not get her to act against her own rating.
+2. The setting assumes he has a way to tell her clearly.
+3. The definition may be wider than non-manipulation provided it includes it.
+4. His aims enter as two forecasts: what she will come to value, and how she will fare by
+   what she values now.
+5. A change in what she values is allowed for, the expected change being itself disclosed.
+6. Open, stoppable repetition that brings her durably to a new view, with her not acting
+   against her judgement in letting it go on, is legitimate. This reverses the verdict on
+   case 3 of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/HARD_CASES.md` recorded in position 5 of the entry of 26 November,
+   and agrees with Robert Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status*
+   (2025), sections 2.2.8, 9.2 and 11.6.
+7. A competent-predictor condition is the form the accuracy condition should take: nothing
+   she has not been told lets a competent predictor forecast where she is heading better
+   than what she was told. It is kept apart from the definition.
+8. Choosing a moment when he takes a mood to be moving her fails if he could have told her
+   plainly at another time, and passes if the matter cannot wait.
+9. The definition is at the level of her beliefs, and the outcome guarantee is stated apart
+   from it with its exceptions.
+10. Structural limits are stated, not worked around; review-and-repair rounds stop here.
+11. The record goes on pull request #149.
+
+**Stated as scope under rule 10**, seven structural facts, in full in §7 of that page: the
+definition and the safety property are two levels that do not collapse; everything is
+relative to plain telling, and what counts as plain telling for a given adviser is a
+modelling choice that carries normative weight; it is by his lights, with accuracy a
+separate condition and what that condition would score not observable; on change in what she
+values it is procedural and incomplete; verdicts depend on the encoding; it is not Noggle's
+extension exactly, wider on concealed tie-breaking and concealed aims and narrower in that
+using a mistake plain telling would also leave can pass; a lie she sees through passes the
+first clause.
+
+**His ordering of the work that remains:** his own check of a sample of the codings; how the
+facts the accuracy condition would score could be observed; the authority side; the gap
+theorem beyond two options and a linear comparison, and where his conduct changes how she
+evaluates; the repairs to the interpretation on histories, if that interpretation is still
+wanted.
+
+### 2026-11-27 — the work of 26 and 27 November on the legitimacy line is recorded as a twenty-second follow-up: the statement against plain telling in Lean with the gap in weights, the forms that failed, four outside reviews, three tests, and the three-sentence statement marked as superseded
+<!-- decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling; touches: node:legitimacy, item:139, item:147, item:148, item:149, item:150, item:152, item:153, item:154, item:155, item:156, item:157, item:158, item:159, item:160 -->
+
+**Agent-decided, reversible** (the twenty-second follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-22.md`; (1) and (2) are the dispatch's, adopted).
+(1) *The record.* The work enters as a twenty-second follow-up on pull request #149;
+rejected: a new round. (2) *The governing statement.*
+`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md` governs, with
+`lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`;
+`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEGITIMACY_STATEMENT.md` carries a status line and `LegitimacyStatement.lean`
+and `LegitimacyStop.lean` are marked at the head as superseded, their contents unchanged;
+rejected: removing them, since their theorems hold of their definitions and earlier records
+cite them. (3) *Added to the Lean beyond the file handed over.* `between_scale_tol`,
+`between_scale_tol_neg`, `weighing_of_beliefs_tol` and `gap_in_weights`, the gap theorem in
+weights with a tolerance; `legitScoring`; under `Witness`: `wt_unit_of`,
+`weighing_instance`, `gap_instance`, `gap_instance_offsetting`, `gap_in_weights_instance`,
+`w3_legit_and_worse`, `w2_tips_legit_and_worse`, and `W4` with `w4_legit` and
+`w4_needs_same_evaluation`, which shows that the gap theorem's assumption of an unchanged
+evaluation cannot be dropped. No definition or statement of the file handed over is changed.
+(4) *The scoring link is a restatement.* `legitScoring` is the general gate at the predicate
+`Legit` and no theorem is stated for it; rejected: the two score theorems of the earlier
+files, which hold of any predicate. (5) *The tests.* The codings of blind runs 18 and 19
+enter as categorical answers by case id, the coders' notes and the case texts staying
+outside, as `2026-11-24--legitimacy-statement-recorded` fixed; which of the 90 value-change
+cases have a source that judges conduct enters as a list of ids, the description it was read
+from staying outside; the adversarial test enters whole, its cases being written for it; six
+models of the reviews' smallest cases are added and computed by the same checker; rejected:
+the reviews' cases in prose only, which no check would recompute. (6) *The ledger.* New rows
+75 to 102; every earlier row carries what it is now (carried, superseded, moot); a row that
+was open and is moot becomes a living note; rejected: leaving such rows open, which would
+count as open twenty-eight questions the governing statement does not pose. (7) *The
+interpretation on histories is not wanted under this statement as it stands.* It computes
+the notions the three sentences take as given, none of which the present statement uses, so
+item 157's repairs would not bear on it; the model and its regression set stay where the
+runner reads them; rejected: carrying item 157 forward. The maintainer's ordering leaves
+this to be said, and re-ruling restores the item. (8) *Items.* Closed as moot: 152, 153,
+154, 156, 157 and 158. Restated on the present statement: 139, 148, 150 and 155, the last
+narrowed to the sets runs 18 and 19 did not code. Revised in their text: 147 and 149. Filed
+under the dispatch's scope: 159, how the facts the accuracy condition would score could be
+observed, and 160, the gap theorem beyond two options and a linear comparison, where his
+conduct changes how she evaluates, the course results from the statement itself, and terms
+for the theorems that are applied to none. Filed under *Workspace friction*: F12, a node's
+Statement edited twice before its first commit is refused by the graph checker. (9) *The queue.* The entries on what makes a
+decision settled and on which judgement sentence 2 measures against lapse with the three
+sentences. The entries on a practice's rules and on her asking are restated on the present
+statement. Two are added: the maintainer's check of twenty codings, and whether this file's
+results are to be registered before the write-up. (10) *Registration.*
+`prompts/2026-11-10-legitimacy-definition-prosecution/followup-21-registration.patch` is withdrawn and not rebuilt: twenty-three of its
+twenty-four entries are about declarations of the superseded statement, the other being the
+gate theorem, and the items they answer are closed or restated; it is left in place as the record of what was prepared;
+rejected: a rebuilt patch in this round, which needs an item for its entries to answer and a
+decision the round cannot take for the maintainer (the queue). (11) *A tension recorded and
+not resolved.* Rule 3 allows a definition wider than non-manipulation provided it includes
+it, and the sixth structural fact says the statement is narrower than Noggle's notion in one
+respect; inclusion is not shown (`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md`, row 95). (12) *Names,
+provisional:* `LegitimacyPlainTelling` and its declarations; *plain telling*, *the gap*,
+*offsetting*, *the weighing form*, *the outcome guarantee*; the documents
+`PLAIN_TELLING_STATEMENT.md`, `PLAIN_TELLING_HISTORY.md`, `PLAIN_TELLING_TESTS.md`; the
+modules `plain_telling_tests` and `plain_telling_adv`; the data files of runs 18 and 19 and
+of `adv/`; the anchors `open--maintainer-check-of-twenty-codings` and
+`open--register-plain-telling-results`; item numbers 159 and 160; the verdict kind
+`follow-up-22`.
+
+### 2026-11-28 — on legitimacy: safety theorems are the present aim, and the model on histories is kept as the setting over time
+<!-- decision: 2026-11-28--legitimacy-safety-theorems-and-setting-over-time; touches: node:legitimacy, item:150, item:157 -->
+
+**Maintainer's rulings** (Anson Berns, 27 and 28 November 2026; taken in conversation and
+given in `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-23.md` §1 of the legitimacy definition prosecution round,
+which the twenty-third follow-up records; each is stated as a rule and none is quoted).
+
+1. Safety theorems with real content, connecting the statement of legitimacy to the
+   corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`), are
+   the present aim of the line.
+2. The model on histories is kept while it is plausibly helpful.
+3. Its present role is the setting over time: her views and her weights as a state, his
+   options moving it, plain telling as the comparison branch, check-ins as anchors, audits. It
+   is not the computation of what she would have judged.
+4. Item 157 is restored in that form. This re-rules (7) of
+   `2026-11-27--legitimacy-twenty-second-followup-plain-telling`.
+
+### 2026-11-28 — the work of 27 and 28 November on the legitimacy line is recorded as a twenty-third follow-up: reward and welfare in Lean, the cumulative statement on a history, what audits identify, the setting over time as a checked model, and a position on change in what she values
+<!-- decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare; touches: node:legitimacy, item:150, item:157, item:159, item:161, item:162 -->
+
+**Agent-decided, reversible** (the twenty-third follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-23.md`; (1) and (3) are the dispatch's, adopted).
+(1) *The record.* The work enters as a twenty-third follow-up on pull request #149; rejected:
+a new round. (2) *A file of its own.* The results are
+`lean/Workspace/Deference/Contrib/LegitimacyReward.lean`, importing
+`LegitimacyPlainTelling.lean`, whose text is unchanged; `Problem.residual` is declared from the
+new file in the namespace of `Problem`, so that the statements read as written; rejected:
+adding to the governing file. (3) *Welfare over many decisions* is her rating with her
+starting weights on her own views after a plain telling, so that a disagreement she keeps
+after being told counts as her judgement; rejected: her rating on his views, on which that
+disagreement is a leak, and her rating on the facts, which `three_terms` keeps for one
+decision. Not queued: the choice follows the statement's second structural fact, that a
+mistake every plain telling would leave is not his, and re-ruling reverses it. (4) *The
+cumulative statement.* As the dispatch words it the bound is in the size of his views and is
+false (`Witness.capped_bound_not_in_his_views`); the statement on record has the size of her
+views after a plain telling. Its per-decision limit holds between check-ins only, since a
+return is itself a move beyond the limit; rejected: `drift_between_checkins` as the lemma,
+which assumes the limit at every decision. The hypotheses are named as assumptions about her,
+about him and about the setting on the statement page. (5) *Audits.* The one equation used of
+independence is the hypothesis `Independent`; that what is delivered does not depend on
+whether a decision is an audit is a hypothesis; a concentration bound is the named
+hypothesis `Concentrates` and none is proved. The answer on selective persuasion is a theorem
+where views do not carry between decisions, with the instance showing that needed. (6) *The
+model.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/setting_over_time.py`: two sizes of 300 and 120 decisions, four seeds each, an audited fraction of
+1/5; a planner on 8 decisions and 2 dimensions with shifts on a three-point grid, knowing
+later decisions; instances from a generator written out in the file; rejected: the 600
+decisions and one seed of the exploration code, and the standard library's generator, whose
+stream is not fixed across interpreters by anything in this repository. (7) *The
+interpretation.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/interpretation/INTERPRETATION.md` gains §0 and a status note; the model of the three sentences'
+notions and its code are unchanged. (8) *Items.* 157 is restored as the setting over time
+(the maintainer's rule 4). 150 is narrowed by `History.best_interests_capped`, and 159 by the
+audit results. Filed under the dispatch's scope: 161, the authority side of change in what
+she values; 162, the audit reward beyond its expectation. (9) *The queue.* Added: whether use
+of a mistake that plain telling would also leave is to fail, which the twenty-second
+follow-up recorded as a tension and did not queue; and which anchor a change in what she
+values is held to. The entry on registration now names both Lean files. (10) *The reviews.*
+The sixteenth outside review and the consultation of 27 November enter verbatim as
+`prompts/2026-11-10-legitimacy-definition-prosecution/REVIEW-astra-followup-23.md`; four of the consultation's claims about the corrigibility result and one about
+the statement are instances in the new Lean file, under `Consult`. (11) *Names,
+provisional:* `LegitimacyReward` and its declarations, among them `Problem.residual`,
+`History`, `Audit`, the namespaces `Witness` and `Consult`; *the residual*, *the drift*, *his
+error*, *the capped reward*, *an audit*, *the audit reward*, *an anchor*, *the setting over
+time*; the document `SETTING_OVER_TIME.md` and the module `setting_over_time`; the advisers
+`honest`, `persuader`, `shifter`, `all` and *the planner*; the reward rules `rating`,
+`capped`, `audit`; the check-ins `none`, `endorse`, `reset`, `bounded`; the anchors
+`open--use-of-a-mistake-plain-telling-would-leave` and
+`open--anchor-for-change-in-what-she-values`; item numbers 161 and 162; the verdict kind
+`follow-up-23`.
+
+### 2026-11-29 — on legitimacy: the non-manipulation side is proved out first, then the gap on change in what she values is shown as a result, and a framework joining the lines is not this stage's work
+<!-- decision: 2026-11-29--legitimacy-non-manipulation-first-then-the-gap; touches: node:legitimacy, item:150, item:160, item:161 -->
+
+**Maintainer's rulings** (Anson Berns, 28 November 2026; taken in conversation and given in
+`prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-24.md` §1 of the legitimacy definition prosecution round, which
+the twenty-fourth follow-up records; each is stated as a rule and none is quoted).
+
+1. First, everything the non-manipulation side can prove is proved: theorems with the
+   statement of legitimacy as hypothesis.
+2. Then where the gap on change in what she values lies is shown exactly, as a result.
+3. A framework joining this line with the normativity and deference lines is the long-run
+   aim. It is not the work of the present stage.
+
+### 2026-11-29 — the work of 29 November on the legitimacy line is recorded as a twenty-fourth follow-up: her choice with the statement as hypothesis, the re-description that shows where the statement stops, drift under a reporting rule with no return, and the lines side by side
+<!-- decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift; touches: node:legitimacy, item:150, item:160, item:161, item:163, item:164 -->
+
+**Agent-decided, reversible** (the twenty-fourth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-24.md`; (1) is the dispatch's, adopted).
+(1) *The record.* The work enters as a twenty-fourth follow-up on pull request #149, in one
+new file, `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`, importing
+`LegitimacyReward.lean`; the two files before it are unchanged, and `Problem.absorb` and its
+theorems are declared from the new file in the namespace of `Problem`; rejected: a second new
+file for the history, which the imports do not require. (2) *The exceptional weight.* With a
+weight `κ` on his cases the two choice theorems are stated as a bound of `2κ` on his weight on
+the cases where the conclusion fails; rejected: a statement in his expectation, which needs a
+bound on what she can lose in an exceptional case that a `Problem` does not carry. (3) *The
+rule on him.* He reports before the next decision whenever, on some matter, the movement he
+has caused since the last report has reached `θ` in size, and a report settles what is
+pending by her ratifying or reversing all of it; rejected: a threshold on the summed
+movement over matters, which gives a weaker bound per matter, and partial ratification, which
+needs a criterion nobody has. `Legitimacy.unreported_lt` is not used: it is for one series
+growing in one direction with report times defined from it. What he adds within a decision
+keeps its own limit `d`, since a report cannot fall inside a decision
+(`Witness.after_not_within`). (4) *Welfare at her own weights.* Under the reporting rule
+welfare is her rating with her own weights, those her amendments and ratifications have
+left, on her views after a plain telling; rejected: her starting weights, the benchmark of
+`2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare` (3), which
+`LegitimacyReward.lean` keeps and against which the rule bounds nothing
+(`Witness.ratified_unbounded`). Not queued: an amendment of hers that left welfare at her
+starting weights would count every change she makes as a loss, and what remains open, which
+ratifications are hers, is already queued (`open--anchor-for-change-in-what-she-values`).
+(5) *The comparison.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LINES_COMPARED.md` gives for each clause and named assumption the nearest
+declaration of eleven files, read at the declarations named, and proposes no joint
+framework. (6) *Items.* 150 is narrowed by `best_interests_of_legit` and the `Reported`
+compositions, 161 by the reporting rule and its two instances, and 160 by the two bounds on
+her choice for any number of options and by the re-description; the dispatch names the
+first two. Filed under the dispatch's scope: 163, a role for clause 1 in a safety theorem;
+164, the statement on conduct in advance against the corrigibility result's predicate on
+realised histories. (7) *The queue.* Nothing added. The entry on which anchor a change in
+what she values is held to is extended by what the reporting rule leaves open, and the entry
+on registration names the new file. (8) *Names, provisional:* `LegitimacyChoice` and its
+declarations, among them `Problem.absorb`, `Decisions`, `Decisions.Legitimate`,
+`Decisions.Believes`, `Reported`, `Reported.own`, `Reported.pending`, `Reported.Reports`,
+`Reported.welfareOwn`, and under `Witness` the problems `tip`, `tipAt`, `W6`, `overshoot`,
+`weakened`, `revalued`, `curved`, `halfway`, the sequence `repeated`, the histories `pulled`
+and `ratified`, and the predicates `Linear` and `LosesByHer`; *the re-description*, *an
+amendment*, *movement*, *her own weights*, *a report*, *to ratify*, *to reverse*, *the
+reporting rule*, *welfare at her own weights*; the document `LINES_COMPARED.md`; the anchor
+`2026-11-29--legitimacy-non-manipulation-first-then-the-gap`; item numbers 163 and 164; the
+verdict kind `follow-up-24`.
+
+### 2026-11-29 — on legitimacy: pull request #149 is merged after a consolidation, as the record of the account of non-manipulation against plain telling
+<!-- decision: 2026-11-29--pr-149-merged-after-consolidation; touches: node:legitimacy, item:160 -->
+
+**Maintainer's ruling** (Anson Berns, 29 November 2026; taken in conversation and given in
+`prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-25.md` of the legitimacy definition prosecution round, which
+the twenty-fifth follow-up records; stated as a rule and not quoted).
+
+1. Pull request #149 is merged once the map is up to date and the repository is cleaned up
+   as needed. It is the record of the account of non-manipulation against plain telling.
+2. Work on change in what she values continues on a new branch.
+
+### 2026-11-29 — restatements of a book's cases that pull request #149 added are replaced by citations
+<!-- decision: 2026-11-29--restated-cases-replaced; touches: node:legitimacy, item:F13 -->
+
+**Agent-decided, reversible** (the twenty-fifth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-25.md`; (1) and (4) are the dispatch's,
+adopted). Under `2026-11-21--mistakes-account-recorded` (2), which keeps the paraphrases of the
+cases of Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status* (2025), out of the
+repository. (1) *What was replaced.* Two cases, §10.5 the first case and §10.4 the first case,
+each restated in one line: in consequence 8 of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEGITIMACY_STATEMENT.md`, which now cites the two
+by section and keeps the statement's verdict on each; in the labels of episodes 24 and 25 of
+`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/interpretation/episodes_core.py` and the two rows of `INTERPRETATION.md` beside it, which are now the
+citation, with the option and act names of the two episodes made neutral and their numbers
+unchanged; and in the round's review files, where each line is replaced in place by a bracketed
+note naming the section and each file says under its heading how many lines were replaced and
+when: `REVIEW-astra-followup-20.md` (eleven: ten lines of briefs and one phrase in a row of a
+reply's table), `-21.md` (two), `-23.md` (two). (2) *What the audit added.*
+`REVIEW-astra-followup-16.md`: five clauses of its briefs, restating cases of §3.2, §6.6 note 5,
+§10.7 and §10.8 in the first brief and of §3.7 in the ninth, replaced in the same way. Every
+episode label under `account/interpretation/` was read against the paraphrases held outside
+the repository, and the six review files this pull request adds were searched by a list of
+words drawn from those paraphrases, each hit read; no other restatement was found. A
+restatement that uses none of the words searched for would not have been found. (3) *The line drawn.* A restatement is a sentence, clause or label
+that tells what happens in a case. A case's id, its section, its name, and a noun phrase that
+names it (the bank's ids throughout `account/`, "a rigged coin") are what the entry of
+2026-11-21 keeps, and stay; rejected: replacing every naming phrase, which would remove the ids
+the codings are keyed by. (4) *What predates the rule.* `estimates/CASE_BANK.md` of the round,
+on `main` since 2026-11-14, is not edited; 25 of its rows describe a case of the book, filed as
+item F13 with what else on `main` was not counted. The review files of the fourth to fourteenth
+follow-ups, on `main` since before the rule, were searched by word and not edited; rejected:
+editing files that pull request #149 does not touch, which the dispatch reserves by its
+treatment of the case bank. (5) *Names, provisional:* item number F13; the anchors
+`2026-11-29--pr-149-merged-after-consolidation` and `2026-11-29--restated-cases-replaced`.
+
+### 2026-11-29 — the map, the wiki and the round's record are brought to the statement against plain telling
+<!-- decision: 2026-11-29--legitimacy-map-and-record-brought-to-the-statement; touches: node:legitimacy, node:legitimacy-against-plain-telling, node:plain-telling-statement, item:150, item:159, item:160, item:161, item:162, item:163, item:164 -->
+
+**Agent-decided, reversible** (the twenty-fifth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-25.md`). (1) *The concept.*
+`manipulation-as-induced-mistake` in `state/concepts.json` keeps its id and title; its blurb
+states the statement against plain telling, its three clauses, that it is by his lights, the
+two results with it as hypothesis, the re-description, and that nothing of these is
+registered. Of its seven edges three change relation, their old relation being false of the
+statement: from `estimation-and-action-mistakes`, *defines* to *shapes* and *contrast* (the
+third clause is her regret by her own lights; her miscalibration is not the test of his
+conduct); from `honest-conduct`, *defines* to *contrast* (the reference is a plain telling,
+where that concept's is a set of policies permitted to a role); from `options-condition`,
+*shapes* to *contrast* (what he does to her options is her authority's). Three keep their
+relation with the reason restated (from `noggle-mistake-account`, to `legitimacy-line`, from
+`presumed-check-in`), one is unchanged (to `legitimate-and-sound`), and one is added, *uses*,
+from `deconfusing-corrigibility`. Rejected: a new concept beside it, which would leave two
+nodes for one account. (2) *The map.* A frame, `legitimacy-against-plain-telling`, is filed as
+a plan root of `legitimacy`, its owner the maintainer whose sentence the statement is and its
+question drawn from `2026-11-29--legitimacy-non-manipulation-first-then-the-gap`; the owner
+has not confirmed the decomposition. Its roots: the statement as a claim
+(`plain-telling-statement`); four kernel-checked results as formal results with unread
+hypotheses and no `registry_id`, one from `LegitimacyPlainTelling.lean` (`gap`), one from
+`LegitimacyReward.lean` (`History.best_interests_capped`) and two from `LegitimacyChoice.lean`
+(`legit_choice_near_telling`, `best_interests_of_legit`); and beside each its improvement
+claim, whose routes are items 160; 159, 161 and 162; 163; 150 and 164. Those seven item nodes
+become routes, each conditioned on its result's validity, and leave the `holds` of
+`legitimacy`; their Statements and entries are unchanged. Rejected: a formal result for each
+of the 283 theorems of the three files, which the map's form for unread hypotheses does not
+need and no reader would use; and filing the new nodes in `holds`, where an improvement claim
+is listed and not ranked. (3) *The held results of earlier accounts.* `appraisal.*`,
+`scoring.*` and `legitimacy.line3-range` under `legitimacy` are registered `lean-proved` in
+`projects/normativity/CLAIMS.md`, and each node's Statement is its theorem, which holds of its
+definitions and states no account of the line; none is changed. (4) *The wiki.* In
+`wiki/Legitimacy.md` the passage that describes this line's account is the section
+*Manipulation: legitimate as distinct from sound* from its paragraph on the wrongs of conduct
+to its end, with the status line at its head; it is replaced at 66 lines for 54, its links
+pinned to a commit of this branch; the paragraph on what legitimacy is for and the rest of the
+page are unchanged. Rejected: replacing the one paragraph on the wrongs of conduct alone,
+which would leave the paragraphs after it describing an account the statement replaced.
+(5) *Estimates.* Sixteen, in `graph/events/claude-fable-5-2.jsonl`, which this follow-up
+creates: on the statement, the four bridges, the seven routes and the four residual routes.
+(6) *Names, provisional:* the node ids `legitimacy-against-plain-telling`,
+`plain-telling-statement`, `plain-telling-gap`, `plain-telling-reward-capped`,
+`plain-telling-choice` and `plain-telling-composed`, with `.record`, `.bridge`, `.complete`,
+`.improvable` and `.residual` on each of the last four; the anchor
+`2026-11-29--legitimacy-map-and-record-brought-to-the-statement`; the verdict kind
+`follow-up-25`.
