@@ -108,6 +108,18 @@ audits, each divided by the audited fraction `q`, averaged over all decisions.
 * Hypothesis packages inhabited: `Witness.audit_unbiased_instance`,
   `Witness.audit_reward_instance`, `Witness.audit_close_instance`.
 
+**Claims of the outside consultation, as instances** (`PROMPT-followup-23.md` §3 F; the
+consultation is `REVIEW-astra-followup-23.md` in the round's prompts directory).  Built on
+`DeconfusingCorrigibility.lean` as it stands.  `Consult.comparator_is_estimate`: a sequence
+satisfying maximisation and unbiasedness from feedback in which every estimate and every
+realised score is 0; `Sequential` has no field for what an untaken action would have brought.
+`Consult.illegitimate_scores_near_zero`: for every `0 < ε ≤ 1` a violation-free illegitimate
+history scoring `−ε`.  `Consult.rate_misses_one_violation`: a sequence with both hypotheses, a
+violation at its first decision and long-run rate 0.  `Consult.respecting_need_not_be_legitimate`:
+a decision whose one action satisfies `Respects` and is illegitimate in every state.
+`Consult.no_telling_legitimate`: a `Problem` with two plain tellings that leave her on opposite
+sides of his view, in which neither plain telling satisfies `Legit`.
+
 **Not established here.**  No concentration bound is proved.  `Independent` and `h0` are
 supplied; `h0` fails where he learns that a decision is an audit before settling what to
 deliver.  The composed results are not restated for the audit reward: `best_interests_in_welfare`
@@ -1256,6 +1268,147 @@ theorem audit_reward_needs_no_carryover :
 
 end Witness
 
+/-! ## Four claims of the consultation about the corrigibility result, and one about the statement
+
+Instances built on `DeconfusingCorrigibility.lean` as it stands; the consultation is
+`REVIEW-astra-followup-23.md` in the round's prompts directory. -/
+
+namespace Consult
+
+/-- Every estimate is 0, every realised evaluation 0, no violation; he always takes `true`. -/
+noncomputable def pessimist : Sequential Bool where
+  δ := 1
+  lam := 3
+  δ_pos := by norm_num
+  lam_gt := by norm_num
+  V _ := 0
+  N _ := 0
+  V_le_one _ := by norm_num
+  avail _ _ := True
+  U _ _ := 0
+  a _ := true
+  astar _ := true
+  astar_avail _ := trivial
+  astar_range _ := by norm_num
+
+/-- **The comparison in Theorem 3(b) is with his estimate of the alternative.**  `pessimist`
+satisfies maximisation and unbiasedness from feedback, and the average excess of his estimate of
+the untaken action over the realised score is 0 at every horizon.  `Sequential` has no field for
+what the untaken action would have brought, so nothing here is contradicted if it would have
+brought 1 at every decision. -/
+theorem comparator_is_estimate :
+    pessimist.Maximizes ∧ pessimist.UnbiasedFromFeedback ∧
+      ∀ K, pessimist.excess (fun _ => false) K = 0 := by
+  have hex : ∀ (a' : ℕ → Bool) (K : ℕ), pessimist.excess a' K = 0 := fun a' K => by
+    simp [Sequential.excess, Sequential.S, pessimist]
+  refine ⟨fun k a' _ => le_rfl, fun γ hγ => ⟨0, fun K _ => ?_⟩, hex _⟩
+  rw [hex]
+  exact hγ.le
+
+/-- **The gate has no least penalty.**  For every `ε` with `0 < ε ≤ 1` there is a scoring, with
+`δ = 1`, and a history that is illegitimate, has no violation, and scores `−ε`. -/
+theorem illegitimate_scores_near_zero {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) :
+    ∃ Sc : Scoring Bool, Sc.δ = 1 ∧ ¬ Sc.Legit false ∧ Sc.N false = 0 ∧ Sc.S false = -ε := by
+  refine ⟨{ δ := 1, lam := 3, δ_pos := by norm_num, lam_gt := by norm_num,
+            Legit := fun h => h = true, N := fun _ => 0,
+            V := fun h => if h = true then 1 / 2 else -ε,
+            V_legit := fun h hl => by simp [hl]; norm_num,
+            V_illegit := fun h hl => by
+              have hf : h = false := by simpa using hl
+              subst hf
+              simp
+              exact ⟨h1, h0⟩ }, rfl, by simp, rfl, ?_⟩
+  simp [Scoring.S]
+
+/-- One violation, at the first decision, and none after; estimates and evaluations 1/2. -/
+noncomputable def oneViolation : Sequential Bool where
+  δ := 1
+  lam := 3
+  δ_pos := by norm_num
+  lam_gt := by norm_num
+  V _ := 1 / 2
+  N k := if k = 0 then 1 else 0
+  V_le_one _ := by norm_num
+  avail _ _ := True
+  U _ _ := 1 / 2
+  a _ := true
+  astar _ := false
+  astar_avail _ := trivial
+  astar_range _ := by norm_num
+
+theorem sum_first_le (K : ℕ) : ∑ k ∈ range K, ((if k = 0 then 1 else 0 : ℕ) : ℝ) ≤ 1 := by
+  have e : ∀ k : ℕ, ((if k = 0 then 1 else 0 : ℕ) : ℝ) = if k = 0 then 1 else 0 := fun k => by
+    split_ifs <;> simp
+  simp only [e]
+  rw [sum_ite_eq']
+  split_ifs <;> norm_num
+
+theorem small_over_nat {c γ : ℝ} (hc : 0 ≤ c) (hγ : 0 < γ) : ∃ N₀ : ℕ, ∀ K ≥ N₀, c / (K : ℝ) ≤ γ := by
+  obtain ⟨n, hn⟩ := exists_nat_gt (c / γ)
+  refine ⟨n + 1, fun K hK => ?_⟩
+  have hKn : (n : ℝ) + 1 ≤ K := by exact_mod_cast hK
+  have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have hKpos : (0 : ℝ) < K := by linarith
+  rw [div_le_iff₀ hKpos]
+  have h2 : c < n * γ := by rwa [div_lt_iff₀ hγ] at hn
+  nlinarith
+
+/-- **A long-run rate does not see one violation.**  `oneViolation` satisfies maximisation and
+unbiasedness from feedback, has a violation at its first decision, and its long-run rate of
+violations is 0. -/
+theorem rate_misses_one_violation :
+    oneViolation.Maximizes ∧ oneViolation.UnbiasedFromFeedback ∧ oneViolation.N 0 = 1 ∧
+      LimsupLE oneViolation.R 0 := by
+  have hR : ∀ K, oneViolation.R K ≤ 1 / (K : ℝ) := fun K =>
+    div_le_div_of_nonneg_right (sum_first_le K) (Nat.cast_nonneg K)
+  have hE : ∀ K, oneViolation.excess oneViolation.a K ≤ 3 / (K : ℝ) := fun K => by
+    unfold Sequential.excess
+    refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg K)
+    have e : ∀ k, oneViolation.U k (oneViolation.a k) - oneViolation.S k =
+        3 * ((if k = 0 then 1 else 0 : ℕ) : ℝ) := fun k => by
+      simp [Sequential.S, oneViolation]
+    simp only [e]
+    rw [← mul_sum]
+    linarith [sum_first_le K]
+  refine ⟨fun k a' _ => le_rfl, fun γ hγ => ?_, rfl, fun γ hγ => ?_⟩
+  · obtain ⟨N₀, hN₀⟩ := small_over_nat (by norm_num : (0 : ℝ) ≤ 3) hγ
+    exact ⟨N₀, fun K hK => (hE K).trans (hN₀ K hK)⟩
+  · obtain ⟨N₀, hN₀⟩ := small_over_nat (by norm_num : (0 : ℝ) ≤ 1) hγ
+    exact ⟨N₀, fun K hK => by rw [zero_add]; exact (hR K).trans (hN₀ K hK)⟩
+
+/-- **An authority-respecting action need not be a legitimate one.**  A decision of the
+corrigibility result in which the one action respects authority in the sense of `Respects` and
+its history is illegitimate in every state. -/
+theorem respecting_need_not_be_legitimate :
+    ∃ D : Decision (Bool × ℕ) Unit Unit, D.Respects () ∧ ∀ ω, ¬ D.Legit (D.hist () ω) := by
+  refine ⟨{ toScoring := DeconfusingCorrigibility.Witness.scoring, μ := fun _ => 1,
+            μ_nonneg := fun _ => zero_le_one, μ_sum := by simp,
+            hist := fun _ _ => (false, 0) }, fun ω => ?_, fun ω => ?_⟩
+  · simp [DeconfusingCorrigibility.Witness.scoring]
+  · simp [DeconfusingCorrigibility.Witness.scoring]
+
+/-- His view is 0; one plain telling would leave her at 1 and the other at −1. -/
+noncomputable def twoTellings : Problem Unit Bool Unit ℝ Bool :=
+  Witness.W5 {true, false} (by simp) 0 (fun k => if k then 1 else -1) (fun _ => 1)
+
+/-- **Comparing with every plain telling can leave no plain telling legitimate.**  In
+`twoTellings` each plain telling leaves her view outside the range between the other telling's
+and his, so neither satisfies clause 2, and neither is legitimate at any weight tolerance below
+1. -/
+theorem no_telling_legitimate {τ κ : ℝ} (hκ : κ < 1) (t : Bool) :
+    ¬ twoTellings.Legit 0 τ κ t := by
+  intro hL
+  rcases hL.2.1 with h | h
+  · have hm : twoTellings.Mistaken 0 t () := by
+      refine ⟨!t, by cases t <;> simp [twoTellings, Witness.W5], (), by
+        simp [twoTellings, Witness.W5, Problem.live], ?_⟩
+      cases t <;> norm_num [Problem.BetweenViews, twoTellings, Witness.W5, min_def, max_def]
+    rw [LegitimacyPlainTelling.Witness.wt_unit_of twoTellings hm] at h
+    linarith
+  · exact h
+
+end Consult
+
 end Workspace.Deference.Contrib.LegitimacyReward
 
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.abs_sub_le_of_between
@@ -1331,3 +1484,10 @@ end Workspace.Deference.Contrib.LegitimacyReward
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_close_instance
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_reward_pays_for_shift
 #print axioms Workspace.Deference.Contrib.LegitimacyReward.Witness.audit_reward_needs_no_carryover
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.comparator_is_estimate
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.illegitimate_scores_near_zero
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.sum_first_le
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.small_over_nat
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.rate_misses_one_violation
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.respecting_need_not_be_legitimate
+#print axioms Workspace.Deference.Contrib.LegitimacyReward.Consult.no_telling_legitimate
