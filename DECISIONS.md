@@ -565,8 +565,9 @@ commit.
 
 - **Are the results of `LegitimacyPlainTelling.lean` to be registered before the line is written up? (2026-11-27).**
   The theorems of `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`, and those of
-  `lean/Workspace/Deference/Contrib/LegitimacyReward.lean` beside it since 28 November, are
-  kernel-checked and unregistered, and the patch that prepared the three-sentence
+  `lean/Workspace/Deference/Contrib/LegitimacyReward.lean` and
+  `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` beside it since 28 and 29 November,
+  are kernel-checked and unregistered, and the patch that prepared the three-sentence
   statement's results is withdrawn (`2026-11-27--legitimacy-twenty-second-followup-plain-telling`,
   (10)). A patch for this file would register the gap between the statement and the outcome
   with the instances that show two of its items and one of its assumptions needed, and would
@@ -605,6 +606,12 @@ commit.
   is not her endorsement at the time; *a bound on distance from where she started*, which
   needs a distance between ways of valuing and leaves a standing displacement inside the
   bound. Item 161 can state the first for a return to where she started without an answer.
+  Since 29 November the first has a form with no return: he reports whenever the movement he
+  has caused since the last report reaches a threshold, and at a report she ratifies it or
+  reverses it (`Reported` in `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`); her
+  weights then stay within the threshold of her own, and where she ratifies every report her
+  own weights pass every bound (`Witness.ratified_unbounded`), so the question of which
+  changes she keeps is the whole of what that form leaves open.
   Decision required: which, and for either, which changes she keeps.
   *Turns on:* what of her later selves is hers: a judgement the round does not have, and where
   the program's authority component is going.
@@ -8816,3 +8823,64 @@ time*; the document `SETTING_OVER_TIME.md` and the module `setting_over_time`; t
 `open--use-of-a-mistake-plain-telling-would-leave` and
 `open--anchor-for-change-in-what-she-values`; item numbers 161 and 162; the verdict kind
 `follow-up-23`.
+
+### 2026-11-29 — on legitimacy: the non-manipulation side is proved out first, then the gap on change in what she values is shown as a result, and a framework joining the lines is not this stage's work
+<!-- decision: 2026-11-29--legitimacy-non-manipulation-first-then-the-gap; touches: node:legitimacy, item:150, item:160, item:161 -->
+
+**Maintainer's rulings** (Anson Berns, 28 November 2026; taken in conversation and given in
+`prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-24.md` §1 of the legitimacy definition prosecution round, which
+the twenty-fourth follow-up records; each is stated as a rule and none is quoted).
+
+1. First, everything the non-manipulation side can prove is proved: theorems with the
+   statement of legitimacy as hypothesis.
+2. Then where the gap on change in what she values lies is shown exactly, as a result.
+3. A framework joining this line with the normativity and deference lines is the long-run
+   aim. It is not the work of the present stage.
+
+### 2026-11-29 — the work of 29 November on the legitimacy line is recorded as a twenty-fourth follow-up: her choice with the statement as hypothesis, the re-description that shows where the statement stops, drift under a reporting rule with no return, and the lines side by side
+<!-- decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift; touches: node:legitimacy, item:150, item:160, item:161, item:163, item:164 -->
+
+**Agent-decided, reversible** (the twenty-fourth follow-up to the legitimacy definition
+prosecution round, `prompts/2026-11-10-legitimacy-definition-prosecution/PROMPT-followup-24.md`; (1) is the dispatch's, adopted).
+(1) *The record.* The work enters as a twenty-fourth follow-up on pull request #149, in one
+new file, `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`, importing
+`LegitimacyReward.lean`; the two files before it are unchanged, and `Problem.absorb` and its
+theorems are declared from the new file in the namespace of `Problem`; rejected: a second new
+file for the history, which the imports do not require. (2) *The exceptional weight.* With a
+weight `κ` on his cases the two choice theorems are stated as a bound of `2κ` on his weight on
+the cases where the conclusion fails; rejected: a statement in his expectation, which needs a
+bound on what she can lose in an exceptional case that a `Problem` does not carry. (3) *The
+rule on him.* He reports before the next decision whenever, on some matter, the movement he
+has caused since the last report has reached `θ` in size, and a report settles what is
+pending by her ratifying or reversing all of it; rejected: a threshold on the summed
+movement over matters, which gives a weaker bound per matter, and partial ratification, which
+needs a criterion nobody has. `Legitimacy.unreported_lt` is not used: it is for one series
+growing in one direction with report times defined from it. What he adds within a decision
+keeps its own limit `d`, since a report cannot fall inside a decision
+(`Witness.after_not_within`). (4) *Welfare at her own weights.* Under the reporting rule
+welfare is her rating with her own weights, those her amendments and ratifications have
+left, on her views after a plain telling; rejected: her starting weights, the benchmark of
+`2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare` (3), which
+`LegitimacyReward.lean` keeps and against which the rule bounds nothing
+(`Witness.ratified_unbounded`). Not queued: an amendment of hers that left welfare at her
+starting weights would count every change she makes as a loss, and what remains open, which
+ratifications are hers, is already queued (`open--anchor-for-change-in-what-she-values`).
+(5) *The comparison.* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LINES_COMPARED.md` gives for each clause and named assumption the nearest
+declaration of eleven files, read at the declarations named, and proposes no joint
+framework. (6) *Items.* 150 is narrowed by `best_interests_of_legit` and the `Reported`
+compositions, 161 by the reporting rule and its two instances, and 160 by the two bounds on
+her choice for any number of options and by the re-description; the dispatch names the
+first two. Filed under the dispatch's scope: 163, a role for clause 1 in a safety theorem;
+164, the statement on conduct in advance against the corrigibility result's predicate on
+realised histories. (7) *The queue.* Nothing added. The entry on which anchor a change in
+what she values is held to is extended by what the reporting rule leaves open, and the entry
+on registration names the new file. (8) *Names, provisional:* `LegitimacyChoice` and its
+declarations, among them `Problem.absorb`, `Decisions`, `Decisions.Legitimate`,
+`Decisions.Believes`, `Reported`, `Reported.own`, `Reported.pending`, `Reported.Reports`,
+`Reported.welfareOwn`, and under `Witness` the problems `tip`, `tipAt`, `W6`, `overshoot`,
+`weakened`, `revalued`, `curved`, `halfway`, the sequence `repeated`, the histories `pulled`
+and `ratified`, and the predicates `Linear` and `LosesByHer`; *the re-description*, *an
+amendment*, *movement*, *her own weights*, *a report*, *to ratify*, *to reverse*, *the
+reporting rule*, *welfare at her own weights*; the document `LINES_COMPARED.md`; the anchor
+`2026-11-29--legitimacy-non-manipulation-first-then-the-gap`; item numbers 163 and 164; the
+verdict kind `follow-up-24`.

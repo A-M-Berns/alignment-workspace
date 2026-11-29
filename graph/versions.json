@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "46cfbadd53ba429bf0df3495",
-  "index.json": "6739dad23af25051841937a5"
+  "derived.json": "b648997da74abcae45f808ec",
+  "index.json": "2658ca702d8a3b3a72bec529"
  },
- "generated_hash": "c5d7386a19d4d9e5841c1b2e",
+ "generated_hash": "638c65f7716629ad10ccf7c9",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -9629,6 +9629,20 @@
    {
     "date": "2026-11-28",
     "normalized": "item 162 the audit reward beyond its expectation concentration an adviser who can tell an audit and views that carry is delivered in the shape its entry states lean proved in lean workspace deference contrib legitimacyreward lean or a file beside it a for audits drawn independently with chance q over n decisions and ratings in a stated range audit concentrates \u03b7 \u03b1 proved with \u03b1 an explicit function of n q and \u03b7 in the finite model b history best_interests_capped restated for the audit reward the realised evaluation term of deconfusingcorrigibility sequential being the rating observed at an audit divided by q and nothing otherwise with the scale that sequential v_le_one then requires stated c an audit in which what is delivered depends on whether the decision is an audit the instance in which the audit reward is at its highest and welfare at unaudited decisions is as low as the model allows and a condition under which audit audit_reward_eq_told is recovered d her views as a state that carries between decisions the form of audit audit_reward_ignores_views that survives or a bound on what persuasion at one decision adds to the audit reward at later ones e the expected excess of the audit reward over welfare where nothing is shifted at an audited decision as a function of q f a term inhabiting the whole hypothesis package of each theorem",
+    "version": 1
+   }
+  ],
+  "item-163": [
+   {
+    "date": "2026-11-29",
+    "normalized": "item 163 a role for clause 1 in a safety theorem from a mistake about what he thinks to a counted violation is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacychoice lean for each of the four links not yet proved the link as a theorem with a term inhabiting its hypotheses or the smallest instance in which it fails and the nearest true statement a from a failure of legitimacyplaintelling problem open to a failure of transparentchannel realizes at the sincere reference sincerity sincere in a model that says how what she takes his view to be depends on what he says b from a failure of gateislegitimacy transparentat at a step of her exercise to that exercise not being authoritymodule admissibleof which gateislegitimacy not_counted_of_step and authoritymodule admissibleof_iff give once the step is in every evolution between the exercises record states c from her exercise not being admissible under his conduct and admissible had he idled to authoritymodule causedshortfall with admissibility allowed to differ between the two branches d from authoritymodule violjat to the count n of a deconfusingcorrigibility sequential so that sequential theorem3a_rate bounds the long run rate of such failures of clause 1 e the composed statement or the list of links that failed",
+    "version": 1
+   }
+  ],
+  "item-164": [
+   {
+    "date": "2026-11-29",
+    "normalized": "item 164 the definition on conduct in advance against the corrigibility results predicate on realised histories is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib legitimacychoice lean a a deconfusingcorrigibility decision built from a legitimacyplaintelling problem its states his cases its actions his options and its histories what happened under an option in a case with scoring legit on a history defined from the clauses of problem legit at that case no hidden view no mistaken view no choice further against her own rating and the theorem that problem legit \u03b8 \u03c4 \u03ba c unasked bounds by 3 \u03ba his weight on the histories of c that are not legitimate b decision theorem2b for that decision its hypothesis problem legit of the option and its conclusion carrying the 3 \u03ba with a statement of what it gives that legitimacyplaintelling legitscoring which marks every history of an option alike does not c the same for a sequence a sequential built from legitimacychoice decisions with what must be assumed for sequential maximizes and sequential unbiasedfromfeedback named d an instance in which an option satisfies problem legit and its realised history is not legitimate and one in which the realised history is legitimate and the option does not satisfy problem legit e a term inhabiting the whole hypothesis package of each theorem",
     "version": 1
    }
   ],

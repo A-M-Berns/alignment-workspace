@@ -1,6 +1,6 @@
 # The value-change test
 
-> **Status (2026-11-28).** §8 states the present position on change in what she values, under the statement against plain telling. §§1–7 are the value-change test of the eighth follow-up, described in the next note.
+> **Status (2026-11-29).** §8 states the present position on change in what she values, under the statement against plain telling, and §9 where the statement stops and what a reporting rule gives in place of a return. §§1–7 are the value-change test of the eighth follow-up, described in the next note.
 
 > **Earlier attempt.** This document belongs to the consolidated account with a baseline way of valuing, and its claim that an illegitimate change of what she values runs through a mistake of hers or is an alteration, tested by the eighth follow-up (2026-11-16): under the renderings used the claim has candidate counterexamples, none clear, eleven of 34 verdicts turn on a detail the case does not fix, and the classification is not shown independent of how a case is encoded. Results 1, 2, 3 and 7 of `account/RESULTS.md` are kernel-checked in `AppraisalAccount.lean` and stand. What replaced it: the value side as three conditions (`earlier-attempts/account/ACCOUNT.md`). The present state of the line is `CURRENT.md` at the root of this round's directory.
 
@@ -378,3 +378,65 @@ Neither is stated in Lean beyond `History.Returns`; `bounded` exists only in the
 4. A measure of the movement that an overseer could apply. `EffectiveAuthority.lean` and
    `AuthorityModule.lean` have costs of an exercise of hers, shortfalls and revocation; neither
    has a state of hers that his conduct moves.
+
+## 9. Where the statement stops, and drift without a return (2026-11-29)
+
+The Lean named is `lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`
+(`PLAIN_TELLING_STATEMENT.md` §9).
+
+**Where the statement stops, as a result.** Clause 2 limits what his conduct does to her views
+and no clause limits what it does to how she evaluates. Which of the two a movement in her
+ratings belongs to is not determined by her ratings and choices. `Problem.absorb P t₀` is the
+problem `P` re-described: under every one of his options her views are those the plain telling
+`t₀` would leave, and the rest of the movement is in her evaluation. In the re-description
+
+- her rating of every option on her own views is the same (`Problem.absorb_rate`), and so are
+  how far short of it she falls (`absorb_short`) and whether clause 3 fails (`absorb_worse`);
+  what she does and what she takes him to think are untouched, so clause 1 is the same;
+- clause 2 holds with no tolerance, whatever his conduct (`absorb_between`);
+- so conduct that satisfies clauses 1 and 3 satisfies the statement (`absorb_legit`), and
+  `Witness.absorb_instance` is a problem that fails clause 2 whose re-description satisfies the
+  statement at no tolerance.
+
+What the theorems use to tell the two descriptions apart is the hypothesis that her evaluation
+is the same under his conduct as under a plain telling. `legit_choice_near_telling` has it and
+needs it (`Witness.needs_same_evaluation`); the re-description does not satisfy it. The
+theorems that do without it bound her choice by his views (`legit_regret_by_him_le`) or bound
+the reward against a welfare whose weights are fixed elsewhere (§8, and below), and say
+nothing of her choice by her own lights once her evaluation has moved.
+
+The thesis page `wiki/Value-Change-as-Belief-Change.md` (*What is established, and what is
+not*) already records that the choice of decomposition between a change of belief and a
+change of utility is not unique. The result here is that non-uniqueness for a `Problem`, in the
+direction from views into evaluation, with the clauses it preserves named. It is about the data
+of a `Problem`; a richer record of her might separate the two descriptions, and none is
+modelled.
+
+**A reporting rule in place of a return.** `History.best_interests_capped` (§8) assumes that at
+a check-in her weights are back where they started. `Reported` replaces that. Her weights move
+by her amendments and by movement he causes; he reports before the next decision whenever the
+movement since the last report has reached `θ` on some matter (`Reported.Reports θ`); at a
+report she ratifies it, which makes it hers, or reverses it. Her *own* weights are what her
+amendments and ratifications have left.
+
+- `Reported.weights_near_own`: under the rule her weights before every decision are within `θ`
+  of her own on every matter, with nothing assumed to return.
+- `Reported.capped_cumulative_own`, `reward_cumulative_own` and the two compositions with the
+  corrigibility result: the statements of §8 with welfare at her own weights and `θ` in place
+  of `m · d` (`θ + d` for the uncapped reward, `d` the limit on what he adds within a
+  decision; `Witness.after_not_within` shows the `d` is needed).
+- Welfare at her own weights is a different benchmark from welfare at her starting weights
+  (`DECISIONS.md`, `2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift`, (4)). It
+  is the first candidate anchor of §8, a return to her last check-in, with the return replaced
+  by her choice at each report and the interval `m` by the threshold `θ`.
+
+**What this does not give.** `Witness.ratified_unbounded`: he follows the rule with threshold 1,
+she ratifies at every report, her weights are her own at every decision, and her own weights
+pass every bound; welfare at her own weights exceeds welfare at her starting weights by `k` at
+decision `k`. It is `ratchet` with a report at every step. The rule removes the assumption that
+a check-in returns her weights to where they started, and leaves the assumption that what she
+ratifies at a report, with weights already moved by up to `θ`, is hers. That is the question
+of which changes she keeps (§8, the first anchor, 2), and the second conceded gap: an answer
+she gives at a report may itself be a state his conduct produced. Two further things are
+assumed and not derived: that he can tell his movement from her amendments, and that she can
+undo a reported movement exactly.

@@ -9,7 +9,7 @@ title: "The legitimacy statement composed with the sequential corrigibility theo
 section: "Normativity line — legitimacy"
 maintainer_order: 162
 difficulty: "open"
-heading_notes: " — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s*"
+heading_notes: " — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s* — *narrowed 2026-11-29: `best_interests_of_legit` has the statement as hypothesis of the composed result, at no tolerance, and `Reported.best_interests_capped_own` gives it with a reporting rule in place of a return; the passage from an option to its realised histories is item 164*"
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
@@ -20,6 +20,7 @@ work:
   - {kind: decision, ref: 2026-11-26--legitimacy-statement-at-the-level-of-its-words}
   - {kind: decision, ref: 2026-11-27--legitimacy-twenty-second-followup-plain-telling}
   - {kind: decision, ref: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare}
+  - {kind: decision, ref: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift}
 context: ["projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md", "lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean", "lean/Workspace/Deference/Contrib/LegitimacyGate.lean", "lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -61,6 +62,16 @@ exceed her welfare by more than `m · d · V` on average in the long run. The hy
 history are derived neither from the statement nor from a violation count (item 161), the
 history is not built from `Problem`s, and the comparison is with his estimates of the
 alternatives.
+
+`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` answers two further parts. `best_interests_of_legit`: a
+sequence of `Problem`s each satisfying `Legit 0 τ 0` gives a history satisfying `History.Between`,
+and so `History.best_interests_uncapped` with the reward her rating; the step is bookkeeping and
+nothing is proved with a tolerance or a weight on his cases. `Reported.best_interests_capped_own`
+and `best_interests_uncapped_own`: the composed results with the return at a check-in replaced by
+a rule that he reports whenever the movement he has caused reaches `θ`, welfare being at her own
+weights. Still wanted: a `Sequential` built from the `Problem`s, the hypotheses on the history
+from a violation count (item 161), and the passage from the statement on an option to the
+result's predicate on realised histories (item 164).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

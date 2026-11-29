@@ -59,7 +59,7 @@ Owner @A-M-Berns, @abramdemski
 - rests on AI numbers (no human judgment yet): kernel-no-laundering
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns, @abramdemski; holds 124 node(s); owner has not confirmed (drafted from the wiki)
+- frame owner @A-M-Berns, @abramdemski; holds 126 node(s); owner has not confirmed (drafted from the wiki)
 - a programme: informs through its steps
 - best next unit: re-examine legitimacy-as-local-rules
 #### corrigibility-landscape
@@ -390,7 +390,7 @@ Owner @A-M-Berns
 Owner @A-M-Berns; unspelled: no roots yet (its unit is spell-out)
 
 ## Sub-frame legitimacy (in the-program): What must stay true of a trajectory's record, verdicts and channels of influence, inside it and at its boundary, for a later judgment to count as the principal's own, and what does corrigibility consume from that?
-Owner @A-M-Berns, @abramdemski; holds 124 node(s)
+Owner @A-M-Berns, @abramdemski; holds 126 node(s)
 
 ### Plans
 #### integrity-and-record
@@ -541,6 +541,8 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - item-160 (leaf/task)
 - item-161 (leaf/task)
 - item-162 (leaf/task)
+- item-163 (leaf/task)
+- item-164 (leaf/task)
 - appraisal.mse-split (and)
 - appraisal.three-channels (and)
 - appraisal.cost-of-mistakes (and)
@@ -4219,7 +4221,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-148: Execute item 148 per its deliverable shape and acceptance check: A person's check of a sample of the case codings. (who: human); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-24--legitimacy-statement-working-positions; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling
 - item-149: Execute item 149 per its deliverable shape and acceptance check: The cost of a decision of hers, on the authority side. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-24--legitimacy-statement-working-positions; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling
 - item-15: Execute item 15 per its deliverable shape and acceptance check: Finite settlement classification, and the local delegation bridge. (who: agent)
-- item-150: Execute item 150 per its deliverable shape and acceptance check: The legitimacy statement composed with the sequential corrigibility theorems. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-26--legitimacy-statement-at-the-level-of-its-words; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare
+- item-150: Execute item 150 per its deliverable shape and acceptance check: The legitimacy statement composed with the sequential corrigibility theorems. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-26--legitimacy-statement-at-the-level-of-its-words; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
 - item-151: Execute item 151 per its deliverable shape and acceptance check: The model on a table of his moves: the restated cases rebuilt by another hand, and what it takes as given. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-26--legitimacy-statement-at-the-level-of-its-words
 - item-152: Execute item 152 per its deliverable shape and acceptance check: What makes a decision of hers settled, and where what she could not have judged in advance begins. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-26--legitimacy-statement-at-the-level-of-its-words; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling
 - item-153: Execute item 153 per its deliverable shape and acceptance check: An outside review of the Lean statement of legitimacy and the connecting theorem. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-26--legitimacy-statement-at-the-level-of-its-words; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling
@@ -4230,9 +4232,11 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-158: Execute item 158 per its deliverable shape and acceptance check: A feedback model for the long-run form of the connecting theorem. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-26--legitimacy-twenty-first-followup-connecting-theorem; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling
 - item-159: Execute item 159 per its deliverable shape and acceptance check: How the facts the accuracy condition would score could be observed. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare
 - item-16: Execute item 16 per its deliverable shape and acceptance check: The certificate inequality, derived. (who: agent)
-- item-160: Execute item 160 per its deliverable shape and acceptance check: The gap between the statement and the outcome beyond two options and a linear comparison, and where his conduct changes how she evaluates. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling
-- item-161: Execute item 161 per its deliverable shape and acceptance check: The authority side of a change in what she values: a limit on unasked movement, and check-ins that take effect. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-28--legitimacy-safety-theorems-and-setting-over-time; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare
+- item-160: Execute item 160 per its deliverable shape and acceptance check: The gap between the statement and the outcome beyond two options and a linear comparison, and where his conduct changes how she evaluates. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-27--legitimacy-twenty-second-followup-plain-telling; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
+- item-161: Execute item 161 per its deliverable shape and acceptance check: The authority side of a change in what she values: a limit on unasked movement, and check-ins that take effect. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-28--legitimacy-safety-theorems-and-setting-over-time; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
 - item-162: Execute item 162 per its deliverable shape and acceptance check: The audit reward beyond its expectation: concentration, an adviser who can tell an audit, and views that carry. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-28--legitimacy-twenty-third-followup-reward-and-welfare
+- item-163: Execute item 163 per its deliverable shape and acceptance check: A role for clause 1 in a safety theorem: from a mistake about what he thinks to a counted violation. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
+- item-164: Execute item 164 per its deliverable shape and acceptance check: The definition on conduct in advance against the corrigibility result's predicate on realised histories. (who: agent); round: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution; decision: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift
 - item-17: Execute item 17 per its deliverable shape and acceptance check: Simulator substitution: the divergence witness. (who: agent)
 - item-18: Execute item 18 per its deliverable shape and acceptance check: Bounded densification study. (who: agent)
 - item-19: Execute item 19 per its deliverable shape and acceptance check: Triangle compatibility audit. (who: agent)
@@ -5800,6 +5804,8 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-160 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-161 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-162 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
+| item-163 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
+| item-164 | leaf/task | 2 (both) | held by legitimacy, no belief | open | 0 | 0 (informs no goal) |
 | item-17 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-18 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-19 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7481,4 +7487,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 9e95c85121bdea7baec7a505 -->
+<!-- generated_hash: 7f9b90210f9bd239d8d91c70 -->

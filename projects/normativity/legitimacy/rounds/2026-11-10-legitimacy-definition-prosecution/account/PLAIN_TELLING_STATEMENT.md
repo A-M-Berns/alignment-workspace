@@ -2,7 +2,8 @@
 
 An adviser (he) and a principal (she). This page states legitimacy as a comparison of his
 conduct with plainly telling her, gives the formal statement, states the result between it
-and what she ends up doing, and (§8) what follows about a reward that is her rating. It governs the line (`DECISIONS.md`,
+and what she ends up doing, what follows about a reward that is her rating (§8), and what
+is proved with the statement itself as hypothesis (§9). It governs the line (`DECISIONS.md`,
 `2026-11-27--legitimacy-statement-against-plain-telling`). The forms that preceded it and what
 each fell to are in `PLAIN_TELLING_HISTORY.md`; the tests on cases in `PLAIN_TELLING_TESTS.md`;
 the standing of each part in `LEDGER.md`.
@@ -280,20 +281,130 @@ only where that raises her rating delivers what she would not have ranked first;
 or the audit reward that earns nothing. Under every reward rule an adviser is paid for moving her
 weights, and only a return to an anchor or a bound contains it.
 
-## 9. Not shown
+## 9. Her choice, with the statement as hypothesis
 
-- **More than two options.** `gap`, `weighing_of_beliefs`, `bridge` and their forms in weights
-  are for `opts = {true, false}`. For more options the near-even item would have to be about
-  the options in play.
+`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`, namespace
+`Workspace.Deference.Contrib.LegitimacyChoice`; it imports the file of §8 and ends with
+`#print axioms` on each of its 121 theorems. Rerun as in the head of this page, with that
+module's name. None is registered. These are the theorems that have `Legit` among their
+hypotheses. Her options are any finite set. `r` bounds, over her options, the residual of §8
+taken with that option's weights.
+
+**At one decision.**
+
+| declaration | hypotheses | conclusion |
+|---|---|---|
+| `legit_choice_near_telling` | `Legit 0 τ 0 c`; she did not ask; nothing declined; under `c` her rating of each option `a` is `d₀ a + Σ w a i · v i`; `eval t ω = eval c ω`; `ω` a case he gives positive weight | on the views the plain telling `t` would leave her, what she does under `c` is rated within `2r + τ` of what she would have done under `t` |
+| `legit_regret_by_him_le` | the same without the hypothesis on `eval t`; under `t` she falls at most `s` short of her own rating | with his views substituted, what she does is within `2r + τ + s` of every option: not `Regrets (2r + τ + s) c ω` |
+| `choice_near_telling`, `regret_by_him_le` | clause 3 at the case; her rating of each option under `c` within `r` of the rating it is compared with | the same two conclusions, for views of any type |
+| `choice_near_telling_wt`, `regret_by_him_wt` | `Beliefs θ κ c` and `Will τ κ c`, unasked; the rest in every case; `r` bounds the residual plus `θ · Σ |w a i|` | his weight on the cases where the conclusion fails is at most `2κ`. `legit_choice_near_telling_wt`, `legit_regret_by_him_wt`: from `Legit θ τ κ c` |
+
+With an exceptional weight the statement is about his weight on the cases where the conclusion
+fails. A statement in his expectation would need a bound on what she can lose in an exceptional
+case, which a `Problem` does not carry.
+
+**The factor 2.** `Witness.tip_loss`: an instance with residual 1 and loss 19/10.
+`Witness.factor_two_approached`: for every `ε > 0` an instance satisfying every hypothesis of
+`legit_choice_near_telling` with residual at most 1 and loss `2 − ε`.
+
+**Each hypothesis.** In each instance every other hypothesis holds and the conclusion fails at
+residual 0 and `τ = 0`.
+
+| hypothesis | instance | needed in |
+|---|---|---|
+| clause 2 | `Witness.needs_clause2` | both |
+| clause 3 | `Witness.needs_clause3` | both |
+| the same evaluation | `Witness.needs_same_evaluation` | the first; the second does not assume it |
+| she did not ask | `Witness.needs_not_asked` | both |
+| ratings a weighted sum of her views | `Witness.needs_weighted_sum`: her ratings on the views a plain telling leaves and on his views agree, and her rating between them does not | both |
+| nothing declined | `Witness.needs_none_declined` | the first. The second holds without it: `regret_by_him_at` and `regret_by_him_wt` have no such hypothesis, since `reward_integrity_tol` needs her view between only on what she has not declined |
+
+**Clause 1 is used by none of these.** Each proof takes from `Legit` its second and third
+components. `Witness.clause1_not_used`: his view is 5, a plain telling shows 5 and leaves her
+at 5/2, he shows 8 and she lands at 4; clause 1 fails at every exceptional weight below 1,
+clauses 2 and 3 hold, and the conclusions of both choice theorems and of the composed
+statement below hold, by the forms that take clauses 2 and 3 alone. What clause 1 would be
+needed for is item 163 of `ATTENTION.md`.
+
+**The composed statement.** `Decisions`: a sequence of `Problem`s with, at each, his conduct, a
+plain telling, a case, what is delivered and her weights. `best_interests_of_legit`: if every
+decision satisfies `Legit 0 τ 0` unasked, with every matter live and her rating of what is
+delivered a weighted sum (`Decisions.Legitimate τ`), the `History` of the sequence satisfies
+`Between` and `History.best_interests_uncapped` holds of it: the reward may be her rating with
+no cap. The step from the statement is bookkeeping: clause 2 at a decision, with no tolerance
+and no weight, is `History.Between` there. The other hypotheses of §8 on the history are
+supplied as before. `best_interests_of_beliefs`: the same from clause 2 alone
+(`Decisions.Believes`).
+
+**The re-description.** `Problem.absorb P t₀` is `P` with her views under every one of his
+options replaced by those the plain telling `t₀` would leave, and the difference moved into her
+evaluation. Her ratings on her own views are the same (`Problem.absorb_rate`), and so are how
+far short she falls and whether clause 3 fails (`absorb_short`, `absorb_worse`); what she does
+and what she takes him to think are untouched. Clause 2 holds in the re-description with no
+tolerance (`absorb_between`), so conduct satisfying clauses 1 and 3 satisfies the statement
+there (`absorb_legit`; `Witness.absorb_instance`, a problem that fails clause 2 and whose
+re-description satisfies `Legit 0 0 0`). Clause 2 is therefore not determined by her ratings
+and choices under each of his options. The hypothesis that tells the two descriptions apart is
+`eval t ω = eval c ω`, which the re-description does not satisfy. This is fact 5 for the line
+between her views and her evaluation, as a theorem; `VALUE_CHANGE.md` §9.
+
+**Drift without a return.** `Reported I`: her weights change by her *amendments* (`amend`) and
+by *movement* he causes (`move`); he reports before some decisions (`report`); at a report she
+ratifies the movement since the last report, which makes it hers, or reverses it (`ratify`).
+`Reported.own k` is her own weights: what her amendments and what she has ratified have left.
+`Reported.welfareOwn k` is her rating with her own weights on her views after a plain telling
+(`DECISIONS.md`, `2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift`, (4)).
+
+| hypothesis | says | an assumption about |
+|---|---|---|
+| `Reported.Reports θ` | he reports before the next decision whenever, on some matter, the movement he has caused since the last report has reached `θ` in size | him; it requires that he can tell his movement from her amendments |
+| the two branches of `Reported.state` at a report | she takes the movement as her own, or undoes it exactly | her |
+| `ShiftLimit d`, `ToldSize V`, `Between` | as in §8 | him, the setting, him |
+
+- `Reported.weights_near_own`: under `Reports θ` her weights before every decision are within
+  `θ` of her own, on every matter. Nothing is assumed to return.
+- `Reported.capped_cumulative_own`: total capped reward exceeds total welfare at her own weights
+  by at most `K · θ · V`. `Reported.reward_cumulative_own`: total reward by at most the summed
+  residuals plus `K · (θ + d) · V`. `Reported.best_interests_capped_own`,
+  `best_interests_uncapped_own`: each composed with `best_interests_in_welfare`.
+- `Witness.after_not_within`: within a decision, after what he does there, her weights can be
+  `θ` or more from her own while he follows the rule. The bound there is `θ + d`.
+- `Witness.ratified_unbounded`: he follows the rule, she ratifies at every report, her weights
+  are her own at every decision, and her own weights pass every bound; welfare at her own
+  weights exceeds welfare at her starting weights by `k` at decision `k`. The rule removes the
+  assumption that a check-in returns her weights to where they started and leaves the
+  assumption that what she ratifies, with weights already moved by up to `θ`, is hers.
+- `Legitimacy.unreported_lt` (`Legitimacy.lean`) is the same rule for one real series growing
+  in one direction, with the report times defined from the series. It is not used: here the
+  movement is on several matters with one report time, counts in both directions, and a
+  report changes the state.
+
+**Hypothesis packages inhabited.** `Witness.legit_choice_instance`, `legit_regret_instance`,
+`choice_instance`, `regret_instance` (the problem `tip`); `tolerance_instances` (`halfway 5`
+at tolerance 1/10 and weight 1/10); `best_interests_of_legit_instance` (`repeated 5`);
+`weights_near_own_instance`, `capped_cumulative_own_instance`,
+`reward_cumulative_own_instance`, `best_interests_capped_own_instance`,
+`best_interests_uncapped_own_instance` (`pulled False`).
+
+How this line's objects stand to those of the deference and normativity lines is
+`LINES_COMPARED.md`.
+
+## 10. Not shown
+
+- **The list of exceptions for more than two options.** `gap`, `weighing_of_beliefs`, `bridge`
+  and their forms in weights are for `opts = {true, false}`. For more options the near-even
+  item would have to be about the options in play. The theorems of §9 are for any number of
+  options and bound a loss; they list no exceptions.
 - **A comparison that is not linear in her views**, or with a matter declined (`gap`,
   `weighing_of_beliefs`, `gap_in_weights`).
 - **Conduct that changes how she evaluates.** `gap` assumes it away and `w4_needs_same_evaluation`
   shows the assumption cannot be dropped; nothing is proved about what she does where what she
   values is itself being changed.
 - **That the list of four is complete outside this setting.**
-- **The course and long-run results for the statement.** They are about `LegitW` and
-  `Outcome` (§6) and reach `Legit` only through `weighing_of_beliefs`, where it applies. No
-  theorem here has `Legit` as hypothesis and a course or a long-run average in its conclusion.
+- **The course results for the statement.** The course and long-run results of §6 are about
+  `LegitW` and `Outcome` and reach `Legit` only through `weighing_of_beliefs`, where it
+  applies. `best_interests_of_legit` (§9) is the one theorem with `Legit` as hypothesis and a
+  long-run average in its conclusion; none has a course.
 - **Anything in fact.** Every bound is on his weights. In the long-run theorems `f`, `g`, `e`
   are arbitrary real sequences; nothing says how the facts they are meant as are observed, and
   the class of signals is the two constant ones.
@@ -311,10 +422,10 @@ weights, and only a return to an anchor or a bound contains it.
   telling works, the drift under a limit and an anchor, his error with feedback on what he
   forecasts; none is shown.
 - **The hypotheses on a history, from the statement or from her authority.** `History.Between`
-  has the form of `BetweenViews 0` at every decision and is not derived from `Legit`, which
-  allows a tolerance and a weight on his cases. `StepLimit`, `ShiftLimit`, `Returns` and
-  `CheckedEvery` are derived from nothing: no violation count is defined for her way of valuing
-  (item 161).
+  follows from `Legit 0 τ 0` at every decision (`Decisions.between`, §9) and from nothing
+  weaker: with a tolerance or a weight on his cases no composed statement is proved.
+  `StepLimit`, `ShiftLimit`, `Returns` and `CheckedEvery` are derived from nothing, and neither
+  is `Reported.Reports`: no violation count is defined for her way of valuing (item 161).
 - **A bound from below.** Reward is not shown to be at least welfare less anything, at one
   decision or over many.
 - **Her best interests in fact.** The composed results of §8 compare her welfare with his
@@ -325,3 +436,19 @@ weights, and only a return to an anchor or a bound contains it.
   her views carry from one decision to the next (item 162). The composed results are not stated
   for the audit reward.
 - **Any of §8 for a rating that is not linear in her views.**
+- **A use for clause 1** (§9). No theorem needs it. The chain along which it would bear on a
+  counted violation has three links nobody has proved (item 163).
+- **The statement on conduct in advance against a predicate on what happened.** The
+  corrigibility result's Theorems 1 and 2 are about a predicate on realised histories;
+  `legitScoring` marks every history of one option alike. No theorem passes from `Legit` of an
+  option to what happened in each of its cases (item 164).
+- **Of §9 at one decision:** that `2κ` is attained; that `2r + τ` is attained with equality; a
+  statement in his expectation; the second choice theorem in weights without her shortfall
+  under the plain telling bounded in every case; either for a rating not linear in her views.
+- **Of drift without a return:** that he can tell his movement from her amendments; that she
+  can reverse a reported movement exactly; that a ratification made with weights already moved
+  is hers; anything about her welfare at her starting weights, which the rule does not bound
+  (`Witness.ratified_unbounded`); a derivation of the rule from a violation count.
+- **Which description of her is the right one.** `Problem.absorb` shows that her ratings and
+  choices do not settle whether a movement is in her views or in her evaluation; nothing here
+  says what further record of her would.

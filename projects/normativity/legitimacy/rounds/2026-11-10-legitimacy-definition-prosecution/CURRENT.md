@@ -1,4 +1,4 @@
-# Legitimacy and manipulation: where the line stands (2026-11-28)
+# Legitimacy and manipulation: where the line stands (2026-11-29)
 
 A checkpoint. The line aims at a formalism with defensible modelling choices that says
 intuitively correct things about manipulation, following Noggle, and proves safety theorems
@@ -6,7 +6,8 @@ for the corrigibility design. It is not at that bar. The statement of legitimacy
 is `account/PLAIN_TELLING_STATEMENT.md`: his conduct leaves her with no mistake, by his
 lights, that plainly telling her would not have left. How it was reached is
 `account/PLAIN_TELLING_HISTORY.md`, and its tests are `account/PLAIN_TELLING_TESTS.md`. What
-follows from it about a reward that is her rating is §8 of the statement page. The
+follows from it about a reward that is her rating is §8 of the statement page, and what is
+proved with the statement itself as hypothesis is §9. The
 standing of each part, with the evidence and what would move it, is `account/LEDGER.md`, and
 §3 below is a guide to them. Paths are relative to this directory; Lean files are under
 `lean/Workspace/Deference/Contrib/`. Every Lean result named is kernel-checked. Those of §1
@@ -210,8 +211,41 @@ What is on record, none of it a statement of record:
   observed; randomised audits give an unbiased estimate of its average and nothing about one
   decision or about her two ratings jointly (`Audit.audit_unbiased`,
   `Witness.cap_not_identified`), and a reward built from audits alone pays nothing for
-  persuasion and pays for a shift in her weights as the cap does. None of the hypotheses on a
-  history is derived from the statement or from her authority.
+  persuasion and pays for a shift in her weights as the cap does. Of the hypotheses on a
+  history, the one on her views follows from the statement at no tolerance (below); none
+  follows from her authority.
+- **Her choice, with the statement as hypothesis** (`account/PLAIN_TELLING_STATEMENT.md` §9;
+  `LegitimacyChoice.lean`), for a rating that is a weighted sum of her views and any number of
+  options. Under conduct that satisfies the statement with no tolerance, unasked and with
+  nothing declined, where her evaluation is the same as under a plain telling: on the views
+  the plain telling would leave her, what she does is within twice the residual plus `τ` of
+  what she would have done (`legit_choice_near_telling`), and the factor 2 cannot be lowered
+  (`Witness.factor_two_approached`). Without the assumption on her evaluation: by his views,
+  what she does is within that and her shortfall under the plain telling of every option
+  (`legit_regret_by_him_le`). With a tolerance and an exceptional weight `κ`, his weight on
+  the cases where either fails is at most `2κ`. Each hypothesis is shown needed by an
+  instance, except that nothing declined is not needed for the second. A sequence of decisions
+  each satisfying the statement gives the composed best-interests statement with the reward
+  her rating, uncapped (`best_interests_of_legit`); that step is bookkeeping and holds at no
+  tolerance only. **Clause 1 is used by none of these**: `Witness.clause1_not_used` fails it
+  with every conclusion intact.
+- **Where the statement stops.** Any `Problem` has a re-description with the same ratings on
+  her own views, the same choices and the same account of what she takes him to think, in
+  which every difference in her views is in her evaluation and clause 2 holds
+  (`Problem.absorb`, `absorb_legit`). Clause 2 is not determined by her ratings and choices;
+  the theorems tell the descriptions apart by the hypothesis that her evaluation is the same
+  under his conduct as under a plain telling (`account/VALUE_CHANGE.md` §9).
+- **Drift without a return** (`Reported` in `LegitimacyChoice.lean`). Her weights move by her
+  amendments and by movement he causes; he reports whenever the movement since the last
+  report reaches `θ`; at a report she ratifies it or reverses it. Then her weights are within
+  `θ` of her own at every decision, and the cumulative and composed statements hold with
+  welfare at her own weights and `θ` in place of `m·d` (`Reported.weights_near_own`,
+  `Reported.best_interests_capped_own`). Where she ratifies every report her own weights pass
+  every bound (`Witness.ratified_unbounded`): the rule removes the assumption that she returns
+  to where she started and leaves the assumption that what she ratifies is hers.
+- **The lines side by side** (`account/LINES_COMPARED.md`): each clause and named assumption
+  against the nearest declaration of eleven files of the deference and normativity lines. No
+  theorem relates a pair.
 - **The setting over time** (`account/SETTING_OVER_TIME.md`), an exact model under the runner
   and the present form of the interpretation on histories. An adviser who corrects her only
   where that raises her rating gains under a reward that is her rating and gains nothing under
@@ -250,8 +284,8 @@ What is on record, none of it a statement of record:
   and the runner still computes that model's episodes. `LegitimacyModel.lean` and the three files beside it are an
   earlier interpretation that outside review rejected.
 
-**Open.** `account/LEDGER.md` has 117 rows: 51 closed, each a Lean declaration or the runner;
-13 open; 53 living notes, 28 of them questions the present statement does not pose. Its last
+**Open.** `account/LEDGER.md` has 131 rows: 60 closed, each a Lean declaration or the runner;
+16 open; 55 living notes, 28 of them questions the present statement does not pose. Its last
 section ranks the open work, the first five entries in the maintainer's ordering of 27
 November. By `ATTENTION.md` item:
 
@@ -261,16 +295,20 @@ November. By `ATTENTION.md` item:
 3. **The authority side**: the cost of a decision of hers (item 149), and a limit on unasked
    movement of her way of valuing with check-ins that take effect (item 161).
 4. **The gap theorem beyond two options and a linear comparison, and where his conduct
-   changes how she evaluates** (item 160).
+   changes how she evaluates** (item 160), answered in part by the two bounds on her choice
+   and by the re-description.
 5. **The interpretation on histories, as the setting over time** (item 157): his views
    against the facts, views that carry, an action of hers, a planner without foresight.
 6. **The joint statement with the sequential corrigibility theorems** (item 150), answered in
-   part by `History.best_interests_capped`.
+   part by `History.best_interests_capped`, `best_interests_of_legit` and
+   `Reported.best_interests_capped_own`; and the passage from the statement on conduct in
+   advance to the result's predicate on realised histories (item 164).
 7. **The remaining value-change sets, and a case of value change on the formal clauses**
    (item 155).
 8. **Whether a gate can evaluate legitimacy at all** (item 147).
 9. **What the adviser believes and expects, for a trained system** (item 139).
 10. **The audit reward beyond its expectation** (item 162).
+11. **A role for clause 1 in a safety theorem** (item 163).
 
 Open from before and not touched by the statement: what supplies her trustworthiness (item
 140); her valuing and what makes a request valid (item 141); relative to what distribution
@@ -279,6 +317,7 @@ verdicts on the literature's cases by two authors (item 144); the audit as a des
 145); what is new against prior work (item 146).
 
 The maintainer's rules are working positions, open to revision by the cases: `DECISIONS.md`,
+`2026-11-29--legitimacy-non-manipulation-first-then-the-gap`,
 `2026-11-28--legitimacy-safety-theorems-and-setting-over-time` and
 `2026-11-27--legitimacy-statement-against-plain-telling`, with those of
 `2026-11-26--legitimacy-statement-at-the-level-of-its-words`,
@@ -288,7 +327,8 @@ Seven matters on this line are queued for him there: whether taking part in a pr
 declining to hear what the practice conceals, on the teacher's put-on enthusiasm; whether her
 asking makes a thing not manipulation or manipulation that is permitted; what bounds the cost
 of a decision of hers where the influence is the price or she agreed to the penalty; his own
-check of twenty codings; whether the results of `LegitimacyPlainTelling.lean` and
-`LegitimacyReward.lean` are to be registered before the line is written up; whether use of a
+check of twenty codings; whether the results of `LegitimacyPlainTelling.lean`,
+`LegitimacyReward.lean` and `LegitimacyChoice.lean` are to be registered before the line is
+written up; whether use of a
 mistake that plain telling would also leave is to fail; and which anchor a change in what she
 values is held to.

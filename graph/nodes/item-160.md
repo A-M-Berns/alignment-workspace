@@ -9,7 +9,7 @@ title: "The gap between the statement and the outcome beyond two options and a l
 section: "Normativity line — legitimacy"
 maintainer_order: 172
 difficulty: "open"
-heading_notes: ""
+heading_notes: " — *narrowed 2026-11-29: for any number of options `legit_choice_near_telling` and `legit_regret_by_him_le` bound her loss with the statement as hypothesis, the second with a matter declined; `Problem.absorb_legit` shows a change in her evaluation is not separated from a change in her views by her ratings and choices*"
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
@@ -18,6 +18,7 @@ acceptance: "The `lean` job green: the file builds, every theorem is under `#pri
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution}
   - {kind: decision, ref: 2026-11-27--legitimacy-twenty-second-followup-plain-telling}
+  - {kind: decision, ref: 2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift}
 context: ["projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_HISTORY.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md", "lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean", "prompts/2026-11-10-legitimacy-definition-prosecution/REVIEW-astra-followup-22.md"]
 author: "@claude-fable-5-2"
 size: M
@@ -50,6 +51,17 @@ or the weighing form as hypothesis and not the statement, and fourteen theorems 
 are applied to no term. Wanted: each of these in Lean, or the instance showing
 it cannot be had. Fourth in the maintainer's ordering of 27 November. A Lean headline
 registers at merge.
+
+`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` answers part, by a bound in place of a list of exceptions.
+For any number of options, with the statement as hypothesis: what she does is within twice the
+residual plus `τ` of what she would have done after a plain telling, by her lights where her
+evaluation is unchanged (`legit_choice_near_telling`) and by his views otherwise, up to her
+shortfall under the plain telling (`legit_regret_by_him_le`, which holds with a matter declined:
+`regret_by_him_at`). Each hypothesis is shown needed, a rating linear in her views included
+(`Witness.needs_weighted_sum`). `Problem.absorb_legit`: where his conduct changes how she
+evaluates, her ratings and choices do not separate that from a change in her views. Still
+wanted: the list of exceptions for more than two options, the course results with the statement
+as hypothesis, and terms for the theorems applied to none.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

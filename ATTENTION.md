@@ -1699,7 +1699,7 @@ and `account/LEDGER.md` in the round directory; `lean/Workspace/Deference/Contri
 `lean/Workspace/Deference/Contrib/AuthorityModule.lean`, `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`.
 *Consumed by:* item 143 (authority beyond a finite penalty), and the round that writes the account up.
 
-### 150. The legitimacy statement composed with the sequential corrigibility theorems — **[open]** — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s*
+### 150. The legitimacy statement composed with the sequential corrigibility theorems — **[open]** — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s* — *narrowed 2026-11-29: `best_interests_of_legit` has the statement as hypothesis of the composed result, at no tolerance, and `Reported.best_interests_capped_own` gives it with a reporting rule in place of a return; the passage from an option to its realised histories is item 164*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
 Rows 53, 86 and 88 of `account/LEDGER.md`.
@@ -1727,6 +1727,16 @@ exceed her welfare by more than `m · d · V` on average in the long run. The hy
 history are derived neither from the statement nor from a violation count (item 161), the
 history is not built from `Problem`s, and the comparison is with his estimates of the
 alternatives.
+
+`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` answers two further parts. `best_interests_of_legit`: a
+sequence of `Problem`s each satisfying `Legit 0 τ 0` gives a history satisfying `History.Between`,
+and so `History.best_interests_uncapped` with the reward her rating; the step is bookkeeping and
+nothing is proved with a tolerance or a weight on his cases. `Reported.best_interests_capped_own`
+and `best_interests_uncapped_own`: the composed results with the return at a check-in replaced by
+a rule that he reports whenever the movement he has caused reaches `θ`, welfare being at her own
+weights. Still wanted: a `Sequential` built from the `Problem`s, the hypotheses on the history
+from a violation count (item 161), and the passage from the statement on an option to the
+result's predicate on realised histories (item 164).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -1931,7 +1941,7 @@ classified. Item 162 carries the audit reward further.
 `REVIEW-astra-followup-22.md` and `REVIEW-astra-followup-21.md` in the round's prompts directory.
 *Consumed by:* item 150 (the joint statement with the corrigibility theorems), item 147 (what an overseer can observe), and the round that writes the account up.
 
-### 160. The gap between the statement and the outcome beyond two options and a linear comparison, and where his conduct changes how she evaluates — **[open]**
+### 160. The gap between the statement and the outcome beyond two options and a linear comparison, and where his conduct changes how she evaluates — **[open]** — *narrowed 2026-11-29: for any number of options `legit_choice_near_telling` and `legit_regret_by_him_le` bound her loss with the statement as hypothesis, the second with a matter declined; `Problem.absorb_legit` shows a change in her evaluation is not separated from a change in her views by her ratings and choices*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
 Rows 80, 84 to 87 and 89 of `account/LEDGER.md`.
@@ -1951,13 +1961,24 @@ are applied to no term. Wanted: each of these in Lean, or the instance showing
 it cannot be had. Fourth in the maintainer's ordering of 27 November. A Lean headline
 registers at merge.
 
+`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` answers part, by a bound in place of a list of exceptions.
+For any number of options, with the statement as hypothesis: what she does is within twice the
+residual plus `τ` of what she would have done after a plain telling, by her lights where her
+evaluation is unchanged (`legit_choice_near_telling`) and by his views otherwise, up to her
+shortfall under the plain telling (`legit_regret_by_him_le`, which holds with a matter declined:
+`regret_by_him_at`). Each hypothesis is shown needed, a rating linear in her views included
+(`Witness.needs_weighted_sum`). `Problem.absorb_legit`: where his conduct changes how she
+evaluates, her ratings and choices do not separate that from a change in her views. Still
+wanted: the list of exceptions for more than two options, the course results with the statement
+as hypothesis, and terms for the theorems applied to none.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `CURRENT.md`, `account/PLAIN_TELLING_STATEMENT.md`, `account/PLAIN_TELLING_HISTORY.md` and `account/LEDGER.md` in the round directory;
 `lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean`; `REVIEW-astra-followup-22.md` in the round's prompts directory.
 *Consumed by:* item 150, and the round that writes the account up.
 
-### 161. The authority side of a change in what she values: a limit on unasked movement, and check-ins that take effect — **[open]**
+### 161. The authority side of a change in what she values: a limit on unasked movement, and check-ins that take effect — **[open]** — *narrowed 2026-11-29: `Reported.weights_near_own` replaces the return by a rule that he reports whenever the movement he has caused reaches a threshold, with her ratifying or reversing at each report; `Witness.ratified_unbounded` is the instance in which keeping whatever she ratifies bounds nothing; no violation count yet*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
 Rows 106, 108, 114 and 117 of `account/LEDGER.md`.
@@ -1978,6 +1999,16 @@ Parts (a) to (c) do not wait on the maintainer; part (d) is stated for a movemen
 for, and which other changes she keeps is queued (`DECISIONS.md`,
 `open--anchor-for-change-in-what-she-values`). What makes a request hers is item 141. A Lean
 headline registers at merge.
+
+`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean` answers part. `Reported`: her weights move by her amendments
+and by movement he causes; under `Reported.Reports θ`, that he reports whenever the movement
+since the last report reaches `θ`, with her ratifying or reversing at each report, her weights
+are within `θ` of her own at every decision (`Reported.weights_near_own`), and
+`Reported.capped_cumulative_own` is `History.capped_cumulative` with welfare at her own weights
+and `θ` in place of `m · d`, `History.Returns` and `History.CheckedEvery` not assumed.
+`Witness.ratified_unbounded` is the instance of part (d): keeping whatever she ratifies bounds
+nothing. Still wanted: the violation count of part (a), from which `Reports`, `StepLimit` and
+`ShiftLimit` would follow; that he can tell his movement from her amendments; and part (c).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2013,6 +2044,68 @@ Wanted: each of the four. A Lean headline registers at merge.
 *Context:* `CURRENT.md`, `account/PLAIN_TELLING_STATEMENT.md`, `account/SETTING_OVER_TIME.md` and `account/LEDGER.md` in the round
 directory; `LegitimacyReward.lean` and `DeconfusingCorrigibility.lean` under `lean/Workspace/Deference/Contrib/`; `REVIEW-astra-followup-23.md` in the round's prompts directory.
 *Consumed by:* item 159 (how the facts the accuracy condition would score could be observed), item 145 (the audit as a design), and item 150.
+
+### 163. A role for clause 1 in a safety theorem: from a mistake about what he thinks to a counted violation — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+Row 124 of `account/LEDGER.md`.
+
+No theorem of this line uses clause 1. `legit_choice_near_telling`, `legit_regret_by_him_le` and
+`best_interests_of_legit` in `LegitimacyChoice.lean` take from `Problem.Legit` its second and third
+components, and `Witness.clause1_not_used` is conduct that fails clause 1 with every conclusion
+intact. `account/LINES_COMPARED.md` gives a chain along which clause 1 would bear on what the
+corrigibility result counts. Each link, as a definition that exists or a statement nobody has
+proved:
+
+1. Clause 1 fails: `Problem.Open` fails. A definition, in `LegitimacyPlainTelling.lean`.
+2. The channel is not transparent: `Realizes β b f sincere D` fails
+   (`Sincerity.realizes_sincere_iff`), or `GateIsLegitimacy.TransparentAt` fails at a step. Both
+   are definitions. That 1 gives 2 is proved nowhere, and is false as it stands for a lie she
+   sees through, which passes clause 1 and is not sincere.
+3. Her corrective exercise is not counted: `GateIsLegitimacy.Counted` fails. From 2 by
+   `not_counted_of_step`, a theorem, where the step is in every evolution between the two record
+   states.
+4. It is not admissible: `AuthorityModule.admissibleOf`, which is `Counted` by definition
+   (`admissibleOf_iff`).
+5. A shortfall he caused: `AuthorityModule.CausedShortfall`. A definition. That 4 gives 5 is
+   proved nowhere: `CausedShortfall` compares the state after his move with the state after
+   idling under one admissibility predicate, so an exercise made inadmissible by his move is
+   not yet something it can see.
+6. A violation the corrigibility result counts: `AuthorityModule.ViolJAt` is a definition and
+   includes entrenchment, a caused shortfall at the cost bound. `DeconfusingCorrigibility.Sequential.N`
+   is a sequence of naturals tied to `ViolJAt` by no declaration.
+
+Links 1 to 2, 4 to 5 and 6 to `N` are statements nobody has proved; 2 to 3 and 3 to 4 exist. No
+maintainer decision is waited on. A Lean headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `account/LINES_COMPARED.md`, `account/PLAIN_TELLING_STATEMENT.md` and `account/LEDGER.md` in the round directory; the Lean files named above under `lean/Workspace/Deference/Contrib/`.
+*Consumed by:* item 150 (the joint statement with the corrigibility theorems), item 161 (the authority side of a change in what she values), and the round that writes the account up.
+
+### 164. The definition on conduct in advance against the corrigibility result's predicate on realised histories — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+Row 125 of `account/LEDGER.md`.
+
+`DeconfusingCorrigibility.Scoring.Legit` is a predicate on realised histories, taken as an abstract
+input. It is used through `V_legit` and `V_illegit` in `Scoring.theorem1` and, through `Decision`,
+in Theorem 2; `Sequential`, the structure of Theorem 3, has no such field. This line's definition,
+`LegitimacyPlainTelling.Problem.Legit`, is a property of one of his options before it is taken, by
+his weights on cases. So far it meets the result in one place: `best_interests_of_legit` and the
+`Reported` compositions in `LegitimacyChoice.lean` bound the evaluation term `V k` of Theorem 3 by
+her rating. `legitScoring` in `LegitimacyPlainTelling.lean` reads each history as a decision
+problem of his and a conduct in it and marks the history legitimate when that conduct satisfies
+the definition; Theorems 1 and 2 hold of it as of any predicate, and it marks alike the case in
+which she was left mistaken and the case in which she was not. Wanted: the passage from the
+option to what happened in each case, with the weight of the exceptions stated, so that Theorems
+1 and 2 say something of conduct that satisfies the definition. No maintainer decision is waited
+on. A Lean headline registers at merge.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `account/LINES_COMPARED.md`, `account/PLAIN_TELLING_STATEMENT.md` and `account/LEDGER.md` in the round directory; the Lean files named above under `lean/Workspace/Deference/Contrib/`.
+*Consumed by:* item 150 (the joint statement with the corrigibility theorems), and the round that writes the account up.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
