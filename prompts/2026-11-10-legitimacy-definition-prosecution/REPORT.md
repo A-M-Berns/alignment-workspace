@@ -7118,6 +7118,193 @@ anchor*, *the setting over time*, *paid less welfare*, *peak drift*. The anchors
    (`open--cost-bound-influence-as-price-and-agreed-penalty`).
 8. Merge or decline pull request #149. Auto-merge is off.
 
+## Twenty-fourth follow-up (2026-11-29) — her choice with the statement as hypothesis, where the statement stops, and drift without a return
+
+Dispatch: `PROMPT-followup-24.md`, verbatim. On record: the theorems that have the statement
+against plain telling among their hypotheses, with tolerances, an instance for each hypothesis
+and the finding that clause 1 is used by none
+(`lean/Workspace/Deference/Contrib/LegitimacyChoice.lean`, read in §9 of
+`account/PLAIN_TELLING_STATEMENT.md` of the round directory); the re-description that shows
+where the statement stops on change in what she values (`account/VALUE_CHANGE.md` §9); a
+reporting rule in place of the return assumed at check-ins; this line's objects against those
+of the deference and normativity lines (`account/LINES_COMPARED.md`); and the ledger brought
+to all of it.
+
+### AL.1 What is on record
+
+- **A.** `LegitimacyChoice.lean`, importing `LegitimacyReward.lean`:
+  `legit_choice_near_telling`, `legit_regret_by_him_le` with their general forms,
+  `Witness.tip_loss`, `best_interests_of_legit`, and `Problem.absorb` with `absorb_rate`,
+  `absorb_short`, `absorb_between`, their statements as handed over. Each theorem has a term
+  inhabiting its hypothesis package. 121 theorems in the file, each under `#print axioms`,
+  each on `[propext, Classical.choice, Quot.sound]`, with no `maxHeartbeats` option and no
+  warning. The step from the definition to `History.Between` is bookkeeping and the file and
+  the statement page say so. Clause 1 is used by none: recorded in the file's head, on the
+  statement page and as row 122.
+- **B.1. A theorem.** With a tolerance `θ` on her views the bound on each rating gains
+  `θ · Σ |w a i|` (`choice_near_telling_at`, `regret_by_him_at`). With an exceptional weight
+  `κ`, his weight on the cases where the conclusion fails is at most `2κ`
+  (`choice_near_telling_wt`, `regret_by_him_wt`, and from `Legit θ τ κ` the two `legit_…_wt`
+  forms). The weight form is chosen because a statement in his expectation needs a bound on
+  what she can lose in an exceptional case, which a `Problem` does not carry.
+- **B.2. Six instances and one proof.** Needed, by an instance in which every other hypothesis
+  holds and the conclusion fails at residual 0 and `τ = 0`: clause 2 (`Witness.needs_clause2`),
+  clause 3 (`needs_clause3`), she did not ask (`needs_not_asked`) and ratings a weighted sum
+  (`needs_weighted_sum`), each for both theorems; the same evaluation
+  (`needs_same_evaluation`) and nothing declined (`needs_none_declined`), for the first. Not
+  needed: nothing declined, for the second, which is proved without it (`regret_by_him_at`,
+  `regret_by_him_wt`).
+- **B.3. A theorem, with the dispatch's instance.** The forms of B.1 take clauses 2 and 3
+  alone, and `best_interests_of_beliefs` takes clause 2 alone. `Witness.clause1_not_used`: his
+  view 5, a plain telling shows 5 and leaves her at 5/2, he shows 8 and she lands at 4; clause
+  1 fails at every exceptional weight below 1, clauses 2 and 3 hold, and the conclusions of
+  items 1, 2 and 4 hold.
+- **C. A theorem, for the weights she has before each decision.** `Reported`: her weights move
+  by her amendments and by movement he causes; her own weights are what her amendments and
+  ratifications have left. Under `Reported.Reports θ` (he reports before the next decision
+  whenever, on some matter, the movement since the last report has reached `θ` in size), with
+  her ratifying or reversing at each report, `Reported.weights_near_own`: on every matter her
+  weights before every decision are within `θ` of her own, with no assumption that anything
+  returns. `Reported.capped_cumulative_own`, `reward_cumulative_own`,
+  `best_interests_capped_own`, `best_interests_uncapped_own`: the cumulative and composed
+  statements with welfare at her own weights and `θ` in place of `m · d`. As worded, "within
+  `θ` at every decision", the statement is false of her weights after what he does within a
+  decision, which are the weights the reward is rated at: `Witness.after_not_within`, where he
+  follows the rule at threshold 1 and at decision 1 her weight is 1 from her own. The nearest
+  true statement is `θ + d`, `d` the limit on what he adds within a decision, and the uncapped
+  results carry it. What it does not give: `Witness.ratified_unbounded`, in which every report
+  is ratified and her own weights pass every bound. The rule removes the assumption that at a
+  check-in her weights are back where they started, and leaves the assumption that what she
+  ratifies at a report, with weights already moved by up to `θ`, is hers.
+- **D.** `account/LINES_COMPARED.md`: four tables, a row for each clause and named assumption
+  with the nearest declaration by name, what is the same and what differs. Items 163 and 164
+  filed through their nodes.
+- **E.** The statement page's §9 and its list of what is not shown (§10);
+  `account/VALUE_CHANGE.md` §9; ledger rows 118 to 131; `CURRENT.md`; `DECISIONS.md`; items
+  150, 160 and 161 narrowed; the verdict; the round record; three provenance files.
+
+### AL.2 Corrections to the prompt
+
+- §1, second list. `GateIsLegitimacy.evalAt` and `evalAt_const` are
+  `GateIsLegitimacy.Consult.evalAt` and `Consult.evalAt_const`. The other five entries name
+  declarations that exist and say what the dispatch says of them; `unreported_lt` has the
+  hypothesis `0 < θ`.
+- §1, item 3. `tip_loss` is one instance, at 19/10 against a bound of 2. That the factor 2 is
+  attained in the limit is `Witness.factor_two_approached`, added here: for every `ε > 0` an
+  instance with loss `2 − ε`.
+- §1, item 4. What gives `History.Between` is clause 2 with no tolerance and no weight, at a
+  case of positive weight, unasked, with every matter live. Clause 3 is not used by that item
+  either.
+- §3 C.3. For the uncapped statement the allowance is `(θ + d) · V` in place of
+  `(m + 1) · d · V`: the limit on what he adds within a decision stays (AL.1, C).
+- §3 D, second item. The statement meets the corrigibility result in a second place, which has
+  been in `LegitimacyPlainTelling.lean` since the twenty-second follow-up: `legitScoring` builds
+  a `Scoring` whose predicate on a history is `Legit` of the conduct the history is read as.
+  Theorems 1 and 2 hold of it as of any predicate, and it marks every history of one option
+  alike. Item 164 is filed with that stated.
+- §4. Compound shell commands and heredocs were not refused in this worktree.
+
+### AL.3 Deviations from the prompt
+
+- **Commits.** A, B and C are one commit: they share a file and were checked together. A
+  second commit adds `factor_two_approached`.
+- **A.** `Problem.absorb` and its theorems are declared from the new file in the namespace of
+  `Problem`, so that the statements read `P.absorb` as handed over. Added:
+  `Problem.absorb_worse`, `Problem.absorb_legit`, `Witness.absorb_instance`;
+  `Decisions.Believes` with `best_interests_of_beliefs`; `Witness.tipAt` with
+  `factor_two_approached`.
+- **B.1.** The forms at one case are stated too. In the weight form of the second theorem her
+  shortfall under the plain telling is bounded in every case and carries no weight of its own.
+- **B.2.** For ratings a weighted sum, "every other hypothesis holds" is read as: her ratings
+  on the views the plain telling leaves and on his views agree, so that a weighted sum fitting
+  both has residual 0; and no weighted sum fits her rating of one option.
+- **C.** In the same file. "Within `θ`" is on each matter, in absolute value. A report settles
+  all that is pending, by her ratifying or reversing the whole. What he adds within a decision
+  (`shift`) is kept apart from what carries to the next (`move`). `Legitimacy.unreported_lt`
+  is not used: it is for one real series growing in one direction, with report times defined
+  from the series; added here are several matters with one report time, both directions, and a
+  report that changes the state.
+- **D.** The eleven files were read at their headers and at the declarations named, not in
+  full. Cited beyond the dispatch's list: `AuthorityModule.erosion_closed` and
+  `erosion_slack`, which are nearer to the reporting rule than `unreported_lt` alone,
+  `EffRealizes`, `missedReport_iff_duty`, `CausedShortfall`, `ViolJAt`;
+  `GateIsLegitimacy.TransparentAt`, `LicensedAt`, `Counted`, `not_counted_of_step`.
+- **E.** Item 160 is narrowed as well as 150 and 161. Nothing is added to the queue: two
+  entries are extended.
+- **Python.** None was written; the round's runner has no new module.
+
+### AL.4 What was not shown
+
+- That `2κ` is attained, or that `2r + τ` is attained with equality. Nothing in his
+  expectation.
+- Anything composed at a tolerance or a weight: `best_interests_of_legit` is for
+  `Legit 0 τ 0`, and its other hypotheses on the history are supplied.
+- That no theorem could use clause 1. Row 122 is a reading of the proofs on record and an
+  instance; the chain of item 163 has three links nobody has proved, and one is false as it
+  stands for a lie she sees through.
+- For the reporting rule: that he can tell his movement from her amendments, which the rule
+  requires of him; that she can reverse a reported movement exactly; that a ratification is
+  hers; the rule from a violation count; any bound against her welfare at her starting
+  weights. The instance inhabiting the hypotheses has no amendment of hers in it.
+- Which further record of her would separate a change in her views from a change in her
+  evaluation. `Problem.absorb` moves her views into her evaluation; the converse
+  re-description is not built.
+- In `account/LINES_COMPARED.md`, that a row's declaration is the nearest in its file, or that
+  any pair is related by a theorem. The files those eleven import were not read.
+- §2 of the dispatch says everything in the scratch file but the `absorb` declarations is
+  already in the repository. That was not checked.
+- No outside review was run, by the dispatch's constraint, and no person has read the new
+  file.
+
+### AL.5 Filings, names, and what is reserved
+
+`DECISIONS.md`: `2026-11-29--legitimacy-non-manipulation-first-then-the-gap` (the maintainer's
+rules) and `2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift` (agent-decided,
+reversible, welfare at her own weights among its points); in *Awaiting the author* two entries
+extended and none added. Items 163 and 164 filed under this dispatch's scope; 150, 160 and 161
+narrowed. `state/rounds.json`: the round's twenty-fourth-pass verdict. Root, round and Lean
+`PROVENANCE.md`. No registry entry.
+
+**New names, all provisional.** Lean, `LegitimacyChoice`: `not_of_wt_le_zero`,
+`choice_near_telling`, `regret_by_him_le`, `clauses_at`, `between_of_not_mistaken`,
+`legit_choice_near_telling`, `legit_regret_by_him_le`, `Decisions` and its fields,
+`Decisions.history`, `Decisions.Legitimate`, `reward_eq`, `between`, `best_interests_of_legit`,
+`Problem.absorb`, `absorb_rate`, `absorb_short`, `absorb_between` (these as handed over);
+`Problem.absorb_worse`, `absorb_legit`, `Decisions.Believes`, `reward_eq_of_believes`,
+`between_of_believes`, `best_interests_of_beliefs`, `abs_sub_le_of_between_tol`,
+`between_live_of_not_mistaken`, `beyond_telling_tol`, `reward_integrity_tol`,
+`choice_near_telling_at`, `regret_by_him_at`, `wt_le_two_mul`, `choice_near_telling_wt`,
+`regret_by_him_wt`, `legit_choice_near_telling_wt`, `legit_regret_by_him_wt`; `Reported` and
+its fields, `Reported.state`, `weights`, `own`, `pending`, `Reports`, `history`, `welfareOwn`,
+and the theorem names on them; under `Witness`: `tip` (as handed over), `tipAt`, `W6`,
+`short6`, `Linear`, `LosesByHer`, `overshoot`, `weakened`, `revalued`, `curved`, `halfway`,
+`repeated`, `pulled`, `ratified`, and the theorems on them. Document: `LINES_COMPARED.md`.
+Vocabulary: *the re-description*, *an amendment*, *movement*, *her own weights*, *a report*,
+*to ratify*, *to reverse*, *the reporting rule*, *welfare at her own weights*. The anchors
+`2026-11-29--legitimacy-non-manipulation-first-then-the-gap` and
+`2026-11-29--legitimacy-twenty-fourth-followup-choice-gap-drift`; items 163 and 164; the
+verdict kind `follow-up-24`.
+
+**Outstanding maintainer actions**
+
+1. Rule on the anchor for a change in what she values
+   (`DECISIONS.md`, `open--anchor-for-change-in-what-she-values`): *a return to her last
+   check-in* or *a bound on distance from where she started*, and for either which changes she
+   keeps. Under the reporting rule the last is the whole of what is open.
+2. Rule on whether the results of `LegitimacyPlainTelling.lean`, `LegitimacyReward.lean` and
+   `LegitimacyChoice.lean` are registered before the write-up
+   (`open--register-plain-telling-results`): *register on merge*, an item being filed for the
+   entries to answer, or *leave unregistered*.
+3. Rule on use of a mistake that plain telling would also leave
+   (`open--use-of-a-mistake-plain-telling-would-leave`).
+4. Answer the sheet of twenty cases held outside the repository before seeing the recorded
+   answers (`open--maintainer-check-of-twenty-codings`; item 148).
+5. Rule on the teacher's put-on enthusiasm (`open--practice-rules-cover-a-deception`).
+6. Rule on what her asking does (`open--request-licenses-pressure`).
+7. The two bounds on the authority side stand unanswered
+   (`open--cost-bound-influence-as-price-and-agreed-penalty`).
+8. Merge or decline pull request #149. Auto-merge is off.
+
 ## Attribution
 
 - Prompt-author model: Claude Fable 5 (Anthropic); dispatched 2026-11-10, kept
@@ -7259,4 +7446,10 @@ anchor*, *the setting over time*, *paid less welfare*, *peak drift*. The anchors
   session's word in the dispatch; the outside model's identity is unrecorded, the dispatch naming
   none and no log being kept, in two runs, briefs and replies kept as
   `REVIEW-astra-followup-23.md`.
+- Twenty-fourth follow-up: prompt-author model Claude Fable 5.2 (Anthropic), dispatched 2026-11-29,
+  kept verbatim as `PROMPT-followup-24.md`; executor model Claude Fable 5.2 (Anthropic), executed
+  2026-11-29, with no subagent and no outside review. Seventeen declarations of
+  `LegitimacyChoice.lean` and the problem `tip` with its four theorems were produced on
+  2026-11-29 by a Claude Fable 5.2 (Anthropic) session with the maintainer, on that session's
+  word in the dispatch.
 - No chat bundle.
