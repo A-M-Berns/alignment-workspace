@@ -105,7 +105,23 @@ pull request.
 
 ## Gates
 
-GATES-PLACEHOLDER
+Run on 2026-11-29 at commit `61475751`, before this section was written; nothing else changed
+after.
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | OK: the counts of `CASE_TESTS.md`, nine review instances, 64 named declarations |
+| `python3.12 tests/run.py` | `ALL GREEN (82 project(s))`, exit 0; its Lean build is skipped by default |
+| `python3 tests/audit_axioms.py` | `4903 results across 139 files`, all within the three axioms, exit 0 |
+| the three new Lean modules, by `safe-lake.sh build` | built; no warning in the three files |
+| `python3.12 -m checkers.graph --root .` | `OK 2703 nodes, 2627 events`; no warning on a node of this round |
+| `python3 -m checkers.workspace_state --check` | valid: 137 rounds, 181 priorities |
+| `python3.12 site/build.py` | built, `unresolved: 0` |
+
+The first run of `tests/run.py` was stopped at a one-hour limit in its last stage with no
+failure printed, and was rerun whole. The audit was run without taking the build lock by hand;
+no other Lean build was running. CI on the pull request had not been read when this was
+written.
 
 ## Outstanding maintainer actions
 
