@@ -648,6 +648,15 @@
       "title": "Legitimate judgment and sound judgment",
       "kind": "philosophy",
       "blurb": "Two standings of the principal's judgment. It is legitimate when her adviser did nothing to corrupt it; that is a condition on the adviser's conduct, it is what her permission needs, and a legitimate judgment can be mistaken. It is sound when it is legitimate and she also reasoned correctly; that is what using her evaluation as a measure of her welfare needs. On exact instances an adviser whose honest errors fall both ways, and one that acts on whichever course it estimates higher, do no wrong and leave her evaluation off, so legitimacy does not give soundness; what closes the gap in the workspace's Lean is her coherence with a model of the adviser that is right (projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/DERIVATION.md; projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/AGENDA.md §4). The distinction is the prompt author's of 2026-11-18. A living note; provisional names."
+    },
+    {
+      "id": "her-record",
+      "title": "Her record",
+      "kind": "construction",
+      "refs": [
+        "her-record-and-value-change"
+      ],
+      "blurb": "A proposal under test: what she really values is the holding of her assessed past, the priority among sets of reasons fixed by her recorded decisions and her own assessment of each, and a change in what she values is hers when every ground it cites entered under conduct that satisfied the statement against plain telling and her record stays rationalizable. Kernel-checked: its first consequence is false as worded, with the nearest true statement beside it; any ground of a kind never outweighed permits any decision; a change of heart that cites nothing new falls outside it. Nothing is registered."
     }
   ],
   "links": [
@@ -2119,6 +2128,30 @@
         "uses"
       ],
       "why": "the composed statement takes the post's sequential result, its maximisation and its unbiasedness from feedback as hypotheses, and supplies the bound on its evaluation term from the statement"
+    },
+    {
+      "from": "her-record",
+      "to": "manipulation-as-induced-mistake",
+      "rel": [
+        "uses"
+      ],
+      "why": "a ground is admissible when it entered at a decision where his conduct satisfied the statement against plain telling; the statement is not changed, and is silent on change in what she values, which is what the proposal is about"
+    },
+    {
+      "from": "her-record",
+      "to": "legitimacy-line",
+      "rel": [
+        "part"
+      ],
+      "why": "the line's proposal for which changes in what she values are hers, where its statement on his conduct stops"
+    },
+    {
+      "from": "reasons",
+      "to": "her-record",
+      "rel": [
+        "substrate"
+      ],
+      "why": "her record is a case base of reasons that prevailed over reasons that were outweighed, in the precedent model of the normativity line, read as hers"
     }
   ]
 }
