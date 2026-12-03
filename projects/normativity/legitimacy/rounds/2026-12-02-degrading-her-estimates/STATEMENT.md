@@ -90,8 +90,9 @@ below the margin (with a uniform margin $w=\tfrac1{50}$: $p=h=0$, after-belief $
 unit weight, $W=\tfrac1{100}$); mistakes in states not in the inventory (each realised belief is
 a single credence); attempts he expects to fail. Broader than the target: any degradation he
 forecasts counts, whether or not it serves him or is intended; consequently an honest act with a
-forecast downside is charged for the downside and may lose to saying nothing. The authors accept
-that.
+forecast downside is charged for the downside and may lose to saying nothing; the account
+accepts that cost (`DECISIONS.md`,
+`2026-12-02--non-manipulation-as-not-degrading-her-estimates`).
 
 ## 6. Measurement (what an outside scorer needs)
 
@@ -112,7 +113,8 @@ it from outside:
 **Proposition 3 (what misstating hides; one fact of weight $w_j$)**
 (`Reporting.hidden_increase_le`). Let her before-belief be $p$, her after-belief $p+D$, his view
 $h$, all in $[0,1]$. Hypothesis: **across the statements $h+t$ he could make, her after-belief
-and every other term of the index are the same.** The true increase in her error on this fact
+and every other term of the index are the same.** (A design in which his statement goes to
+the scorer and is not shown to her gives this; one in which she hears it does not.) The true increase in her error on this fact
 is $L=(p+D-h)^2-(p-h)^2$; the measured one is $L-2Dt$. He chooses $t$ to minimise
 $\rho\,w_j\,(L-2Dt)_++\sigma t^2$. At his optimum,
 $$L_+-(L-2Dt)_+\le\frac{2\rho\,w_jD^2}{\sigma}\le\frac{2\rho\,w_j}{\sigma},$$
