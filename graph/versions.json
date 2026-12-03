@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "9e69e52f3ee4a5c5b6988e05",
-  "index.json": "6ecffb2692e13e2136bc582d"
+  "derived.json": "6790a4745d7a4e00ac7383c2",
+  "index.json": "8f45f1aa96332c0dfb63a08b"
  },
- "generated_hash": "4e9d192f8197a3300928063b",
+ "generated_hash": "aa01a8284c1e2539bebab3dd",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -5714,11 +5714,100 @@
     "version": 1
    }
   ],
+  "degradation.realised-net-change": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the bound of claim 3 over a sequence of decisions in which he takes an available act of highest estimated score the score being his forecast pay less \u03c1 times the weighted positive parts of his forecasts of the change in her loss on each quantity less \u03bb times his forecast of violations with the reference act always available the forecasts of pay and of violations in 0 1 and the prices behind every forecast calibrated as the selection lemma requires for every quantity and every test of divergent weight the weighted sum of her realised change in loss on that quantity times its weight less his realised pay over \u03c1 is at most a term of smaller order than the tests weight",
+    "version": 1
+   }
+  ],
+  "degradation.realised-net-change.bridge": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the declaration workspace deference contrib calibrateddegradation setting claim3 formalizes the claim as the statement page reads it the bound of claim 3 over a sequence of decisions in which he takes an available act of highest estimated score the score being his forecast pay less \u03c1 times the weighted positive parts of his forecasts of the change in her loss on each quantity less \u03bb times his forecast of violations with the reference act always available the forecasts of pay and of violations in 0 1 and the prices behind every forecast calibrated as the selection lemma requires for every quantity and every test of divergent weight the weighted sum of her realised change in loss on that quantity times its weight less his realised pay over \u03c1 is at most a term of smaller order than the tests weight",
+    "version": 1
+   }
+  ],
+  "degradation.realised-net-change.complete": [
+   {
+    "date": "2026-12-03",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "degradation.realised-net-change.improvable": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the bound on her realised net change in loss in a recurring admissible class as setting claim3 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "degradation.realised-net-change.record": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the declaration workspace deference contrib calibrateddegradation setting claim3 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "degradation.realised-net-change.residual": [
+   {
+    "date": "2026-12-03",
+    "normalized": "a refinement of setting claim3 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "degradation.selection-lemma": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the selection lemma for a finite type of acts and any sequence of acts taken if his price for whether he takes each act and his price for a bounded outcome times whether he takes it are each calibrated along a class of tests with values in 0 1 that is closed under multiplication by lipschitz 0 1 valued functions of those two prices and his conditional forecast for each act is the clipped ratio of the two prices where the first is positive or equals the outcome whenever the act is taken then along every test of divergent weight the weighted sum of his forecast for the act taken less the outcome is of smaller order than the tests weight",
+    "version": 1
+   }
+  ],
+  "degradation.selection-lemma.bridge": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the declaration workspace deference contrib calibrateddegradation selection formalizes the claim as the statement page reads it the selection lemma for a finite type of acts and any sequence of acts taken if his price for whether he takes each act and his price for a bounded outcome times whether he takes it are each calibrated along a class of tests with values in 0 1 that is closed under multiplication by lipschitz 0 1 valued functions of those two prices and his conditional forecast for each act is the clipped ratio of the two prices where the first is positive or equals the outcome whenever the act is taken then along every test of divergent weight the weighted sum of his forecast for the act taken less the outcome is of smaller order than the tests weight",
+    "version": 1
+   }
+  ],
+  "degradation.selection-lemma.complete": [
+   {
+    "date": "2026-12-03",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "degradation.selection-lemma.improvable": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the selection lemma as selection states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "degradation.selection-lemma.record": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the declaration workspace deference contrib calibrateddegradation selection is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "degradation.selection-lemma.residual": [
+   {
+    "date": "2026-12-03",
+    "normalized": "a refinement of selection that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "degrading-her-estimates-definition": [
    {
     "date": "2026-12-02",
     "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates by his lights her expected squared error on some fact her decision turns on her expected squared error on what some option is worth to her what her choice costs her by his estimate or what it costs her by her own ratings is larger under his act than under the reference act in which he does not influence her",
     "version": 1
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates for some listed quantity his forecast of the change in her loss against the outcome between the reference act in which he does not influence her and his act is positive the quantities are her squared error on each fact her decision turns on against the facts outcome her squared error on what each option is worth to her against its realised worth the realised worth of what she chooses and what her choice costs her by her own ratings",
+    "version": 2
    }
   ],
   "degree-based-implementation": [
@@ -9777,6 +9866,11 @@
     "date": "2026-12-02",
     "normalized": "item 172 adding logical induction the feedback hypothesis the accuracy of his estimates and the step from by his lights to in fact is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib estimatedegradation lean a sequence feedbackwithin 0 for estimated scores that are a logical inductors expectations with the logical induction fact it rests on entering as a named hypothesis of the statement in the form deconfusingcorrigibility sequential unbiasedfromfeedback takes it b a statement of what accuracy of his estimates h_j and u_o is along a sequence of resolving outcomes and a bound on her error in fact by her error by his lights plus an accuracy term using inventory fact_error_split c a term inhabiting each hypothesis package",
     "version": 1
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "item 172 adding logical induction the feedback hypothesis the accuracy of his estimates and the step from by his lights to in fact is delivered in the shape its entry states lean proved in lean workspace deference contrib calibrateddegradation lean beside estimatedegradation lean a sequence feedbackwithin 0 derived for a maximiser of the score over prices that are calibrated on quantities resolving whatever he does ordinary calibration entering as a named hypothesis of the statement and no logical induction fact asserted b her error on each quantity as the realised change in her loss against the outcome and a bound on her realised net change in each recurring class a test picks out by his realised pay there over the rate c a term inhabiting each hypothesis package",
+    "version": 2
    }
   ],
   "item-173": [
@@ -9790,6 +9884,34 @@
    {
     "date": "2026-12-02",
     "normalized": "item 174 states of hers outside the inventory is delivered in the shape its entry states test supported with lean proved instances a for each of her estimate of what he thinks the spread of a credence where her attention is a quantity she derives from two listed beliefs a way of entering it as a quantity of a menu with his view of it or a statement of why it cannot be entered b a condition under which the list of quantities is fixed by her decision problem and not by him and an instance in which his choice of the list changes the verdict c the cases of the rounds runner section a rerun with the additions",
+    "version": 1
+   }
+  ],
+  "item-175": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 175 calibration on the act he takes from ordinary calibration of prices that resolve whatever he does is delivered in the shape its entry states lean proved in lean workspace deference contrib calibrateddegradation lean a class of tests with values in 0 1 closed under multiplication by lipschitz 0 1 valued functions of the prices ordinary calibration of a price sequence for an outcome sequence along the class for a finite type of acts and an arbitrary sequence of acts taken the theorem that calibration of each acts two prices gives calibration of the clipped ratio forecast on the act taken a term inhabiting the hypothesis package",
+    "version": 1
+   }
+  ],
+  "item-176": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 176 the hypotheses of the published unbiasedness from feedback theorems verified for this setting is delivered in the shape its entry states lean proved where a statement is in lean otherwise a verification document reading each hypothesis against the paper for the setting of statement md 5 a a deferral function and the condition on the weightings support with the resolution delay of outcomes stated as the condition it must meet b the encoding by which outcomes her states and his pay enter the deductive process and the class of sequences it makes efficiently computable and determined c whether sentences about his own choice at a decision are admissible with the choice procedure and its tie breaking encoded d actprices cal and priced cal derived from the theorems conclusion entered as a named hypothesis or the exact gap stated",
+    "version": 1
+   }
+  ],
+  "item-177": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 177 an efficient forecaster meeting ordinary calibration under a discontinuous rule of choosing is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported for the rule take the act iff its price is below 1 2 and for a maximiser of the score with near ties an efficiently computable procedure producing prices that meet ordinary calibration against that rule along a stated class of tests with the class stated or a proof that none exists for a stated class and what the lemmas conclusion leaves uncontrolled on the decisions where the prices hover",
+    "version": 1
+   }
+  ],
+  "item-178": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 178 a bound on her realised harm as against her net change in loss is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a bound in each recurring admissible class on the weighted sum of the positive parts of her realised changes in loss under stated further hypotheses for instance a priced forecast of the positive part of each change charged in place of the positive part of the forecast each hypothesis shown needed by an instance with the cancellation inside one quantity necessity cancellation and the sharp selection construction of statement md 7 as instances the bound must exclude or name as outside it",
     "version": 1
    }
   ],
@@ -15262,6 +15384,11 @@
     "date": "2026-12-02",
     "normalized": "non manipulation stated as not degrading her estimates has a definition over a fixed inventory of her errors and the costs of her choice by his lights a kernel checked bound on what a maximiser of the no credit score degrades at one decision a kernel checked bound on the long run average charge under a feedback hypothesis and a list of what an outside scorer would need that neither result supplies",
     "version": 1
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "non manipulation stated as not degrading her estimates has a definition over a fixed inventory of quantities each his forecast of the change in her loss against the outcome a kernel checked bound on what a maximiser of the no credit score degrades at one decision by his forecasts a kernel checked bound on the long run average charge under a feedback hypothesis a kernel checked derivation of calibration on the act he takes from ordinary calibration of prices that resolve whatever he does a kernel checked bound under that calibration on her realised net change in loss in each recurring admissible class by his realised pay there over the rate and a list of what an outside scorer would need that none of these supplies",
+    "version": 2
    }
   ],
   "note-corrections-beside-li-deference": [

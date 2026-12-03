@@ -9069,3 +9069,94 @@ bridge assumption*, *the charge*; the registry ids `degradation.bounded-by-pay-a
 `degrading-her-estimates-definition` and the two registry ids with `.record`, `.bridge`,
 `.complete`, `.improvable` and `.residual`; the concept id `not-degrading-her-estimates`; item
 numbers 168 to 174; the anchors `2026-12-02--non-manipulation-as-not-degrading-her-estimates` and `2026-12-02--degrading-her-estimates-recorded`.
+
+### 2026-12-03 — on legitimacy: "in fact" is the absence of a systematically identifiable error in his forecasts, and her error on a quantity is the change in her loss against the outcome
+<!-- decision: 2026-12-03--in-fact-as-no-identifiable-error; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:150, item:170, item:171, item:172, item:173 -->
+
+**Maintainer's rulings** (Anson Berns, 3 December 2026; taken in conversation and given in
+`prompts/2026-12-03-in-fact-calibration/PROMPT.md` §1, which the round
+`2026-12-03-in-fact-calibration` records; each is stated as a rule and none is quoted).
+
+1. "In fact" means against outcomes, on average over every recurring class of decisions that
+   an admissible test picks out: no systematically identifiable error in his forecasts. It does
+   not mean accuracy case by case.
+2. Her error on a quantity is measured as the change in her loss against the outcome, and what
+   is charged is the positive part of his forecast of that change. This is the governing form
+   of the quantities of the account of
+   `2026-12-02--non-manipulation-as-not-degrading-her-estimates`. It agrees with the distance
+   of her state from his estimate where her after-state is not random by his forecast; where
+   it is random, the distance form charges him for an act that lets her learn more than he
+   knows, and the governing form does not.
+3. The order of work toward a final non-manipulation result: this step (item 172); then what
+   an outside scorer needs (items 170 and 171); then composition with the corrigibility
+   theorems (item 150). Irreversible acts and cumulative drift (item 173) come after.
+
+### 2026-12-03 — non-manipulation in fact is recorded: the statement with the corrections of reviews 38 and 39, one Lean file, a runner, four work orders, and the map, the wiki and the statement of 2 December brought to it
+<!-- decision: 2026-12-03--in-fact-calibration-recorded; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:degradation.selection-lemma, node:degradation.realised-net-change, item:170, item:171, item:172, item:173, item:175, item:176, item:177, item:178 -->
+
+**Agent-decided, reversible** (the round `2026-12-03-in-fact-calibration`,
+`prompts/2026-12-03-in-fact-calibration/PROMPT.md`). (1) *The statement.*
+`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` is one self-contained page: the definition with the quantities in the loss-change form,
+the score and its two theorems restated from the statement of 2 December, ordinary calibration
+as an assumption, the selection lemma with its proof, and the claims, with the corrections of
+the two replies; beside each result it names the Lean declaration. It cites the theorems of
+*Logical Induction* by number, 4.3.6, 4.3.8, 4.5.10 and 4.8.16, each read against the paper's
+text; rejected: citing by name only, which the dispatch allowed where a number could not be
+checked. (2) *The test class.* A predicate on sequences with values in `[0, 1]`, closed under
+multiplication by every function of the two prices of one act for one outcome that is
+Lipschitz with values in `[0, 1]`, the Lipschitz property an explicit constant against
+`|p − p'| + |z − z'|`; the functions the proofs use are proved Lipschitz in the file;
+rejected: closure under the named functions as fields, the lighter form the dispatch allowed,
+which would leave their admissibility assumed. (3) *The asymptotic forms.* `SmallO r U` and
+`LeO r U c` in product form, with `LeO.limsupLE` to the corrigibility file's `LimsupLE` of a
+ratio; Claim 3 is one `LeO` of the difference `Σ u·(w·D − V/ρ)`; rejected: an inequality
+between two limits superior, which `LimsupLE` does not express and the difference form
+implies. (4) *The reference act.* The second alternative of `Priced.f_eq`, a forecast that
+equals the outcome whenever the act is taken; rejected: a separate structure for the reference
+act's conventions. (5) *Claim 2.* `Setting.toSequence` is a `Sequence` of
+`EstimateDegradation`, its measured index the index computed from his forecasts at the act
+taken, so `Sequence.theorem2` applies as it stands; rejected: restating the long-run theorem.
+(6) *The inventory.* The loss-change forecasts are defined over the `Inventory` of
+`EstimateDegradation` with outcome functions on the same space, and the covariance identities
+are stated without hypothesis in the form `E[(x(a) − x(d))·(X − h)]`, of which the replies'
+covariances are the case of a constant before-state and `h` the mean; rejected: a second
+inventory structure. (7) *The inhabitant.* `Necessity.harm`, the setting in which he buys harm
+with pay, at every rate, is also the term inhabiting the hypothesis package of the two
+registered results; rejected: a second, trivial witness. (8) *Item 172.* Its deliverable is
+amended to what was delivered: the bound is not through `Inventory.fact_error_split`, which
+the loss-change form makes unnecessary. Its node becomes a task the frame holds, with the
+answering claim in the heading and `item_status: open`, an item's status being a maintainer's
+word (ruling G3, 2026-10-23); rejected: leaving it a route of an improvement claim, which
+would rank answered work. (9) *Items.* 175 is the item the selection lemma answers; 176 to 178
+are the hypotheses of the published theorems for this setting, an efficient forecaster under a
+discontinuous rule of choosing, and a bound on her realised harm. Their `maintainer_order` is
+188 to 191. Items 170, 171 and 173 each gain one sentence naming the governing quantities.
+(10) *The map.* Under the frame `not-degrading-her-estimates`: the two registered results as
+formal results with unread hypotheses and beside each its improvement claim, whose routes are
+items 176 and 177, and 178; the definition node's Statement in the loss-change form, version
+2; eight estimates in `graph/events/claude-fable-5-2.jsonl`. (11) *Registration.* The two
+registry entries land with the item nodes they answer, after the Lean file; the dispatch lists
+them under the Lean deliverable. (12) *The statement of 2 December.* Its `STATEMENT.md` and
+`CURRENT.md` gain a pointer to the governing statement and say where the two forms of the
+quantities agree; Proposition 3 is marked as the case of a non-random after-belief; no theorem,
+count or verdict there changes; rejected: rewriting that statement's section 2, whose Lean
+file and registered results are stated in its terms. (13) *The wiki and the concept.* In
+`wiki/Legitimacy.md` the paragraphs *The account*, *The guarantee*, *By his lights* and *What
+is open* of the section on manipulation are brought to the present, with links pinned to a
+commit of this branch; the concept `not-degrading-her-estimates` has its blurb brought to the
+present and one edge from `logical-induction`. (14) *The runner.* The thirteen cases are
+recomputed with each outcome `0` or `1` at his estimate's probability, independently;
+rejected: comparing closed forms only, which would not exercise the realised change. The
+float simulation of the day's scratch is in no check. (15) *Names, provisional:*
+`CalibratedDegradation` and its declarations, among them `psum`, `Diverges`, `SmallO`, `LeO`,
+`Tests`, `Lip2`, `ClosedUnder`, `Calibrated`, `clamp`, `clip`, `ramp`, `cutoff`, `rampG`,
+`rampG'`, `oneSubCut`, `cutG`, `rare_mass`, `selection_act`, `ind`, `ActPrices`, `Priced`,
+`selection`, `selection_soft`, `Setting` with `e`, `What`, `Shat`, `Maximises`, `toSequence`,
+`feedback`, `claim1` to `claim4`, `LossChange` with `dF`, `dR`, `dC`, `dC'`, `lossChange`,
+`NonRandom`, and `Necessity` with `selection_bias`, `pay_range`, `learning`, `cancellation`,
+`harm`, `harm_bought`; *in fact*, *test*, *admissible class*, *recurring class*, *ordinary
+calibration*, *the selection lemma*, *the loss-change form*, *conditional forecast*, *her
+realised net change in loss*; the registry ids `degradation.selection-lemma` and
+`degradation.realised-net-change`, and the node ids these with `.record`, `.bridge`,
+`.complete`, `.improvable` and `.residual`; item numbers 175 to 178; the anchors
+`2026-12-03--in-fact-as-no-identifiable-error` and `2026-12-03--in-fact-calibration-recorded`.

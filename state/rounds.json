@@ -2406,6 +2406,26 @@
         "degradation.bounded-by-pay-advantage",
         "degradation.long-run-charge"
       ]
+    },
+    {
+      "id": "2026-12-03-in-fact-calibration",
+      "date": "2026-12-03",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration",
+      "verdict": "STANDS-AS-A-SURROGATE — with ordinary calibration of his prices assumed, her realised net change in loss in any recurring admissible class of decisions is at most his realised pay there over the rate. Kernel-checked and registered: calibration of two prices per act, for quantities that resolve whatever he does, gives calibration of his forecast for the act he takes under any rule of choosing; and the bound on her realised net change. Kernel-checked beside them: the feedback hypothesis of the long-run theorem of 2 December holds; the soft-selected bound; the loss-change quantities and their covariance identities; five necessity and sharpness instances. Ordinary calibration is an assumption and is not obtained from a published theorem; the bounds are on net averages with no rate; the score bounds harm by pay over price and does not exclude it.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md",
+      "depends_on": [
+        "2026-12-02-degrading-her-estimates"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2026-12-03-in-fact-calibration/PROMPT.md",
+      "claim_changes": [
+        "degradation.selection-lemma",
+        "degradation.realised-net-change"
+      ]
     }
   ]
 }

@@ -3076,3 +3076,55 @@ the note of each says what it does not establish.
   "note": "§4 of STATEMENT.md, Theorem 2. A Sequence carries: realised pay V k ≤ 1, a measured index W k, violations N k, estimated scores Shat k over the acts available at k, the chosen act a k, a reference act d k available with 0 ≤ Shat k (d k). S k = V k − ρ·W k − lam·N k; excess K and charge K are averages over k < K. The feedback hypothesis FeedbackWithin γ is LimsupLE excess γ, with DeconfusingCorrigibility.LimsupLE; it is assumed, not derived, and at γ = 0 has the form of that file's UnbiasedFromFeedback (Sequence.feedbackWithin_zero_iff). Maximises is a hypothesis. W k ≥ 0, N k ≥ 0, lam ≥ 0 and 0 ≤ V k are fields the proof does not use. A bound on an average: nothing at one decision, nothing on a cumulative total, nothing about an irreversible act; W k is a measured index given as data, not shown to be the index of a Menu. Inhabited by Witness.theorem2_instance, on which the average charge is 1 = 1 + γ at γ = 0."
 }
 ```
+
+### degradation.selection-lemma
+
+```json
+{
+  "project": "normativity",
+  "short_name": "for a finite type of acts and any sequence of acts taken, if his prices for whether he takes each act and for a bounded outcome times whether he takes it are calibrated along a class of tests closed under Lipschitz functions of those prices, then his clipped-ratio forecast is calibrated on the act he takes: along every test of divergent weight the weighted residual is of smaller order than the weight",
+  "origin_round": "2026-12-03-in-fact-calibration",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.CalibratedDegradation.selection"
+  },
+  "answers_item": "175",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-03-in-fact-calibration",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md"
+  },
+  "note": "§6 of STATEMENT.md, the selection lemma. Tests T: every test has values in [0, 1]. ActPrices T act π: each π a k in [0, 1] and Calibrated T (π a) (ind act a), where ind act a k is 1 if act k = a and 0 otherwise. Priced T act π Y: |Y k| ≤ 1; joint prices ζ a k in [−1, 1] with Calibrated T (ζ a) (ind act a · Y); ClosedUnder T (π a) (ζ a), closure of the class under multiplication by k ↦ G (π a k) (ζ a k) for every G with an explicit Lipschitz constant and values in [0, 1]; forecasts f a k in [−1, 1], for each act either clip (ζ a k / π a k) wherever π a k > 0 or equal to Y k whenever the act is taken (the reference act under its conventions). Calibrated T x y: on every test q with divergent partial sums, Σ_{k<K} q k (x k − y k) is o(Σ_{k<K} q k). The conclusion, for a test u with divergent partial sums: SmallO (psum fun k => u k * (P.f (act k) k − Y k)) (psum u), that is, for every ε > 0 eventually |Σ_{k<K} u k (f (act k) k − Y k)| ≤ ε Σ_{k<K} u k. act : ℕ → A is arbitrary. Ordinary calibration is a hypothesis: nothing derives it from a forecaster, no Logical Induction fact is used, and efficient computability of tests is not represented. An average with no rate, normalised by the test's whole weight and not by the weight of the decisions on which an act is taken. Inhabited by the fields of Necessity.harm (Necessity.claims_instance)."
+}
+```
+
+### degradation.realised-net-change
+
+```json
+{
+  "project": "normativity",
+  "short_name": "for a maximiser of forecast pay less ρ times the weighted positive parts of his forecasts of the change in her loss, over calibrated prices, her realised net change in loss on each quantity, weighted, summed along any test of divergent weight, exceeds his realised pay over ρ along that test by at most a term of smaller order than the test's weight",
+  "origin_round": "2026-12-03-in-fact-calibration",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3"
+  },
+  "answers_item": "172",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-03-in-fact-calibration",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md"
+  },
+  "note": "§7 of STATEMENT.md, Claim 3. A Setting carries: a class of tests containing the constant 1; a finite type of acts with a reference act d always available; the acts taken; ρ > 0, lam ≥ 0, weights w i > 0; realised changes in her loss D i k, realised pay V k in [0, 1] and violations N k ≥ 0, each a Priced outcome over calibrated ActPrices (so |D i k| ≤ 1, |N k| ≤ 1); the reference act's forecasts of each change and of violations equal to 0; the forecasts of pay and of violations ≥ 0 at every act and decision. Maximises: at every decision the act taken has the highest Shat among the available, Shat k a = V̂ − ρ · Σ_i w i · max (e i a k) 0 − lam · N̂. The conclusion, for a test u with divergent partial sums: LeO (psum fun k => u k * (S.w i * S.D i k − S.V k / S.ρ)) (psum u) 0, that is, for every ε > 0 eventually Σ_{k<K} u k (w i D i k − V k/ρ) ≤ ε Σ_{k<K} u k. Setting.claim3_bound gives the bound 1/ρ and claim3_limsup its form as a LimsupLE of ratios; claim3_sum is the same for Σ_i w i D i. Ordinary calibration is a hypothesis (the fields ActPrices.cal and Priced.cal). The realised changes D i k are data of the Setting: no declaration links them to the loss-change forecasts of an inventory (LossChange). A bound on her net change on average with no rate, over classes a test of the class picks out; it does not bound the positive part of her realised changes (Necessity.cancellation), nothing at one decision, and the score prices harm and he can buy it: Necessity.harm satisfies every hypothesis at every rate with D = 1 at every decision (Necessity.harm_bought), and is the inhabitant."
+}
+```

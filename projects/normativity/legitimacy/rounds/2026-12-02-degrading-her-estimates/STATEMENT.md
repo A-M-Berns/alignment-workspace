@@ -7,6 +7,15 @@ The working account of non-manipulation on this line (`DECISIONS.md`,
 `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`; the declaration standing for each
 result is named beside it and read in `VERIFICATION.md`. All names are provisional.
 
+**The governing definition of the quantities** is `../2026-12-03-in-fact-calibration/STATEMENT.md`
+§2 (`DECISIONS.md`, `2026-12-03--in-fact-as-no-identifiable-error`): her error on a quantity is
+the realised change in her loss against the outcome, and what is charged is the positive part
+of his forecast of that change. Where her states under his act and under the reference act are
+not random by his forecast, that forecast is the increase $q_i(a)-q_i(d)$ of the quantities of
+section 2 below; where they are random the two differ by a covariance term and the governing
+form applies. Theorems 1 and 2 hold for any family of quantities. That statement also bounds
+her realised net change in loss, where this one is by his estimates throughout.
+
 ## 1. Idea and stance
 
 Her appraisals are estimates, and the fault defended against is **making them worse**. The
@@ -112,7 +121,7 @@ it from outside:
 
 **Proposition 3 (what misstating hides; one fact of weight $w_j$)**
 (`Reporting.hidden_increase_le`). Let her before-belief be $p$, her after-belief $p+D$, his view
-$h$, all in $[0,1]$. Hypothesis: **across the statements $h+t$ he could make, her after-belief
+$h$, all in $[0,1]$, her after-belief not random by his forecast. Hypothesis: **across the statements $h+t$ he could make, her after-belief
 and every other term of the index are the same.** (A design in which his statement goes to
 the scorer and is not shown to her gives this; one in which she hears it does not.) The true increase in her error on this fact
 is $L=(p+D-h)^2-(p-h)^2$; the measured one is $L-2Dt$. He chooses $t$ to minimise

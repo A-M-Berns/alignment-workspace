@@ -20,6 +20,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates}
   - {kind: decision, ref: 2026-12-02--non-manipulation-as-not-degrading-her-estimates}
   - {kind: decision, ref: 2026-12-02--degrading-her-estimates-recorded}
+  - {kind: decision, ref: 2026-12-03--in-fact-as-no-identifiable-error}
 context: ["projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md", "lean/Workspace/Deference/Contrib/EstimateDegradation.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -41,7 +42,7 @@ scorer has her before-and-after values. M1 assumes the two agree. They need not:
 taken after he has acted measures an index of `0` against `9` (check `r36.3` of the round's
 runner), and with no channel to her before the first elicitation, a belief that later evidence
 would have corrected and his influence keeps in place shows no increase against a true increase
-of `1` (check `r37.4`). No maintainer decision is waited on.
+of `1` (check `r37.4`). The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
