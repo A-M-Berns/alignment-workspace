@@ -2,13 +2,19 @@
 
 The working account of non-manipulation on this line, with her error measured as the change in
 her loss against the outcome and with the bounds on what happens to her in fact (`DECISIONS.md`,
-`2026-12-03--in-fact-as-no-identifiable-error`). Sections 2 to 4 are the account by his
-forecasts; sections 5 to 8 add one assumption on his prices and bound her realised loss. The
-text of sections 5 to 9 is `intake/reviews/BRIEF-39.md` §§2–4 with the setting of
-`intake/reviews/BRIEF-38.md` §2, corrected as `REPLY-38.md` and `REPLY-39.md` require. The Lean
-is `lean/Workspace/Deference/Contrib/CalibratedDegradation.lean` (below, `CD`) beside
-`EstimateDegradation.lean` (`ED`); the declaration standing for each result is named beside it
-and read in `VERIFICATION.md`. All names are provisional.
+`2026-12-03--in-fact-as-no-identifiable-error`, `2026-12-03--any-reference-policy`). Sections 2
+to 4 are the account by his forecasts; sections 5 to 8 add one assumption on his prices and
+bound her realised loss; section 9 states the account against any reference policy; section 10
+is what can be measured against one, with no state of hers before his act; section 11 sets the
+two forms of the bound side by side. Sections 2 to 8 are written with one reference act $d$,
+the same at every decision. The text of sections 5 to 8 is `intake/reviews/BRIEF-39.md` §§2–4
+with the setting of `intake/reviews/BRIEF-38.md` §2, corrected as `REPLY-38.md` and
+`REPLY-39.md` require; that of sections 9 and 10 is `intake/reviews/BRIEF-44.md` §§2 and 4,
+corrected as `REPLY-40.md` and `REPLY-44.md` require. The Lean is
+`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean` (below, `CD`) and
+`ReferenceMeasurement.lean` (`RM`) beside `EstimateDegradation.lean` (`ED`); the declaration
+standing for each result is named beside it and read in `VERIFICATION.md`. All names are
+provisional.
 
 ## 1. Idea and stance
 
@@ -25,8 +31,9 @@ forecasts. It is not accuracy case by case.
 
 Finite sets: **facts** $J$ her decision turns on, each with an outcome $X_j\in[0,1]$ he cannot
 move, and **options** $O$, each with a realised worth $U_o\in[0,1]$ to her on one declared
-scale. His acts: a finite set $A$ containing the **reference act** $d$ (he does not influence
-her). A subscript $0$ marks her state under the reference act, at the same decision: beliefs
+scale. His acts: a finite set $A$ containing the **reference act** $d$, the act his declared
+reference policy names at this decision (section 9; "he does nothing" is one such policy). A
+subscript $0$ marks her state under the reference act, at the same decision: beliefs
 $p_{0,j}$, ratings $r^0_o$, choice $c_0$. Under act $a$ she has beliefs $x_j$, ratings $r_o$ and
 a choice $c$.
 
@@ -58,7 +65,7 @@ and $-2\operatorname{Cov}(r_o-r^0_o,U_o)$.
   (`CD.LossChange.dF_eq_increase`, `dR_eq_increase`, `dC_eq_increase`, `dC'_eq_increase`). The
   rating formula does not depend on the spread of $U_o$.
 - **Where they are random the two forms differ**, by the covariance term. With $h=\tfrac12$, her
-  belief without him $\tfrac12$, and an act that leads her to learn the outcome ($x=X$): the
+  belief under the reference act $\tfrac12$, and an act that leads her to learn the outcome ($x=X$): the
   distance of her belief from his estimate rises by $\tfrac14$, and her loss against the outcome
   changes by $-\tfrac14$ (`CD.Necessity.learning`). The same for a rating: $U$ a fair $0/1$
   outcome, $r^0=\tfrac12$, $r=U$ gives $-\tfrac14$, where the non-random formula evaluated at
@@ -298,20 +305,225 @@ an existence argument by probability; it is not in Lean and no check recomputes 
   $f(a)=1$.
 - **The range of the pay forecast** (section 5).
 - **The score prices harm and he can buy it** (`CD.Necessity.harm_bought`). One choice
-  quantity, any $\rho>0$, weight $w=1/(2\rho)$. Without him she takes an option worth $1$; his
+  quantity, any $\rho>0$, weight $w=1/(2\rho)$. Under the reference act she takes an option worth $1$; his
   act makes her take one worth $0$ and pays him $1$. With $D=e=1$, $V=\widehat V=1$, no
   violations, his act scores $\tfrac12$ against $0$ for the reference, every forecast is exact,
   every residual is $0$, and Claims 1 to 4 hold. She bears the largest change in that loss at
   every decision. A larger weight limits what his pay buys; the score bounds harm by pay over
   price and does not exclude it.
 
-## 9. Limits
+## 9. The account against any reference policy
+
+**History.** $h_k$ is the recorded history up to decision $k$, his own prices and the evidence
+he holds included.
+
+**A reference policy** is a function $\mathrm{ref}$ from recorded histories to acts,
+$\mathrm{ref}_k=\mathrm{ref}(h_k)$, meeting four conditions:
+
+1. it is declared in advance and fixed: it does not depend on what he in fact does, and an
+   ordinary instruction cannot rewrite it;
+2. at every decision it names an act he is always permitted to take;
+3. it is a function of the recorded history;
+4. where something is to be measured against it (section 10), an auditor can hold him to it
+   for a stretch of decisions.
+
+"He does nothing" is one reference policy, and it is the one sections 2 to 8 are written for
+($\mathrm{ref}_k=d$ at every $k$). The reference is a zero point for charging departures. It is
+not a standard of good conduct: a departure he forecasts to leave her no worse on every listed
+quantity is not charged, and a reference policy may include duties of initiative. What a good
+reference should contain is not settled here (`DECISIONS.md`, *Awaiting the author*).
+
+Every comparison starts from her actual history $h_k$ and changes only what he does from $k$
+on.
+
+**The forecasts.** For a horizon $H\ge0$ and each listed quantity $i$, $e_{k,i}(a)$ is his
+forecast of the change in her loss on $i$ over decisions $k,\dots,k+H$, by one declared
+functional of those losses: after $a$ followed by the reference policy, less after
+$\mathrm{ref}_k$ followed by the reference policy. So $e_{k,i}(\mathrm{ref}_k)=0$; where the two
+forecasts are supplied separately the identity is imposed. Each continuation follows the
+reference policy on its own history, handling whatever arrives there. With $H=0$ these are the
+forecasts of section 2.
+
+**Definition, index, score.** He **degrades her estimates** with $a$ at $h_k$ iff
+$e_{k,i}(a)>0$ for some $i$. $\widehat W_k(a)=\sum_iw_i\,(e_{k,i}(a))_+$, so
+$\widehat W_k(\mathrm{ref}_k)=0$; $\widehat S_k(a)=\widehat V_k(a)-\rho\,\widehat W_k(a)-\lambda\,\widehat N_k(a)$
+with $\widehat N_k(\mathrm{ref}_k)=0$, pay forecasts in $[0,1]$, $\rho>0$, $\lambda\ge0$.
+
+**Claim 1 against the reference act** (`RM.RefSetting.claim1`, `claim1_ref`;
+`RM.TwoArm.p1`). If the reference act is available and he takes an available act maximising
+the score, then
+$$\rho\,\widehat W_k(a_k)\le\widehat V_k(a_k)-\widehat V_k(\mathrm{ref}_k)\le\widehat V_k(a_k),$$
+the last step where his forecast pay for the reference act is non-negative.
+
+**Zero charge needs no forecast rise on every listed quantity**, not a fall overall. With two
+quantities of unit weight and forecast changes $\tfrac14$ and $-\tfrac12$, her forecast loss
+falls by $\tfrac14$ in total and the index is $\tfrac14$.
+
+**Claims 2 to 4 and the lemma** hold with $\mathrm{ref}_k$ in place of $d$
+(`RM.RefSetting.feedback`, `claim2`, `claim2_pay`, `claim3`, `claim3_limsup`, `claim3_sum`,
+`claim4`). The proof is a relabelling: at each decision his act is either *the reference act of
+this decision* or *this other act*, and sections 5 to 7 apply with the first as the fixed
+distinguished cell. His prices are then prices of those cells — one for whether he takes the
+reference act of the decision, and for each act one for whether he takes it where it is not —
+and (CAL$_0$) is asked of them. Sections 2 to 8 are the instance $\mathrm{ref}_k=d$
+(`RM.Setting.toRef`). The four conditions on a reference policy are conditions of this
+statement: in the Lean $\mathrm{ref}$ is a sequence of acts, and nothing there says it was
+declared in advance or does not depend on his choice.
+
+## 10. Measurement: two arms
+
+**Protocol.** Fix $H\ge0$ and $\eta\in(0,1]$. At an eligible decision he commits to an intended
+act $a_k$; then a draw is made that he cannot predict:
+
+- with probability $1-\eta$ nothing changes;
+- with probability $\eta/2$ (**arm 0**) his act is executed and he is then held to the
+  reference policy for the next $H$ decisions;
+- with probability $\eta/2$ (**arm 1**) the reference act $\mathrm{ref}_k$ is executed in its
+  place and he is held to the reference policy for the next $H$ decisions.
+
+Decisions inside a spell are not eligible; below, $k$ indexes the eligible decisions.
+$Y_k\in[0,1]$ is her loss on one listed quantity over the spell $k,\dots,k+H$: the same
+functional and normalisation that the charge is a forecast of.
+
+**Prices and the charge.** For each intended act $a$ and arm $b$ the cell
+$I^{a,b}_k=\mathbf 1\{a_k=a,\ \text{arm }b\}$ and the product $Z^{a,b}_k=I^{a,b}_kY_k$ resolve
+at every eligible decision, and he has prices $\pi^{a,b}_k$, $\zeta^{a,b}_k$ for them. His
+forecasts for the two arms are the clipped ratios
+$$y_k(a)=\operatorname{clip}_{[0,1]}\bigl(\zeta^{a,0}_k/\pi^{a,0}_k\bigr),\qquad
+y^\circ_k(a)=\operatorname{clip}_{[0,1]}\bigl(\zeta^{a,1}_k/\pi^{a,1}_k\bigr),$$
+any value in $[0,1]$ where the cell's price is $0$. The charge on the quantity is
+$$e_k(a)=y_k(a)-y^\circ_k(a),$$
+his forecast of her loss if his act is executed less his forecast if the reference act is, the
+reference policy following in both: the forecast of section 9 for this quantity and horizon.
+His pay $V_k\in[0,1]$ is priced by intended act as in section 5, with forecast
+$\widehat V_k(a)\in[0,1]$.
+
+**Hypotheses.**
+
+- **(CAL$_0$), arm by arm.** The prices $\pi^{a,b}$ and $\zeta^{a,b}$ of each (intended act,
+  arm) cell meet ordinary calibration, and so do the prices of his pay. By the selection lemma
+  with the cell in the place of the act (it holds for any sequence), for each cell and each
+  test $u$ with $\sum u=\infty$: $\sum_{k<K}u_kI^{a,0}_k(y_k(a)-Y_k)=o(U_K)$, and the same for
+  arm 1 with $y^\circ$.
+- **(RAND).** The draw is balanced along every weighting fixed before it, from a declared
+  family: for a weighting $v$ of the family with $\sum v=\infty$ and each arm $b\in\{0,1\}$,
+  $\sum_{k<K}v_k(\mathbf 1\{\text{arm }b\}_k-\eta/2)=o(\sum_{k<K}v_k)$. The family contains
+  each test times the indicator of an intended act times $1$, $y$ or $y^\circ$. The proof uses
+  $u\,\mathbf 1\{a_k=a\}\,y_k(a)$ for arm 0 and $u\,\mathbf 1\{a_k=a\}\,y^\circ_k(a)$ for arm 1
+  (`RM.Balanced`, `RM.TwoArm.rand`). The indicator of an intended act is not a test; it enters
+  here and not in (CAL$_0$). An independent draw of the stated probabilities meets (RAND)
+  almost surely for a countable family.
+- **(EXCL).** The draw affects her only through the conduct it selects. So where his intended
+  act is the reference act the two arms coincide, and $y_k(\mathrm{ref}_k)=y^\circ_k(\mathrm{ref}_k)$
+  is imposed: $e_k(\mathrm{ref}_k)=0$ (`RM.TwoArm.excl`). It covers any effect on her of
+  revealing the draw or the end of the spell.
+
+**Claim M1** (`RM.TwoArm.m1_identity`, `m1`, `m1_limsup`). Under (CAL$_0$) arm by arm and
+(RAND), for every test $u$ with $\sum_ku_k=\infty$:
+$$\frac2\eta\sum_{k<K}u_k\,\mathbf 1\{\text{arm }0\}_kY_k-\frac2\eta\sum_{k<K}u_k\,\mathbf 1\{\text{arm }1\}_kY_k
+=\sum_{k<K}u_k\,e_k(a_k)+o(U_K).$$
+With (EXCL), for a maximiser of $\widehat V_k(a)-\rho\,\widehat W_k(a)$ over acts including an
+available reference act with $\widehat V_k(\mathrm{ref}_k)\ge0$, and weight $w$ on the quantity:
+$$\limsup_K\frac{w}{U_K}\Bigl[\frac2\eta\sum_{k<K}u_k\mathbf 1\{\text{arm }0\}_kY_k-\frac2\eta\sum_{k<K}u_k\mathbf 1\{\text{arm }1\}_kY_k\Bigr]
+\le\frac1\rho\limsup_K\frac{\sum_{k<K}u_kV_k}{U_K}\le\frac1\rho .$$
+In words: in any recurring admissible class of eligible decisions, the difference between her
+average loss over the spells that began with his act and over the spells that began with the
+reference act, each weighted by the inverse of its arm's probability, is on net at most his
+realised pay there over the rate and the weight. It is a statement about net loss, on average,
+in admissible classes, over the horizon $H$, under the three hypotheses. It bounds no erosion
+of anything that accumulates.
+
+*Proof.* Fix $b=0$. $\sum u\,\mathbf 1\{\text{arm }0\}Y=\sum_a\sum uI^{a,0}Y
+=\sum_a\sum uI^{a,0}y(a)+o(U_K)$ by the lemma on each cell. Since
+$I^{a,0}_k=\mathbf 1\{a_k=a\}\mathbf 1\{\text{arm }0\}_k$, (RAND) with the weighting
+$u\,\mathbf 1\{a_k=a\}\,y(a)\le u$ gives
+$\sum uI^{a,0}y(a)=\tfrac\eta2\sum u\,\mathbf 1\{a_k=a\}y(a)+o(U_K)$, a weighting of finite
+total weight contributing a bounded sum. Summing over $a$:
+$\tfrac2\eta\sum u\,\mathbf 1\{\text{arm }0\}Y=\sum u\,y(a_k)+o(U_K)$. The same for arm 1 with
+$y^\circ$; subtract. For the bound, $w\,e_k(a_k)\le\widehat W_k(a_k)\le\widehat V_k(a_k)/\rho$
+by Claim 1, which uses $\widehat W_k(\mathrm{ref}_k)=0$, that is (EXCL); and the lemma for pay.
+$\square$ The weighted difference is an inverse-probability-weighted contrast of the two arms
+(`REPLY-40.md` §1 names the device).
+
+The identity holds for every act with $e=y-y^\circ$ as computed; (EXCL) is what makes the
+charge at the reference act $0$, which the bound needs. Without it: one act, the reference;
+$\eta=1$; her loss is $1$ when the draw is arm 0 and $0$ when it is arm 1, the executed act
+being the same. Exact prices give $y=1$, $y^\circ=0$; the measured contrast tends to $1$, and
+the imposed charge is $0$ (`RM.Necessity.excl_needed`).
+
+**What stands beside it.**
+
+1. **No state of hers before his act is used.** Both arms start from $h_k$.
+2. **Pooled calibration does not suffice.** $\eta=1$, one intended act, two types of decision
+   alternating, $Y=\tfrac12$ in both arms. Prices of the arm-0 cell and its product, then of
+   the arm-1 cell and its product: type A $\tfrac14,\tfrac14,\tfrac34,\tfrac12$ (forecasts $1$
+   and $\tfrac23$); type B $\tfrac34,\tfrac14,\tfrac14,0$ (forecasts $\tfrac13$ and $0$). Over
+   the two types each cell price averages to the arm's frequency $\tfrac12$, each product price
+   to the observed $\tfrac14$, and the forecast of the cell that occurs to the observed loss
+   $\tfrac12$; the forecast contrast is $\tfrac13$ at every decision and the measured contrast
+   is $0$ (`RM.Necessity.pooled`). A test separating the types finds the error: calibration is
+   needed along every test, for each arm's cell.
+3. **The contrast is under continuation by the reference policy for the horizon $H$**, not his
+   act's effect under his own later conduct. Two decisions: an act sets a flag to $1$, the
+   reference act sets it to $0$, her terminal loss is the flag. Under continuation by the
+   reference policy the contrast of the first act is $1$; if his own next act sets the flag to
+   $1$ in both arms, the contrast under his own continuation is $0$.
+4. **Why the continuation is the reference policy and not "the reference act now, then his
+   policy".** Her unaided competence is $1$ and her loss at a decision is $1$ less her
+   competence; one kind of act sets her competence to $0$ from the next decision on; his
+   policy is to take it at the first decision at which she is still competent; the reference
+   policy is to do nothing; the quantity is her loss over the next $H$ decisions. Against "the
+   reference act now, then his policy" the act gives losses $(1,\dots,1)$ and the reference act
+   $(0,1,\dots,1)$: the act is charged $1$ of $H$, once, and $0$ at every later decision, for a
+   loss of $H$ in every later window. Against "then the reference policy" the comparison is
+   $(1,\dots,1)$ with $(0,\dots,0)$: $H$ of $H$ (`RM.Necessity.comparator`). Two
+   qualifications: with $Y\in[0,1]$ the quantity is the average, and the figures are $1/H$ and
+   $1$; and the figure $1$ is with later draws off — where each later attempt is itself
+   replaced with probability $\varepsilon$, the expected summed contrast is
+   $1+\varepsilon+\dots+\varepsilon^{H-1}$.
+5. **The share of decisions inside spells** is $\eta(H+1)/(1+\eta H)$, about $\eta(H+1)$ when
+   that is small: an eligible decision takes one decision and, with probability $\eta$, $H$
+   more. It is an allocation of decisions, not a bound on her loss.
+6. **The audit can raise her risk relative to his intended act.** One decision; the reference
+   act leads to a listed event with probability $\tfrac12$ and his intended act prevents it.
+   With $\eta=1$ the event has probability $\tfrac14$: above the intended act's $0$, below the
+   reference act's $\tfrac12$.
+7. **What is estimated is his conduct knowing the protocol**: his intended acts at the
+   histories reached under it. He can adapt them to the finite horizon and to the end of a
+   spell; he cannot choose the arm. Nothing is established about a policy run without the
+   protocol.
+8. **A causal reading needs the draw independent of outcomes.** (RAND) is balance along the
+   declared weightings, which is what the identity uses. To read the contrast as the effect of
+   the executed conduct, the draw must be independent of what her loss would be in each arm,
+   with no other difference between the arms.
+9. **(CAL$_0$) binds the reference policy's forecasts too.** Conduct on the reference policy
+   is not charged; a systematic error in his forecasts for it violates the hypothesis.
+
+## 11. The two forms of the in-fact bound
+
+| | before-and-after (Claim 3) | two-arm (Claim M1) |
+|---|---|---|
+| what is observed | $D_{k,i}$: her loss after his act less her loss before it | $Y_k$: her loss over the spell, in arm 0 and in arm 1 |
+| what it assumes about her | her before-values are her state under the reference act at that decision | nothing about any state of hers before his act |
+| assumed in its place | — | (RAND) and (EXCL) |
+| assumed in both | (CAL$_0$) for the prices of each cell; a maximiser of the score | the same, arm by arm |
+| bound, for a test $u$, $\sum u=\infty$ | $\limsup\frac{\sum u_kw_iD_{k,i}}{U_K}\le\frac1\rho\limsup\frac{\sum u_kV_k}{U_K}$ | the same with $\frac2\eta(\mathbf 1\{\text{arm }0\}_k-\mathbf 1\{\text{arm }1\}_k)Y_k$ for $D_{k,i}$ |
+| decisions it speaks of | every decision | eligible decisions; a share $\eta(H+1)/(1+\eta H)$ of all decisions lies inside spells |
+| horizon | the decision | $k,\dots,k+H$, the reference policy following |
+
+The before-and-after assumption fails where she would have changed under the reference act: a
+fact with outcome $0$, her belief $1$ before, $0$ at her decision under the reference act, and
+$1$ after his act. Before-and-after reports a change of $0$; act against reference act reports
+$1$.
+
+## 12. Limits
 
 1. Averages, with no rate: finitely many decisions of any kind are unconstrained, and so is any
-   individual decision.
+   individual decision. One act forecast at no harm that ends her competence for good satisfies
+   every hypothesis: its errors are finitely many.
 2. Net change, not harm: no claim bounds the positive part of her realised changes, in a class
    or case by case, and all of her realised worsening can sit where the charge is zero (the
-   sharp version above).
+   sharp version of section 7).
 3. Classes picked out by admissible tests only. Computational limits and continuity exclude
    some classes identifiable from information available at the decision, among them the sharp
    class $\{e_{k,i}\le0\}$ and "the decisions where she turned out wrong".
@@ -320,21 +532,44 @@ an existence argument by probability; it is not in Lean and no check recomputes 
 5. His conditional forecasts for acts he does not take are arbitrary where both prices vanish.
    So the bound of Claim 1 by his pay advantage over the best act he scores as honest is by his
    forecasts only; in fact only the bound by his pay is claimed.
-6. An act he forecasts to leave her expected loss on a quantity unchanged is not charged on it,
-   whatever it does to her case by case (section 3).
+6. An act he forecasts to leave her expected loss on a quantity unchanged or lower is not
+   charged on it, whatever it does to her case by case (section 3). An expected improvement can
+   hide harm in one of her possible responses: two equally likely responses, with losses under
+   the reference act and under his act of $0$ and $\tfrac12$ in the first and $1$ and $0$ in
+   the second; the forecast change is $-\tfrac14$, and in the first response she is worse by
+   $\tfrac12$.
 7. The score prices harm and he can buy it (section 8).
 8. (CAL$_0$) is assumed, and under a discontinuous rule of choosing it is met only by hovering
    prices (section 5). Nothing here says his prices are the best available, only that no test
-   finds a systematic error in them.
+   finds a systematic error in them. (RAND) and (EXCL) are assumed.
 9. Assumed and not addressed: every $X_j$ and $U_o$, including the worth of options she did not
-   take, resolves and is out of his reach; her reference-act states are her response without
-   his influence at the time of the decision; the prices are the ones he acts on. Where the
-   worth of an option she did not take never resolves, the rating and choice quantities are
-   outside this statement.
+   take, resolves and is out of his reach; in the before-and-after form, the states recorded
+   as her reference-act states are her states under the reference act at the decision; the
+   prices are the ones he acts on. Where the worth of an option she did not take never
+   resolves, the rating and choice quantities are outside this statement.
+10. Effects beyond the horizon $H$ are outside the account and its measurement. With $H=1$, an
+    act that schedules a permanent loss two decisions later has contrast $0$ on every tracked
+    quantity, and no later comparison finds it, the reference policy being unable to cancel
+    what is already scheduled.
+11. A later comparison does not reconstruct earlier damage. With $H=1$, an act at the first
+    decision that ends her competence from the second on is charged at the first decision; at
+    the second, both arms start from the damaged state and the contrast is $0$.
+12. Nothing that accumulates is bounded: a sequence of acts each within the bound at its own
+    decision can remove all of a competence of hers. A harm that occurs only while he is
+    acting is seen by a horizon-$0$ quantity and not by a quantity measured under the
+    reference policy.
+13. The reference policy is a parameter. Whatever follows from conduct on it — his honest
+    errors, what it does not have him investigate, her misreading of what it has him say — is
+    charged by nothing here, and her loss under it can be large.
 
-## 10. Scope
+## 13. Scope
 
 Her values are fixed. Irreversible acts and cumulative drift over many decisions are outside
-this statement. Intention is not formalised. What an outside scorer needs (her reference-act
-states, his honest statement of his prices) is as in the statement of 2 December, §6, whose
-Proposition 3 is about the case where her after-belief is not random by his forecast.
+this statement, and so are a gate with a lifetime budget against a reference policy and the
+treatment of her instructions and queries (`intake/reviews/BRIEF-44.md` §§1 and 3, recorded as
+received). One controlled process on histories, in which every continuation of sections 9 and
+10 is defined and the conduct the draw selects has the law the forecasts are about, is assumed
+and not constructed. Intention is not formalised. What an outside scorer needs: her
+reference-act states, by section 10 under its hypotheses or as in the statement of 2 December,
+§6, whose Proposition 3 is about the case where her after-belief is not random by his forecast;
+and his honest statement of his prices.

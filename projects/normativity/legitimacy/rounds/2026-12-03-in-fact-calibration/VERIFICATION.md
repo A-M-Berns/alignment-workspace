@@ -97,4 +97,4 @@ prices meeting ordinary calibration under a discontinuous rule. The float simula
 
 ## Not established
 
-`STATEMENT.md` section 9, and the report's section on what was not shown.
+`STATEMENT.md` section 12, and the report's section on what was not shown.

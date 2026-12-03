@@ -55,7 +55,7 @@ pay over price and does not exclude it.
 
 ## 2. What the account does not cover
 
-By the statement's §9 and §10: any individual decision or finite set of them; her realised
+By the statement's §12 and §13: any individual decision or finite set of them; her realised
 harm as against her net change; classes no admissible test picks out, the sharply selected
 class among them; averages normalised by a rare act's own frequency; his forecasts for acts he
 does not take; an act he forecasts to leave her expected loss unchanged; harm he pays for.
