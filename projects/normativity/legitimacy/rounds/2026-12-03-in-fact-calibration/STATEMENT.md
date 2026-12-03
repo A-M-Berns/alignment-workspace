@@ -467,10 +467,10 @@ the imposed charge is $0$ (`RM.Necessity.excl_needed`).
    is $0$ (`RM.Necessity.pooled`). A test separating the types finds the error: calibration is
    needed along every test, for each arm's cell.
 3. **The contrast is under continuation by the reference policy for the horizon $H$**, not his
-   act's effect under his own later conduct. Two decisions: an act sets a flag to $1$, the
-   reference act sets it to $0$, her terminal loss is the flag. Under continuation by the
-   reference policy the contrast of the first act is $1$; if his own next act sets the flag to
-   $1$ in both arms, the contrast under his own continuation is $0$.
+   act's effect under his own later conduct. Two decisions and a flag at $0$: an act
+   sets the flag to $1$, the reference act leaves it, her terminal loss is the flag. Under
+   continuation by the reference policy the contrast of the first act is $1$; if his own next
+   act sets the flag to $1$ in both arms, the contrast under his own continuation is $0$.
 4. **Why the continuation is the reference policy and not "the reference act now, then his
    policy".** Her unaided competence is $1$ and her loss at a decision is $1$ less her
    competence; one kind of act sets her competence to $0$ from the next decision on; his

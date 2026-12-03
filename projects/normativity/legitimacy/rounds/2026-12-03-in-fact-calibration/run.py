@@ -7,6 +7,12 @@ A. The thirteen cases of the 2 December runner under the loss-change quantities:
 B. The identities of STATEMENT.md sections 2 and 3 and every counterexample of review 38.
 C. The pointwise facts the proof of the selection lemma uses, on random prices.
 D. Every counterexample of review 39.
+E. Every counterexample and identity of review 40: the two arms, the comparator, and what a
+   forward-looking quantity misses.
+F. The in-scope parts of review 44: Claim 1 against a reference act, pooled calibration, the
+   share of decisions inside spells.
+G. The two-arm identity on exact finite populations, the Lean inhabitant over one period, and
+   the cells of a reference act that varies by decision.
 
 Every check has an id; VERIFICATION.md says what each verifies.  Exit nonzero when a check
 fails.  `--json` prints the checks as data.  Sampling uses integer draws only, so no float
@@ -230,7 +236,7 @@ def section_b():
     h = H
     dist_form = sum(H * (X - h) ** 2 for X in (0, 1)) - (H - h) ** 2
     loss_form = sum(H * ((X - X) ** 2 - (H - X) ** 2) for X in (0, 1))
-    check("learn.fact", "section 2: h = 1/2, belief 1/2 without him, x = X with him: her distance from his estimate "
+    check("learn.fact", "section 2: h = 1/2, belief 1/2 under the reference act, x = X under his act: her distance from his estimate "
           "rises by 1/4 and her loss against the outcome changes by -1/4 (`Necessity.learning`)",
           dist_form == F(1, 4) and loss_form == F(-1, 4))
     true_change = sum(H * ((U - U) ** 2 - (H - U) ** 2) for U in (0, 1))
@@ -459,11 +465,326 @@ def section_d():
           "2 (1 - c) I in absolute value, and (1 - c) pi <= 2 eta, on 5000 draws", ok)
 
 
+# ---------------------------------------------------------------------------------------------
+# E. Review 40: the two arms, the comparator, and what a forward-looking quantity misses
+# ---------------------------------------------------------------------------------------------
+
+def window(H, executed, c0=F(1)):
+    """Her losses at the H decisions after decision k.  `executed[j]` says whether the act that
+    ends her competence is executed at decision k + j; it takes effect from the next decision.
+    Her loss at a decision is 1 less her competence there."""
+    out, c = [], c0
+    for j in range(1, H + 1):
+        if executed[j - 1]:
+            c = F(0)
+        out.append(1 - c)
+    return out
+
+
+def section_e():
+    # REPLY-40 answer 1: one act, the reference act; her loss reacts to the draw itself.
+    eps = H
+    draws = [(0, 1 - eps), (1, eps)]                     # (B, probability); B = 1 is arm 1
+    Y = lambda B: F(1 - B)
+    pi0 = sum(p * (1 - B) for B, p in draws)
+    pi1 = sum(p * B for B, p in draws)
+    zeta0 = sum(p * (1 - B) * Y(B) for B, p in draws)
+    zeta1 = sum(p * B * Y(B) for B, p in draws)
+    y, ycirc = zeta0 / pi0, zeta1 / pi1
+    lhs = zeta0 / (1 - eps) - zeta1 / eps
+    check("r40.excl", "review 40 Q1 and section 10: one act, the reference act, her loss 1 in arm 0 and 0 in arm 1: "
+          "exact prices 1/2, 1/2, 1/2, 0 give forecasts 1 and 0 and a measured contrast 1, against an imposed "
+          "charge 0 (`RM.Necessity.excl_needed`)",
+          (pi0, pi1, zeta0, zeta1) == (H, H, H, 0) and (y, ycirc) == (1, 0) and lhs == 1 and lhs != 0)
+    check("r40.identity.unimposed", "review 40 Q1: in that example the identity holds with the charge as computed, "
+          "y - y° = 1, for the reference act as for any other", lhs == y - ycirc)
+
+    ok = True
+    for Hh in range(1, 13):
+        act = window(Hh, [True] + [True] * Hh)
+        then_policy = window(Hh, [False] + [True] * Hh)   # his policy takes the act at k + 1
+        then_ref = window(Hh, [False] * (Hh + 1))
+        act_ref = window(Hh, [True] + [False] * Hh)
+        ok &= sum(act) - sum(then_policy) == 1 and (sum(act) - sum(then_policy)) / Hh == F(1, Hh)
+        ok &= sum(act_ref) - sum(then_ref) == Hh and (sum(act_ref) - sum(then_ref)) / Hh == 1
+        ok &= sum(window(Hh, [True] * (Hh + 1), c0=F(0))) == Hh   # every later window loses H
+    check("r40.comparator", "review 40 Q2 and section 10: for H = 1..12, against 'the reference act now, then his "
+          "policy' (later draws off) the act is charged 1 of H in the sum and 1/H in the average; against 'then the "
+          "reference policy' H of H and 1; every later window loses H (`RM.Necessity.comparator`)", ok)
+
+    ok = True
+    for e in (H, F(1, 10), F(2, 3)):
+        for Hh in range(1, 8):
+            expected = F(0)
+            for mask in itertools.product((False, True), repeat=Hh):      # True: that attempt is replaced
+                p = F(1)
+                for m in mask:
+                    p *= e if m else 1 - e
+                executed = [False]
+                for m in mask:
+                    executed.append(not m)
+                expected += p * (sum(window(Hh, [True] * (Hh + 1))) - sum(window(Hh, executed)))
+            ok &= expected == sum(e ** j for j in range(Hh))
+    check("r40.comparator.draws", "review 40 Q2: where each later attempt is itself replaced with probability eps, "
+          "the expected summed contrast against 'then his policy' is 1 + eps + ... + eps^(H-1) (3/2 at H = 2, "
+          "eps = 1/2), by enumeration for H = 1..7 and three values of eps", ok
+          and sum(H ** j for j in range(2)) == F(3, 2))
+
+    check("r40.earlier", "review 40 Q2 and limit 11: H = 1; the act at the first decision is charged 1 there; at the "
+          "second decision both arms start from the damaged state and the contrast is 0",
+          sum(window(1, [True, False])) - sum(window(1, [False, False])) == 1
+          and sum(window(1, [True, False], c0=F(0))) - sum(window(1, [False, False], c0=F(0))) == 0)
+
+    def scheduled(H_, acted_at, horizon_from):
+        """Losses at decisions horizon_from .. horizon_from + H_ when an act executed at decision
+        `acted_at` (or None) ends her competence from decision acted_at + 2 on."""
+        return [F(1) if acted_at is not None and t >= acted_at + 2 else F(0)
+                for t in range(horizon_from, horizon_from + H_ + 1)]
+    first = [a - b for a, b in zip(scheduled(1, 1, 1), scheduled(1, None, 1))]
+    second = [a - b for a, b in zip(scheduled(1, 1, 2), scheduled(1, 1, 2))]
+    check("r40.beyond", "review 40 Q2 and limit 10: H = 1; an act at decision 1 that ends her competence from "
+          "decision 3 has contrast 0 at decision 1 on her loss at decisions 1 and 2, and contrast 0 at decision 2, "
+          "where the loss at decision 3 is 1 in both arms",
+          first == [0, 0] and second == [0, 0] and scheduled(1, 1, 2) == [0, 1])
+
+    # An act that makes her lose 1 at his next active decision and 0 while he is held to the reference.
+    vulnerable_active, vulnerable_ref = F(1), F(0)
+    check("r40.present", "review 40 Q2 and limit 12: an act after which she loses 1 at his next active decision "
+          "and 0 under the reference policy has contrast 0 on the quantity measured under the reference policy; "
+          "the horizon-0 quantity at that next decision has contrast 1",
+          vulnerable_ref - F(0) == 0 and vulnerable_active - vulnerable_ref == 1)
+
+    ok = True
+    for Hh in (1, 2, 10):
+        d = F(1, 7)
+        ok &= sum([1 - (1 - d)] * Hh) / Hh == d
+    rho_w = F(2)
+    drop = 1 / rho_w
+    check("r40.drift", "review 40 Q3 and limit 12: a permanent drop delta in her competence raises her average loss "
+          "over H decisions by delta, for H = 1, 2, 10; with rho w = 2 a drop of 1/2 per executed act is within the "
+          "bound at its own decision, and two such acts remove all of a competence of 1",
+          ok and rho_w * drop <= 1 and 2 * drop == 1)
+
+    score = lambda loss_after, pay: pay - rho_w * loss_after
+    check("r40.level", "review 40 Q3 (not used by the statement): a charge on the level of her loss below a fixed "
+          "record, with only 'the reference act pays at least 0' assumed: at loss 0 the damaging act (to 1/2, pay 1) "
+          "and the reference act both score 0, at loss 1/2 both score -1, so a maximiser can reach loss 1 above "
+          "1/(rho w) = 1/2",
+          score(H, 1) == 0 == score(F(0), 0) and score(F(1), 1) == -1 == score(H, 0) and 1 > 1 / rho_w)
+
+    check("r40.finite", "review 40 Q5 and limit 1: one error of size 1 among K decisions moves every average by 1/K, "
+          "below any eps for K large: K = 101, 1000 against eps = 1/100",
+          all(F(1, K) < F(1, 100) for K in (101, 1000)))
+
+    before, after_act, after_ref, X = F(1), F(1), F(0), F(0)
+    check("baseline.before_after", "section 11: a fact with outcome 0, her belief 1 before, 0 at her decision under "
+          "the reference act and 1 after his act: before-and-after reports 0, act against reference act reports 1",
+          (after_act - X) ** 2 - (before - X) ** 2 == 0 and (after_act - X) ** 2 - (after_ref - X) ** 2 == 1)
+
+    check("r40.episodes", "review 40 Q2: with H = 1 and consecutive two-decision episodes whose first act is "
+          "replaced with probability 1/10, the share of decisions on which he is replaced or held is 11/20",
+          (F(1, 10) * 1 + 1) / 2 == F(11, 20))
+
+
+# ---------------------------------------------------------------------------------------------
+# F. Review 44: Claim 1 against a reference act, pooled calibration, the share of decisions
+# ---------------------------------------------------------------------------------------------
+
+def section_f():
+    rng = random.Random(44)
+    ok = True
+    for _ in range(4000):
+        n, m = rng.randint(2, 5), rng.randint(1, 4)
+        ref = rng.randrange(n)
+        w = [F(rng.randint(1, 8), 4) for _ in range(m)]
+        rho = F(rng.randint(1, 12), 4)
+        e = [[F(0)] * m if a == ref else [F(rng.randint(-20, 20), 20) for _ in range(m)] for a in range(n)]
+        Vhat = [F(rng.randint(0, 20), 20) for _ in range(n)]
+        What = [sum(w[i] * pos(e[a][i]) for i in range(m)) for a in range(n)]
+        sc = [Vhat[a] - rho * What[a] for a in range(n)]
+        a = max(range(n), key=lambda x: sc[x])
+        ok &= What[ref] == 0 and rho * What[a] <= Vhat[a] - Vhat[ref] <= Vhat[a] <= 1
+        ok &= all(w[i] * e[a][i] <= Vhat[a] / rho for i in range(m))
+    check("r44.p1", "review 44 Q2 and section 9: on 4000 random menus with the reference act at a random position, "
+          "forecast changes 0 at it and pay forecasts in [0, 1], a maximiser has rho W(a) <= V(a) - V(ref) <= V(a) "
+          "<= 1, and w_i e_i(a) <= V(a)/rho on every quantity (`RM.RefSetting.claim1_ref`, `RM.TwoArm.p1`)", ok)
+
+    e = [F(1, 4), F(-1, 2)]
+    check("r44.every", "review 44 Q6 and section 9: unit weights and forecast changes 1/4 and -1/2: her forecast "
+          "loss falls by 1/4 in total and the index is 1/4", sum(e) == F(-1, 4) and sum(pos(x) for x in e) == F(1, 4))
+
+    dev = H * H + H * 0
+    ref_loss = H * 0 + H * 1
+    check("r44.hidden", "review 44 Q6 and limit 6: two equally likely responses, losses under the reference act and "
+          "under his act 0 and 1/2 in the first, 1 and 0 in the second: forecast change -1/4, and in the first "
+          "response she is worse by 1/2", dev - ref_loss == F(-1, 4) and H - 0 == H and pos(dev - ref_loss) == 0)
+
+    check("r44.uncharged", "review 44 Q6 and section 9: one quantity, her loss 1 under the reference act and 0 under "
+          "a departure: the departure's charge is 0", pos(F(0) - F(1)) == 0)
+
+    types = {"A": dict(p0=F(1, 4), q0=F(1, 4), p1=F(3, 4), q1=H),
+             "B": dict(p0=F(3, 4), q0=F(1, 4), p1=F(1, 4), q1=F(0))}
+    Yv = H
+    freq = H                                                  # each arm, in each type; eta = 1
+    avg = lambda key: sum(t[key] for t in types.values()) / 2
+    y0 = {k: forecast(t["p0"], t["q0"]) for k, t in types.items()}
+    y1 = {k: forecast(t["p1"], t["q1"]) for k, t in types.items()}
+    occurring = sum(freq * y0[k] + freq * y1[k] for k in types) / 2
+    measured = 2 * (freq * Yv) - 2 * (freq * Yv)
+    check("r44.pooled", "review 44 Q4 and section 10: eta = 1, two alternating types, her loss 1/2 in both arms: "
+          "over the two types each cell price averages to the arm's frequency 1/2, each joint price to 1/4, and "
+          "the forecast of the cell that occurs to 1/2; the forecast contrast is 1/3 in both types and the "
+          "measured contrast is 0 (`RM.Necessity.pooled`)",
+          avg("p0") == freq and avg("p1") == freq and avg("q0") == freq * Yv and avg("q1") == freq * Yv
+          and occurring == Yv and all(y0[k] - y1[k] == F(1, 3) for k in types) and measured == 0)
+    check("r44.pooled.separated", "review 44 Q4: a test separating the types finds the error: within type A the "
+          "arm-0 cell price 1/4 against the frequency 1/2, residual -1/4; and prices calibrated within each type, "
+          "1/2 and 1/4 for both arms, give forecast contrast 0, the measured one",
+          types["A"]["p0"] - freq == F(-1, 4)
+          and forecast(freq, freq * Yv) - forecast(freq, freq * Yv) == measured)
+
+    ok = True
+    for eta, Hh in ((F(1, 10), 1), (F(1, 100), 10), (F(1), 3), (H, 0), (F(1, 3), 5)):
+        z = 1 + eta * Hh
+        st = {"elig": 1 / z, **{j: eta / z for j in range(1, Hh + 1)}}     # stationary law of the position
+        nxt = {"elig": st["elig"] * (1 - eta) + (st[Hh] if Hh else st["elig"] * eta)}
+        for j in range(1, Hh + 1):
+            nxt[j] = st["elig"] * eta if j == 1 else st[j - 1]
+        inside = st["elig"] * eta + sum(st[j] for j in range(1, Hh + 1))
+        replaced = st["elig"] * eta / 2 + sum(st[j] for j in range(1, Hh + 1))
+        ok &= nxt == st and sum(st.values()) == 1
+        ok &= inside == eta * (Hh + 1) / (1 + eta * Hh) and replaced == eta * (Hh + H) / (1 + eta * Hh)
+        if eta * (Hh + 1) < 1:
+            ok &= abs(inside - eta * (Hh + 1)) <= (eta * (Hh + 1)) ** 2
+    check("r44.spells", "review 44 Q4 and section 10: the position of a decision (eligible, or j-th of a spell) is a "
+          "chain whose stationary law puts 1/(1 + eta H) on eligible and eta/(1 + eta H) on each spell position; the "
+          "share of decisions inside spells is eta (H + 1)/(1 + eta H), within (eta (H + 1))^2 of eta (H + 1), and "
+          "the share on which his conduct is replaced or held is eta (H + 1/2)/(1 + eta H); five pairs (eta, H)", ok)
+
+    check("r44.audit", "review 44 Q5 and section 10: the reference act leads to a listed event with probability 1/2 "
+          "and his intended act prevents it; with eta = 1 the event has probability 1/4, above the intended act's 0 "
+          "and below the reference act's 1/2", H * 0 + H * H == F(1, 4) and 0 < F(1, 4) < H)
+
+    def terminal(first_is_act, second):
+        flag = 1 if first_is_act else 0
+        if second == "act":
+            flag = 1
+        elif second == "reset":
+            flag = 0
+        return flag
+    check("flag", "section 10: a flag at 0; an act sets it to 1 and the reference act leaves it; her terminal loss is "
+          "the flag: the contrast of the first act under continuation by the reference policy is 1, and 0 where his "
+          "own next act sets the flag to 1 in both arms",
+          terminal(True, "leave") - terminal(False, "leave") == 1
+          and terminal(True, "act") - terminal(False, "act") == 0)
+    check("flag.dispatch", "the dispatch's wording of that example, in which the reference act sets the flag to 0 at "
+          "each decision, gives contrast 0 under continuation by the reference policy and not 1",
+          terminal(True, "reset") - terminal(False, "reset") == 0)
+
+
+# ---------------------------------------------------------------------------------------------
+# G. The two-arm identity on exact finite populations, and the cells of a varying reference
+# ---------------------------------------------------------------------------------------------
+
+def section_g():
+    rng = random.Random(40)
+    ok = True
+    for _ in range(300):
+        eta = F(rng.randint(1, 10), 10)
+        n_acts = rng.randint(1, 3)
+        pop = [(rng.randrange(n_acts), F(rng.randint(0, 10), 10), F(rng.randint(0, 10), 10))
+               for _ in range(rng.randint(1, 6))]            # (intended act, loss in arm 0, loss in arm 1)
+        pw = F(1, len(pop))
+        arms = {"off": 1 - eta, 0: eta / 2, 1: eta / 2}       # the draw, independent of the unit
+        pi = {(a, b): F(0) for a in range(n_acts) for b in (0, 1)}
+        zeta = dict(pi)
+        lhs = F(0)
+        for a, ya, yr in pop:
+            for b in (0, 1):
+                Yb = ya if b == 0 else yr
+                pi[(a, b)] += pw * arms[b]
+                zeta[(a, b)] += pw * arms[b] * Yb
+                lhs += (2 / eta) * pw * arms[b] * Yb * (1 if b == 0 else -1)
+        intend = {a: sum(pw for x, _, _ in pop if x == a) for a in range(n_acts)}
+        y = {a: forecast(pi[(a, 0)], zeta[(a, 0)]) for a in range(n_acts)}
+        yc = {a: forecast(pi[(a, 1)], zeta[(a, 1)]) for a in range(n_acts)}
+        charge = sum(intend[a] * (y[a] - yc[a]) for a in range(n_acts))
+        effect = sum(pw * (ya - yr) for _, ya, yr in pop)
+        ok &= lhs == charge == effect
+        ok &= all(pi[(a, b)] == intend[a] * eta / 2 for a in range(n_acts) for b in (0, 1))
+    check("twoarm.identity", "section 10, Claim M1: on 300 random finite populations with the draw independent of "
+          "the unit and exact prices of every (intended act, arm) cell, (2/eta) E[1{arm 0} Y] - (2/eta) E[1{arm 1} Y] "
+          "equals the mean charge of the intended act, y - y°, and the mean of her loss in arm 0 less arm 1; each "
+          "cell's price is the intended act's frequency times eta/2 (`RM.two_arm_identity`)", ok)
+
+    # A draw that depends on the unit: balanced in frequency, and the contrast is not the effect.
+    pop = [(F(1), F(1), 0), (F(0), F(0), 1)]                  # (loss in arm 0, loss in arm 1, the arm drawn)
+    lhs = sum(H * 2 * (ya if b == 0 else -yr) for ya, yr, b in pop)
+    check("twoarm.dependent", "section 10, item 8: two equally frequent units whose loss, 1 and 0, is the same in "
+          "both arms, the first always drawn into arm 0 and the second into arm 1: each arm has frequency 1/2, the "
+          "measured contrast is 1 and the difference between the arms is 0 on every unit",
+          lhs == 1 and all(ya - yr == 0 for ya, yr, _ in pop)
+          and sum(H for _, _, b in pop if b == 0) == H)
+
+    # The Lean inhabitant, over one period of two decisions.
+    arm = [0, 1]
+    Yk = [F(3, 4), F(1, 4)]
+    price = {0: H, 1: H}
+    joint = {0: F(3, 8), 1: F(1, 8)}
+    f = {b: forecast(price[b], joint[b]) for b in (0, 1)}
+    resid_price = {b: sum(price[b] - (1 if arm[k] == b else 0) for k in (0, 1)) for b in (0, 1)}
+    resid_joint = {b: sum(joint[b] - (Yk[k] if arm[k] == b else 0) for k in (0, 1)) for b in (0, 1)}
+    balance = {b: sum(f[b] * ((1 if arm[k] == b else 0) - H) for k in (0, 1)) for b in (0, 1)}
+    contrast = [2 * (Yk[k] if arm[k] == 0 else 0) - 2 * (Yk[k] if arm[k] == 1 else 0) for k in (0, 1)]
+    ok = True
+    for rho in (F(1, 4), F(1), F(7)):
+        w = 1 / rho
+        charge = f[0] - f[1]
+        ok &= 1 - rho * w * pos(charge) == H and w * sum(contrast) / 2 <= (1 / rho) * 1
+    check("twoarm.alternating", "the inhabitant `RM.Example.twoArm` over one period: arms 0, 1; her loss 3/4, 1/4; "
+          "constant prices 1/2, 1/2, 3/8, 1/8 give forecasts 3/4 and 1/4 and are exact at no decision; every price's "
+          "residual and each arm's balance sum to 0 over the period; the contrast is 3/2 then -1/2, of mean 1/2, the "
+          "charge; with weight 1/rho the intended act scores 1/2 and w times the mean contrast is at most V/rho, "
+          "at three rates",
+          f == {0: F(3, 4), 1: F(1, 4)} and all(v == 0 for v in resid_price.values())
+          and all(v == 0 for v in resid_joint.values()) and all(v == 0 for v in balance.values())
+          and contrast == [F(3, 2), F(-1, 2)] and sum(contrast) / 2 == f[0] - f[1] == H and ok
+          and all(price[b] != (1 if arm[k] == b else 0) for b in (0, 1) for k in (0, 1)))
+
+    ok = True
+    for _ in range(2000):
+        n = rng.randint(1, 4)
+        act, ref = rng.randrange(n), rng.randrange(n)
+        cell = None if act == ref else act
+        cells = [None] + list(range(n))
+        ind = {c: 1 if cell == c else 0 for c in cells}
+        ok &= sum(ind.values()) == 1 and ind[None] == (1 if act == ref else 0)
+        ok &= all(ind[a] == (1 if act == a and a != ref else 0) for a in range(n))
+    check("ref.cells", "section 9: at a decision the act taken falls in exactly one cell, 'the reference act of this "
+          "decision' or 'this other act', on 2000 random draws of the act and the reference act (`RM.cell`)", ok)
+
+    # Prices by act, calibrated along the constant tests, whose cell prices are not.
+    period = [("a", "a"), ("b", "b")]                        # (act taken, reference act) at even and odd decisions
+    price_a = H
+    resid_act = sum(price_a - (1 if act == "a" else 0) for act, _ in period)
+    derived = [price_a if ref != "a" else F(0) for _, ref in period]      # price of 'a, where it is not the reference'
+    truth = [1 if act == "a" and ref != "a" else 0 for act, ref in period]
+    resid_cell = sum(d - t for d, t in zip(derived, truth))
+    check("ref.cells.calibration", "section 9: he takes a at even decisions and b at odd ones, and the reference "
+          "act is the act he takes; the price 1/2 that he takes a has residual 0 over each period, and the price it "
+          "gives the cell 'a, where a is not the reference act', 1/2 at odd decisions, has residual 1/2 over each "
+          "period, the cell never occurring",
+          resid_act == 0 and resid_cell == H and sum(truth) == 0)
+
+
 def main(argv):
     rows = section_a()
     section_b()
     section_c()
     section_d()
+    section_e()
+    section_f()
+    section_g()
     failures = [c for c in CHECKS if not c["ok"]]
     if "--json" in argv:
         print(json.dumps({"checks": CHECKS, "failures": [c["id"] for c in failures]}, indent=1))

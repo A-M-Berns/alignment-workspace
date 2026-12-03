@@ -1,18 +1,21 @@
 # Verification
 
 Two judges: the Lean kernel for the declarations of
-`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean`, and `run.py` for the exact
-computations. Section numbers are those of `STATEMENT.md`. Declaration names are relative to
-the namespace `Workspace.Deference.Contrib.CalibratedDegradation`.
+`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean` and
+`ReferenceMeasurement.lean` beside it, and `run.py` for the exact computations. Section numbers
+are those of `STATEMENT.md`. Declaration names are relative to the namespace
+`Workspace.Deference.Contrib.CalibratedDegradation`; those written `RM.` are relative to
+`Workspace.Deference.Contrib.ReferenceMeasurement`.
 
 ## Rerun
 
-    python3 run.py                    # 50 checks; exit nonzero on any failure
+    python3 run.py                    # 77 checks; exit nonzero on any failure
     python3 run.py --json             # the checks as data
-    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.CalibratedDegradation   # from lean/
+    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ReferenceMeasurement    # from lean/; builds both files
     python3 tests/audit_axioms.py     # from the repository root: every declaration on the three axioms
 
-`run.py` is standard library, exact rationals, integer draws from fixed seeds (1, 7, 11).
+`run.py` is standard library, exact rationals, integer draws from fixed seeds (1, 7, 11, 40,
+44).
 `python3 tests/run.py` at the repository root runs it through `tests/run.py` here.
 
 ## Lean: the claims and their hypotheses
@@ -24,8 +27,10 @@ Registered `lean-proved` in `projects/normativity/CLAIMS.md`:
 | `degradation.selection-lemma` (section 6) | `selection` | `Tests T`: tests have values in `[0, 1]`. `ActPrices T act π`: each `π a ∈ [0, 1]` and `Calibrated T (π a) (ind act a)`. `Priced T act π Y`: `\|Y k\| ≤ 1`; joint prices `ζ a ∈ [−1, 1]` with `Calibrated T (ζ a) (ind act a · Y)`; `ClosedUnder T (π a) (ζ a)`; forecasts `f a ∈ [−1, 1]`, each act's either `clip (ζ a/π a)` where `π a > 0` or equal to `Y` whenever the act is taken. A test `u` with `Diverges u`. No hypothesis on `act : ℕ → A`. | the fields `prices`, `pay`, `loss`, `viol` of `Necessity.harm`; `Necessity.claims_instance` |
 | `degradation.realised-net-change` (Claim 3) | `Setting.claim3` | a `Setting`: a test class containing the constant `1`; `ρ > 0`, `lam ≥ 0`, weights `> 0`; `V k ∈ [0, 1]`, `N k ≥ 0`; `ActPrices` and a `Priced` outcome for each quantity, for pay and for violations; `e i d k = 0`, `N̂ d k = 0`; pay and violation forecasts `≥ 0` at every act and decision. `Maximises`. A test `u` with `Diverges u`. | `Necessity.harm` at every `ρ > 0`, with `Necessity.harm_bought` its `Maximises`; `Necessity.claims_instance` |
 
+| `degradation.two-arm-contrast` (Claim M1) | `RM.TwoArm.m1` | a `RM.TwoArm`: a test class; `0 < η ≤ 1`, `ρ > 0`, weights `> 0`; `V k ∈ [0, 1]`; `ActPrices` for the `(intended act, arm)` cells and a `Priced` loss `Y i` for each quantity, cell by cell, with forecasts `≥ 0` (calibration arm by arm); `ActPrices` and a `Priced` pay by intended act, pay forecasts `≥ 0`; `rand` (RAND): for each quantity, test `u`, intended act `a` and arm `b ≠ off`, `RM.Balanced η arm b (u · 1{int = a} · f (a, b))`; `excl` (EXCL): `f (ref k, zero) k = f (ref k, one) k`; the reference act available. `Maximises`. A test `u` with `Diverges u`. | `RM.Example.twoArm` at every `ρ > 0`, with constant prices exact at no decision; `RM.Example.twoArm_instance` |
+
 Ordinary calibration is the fields `ActPrices.cal` and `Priced.cal`: hypotheses, derived from
-nothing.
+nothing. (RAND) and (EXCL) are the fields `RM.TwoArm.rand` and `excl`: hypotheses.
 
 Named and not registered:
 
@@ -47,13 +52,30 @@ Named and not registered:
 | letting her learn the outcome | `Necessity.learning` | `F` rises by `1/4`; `dF = −1/4`; his estimate is the mean of the outcome |
 | cancellation inside one quantity | `Necessity.cancellation` | `D ∈ {−1/4, 3/4}`, forecast `0`, charge `0`, forecast of the positive part `3/16` |
 | harm bought with pay | `Necessity.harm`, `harm_bought` | at every `ρ > 0` a `Setting` with `Maximises`, scores `1/2` and `0`, exact forecasts, `D = 1` at every decision |
+| the relabelled setting (section 9) | `RM.cell`, `RM.RefSetting`, `RM.RefSetting.toSetting`, `toSetting_maximises` | with `ref : ℕ → A`, the `Setting` over the cells `Option A` whose fixed reference act is `none`; a maximiser of the one is a maximiser of the other |
+| Claims 1 to 4 against a reference act that varies by decision | `RM.RefSetting.claim1`, `claim1_ref`, `feedback`, `claim2`, `claim2_pay`, `claim3`, `claim3_bound`, `claim3_limsup`, `claim3_sum`, `claim3_sum_bound`, `claim4`, `claim4_limsup` | each is the claim of the same name applied to `toSetting`; `claim1_ref` is `ρ·Ŵ + lam·N̂ ≤ V̂ − V̂(ref k) ≤ V̂ ≤ 1` |
+| a fixed reference act as the instance | `RM.RefSetting.ofSetting`, `ofSetting_Shat`, `ofSetting_maximises`, `RM.ref_instance` | a `Setting` with reference act `d` gives a `RefSetting` with `ref = fun _ => d` and the same scores; the inhabitant is `Necessity.harm` carried over, with Claim 3 applied |
+| (RAND) along one weighting | `RM.Balanced` | where the weight of `q` diverges, `Σ q · (1{arm = b} − η/2) = o(Σ q)` |
+| one arm; the two-arm identity | `RM.arm_mean`, `RM.two_arm_identity`, `RM.TwoArm.m1_identity` | `Σ u · ((2/η)·1{arm = b}·Y − f (int k, b)) = o(psum u)`; `Σ u · (contrast − e (int k)) = o(psum u)`; (EXCL) is not a hypothesis |
+| Claim 1 in a `TwoArm` | `RM.TwoArm.e_ref`, `What_ref`, `p1` | by (EXCL) the charge and the index at the reference act are `0`; `ρ·Ŵ ≤ V̂ − V̂(ref k) ≤ V̂` at his intended act |
+| Claim M1, other forms | `RM.TwoArm.m1_bound`, `m1_limsup` | the bound `1/ρ`; as a `LimsupLE` of ratios |
+| the constant tests | `RM.Example.constTests`, `constTests_tests`, `constTests_closed` | the constant sequences in `[0, 1]`; closed in the sense of `ClosedUnder` for constant prices |
+| the inhabitant with inexact prices | `RM.Example.twoArm`, `twoArm_instance` | `η = 1`, arms alternating, her loss `3/4` and `1/4`, prices `1/2`, `3/8`, `1/8`; `Maximises`; charge `1/2` at every decision; contrast `3/2` at even decisions and `−1/2` at odd ones; Claim M1 along the constant test |
+| pooled calibration does not suffice | `RM.Necessity.pooled` | the two-type table of section 10 |
+| (EXCL) is needed for the imposed charge | `RM.Necessity.excl_needed` | one act, her loss `1` in arm 0 and `0` in arm 1: forecasts `1` and `0`, measured contrast `1` |
+| the comparator | `RM.Necessity.comparator` | for a window of `H ≥ 1` decisions, `1` of `H` against "then his policy" and `H` of `H` against "then the reference policy" |
 
 What the Lean does not say: section 5's efficient computability of tests (a test class is any
 predicate with the closure properties); that ordinary calibration holds of any forecaster; the
 failure of the sharp selection and the existence of hovering prices (probabilistic existence
 arguments); the constraint on the prices of an act he does not take (section 6, last
 paragraph); any link between the outcome sequences of a `Setting` and the loss-change
-forecasts of an inventory.
+forecasts of an inventory; that a reference policy is declared in advance, is a function of the
+recorded history and does not depend on his choice (`ref` is a sequence beside `act`); that the
+sequences `Y i` of a `TwoArm` are her losses under the conduct the draw selects with the
+reference policy following; the protocol's eligible decisions and spells (the index of a
+`TwoArm` is the eligible decisions); a violations term in a `TwoArm`; any bound on what
+accumulates.
 
 ## `run.py`: what each check verifies
 
@@ -91,8 +113,34 @@ part of Claim 4 the cutoff omits. `r39.untaken`, `r39.rare`, `r39.reference`: th
 remaining numerical remarks of answers 5 and 6; each is one line of arithmetic restated, and
 verifies no more than that the numbers are as written.
 
+**E. Review 40 (12 checks).** `r40.excl`, `r40.identity.unimposed`: answer 1's example by
+enumerating the two draws, with the charge imposed and as computed. `r40.comparator`,
+`r40.comparator.draws`: the competence model of the brief's section 4 simulated for
+`H = 1..12` under the two continuations, and with later attempts replaced at rate `ε` by
+enumerating the draws for `H = 1..7`. `r40.earlier`, `r40.beyond`: the two limits of answer 2 on
+the same model. `r40.drift`: answer 3's correction of the drift figure. `r40.level`: answer 3's
+level charge, which the statement does not use. `baseline.before_after`: the example of
+section 11. `r40.present`, `r40.finite`, `r40.episodes`: one line of arithmetic each, restated.
+
+**F. Review 44, in scope (10 checks).** `r44.p1`: the chain of Claim 1 against a reference act
+at a random position, on 4000 random menus. `r44.every`, `r44.hidden`, `r44.uncharged`: the
+examples of answer 6. `r44.pooled`, `r44.pooled.separated`: the two-type table, and what a test
+separating the types finds. `r44.spells`: the stationary law of a decision's position and the
+two shares, for five pairs `(η, H)`. `r44.audit`: answer 5's example. `flag`, `flag.dispatch`:
+the two-decision example of section 10 item 3, and the dispatch's wording of it, which gives
+`0`. Out of scope and in no check: the gate (answer 3), the declared policy's queue and
+instructions (answer 1), the gate's interaction with the audit beyond `r44.audit`.
+
+**G. Two arms and cells (5 checks).** `twoarm.identity`: Claim M1's identity in expectation, on
+300 random finite populations with an independent draw and exact cell prices.
+`twoarm.dependent`: a draw balanced in frequency that depends on the unit. `twoarm.alternating`:
+the numbers of `RM.Example.twoArm` over one period. `ref.cells`: the cells partition.
+`ref.cells.calibration`: prices by act calibrated along the constant tests whose cell prices
+are not.
+
 Not recomputed by any check: the limit of the sharp-selection construction; the existence of
-prices meeting ordinary calibration under a discontinuous rule. The float simulation of
+prices meeting ordinary calibration under a discontinuous rule; any limit of Claim M1 along a
+sequence (the checks of G are expectations over finite populations and sums over one period). The float simulation of
 `intake/scratch/selection_lemma_checks.py` is exploration and is in no check.
 
 ## Not established
