@@ -366,9 +366,12 @@ this decision* or *this other act*, and sections 5 to 7 apply with the first as 
 distinguished cell. His prices are then prices of those cells — one for whether he takes the
 reference act of the decision, and for each act one for whether he takes it where it is not —
 and (CAL$_0$) is asked of them. Sections 2 to 8 are the instance $\mathrm{ref}_k=d$
-(`RM.Setting.toRef`). The four conditions on a reference policy are conditions of this
-statement: in the Lean $\mathrm{ref}$ is a sequence of acts, and nothing there says it was
-declared in advance or does not depend on his choice.
+(`RM.RefSetting.ofSetting`, with the same scores: `ofSetting_Shat`). Prices indexed by acts
+and calibrated act by act do not give the cells' calibration unless the tests are closed under
+multiplication by the indicator that an act is the reference act of the decision. The four
+conditions on a reference policy are conditions of this statement: in the Lean $\mathrm{ref}$
+is a sequence of acts, and nothing there says it was declared in advance or does not depend on
+his choice.
 
 ## 10. Measurement: two arms
 
