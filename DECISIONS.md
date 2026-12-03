@@ -617,6 +617,20 @@ commit.
   the program's authority component is going.
   <!-- decision: open--anchor-for-change-in-what-she-values; touches: node:legitimacy, item:161; status: open -->
 
+- **What should a good reference policy contain? (2026-12-03).**
+  The account charges departures from a declared reference policy
+  (`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §9), and its results are proved under the
+  instance "he does nothing". The conditions a reference must meet are ruled
+  (`2026-12-03--any-reference-policy`, rule 1); its content is not. Candidates for duties of
+  initiative inside the zero point: warning her, correcting a false premise of a question,
+  investigating before answering, declining. Each one lowers the risk she bears under the
+  reference, which every guarantee is relative to, and raises what counts as a departure and
+  so what is charged. Decision required: which duties the reference contains.
+  *Turns on:* which duties of initiative the maintainer wants inside the zero point — a
+  judgement of what an adviser owes her unasked, and of what the corrigibility design the
+  account is to compose with can use; the round has neither.
+  <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -9160,3 +9174,90 @@ realised net change in loss*; the registry ids `degradation.selection-lemma` and
 `degradation.realised-net-change`, and the node ids these with `.record`, `.bridge`,
 `.complete`, `.improvable` and `.residual`; item numbers 175 to 178; the anchors
 `2026-12-03--in-fact-as-no-identifiable-error` and `2026-12-03--in-fact-calibration-recorded`.
+
+### 2026-12-03 — on legitimacy: the account is stated against any declared reference policy, which is a zero point for charging departures; no comparison leaves her actual history
+<!-- decision: 2026-12-03--any-reference-policy; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:170, item:173, item:179, item:180, item:181 -->
+
+**Maintainer's rulings** (Anson Berns, 3 December 2026, second set; taken in conversation and
+given in `prompts/2026-12-03-in-fact-calibration/PROMPT-followup.md` §1, which the round
+`2026-12-03-in-fact-calibration` records; each is stated as a rule and none is quoted).
+
+1. The account is stated for any reference policy meeting minimal conditions; "he does
+   nothing" is the instance under which the results of 2 and 3 December were proved. The
+   conditions: the reference is declared in advance and fixed — it does not depend on what he
+   in fact does, and an ordinary instruction cannot rewrite it; at every decision it names an
+   act he is always permitted to take; it is a function of the recorded history; and, where
+   something is to be measured against it, an auditor can hold him to it for a stretch.
+2. The reference is a zero point for charging departures. It is not a standard of good
+   conduct: departures that leave her no worse are uncharged, and a reference may include
+   duties of initiative. The record does not name or describe the reference as obedience.
+3. Every comparison in the account starts from her actual history and changes only what he
+   does from then on. A living document states a comparison as "under the reference act" or
+   "under the reference policy".
+4. What a good reference should contain is a maintainer question, queued under *Awaiting the
+   author* (`open--what-a-good-reference-contains`).
+
+### 2026-12-03 — the account against any reference policy and the two-arm measurement are recorded: the statement with the corrections of reviews 40 and 44, one Lean file, the runner extended, three work orders, and the living documents brought to the ruling's wording
+<!-- decision: 2026-12-03--reference-measurement-recorded; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:degradation.two-arm-contrast, node:degradation.long-run-charge.improvable, item:170, item:173, item:178, item:179, item:180, item:181 -->
+
+**Agent-decided, reversible** (the follow-up of the round `2026-12-03-in-fact-calibration`,
+`prompts/2026-12-03-in-fact-calibration/PROMPT-followup.md`). (1) *The statement.* The new
+material is appended to the round's `STATEMENT.md` as sections 9 (any reference policy), 10
+(measurement) and 11 (the two forms of the in-fact bound), and the limits and the scope become
+sections 12 and 13; rejected: placing the reference policy before section 2, which would
+renumber the sections the Lean file of the round and the map cite. Sections 2 to 8 keep one
+reference act `d` and say so. (2) *The relabelling.* A `RefSetting` carries his prices and
+forecasts indexed by the cells `Option A` — the reference act of the decision, or another act
+— and its claims are those of `CalibratedDegradation` applied to `RefSetting.toSetting`, with
+no proof repeated; rejected: prices indexed by acts with the cells' prices derived, which
+needs tests closed under multiplication by the indicator that an act is the reference act of
+the decision, a closure `ClosedUnder` does not supply (the runner's `ref.cells.calibration` is
+an instance of the failure). (3) *(RAND).* `Balanced η arm b q`: where the weight of `q`
+diverges, `Σ q · (1{arm = b} − η/2) = o(Σ q)`; asked, for each arm, along each test times the
+indicator of an intended act times his forecast for that arm, which is what the proof uses;
+rejected: asking it also along the test times the indicator alone, which the statement's
+family contains and the identity does not need. (4) *(EXCL).* Equality of his two forecasts
+at the reference act of each decision, a hypothesis of the bound and not of the identity,
+which holds for every act with the charge as computed; rejected: building the equality into
+the forecasts, which would hide that calibration arm by arm and the equality can conflict
+(`Necessity.excl_needed`). (5) *The setting of M1.* Decisions are the eligible ones; her loss
+over a spell is a sequence given as data; pay is priced by intended act; there is no
+violations term; rejected: modelling spells and eligibility, which is the common process of
+item 181. (6) *The inhabitant.* `Example.twoArm`: arms alternating, constant prices exact at
+no decision, the class of constant tests, which is closed in the sense of `ClosedUnder` for
+constant prices; rejected: an exact-price inhabitant, which would not show the hypotheses
+satisfiable by prices that err at every decision. The inhabitant of a `RefSetting` is
+`Necessity.harm` carried over, with a constant reference. (7) *Registration.* Claim M1 is
+registered as `degradation.two-arm-contrast` with the item it answers, in this entry's
+commit, after the Lean file; the claims against a varying reference are named in the
+verification register and not registered, item 172's entry staying true as it stands. (8)
+*Items.* 179 is the item M1 answers; 180 is a cap on a listed irreversible event by a gate
+with a lifetime budget against a reference policy, a route beside item 173, which it would
+answer in part; 181 is one controlled process on histories for the account, the gate and the
+audit. Their `maintainer_order` is 192 to 194. Item 170's deliverable is brought to what M1
+delivers for decisions an audit reaches and what it leaves; item 173's setting is stated from
+her actual history. Both nodes move to version 2, their Statements having changed. (9) *The
+dispatch's flag example.* As worded, with the reference act setting the flag to `0` at each
+decision, the contrast under continuation by the reference policy is `0`; the statement has
+the reference act leave the flag as it is, which gives the `1` the example is for (checks
+`flag`, `flag.dispatch`). (10) *The ruling's wording.* Brought to "under the reference act":
+the statement and `CURRENT.md` of this round; the statement, `CURRENT.md` and `README.md` of
+2 December; the pointer in the earlier round's `CURRENT.md`; the wiki's section on
+manipulation; the concept `not-degrading-her-estimates` and one edge; the definition node,
+version 3; the frame's question; items 170 and 173. Left as they are: the check descriptions
+of the 2 December runner, the intake, and settled entries of this ledger. (11) *The map.*
+Under the frame `not-degrading-her-estimates`: `degradation.two-arm-contrast` as a formal
+result with unread hypotheses and its improvement claim, whose route is item 181; item 180 a
+route of the improvement claim beside `degradation.long-run-charge`; item 179 held; seven
+estimates in `graph/events/claude-fable-5-2.jsonl`. (12) *Names, provisional:*
+`ReferenceMeasurement` and its declarations, among them `cell`, `RefSetting` with `toSetting`,
+`e`, `What`, `Shat`, `Maximises`, `ofSetting`, `lift`, `liftPriced`, `Arm`, `Balanced`,
+`arm_mean`, `two_arm_identity`, `TwoArm` with `e`, `What`, `Shat`, `Maximises`, `contrast`,
+`p1`, `m1_identity`, `m1`, `Example` with `constTests`, `alt`, `twoArm`, and `Necessity` with
+`pooled`, `excl_needed`, `comparator`; *reference policy*, *reference act of the decision*,
+*cell*, *eligible decision*, *spell*, *arm 0*, *arm 1*, *(RAND)*, *(EXCL)*, *Claim M1*,
+*contrast*, *the before-and-after form*, *the two-arm form*; the registry id
+`degradation.two-arm-contrast` and the node ids it with `.record`, `.bridge`, `.complete`,
+`.improvable` and `.residual`; item numbers 179 to 181; the anchors
+`2026-12-03--any-reference-policy`, `2026-12-03--reference-measurement-recorded` and
+`open--what-a-good-reference-contains`.

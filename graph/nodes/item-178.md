@@ -36,7 +36,7 @@ ATTENTION.md, item 178 (A bound on her realised harm, as against her net change 
 Filed by the round `2026-12-03-in-fact-calibration` (prompts/2026-12-03-in-fact-calibration, PROMPT.md) under the round prompt's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §9, limits 2 and 6. `Setting.claim3` bounds her realised net change in loss
+`STATEMENT.md` §12, limits 2 and 6. `Setting.claim3` bounds her realised net change in loss
 on a quantity, in a recurring admissible class, by his realised pay there over the rate. It
 does not bound the positive part of her realised changes: gains and losses inside one quantity
 cancel before the charge (forecast change `0`, forecast of the positive part `3/16`, check

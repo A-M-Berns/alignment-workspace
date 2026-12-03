@@ -2142,17 +2142,24 @@ the average, is attained on an instance, and says nothing of a cumulative total.
 ### 170. An authentic baseline for an outside scorer — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §6, M1. The index is defined against her no-influence values, and an outside
-scorer has her before-and-after values. M1 assumes the two agree. They need not: a baseline
-taken after he has acted measures an index of `0` against `9` (check `r36.3` of the round's
-runner), and with no channel to her before the first elicitation, a belief that later evidence
-would have corrected and his influence keeps in place shows no increase against a true increase
-of `1` (check `r37.4`). The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
+The index is defined against her state under the reference act, and an outside scorer has her
+before-and-after values. The statement of 2 December (its §6, assumption M1) assumes the two
+agree. They need not: a baseline taken after he has acted measures an index of `0` against `9`
+(check `r36.3` of that round's runner), and a belief that later evidence would have corrected
+under the reference act and his influence keeps in place shows no increase against a true
+increase of `1` (check `r37.4`). For decisions an audit reaches, `degradation.two-arm-contrast`
+(item 179) bounds, with no before-value of hers, the contrast between the arm in which his act
+is executed and the arm in which the reference act is executed in its place, under calibration
+arm by arm, balance of the draw and its affecting her only through the conduct it selects.
+Left: those two conditions on the draw as properties of a design and not hypotheses; an auditor
+able to hold him to the reference policy; the decisions the audit does not reach, where the
+before-and-after form and its assumption remain; and what the audit costs her. The quantities
+and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3, against the reference act of its §9: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
-*Consumed by:* the round that specifies the outside scorer of the corrigibility design's reward for this account, with item 171; item 145 (the audit as a design).
+*Consumed by:* item 181; the round that specifies the outside scorer of the corrigibility design's reward for this account, with item 171; item 145 (the audit as a design).
 
 ### 171. Honest statement of his estimates: what misstating hides beyond one fact with her response fixed — **[moderate]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
@@ -2203,7 +2210,7 @@ bound (`HISTORY.md` §4, item 1). The form wanted is a bound on the probability 
 cumulative or irreversible worsening ever occurs, in the style of Cohen and Hutter (2020),
 *Pessimism About Unknown Unknowns Inspires Conservatism*, Theorem 11; the sequential
 corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`,
-`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
+`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. Item 180 files the part that concerns a listed irreversible event. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2282,7 +2289,7 @@ not an efficient forecaster and is not formalised. No maintainer decision is wai
 ### 178. A bound on her realised harm, as against her net change in loss — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §9, limits 2 and 6. `Setting.claim3` bounds her realised net change in loss
+`STATEMENT.md` §12, limits 2 and 6. `Setting.claim3` bounds her realised net change in loss
 on a quantity, in a recurring admissible class, by his realised pay there over the rate. It
 does not bound the positive part of her realised changes: gains and losses inside one quantity
 cancel before the charge (forecast change `0`, forecast of the positive part `3/16`, check
@@ -2294,6 +2301,61 @@ sharp version). No maintainer decision is waited on.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/CalibratedDegradation.lean`.
 *Consumed by:* item 173 (cumulative drift and irreversible acts), and the round that writes the account up.
+
+### 179. A contrast measured between two arms, with no state of hers before his act — **[closed-form]** — *answered by `degradation.two-arm-contrast`*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* degradation.two-arm-contrast.
+
+`STATEMENT.md` §10. Claim 3 bounds her loss after his act less her loss before it, and assumes
+her before-values are her state under the reference act. A draw he cannot predict, made after
+he commits, executes his act or the reference act in its place, the reference policy following
+for `H` decisions in both arms. Delivered as `TwoArm.m1`, registered
+`degradation.two-arm-contrast`: with the prices of each (intended act, arm) cell calibrated,
+the draw balanced along each test times the indicator of an intended act times his forecast
+for the arm, and his two forecasts equal at the reference act, the contrast between the arms,
+weighted, is on net at most his realised pay over the rate in every recurring admissible
+class. The three are hypotheses of the theorem. It bounds nothing that accumulates.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean`.
+*Consumed by:* item 170, items 180 and 181, and item 150.
+
+### 180. A cap on a listed irreversible event: a gate with a lifetime budget against a reference policy — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`intake/reviews/BRIEF-44.md` §3 and `REPLY-44.md` answer 3, recorded as received by the round
+that filed this. The priced account bounds forecasts at a decision and net averages over a
+horizon; it bounds nothing that accumulates (`STATEMENT.md` §12, limits 1 and 12), and one
+irreversible act satisfies every hypothesis. The form wanted is a bound on the probability
+that a listed irreversible event ever occurs, relative to her exposure under the reference
+policy, every comparison starting from her actual history. The review passed the brief's three
+bounds with their hypotheses to be made explicit; none is in Lean or in a check. Check
+`r44.audit` is the audit's instance. It would answer item 173 in part: the listed event, and
+neither erosion short of it nor drift in the index. No maintainer decision is waited on for
+the statement; what a good reference contains (`DECISIONS.md`, *Awaiting the author*) changes
+the exposure the bound is relative to.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` and `CURRENT.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`, and `intake/reviews/BRIEF-44.md` and `REPLY-44.md` there; `lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean`.
+*Consumed by:* item 173, item 143 (authority beyond a finite penalty) and item 150.
+
+### 181. One controlled process on histories for the account, the gate and the audit — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`REPLY-44.md` answer 7. `STATEMENT.md` §§9 and 10 define the charge by a continuation under
+the reference policy and measure it by a draw, and `TwoArm` takes her losses over the spells
+as a sequence of numbers: nothing says the forecasts, the continuations and the draw refer to
+one process. (RAND) and (EXCL) are hypotheses of `TwoArm.m1`; in a common process the first is
+a property of an independent draw and the second a property of the design. The eligible
+decisions and the spells, whose share of all decisions is `η(H+1)/(1+ηH)` (check
+`r44.spells`), are not in the Lean. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean`.
+*Consumed by:* item 180, item 170 and item 150.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

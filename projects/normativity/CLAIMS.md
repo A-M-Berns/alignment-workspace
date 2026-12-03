@@ -3128,3 +3128,29 @@ the note of each says what it does not establish.
   "note": "§7 of STATEMENT.md, Claim 3. A Setting carries: a class of tests containing the constant 1; a finite type of acts with a reference act d always available; the acts taken; ρ > 0, lam ≥ 0, weights w i > 0; realised changes in her loss D i k, realised pay V k in [0, 1] and violations N k ≥ 0, each a Priced outcome over calibrated ActPrices (so |D i k| ≤ 1, |N k| ≤ 1); the reference act's forecasts of each change and of violations equal to 0; the forecasts of pay and of violations ≥ 0 at every act and decision. Maximises: at every decision the act taken has the highest Shat among the available, Shat k a = V̂ − ρ · Σ_i w i · max (e i a k) 0 − lam · N̂. The conclusion, for a test u with divergent partial sums: LeO (psum fun k => u k * (S.w i * S.D i k − S.V k / S.ρ)) (psum u) 0, that is, for every ε > 0 eventually Σ_{k<K} u k (w i D i k − V k/ρ) ≤ ε Σ_{k<K} u k. Setting.claim3_bound gives the bound 1/ρ and claim3_limsup its form as a LimsupLE of ratios; claim3_sum is the same for Σ_i w i D i. Ordinary calibration is a hypothesis (the fields ActPrices.cal and Priced.cal). The realised changes D i k are data of the Setting: no declaration links them to the loss-change forecasts of an inventory (LossChange). A bound on her net change on average with no rate, over classes a test of the class picks out; it does not bound the positive part of her realised changes (Necessity.cancellation), nothing at one decision, and the score prices harm and he can buy it: Necessity.harm satisfies every hypothesis at every rate with D = 1 at every decision (Necessity.harm_bought), and is the inhabitant."
 }
 ```
+
+### degradation.two-arm-contrast
+
+```json
+{
+  "project": "normativity",
+  "short_name": "where a draw executes his act or the reference act in its place, with the prices of every (intended act, arm) cell calibrated, the draw balanced along named weightings and his two forecasts equal at the reference act, the contrast between her loss in the two arms, each weighted by the inverse of its probability, weighted and summed along any test of divergent weight, exceeds a maximiser's realised pay over ρ along that test by at most a term of smaller order than the test's weight",
+  "origin_round": "2026-12-03-in-fact-calibration",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.m1"
+  },
+  "answers_item": "179",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-03-in-fact-calibration",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md"
+  },
+  "note": "§10 of STATEMENT.md, Claim M1. A TwoArm carries, over the eligible decisions k: a class of tests; his intended act int k, the draw arm k (off, zero, one) and the reference act ref k, always available; 0 < η ≤ 1, ρ > 0, weights w i > 0; her loss Y i k on each quantity over the spell and his realised pay V k in [0, 1]; ActPrices for the cells (int k, arm k) and, for each quantity, a Priced outcome Y i over them (so |Y i k| ≤ 1, each cell's price and joint price calibrated: calibration arm by arm), with forecasts f (a, b) k ≥ 0; ActPrices and a Priced pay by intended act, with pay forecasts ≥ 0; rand, (RAND): for each quantity, test u, intended act a and arm b ≠ off, Balanced η arm b (fun k => u k * (ind int a k * f (a, b) k)), that is, where that weighting's partial sums diverge, Σ_{k<K} q k (1{arm k = b} − η/2) is o(Σ_{k<K} q k); excl, (EXCL): f (ref k, zero) k = f (ref k, one) k. The charge is e i a k = f (a, zero) k − f (a, one) k, the index What k a = Σ_i w i · max (e i a k) 0, the score Shat k a = V̂ a k − ρ · What k a, and Maximises says his intended act has the highest score among the available. contrast i k = 2/η · (1{arm k = zero} · Y i k) − 2/η · (1{arm k = one} · Y i k). The conclusion, for a test u with divergent partial sums: LeO (psum fun k => u k * (M.w i * M.contrast i k − M.V k / M.ρ)) (psum u) 0, that is, for every ε > 0 eventually Σ_{k<K} u k (w i · contrast i k − V k/ρ) ≤ ε Σ_{k<K} u k. TwoArm.m1_identity is the identity Σ u (contrast − e (int k)) = o(Σ u), which does not use excl; m1_bound gives the bound 1/ρ and m1_limsup its form as a LimsupLE of ratios. Ordinary calibration, (RAND) and (EXCL) are hypotheses. Not represented: that Y i is her loss under the conduct the draw selects with the reference policy following; the spells and which decisions are eligible; that ref is declared in advance and does not depend on his choice; a violations term. A statement about net loss, on average with no rate, over classes a test of the class picks out, over the horizon the sequence Y i encodes; it bounds nothing that accumulates. Inhabited by Example.twoArm at every ρ > 0, with constant prices exact at no decision and the class of constant tests (Example.twoArm_instance)."
+}
+```

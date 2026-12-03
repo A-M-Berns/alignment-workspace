@@ -4,9 +4,9 @@ A checkpoint. The line aims at a formalism with defensible modelling choices tha
 intuitively correct things about manipulation, following Noggle, and proves safety theorems
 for the corrigibility design. It is not at that bar. **The line's working account of
 non-manipulation is `../2026-12-03-in-fact-calibration/STATEMENT.md`**: he makes none of her estimates, nor her choice, worse
-than it would have been without him (`DECISIONS.md`,
-`2026-12-02--non-manipulation-as-not-degrading-her-estimates` and
-`2026-12-03--in-fact-as-no-identifiable-error`); where the line stands is that
+than under the reference act a declared policy names (`DECISIONS.md`,
+`2026-12-02--non-manipulation-as-not-degrading-her-estimates`,
+`2026-12-03--in-fact-as-no-identifiable-error` and `2026-12-03--any-reference-policy`); where the line stands is that
 round's `CURRENT.md`. This page is the record of the statement of legitimacy against plain
 telling, `account/PLAIN_TELLING_STATEMENT.md`: his conduct leaves her with no mistake, by his
 lights, that plainly telling her would not have left. Its standing: replaced as the account of

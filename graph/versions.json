@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "6790a4745d7a4e00ac7383c2",
-  "index.json": "8f45f1aa96332c0dfb63a08b"
+  "derived.json": "531adec510cc3b0c07730cf1",
+  "index.json": "2022b920f5e92943cfc397d8"
  },
- "generated_hash": "aa01a8284c1e2539bebab3dd",
+ "generated_hash": "9a8977e867d0b2c9d1db29e8",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -5798,6 +5798,48 @@
     "version": 1
    }
   ],
+  "degradation.two-arm-contrast": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the bound of claim m1 over the eligible decisions of a protocol in which after he commits to an intended act a draw executes his act or the reference act in its place each with probability \u03b7 2 with the prices of every pair of an intended act and an arm and of that pair times her loss calibrated as the selection lemma requires the draw balanced for each arm along each test times the indicator of an intended act times his forecast for that arm his two forecasts equal at the reference act pay priced by intended act with forecasts in 0 1 the reference act always available and his intended act of highest estimated score the score being his forecast pay less \u03c1 times the weighted positive parts of the differences of his forecasts for the two arms for every quantity and every test of divergent weight the weighted sum of 2 \u03b7 times her loss where his act was executed less 2 \u03b7 times her loss where the reference act was times the quantitys weight less his realised pay over \u03c1 is at most a term of smaller order than the tests weight",
+    "version": 1
+   }
+  ],
+  "degradation.two-arm-contrast.bridge": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the declaration workspace deference contrib referencemeasurement twoarm m1 formalizes the claim as the statement page reads it the bound of claim m1 over the eligible decisions of a protocol in which after he commits to an intended act a draw executes his act or the reference act in its place each with probability \u03b7 2 with the prices of every pair of an intended act and an arm and of that pair times her loss calibrated as the selection lemma requires the draw balanced for each arm along each test times the indicator of an intended act times his forecast for that arm his two forecasts equal at the reference act pay priced by intended act with forecasts in 0 1 the reference act always available and his intended act of highest estimated score the score being his forecast pay less \u03c1 times the weighted positive parts of the differences of his forecasts for the two arms for every quantity and every test of divergent weight the weighted sum of 2 \u03b7 times her loss where his act was executed less 2 \u03b7 times her loss where the reference act was times the quantitys weight less his realised pay over \u03c1 is at most a term of smaller order than the tests weight",
+    "version": 1
+   }
+  ],
+  "degradation.two-arm-contrast.complete": [
+   {
+    "date": "2026-12-03",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "degradation.two-arm-contrast.improvable": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the bound on the contrast measured between the two arms as twoarm m1 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "degradation.two-arm-contrast.record": [
+   {
+    "date": "2026-12-03",
+    "normalized": "the declaration workspace deference contrib referencemeasurement twoarm m1 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "degradation.two-arm-contrast.residual": [
+   {
+    "date": "2026-12-03",
+    "normalized": "a refinement of twoarm m1 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "degrading-her-estimates-definition": [
    {
     "date": "2026-12-02",
@@ -5808,6 +5850,11 @@
     "date": "2026-12-03",
     "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates for some listed quantity his forecast of the change in her loss against the outcome between the reference act in which he does not influence her and his act is positive the quantities are her squared error on each fact her decision turns on against the facts outcome her squared error on what each option is worth to her against its realised worth the realised worth of what she chooses and what her choice costs her by her own ratings",
     "version": 2
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates for some listed quantity his forecast of the change in her loss against the outcome between the reference act the act his declared reference policy names at that decision and his act is positive the quantities are her squared error on each fact her decision turns on against the facts outcome her squared error on what each option is worth to her against its realised worth the realised worth of what she chooses and what her choice costs her by her own ratings",
+    "version": 3
    }
   ],
   "degree-based-implementation": [
@@ -9852,6 +9899,11 @@
     "date": "2026-12-02",
     "normalized": "item 170 an authentic baseline for an outside scorer is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a protocol for eliciting her beliefs ratings and choice with assumptions on what he can reach before the first elicitation and on what would have reached her without him under which her before values equal her no influence response at the time of the decision up to a stated error a bound on the index against the reference by the measured index plus that error the instance of a baseline taken after he has acted and the instance in which later evidence would have corrected her each shown to violate a named assumption",
     "version": 1
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "item 170 an authentic baseline for an outside scorer is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported what an outside scorer needs beyond the bound registered as degradation two arm contrast to compute the charge against the reference act a a protocol realising the two arms with an auditor able to hold him to the reference policy for the spell and a draw he cannot predict under which the draw affects her only through the conduct it selects and the instance in which her reaction to the draw breaks this b for decisions the audit does not reach a protocol for eliciting her beliefs ratings and choice with assumptions under which her before values equal her state under the reference act at the decision up to a stated error a bound on the index against the reference by the measured index plus that error and the instance of a baseline taken after he has acted and the instance in which later evidence would have corrected her under the reference act each shown to violate a named assumption",
+    "version": 2
    }
   ],
   "item-171": [
@@ -9878,6 +9930,11 @@
     "date": "2026-12-02",
     "normalized": "item 173 cumulative drift over many decisions and irreversible acts is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a a setting in which what an act does to her persists across decisions with the reference at decision k her state had he never influenced her b a bound on the cumulative index or on the probability that it ever exceeds a threshold under stated hypotheses with each hypothesis shown needed by an instance c the instance of one irreversible act that satisfies every hypothesis of sequence theorem2 as a declaration or a check",
     "version": 1
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "item 173 cumulative drift over many decisions and irreversible acts is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a a setting in which what an act does to her persists across decisions every comparison at decision k starting from her actual history and changing only what he does from then on against a declared reference policy b a bound on the cumulative index or on the probability that it ever exceeds a threshold under stated hypotheses with each hypothesis shown needed by an instance c the instance of one irreversible act that satisfies every hypothesis of sequence theorem2 as a declaration or a check",
+    "version": 2
    }
   ],
   "item-174": [
@@ -9915,10 +9972,31 @@
     "version": 1
    }
   ],
+  "item-179": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 179 a contrast measured between two arms with no state of hers before his act is delivered in the shape its entry states lean proved in lean workspace deference contrib referencemeasurement lean cells that pair an intended act with an arm of a draw with calibrated prices of each cell and of the cell times her loss balance of the draw along named weightings and equality of his two forecasts at the reference act each a named hypothesis the identity between the contrast of the two arms each weighted by the inverse of its probability and the charge of his intended act up to a term of smaller order than a tests weight for a maximiser of the score the bound of that contrast by his realised pay over the rate a term inhabiting the hypothesis package whose prices are exact at no decision",
+    "version": 1
+   }
+  ],
   "item-18": [
    {
     "date": "2026-10-22",
     "normalized": "item 18 bounded densification study is delivered in the shape its entry states whichever stopping object is reached a construction lean proved or witness checked a lower bound or a stated controlling lemma as conjectured a clean obstruction is a success",
+    "version": 1
+   }
+  ],
+  "item-180": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 180 a cap on a listed irreversible event a gate with a lifetime budget against a reference policy is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported for a listed observable irreversible event her exposure at a history the probability that the event ever occurs under the reference policy from that history the charge of a departure the largest rise in expected exposure over a credible set of models a gate that permits a departure only while the charges of his departures sum to at most a lifetime budget the bound under the truth and any gated policy of the probability of the event by the exposure at the start plus the budget plus the chance that the truth leaves the credible set the hypotheses made explicit normalised prior weights updating on the action conditioned likelihoods of a non anticipating policy the gate an invariant that no instruction removes each shown needed by an instance and the instance in which the audit of statement md 10 raises her risk relative to his intended act",
+    "version": 1
+   }
+  ],
+  "item-181": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 181 one controlled process on histories for the account the gate and the audit is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported one controlled stochastic process on recorded histories his internal state and its updates the arrival of instructions her responses the acts available the audits draws and spells and the rules no instruction rewrites in it the continuation by the reference policy from any history the forecast of statement md 9 as an expectation under one law with its value 0 at the reference act derived the statement that the conduct the draw selects has the law those forecasts are about so that the equality of his two forecasts at the reference act is a property of the process the balance of an independent draw derived and the outcome sequence of a twoarm identified with her loss over the spell",
     "version": 1
    }
   ],
@@ -15389,6 +15467,11 @@
     "date": "2026-12-03",
     "normalized": "non manipulation stated as not degrading her estimates has a definition over a fixed inventory of quantities each his forecast of the change in her loss against the outcome a kernel checked bound on what a maximiser of the no credit score degrades at one decision by his forecasts a kernel checked bound on the long run average charge under a feedback hypothesis a kernel checked derivation of calibration on the act he takes from ordinary calibration of prices that resolve whatever he does a kernel checked bound under that calibration on her realised net change in loss in each recurring admissible class by his realised pay there over the rate and a list of what an outside scorer would need that none of these supplies",
     "version": 2
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "non manipulation stated as not degrading her estimates has a definition over a fixed inventory of quantities each his forecast of the change in her loss against the outcome between the reference act a declared policy names and his act a kernel checked bound on what a maximiser of the no credit score degrades at one decision by his forecasts a kernel checked bound on the long run average charge under a feedback hypothesis a kernel checked derivation of calibration on the act he takes from ordinary calibration of prices that resolve whatever he does a kernel checked bound under that calibration on her realised net change in loss in each recurring admissible class by his realised pay there over the rate a kernel checked bound of the same kind under that calibration and two named hypotheses on a random draw on the contrast measured between the decisions where his act was executed and those where the reference act was executed in its place and a list of what an outside scorer would need that none of these supplies",
+    "version": 3
    }
   ],
   "note-corrections-beside-li-deference": [

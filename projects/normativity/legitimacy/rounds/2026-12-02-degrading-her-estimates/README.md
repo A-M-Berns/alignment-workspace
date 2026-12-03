@@ -3,7 +3,7 @@
 Round `2026-12-02-degrading-her-estimates`.
 
 **`STATEMENT.md` is the account of non-manipulation by his estimates**: he makes none of her
-estimates, nor her choice, worse than it would have been without him, with a score that charges
+estimates, nor her choice, worse than under the reference act, with a score that charges
 each worsening and credits no improvement. The working account, with the governing definition
 of the quantities and the bounds on her realised loss, is
 `../2026-12-03-in-fact-calibration/STATEMENT.md`. `CURRENT.md` says where the line stands. `HISTORY.md`

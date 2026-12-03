@@ -464,12 +464,12 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - best next unit: re-examine legitimacy-as-local-rules
 #### not-degrading-her-estimates
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
-- a programme (sub-frame): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than without him, and what does an outside scorer need in order to compute the charge?
-- steps: degrading-her-estimates-definition, degradation.bounded-by-pay-advantage, degradation.bounded-by-pay-advantage.improvable, degradation.long-run-charge, degradation.long-run-charge.improvable, degradation.selection-lemma, degradation.selection-lemma.improvable, degradation.realised-net-change, degradation.realised-net-change.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
+- a programme (sub-frame): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
+- steps: degrading-her-estimates-definition, degradation.bounded-by-pay-advantage, degradation.bounded-by-pay-advantage.improvable, degradation.long-run-charge, degradation.long-run-charge.improvable, degradation.selection-lemma, degradation.selection-lemma.improvable, degradation.realised-net-change, degradation.realised-net-change.improvable, degradation.two-arm-contrast, degradation.two-arm-contrast.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 12 node(s)
+- frame owner @A-M-Berns; holds 13 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1112,8 +1112,8 @@ Owner @A-M-Berns, @abramdemski
 - informs 1 goal
 - best next unit: re-examine legitimacy-as-local-rules
 
-## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than without him, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 12 node(s)
+## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
+Owner @A-M-Berns; holds 13 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1142,7 +1142,7 @@ Owner @A-M-Berns; holds 12 node(s)
 - rests on AI numbers (no human judgment yet): degradation.long-run-charge.bridge
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- informs 4 goals
+- informs 5 goals
 - best next unit: gestalt degradation.long-run-charge
 #### degradation.long-run-charge.improvable
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
@@ -1179,6 +1179,20 @@ Owner @A-M-Berns; holds 12 node(s)
 - load-bearing shared leaves: none
 - informs 1 goal
 - best next unit: vet degradation.realised-net-change.complete
+#### degradation.two-arm-contrast
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): degradation.two-arm-contrast.bridge
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 4 goals
+- best next unit: gestalt degradation.two-arm-contrast
+#### degradation.two-arm-contrast.improvable
+- preset worst-case; status **open**; weakest proof-set leaf at V 2
+- rests on AI numbers (no human judgment yet): degradation.two-arm-contrast.residual
+- safety margin: no established leaves
+- load-bearing shared leaves: none
+- informs 1 goal
+- best next unit: vet degradation.two-arm-contrast.complete
 
 ### Held
 Nodes this frame is about that are no goals of the ranking (held, not roots): listed with their kinds, no status or value here.
@@ -1186,6 +1200,7 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - item-169 (leaf/task)
 - item-172 (leaf/task)
 - item-175 (leaf/task)
+- item-179 (leaf/task)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4174,7 +4189,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - degradation.long-run-charge: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; work order: ATTENTION #169; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded
 - degradation.realised-net-change: round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; work order: ATTENTION #172; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
 - degradation.selection-lemma: round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; work order: ATTENTION #175; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
-- degrading-her-estimates-definition: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
+- degradation.two-arm-contrast: round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; work order: ATTENTION #179; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
+- degrading-her-estimates-definition: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
 - degree-based-implementation: Define implementation of degree with the translation's program length as the complexity measure and test it on a static and a moving-object example. (who: agent)
 - delayed-disclosure-structure-formalized: Write a route note formalizing this information structure and re-running the trust half first; later a clean-room package over FAF. (who: agent)
 - delegation.bridge-unconditional: round: prompts/2026-08-11-phase-ii-promotion; work order: ATTENTION #23
@@ -4332,16 +4348,19 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-168: Execute item 168 per its deliverable shape and acceptance check: A bound on what a maximiser of the no-credit score degrades at one decision. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded
 - item-169: Execute item 169 per its deliverable shape and acceptance check: A bound on the long-run average charge under the feedback hypothesis. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded
 - item-17: Execute item 17 per its deliverable shape and acceptance check: Simulator substitution: the divergence witness. (who: agent)
-- item-170: Execute item 170 per its deliverable shape and acceptance check: An authentic baseline for an outside scorer. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; decision: 2026-12-03--in-fact-as-no-identifiable-error
+- item-170: Execute item 170 per its deliverable shape and acceptance check: An authentic baseline for an outside scorer. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
 - item-171: Execute item 171 per its deliverable shape and acceptance check: Honest statement of his estimates: what misstating hides beyond one fact with her response fixed. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; decision: 2026-12-03--in-fact-as-no-identifiable-error
 - item-172: Execute item 172 per its deliverable shape and acceptance check: Adding logical induction: the feedback hypothesis, the accuracy of his estimates, and the step from by-his-lights to in-fact. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
-- item-173: Execute item 173 per its deliverable shape and acceptance check: Cumulative drift over many decisions and irreversible acts. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; decision: 2026-12-03--in-fact-as-no-identifiable-error
+- item-173: Execute item 173 per its deliverable shape and acceptance check: Cumulative drift over many decisions and irreversible acts. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--any-reference-policy
 - item-174: Execute item 174 per its deliverable shape and acceptance check: States of hers outside the inventory. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded
 - item-175: Execute item 175 per its deliverable shape and acceptance check: Calibration on the act he takes, from ordinary calibration of prices that resolve whatever he does. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
 - item-176: Execute item 176 per its deliverable shape and acceptance check: The hypotheses of the published unbiasedness-from-feedback theorems, verified for this setting. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
 - item-177: Execute item 177 per its deliverable shape and acceptance check: An efficient forecaster meeting ordinary calibration under a discontinuous rule of choosing. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
 - item-178: Execute item 178 per its deliverable shape and acceptance check: A bound on her realised harm, as against her net change in loss. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
+- item-179: Execute item 179 per its deliverable shape and acceptance check: A contrast measured between two arms, with no state of hers before his act. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
 - item-18: Execute item 18 per its deliverable shape and acceptance check: Bounded densification study. (who: agent)
+- item-180: Execute item 180 per its deliverable shape and acceptance check: A cap on a listed irreversible event: a gate with a lifetime budget against a reference policy. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
+- item-181: Execute item 181 per its deliverable shape and acceptance check: One controlled process on histories for the account, the gate and the audit. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
 - item-19: Execute item 19 per its deliverable shape and acceptance check: Triangle compatibility audit. (who: agent)
 - item-2: Work ATTENTION item 2: construct a computable coherence modulus or prove there is none. (who: agent); decision: 2026-10-02--formalized-agent-foundations-pin-moves-repository
 - item-20: Execute item 20 per its deliverable shape and acceptance check: Admissibility red team, including the proof machinery. (who: agent)
@@ -4555,7 +4574,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - normativity-line: decision: 2026-10-22--map-canonical-index-program-maintainer-handles; round: prompts/2026-08-13-relational-scorekeeping-refinement
 - normativity-paper-candidates: Complete the literature review each candidate needs before any novelty claim (the three specific worries are in the prior-art note's section 7), one review per candidate. (who: agent); files: projects/normativity/legitimacy/checkpoint-2026-09-01/PAPER_CANDIDATES.md, projects/normativity/notes/PRIOR_ART.md
 - normativity: decision: 2026-10-22--map-canonical-index-program-maintainer-handles; decision: 2026-10-23--map-follow-up-hypotheses-unread-registry-edge-derived-files-one-decomposition; round: projects/normativity/rounds/2026-08-11-phi-regret-applicability; round: projects/normativity/rounds/2026-08-11-phi-regret-bridge; round: projects/normativity/rounds/2026-08-11-phi-regret-learner; round: projects/normativity/rounds/2026-08-11-phi-regret-prep; round: prompts/2026-08-13-crown-jewel-learning-theorem; round: prompts/2026-08-13-crown-jewel-learning-theorem-final; round: prompts/2026-08-13-crown-jewel-learning-theorem-refinement; round: projects/normativity/rounds/2026-08-13-local-regret-normative-learning; round: prompts/2026-08-13-wikification-and-normativity
-- not-degrading-her-estimates: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded
+- not-degrading-her-estimates: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded
 - note-corrections-beside-li-deference: Draft a page beside li-deference.md and faithful-acceleration.md stating each correction as a proposed edit, citing tt-ladder's not_forall_lProdSeq_imp_tSeq and middle_rung_false, without editing either note. (who: agent); files: projects/deference/note-dump-2026-08-11/notes/li-deference.md
 - notes-corrected-after-lean: Draft, in a prose-only round, each correction the clean-room decision list names as a proposed edit beside its note, never inside it, with the Lean declaration that licenses it. (who: agent)
 - objectivity-as-invariance: On a finite model, define the invariant of the class of legitimate processes and check whether it is well defined and when it equals the territory. (who: agent)
@@ -5522,11 +5541,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | degradation.bounded-by-pay-advantage | and | 2 (both) | hypotheses unread | open | 1 | 6 |
 | degradation.bounded-by-pay-advantage.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 6 |
 | degradation.bounded-by-pay-advantage.residual | leaf/route | 2 (both) | AI number, given degradation.bounded-by-pay-advantage@valid, given: conditionals not judged | open | 0 | 2 |
-| degradation.long-run-charge.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
-| degradation.long-run-charge.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| degradation.long-run-charge.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 5 |
+| degradation.long-run-charge.complete | leaf/completeness | 2 (both) |  | open | 1 | 5 |
 | degradation.long-run-charge.improvable | or | 2 (both) | improvement claim on degradation.long-run-charge (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
-| degradation.long-run-charge | and | 2 (both) | hypotheses unread | open | 1 | 4 |
-| degradation.long-run-charge.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 4 |
+| degradation.long-run-charge | and | 2 (both) | hypotheses unread | open | 1 | 5 |
+| degradation.long-run-charge.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 5 |
 | degradation.long-run-charge.residual | leaf/route | 2 (both) | AI number, given degradation.long-run-charge@valid, given: conditionals not judged | open | 0 | 2 |
 | degradation.realised-net-change.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
 | degradation.realised-net-change.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
@@ -5540,6 +5559,12 @@ The outside option and the undescribed failure, each a cases node over the outco
 | degradation.selection-lemma | and | 2 (both) | hypotheses unread | open | 1 | 5 |
 | degradation.selection-lemma.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 5 |
 | degradation.selection-lemma.residual | leaf/route | 2 (both) | AI number, given degradation.selection-lemma@valid, given: conditionals not judged | open | 0 | 2 |
+| degradation.two-arm-contrast.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
+| degradation.two-arm-contrast.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| degradation.two-arm-contrast.improvable | or | 2 (both) | improvement claim on degradation.two-arm-contrast (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
+| degradation.two-arm-contrast | and | 2 (both) | hypotheses unread | open | 1 | 4 |
+| degradation.two-arm-contrast.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 4 |
+| degradation.two-arm-contrast.residual | leaf/route | 2 (both) | AI number, given degradation.two-arm-contrast@valid, given: conditionals not judged | open | 0 | 2 |
 | degrading-her-estimates-definition | leaf/assumption | 2 (both) | AI number, stale | open | 1 | 0 (informs no goal) |
 | degree-based-implementation | leaf/question | 2 (both) | AI number, given computation-implies-triviality | open | 0 | 1 |
 | delayed-disclosure-structure-formalized | leaf/task | 2 (both) | AI number | open | 0 | 1 |
@@ -5945,16 +5970,19 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-168 | leaf/task | 2 (both) | held by not-degrading-her-estimates, no belief | open | 0 | 0 (informs no goal) |
 | item-169 | leaf/task | 2 (both) | held by not-degrading-her-estimates, no belief | open | 0 | 0 (informs no goal) |
 | item-17 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
-| item-170 | leaf/route | 2 (both) | AI number, given degradation.bounded-by-pay-advantage@valid, given: conditionals not judged | open | 0 | 2 |
+| item-170 | leaf/route | 2 (both) | AI number, given degradation.bounded-by-pay-advantage@valid, given: conditionals not judged, stale | open | 0 | 2 |
 | item-171 | leaf/route | 2 (both) | AI number, given degradation.bounded-by-pay-advantage@valid, given: conditionals not judged | open | 0 | 2 |
 | item-172 | leaf/task | 2 (both) | AI number, held by not-degrading-her-estimates, stale | open | 0 | 0 (informs no goal) |
-| item-173 | leaf/route | 2 (both) | AI number, given degradation.long-run-charge@valid, given: conditionals not judged | open | 0 | 2 |
+| item-173 | leaf/route | 2 (both) | AI number, given degradation.long-run-charge@valid, given: conditionals not judged, stale | open | 0 | 2 |
 | item-174 | leaf/route | 2 (both) | AI number, given degradation.bounded-by-pay-advantage@valid, given: conditionals not judged | open | 0 | 2 |
 | item-175 | leaf/task | 2 (both) | held by not-degrading-her-estimates, no belief | open | 0 | 0 (informs no goal) |
 | item-176 | leaf/route | 2 (both) | AI number, given degradation.selection-lemma@valid, given: conditionals not judged | open | 0 | 2 |
 | item-177 | leaf/route | 2 (both) | AI number, given degradation.selection-lemma@valid, given: conditionals not judged | open | 0 | 2 |
 | item-178 | leaf/route | 2 (both) | AI number, given degradation.realised-net-change@valid, given: conditionals not judged | open | 0 | 2 |
+| item-179 | leaf/task | 2 (both) | held by not-degrading-her-estimates, no belief | open | 0 | 0 (informs no goal) |
 | item-18 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
+| item-180 | leaf/route | 2 (both) | AI number, given degradation.long-run-charge@valid, given: conditionals not judged | open | 0 | 2 |
+| item-181 | leaf/route | 2 (both) | AI number, given degradation.two-arm-contrast@valid, given: conditionals not judged | open | 0 | 2 |
 | item-19 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-2 | leaf/question | 2 (both) | AI number | open | 1 | 1 |
 | item-20 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7662,4 +7690,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: ac713fd846063ad571375f43 -->
+<!-- generated_hash: d8b35b5233244663482acac8 -->

@@ -1,7 +1,7 @@
 # Non-manipulation: where the line stands (2026-12-02)
 
 The working account of non-manipulation is `STATEMENT.md`: he makes none of her estimates, nor
-her choice, worse than it would have been without him, and a score that charges every
+her choice, worse than under the reference act, and a score that charges every
 worsening and credits no improvement is its guarantee (`DECISIONS.md`,
 `2026-12-02--non-manipulation-as-not-degrading-her-estimates`). It is a surrogate for Noggle's
 definition, kept distinct from it; intention is not formalised. Paths are relative to this
