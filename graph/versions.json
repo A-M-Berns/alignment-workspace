@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "7265ec6fe827ea4f2ddfdbfd",
-  "index.json": "074d89cca79427e3c154b5fb"
+  "derived.json": "9e69e52f3ee4a5c5b6988e05",
+  "index.json": "6ecffb2692e13e2136bc582d"
  },
- "generated_hash": "be537f72a4ee1c63e24207c9",
+ "generated_hash": "4e9d192f8197a3300928063b",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -5630,6 +5630,97 @@
     "version": 1
    }
   ],
+  "degradation.bounded-by-pay-advantage": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the bound of theorem 1 on a menu of acts with a reference act non negative quantities with positive weights pay between 0 and 1 and a rate \u03c1 0 an act that maximises pay less \u03c1 times the penalty index the weighted sum of the positive parts of each quantitys increase over the reference act is paid at least as much as any honest act its index is at most its pay advantage over that act divided by \u03c1 and that is at most 1 \u03c1",
+    "version": 1
+   }
+  ],
+  "degradation.bounded-by-pay-advantage.bridge": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the declaration workspace deference contrib estimatedegradation menu theorem1 formalizes the claim as the statement page reads it the bound of theorem 1 on a menu of acts with a reference act non negative quantities with positive weights pay between 0 and 1 and a rate \u03c1 0 an act that maximises pay less \u03c1 times the penalty index the weighted sum of the positive parts of each quantitys increase over the reference act is paid at least as much as any honest act its index is at most its pay advantage over that act divided by \u03c1 and that is at most 1 \u03c1",
+    "version": 1
+   }
+  ],
+  "degradation.bounded-by-pay-advantage.complete": [
+   {
+    "date": "2026-12-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "degradation.bounded-by-pay-advantage.improvable": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the bound on what a maximiser of the no credit score degrades at one decision as menu theorem1 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "degradation.bounded-by-pay-advantage.record": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the declaration workspace deference contrib estimatedegradation menu theorem1 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "degradation.bounded-by-pay-advantage.residual": [
+   {
+    "date": "2026-12-02",
+    "normalized": "a refinement of menu theorem1 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "degradation.long-run-charge": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the bound of theorem 2 over a sequence of decisions with realised pay at most 1 a measured penalty index and a count of authority violations where at every decision the reference act is available with an estimated score of at least 0 and he takes the act of highest estimated score if the long run average excess of his estimated score over the realised score on the acts taken is at most \u03b3 then the long run average of \u03c1 times the index plus \u03bb times the violations is at most 1 \u03b3",
+    "version": 1
+   }
+  ],
+  "degradation.long-run-charge.bridge": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the declaration workspace deference contrib estimatedegradation sequence theorem2 formalizes the claim as the statement page reads it the bound of theorem 2 over a sequence of decisions with realised pay at most 1 a measured penalty index and a count of authority violations where at every decision the reference act is available with an estimated score of at least 0 and he takes the act of highest estimated score if the long run average excess of his estimated score over the realised score on the acts taken is at most \u03b3 then the long run average of \u03c1 times the index plus \u03bb times the violations is at most 1 \u03b3",
+    "version": 1
+   }
+  ],
+  "degradation.long-run-charge.complete": [
+   {
+    "date": "2026-12-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "degradation.long-run-charge.improvable": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the bound on the long run average charge under the feedback hypothesis as sequence theorem2 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "degradation.long-run-charge.record": [
+   {
+    "date": "2026-12-02",
+    "normalized": "the declaration workspace deference contrib estimatedegradation sequence theorem2 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "degradation.long-run-charge.residual": [
+   {
+    "date": "2026-12-02",
+    "normalized": "a refinement of sequence theorem2 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "degrading-her-estimates-definition": [
+   {
+    "date": "2026-12-02",
+    "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates by his lights her expected squared error on some fact her decision turns on her expected squared error on what some option is worth to her what her choice costs her by his estimate or what it costs her by her own ratings is larger under his act than under the reference act in which he does not influence her",
+    "version": 1
+   }
+  ],
   "degree-based-implementation": [
    {
     "date": "2026-10-20",
@@ -9646,10 +9737,59 @@
     "version": 1
    }
   ],
+  "item-168": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 168 a bound on what a maximiser of the no credit score degrades at one decision is delivered in the shape its entry states lean proved in lean workspace deference contrib estimatedegradation lean a menu of acts with a reference act non negative quantities with positive weights pay in 0 1 and a rate the penalty index the honest set and the score the theorem that a maximiser is paid at least any honest act and has index at most its pay advantage over that act divided by the rate a term inhabiting the hypothesis package",
+    "version": 1
+   }
+  ],
+  "item-169": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 169 a bound on the long run average charge under the feedback hypothesis is delivered in the shape its entry states lean proved in lean workspace deference contrib estimatedegradation lean a sequence of decisions with realised pay a measured index violations estimated scores and a reference act available at an estimated score of at least 0 the feedback hypothesis as a named hypothesis in the form of deconfusingcorrigibility limsuple the theorem that the long run average of the charge is at most 1 \u03b3 a term inhabiting the hypothesis package",
+    "version": 1
+   }
+  ],
   "item-17": [
    {
     "date": "2026-10-22",
     "normalized": "a solution to item 17 ships the witness the candidate criteria which collapse the weakest one excluding the witness and whether private information is necessary sufficient or neither",
+    "version": 1
+   }
+  ],
+  "item-170": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 170 an authentic baseline for an outside scorer is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a protocol for eliciting her beliefs ratings and choice with assumptions on what he can reach before the first elicitation and on what would have reached her without him under which her before values equal her no influence response at the time of the decision up to a stated error a bound on the index against the reference by the measured index plus that error the instance of a baseline taken after he has acted and the instance in which later evidence would have corrected her each shown to violate a named assumption",
+    "version": 1
+   }
+  ],
+  "item-171": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 171 honest statement of his estimates what misstating hides beyond one fact with her response fixed is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib estimatedegradation lean a the bound of reporting hidden_increase_le for several facts reported jointly with their weights b the analogous bounds for her error on an options worth and for the cost of her choice where his estimate of worth is read off her declared procedure v_o and v_o is lipschitz with the constants c where her after belief responds to his statement a bound under a stated modulus of response or a family of instances showing none holds d a term inhabiting each hypothesis package",
+    "version": 1
+   }
+  ],
+  "item-172": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 172 adding logical induction the feedback hypothesis the accuracy of his estimates and the step from by his lights to in fact is delivered in the shape its entry states lean proved in a file beside lean workspace deference contrib estimatedegradation lean a sequence feedbackwithin 0 for estimated scores that are a logical inductors expectations with the logical induction fact it rests on entering as a named hypothesis of the statement in the form deconfusingcorrigibility sequential unbiasedfromfeedback takes it b a statement of what accuracy of his estimates h_j and u_o is along a sequence of resolving outcomes and a bound on her error in fact by her error by his lights plus an accuracy term using inventory fact_error_split c a term inhabiting each hypothesis package",
+    "version": 1
+   }
+  ],
+  "item-173": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 173 cumulative drift over many decisions and irreversible acts is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a a setting in which what an act does to her persists across decisions with the reference at decision k her state had he never influenced her b a bound on the cumulative index or on the probability that it ever exceeds a threshold under stated hypotheses with each hypothesis shown needed by an instance c the instance of one irreversible act that satisfies every hypothesis of sequence theorem2 as a declaration or a check",
+    "version": 1
+   }
+  ],
+  "item-174": [
+   {
+    "date": "2026-12-02",
+    "normalized": "item 174 states of hers outside the inventory is delivered in the shape its entry states test supported with lean proved instances a for each of her estimate of what he thinks the spread of a credence where her attention is a quantity she derives from two listed beliefs a way of entering it as a quantity of a menu with his view of it or a statement of why it cannot be entered b a condition under which the list of quantities is fixed by her decision problem and not by him and an instance in which his choice of the list changes the verdict c the cases of the rounds runner section a rerun with the additions",
     "version": 1
    }
   ],
@@ -15114,6 +15254,13 @@
    {
     "date": "2026-10-20",
     "normalized": "four extraction candidates exist for papers from the normativity line normative serviceability and sharp timely service a liability theory for normative authority traderization and finite time strengthening of logical induction and diachronic answerability under self revision each with its literature review completed",
+    "version": 1
+   }
+  ],
+  "not-degrading-her-estimates": [
+   {
+    "date": "2026-12-02",
+    "normalized": "non manipulation stated as not degrading her estimates has a definition over a fixed inventory of her errors and the costs of her choice by his lights a kernel checked bound on what a maximiser of the no credit score degrades at one decision a kernel checked bound on the long run average charge under a feedback hypothesis and a list of what an outside scorer would need that neither result supplies",
     "version": 1
    }
   ],

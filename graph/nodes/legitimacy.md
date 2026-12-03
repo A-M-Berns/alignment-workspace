@@ -1,7 +1,7 @@
 ---
 id: legitimacy
 kind: frame
-children: [integrity-and-record, openness-and-non-capture, authorship-and-transparency, deference-toward-bounded-agents, formalism-open-questions-0-3, legit-dynamics-learning, legitimacy-meets-syntax, want-figure-out-legitimacy, want-corrigibility-theorems-via-legitimacy, want-legitimacy-anti-meme-post, legitimacy-against-plain-telling]
+children: [integrity-and-record, openness-and-non-capture, authorship-and-transparency, deference-toward-bounded-agents, formalism-open-questions-0-3, legit-dynamics-learning, legitimacy-meets-syntax, want-figure-out-legitimacy, want-corrigibility-theorems-via-legitimacy, want-legitimacy-anti-meme-post, not-degrading-her-estimates]
 question: "What must stay true of a trajectory's record, verdicts and channels of influence, inside it and at its boundary, for a later judgment to count as the principal's own, and what does corrigibility consume from that?"
 owner: ["@A-M-Berns", "@abramdemski"]
 filed_from: wiki
@@ -14,7 +14,7 @@ roots:
   - {id: formalism-open-questions-0-3, role: plan, preset: worst-case}
   - {id: legit-dynamics-learning, role: plan, preset: worst-case}
   - {id: legitimacy-meets-syntax, role: plan, preset: worst-case}
-  - {id: legitimacy-against-plain-telling, role: plan, preset: worst-case}
+  - {id: not-degrading-her-estimates, role: plan, preset: worst-case}
   - {id: want-figure-out-legitimacy, role: want}
   - {id: want-corrigibility-theorems-via-legitimacy, role: want}
   - {id: want-legitimacy-anti-meme-post, role: want}

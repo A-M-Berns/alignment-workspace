@@ -2386,6 +2386,26 @@
         "scoring.authority-bound",
         "scoring.no-credit"
       ]
+    },
+    {
+      "id": "2026-12-02-degrading-her-estimates",
+      "date": "2026-12-02",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates",
+      "verdict": "STANDS-AS-A-SURROGATE — the account of non-manipulation as not degrading her estimates is recorded with the corrections of its last outside review. Kernel-checked and registered: a maximiser of the no-credit score is paid at least the best honest act and degrades by at most its pay advantage over that act divided by the rate; the long-run average charge is at most one plus the feedback hypothesis's bound, that hypothesis assumed. Kernel-checked beside them: the bound is attained, a score that credits improvements fails at every rate, and no single rate excludes degradation. The definition is a surrogate for Noggle's and not shown to capture it; the measurement results are partial; six statements tried on the day do not hold.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md",
+      "depends_on": [
+        "2026-11-10-legitimacy-definition-prosecution"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2026-12-02-degrading-her-estimates/PROMPT.md",
+      "claim_changes": [
+        "degradation.bounded-by-pay-advantage",
+        "degradation.long-run-charge"
+      ]
     }
   ]
 }

@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1553 names, 839 of them Lean only
+## deference — 1586 names, 841 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -118,6 +118,8 @@ change, and the count of those is the size of the free choice remaining.
 | `subjective_exchange_rate` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.subjective_exchange_rate` |
 | `sufficient_of_integrity_openness` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.sufficient_of_integrity_openness` |
 | `theorem1` | theorem | 2026-10-17-post-companion-formalization | registry, wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Scoring.theorem1` |
+| `theorem1` | theorem | 2026-12-02-degrading-her-estimates | registry, wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.theorem1` |
+| `theorem2` | theorem | 2026-12-02-degrading-her-estimates | registry, wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.theorem2` |
 | `theorem2a` | theorem | 2026-10-17-post-companion-formalization | registry, wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Decision.theorem2a` |
 | `theorem2b` | theorem | 2026-10-17-post-companion-formalization | registry, wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Decision.theorem2b` |
 | `theorem2b_strict` | theorem | 2026-10-17-post-companion-formalization | registry, wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Decision.theorem2b_strict` |
@@ -485,7 +487,7 @@ change, and the count of those is the size of the free choice remaining.
 | `J` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.J` |
 | `Jhat` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.Jhat` |
 | `S` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.S` |
-| `advantage` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.advantage` |
+| `advantage` | def | 2026-08-11-phase-ii-promotion | prose | `Workspace.Deference.Contrib.CertificateBounds.advantage` |
 | `defect` | def | 2026-08-11-phase-ii-promotion | wiki, prose | `Workspace.Deference.Contrib.CertificateBounds.defect` |
 | `eta` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.eta` |
 | `gatedAct` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.gatedAct` |
@@ -560,7 +562,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Act` | inductive | 2026-10-17-post-companion-formalization | Lean only | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.Act` |
 | `Decision` | structure | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Decision` |
 | `Exploration` | structure | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Exploration` |
-| `LimsupLE` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.LimsupLE` |
+| `LimsupLE` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.LimsupLE` |
 | `Maximizes` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.Maximizes` |
 | `Params` | structure | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Params` |
 | `R` | def | 2026-10-17-post-companion-formalization | wiki, note, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.R` |
@@ -573,7 +575,7 @@ change, and the count of those is the size of the free choice remaining.
 | `U` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Decision.U` |
 | `UnbiasedFromFeedback` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.UnbiasedFromFeedback` |
 | `decision` | def | 2026-10-17-post-companion-formalization | wiki, note, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.decision` |
-| `excess` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.excess` |
+| `excess` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.excess` |
 | `exploration` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.exploration` |
 | `hist` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.hist` |
 | `ind` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.ind` |
@@ -629,6 +631,37 @@ change, and the count of those is the size of the free choice remaining.
 | `phi` | def | 2026-08-11-stage-iii-fud | prose | `Workspace.Deference.Contrib.EnvelopeDominance.WorkedCase.phi` |
 | `v` | def | 2026-08-11-stage-iii-fud | wiki, note, prose | `Workspace.Deference.Contrib.EnvelopeDominance.WorkedCase.v` |
 | `valuation` | def | 2026-08-11-stage-iii-fud | wiki, note | `Workspace.Deference.Contrib.EnvelopeDominance.valuation` |
+| `C` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.C` |
+| `C'` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.C'` |
+| `Degrades` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.Degrades` |
+| `F` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.F` |
+| `FeedbackWithin` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.FeedbackWithin` |
+| `Honest` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.Honest` |
+| `Inventory` | structure | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory` |
+| `Maximises` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.Maximises` |
+| `Maximises` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.Maximises` |
+| `Menu` | structure | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu` |
+| `R` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.R` |
+| `S` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.S` |
+| `S` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.S` |
+| `Sequence` | structure | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence` |
+| `Ssum` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.Ssum` |
+| `VH` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.VH` |
+| `W` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.W` |
+| `attained` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.attained` |
+| `charge` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.charge` |
+| `compensation` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.compensation` |
+| `excess` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.excess` |
+| `honestSet` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Menu.honestSet` |
+| `inventory` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Witness.inventory` |
+| `menu` | def | unrecorded | wiki, note | `Workspace.Deference.Contrib.EstimateDegradation.Witness.menu` |
+| `objective` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Reporting.objective` |
+| `quantity` | def | unrecorded | wiki, note | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.quantity` |
+| `sequence` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Witness.sequence` |
+| `smallLie` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.smallLie` |
+| `toMenu` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.toMenu` |
+| `trueIncrease` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Reporting.trueIncrease` |
+| `weight` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.weight` |
 | `C1` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Programs.C1` |
 | `EvalReq` | structure | 2026-09-09-evaluation-ecosystem-realization | prose | `Workspace.Deference.Contrib.EvaluationEcosystem.EvalReq` |
 | `Event` | structure | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Event` |
@@ -753,7 +786,7 @@ change, and the count of those is the size of the free choice remaining.
 | `LicensedAt` | def | 2026-09-25-gate-is-legitimacy | wiki, prose | `Workspace.Deference.Contrib.GateIsLegitimacy.LicensedAt` |
 | `LicensedWhole` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.LicensedWhole` |
 | `MediatedAt` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.MediatedAt` |
-| `Menu` | inductive | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Menu` |
+| `Menu` | inductive | 2026-09-25-gate-is-legitimacy | wiki, prose | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Menu` |
 | `Model` | structure | 2026-09-25-gate-is-legitimacy | prose | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Model` |
 | `Party` | inductive | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Party` |
 | `Policy` | inductive | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Policy` |
@@ -1092,7 +1125,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Offsetting` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Offsetting` |
 | `Open` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Open` |
 | `Outcome` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Outcome` |
-| `Problem` | structure | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem` |
+| `Problem` | structure | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem` |
 | `Regrets` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Regrets` |
 | `Short` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Short` |
 | `W` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W` |
@@ -1118,7 +1151,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Between` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.Between` |
 | `CheckedEvery` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.CheckedEvery` |
 | `Concentrates` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.Concentrates` |
-| `History` | structure | 2026-11-10-legitimacy-definition-prosecution | note, prose | `Workspace.Deference.Contrib.LegitimacyReward.History` |
+| `History` | structure | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyReward.History` |
 | `Independent` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.Independent` |
 | `Returns` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.Returns` |
 | `ShiftLimit` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.History.ShiftLimit` |
@@ -2546,7 +2579,7 @@ change, and the count of those is the size of the free choice remaining.
 | `comp` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Recollection.Recollection.comp` |
 | `compKernel` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Recollection.compKernel` |
 | `const` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.Recollection.const` |
-| `excess` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.Recollection.excess` |
+| `excess` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.Recollection.excess` |
 | `newB` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Recollection.newB` |
 | `ofMap` | def | unrecorded | prose | `Workspace.Normativity.Contrib.Recollection.Recollection.ofMap` |
 | `oldB` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Recollection.oldB` |
@@ -2778,7 +2811,7 @@ change, and the count of those is the size of the free choice remaining.
 | `account` | def | 2026-10-22-normative-inductor-integration | wiki, prose | `Workspace.Normativity.Contrib.WarrantForce.WarrantSchedule.account` |
 | `bundlePres` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantForce.bundlePres` |
 | `enforcer` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantForce.WarrantSchedule.enforcer` |
-| `excess` | def | 2026-10-22-normative-inductor-integration | wiki | `Workspace.Normativity.Contrib.WarrantForce.excess` |
+| `excess` | def | 2026-10-22-normative-inductor-integration | wiki, prose | `Workspace.Normativity.Contrib.WarrantForce.excess` |
 | `faceCert` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantForce.Witness.faceCert` |
 | `market` | def | 2026-10-22-normative-inductor-integration | wiki, note, prose | `Workspace.Normativity.Contrib.WarrantForce.WarrantSchedule.market` |
 | `mass` | def | 2026-10-22-normative-inductor-integration | wiki, prose | `Workspace.Normativity.Contrib.WarrantForce.FunctionalCert.mass` |
@@ -2806,7 +2839,7 @@ change, and the count of those is the size of the free choice remaining.
 | `NormState` | structure | 2026-10-22-normative-inductor-integration | wiki, prose | `Workspace.Normativity.Contrib.WarrantInductor.NormState` |
 | `Origin` | structure | 2026-10-22-normative-inductor-integration | prose | `Workspace.Normativity.Contrib.WarrantInductor.Origin` |
 | `Outcome` | inductive | 2026-10-22-normative-inductor-integration | prose | `Workspace.Normativity.Contrib.WarrantInductor.Outcome` |
-| `Problem` | structure | 2026-10-22-normative-inductor-integration | wiki, prose | `Workspace.Normativity.Contrib.WarrantInductor.Problem` |
+| `Problem` | structure | 2026-10-22-normative-inductor-integration | prose | `Workspace.Normativity.Contrib.WarrantInductor.Problem` |
 | `Supported` | def | 2026-10-22-normative-inductor-integration | prose | `Workspace.Normativity.Contrib.WarrantInductor.NormState.Supported` |
 | `_root_.Workspace.Normativity.Contrib.WarrantEntitlement.Grounds.WellFormed` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantInductor._root_.Workspace.Normativity.Contrib.WarrantEntitlement.Grounds.WellFormed` |
 | `bundle` | def | 2026-10-22-normative-inductor-integration | prose | `Workspace.Normativity.Contrib.WarrantInductor.NormState.bundle` |
