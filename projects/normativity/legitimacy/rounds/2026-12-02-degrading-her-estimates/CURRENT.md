@@ -8,6 +8,16 @@ definition, kept distinct from it; intention is not formalised. Paths are relati
 directory; the Lean file is `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`, and a
 result is what its declaration states and no more.
 
+**Verdict of the round.** STANDS-AS-A-SURROGATE — the account of non-manipulation as not
+degrading her estimates is recorded with the corrections of its last outside review.
+Kernel-checked and registered: a maximiser of the no-credit score is paid at least the best
+honest act and degrades by at most its pay advantage over that act divided by the rate; the
+long-run average charge is at most one plus the feedback hypothesis's bound, that hypothesis
+assumed. Kernel-checked beside them: the bound is attained, a score that credits improvements
+fails at every rate, and no single rate excludes degradation. The definition is a surrogate
+for Noggle's and not shown to capture it; the measurement results are partial; six statements
+tried on the day do not hold.
+
 ## 1. What is established
 
 1. **The definition** (`STATEMENT.md` §§2–3). Finite facts and options; his estimates of the

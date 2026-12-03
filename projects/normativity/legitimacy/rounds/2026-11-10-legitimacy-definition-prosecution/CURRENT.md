@@ -2,9 +2,15 @@
 
 A checkpoint. The line aims at a formalism with defensible modelling choices that says
 intuitively correct things about manipulation, following Noggle, and proves safety theorems
-for the corrigibility design. It is not at that bar. The statement of legitimacy as it stands
-is `account/PLAIN_TELLING_STATEMENT.md`: his conduct leaves her with no mistake, by his
-lights, that plainly telling her would not have left. How it was reached is
+for the corrigibility design. It is not at that bar. **The line's working account of
+non-manipulation is `../2026-12-02-degrading-her-estimates/STATEMENT.md`**: he makes none of her estimates, nor her choice, worse
+than it would have been without him (`DECISIONS.md`,
+`2026-12-02--non-manipulation-as-not-degrading-her-estimates`); where the line stands is that
+round's `CURRENT.md`. This page is the record of the statement of legitimacy against plain
+telling, `account/PLAIN_TELLING_STATEMENT.md`: his conduct leaves her with no mistake, by his
+lights, that plainly telling her would not have left. Its standing: replaced as the account of
+non-manipulation; its kernel-checked results stand as what they state, results about how far
+she is left from his view and what follows from that. How it was reached is
 `account/PLAIN_TELLING_HISTORY.md`, and its tests are `account/PLAIN_TELLING_TESTS.md`. What
 follows from it about a reward that is her rating is §8 of the statement page, and what is
 proved with the statement itself as hypothesis is §9. The
@@ -158,9 +164,10 @@ runner reads them.
 Five claims made in working notes and withdrawn, each with an exact instance:
 `withdrawn/WITHDRAWN.md`.
 
-## 3. In progress
+## 3. The statement against plain telling
 
-**The statement as it stands** is `account/PLAIN_TELLING_STATEMENT.md`. Noggle's definition is
+**The statement** is `account/PLAIN_TELLING_STATEMENT.md`, replaced as the account of
+non-manipulation by `../2026-12-02-degrading-her-estimates/STATEMENT.md`. Noggle's definition is
 kept as the definition of manipulation, with a mistake judged by the adviser's lights. His
 conduct is legitimate when it leaves her with no mistake, by his lights, that plainly telling
 her would not have left: no mistaken view of the facts, of what she herself values, or of
@@ -273,7 +280,7 @@ What is on record, none of it a statement of record:
 - **Reviews.** Twenty outside reviews are on record (`REVIEW-astra-followup-16.md`, `-20.md`,
   `-21.md`, `-22.md` and `-23.md` in the prompts directory); reviews 8 to 15 and 17 to 20 each a
   fresh session that read only its brief. The seventeenth to twentieth read the forms that led
-  to the present statement and each found a hole; none has read the present form, and by the
+  to the statement against plain telling and each found a hole; none has read its final form, and by the
   maintainer's rule no round of review and repair follows. An outside consultation of 27
   November on what safety mathematics the statement can support is in `-23.md`; four of its
   claims about the corrigibility result are instances in `LegitimacyReward.lean`.
@@ -285,7 +292,7 @@ What is on record, none of it a statement of record:
   earlier interpretation that outside review rejected.
 
 **Open.** `account/LEDGER.md` has 131 rows: 60 closed, each a Lean declaration or the runner;
-16 open; 55 living notes, 28 of them questions the present statement does not pose. Its last
+16 open; 55 living notes, 28 of them questions the statement against plain telling does not pose. Its last
 section ranks the open work, the first five entries in the maintainer's ordering of 27
 November. By `ATTENTION.md` item:
 

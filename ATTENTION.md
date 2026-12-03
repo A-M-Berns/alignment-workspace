@@ -2107,6 +2107,120 @@ on. A Lean headline registers at merge.
 *Context:* `account/LINES_COMPARED.md`, `account/PLAIN_TELLING_STATEMENT.md` and `account/LEDGER.md` in the round directory; the Lean files named above under `lean/Workspace/Deference/Contrib/`.
 *Consumed by:* item 150 (the joint statement with the corrigibility theorems), and the round that writes the account up.
 
+### 168. A bound on what a maximiser of the no-credit score degrades at one decision — **[closed-form]** — *answered by `degradation.bounded-by-pay-advantage`*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* degradation.bounded-by-pay-advantage.
+
+The working account of non-manipulation (`DECISIONS.md`,
+`2026-12-02--non-manipulation-as-not-degrading-her-estimates`) has a score as its guarantee:
+pay less a rate times the weighted sum of the positive parts of the increases of the listed
+quantities over the reference act. Wanted, kernel-checked: what a maximiser of that score can
+degrade. Delivered as `Menu.theorem1`, registered `degradation.bounded-by-pay-advantage`,
+with its corollaries, the attainment of the bound, the failure of a score that credits
+improvements, and a family of menus showing no single rate excludes degradation, beside it in
+the file and not registered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* items 170 to 174.
+
+### 169. A bound on the long-run average charge under the feedback hypothesis — **[closed-form]** — *answered by `degradation.long-run-charge`*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* degradation.long-run-charge.
+
+The many-decision form of the guarantee of the working account of non-manipulation, with
+the feedback hypothesis of the corrigibility result taken as a hypothesis and not derived.
+Delivered as `Sequence.theorem2`, registered `degradation.long-run-charge`; the bound is on
+the average, is attained on an instance, and says nothing of a cumulative total.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* items 172 and 173.
+
+### 170. An authentic baseline for an outside scorer — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §6, M1. The index is defined against her no-influence values, and an outside
+scorer has her before-and-after values. M1 assumes the two agree. They need not: a baseline
+taken after he has acted measures an index of `0` against `9` (check `r36.3` of the round's
+runner), and with no channel to her before the first elicitation, a belief that later evidence
+would have corrected and his influence keeps in place shows no increase against a true increase
+of `1` (check `r37.4`). No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* the round that specifies the outside scorer of the corrigibility design's reward for this account, with item 171; item 145 (the audit as a design).
+
+### 171. Honest statement of his estimates: what misstating hides beyond one fact with her response fixed — **[moderate]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §6, M2 and Proposition 3. Proposition 3 bounds what a best misstatement of
+his view hides on one fact of weight `w`, with her after-belief and every other term the same
+across his possible statements: at most `2ρwD²/σ` (`Reporting.hidden_increase_le`). It gives
+nothing for the index over several facts, for ratings, or for the cost of her choice, and
+without the fixed response the bound fails: the hidden increase is `44/169` against `121/845`
+(check `p3.responsive`). Reading his estimate of an option's worth off her declared procedure
+is a further modelling assumption. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* the round that specifies the outside scorer of the corrigibility design's reward for this account, with item 170.
+
+### 172. Adding logical induction: the feedback hypothesis, the accuracy of his estimates, and the step from by-his-lights to in-fact — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-02--non-manipulation-as-not-degrading-her-estimates`, rule 5:
+logical induction is added after the base statement is solid. Three things in the base
+statement are assumed and are what a logical inductor is expected to supply. The feedback
+hypothesis of `Sequence.theorem2` is assumed. Every quantity is by his lights, with nothing on
+whether his estimates are accurate. And `Inventory.fact_error_split` relates her error by his
+lights to her error against the truth only where his estimate is the conditional mean of the
+fact given what her belief depends on. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* item 150 (the account composed with the sequential corrigibility theorems), and the round that writes the account up.
+
+### 173. Cumulative drift over many decisions and irreversible acts — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §7; `DECISIONS.md`,
+`2026-12-02--non-manipulation-as-not-degrading-her-estimates`, rule 5, which sets cumulative
+drift aside for now. `Sequence.theorem2` bounds a long-run average: a charge of `1/ρ` at every
+decision satisfies it (`Witness.theorem2_instance`), each decision's reference is taken afresh,
+and one irreversible act followed by nothing satisfies every hypothesis of a long-run average
+bound (`HISTORY.md` §4, item 1). The form wanted is a bound on the probability that a
+cumulative or irreversible worsening ever occurs, in the style of Cohen and Hutter (2020),
+*Pessimism About Unknown Unknowns Inspires Conservatism*, Theorem 11; the sequential
+corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`,
+`Sequential.theorem3a`) is likewise a bound on a rate. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* item 143 (authority beyond a finite penalty) and item 150.
+
+### 174. States of hers outside the inventory — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §5: mistakes in states not in the inventory are outside the bridge
+assumption. `Menu.theorem1` holds for any finite family of non-negative quantities, so an
+addition keeps the bound; what is open is which states of hers can be entered and what fixes
+the list. A message that leaves her wrong about what he thinks is counted only through a rating
+it moves (check `r34.1`); the difference of two beliefs, each no worse, goes from `0` to `1`
+uncounted (check `r34.6`); each realised belief is a single credence. No maintainer decision is
+waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates`; `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
+*Consumed by:* the round that tests the account on the literature's cases (item 144).
+
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
 `lean-deference/AUDIT.md`, the development's own statement-level audit. Its §3 is

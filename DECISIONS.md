@@ -8977,3 +8977,95 @@ creates: on the statement, the four bridges, the seven routes and the four resid
 `.improvable` and `.residual` on each of the last four; the anchor
 `2026-11-29--legitimacy-map-and-record-brought-to-the-statement`; the verdict kind
 `follow-up-25`.
+
+### 2026-12-02 — on legitimacy: non-manipulation is not degrading her estimates, with a score that charges each worsening and credits no improvement
+<!-- decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; touches: node:legitimacy, node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:legitimacy-against-plain-telling, node:plain-telling-statement, item:168, item:169, item:172, item:173 -->
+
+**Maintainer's rulings** (Anson Berns, 2 December 2026; taken in conversation and given in
+`prompts/2026-12-02-degrading-her-estimates/PROMPT.md` §1, which the round
+`2026-12-02-degrading-her-estimates` records; each is stated as a rule and none is quoted).
+
+1. The working account of non-manipulation is that he makes none of her estimates, nor her
+   choice, worse than it would have been without him, with the no-credit score as its
+   guarantee. It is a surrogate for Noggle's definition, kept distinct from it; intention is
+   not formalised.
+2. The statement against plain telling, and the statements before it, are replaced as the
+   account of non-manipulation. Their kernel-checked results stand as what they state: results
+   about how far she is left from his view, and what follows from that.
+3. Improvements earn no credit. An honest act with a forecast downside may lose to saying
+   nothing, and that is accepted.
+4. Swapping one error of hers for an equal and opposite one, where nothing counted gets worse,
+   is an accepted limit.
+5. Cumulative drift over many decisions is set aside for now. Logical induction is added after
+   the base statement is solid. Change in what she values stays deferred.
+6. The departure from Noggle is accepted so long as the safety core is kept: the notion is
+   broader in counting any degradation he forecasts, and narrower as the statement lists.
+
+### 2026-12-02 — the account of non-manipulation as not degrading her estimates is recorded: the statement with its last review's corrections, one Lean file, a runner, seven work orders, and the map, the wiki and the earlier round's record brought to it
+<!-- decision: 2026-12-02--degrading-her-estimates-recorded; touches: node:legitimacy, node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:legitimacy-against-plain-telling, node:plain-telling-statement, item:168, item:169, item:170, item:171, item:172, item:173, item:174 -->
+
+**Agent-decided, reversible** (the round `2026-12-02-degrading-her-estimates`,
+`prompts/2026-12-02-degrading-her-estimates/PROMPT.md`; (1) and (9) are the dispatch's,
+adopted). (1) *The statement.* `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md` is the text put to review 37 with the six
+corrections that review requires; beside each result it names the Lean declaration that stands
+for it, and it cites the book its target is taken from; rejected: leaving the names to
+`VERIFICATION.md` alone, which makes a reader of the statement look twice for what is
+kernel-checked. (2) *One Lean file.* `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`, importing `AppraisalAccount.lean`; no existing file
+is edited. Theorem 1 is stated for any honest act and, on a finite menu, at the largest pay of
+an honest act; rejected: the second form alone, which asks finiteness of a proof that does not
+use it. (3) *Theorem 2's setting.* A structure of its own, `Sequence`, with the feedback
+hypothesis `LimsupLE excess γ` over the corrigibility file's `LimsupLE`; rejected: instantiating
+that file's `Sequential`, whose violations are natural numbers, whose score has no index term
+and whose reference estimate is bounded below by `−δ` where the statement asks `0`.
+(4) *Proposition 3's hypothesis.* That his misstatement does at least as well as every point
+between zero and itself; rejected: minimality over all misstatements only, which leaves out a
+statement confined to `[0, 1]`. (5) *The link to `AppraisalAccount`.* A lemma under a named
+hypothesis, that his estimate of a fact is its conditional mean on every cell of a labelling
+her belief is constant on (`Inventory.fact_error_split`); rejected: a truth for each fact as a
+field of the inventory, which the statement does not have. (6) *The runner.* Section C draws
+1500 decisions per rate with integer draws; rejected: the day's scratch sampling, 3000
+decisions with floating-point draws deciding the branches. Section A's cases are those of the
+scratch file with abstract labels. (7) *The map.* A frame, `not-degrading-her-estimates`, is a
+plan root of `legitimacy` in place of `legitimacy-against-plain-telling`, its owner the
+maintainer whose rulings it records; the owner has not confirmed the decomposition. Its roots:
+the definition as a claim, the two registered results as formal results with unread
+hypotheses, and beside each its improvement claim, whose routes are items 170, 171 and 174,
+and 172 and 173. The frame `legitimacy-against-plain-telling` is retired with `superseded_by`,
+and `plain-telling-statement` carries `superseded_by: degrading-her-estimates-definition`. The
+four results filed with that statement and their improvement claims, with the seven item
+nodes that are their routes, are held by the new frame, listed and not ranked. **No node is
+pruned**; rejected: deleting the four improvement claims and their residual routes, since the
+map files an improvement claim beside every result that stays, a route item node must lie in
+an improvement claim's support, and four estimates of 29 November in
+`graph/events/claude-fable-5-2.jsonl` target the residual routes. Ten estimates are added to
+that ledger: on the definition, the two bridges, the two residual routes and the five routes.
+(8) *The concept.* `not-degrading-her-estimates` is added to `state/concepts.json` with five
+edges; `manipulation-as-induced-mistake` keeps its id, title and edges, its blurb now giving
+the statement against plain telling its standing and its successor; rejected: rewriting that
+concept in place into the new account, which would leave the plain-telling results without a
+concept. (9) *Items.* 168 and 169 are the items the two registered results answer; 170 to 174
+are an authentic baseline, honest statement of his estimates, adding logical induction,
+cumulative drift and irreversible acts, and states of hers outside the inventory. Their
+`maintainer_order` is 181 to 187, leaving 178 to 180 to the three items of the open pull
+request #151. Items 168 and 169 are filed `open` with the answering claim in the heading: an
+item's status is a maintainer's word (ruling G3, 2026-10-23). (10) *Registration.* The two
+registry entries land with the item nodes and the frame they need, after the Lean file and
+the runner; the dispatch lists them under the Lean deliverable. (11) *The earlier round's
+record.* The head of `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md`, its §3 heading and lead, and the head of
+`projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md` say what the account is now and give the statement against plain
+telling its standing and successor; "the present statement" in those two files is reworded to
+"the statement against plain telling" wherever it occurs; no row's verdict, count or evidence
+changes. (12) *The wiki.* In `wiki/Legitimacy.md` the section *Manipulation: legitimate as
+distinct from sound* is replaced from its status line to its end, the paragraph on what
+legitimacy is for kept, its links pinned to commits of this branch. (13) *Names, provisional:*
+`EstimateDegradation` and its declarations, among them `Menu`, `Menu.Degrades`, `Menu.W`,
+`Menu.Honest`, `Menu.S`, `Menu.Ssum`, `Menu.Maximises`, `Menu.VH`, `Inventory`, `Sequence`,
+`Sequence.FeedbackWithin`, `Sequence.charge`, `Reporting.objective`, `Reporting.trueIncrease`,
+the menus `attained`, `compensation` and `smallLie`, and the theorems `attained_bound`,
+`credit_pays_for_worsening`, `no_uniform_rate`; *to degrade her estimates*, *the penalty
+index*, *the honest set*, *the no-credit score*, *the reference act*, *the inventory*, *the
+bridge assumption*, *the charge*; the registry ids `degradation.bounded-by-pay-advantage` and
+`degradation.long-run-charge`; the node ids `not-degrading-her-estimates`,
+`degrading-her-estimates-definition` and the two registry ids with `.record`, `.bridge`,
+`.complete`, `.improvable` and `.residual`; the concept id `not-degrading-her-estimates`; item
+numbers 168 to 174; the anchors `2026-12-02--non-manipulation-as-not-degrading-her-estimates` and `2026-12-02--degrading-her-estimates-recorded`.

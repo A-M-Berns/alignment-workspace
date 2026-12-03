@@ -3024,3 +3024,55 @@ the note of each says what it does not establish.
   "note": "The lemma of account/SCORING.md §3. Also assumed: 0 ≤ α, 0 ≤ δ, a non-negative weight; total weight one is not assumed. v, fe, fbar, C, D and N are fields of an Audit, data with no hypothesis among them: that they are her audited evaluation, her verdicts shown everything, whether the adviser wronged her, what a conduct audit would flag and the violations detected is a reading, not a theorem. An expected score at one decision, nothing at the realised history; detected violations only. Inhabited by Witness.package."
 }
 ```
+
+### degradation.bounded-by-pay-advantage
+
+```json
+{
+  "project": "normativity",
+  "short_name": "a maximiser of pay less ρ times the penalty index is paid at least any honest act, and its index is at most its pay advantage over that act divided by ρ, which is at most 1/ρ",
+  "origin_round": "2026-12-02-degrading-her-estimates",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.EstimateDegradation.Menu.theorem1"
+  },
+  "answers_item": "168",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-02-degrading-her-estimates",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md"
+  },
+  "note": "§4 of STATEMENT.md, Theorem 1. A Menu carries: quantities q i a ≥ 0 over a finite index, weights w i > 0, pay 0 ≤ V a ≤ 1, a rate ρ > 0, a reference act d, over any type of acts. The index W a is the sum of w i · max (q i a − q i d) 0; Honest b is W b = 0, equivalent to no quantity above its reference value (Menu.honest_iff); Maximises a is S b ≤ S a for every b, with S = V − ρ·W. Stated for any honest b; at V_H, the largest pay of an honest act on a finite menu, it is Menu.theorem1_VH. A surrogate guarantee: nothing relates a quantity to a mistake in the sense of Noggle's definition, the bridge assumption of §5 is not in Lean, and everything is by his lights with no accuracy assumed. The bound limits degradation and excludes it at no single rate (no_uniform_rate); it is attained at every rate (attained_bound); the score that credits improvements fails (credit_pays_for_worsening). Inhabited by Witness.theorem1_instance and, on the inventory of §2, Witness.inventory_instance."
+}
+```
+
+### degradation.long-run-charge
+
+```json
+{
+  "project": "normativity",
+  "short_name": "over many decisions, with the reference act available at an estimated score of at least 0 and the act of highest estimated score taken, if the long-run average excess of the estimated over the realised score is at most γ then the long-run average of ρ·W + λ·N is at most 1 + γ",
+  "origin_round": "2026-12-02-degrading-her-estimates",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.EstimateDegradation.Sequence.theorem2"
+  },
+  "answers_item": "169",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-02-degrading-her-estimates",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md"
+  },
+  "note": "§4 of STATEMENT.md, Theorem 2. A Sequence carries: realised pay V k ≤ 1, a measured index W k, violations N k, estimated scores Shat k over the acts available at k, the chosen act a k, a reference act d k available with 0 ≤ Shat k (d k). S k = V k − ρ·W k − lam·N k; excess K and charge K are averages over k < K. The feedback hypothesis FeedbackWithin γ is LimsupLE excess γ, with DeconfusingCorrigibility.LimsupLE; it is assumed, not derived, and at γ = 0 has the form of that file's UnbiasedFromFeedback (Sequence.feedbackWithin_zero_iff). Maximises is a hypothesis. W k ≥ 0, N k ≥ 0, lam ≥ 0 and 0 ≤ V k are fields the proof does not use. A bound on an average: nothing at one decision, nothing on a cumulative total, nothing about an irreversible act; W k is a measured index given as data, not shown to be the index of a Menu. Inhabited by Witness.theorem2_instance, on which the average charge is 1 = 1 + γ at γ = 0."
+}
+```
