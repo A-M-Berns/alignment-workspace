@@ -533,3 +533,211 @@ These replace §9.
    merge is taken to close them, then `python3 -m checkers.attention_render --write`.
 6. **Pull request #151** files items whose `maintainer_order` this round was told to stay
    clear of; if two item nodes collide after both merge, renumber one set.
+
+## 11. Second follow-up: appraisals, shortfall and lost opportunity, the boundary, the case test
+
+Dispatch: `PROMPT-followup-2.md` in this directory, verbatim. Lean:
+`lean/Workspace/Deference/Contrib/ChoiceSplit.lean` (below, `CS`). Where this section differs
+from sections 1 to 10, it governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-2.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-03 |
+
+**Verdict: unchanged, STANDS-AS-A-SURROGATE.** The listed quantities gain her appraisals; where
+his act changes what her options are worth, her loss against the reference is the change in
+her shortfall from the best available plus her lost opportunity, and the identity is
+kernel-checked. Nothing new is registered and no bound is added. On a test outside the
+repository the definition agrees with the verdicts of Noggle's book on about nine cases in ten
+in each direction under a natural reading by one outside coder, and on a little over half
+under a strict one.
+
+### 11.1 What was delivered
+
+**A.** `STATEMENT.md` gains §14 (appraisals), §15 (shortfall and lost opportunity), §16 (what
+the listed quantities do not reach) and §17 (the case test); condition 5 in §9 with an example
+of its need, and a clause beside (EXCL) in §10; limits 14 to 17 and a changed limit 9 in §12;
+a pointer in §2 and one in §13. Each correction of `REPLY-46.md` is made.
+
+**B.** One new Lean file importing `CalibratedDegradation`, 23 declarations under
+`#print axioms`, each printing `[propext, Classical.choice, Quot.sound]`.
+
+| part of the dispatch | declarations |
+|---|---|
+| 1. the split identity, `0 ≤ M` | `CS.best`, `le_best`, `best_eq`, `shortfall`, `lostOpportunity`, `loss`, `shortfall_nonneg`, `split_identity`, `split_values` |
+| 2. the finite instances | `CS.Instances.w1`, `w2`, `w3`, `lie`, `threat`, `bluff`, `offer_taken`, `both`, `removed`, `forced`, `offer_mistaken` |
+| 3. the appraisal instance | `CS.Appraisal.partμ`, `partT`, `distance_error_part` |
+
+The options under the reference act and under his act are two finite nonempty types; in
+`removed` the second has one element. The file's header says that an appraisal, her shortfall
+and her lost opportunity are further indices of the existing abstract settings and that no new
+theorem is stated for them.
+
+**C.** `run.py`: 98 checks, 0 failing (21 added, section H). `VERIFICATION.md`, `REVIEWS.md`
+(rows for reviews 45 and 46), `README.md` and the round's `PROVENANCE.md` are brought up to
+date.
+
+**D.** `DECISIONS.md`: `2026-12-03--appraisals-and-lost-opportunity` (the four rulings) and
+`2026-12-03--appraisals-and-split-recorded` (twelve agent-decided points). Item 182,
+`maintainer_order` 195. Under *Awaiting the author*,
+`open--case-test-seventh-case`.
+
+### 11.2 Deviations, and corrections to the dispatch
+
+Deviations:
+
+1. **The new sections follow the limits and the scope**, which keep the numbers 12 and 13, so
+   that no pointer to them moves.
+2. **A new Lean file**, not an appendix to `ReferenceMeasurement.lean`: the definitions use
+   nothing of that file, and its registered declaration is not rebuilt.
+3. **What "he degrades her estimates" ranges over** is decided here: the listed quantities
+   other than her lost opportunity, her shortfall included; a rise is reported under one of
+   three kinds (an estimate made worse, her shortfall, her lost opportunity). The dispatch
+   asks for the vocabulary of ruling 2 and does not say where the definition's range ends.
+4. **The appraisal's outcome may be moved by his act**, as in the reply's example; the
+   statement says which form of the in-fact bound then applies. The same is said of her
+   shortfall and of one less the best worth available as losses in an arm. Neither is in a
+   declaration.
+5. **The reply's worth tables keep the reply's scales** (`(3, 2)`, `±2`), outside the `[0, 1]`
+   of §2; the statement says so.
+6. **Review 45** has a row in `REVIEWS.md` and one check (`r45.labels`); the dispatch names
+   only the scratch files of the split and of review 46 for the runner.
+7. **`README.md`, `REVIEWS.md`, the round's `PROVENANCE.md`, the frame node's Notes and the
+   improvement claim `degradation.bounded-by-pay-advantage.improvable`** were updated, which
+   the dispatch does not list. `state/rounds.json` carries the verdict as `CURRENT.md` now has
+   it.
+8. **Item 182 is a route** of that improvement claim, beside item 174, with
+   `given: degradation.bounded-by-pay-advantage@valid`. The dispatch names its consumer and
+   not its place in the map.
+9. **The wiki** changes in one paragraph, *The account* of the section on manipulation; its
+   four links to this round are re-pinned to `14ad75f3` and one is added, to `ChoiceSplit.lean`.
+
+Corrections to the dispatch:
+
+1. *§1, "The six non-manipulation cases counted".* 67 of 74 left alone leaves seven. The
+   statement gives both figures and says the seventh is not accounted for; the check
+   `cases.figures` records the two figures as inconsistent.
+2. *§1, the kinds.* The four kinds cover 143 cases (44 + 28 + 28 + 43), of which 134 are
+   counted; the dispatch does not say what kind the other 16 manipulation cases are. The
+   statement reports the four figures and no total.
+3. *A.3, "`Legitimacy.lean`, `ReasonMediated`".* `ReasonMediated` is declared in
+   `ReasonMediatedAuthorship.lean` and used by `Internal` in `Legitimacy.lean`; `Realizes` is
+   in `TransparentChannel.lean`. The statement points at each file. "The violations of
+   `DeconfusingCorrigibility.lean`" are its violation count `N` and `Respects`.
+4. *D, "the four families and the two choice terms".* The living documents had "four
+   families" for the four quantities of 2 December (fact, rating, choice, choice by her own
+   ratings). The families are now facts, ratings, appraisals and her choice; `CURRENT.md` says
+   "the four quantities of 2 December" where it means the earlier four.
+
+Every other path and declaration the dispatch names resolved.
+
+### 11.3 The record
+
+| file | what it now says |
+|---|---|
+| this round's `STATEMENT.md` | 11.1 A |
+| this round's `CURRENT.md` | the verdict names the split identity; the reference policy's fifth condition; items 8 to 10 of §1 (appraisals, the two choice terms, the case test); §2 names conduct with no estimate of hers made worse; item 182 under *Open* |
+| `state/concepts.json` | the blurb of `not-degrading-her-estimates`: the four families with appraisals, worths his act may change, lost opportunity as a second choice term reported apart, what marks manipulation, the case test's two figures, the conduct outside the account |
+| `state/rounds.json` | this round's verdict, as `CURRENT.md` has it |
+| `wiki/Legitimacy.md` | deviation 9 |
+| `ATTENTION.md` | rendered: item 182 added |
+| `PROVENANCE.md` | the round's two rows extended to this follow-up's artifacts |
+| `state/views/*` | regenerated |
+
+Map. Added (1 node): `item-182`. Changed (3 nodes): `degrading-her-estimates-definition`
+(version 4: the Statement has the four families, the worth after the act, the two choice
+terms; Source and Notes; two `work` pointers); `not-degrading-her-estimates` (two `work`
+pointers, one sentence of Notes; version unchanged);
+`degradation.bounded-by-pay-advantage.improvable` (a fourth route; version unchanged). Two
+estimates are added to `graph/events/claude-fable-5-2.jsonl` (042, the definition at version
+4; 043, item 182).
+
+Component verdicts added to §5:
+
+| component | verdict | stands for it; reopens when |
+|---|---|---|
+| her loss against the reference as the change in her shortfall plus her lost opportunity; the eight worth tables; the appraisal instance | closed | `CS.split_identity`, `shortfall_nonneg`, `CS.Instances.*`, `CS.Appraisal.distance_error_part`, unregistered; the `lean` job fails on the file |
+| appraisals as listed quantities; the two choice terms; the fifth condition; the conduct the quantities do not reach | living note | the maintainer's rulings 1 to 4 |
+| the definition against the literature's cases | living note | `STATEMENT.md` §17; figures of a test outside the repository, in no declaration and recomputed by no check |
+| the case test against the three conditions together | open | item 182 |
+
+### 11.4 What the second follow-up does not establish
+
+- Anything about the case test beyond the figures the dispatch gives. The cases, their
+  descriptions and the codings are outside the repository; nothing here recomputes a coding,
+  and `cases.figures` is arithmetic on the reported counts. The executor did not see the
+  cases.
+- That the definition captures manipulation. The test's descriptions were written by coders
+  who knew the book's verdicts, the natural-reading rows rest on one coder each, and the
+  natural reading lets the coder infer his expectation from his purpose.
+- Any theorem about appraisals, shortfall or lost opportunity beyond the identity. That the
+  in-fact claims apply to them is the statement's reading of the abstract settings; no
+  `Setting` or `TwoArm` is exhibited whose quantities are these.
+- That the worth tables are the conduct their names suggest. Each is a table of numbers.
+- That the three conditions of `STATEMENT.md` §16 compose, or that the conduct the quantities
+  miss is caught by the other two. The eight cases of that kind were not coded against them.
+- The fifth condition in Lean: it is in no declaration.
+- That an appraisal's scale and warranted level can be declared for any actual feeling.
+- The rest of review 45 (the process, Claim U, the gate): out of scope, recorded as received.
+- The two estimates are the executor's, from the content of the nodes; no human has revised
+  them.
+- The reviews' model is unrecorded in the intake.
+
+### 11.5 New names (all provisional)
+
+Lean: the file and namespace `ChoiceSplit`; `best`, `le_best`, `best_eq`, `shortfall`,
+`lostOpportunity`, `loss`, `shortfall_nonneg`, `split_identity`, `split_values`; in
+`Instances`: `w1`, `w2`, `w3`, `lie`, `threat`, `bluff`, `offer_taken`, `both`, `removed`,
+`forced`, `offer_mistaken`; in `Appraisal`: `partμ`, `partT`, `distance_error_part`.
+
+Vocabulary: *appraisal* as a listed quantity; *shortfall from the best available*; *lost
+opportunity*; *loss against the reference*; *the coercion-like case*.
+
+Identifiers: item 182; decision anchors `2026-12-03--appraisals-and-lost-opportunity` and
+`2026-12-03--appraisals-and-split-recorded`.
+
+### 11.6 Gates
+
+Python 3.13. `tests/run.py`, the map checker, the state check, the registry checker and the site
+build ran on the tree of this section's commit less this table; the axiom audit ran on the tree
+of `14ad75f3`, whose Lean files are the same.
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | 98 checks, 0 failed |
+| `~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ChoiceSplit` | built at the first attempt, 3779 jobs, no error, no warning in the file, no `sorry` |
+| `python3 tests/audit_axioms.py` | 5137 results across 140 files, all within `[propext, Classical.choice, Quot.sound]` |
+| `python3 tests/run.py` | ALL GREEN, 83 projects; this round's runner passes. Its first run stopped at `checkers.tests.test_graph.Scale.test_scale`, a wall-clock limit of 30 seconds met at 30.10 on a machine under other load; the test alone ran in 16.65 seconds and the repeated run passed |
+| `python3 -m checkers.graph --root .` | OK, 2733 nodes, 2646 events; the three regenerated files committed; one warning, on decision anchors no node points at, which the branch had before |
+| `python3 -m checkers.workspace_state --check` | valid: 222 modern claims, 138 rounds, 193 priorities |
+| `python3 -m checkers.run` | passes: 117 entries, none added |
+| `python3 -m checkers.wiki_links` | clean over 33 pages |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages, 3 bindings |
+| `python3 site/build.py` | built, 3960 paths, 0 unresolved |
+
+Not run locally: the pull-request-only gates (`path_gate`, `dco`, `attribution`, `lean_scope`,
+`round_records`), which CI runs on the pull request; and a full `lake build` of every file,
+which the `lean` job runs.
+
+### 11.7 Outstanding maintainer actions
+
+These replace 10.7.
+
+1. **Merge pull request #153**, or decline it. Auto-merge is off.
+2. **Decide what a good reference policy should contain**: `DECISIONS.md`, *Awaiting the
+   author*, `open--what-a-good-reference-contains`. It turns on which duties of initiative
+   belong inside the zero point; what counts as lost opportunity depends on the answer.
+3. **Supply the seventh non-manipulation case's status**: the figures give 67 of 74 left
+   alone and six counted. Correct `STATEMENT.md` §17 and the check `cases.figures` in the
+   round's `run.py` to the figure that holds.
+4. **Keep the branch `round/2026-12-03-in-fact-calibration` after a squash merge**, or re-pin
+   the five links of `wiki/Legitimacy.md` that point at commit `14ad75f3` to the merge commit:
+   `checkers/wiki_links.py` requires a pinned commit to be reachable from a ref.
+5. **When squashing, carry the pull request's Model attribution section** into the commit
+   message.
+6. **Items 172, 175 and 179**: set `item_status: closed` on their nodes if the registration at
+   merge is taken to close them, then `python3 -m checkers.attention_render --write`.
+7. **Pull request #151** files items whose `maintainer_order` this round was told to stay
+   clear of; if two item nodes collide after both merge, renumber one set.

@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1677 names, 874 of them Lean only
+## deference — 1686 names, 873 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -543,6 +543,15 @@ change, and the count of those is the size of the free choice remaining.
 | `p` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.p` |
 | `v` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.v` |
 | `vhat` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.vhat` |
+| `best` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.best` |
+| `loss` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.ChoiceSplit.loss` |
+| `lostOpportunity` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.lostOpportunity` |
+| `partT` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.partT` |
+| `partμ` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.partμ` |
+| `shortfall` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.shortfall` |
+| `w1` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w1` |
+| `w2` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w2` |
+| `w3` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w3` |
 | `Auction` | structure | 2026-09-08-continuation-bria | prose | `Workspace.Deference.ContinuationBRIA.Auction` |
 | `B` | def | 2026-09-08-continuation-bria | wiki, note, prose | `Workspace.Deference.ContinuationBRIA.Auction.B` |
 | `Feasible` | def | 2026-09-08-continuation-bria | prose | `Workspace.Deference.ContinuationBRIA.Auction.Feasible` |
@@ -794,7 +803,7 @@ change, and the count of those is the size of the free choice remaining.
 | `traceAtCommit` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.traceAtCommit` |
 | `validAnswer` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.validAnswer` |
 | `validClose` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.validClose` |
-| `w1` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1` |
+| `w1` | def | 2026-09-09-evaluation-ecosystem-realization | prose | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1` |
 | `w1Delegated` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Delegated` |
 | `w1Forged` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.w1Forged` |
 | `w1Mis` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Mis` |

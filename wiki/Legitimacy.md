@@ -463,18 +463,27 @@ adviser is scored by. The two uses need different things of her judgment.
 **The account.** He does not manipulate her when he makes none of her estimates, nor her
 choice, worse than under the reference act: the act a declared reference policy names at that
 decision. The reference is declared in advance and fixed, names an act he is always permitted
-to take, and is a function of the recorded history; that he does nothing is one such policy,
+to take, is a function of the recorded history, and depends only on what was observed and what
+was actually done; that he does nothing is one such policy,
 and the one the results were first proved for. It is a zero point for charging departures and
 not a standard of good conduct, and what a good reference should contain is undecided. Every
 comparison starts from her actual history and changes only what he does from then on. Her
 decision turns on finitely many facts and options; he has an estimate of each fact and of what
-each option is worth to her. Each fact has an outcome and each option a realised
-worth that he cannot move. Her error on a quantity is the change in her loss against the
-outcome, between the reference act and his act, and four families are counted: her squared
-error on each fact, her squared error on the worth of every option, the realised worth of what
-she chooses, and what her choice costs her by her own ratings. He degrades her estimates with
-an act when his forecast of that change is positive on one of them (Lean
-`CalibratedDegradation.LossChange.lossChange`). Where her states are not random by his forecast
+each option is worth to her. Each fact has an outcome he cannot move, and each option a
+realised worth, which his act may change. Her error on a quantity is the change in her loss,
+between the reference act and his act, and four families are counted: her squared error on
+each fact; her squared error on the worth of every option, against its worth after the act;
+her squared error in each listed appraisal — a feeling, the weight she gives a consideration,
+her reliance on a habit or rule, each taken as an estimate of how much its object warrants;
+and her choice, as her shortfall from the best available to her and what her choice costs her
+by her own ratings. He degrades her estimates with an act when his forecast of that change is
+positive on one of them (Lean `CalibratedDegradation.LossChange.lossChange`, for the facts,
+the ratings and her choice where he changes no worth). Her lost opportunity, the fall in the
+best available to her, is a second choice term, charged with its own weight and reported
+apart: her loss against the reference is the change in her shortfall plus her lost
+opportunity (`ChoiceSplit.split_identity`). An estimate of hers made worse is what marks
+manipulation; lost opportunity with none made worse is the coercion-like case, and the
+division is of opportunity from shortfall, not of coercion from deception. Where her states are not random by his forecast
 this is her squared distance from his estimate growing (`EstimateDegradation.Menu.Degrades`,
 `LossChange.degrades_iff`); where they are random the two differ by a covariance term, and an
 act that lets her learn more than he knows is not charged (`Necessity.learning`). Deception and
@@ -561,13 +570,14 @@ choosing. A bound on her realised harm, as against her net change. Cumulative dr
 decisions and irreversible acts, which an average does not bound. States of hers outside the
 inventory. Change in what she values. The present state, with what carries each item, is the
 round's
-[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md)<!--ref:round:2026-12-03-in-fact-calibration-->
+[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md)<!--ref:round:2026-12-03-in-fact-calibration-->
 and the statement page
-[`STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md),
+[`STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md),
 with
-[`CalibratedDegradation.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/lean/Workspace/Deference/Contrib/CalibratedDegradation.lean)
+[`CalibratedDegradation.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/lean/Workspace/Deference/Contrib/CalibratedDegradation.lean),
+[`ReferenceMeasurement.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean)
 and
-[`ReferenceMeasurement.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean);
+[`ChoiceSplit.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/lean/Workspace/Deference/Contrib/ChoiceSplit.lean);
 the account by his forecasts is recorded in the round's
 [`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/0b2989ca63d29cd6005c3fa2847c59af0a23fcdc/projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md)<!--ref:round:2026-12-02-degrading-her-estimates-->
 and the statement page

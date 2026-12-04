@@ -631,6 +631,16 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
+- **How many non-manipulation cases does the definition count on the case test? (2026-12-03).**
+  The figures of the test reported in
+  `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §17 give 67 of 74
+  non-manipulation cases left alone, which leaves seven, and describe six counted (three of
+  lost opportunity, three deceptions the book excuses). The statement records both figures.
+  Decision required: the figure that holds, and the kind of the seventh case if there is one.
+  *Turns on:* the test's records, which are outside the repository; the round has only the
+  figures its dispatch gives.
+  <!-- decision: open--case-test-seventh-case; touches: node:degrading-her-estimates-definition, item:182; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer

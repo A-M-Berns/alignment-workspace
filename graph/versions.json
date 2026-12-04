@@ -1,9 +1,9 @@
 {
  "generated": {
   "derived.json": "4d6a88e2629df78d9ba10c82",
-  "index.json": "10e734b5d5b23410e69e27dc"
+  "index.json": "7a06adab78d03dea71cb799b"
  },
- "generated_hash": "01fd5e9d021bd579ec3a90b9",
+ "generated_hash": "c2cbab3c22d99258f3bb52eb",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
