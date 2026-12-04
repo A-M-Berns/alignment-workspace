@@ -9397,3 +9397,21 @@ of the case test, as the third follow-up's dispatch gives them, have in the row 
 appraisals 67 non-manipulation cases left alone, 6 counted and 1 "cannot say" of 74: the
 seventh case is a "cannot say". The statement's section 16 and the checks `cases.*` carry the
 complete figures.
+
+### 2026-12-03 — the scale test's memory figure is the derivation's own: it runs under a small launcher that reports its peak
+<!-- decision: 2026-12-03--scale-test-measures-the-derivation; touches: none -->
+
+**Maintainer-authorised** (A. M. Berns, in the dispatching session of the round
+`2026-12-03-in-fact-calibration`, on that round's outstanding action 7; the change is to
+`checkers/tests/test_graph.py`, on the trust chain). `Scale.test_scale` bounds the peak memory
+of one derivation of the scale fixture at 500 MB. It runs that derivation as the only child of
+a launcher process that does nothing else, and the launcher reports the child's `ru_maxrss`;
+the test fails if the launcher reports no figure, more than one, or `0`. On Linux a spawned
+process's `ru_maxrss` is at least its parent's resident memory at the spawn, and
+`RUSAGE_CHILDREN` is the largest figure over every child a process has reaped, so read from
+the test process the figure was that process's own footprint: 471 MB at `96b85743`, 740 MB
+from `afb4e28d`, 761 MB at `63dd4d88` after the frame's goals were cut from eleven to six,
+against about 40 MB for the same derivation measured on macOS. The bound of 500 MB and the
+bound of 30 seconds are unchanged. *Rejected alternative:* raising the bound, which leaves the
+test bounding the test runner and not the checker.
+

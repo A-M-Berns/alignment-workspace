@@ -1012,4 +1012,6 @@ the bound, or what the test measures, is a change to the checker.
    500 MB and measuring the child's own memory (for instance by spawning it from a small
    launcher process, so that the memory it inherits at the fork is the launcher's). Until one
    is done the `python` job fails on this branch and pull request #153 cannot merge.
-
+   **Done on the maintainer's word, same date:** the derivation runs under a launcher that
+   reports its peak; the bound is unchanged (`DECISIONS.md`,
+   `2026-12-03--scale-test-measures-the-derivation`).
