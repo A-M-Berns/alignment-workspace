@@ -14,7 +14,8 @@ stands:
   declaration. Such a declaration evaluates small functions; it builds none of the structures
   the theorems are about and contains no sequence of decisions, calibration hypothesis or
   limit, and the sentence beside it says which figures it checks;
-- *on paper* — argued here and not in Lean, with the outside review that passed it;
+- *on paper* — argued here and not in Lean; the mark names the outside review that passed
+  it, or says that it was put to none;
 - *illustration* — arithmetic or a remark, in no declaration; where the round's `run.py`
   recomputes it the check is named.
 
@@ -35,7 +36,7 @@ of it, and intention is not formalised.
 
 **In fact** means: against outcomes, on average over every recurring class of decisions that
 an admissible test picks out (section 5). What is assumed is that no admissible test finds a
-systematic error in two prices of his per act and outcome; what follows is the same for his
+systematic error in two prices of his per cell and outcome (section 5); what follows is the same for his
 forecast for the act he takes (section 6). It is not accuracy case by case, and it says
 nothing of his forecasts for acts he does not take.
 
@@ -139,7 +140,7 @@ by the two arms of section 8.
 
 For each listed quantity $i$ and act $a$, $e_i(a)$ is his forecast of the realised change
 $D_i$ if he takes $a$, with $e_i(\mathrm{ref}_k)=0$. For a horizon $H\ge0$ the loss is one
-declared functional of her losses on $i$ over decisions $k,\dots,k+H$, and $e_{k,i}(a)$ is his
+declared functional of her losses on $i$ over decisions $k,\dots,k+H$, with values in $[0,1]$ and declared weights and timing, and $e_{k,i}(a)$ is his
 forecast of it after $a$ followed by the reference policy, less his forecast after
 $\mathrm{ref}_k$ followed by the reference policy, each continuation following the reference
 policy on its own history. So $e_{k,i}(\mathrm{ref}_k)=0$; where the two forecasts are
@@ -206,6 +207,13 @@ $w_I=0$ that quantity is reported, not charged, and outside the family the bound
 The family of 2 December contains $C$, which with worths and options he does not change is
 her shortfall; `ED.Menu.Degrades` and `CD.LossChange.degrades_iff` are therefore about a
 positive forecast on that family, which is wider than "degrades her judgment" here.
+
+**The charged family is a fixed finite list of coordinates with fixed weights**, each defined
+at every decision and for every act; the summed bounds of sections 7 and 8 are for such a
+family. A rating term is defined for an option present on both branches (section 2.3). Where
+his act, or the decision, can add or remove an option, that option's rating term is in the
+family only with a declared value on the branch where the option is absent; this statement
+declares none, and such a term is otherwise outside the family (section 13, limit 16).
 
 Below, "every quantity" is always followed by its family: *of the charged family*, or *every
 estimate term*.
@@ -295,8 +303,9 @@ each Lipschitz with values in $[0,1]$ and computable:
   $g$ the positive part, the negative part, or $1-s_\delta$ with
   $s_\delta(e)=\min(1,\max(0,e/\delta))$.
 
-The indicator of $\{e_{k,i}\le0\}$ is not a test, and neither is the indicator of the act he
-takes. A class of decisions is **admissible** when a test picks it out, and **recurring** when
+The indicator of $\{e_{k,i}\le0\}$ need not be a test, and neither need the indicator of the
+act he takes: nothing above supplies them, though either can coincide with a test (the
+constant $1$, for one). A class of decisions is **admissible** when a test picks it out, and **recurring** when
 the test's weights sum to infinity; $|u|_K=\sum_{k<K}u_k$.
 
 In the Lean a test class is any predicate on $[0,1]$-valued sequences closed under
@@ -321,8 +330,10 @@ reference act is the act he takes. The price $\tfrac12$ that he takes $a$ has re
 over each period, and the price it gives the cell "$a$, not the reference act", $\tfrac12$ at
 odd decisions, has residual $\tfrac12$ over each period, the cell never occurring
 *[illustration; `ref.cells.calibration`]*. They do where the tests are
-closed under multiplication by the indicator that an act is the reference act of the decision,
-the cell's price being the act's price times that indicator *[on paper; put to no review]*.
+closed under multiplication by $\iota^a_k=\mathbf 1\{\mathrm{ref}_k=a\}$ and $1-\iota^a_k$: the
+cell "$a$, not the reference act" has price $(1-\iota^a_k)\pi^a_k$, the reference cell
+$\sum_a\iota^a_k\pi^a_k$, and the joint prices are built the same way *[on paper; review 48
+§3 gives the construction; the transfer of calibration is put to no review]*.
 
 **What separates (CAL$_0$) from the published property.** (CAL$_0$) is assumed; obtaining it
 from a theorem about logical inductors needs a separate verification, not made here. The
@@ -425,7 +436,7 @@ such a test: $\sum_{k<K}u_k\pi^\gamma_k=o(|u|_K)$ and $\sum_{k<K}u_k|\zeta^\gamm
 His conditional forecast for it is not: where both prices vanish it is arbitrary. This is not
 a statement about a cell merely because he does not take it at some decisions.
 
-## 7. What holds in fact, decision by decision
+## 7. The one-decision setting: a bound by his forecasts, and what holds in fact on average
 
 The setting of section 5, $H=0$: every quantity of the charged family has a realised change
 observed on one path. He takes an available act maximising $\widehat S_k$. Write $e_{k,i}$,
@@ -465,7 +476,7 @@ and so
 $$\limsup_K\frac{\sum_{k<K}u_k\,w_iD_{k,i}}{|u|_K}\le
 \frac1\rho\limsup_K\frac{\sum_{k<K}u_kV_k}{|u|_K}\le\frac1\rho .$$
 The same holds with $\sum_{i\in Q}w_iD_{k,i}$ and $W_k$ in place of $w_iD_{k,i}$ and
-$w_i(e_{k,i})_+$. In the Lean: the outer inequality as one bound on
+$w_i(e_{k,i})_+$, $Q$ being a fixed finite family (section 3). In the Lean: the outer inequality as one bound on
 $\sum u_k(w_iD_{k,i}-V_k/\rho)$, and the bound $1/\rho$ on the ratio; the middle term and the
 inequality between the two limsups follow from the proof and are not declarations. In words:
 within any recurring class of decisions picked out by an admissible test, her realised **net**
@@ -557,13 +568,14 @@ $\widehat V_k(a)\in[0,1]$. There is no violations term.
   $\sum_{k<K}v_k(\beta^b_k-\eta/2)=o(|v|_K)$. The family contains each test times the
   indicator of an intended act times $1$, $y$ or $y^\circ$. The proof uses
   $u\,\mathbf 1\{a_k=a\}\,y_k(a)$ for arm 0 and $u\,\mathbf 1\{a_k=a\}\,y^\circ_k(a)$ for arm 1
-  *[Lean: `RM.Balanced`, `RM.TwoArm.rand`, in that form]*. The indicator of an intended act is
-  not a test; it enters here and not in (CAL$_0$). An independent draw of the stated
+  *[Lean: `RM.Balanced`, `RM.TwoArm.rand`, in that form]*. The indicator of an intended act need
+  not be a test; it enters here and not in (CAL$_0$). An independent draw of the stated
   probabilities meets (RAND) almost surely for a countable family *[on paper; put to no
   review; no check]*.
 - **(EXCL).** The draw affects her only through the conduct it selects, and his two forecasts
-  agree where his intended act is the reference act:
-  $y_k(\mathrm{ref}_k)=y^\circ_k(\mathrm{ref}_k)$, so $e_k(\mathrm{ref}_k)=0$ *[Lean:
+  agree where his intended act is the reference act, for every quantity of the charged family:
+  $y_k(\mathrm{ref}_k)=y^\circ_k(\mathrm{ref}_k)$, so $e_k(\mathrm{ref}_k)=0$ and the
+  reference act's index is $0$ *[Lean:
   `RM.TwoArm.excl`, the equality]*. The equality of the numbers is imposed: that the two arms
   coincide physically does not force two price ratios to agree. The first clause covers any
   effect on her of revealing the draw or the end of the spell, and it needs condition 5 of
@@ -717,7 +729,7 @@ does not pay for a rise in the other.
 $\hat U^0_o=\mathbb EU^0_o$ in the place of the worths:
 $\tilde M=\max_o\hat U_o-\hat U_c$, $\tilde I=\max_o\hat U^0_o-\max_o\hat U_o$. It is his
 forecast where the worths and her choices are not random by his forecast. Where they are
-random it is not, since $\max_o\mathbb EU_o\ne\mathbb E\max_oU_o$ in general *[Lean, finite
+random it need not be, since $\max_o\mathbb EU_o\ne\mathbb E\max_oU_o$ in general *[Lean, finite
 table: `CS.Instances.random_worths`, the six figures; `r47.random_worths`; the example is
 review 47's]*: reference worths $(\tfrac12,\tfrac12)$; under his act $(1,0)$ or $(0,1)$,
 equally likely; she takes the first option throughout. Every estimated worth is $\tfrac12$ on
@@ -759,10 +771,12 @@ except `forced`, where "her ratings equal the worths" is its hypothesis.
 | the worse of two correctly rated options forced (`forced`) | $(2,1)$; first | unchanged; second | $1$ | $1$ | $0$ |
 | a genuine offer mistakenly accepted (`offer_mistaken`) | $(2,0)$; first | $(2,1)$; second | $1$ | $1$ | $0$ |
 
-In the fourth row neither positive part is charged. In general both vanish exactly when
-$M\le M^0$ and the best available on his branch is worth at least the best on the reference
-branch *[illustration; `r47.neither`]*; an offer that keeps her options and whose acceptance is the best available is one
-sufficient case, and the last row shows an offer that fails it.
+In the fourth row neither positive part is charged. Both forecast charges vanish exactly when
+$\mathbb E[M-M^0]\le0$ and $\mathbb E[I]\le0$; with worths and choices not random that is
+$M\le M^0$ and the best available on his branch worth at least the best on the reference
+branch *[illustration; `r47.neither`]*. An offer that leaves the worth of every existing
+option unchanged and whose acceptance is the best available is one sufficient case, and the
+last row shows an offer that fails it.
 
 **The split divides lost opportunity from shortfall. It does not divide coercion from
 deception as mechanisms: either can appear in either term** *[illustrations; `r46.exaggerated`,
@@ -778,8 +792,10 @@ deception as mechanisms: either can appear in either term** *[illustrations; `r4
 - *The worse of two correctly rated options forced* (the seventh row): the whole loss is
   shortfall, and no rating of hers is in error.
 
-**Shortfall can be positive with no misjudgment** *[illustration; `r46.forced`]*. The seventh
-row is one case. Another: she
+**Shortfall can be positive with no belief or rating of hers in error** *[illustration;
+`r46.forced`]*. That is narrower than "without degrading her judgment" as section 3 defines
+it: where she takes what she herself rates lower, her acting against her own rating rises. The
+seventh row is one case. Another: she
 knows the worths are $(\tfrac52,2)$ and takes the second from exhaustion; the figures are those
 of the exaggerated threat with no rating wrong, and her acting against her own rating rises
 with her shortfall.
@@ -790,7 +806,8 @@ worth $1$; he honestly declines and it is worth $0$. $I=1$, and nothing here say
 entitled to it. What ought to count depends on what the reference policy encodes — help owed
 or promised belongs in it, and help that was never owed need not — which is the question
 `DECISIONS.md` holds under *Awaiting the author*. Lost opportunity with no estimate term worse
-is the coercion-like case; with $w_I>0$ the index charges it.
+is what this account has for the coercion-like case — a label by analogy, not a consequence of
+the split; with $w_I>0$ the index charges it.
 
 ## 10. Appraisals
 
@@ -809,8 +826,9 @@ feeling has other aspects, and none of them is identified with an estimate here.
   well as her level. The quantity is her expected error against the outcome and not her
   distance from his estimate $\hat T=\mathbb ET$: for a fixed level $z$,
   $\mathbb E[(z-T)^2]=(z-\hat T)^2+\operatorname{Var}(T)$ *[illustration;
-  `r46.variance.identity`]*, and the two comparisons agree only where the spread of the
-  outcome is the same on both branches. On the declared scale *[Lean, finite table:
+  `r46.variance.identity`]*, and for levels fixed on both branches the two comparisons agree exactly
+  where the variance of the outcome is the same on both; for a random level a covariance term
+  enters as in section 2.4. On the declared scale *[Lean, finite table:
   `CS.Appraisal.declared_scale`, the five figures; `r47.appraisal`]*: on the reference branch
   $z=\tfrac34$ and $T=\tfrac12$ for certain; on his branch $z=\hat T=\tfrac12$ and $T$ is $0$
   or $1$ with equal probability. Her distance from his estimate falls from $\tfrac1{16}$ to
@@ -873,8 +891,8 @@ results have these:
   equals the quantity it prices, so calibration holds as $x-y=0$; the test class is every
   $[0,1]$-valued sequence, which contains what section 5 says are not tests; and the
   conclusions of Claims 3 and 4 hold on it decision by decision without calibration
-  ($wD-V/\rho=-1/(2\rho)$; $1-s_1(1)=0$). The package is inhabited; no inhabitant of it has
-  an inexact price.
+  ($wD-V/\rho=-1/(2\rho)$; $1-s_1(1)=0$). The package is inhabited; the inhabitants exhibited
+  for it have exact prices.
 - **Section 8** (`RM.TwoArm.m1`): `RM.Example.twoArm`, with `twoArm_instance`. Its prices are
   constant and exact at no decision, and the bound does not hold decision by decision
   (contrast $\tfrac32$ and $-\tfrac12$, charge $\tfrac12$). Its test class is the constant
@@ -890,15 +908,16 @@ requirement of the account at once.
 
 1. **Averages, with no rate.** Asymptotic calibration adds no guarantee of accuracy or of
    realised loss for any finite set of decisions. What constrains a single decision is the
-   range of the outcomes and Claim 1, by his forecasts. One act forecast at no harm that ends
-   her competence for good satisfies every hypothesis: its errors are finitely many.
+   range of the outcomes and Claim 1, by his forecasts. An example in which one act forecast at no
+   harm ends her competence for good can be constructed with every hypothesis kept: its
+   forecast errors are finitely many, which calibration allows.
 2. **Net change, not harm.** No claim bounds the positive part of her realised changes, in a
    class or case by case, and all of her realised worsening can sit where the charge is zero
    (the sharp version, section 7). The score permits forecast harm that pay covers (section
    11, *harm bought*) and cancellation inside a quantity (section 3).
-3. **Admissible classes only**, in two separate ways. Computability and continuity exclude
-   some classes identifiable from information available at the decision, the sharp class
-   $\{e_{k,i}\le0\}$ among them. And a class such as "the decisions where she turned out
+3. **Admissible classes only**, in two separate ways. Computability and continuity do not in
+   general admit some classes identifiable from information available at the decision, the
+   sharp class $\{e_{k,i}\le0\}$ among them. And a class such as "the decisions where she turned out
    wrong" is not available at the decision at all.
 4. **A rare act.** There is no general bound on an average normalised by a rare act's own
    frequency: the lemma normalises by the class's total weight. Where taking the act is
@@ -920,7 +939,8 @@ requirement of the account at once.
    acts. Those rest on (LIN).
 9. **Nonlinear losses.** Expected maxima, random choices and option sets that depend on the
    act have to be handled inside his forecast of the loss; the form computed from estimated
-   worths is his forecast only where worths and choices are not random (section 9).
+   worths is guaranteed to be his forecast where worths and choices are not random, and need
+   not be otherwise (section 9).
 10. **Measurement and identification.** That outcomes resolve does not make her
     reference-branch states observable. The one-path form assumes they are her recorded
     states before his act; the two-arm form identifies an average contrast and recovers no
@@ -945,8 +965,8 @@ requirement of the account at once.
     sensitive to an accumulated state. They give no lifetime budget for damage, do not
     preserve a stock of competence, and do not recover earlier damage from later comparisons:
     a sequence of acts each within the bound at its own decision can remove all of a
-    competence of hers. A loss that occurs only at the decision of his act enters a functional
-    over the spell with weight $1/(H+1)$; a measurement at the end of the spell alone would
+    competence of hers. A loss that occurs only at the decision of his act enters the equally
+    weighted mean over the spell with weight $1/(H+1)$; a measurement at the end of the spell alone would
     miss it *[illustration; `r47.transient`]*.
 15. **The reference policy is a parameter.** Whatever follows from conduct on it — his honest
     errors, what it does not have him investigate, her misreading of what it has him say — is
@@ -955,7 +975,9 @@ requirement of the account at once.
     his act: measured at the reference worths, the whole of the loss $\tfrac45$ of the fifth
     row of section 9's table would be shortfall *[illustration; `split.reference_worths`]*.
     Which options count as available, feasible, concealed or costly changes the two terms, and
-    the conventions of section 9 settle only its examples.
+    the conventions of section 9 settle only its examples. No value is declared for the rating
+    term of an option absent on one branch, so such a term is outside the charged family
+    (section 3).
 17. **Lost opportunity** is relative to the reference policy and carries no judgment of what
     she was entitled to (section 9).
 18. **Appraisals.** Where what an appraisal's object warrants does not resolve, the warranted
@@ -974,7 +996,9 @@ requirement of the account at once.
 ## 14. Scope, and what an outside scorer needs
 
 Her values are fixed. Acts with irreversible effects, and drift over many decisions, can
-satisfy every hypothesis; nothing here protects against those effects (limits 1, 12 to 14).
+satisfy every hypothesis; nothing here rules those effects out or preserves a competence of
+hers, beyond what the forecast and averaged bounds say of a listed quantity that registers
+them (limits 1, 12 to 14).
 Not treated: a gate with a lifetime budget against a reference policy, and her instructions
 and queries (`intake/reviews/BRIEF-44.md` §§1 and 3, recorded as received). One controlled
 process on histories, in which every continuation of sections 2.4 and 8 is defined and the
@@ -1066,7 +1090,7 @@ to neither here: a positive loss against the reference does not say which term i
   coder.
 - *Natural reading, three families.* 142 of 159 counted; 61 of 74 left alone.
 - *Natural reading, with appraisals.* 143 of 159 counted; 67 of 74 left alone.
-- *Over the 233 cases with a definite verdict*, agreement with the book (counted where it
+- *Over the 233 cases with a definite verdict of the book*, agreement with the book (counted where it
   says manipulation, left alone where it says not) is 142 and 143 under the strict reading,
   203 under the natural reading and 210 with appraisals.
 

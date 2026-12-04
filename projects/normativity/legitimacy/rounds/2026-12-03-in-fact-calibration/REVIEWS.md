@@ -86,3 +86,37 @@ Not taken: review 47 §3 asks that the conditions under which hovering is necess
 specified for a hard maximiser; the statement says instead that nothing is established for
 rules other than the one shown. Review 47 §5 asks for an account of the 30 loose or contested
 cases; no figure for them was received, and §16 says its figures leave them out.
+
+## Review 48: the rewritten statement, read whole
+
+`intake/reviews/BRIEF-48.md` is the statement at commit `77289f0c` with paths and declaration
+names replaced by `[ref]`; `REPLY-48.md` is the reply, verbatim. Of the six defects review 47
+found, it judges four removed and two reduced; every theorem, lemma and claim follows from its
+stated hypotheses; sections 4, 6, 11 and 15 stand, the others stand with changes. The dispatching
+session made the changes in `STATEMENT.md`:
+
+| review 48 | where answered |
+|---|---|
+| §1.5, §2: "on paper" defined as reviewed while two marks say "put to no review" | the preamble's definition of the mark |
+| §2: calibration "per act" in section 1 against "per cell" in section 5 | §1 |
+| §2, §4: indicators said categorically not to be tests | §5, §8.1 (RAND), limit 3: "need not be" |
+| §2, §4: zero charges stated pointwise; the offer's condition | §9, after the table |
+| §2, §4: the weight `1/(H+1)` for any functional; the functional's range | limit 14; §2.4 |
+| §2, §4: "no inhabitant of it has an inexact price" | §12: the inhabitants exhibited have exact prices |
+| §2: the variance comparison beyond fixed levels | §10 |
+| §2: "no misjudgment" against "degrades her judgment" | §9 |
+| §2, §6: a rating term where an option is absent on one branch; a fixed finite family | §3 (new paragraph), Claim 3's summed form, limit 16 |
+| §3: (EXCL) for every quantity of the charged family | §8.1 |
+| §3: the act-to-cell price construction | §5 |
+| §4: "random ... it is not"; "only where ... not random" | §9, limit 9: "need not be" |
+| §4: "the coercion-like case" as a consequence | §9: a label by analogy |
+| §4: the heading of section 7 | §7's heading |
+| §4: "satisfies every hypothesis" of the finite-error example | limit 1 |
+| §4: "nothing here protects" | §14 |
+| §4: "233 cases with a definite verdict" | §16 |
+
+Not taken: §3 asks that the sharp-selection construction be completed into a full instance of
+section 7 (remaining score coordinates and a reference act); the statement keeps it marked *on
+paper*. §6 asks for the concrete, the abstract and the existence-argument test classes to be
+separated further than §5 and limit 11 do.
+

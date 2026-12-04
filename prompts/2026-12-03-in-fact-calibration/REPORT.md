@@ -978,3 +978,20 @@ These replace 11.7. Its action 3 is withdrawn: the seventh case is a "cannot say
    merge is taken to close them, then `python3 -m checkers.attention_render --write`.
 6. **Pull request #151** files items whose `maintainer_order` this round was told to stay
    clear of; if two item nodes collide after both merge, renumber one set.
+
+## 13. After the third follow-up: review 48 and the dispatching session's edits
+
+Generator: the dispatching session (Claude Fable 5.2, Anthropic), 3 December 2026; review status
+`ci-only`.
+
+The rewritten statement was put to a second outside read (`intake/reviews/BRIEF-48.md`,
+`REPLY-48.md`). It found no claim that fails under its hypotheses and a set of local changes of
+wording and quantification, which the dispatching session made in `STATEMENT.md`;
+`REVIEWS.md` maps each to its place. One is more than wording: the charged family is now stated
+to be a fixed finite list of coordinates, and the rating term of an option absent on one branch
+is outside it, no value for it being declared (§3, limit 16). No Lean, test, registry entry,
+item or node changed.
+
+**Not shown.** The edited statement has been read by no reviewer after these edits. Two requests
+of review 48 were not taken (`REVIEWS.md`).
+
