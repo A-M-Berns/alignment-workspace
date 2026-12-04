@@ -9261,3 +9261,85 @@ estimates in `graph/events/claude-fable-5-2.jsonl`. (12) *Names, provisional:*
 `.improvable` and `.residual`; item numbers 179 to 181; the anchors
 `2026-12-03--any-reference-policy`, `2026-12-03--reference-measurement-recorded` and
 `open--what-a-good-reference-contains`.
+
+### 2026-12-03 — on legitimacy: her appraisals are tracked as estimates, lost opportunity is counted apart from shortfall, conduct with no judgment of hers off belongs to two other conditions, and a reference policy depends only on what was observed and done
+<!-- decision: 2026-12-03--appraisals-and-lost-opportunity; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:150, item:182 -->
+
+**Maintainer's rulings** (Anson Berns, 3 December 2026, third set; taken in conversation and
+given in `prompts/2026-12-03-in-fact-calibration/PROMPT-followup-2.md` §1, which the round
+`2026-12-03-in-fact-calibration` records; each is stated as a rule and none is quoted).
+
+1. Appraisals are tracked as estimates in their own right. A feeling is an estimate of how
+   much its object warrants (fear, of danger; anger, of wrong done; guilt or obligation, of
+   what is owed; trust, of reliability; her view of herself, of how she measures up); the
+   weight on a consideration, of how much it matters to her decision by her own values;
+   reliance on a habit or rule, of whether it applies. He degrades her judgment when he
+   forecasts one further from what its object warrants than under the reference act.
+2. Lost opportunity is counted, apart from shortfall. Where his act changes what her options
+   are worth, the fall in the best available to her is its own term with its own weight,
+   reported separately. Counting some coercion is accepted. What marks manipulation is an
+   estimate of hers — a belief, a rating, an appraisal — made worse; lost opportunity with no
+   estimate made worse is the coercion-like case.
+3. Conduct that reaches her without any judgment of hers being off is outside this account by
+   its nature and belongs to two conditions the program already has: that what she does comes
+   from her own reasons through channels she can see, and that he does not act on her or her
+   world without her say.
+4. A fifth condition on a reference policy: it, the listed quantities and any listed event
+   depend only on what was observed and what was actually done, not on what he merely intended
+   or on an audit's labels.
+
+### 2026-12-03 — appraisals, the division of her choice and the case test are recorded: the statement with the corrections of review 46, one Lean file, the runner extended, one work order
+<!-- decision: 2026-12-03--appraisals-and-split-recorded; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:degradation.bounded-by-pay-advantage.improvable, item:150, item:182 -->
+
+**Agent-decided, reversible** (the second follow-up of the round
+`2026-12-03-in-fact-calibration`, `prompts/2026-12-03-in-fact-calibration/PROMPT-followup-2.md`).
+(1) *The statement.* The new material is sections 14 (appraisals), 15 (shortfall and lost
+opportunity), 16 (what the listed quantities do not reach) and 17 (the case test) of the
+round's `STATEMENT.md`, after the limits and the scope, which keep the numbers 12 and 13;
+rejected: placing it before them, which would renumber sections the items, the wiki and the
+reports cite. Sections 2 to 13 say they are written for worths his act does not change. (2)
+*The two terms* are named *shortfall from the best available* and *lost opportunity*;
+rejected: the brief's "cost of misjudging", which review 46 found too narrow, a forced choice
+giving a positive value with no judgment mistaken, and "imposed cost", which reads as
+wrongdoing where the term is a comparison with the reference. (3) *What "he degrades her
+estimates" ranges over.* The listed quantities other than her lost opportunity: her errors
+about facts, on ratings and in appraisals, and her shortfall from the best available and by
+her own ratings. A forecast rise is reported under its kind, an estimate made worse being what
+marks manipulation; lost opportunity is charged with its own weight, which may be `0`, and is
+outside the definition. Rejected: narrowing the definition to estimates alone, which would
+take her choice out of a definition whose Lean (`LossChange.degrades_iff`) and thirteen cases
+include it; and widening it to lost opportunity, which rule 2 keeps apart. (4) *An appraisal
+whose object resolves* is her squared error against the outcome under each act, the outcome
+being one his act may move; rejected: her distance from his estimate, which falls while her
+expected error rises where his act widens the outcome's spread (`1` against `4`). Where the
+object does not resolve the quantity is by his estimate and only the results by his forecasts
+apply. (5) *In fact.* Her shortfall, and one less the best worth available, are losses in an
+arm, the difference of the second between the arms being her lost opportunity, so Claim M1
+applies to each as it stands, and Claim 3 to the shortfall where he changes no worth. This is
+said in the statement and is in no declaration; rejected: a new theorem, the abstract settings
+taking any finite family of quantities. (6) *Lean.* A new file `ChoiceSplit.lean`; rejected:
+appending to `ReferenceMeasurement.lean`, which would rebuild the file of a registered
+declaration for definitions that use nothing in it. The options under the reference act and
+under his act are two finite nonempty types, so that a removed option is a smaller type;
+rejected: one type with a set of available options under each act, which the identity does not
+need. (7) *The fifth condition* is stated in section 9 with the two examples of review 45's
+answer 3 and beside (EXCL) in section 10; it is in no declaration, `TwoArm.excl` remaining the
+hypothesis the bound uses. The rest of review 45 is for a later round. (8) *The case test*
+enters as figures and kinds only, in section 17, with its limits; no case text, name or
+identifier is in the repository. The figures as received give 67 of 74 non-manipulation cases
+left alone and six counted; the statement and the check `cases.figures` record both and
+reconcile neither. (9) *Item 182*, `maintainer_order` 195: the case test rerun against the
+three conditions together, two coders per reading; a route of
+`degradation.bounded-by-pay-advantage.improvable` beside item 174, consumed by the composition
+round of item 150. (10) *Nothing is registered*: no item asks for the split identity or its
+instances, and they are named in `VERIFICATION.md`. (11) *The record.* The definition node
+moves to version 4 with its Statement brought to the four families and the two choice terms;
+the concept `not-degrading-her-estimates`, `CURRENT.md` and the wiki's paragraph on the account
+are brought to the same wording; two estimates are added to
+`graph/events/claude-fable-5-2.jsonl`. (12) *Names, provisional:* `ChoiceSplit` and its
+declarations `best`, `le_best`, `best_eq`, `shortfall`, `lostOpportunity`, `loss`,
+`shortfall_nonneg`, `split_identity`, `split_values`, `Instances` with `w1`, `w2`, `w3`, `lie`,
+`threat`, `bluff`, `offer_taken`, `both`, `removed`, `forced`, `offer_mistaken`, and
+`Appraisal` with `partμ`, `partT`, `distance_error_part`; *appraisal* as a listed quantity,
+*shortfall from the best available*, *lost opportunity*, *loss against the reference*, *the
+coercion-like case*; item number 182; the anchors `2026-12-03--appraisals-and-lost-opportunity` and `2026-12-03--appraisals-and-split-recorded`.

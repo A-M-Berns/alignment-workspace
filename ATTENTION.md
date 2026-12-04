@@ -2357,6 +2357,25 @@ decisions and the spells, whose share of all decisions is `η(H+1)/(1+ηH)` (che
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean`.
 *Consumed by:* item 180, item 170 and item 150.
 
+### 182. The case test rerun against the three conditions together, two coders per reading — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §17: on 263 short cases drawn from Noggle, *Manipulation: Its Nature,
+Mechanisms, and Moral Status* (2025), the definition with appraisals counts 143 of 159
+manipulation cases and leaves alone 67 of 74 non-manipulation cases under a natural reading,
+by one outside coder; under a strict reading two coders count 87 and 90 and leave alone 55 and
+53. Eight of the manipulation cases not counted are ones in which nothing of hers is
+misjudged, which `STATEMENT.md` §16 assigns to two other conditions of the program, and three
+of the non-manipulation cases counted are lost opportunity, which the test did not report
+apart from shortfall. The two natural-reading rows rest on one coder each, and no case was
+coded against the other two conditions. The bank of cases is outside the repository; the
+dispatch of the round supplies it. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/ChoiceSplit.lean`.
+*Consumed by:* the composition round (item 150).
+
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
 `lean-deference/AUDIT.md`, the development's own statement-level audit. Its §3 is

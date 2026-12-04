@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "531adec510cc3b0c07730cf1",
-  "index.json": "2022b920f5e92943cfc397d8"
+  "derived.json": "4d6a88e2629df78d9ba10c82",
+  "index.json": "10e734b5d5b23410e69e27dc"
  },
- "generated_hash": "9a8977e867d0b2c9d1db29e8",
+ "generated_hash": "01fd5e9d021bd579ec3a90b9",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -5855,6 +5855,11 @@
     "date": "2026-12-03",
     "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates for some listed quantity his forecast of the change in her loss against the outcome between the reference act the act his declared reference policy names at that decision and his act is positive the quantities are her squared error on each fact her decision turns on against the facts outcome her squared error on what each option is worth to her against its realised worth the realised worth of what she chooses and what her choice costs her by her own ratings",
     "version": 3
+   },
+   {
+    "date": "2026-12-03",
+    "normalized": "an adviser manipulates her in the sense the legitimacy line defends against exactly when he degrades her estimates for some listed quantity his forecast of the change in her loss between the reference act the act his declared reference policy names at that decision and his act is positive the listed quantities are of four families her squared error on each fact her decision turns on against the facts outcome her squared error on what each option is worth to her against its worth after the act her squared error in each listed appraisal a feeling the weight she gives a consideration her reliance on a habit or rule each taken as an estimate of how much its object warrants against what is warranted and her choice as her shortfall from the best available to her and what her choice costs her by her own ratings a second choice term her lost opportunity the fall in the best available to her is charged with its own weight and reported apart and a rise in it alone is not a degrading of her estimates",
+    "version": 4
    }
   ],
   "degree-based-implementation": [
@@ -9997,6 +10002,13 @@
    {
     "date": "2026-12-03",
     "normalized": "item 181 one controlled process on histories for the account the gate and the audit is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported one controlled stochastic process on recorded histories his internal state and its updates the arrival of instructions her responses the acts available the audits draws and spells and the rules no instruction rewrites in it the continuation by the reference policy from any history the forecast of statement md 9 as an expectation under one law with its value 0 at the reference act derived the statement that the conduct the draw selects has the law those forecasts are about so that the equality of his two forecasts at the reference act is a property of the process the balance of an independent draw derived and the outcome sequence of a twoarm identified with her loss over the spell",
+    "version": 1
+   }
+  ],
+  "item-182": [
+   {
+    "date": "2026-12-03",
+    "normalized": "item 182 the case test rerun against the three conditions together two coders per reading is delivered in the shape its entry states test supported the test of statement md 17 rerun with the question put for three conditions together i the listed quantities appraisals among them with a rise in an estimate in her shortfall and in her lost opportunity reported separately ii that what she does comes from her own reasons through channels she can see iii that he does not act on her or her world without her say two outside coders blind to the sources verdicts for each reading strict and natural with their agreement reported for each condition the cases it alone counts the kinds of the cases no condition counts and of the non manipulation cases some condition counts figures and kinds only enter the repository no case text case name case identifier or restatement of a case",
     "version": 1
    }
   ],
