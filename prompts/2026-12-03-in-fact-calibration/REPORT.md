@@ -496,7 +496,9 @@ suffixes; items 179 to 181; decision anchors `2026-12-03--any-reference-policy`,
 
 ### 10.6 Gates
 
-Run on the tree of the final commit, Python 3.13.
+Python 3.13. `tests/run.py`, the map checker, the state check and the site build ran on the
+tree of commit `67ec0e77` less this table; the axiom audit and the registry checker ran on the
+tree of `747422a3`, whose Lean files and registries are the same.
 
 | gate | result |
 |---|---|
