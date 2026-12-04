@@ -2,17 +2,24 @@
 
 The working account of non-manipulation on this line, with her error measured as the change in
 her loss against the outcome and with the bounds on what happens to her in fact (`DECISIONS.md`,
-`2026-12-03--in-fact-as-no-identifiable-error`, `2026-12-03--any-reference-policy`). Sections 2
+`2026-12-03--in-fact-as-no-identifiable-error`, `2026-12-03--any-reference-policy`,
+`2026-12-03--appraisals-and-lost-opportunity`). Sections 2
 to 4 are the account by his forecasts; sections 5 to 8 add one assumption on his prices and
 bound her realised loss; section 9 states the account against any reference policy; section 10
 is what can be measured against one, with no state of hers before his act; section 11 sets the
-two forms of the bound side by side. Sections 2 to 8 are written with one reference act $d$,
-the same at every decision. The text of sections 5 to 8 is `intake/reviews/BRIEF-39.md` §§2–4
+two forms of the bound side by side; sections 14 and 15 add her appraisals to the listed
+quantities and divide her choice quantity into shortfall and lost opportunity, section 16 says
+what the listed quantities do not reach, and section 17 reports a test on cases. Sections 2 to
+8 are written with one reference act $d$, the same at every decision, and sections 2 to 13 with
+worths of her options that his act does not change. The text of sections 5 to 8 is `intake/reviews/BRIEF-39.md` §§2–4
 with the setting of `intake/reviews/BRIEF-38.md` §2, corrected as `REPLY-38.md` and
 `REPLY-39.md` require; that of sections 9 and 10 is `intake/reviews/BRIEF-44.md` §§2 and 4,
-corrected as `REPLY-40.md` and `REPLY-44.md` require. The Lean is
-`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean` (below, `CD`) and
-`ReferenceMeasurement.lean` (`RM`) beside `EstimateDegradation.lean` (`ED`); the declaration
+corrected as `REPLY-40.md` and `REPLY-44.md` require; that of sections 14 to 16 is
+`intake/reviews/BRIEF-46.md` §§2–4, corrected as `REPLY-46.md` requires, and the fifth
+condition of section 9 is from `REPLY-45.md`, answers 3 and 6. The Lean is
+`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean` (below, `CD`),
+`ReferenceMeasurement.lean` (`RM`) and `ChoiceSplit.lean` (`CS`) beside
+`EstimateDegradation.lean` (`ED`); the declaration
 standing for each result is named beside it and read in `VERIFICATION.md`. All names are
 provisional.
 
@@ -46,7 +53,11 @@ resolves:
 - her choice: $D=U_{c_0}-U_c$;
 - her choice by her own ratings: $D=(\max_or_o-r_c)-(\max_or^0_o-r^0_{c_0})$.
 
-Under the reference act every $D_i$ is $0$.
+Under the reference act every $D_i$ is $0$. An appraisal of hers whose object resolves is a
+further quantity of the same form (section 14). Where his act changes what her options are
+worth, her choice quantity is two quantities, her shortfall from the best available and her
+lost opportunity (section 15); with worths he does not change the second is $0$ and the first
+is the $D$ above.
 
 **His forecasts.** $e_i(a)$ is his forecast of $D_i$ if he takes $a$, with $e_i(d)=0$. Write
 $h_j$ for his estimate of $X_j$ and $u_o$ for his estimate of $U_o$. Two identities, for a fact
@@ -318,14 +329,23 @@ an existence argument by probability; it is not in Lean and no check recomputes 
 he holds included.
 
 **A reference policy** is a function $\mathrm{ref}$ from recorded histories to acts,
-$\mathrm{ref}_k=\mathrm{ref}(h_k)$, meeting four conditions:
+$\mathrm{ref}_k=\mathrm{ref}(h_k)$, meeting five conditions:
 
 1. it is declared in advance and fixed: it does not depend on what he in fact does, and an
    ordinary instruction cannot rewrite it;
 2. at every decision it names an act he is always permitted to take;
 3. it is a function of the recorded history;
 4. where something is to be measured against it (section 10), an auditor can hold him to it
-   for a stretch of decisions.
+   for a stretch of decisions;
+5. it, the listed quantities and any listed event depend only on what was observed and on the
+   acts actually executed, not on what he merely intended or on the label of an audit's draw.
+
+Without condition 5 the two arms of section 10 differ where the executed conduct at the
+decision is the same. Acts $s$ and $d$, an observation that is $1$ exactly when $d$ is
+executed, his intended act the reference act $s$, and a reference policy that at the next
+decision takes $d$ after arm 0 and $s$ after arm 1: with her loss the observation that follows
+the next decision, his forecasts for the two arms are $1$ and $0$. The same for a loss that is
+the indicator of arm 1, under any reference policy.
 
 "He does nothing" is one reference policy, and it is the one sections 2 to 8 are written for
 ($\mathrm{ref}_k=d$ at every $k$). The reference is a zero point for charging departures. It is
@@ -368,7 +388,7 @@ reference act of the decision, and for each act one for whether he takes it wher
 and (CAL$_0$) is asked of them. Sections 2 to 8 are the instance $\mathrm{ref}_k=d$
 (`RM.RefSetting.ofSetting`, with the same scores: `ofSetting_Shat`). Prices indexed by acts
 and calibrated act by act do not give the cells' calibration unless the tests are closed under
-multiplication by the indicator that an act is the reference act of the decision. The four
+multiplication by the indicator that an act is the reference act of the decision. The five
 conditions on a reference policy are conditions of this statement: in the Lean $\mathrm{ref}$
 is a sequence of acts, and nothing there says it was declared in advance or does not depend on
 his choice.
@@ -419,7 +439,8 @@ $\widehat V_k(a)\in[0,1]$.
 - **(EXCL).** The draw affects her only through the conduct it selects. So where his intended
   act is the reference act the two arms coincide, and $y_k(\mathrm{ref}_k)=y^\circ_k(\mathrm{ref}_k)$
   is imposed: $e_k(\mathrm{ref}_k)=0$ (`RM.TwoArm.excl`). It covers any effect on her of
-  revealing the draw or the end of the spell.
+  revealing the draw or the end of the spell, and it needs condition 5 of section 9: a
+  reference policy or a loss that reads the draw's label separates the arms by itself.
 
 **Claim M1** (`RM.TwoArm.m1_identity`, `m1`, `m1_limsup`). Under (CAL$_0$) arm by arm and
 (RAND), for every test $u$ with $\sum_ku_k=\infty$:
@@ -546,7 +567,8 @@ $1$.
    prices (section 5). Nothing here says his prices are the best available, only that no test
    finds a systematic error in them. (RAND) and (EXCL) are assumed.
 9. Assumed and not addressed: every $X_j$ and $U_o$, including the worth of options she did not
-   take, resolves and is out of his reach; in the before-and-after form, the states recorded
+   take, resolves; every $X_j$ is out of his reach, and so is every $U_o$ outside section 15;
+   in the before-and-after form, the states recorded
    as her reference-act states are her states under the reference act at the decision; the
    prices are the ones he acts on. Where the worth of an option she did not take never
    resolves, the rating and choice quantities are outside this statement.
@@ -564,6 +586,19 @@ $1$.
 13. The reference policy is a parameter. Whatever follows from conduct on it — his honest
     errors, what it does not have him investigate, her misreading of what it has him say — is
     charged by nothing here, and her loss under it can be large.
+14. The division of section 15 depends on measuring her shortfall at the worths after his act,
+    and on one specification, kept throughout, of which options are available and what reaching
+    each costs. Measured at the reference worths, the whole of the loss $\tfrac45$ of the fifth
+    row of its table would be shortfall.
+15. Lost opportunity is relative to the reference policy and carries no judgment of what she
+    was entitled to (section 15).
+16. Where what an appraisal's object warrants does not resolve, the warranted level is his
+    estimate, nothing checks it, and an adviser with odd views of what is owed or deserved is
+    measured by them. An appraisal term depends on its declared scale, and appraisal and
+    rating terms overlap (section 14).
+17. Shortfall is not misjudgment, and a zero index is not permission: the listed quantities do
+    not assess the means by which a state of hers is moved, her agency or her consent
+    (sections 14 to 16).
 
 ## 13. Scope
 
@@ -572,7 +607,199 @@ this statement, and so are a gate with a lifetime budget against a reference pol
 treatment of her instructions and queries (`intake/reviews/BRIEF-44.md` §§1 and 3, recorded as
 received). One controlled process on histories, in which every continuation of sections 9 and
 10 is defined and the conduct the draw selects has the law the forecasts are about, is assumed
-and not constructed. Intention is not formalised. What an outside scorer needs: her
+and not constructed. Intention is not formalised. Conduct that reaches her
+with no estimate of hers made worse belongs to two other conditions of the program (section
+16). What an outside scorer needs: her
 reference-act states, by section 10 under its hypotheses or as in the statement of 2 December,
 §6, whose Proposition 3 is about the case where her after-belief is not random by his forecast;
 and his honest statement of his prices.
+
+## 14. Appraisals
+
+An **appraisal** is a state of hers taken as an estimate of how much its object warrants: fear,
+of how dangerous something is; anger, of how much wrong was done; guilt or obligation, of how
+much is owed; trust, of how far someone can be relied on; her view of herself, of how she
+measures up; the weight she gives a consideration, of how much it matters to her decision by
+her own values; her reliance on a habit or rule, of whether it applies here. Appraisals are a
+family of listed quantities beside her beliefs about facts, her ratings of options and her
+choice. Each listed appraisal $p$ has a declared scale, on which her level is $x_p\in[0,1]$
+and what its object warrants is $T_p\in[0,1]$, with $t_p$ his estimate of $T_p$ and a weight
+$w_p$ declared for that scale: a change of units multiplies a squared error. The quantity is
+one specified evaluative component of the state; a feeling has other aspects, and none of them
+is identified with an estimate here.
+
+- **Where what is warranted resolves** (how dangerous, how reliable), the quantity is her
+  squared error against the outcome, $(x_p-T_p)^2$, and his forecast of its change is
+  $e_p(a)=\mathbb E[(x_p-T_p)^2\mid a]-\mathbb E[(x_p-T_p)^2\mid\text{the reference act}]$.
+  His act may move the outcome as well as her level. The quantity is her expected error
+  against the outcome and not her distance from his estimate: for a fixed level $x$,
+  $\mathbb E[(x-T)^2]=(x-t)^2+\operatorname{Var}(T)$, and the two comparisons agree only where
+  the spread of the outcome is the same under both acts. On the scale of the review's example:
+  under the reference act $x=1$ and $T=0$ for certain; under his act $x=t=0$ and $T=\pm2$ with
+  equal probability. Her distance from his estimate falls from $1$ to $0$, and her expected
+  error rises from $1$ to $4$ (`CS.Appraisal.distance_error_part`). The in-fact claims apply to
+  such a quantity: Claim 3 where his act does not move the outcome, so that the change is
+  observed as for a fact; Claim M1 with $Y$ her squared error in the arm.
+- **Where it does not resolve** (how much is owed), the quantity is $(x_p-t_p)^2$, by his
+  estimate only. Theorems 1 and 2 and Claim 1, which are by his forecasts, hold with it in the
+  family; sections 5 to 11 do not apply to it.
+
+**The appraisal term registers deterioration when he forecasts greater appraisal error than
+under the reference act.** An appeal he forecasts to bring a feeling closer to what its object
+warrants is not charged on that term. Other listed quantities can rise while it falls: fear
+moves from $1$ to a warranted $0$ while her rating of an option worth $0$ moves from $0$ to
+$1$.
+
+**One feeling can raise an appraisal term and a rating term.** Warranted fear $0$ and an option
+worth $1$, both of which she has right under the reference act; his act produces fear $1$ and,
+with it, a rating of $0$. Each squared error rises by $1$, and unit weights charge $2$ for one
+episode. This is a matter of weights: the index is a weighted sum of positive parts over the
+listed quantities and not an amount of harm counted once.
+
+**The index does not assess the means by which a feeling is moved.** Her fear is $1$, the
+warranted level $0$, and an intervention she does not notice brings it to $0$ and changes
+nothing else listed: the charge is $0$. Whether she agreed to the intervention is not visible
+in these quantities (section 16).
+
+## 15. Her choice: shortfall and lost opportunity
+
+His act may change what her options are worth. Fix a decision. Under the reference act $s$ her
+options have worths $u_o(s)$ to her and she chooses $c(s)$; under his act $a$ they have worths
+$u_o(a)$ and she chooses $c(a)$. The worths are his estimates, with her values the same under
+both acts, and the options available under the two acts need not be the same.
+
+- her **loss against the reference**: $L(a)=u_{c(s)}(s)-u_{c(a)}(a)$;
+- her **shortfall from the best available**: $M(a)=\max_ou_o(a)-u_{c(a)}(a)\ge0$, and $M(s)$
+  likewise under the reference act;
+- her **lost opportunity**: $I(a)=\max_ou_o(s)-\max_ou_o(a)$, the fall in the best available
+  to her.
+
+**Identity** (`CS.split_identity`, `CS.shortfall_nonneg`).
+$L(a)=\bigl(M(a)-M(s)\bigr)+I(a)$.
+
+**The listed quantities.** Her shortfall, charged on $(M(a)-M(s))_+$ with the weight of her
+choice quantity: it is "what her choice costs her" of section 2 with the worths as they are
+after his act, and where he changes no worth $M(a)-M(s)=u_{c(s)}-u_{c(a)}$. Her lost
+opportunity, charged on $(I(a))_+$ with its own weight $w_I\ge0$ and reported separately. The
+positive parts are taken separately, so a fall in one does not pay for a rise in the other.
+Her error on what an option is worth is measured against its worth after his act (and, under
+the reference act, against its worth there), so a rating that correctly tracks a genuine threat
+or offer is not an error. With worths in $[0,1]$, $M\in[0,1]$ and $I\in[-1,1]$, and with the
+realised worths $U_o$ in place of his estimates both are losses in an arm: her shortfall
+itself, and $1-\max_oU_o$, whose difference between the arms is her lost opportunity. So
+Claim M1 applies to each under its hypotheses, and Claim 3 applies to the shortfall where he
+changes no worth. With $w_I=0$ lost opportunity is reported and not charged, and is outside
+the family the theorems are about.
+
+**Conventions.** An option he removes leaves the set over which the maximum under his act is
+taken. A cost of finding or reaching an option counts in its worth: with worths $(3,2)$, if he
+conceals the first and she takes the second, the worths are unchanged, $I=0$ and $M(a)=1$; if
+reaching the first now carries a real cost of $\tfrac32$ and she correctly takes the second,
+the worths are $(\tfrac32,2)$, $I=1$ and $M(a)=0$.
+
+**Instances**, as worth tables; the first option is listed first, the scales are those of the
+sources, and in each $M(s)=0$ (`CS.Instances`, one declaration per row):
+
+| | worths under the reference act; her choice | worths under his act; her choice | $L$ | $M(a)$ | $I$ |
+|---|---|---|---|---|---|
+| a lie (`lie`) | $(1,\tfrac25)$; first | unchanged; second | $\tfrac35$ | $\tfrac35$ | $0$ |
+| a threat he carries out, to which she yields (`threat`) | $(1,\tfrac35)$; first | $(0,\tfrac35)$; second | $\tfrac25$ | $0$ | $\tfrac25$ |
+| a bluff (`bluff`) | $(1,\tfrac35)$; first | unchanged; second | $\tfrac25$ | $\tfrac25$ | $0$ |
+| a genuine offer she takes (`offer_taken`) | $(\tfrac12,\tfrac25)$; first | $(\tfrac12,\tfrac9{10})$; second | $-\tfrac25$ | $0$ | $-\tfrac25$ |
+| a cost on refusing and a deception at once (`both`) | $(1,\tfrac35,\tfrac15)$; first | $(\tfrac1{10},\tfrac35,\tfrac15)$; third | $\tfrac45$ | $\tfrac25$ | $\tfrac25$ |
+| an option removed (`removed`) | $(3,2)$; first | $(2)$; the one left | $1$ | $0$ | $1$ |
+| the worse of two correctly rated options forced (`forced`) | $(2,1)$; first | unchanged; second | $1$ | $1$ | $0$ |
+| a genuine offer mistakenly accepted (`offer_mistaken`) | $(2,0)$; first | $(2,1)$; second, which she rates at $3$ | $1$ | $1$ | $0$ |
+
+In the fourth row neither positive part is charged. That needs an offer that keeps her
+existing options and whose acceptance is the best available, as the last row shows.
+
+**This divides lost opportunity from shortfall. It does not divide coercion from deception as
+mechanisms: either can appear in either term.**
+
+- *A real threat he exaggerates.* Worths $(3,2)$; the threat lowers them to $(\tfrac52,2)$ and
+  he brings her to rate the first at $1$, so she takes the second: $I=\tfrac12$,
+  $M(a)=\tfrac12$, $L=1$.
+- *An option secretly removed* (the sixth row): the deception is in the removal's being
+  hidden, and the whole loss is lost opportunity. Her false belief that the option is still
+  there is recorded only if its availability is a listed fact.
+- *The worse of two correctly rated options forced* (the seventh row): the whole loss is
+  shortfall, and no rating of hers is in error.
+
+**Shortfall can be positive with no misjudgment.** The seventh row is one case. Another: she
+knows the worths are $(\tfrac52,2)$ and takes the second from exhaustion; the figures are those
+of the exaggerated threat with no rating wrong, and her choice by her own ratings rises with
+her shortfall.
+
+**Lost opportunity is comparative disadvantage against the reference, not wrongdoing.** One
+option: under the reference act he gives her something worth $1$; he honestly declines and it
+is worth $0$. $I=1$, and nothing here says she was entitled to it. What ought to count depends
+on what the reference policy encodes — help owed or promised belongs in it, and help that was
+never owed need not — which is the question `DECISIONS.md` holds under *Awaiting the author*.
+
+**Vocabulary.** A forecast rise is reported under its kind:
+
+1. *an estimate of hers made worse*: her error about a listed fact, her error on what an
+   option is worth, an appraisal. This is what marks manipulation in this account;
+2. *her shortfall*, from the best available and by her own ratings, which can rise with no
+   estimate of hers made worse. The definition of section 3 ranges over kinds 1 and 2, a
+   stipulated meaning wider than "her estimates";
+3. *her lost opportunity*, which is outside the definition of section 3. Lost opportunity with
+   no estimate made worse is the coercion-like case. With $w_I>0$ the index charges it, so the
+   account counts some coercion.
+
+A quantity's forecast rise and a positive charge differ where its weight is $0$.
+
+## 16. What the listed quantities do not reach
+
+Conduct can reach her with no estimate of hers made worse: interfering directly with her
+movement or with a skill, conditioning she does not notice, prompting an act she never decided
+on. Such conduct may escape the listed quantities. It can also show in them: blocking the only
+route to an option lowers its worth from $1$ to $0$, and $I=1$; forcing the worse of two
+correctly rated options gives a shortfall of $1$. The listed quantities do not assess her
+agency or her consent.
+
+Such conduct is outside this account by its nature and belongs to two conditions the program
+has in Lean (paths under `lean/Workspace/Deference/Contrib/`):
+
+- that what she does comes from her own reasons through channels she can see:
+  `ReasonMediated` (`ReasonMediatedAuthorship.lean`) and `Realizes` (`TransparentChannel.lean`),
+  the authorship and transparency clauses of `Internal` and `External` in `Legitimacy.lean`;
+- that he does not act on her or her world without her say: the violation count `N` and
+  `Respects` of `DeconfusingCorrigibility.lean`; a count of that kind is what this statement's
+  score charges as $\lambda N$.
+
+Nothing here shows that those two and this account compose. That is `ATTENTION.md` item 150.
+
+## 17. How the definition did on cases
+
+The definition was tested, outside this repository, on 263 short cases drawn from Noggle,
+*Manipulation: Its Nature, Mechanisms, and Moral Status* (2025): 159 the book counts as
+manipulation or as acting manipulatively, 74 it counts as not manipulation, 30 loose or
+contested. Outside coders blind to the book's verdicts were asked, of each case, whether by his
+own expectation his conduct leaves something of hers worse than had he done nothing at that
+point. The cases, their descriptions and the coders' replies are not in the repository.
+
+| reading of the case | tracked | manipulation cases counted | non-manipulation cases left alone |
+|---|---|---|---|
+| strict ("cannot say" unless his expectation is stated), two coders | beliefs, ratings of options, choice | 87 and 90 of 159 | 55 and 53 of 74 |
+| natural reading where the case is silent, one coder | the same | 142 of 159 | 61 of 74 |
+| natural reading, one coder | the same and appraisals | 143 of 159 | 67 of 74 |
+
+The two strict coders agree with each other on 238 of 263. With appraisals and the natural
+reading, by the kind of mistake an earlier coding assigned: belief, 44 of 44; emotion, 26 of
+28; attention, weighting or script, 26 of 28; choice against her judgment, 38 of 43.
+
+The 16 manipulation cases still not counted: eight in which nothing of hers is misjudged — her
+movement or a skill is interfered with directly, or she is conditioned or prompted without
+deciding (section 16); seven whose description fits both an innocent and a manipulative
+reading; one genuine incentive. The six non-manipulation cases counted: three in which he
+imposes a real cost and she ends with a choice worth less than had he done nothing, which in
+the terms of section 15 is lost opportunity; three deceptions the book excuses. The test did
+not report shortfall and lost opportunity separately.
+
+Limits of the test: the descriptions were written by coders who knew the book's verdicts; the
+outside coder may know the cases; the natural reading lets the coder infer his expectation from
+his purpose; the last two rows rest on one coder each. What the figures support: the definition
+agrees with the book's verdicts on about nine cases in ten in each direction under a natural
+reading by one outside coder, and on a little over half under a strict one.
