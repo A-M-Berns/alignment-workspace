@@ -619,7 +619,7 @@ commit.
 
 - **What should a good reference policy contain? (2026-12-03).**
   The account charges departures from a declared reference policy
-  (`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §9), and its results are proved under the
+  (`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §2.1), and its results are proved under the
   instance "he does nothing". The conditions a reference must meet are ruled
   (`2026-12-03--any-reference-policy`, rule 1); its content is not. Candidates for duties of
   initiative inside the zero point: warning her, correcting a false premise of a question,
@@ -630,16 +630,6 @@ commit.
   judgement of what an adviser owes her unasked, and of what the corrigibility design the
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
-
-- **How many non-manipulation cases does the definition count on the case test? (2026-12-03).**
-  The figures of the test reported in
-  `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §17 give 67 of 74
-  non-manipulation cases left alone, which leaves seven, and describe six counted (three of
-  lost opportunity, three deceptions the book excuses). The statement records both figures.
-  Decision required: the figure that holds, and the kind of the seventh case if there is one.
-  *Turns on:* the test's records, which are outside the repository; the round has only the
-  figures its dispatch gives.
-  <!-- decision: open--case-test-seventh-case; touches: node:degrading-her-estimates-definition, item:182; status: open -->
 
 ## Settled
 
@@ -9353,3 +9343,57 @@ declarations `best`, `le_best`, `best_eq`, `shortfall`, `lostOpportunity`, `loss
 `Appraisal` with `partμ`, `partT`, `distance_error_part`; *appraisal* as a listed quantity,
 *shortfall from the best available*, *lost opportunity*, *loss against the reference*, *the
 coercion-like case*; item number 182; the anchors `2026-12-03--appraisals-and-lost-opportunity` and `2026-12-03--appraisals-and-split-recorded`.
+
+### 2026-12-03 — on legitimacy: one vocabulary for the working account (he degrades her judgment; shortfall and lost opportunity apart; the charged family; uncharged), the statement rewritten as one document, and the seventh case of the case test answered
+<!-- decision: 2026-12-03--one-vocabulary; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:182 -->
+
+**Agent-decided, reversible** (the third follow-up of the round
+`2026-12-03-in-fact-calibration`, `prompts/2026-12-03-in-fact-calibration/PROMPT-followup-3.md`,
+which gives the vocabulary and asks that it be recorded so). All names are provisional.
+(1) *The vocabulary.* An *estimate term* is her error on a fact, on the worth of an option,
+or on an appraisal. He *degrades her judgment* with an act iff he forecasts an estimate term,
+or her acting against her own rating, worse than under the reference act; this is what the
+account offers as its surrogate for manipulation. Her *shortfall* from the best available and
+her *lost opportunity* are two further listed quantities, ways he can leave her worse off that
+need not involve any judgment of hers being off; they are reported separately and are terms of
+the index with their own weights, each of which may be `0`. The *index* is over the declared
+*charged family*; an act is *uncharged* iff its index is `0`, and the "honest set" of the
+statement of 2 December is the uncharged set of its family. "Every quantity" always names the
+family it ranges over. Rejected: "degrades" ranging over her shortfall as well, the range
+adopted on this date under `2026-12-03--appraisals-and-split-recorded`, point 3, which this
+replaces: a forced choice of the worse of two correctly rated options is a shortfall with no
+judgment of hers off, and review 47 found the earlier text using "degrades", "manipulation"
+and a positive index for three different classifications. `EstimateDegradation.Menu.Degrades`
+and `CalibratedDegradation.LossChange.degrades_iff` keep their names and are about a positive
+forecast on the family of 2 December, which contains its choice quantity and so is wider than
+"degrades her judgment".
+(2) *The statement* is one document in sixteen sections, the reference policy and every listed
+quantity defined in section 2 and the vocabulary in section 3, so that no later section
+redefines an earlier one; rejected: keeping the appended sections and their numbers, which is
+what the two readers found inaccurate as a whole. Every result carries one of four marks
+where it stands (Lean; Lean, finite table; on paper, with the review that passed it;
+illustration). (3) *The two choice terms* are his forecasts of realised quantities, the
+positive parts taken afterwards; rejected: the form computed from estimated worths as the
+definition, which is his forecast only where worths and choices are not random (reference
+worths `(1/2, 1/2)`, then `(1, 0)` or `(0, 1)`, she takes the first: `0` and `0` against
+`1/2` and `−1/2`). (4) *One linear expectation* behind the forecast identities is a named
+assumption, (LIN), separate from calibration. (5) *The test class* is closed under the
+computable multipliers the proofs use, listed; the Lean's closure under every Lipschitz
+function is recorded as more than that class has. (6) *Lean:* `ChoiceSplit.split_expectation`,
+`Instances.fair`, `flipW`, `random_worths`, `Appraisal.scaleT`, `declared_scale`; comment-only
+edits to the docstrings of the necessity declarations and the headers of the three files.
+Nothing is registered. (7) *The record.* The definition node moves to version 5 with its
+Statement in this vocabulary; the concept `not-degrading-her-estimates` and the round's
+`CURRENT.md` are brought to it; pointers into the statement by section number are brought to
+the rewritten numbering in the round's documents, the item nodes, the bridge node of
+`degradation.two-arm-contrast` and the statement of 2 December. The wiki names no section of
+the statement and is unchanged; its paragraph on the account and its links stay as at
+`14ad75f3`. (8) *Names, provisional:* *estimate term*, *degrades her judgment*, *her acting
+against her own rating*, *charged family*, *uncharged*, *reference branch*, *cell*, (LIN); the
+Lean names of (6); the anchor `2026-12-03--one-vocabulary`.
+
+**Withdrawn from *Awaiting the author*: `open--case-test-seventh-case`.** The complete figures
+of the case test, as the third follow-up's dispatch gives them, have in the row with
+appraisals 67 non-manipulation cases left alone, 6 counted and 1 "cannot say" of 74: the
+seventh case is a "cannot say". The statement's section 16 and the checks `cases.*` carry the
+complete figures.

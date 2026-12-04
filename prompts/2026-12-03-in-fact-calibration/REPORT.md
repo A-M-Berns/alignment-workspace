@@ -461,7 +461,7 @@ Component verdicts added to §5:
 - Any causal reading of the contrast; `twoarm.dependent` is an instance where balance in
   frequency holds and the contrast is not the effect.
 - Any bound on what accumulates, on harm beyond the horizon, or on damage done before the
-  decision compared. `STATEMENT.md` §12, limits 10 to 12.
+  decision compared. `STATEMENT.md` §13, limits 12 to 14.
 - That the four conditions on a reference policy hold of anything: `ref` is a sequence of
   acts beside `act`. No `RefSetting` is exhibited whose reference act actually varies.
 - That (CAL$_0$) for the cells of a varying reference is as plausible as for acts; it is a
@@ -660,7 +660,7 @@ Component verdicts added to §5:
 |---|---|---|
 | her loss against the reference as the change in her shortfall plus her lost opportunity; the eight worth tables; the appraisal instance | closed | `CS.split_identity`, `shortfall_nonneg`, `CS.Instances.*`, `CS.Appraisal.distance_error_part`, unregistered; the `lean` job fails on the file |
 | appraisals as listed quantities; the two choice terms; the fifth condition; the conduct the quantities do not reach | living note | the maintainer's rulings 1 to 4 |
-| the definition against the literature's cases | living note | `STATEMENT.md` §17; figures of a test outside the repository, in no declaration and recomputed by no check |
+| the definition against the literature's cases | living note | `STATEMENT.md` §16; figures of a test outside the repository, in no declaration and recomputed by no check |
 | the case test against the three conditions together | open | item 182 |
 
 ### 11.4 What the second follow-up does not establish
@@ -676,7 +676,7 @@ Component verdicts added to §5:
   in-fact claims apply to them is the statement's reading of the abstract settings; no
   `Setting` or `TwoArm` is exhibited whose quantities are these.
 - That the worth tables are the conduct their names suggest. Each is a table of numbers.
-- That the three conditions of `STATEMENT.md` §16 compose, or that the conduct the quantities
+- That the three conditions of `STATEMENT.md` §15 compose, or that the conduct the quantities
   miss is caught by the other two. The eight cases of that kind were not coded against them.
 - The fifth condition in Lean: it is in no declaration.
 - That an appraisal's scale and warranted level can be declared for any actual feeling.

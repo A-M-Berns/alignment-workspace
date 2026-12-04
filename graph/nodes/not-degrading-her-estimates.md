@@ -30,6 +30,7 @@ work:
   - {kind: decision, ref: 2026-12-03--reference-measurement-recorded}
   - {kind: decision, ref: 2026-12-03--appraisals-and-lost-opportunity}
   - {kind: decision, ref: 2026-12-03--appraisals-and-split-recorded}
+  - {kind: decision, ref: 2026-12-03--one-vocabulary}
 author: "@claude-fable-5-2"
 size: M
 size_reason: "one definition, five registered results and their improvement claims"

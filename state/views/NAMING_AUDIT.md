@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1686 names, 873 of them Lean only
+## deference — 1689 names, 873 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -544,10 +544,13 @@ change, and the count of those is the size of the free choice remaining.
 | `v` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.v` |
 | `vhat` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.vhat` |
 | `best` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.best` |
+| `fair` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.fair` |
+| `flipW` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.flipW` |
 | `loss` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.ChoiceSplit.loss` |
 | `lostOpportunity` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.lostOpportunity` |
 | `partT` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.partT` |
 | `partμ` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.partμ` |
+| `scaleT` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.scaleT` |
 | `shortfall` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.shortfall` |
 | `w1` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w1` |
 | `w2` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w2` |

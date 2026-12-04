@@ -8,16 +8,20 @@ The working account of non-manipulation on this line (`DECISIONS.md`,
 result is named beside it and read in `VERIFICATION.md`. All names are provisional.
 
 **The governing definition of the quantities** is `../2026-12-03-in-fact-calibration/STATEMENT.md`
-§2 (`DECISIONS.md`, `2026-12-03--in-fact-as-no-identifiable-error`): her error on a quantity is
+§2 (`DECISIONS.md`, `2026-12-03--in-fact-as-no-identifiable-error`, `2026-12-03--one-vocabulary`): her error on a quantity is
 the realised change in her loss against the outcome, and what is charged is the positive part
 of his forecast of that change. Where her states under his act and under the reference act are
-not random by his forecast, that forecast is the increase $q_i(a)-q_i(d)$ of the quantities of
-section 2 below; where they are random the two differ by a covariance term and the governing
-form applies. Theorems 1 and 2 hold for any family of quantities. That statement also bounds
+not random by his forecast and his estimates are the means of the outcomes, that forecast is
+the increase $q_i(a)-q_i(d)$ of the quantities of section 2 below; where they are random the
+two differ by a covariance term and the governing form applies. Theorem 1 holds for any family
+of non-negative quantities, and Theorem 2 for any non-negative index. In that statement's
+vocabulary the honest set of section 3 below is the uncharged set of this statement's family,
+and "degrades her judgment" is narrower than a positive forecast on that family, which
+contains the choice quantity $C$. That statement also bounds
 her realised net change in loss, where this one is by his estimates throughout, states the
-account against any declared reference policy (its §9; `DECISIONS.md`,
+account against any declared reference policy (its §2.1; `DECISIONS.md`,
 `2026-12-03--any-reference-policy`), and bounds a contrast measured between two arms with no
-before-value of hers (its §10), where M1 below is an assumption.
+before-value of hers (its §8), where M1 below is an assumption.
 
 ## 1. Idea and stance
 

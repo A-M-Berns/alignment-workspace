@@ -2154,7 +2154,7 @@ arm by arm, balance of the draw and its affecting her only through the conduct i
 Left: those two conditions on the draw as properties of a design and not hypotheses; an auditor
 able to hold him to the reference policy; the decisions the audit does not reach, where the
 before-and-after form and its assumption remain; and what the audit costs her. The quantities
-and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3, against the reference act of its §9: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
+and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3, against the reference act of its §2.1: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2360,16 +2360,16 @@ decisions and the spells, whose share of all decisions is `η(H+1)/(1+ηH)` (che
 ### 182. The case test rerun against the three conditions together, two coders per reading — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §17: on 263 short cases drawn from Noggle, *Manipulation: Its Nature,
-Mechanisms, and Moral Status* (2025), the definition with appraisals counts 143 of 159
+`STATEMENT.md` §16: on 263 short cases drawn from Noggle, *Manipulation: Its Nature,
+Mechanisms, and Moral Status* (2025), a simpler form of the definition ("he does nothing" as
+the reference, her choice as one quantity, no horizon) with appraisals counts 143 of 159
 manipulation cases and leaves alone 67 of 74 non-manipulation cases under a natural reading,
 by one outside coder; under a strict reading two coders count 87 and 90 and leave alone 55 and
-53. Eight of the manipulation cases not counted are ones in which nothing of hers is
-misjudged, which `STATEMENT.md` §16 assigns to two other conditions of the program, and three
-of the non-manipulation cases counted are lost opportunity, which the test did not report
-apart from shortfall. The two natural-reading rows rest on one coder each, and no case was
-coded against the other two conditions. The bank of cases is outside the repository; the
-dispatch of the round supplies it. No maintainer decision is waited on.
+53. The test did not separate her shortfall from her lost opportunity, the natural-reading
+rows rest on one coder each, and no case was coded against the other two conditions, to which
+`STATEMENT.md` §15 leaves the assessment of her agency and her consent. The bank of cases is
+outside the repository; the dispatch of the round supplies it. No maintainer decision is
+waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

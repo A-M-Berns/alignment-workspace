@@ -51,7 +51,7 @@ arm by arm, balance of the draw and its affecting her only through the conduct i
 Left: those two conditions on the draw as properties of a design and not hypotheses; an auditor
 able to hold him to the reference policy; the decisions the audit does not reach, where the
 before-and-after form and its assumption remain; and what the audit costs her. The quantities
-and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3, against the reference act of its §9: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
+and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3, against the reference act of its §2.1: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
