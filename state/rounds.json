@@ -2458,6 +2458,18 @@
       "registered_classes": [],
       "prompt": "prompts/2026-11-18-function-and-purpose-finite-model/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2026-12-03-what-a-record-fixes",
+      "date": "2026-12-03",
+      "project": "naturalized-agency",
+      "path": "projects/naturalized-agency/rounds/2026-12-03-what-a-record-fixes",
+      "verdict": "PROVED-ON-PAPER-NOTHING-REGISTERED — for an agent whose acts are a function of a persistent setting and of a fallible report of a world fact, observed in at least four contexts: one description has the least total excess; every description of least total excess keeps each world fact out of posits that reach another context and gives the same weights to the posits inside a context; and the setting's weight routed through acts is at least the information those acts carry about the setting given the world facts. The proofs rest on a certificate verified exactly at four contexts and by a counting formula up to sixty. Reading the setting as a goal and the report as a belief is not established here. Every component is open.",
+      "verdict_source": "projects/naturalized-agency/rounds/2026-12-03-what-a-record-fixes/README.md",
+      "depends_on": [],
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-03-what-a-record-fixes/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }
