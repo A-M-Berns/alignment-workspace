@@ -15,5 +15,10 @@ The line's name is provisional.
   self-maintaining wholes, functions of parts and aims of regulators; a theorem on
   splitting a part; exact computations on worked systems; what is not shown.
 
+- `rounds/2026-12-03-what-a-record-fixes/README.md` — for a system whose acts are a
+  function of a persistent setting and a fallible report of a world fact: the
+  description of least total excess, what every such description has in common, and
+  a rule for combining certificates of optimality; what is not shown.
+
 - Completed rounds: `rounds/`
 - No claims registry yet: the line has registered nothing.
