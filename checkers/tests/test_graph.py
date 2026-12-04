@@ -2437,20 +2437,30 @@ class Scale(Base):
     """the cap at scale and the performance budget."""
 
     def test_scale(self):
-        import resource
         root = scale_tree(self.root)
         n_nodes = len(list((root / "graph" / "nodes").glob("*.md")))
         import subprocess
         t0 = time.perf_counter()
-        # the scale derivation runs in a child process, so its peak memory is its own and not the high-water mark of every
-        # fixture this process derived before it (the shipped graph's derivations dominate that mark since 2026-10-22)
-        proc = subprocess.run([sys.executable, "-m", "checkers.graph", "--root", str(root), "--dry-run", "--today", TODAY],
+        # the scale derivation runs as the only child of a small launcher, which reports that child's peak memory. On Linux
+        # a spawned process's ru_maxrss is at least its parent's resident memory at the spawn, and RUSAGE_CHILDREN is the
+        # largest over every child reaped, so the figure is the derivation's own only when its parent is small and has
+        # had no other child
+        launcher = ("import resource, subprocess, sys\n"
+                    "p = subprocess.run(sys.argv[1:])\n"
+                    "sys.stderr.write('\\nru_maxrss=%d\\n' % resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)\n"
+                    "sys.exit(p.returncode)\n")
+        proc = subprocess.run([sys.executable, "-c", launcher,
+                               sys.executable, "-m", "checkers.graph", "--root", str(root), "--dry-run", "--today", TODAY],
                               cwd=ROOT, capture_output=True, text=True)
         elapsed = time.perf_counter() - t0
         code, out, err = proc.returncode, proc.stdout, proc.stderr
         self.assertEqual(code, 0, err)
+        reported = [ln for ln in err.splitlines() if ln.startswith("ru_maxrss=")]
+        self.assertEqual(len(reported), 1, err)
+        raw = int(reported[0].split("=", 1)[1])
+        self.assertGreater(raw, 0)
         # ru_maxrss is kilobytes on Linux and bytes on macOS; the bound is in megabytes either way
-        rss_mb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / (1024 * 1024 if sys.platform == "darwin" else 1024)
+        rss_mb = raw / (1024 * 1024 if sys.platform == "darwin" else 1024)
         D = json.loads(out)
         big = [c for c in D["inference"]["largest"] if c["phi"] == "big"]
         self.assertEqual(big[0]["assignments"], 1 << 12, D["inference"]["largest"])

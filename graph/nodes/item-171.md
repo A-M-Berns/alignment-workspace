@@ -20,6 +20,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates}
   - {kind: decision, ref: 2026-12-02--non-manipulation-as-not-degrading-her-estimates}
   - {kind: decision, ref: 2026-12-02--degrading-her-estimates-recorded}
+  - {kind: decision, ref: 2026-12-03--in-fact-as-no-identifiable-error}
 context: ["projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md", "lean/Workspace/Deference/Contrib/EstimateDegradation.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -42,7 +43,7 @@ across his possible statements: at most `2ρwD²/σ` (`Reporting.hidden_increase
 nothing for the index over several facts, for ratings, or for the cost of her choice, and
 without the fixed response the bound fails: the hidden increase is `44/169` against `121/845`
 (check `p3.responsive`). Reading his estimate of an option's worth off her declared procedure
-is a further modelling assumption. No maintainer decision is waited on.
+is a further modelling assumption. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. Proposition 3 measures the increase of her squared distance from his view, which is his forecast of the change in her loss where her after-belief is not random by his forecast. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

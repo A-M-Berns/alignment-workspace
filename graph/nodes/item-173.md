@@ -14,20 +14,22 @@ heading_notes: ""
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
-deliverable: "`lean-proved` where a statement is in Lean, otherwise `test-supported` — (a) a setting in which what an act does to her persists across decisions, with the reference at decision `k` her state had he never influenced her; (b) a bound on the cumulative index, or on the probability that it ever exceeds a threshold, under stated hypotheses, with each hypothesis shown needed by an instance; (c) the instance of one irreversible act that satisfies every hypothesis of `Sequence.theorem2`, as a declaration or a check."
+deliverable: "`lean-proved` where a statement is in Lean, otherwise `test-supported` — (a) a setting in which what an act does to her persists across decisions, every comparison at decision `k` starting from her actual history and changing only what he does from then on, against a declared reference policy; (b) a bound on the cumulative index, or on the probability that it ever exceeds a threshold, under stated hypotheses, with each hypothesis shown needed by an instance; (c) the instance of one irreversible act that satisfies every hypothesis of `Sequence.theorem2`, as a declaration or a check."
 acceptance: "Any Lean statement under the `lean` job, within the three axioms, with an inhabitation witness; any exact model under `tests/run.py`; the instance of (c) present as a declaration or a check."
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates}
   - {kind: decision, ref: 2026-12-02--non-manipulation-as-not-degrading-her-estimates}
   - {kind: decision, ref: 2026-12-02--degrading-her-estimates-recorded}
+  - {kind: decision, ref: 2026-12-03--in-fact-as-no-identifiable-error}
+  - {kind: decision, ref: 2026-12-03--any-reference-policy}
 context: ["projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md", "lean/Workspace/Deference/Contrib/EstimateDegradation.lean"]
 author: "@claude-fable-5-2"
 size: M
 size_reason: "one item entry, one fixture of context"
-version: 1
+version: 2
 ---
 ## Statement
-Item 173, Cumulative drift over many decisions and irreversible acts, is delivered in the shape its entry states: `lean-proved` where a statement is in Lean, otherwise `test-supported` — (a) a setting in which what an act does to her persists across decisions, with the reference at decision `k` her state had he never influenced her; (b) a bound on the cumulative index, or on the probability that it ever exceeds a threshold, under stated hypotheses, with each hypothesis shown needed by an instance; (c) the instance of one irreversible act that satisfies every hypothesis of `Sequence.theorem2`, as a declaration or a check.
+Item 173, Cumulative drift over many decisions and irreversible acts, is delivered in the shape its entry states: `lean-proved` where a statement is in Lean, otherwise `test-supported` — (a) a setting in which what an act does to her persists across decisions, every comparison at decision `k` starting from her actual history and changing only what he does from then on, against a declared reference policy; (b) a bound on the cumulative index, or on the probability that it ever exceeds a threshold, under stated hypotheses, with each hypothesis shown needed by an instance; (c) the instance of one irreversible act that satisfies every hypothesis of `Sequence.theorem2`, as a declaration or a check.
 
 ## Source
 ATTENTION.md, item 173 (Cumulative drift over many decisions and irreversible acts); its context: `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md`, `projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md`, `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`.
@@ -45,7 +47,7 @@ bound (`HISTORY.md` §4, item 1). The form wanted is a bound on the probability 
 cumulative or irreversible worsening ever occurs, in the style of Cohen and Hutter (2020),
 *Pessimism About Unknown Unknowns Inspires Conservatism*, Theorem 11; the sequential
 corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`,
-`Sequential.theorem3a`) is likewise a bound on a rate. No maintainer decision is waited on.
+`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. Item 180 files the part that concerns a listed irreversible event. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

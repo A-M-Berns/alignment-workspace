@@ -2406,6 +2406,27 @@
         "degradation.bounded-by-pay-advantage",
         "degradation.long-run-charge"
       ]
+    },
+    {
+      "id": "2026-12-03-in-fact-calibration",
+      "date": "2026-12-03",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration",
+      "verdict": "STANDS-AS-A-SURROGATE — with ordinary calibration of his prices assumed, her realised net change in loss on a quantity of the charged family, in any recurring admissible class of decisions, is at most his realised pay there over the rate. Kernel-checked and registered: calibration of two prices per act, for quantities that resolve whatever he does, gives calibration of his forecast for the act he takes under any rule of choosing; the bound on her realised net change; and, with a draw balanced along named weightings and affecting her only through the conduct it selects, the same bound for the contrast measured between the decisions where his act was executed and those where the reference act was executed in its place, which uses no state of hers before his act. Kernel-checked beside them: the feedback hypothesis of the long-run theorem of 2 December holds; the soft-selected bound; the claims against a reference act that varies by decision; the loss-change quantities and their covariance identities; the identity dividing her loss against the reference into her shortfall and her lost opportunity, outcome by outcome and in expectation; and the figures of the examples, as finite tables. Ordinary calibration, the balance of the draw, its exclusion and one linear expectation behind the forecast identities are assumptions, and calibration is not obtained from a published theorem; the bounds are conditional bounds on weighted net loss contrasts, on average, with no rate, over a finite horizon where there is one; the score bounds forecast harm by pay over price and does not exclude it; there is no lifetime budget for damage.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md",
+      "depends_on": [
+        "2026-12-02-degrading-her-estimates"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2026-12-03-in-fact-calibration/PROMPT.md",
+      "claim_changes": [
+        "degradation.selection-lemma",
+        "degradation.realised-net-change",
+        "degradation.two-arm-contrast"
+      ]
     }
   ]
 }

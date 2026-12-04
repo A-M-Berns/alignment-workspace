@@ -2,9 +2,11 @@
 
 Round `2026-12-02-degrading-her-estimates`.
 
-**`STATEMENT.md` is the working account of non-manipulation**: he makes none of her estimates,
-nor her choice, worse than it would have been without him, with a score that charges each
-worsening and credits no improvement. `CURRENT.md` says where the line stands. `HISTORY.md`
+**`STATEMENT.md` is the account of non-manipulation by his estimates**: he makes none of her
+estimates, nor her choice, worse than under the reference act, with a score that charges
+each worsening and credits no improvement. The working account, with the governing definition
+of the quantities and the bounds on her realised loss, is
+`../2026-12-03-in-fact-calibration/STATEMENT.md`. `CURRENT.md` says where the line stands. `HISTORY.md`
 gives the six statements tried on the day that do not hold, each with its smallest
 counterexamples. `REVIEWS.md` has one row per outside review, 24 to 37. `VERIFICATION.md` says
 what each check verifies. `intake/` is the day's input as received: the statement as put to

@@ -1,12 +1,18 @@
 # Non-manipulation: where the line stands (2026-12-02)
 
 The working account of non-manipulation is `STATEMENT.md`: he makes none of her estimates, nor
-her choice, worse than it would have been without him, and a score that charges every
+her choice, worse than under the reference act, and a score that charges every
 worsening and credits no improvement is its guarantee (`DECISIONS.md`,
 `2026-12-02--non-manipulation-as-not-degrading-her-estimates`). It is a surrogate for Noggle's
 definition, kept distinct from it; intention is not formalised. Paths are relative to this
 directory; the Lean file is `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`, and a
 result is what its declaration states and no more.
+
+**The governing definition of the quantities, and the present state of the line,** are in
+`../2026-12-03-in-fact-calibration/STATEMENT.md` and `CURRENT.md` there (`DECISIONS.md`,
+`2026-12-03--in-fact-as-no-identifiable-error`): her error on a quantity is the realised
+change in her loss against the outcome. The quantities of this page are his forecast of that
+change where her states are not random by his forecast.
 
 **Verdict of the round.** STANDS-AS-A-SURROGATE — the account of non-manipulation as not
 degrading her estimates is recorded with the corrections of its last outside review.
@@ -47,6 +53,7 @@ tried on the day do not hold.
    the long-run average of `ρ·W + λ·N` is at most `1 + γ`. The feedback hypothesis is assumed.
    The bound is on the average and is attained (`Witness.theorem2_instance`).
 5. **Proposition 3** (`Reporting.hidden_increase_le`). For one fact of weight `w`, with her
+   after-belief not random by his forecast and her
    response and every other term the same across his possible statements of his view, the
    increase a best misstatement hides is at most `2ρwD²/σ`; attained
    (`Reporting.Witness.weighted_attained`).
@@ -86,7 +93,8 @@ By `ATTENTION.md` item:
    taken after he has acted measures no increase.
 2. **Honest statement of his estimates** (item 171): Proposition 3 for ratings and for the
    cost of her choice, for several facts, and where her belief responds to his statement.
-3. **Adding logical induction** (item 172): the feedback hypothesis, the accuracy of his
-   estimates, and the step from by-his-lights to in-fact.
+3. **The step from by-his-lights to in-fact** (item 172): answered, with ordinary calibration
+   of his prices assumed, by `../2026-12-03-in-fact-calibration/STATEMENT.md`; what stays open
+   of it is items 176 to 178.
 4. **Cumulative drift and irreversible acts** (item 173).
 5. **States of hers outside the inventory** (item 174).

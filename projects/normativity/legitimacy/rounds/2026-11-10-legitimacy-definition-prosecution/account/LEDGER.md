@@ -2,8 +2,9 @@
 
 One row per component of the line as it stood under the statement of legitimacy against plain
 telling. The line's working account of non-manipulation is
-`../../2026-12-02-degrading-her-estimates/STATEMENT.md` (`DECISIONS.md`,
-`2026-12-02--non-manipulation-as-not-degrading-her-estimates`); the statement against plain
+`../../2026-12-03-in-fact-calibration/STATEMENT.md` (`DECISIONS.md`,
+`2026-12-02--non-manipulation-as-not-degrading-her-estimates` and
+`2026-12-03--in-fact-as-no-identifiable-error`); the statement against plain
 telling is replaced as that account, each row's verdict is a verdict about that statement, and
 its kernel-checked results stand as results about how far she is left from his view. Of the
 statement against plain telling (`PLAIN_TELLING_STATEMENT.md`; `LegitimacyPlainTelling.lean`): §1 has its parts and

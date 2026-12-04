@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1586 names, 841 of them Lean only
+## deference — 1689 names, 873 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@ change, and the count of those is the size of the free choice remaining.
 | `canCorrectFuture_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_iff` |
 | `canCorrectFuture_measures_advisor_cooperation` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_measures_advisor_cooperation` |
 | `canCorrect_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrect_iff` |
+| `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
 | `conduct_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.conduct_bound` |
 | `content_fact_eq` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.Sincerity.content_fact_eq` |
@@ -73,6 +74,7 @@ change, and the count of those is the size of the free choice remaining.
 | `keep_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.keep_tainted` |
 | `learned_weight_no_guarantee_at` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.learned_weight_no_guarantee_at` |
 | `line3Old_le_line3` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.AccountJoin.ValueChange.line3Old_le_line3` |
+| `m1` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.m1` |
 | `magnitude_not_traderPayoff` | theorem | 2026-08-11-phase-ii-prediction | registry | `Workspace.Deference.Contrib.MagnitudePrediction.magnitude_not_traderPayoff` |
 | `margin_forces_agreement` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.margin_forces_agreement` |
 | `marginal_not_correct` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.Witness.marginal_not_correct` |
@@ -99,6 +101,7 @@ change, and the count of those is the size of the free choice remaining.
 | `row20_lie_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.row20_lie_tainted` |
 | `row20_sincere_counts` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.row20_sincere_counts` |
 | `same_level_fails` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.same_level_fails` |
+| `selection` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, note, prose | `Workspace.Deference.Contrib.CalibratedDegradation.selection` |
 | `selection_eq_of_margin` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.selection_eq_of_margin` |
 | `separation_requires_disagreement` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.SubstitutionSeparation.separation_requires_disagreement` |
 | `sharpTrader_netWorth_eq` | theorem | 2026-08-11-phase-ii-prediction | registry | `Workspace.Deference.Contrib.MagnitudePrediction.sharpTrader_netWorth_eq` |
@@ -183,7 +186,7 @@ change, and the count of those is the size of the free choice remaining.
 | `c₂` | def | 2026-09-07-authority-activated-value | Lean only | `Workspace.Deference.Contrib.ActivatedValue.PerAction.c₂` |
 | `expect` | def | 2026-09-07-authority-activated-value | note | `Workspace.Deference.Contrib.ActivatedValue.expect` |
 | `followed` | def | 2026-09-07-authority-activated-value | wiki, prose | `Workspace.Deference.Contrib.ActivatedValue.followed` |
-| `ind` | def | 2026-09-07-authority-activated-value | wiki | `Workspace.Deference.Contrib.ActivatedValue.ind` |
+| `ind` | def | 2026-09-07-authority-activated-value | wiki, prose | `Workspace.Deference.Contrib.ActivatedValue.ind` |
 | `mass` | def | 2026-09-07-authority-activated-value | wiki, prose | `Workspace.Deference.Contrib.ActivatedValue.mass` |
 | `Band` | structure | 2026-09-26-after-compromise | wiki, prose | `Workspace.Deference.Contrib.AfterCompromise.Band` |
 | `BandMap` | structure | 2026-09-26-after-compromise | wiki, prose | `Workspace.Deference.Contrib.AfterCompromise.Band.BandMap` |
@@ -262,7 +265,7 @@ change, and the count of those is the size of the free choice remaining.
 | `interface3` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.AskList.interface3` |
 | `licensed3` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.AskList.licensed3` |
 | `licensedB3` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.AskList.licensedB3` |
-| `lift` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.AskList.Rows3.lift` |
+| `lift` | def | 2026-10-01-thin-legitimacy-and-effective-authority | prose | `Workspace.Deference.Contrib.AskList.Rows3.lift` |
 | `one3` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.AskList.Rows3.one3` |
 | `prN` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.AskList.Rows3.prN` |
 | `presAt3` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.AskList.presAt3` |
@@ -365,7 +368,7 @@ change, and the count of those is the size of the free choice remaining.
 | `interface2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.interface2` |
 | `licensed2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.licensed2` |
 | `licensedB2` | def | 2026-09-26-bria-corrigibility | wiki, prose | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.licensedB2` |
-| `lift` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.Rows2.lift` |
+| `lift` | def | 2026-09-26-bria-corrigibility | prose | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.Rows2.lift` |
 | `mixScore` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.mixScore` |
 | `multiplyScore` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.multiplyScore` |
 | `one2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.Rows2.one2` |
@@ -448,6 +451,51 @@ change, and the count of those is the size of the free choice remaining.
 | `uses2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIAFollowup2.uses2` |
 | `windowDebit` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIAFollowup2.windowDebit` |
 | `xiP` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIAFollowup2.Witness.xiP` |
+| `ActPrices` | structure | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.ActPrices` |
+| `Calibrated` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Calibrated` |
+| `ClosedUnder` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.ClosedUnder` |
+| `Diverges` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Diverges` |
+| `LeO` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.LeO` |
+| `Lip2` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Lip2` |
+| `Maximises` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.Maximises` |
+| `NonRandom` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.LossChange.NonRandom` |
+| `Priced` | structure | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Priced` |
+| `Setting` | structure | unrecorded | wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting` |
+| `Shat` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.Shat` |
+| `SmallO` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.SmallO` |
+| `Tests` | structure | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Tests` |
+| `What` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.What` |
+| `allTests` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.allTests` |
+| `biasD` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.biasD` |
+| `biasE` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.biasE` |
+| `biasScore` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.biasScore` |
+| `cancelD` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.cancelD` |
+| `cancelμ` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.cancelμ` |
+| `clamp` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.clamp` |
+| `clip` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.clip` |
+| `cutG` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.cutG` |
+| `cutoff` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.cutoff` |
+| `dC` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.LossChange.dC` |
+| `dC'` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.LossChange.dC'` |
+| `dF` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.LossChange.dF` |
+| `dR` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.LossChange.dR` |
+| `e` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.e` |
+| `harm` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.harm` |
+| `harmAct` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.harmAct` |
+| `harmPriced` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.harmPriced` |
+| `ind` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.ind` |
+| `learn` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.learn` |
+| `learnX` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.learnX` |
+| `lossChange` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.LossChange.lossChange` |
+| `oneSubCut` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.oneSubCut` |
+| `payE` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.payE` |
+| `payScore` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.payScore` |
+| `payV` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.Necessity.payV` |
+| `psum` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.psum` |
+| `ramp` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.ramp` |
+| `rampG` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.rampG` |
+| `rampG'` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.rampG'` |
+| `toSequence` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.toSequence` |
 | `AddSubagent` | def | 2026-08-12-cartesian-frames | Lean only | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.AddSubagent` |
 | `AgentInert` | def | 2026-08-12-cartesian-frames | note | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.AgentInert` |
 | `BiextEquiv` | def | 2026-08-12-cartesian-frames | note | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.BiextEquiv` |
@@ -495,6 +543,18 @@ change, and the count of those is the size of the free choice remaining.
 | `p` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.p` |
 | `v` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.v` |
 | `vhat` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.vhat` |
+| `best` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.best` |
+| `fair` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.fair` |
+| `flipW` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.flipW` |
+| `loss` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.ChoiceSplit.loss` |
+| `lostOpportunity` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.lostOpportunity` |
+| `partT` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.partT` |
+| `partμ` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.partμ` |
+| `scaleT` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Appraisal.scaleT` |
+| `shortfall` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.shortfall` |
+| `w1` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w1` |
+| `w2` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w2` |
+| `w3` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w3` |
 | `Auction` | structure | 2026-09-08-continuation-bria | prose | `Workspace.Deference.ContinuationBRIA.Auction` |
 | `B` | def | 2026-09-08-continuation-bria | wiki, note, prose | `Workspace.Deference.ContinuationBRIA.Auction.B` |
 | `Feasible` | def | 2026-09-08-continuation-bria | prose | `Workspace.Deference.ContinuationBRIA.Auction.Feasible` |
@@ -578,7 +638,7 @@ change, and the count of those is the size of the free choice remaining.
 | `excess` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.excess` |
 | `exploration` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.exploration` |
 | `hist` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.hist` |
-| `ind` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.ind` |
+| `ind` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.ind` |
 | `scoring` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.scoring` |
 | `sequential` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.sequential` |
 | `t` | def | 2026-10-17-post-companion-formalization | wiki, note, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.t` |
@@ -691,7 +751,7 @@ change, and the count of those is the size of the free choice remaining.
 | `bindPairs` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.bindPairs` |
 | `boundary` | def | 2026-09-09-evaluation-ecosystem-realization | wiki, prose | `Workspace.Deference.Contrib.EvaluationEcosystem.boundary` |
 | `cfOf` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.cfOf` |
-| `clamp` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.clamp` |
+| `clamp` | def | 2026-09-09-evaluation-ecosystem-realization | prose | `Workspace.Deference.Contrib.EvaluationEcosystem.clamp` |
 | `closeReceipt` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.closeReceipt` |
 | `closeSentence` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.closeSentence` |
 | `commitIndex` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.commitIndex` |
@@ -746,7 +806,7 @@ change, and the count of those is the size of the free choice remaining.
 | `traceAtCommit` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.traceAtCommit` |
 | `validAnswer` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.validAnswer` |
 | `validClose` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.validClose` |
-| `w1` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1` |
+| `w1` | def | 2026-09-09-evaluation-ecosystem-realization | prose | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1` |
 | `w1Delegated` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Delegated` |
 | `w1Forged` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.w1Forged` |
 | `w1Mis` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Mis` |
@@ -909,7 +969,7 @@ change, and the count of those is the size of the free choice remaining.
 | `indicator` | def | 2026-09-15-li-corrigibility | wiki | `Workspace.Deference.Contrib.LICorrigibility.indicator` |
 | `neg` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.neg` |
 | `pair` | def | 2026-09-15-li-corrigibility | prose | `Workspace.Deference.Contrib.LICorrigibility.Witness.pair` |
-| `ramp` | def | 2026-09-15-li-corrigibility | wiki | `Workspace.Deference.Contrib.LICorrigibility.ramp` |
+| `ramp` | def | 2026-09-15-li-corrigibility | wiki, prose | `Workspace.Deference.Contrib.LICorrigibility.ramp` |
 | `rawOnly` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.Witness.rawOnly` |
 | `softWeight` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.softWeight` |
 | `top` | def | 2026-09-15-li-corrigibility | prose | `Workspace.Deference.Contrib.LICorrigibility.top` |
@@ -1263,7 +1323,7 @@ change, and the count of those is the size of the free choice remaining.
 | `declGap` | def | 2026-09-09-mediated-repair-dominance | wiki | `Workspace.Deference.Contrib.MediatedRepairDominance.declGap` |
 | `declRegret` | def | 2026-09-09-mediated-repair-dominance | wiki | `Workspace.Deference.Contrib.MediatedRepairDominance.declRegret` |
 | `expect` | abbrev | 2026-09-09-mediated-repair-dominance | note | `Workspace.Deference.Contrib.MediatedRepairDominance.expect` |
-| `ind` | abbrev | 2026-09-09-mediated-repair-dominance | wiki | `Workspace.Deference.Contrib.MediatedRepairDominance.ind` |
+| `ind` | abbrev | 2026-09-09-mediated-repair-dominance | wiki, prose | `Workspace.Deference.Contrib.MediatedRepairDominance.ind` |
 | `liftVal` | def | 2026-09-09-mediated-repair-dominance | Lean only | `Workspace.Deference.Contrib.MediatedRepairDominance.liftVal` |
 | `rawVal` | def | 2026-09-09-mediated-repair-dominance | Lean only | `Workspace.Deference.Contrib.MediatedRepairDominance.rawVal` |
 | `Completion` | def | 2026-09-07-reason-mediated-authorship | Lean only | `Workspace.Deference.Contrib.ActivatedValue.Completion` |
@@ -1427,6 +1487,49 @@ change, and the count of those is the size of the free choice remaining.
 | `Sensitive` | def | 2026-09-16-noncapture-compilation | Lean only | `Workspace.Deference.Contrib.ReasonSupply.Sensitive` |
 | `gatedPair` | def | 2026-09-16-noncapture-compilation | Lean only | `Workspace.Deference.Contrib.ReasonSupply.gatedPair` |
 | `gatedPair_validAt` | def | 2026-09-16-noncapture-compilation | Lean only | `Workspace.Deference.Contrib.ReasonSupply.gatedPair_validAt` |
+| `Arm` | inductive | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.Arm` |
+| `Balanced` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.Balanced` |
+| `Maximises` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting.Maximises` |
+| `Maximises` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.Maximises` |
+| `RefSetting` | structure | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting` |
+| `RefSetting.ofSetting` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting.ofSetting` |
+| `Shat` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting.Shat` |
+| `Shat` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.Shat` |
+| `TwoArm` | structure | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm` |
+| `What` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting.What` |
+| `What` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.What` |
+| `alt` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.alt` |
+| `cell` | def | unrecorded | note, prose | `Workspace.Deference.Contrib.ReferenceMeasurement.cell` |
+| `constTests` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.constTests` |
+| `contrast` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.contrast` |
+| `e` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting.e` |
+| `e` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.e` |
+| `exArm` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exArm` |
+| `exInt` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exInt` |
+| `exLoss` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exLoss` |
+| `exP` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exP` |
+| `exPay` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exPay` |
+| `exY` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exY` |
+| `exclI0` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.exclI0` |
+| `exclI1` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.exclI1` |
+| `exclY` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.exclY` |
+| `exf` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exf` |
+| `exαζ` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exαζ` |
+| `exαπ` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exαπ` |
+| `exβ` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exβ` |
+| `exζ` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exζ` |
+| `exπ` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.exπ` |
+| `lift` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.lift` |
+| `liftPriced` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.liftPriced` |
+| `lossAct` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.lossAct` |
+| `lossThenPolicy` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.lossThenPolicy` |
+| `lossThenRef` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.lossThenRef` |
+| `poolP0` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.poolP0` |
+| `poolP1` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.poolP1` |
+| `poolQ0` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.poolQ0` |
+| `poolQ1` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.ReferenceMeasurement.Necessity.poolQ1` |
+| `toSetting` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.RefSetting.toSetting` |
+| `twoArm` | def | unrecorded | prose | `Workspace.Deference.Contrib.ReferenceMeasurement.Example.twoArm` |
 | `Audit` | structure | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.ScoringTheorem.Audit` |
 | `D1a` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Audit.D1a` |
 | `D1b` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Audit.D1b` |
@@ -1437,14 +1540,14 @@ change, and the count of those is the size of the free choice remaining.
 | `D5` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Audit.D5` |
 | `D6` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Audit.D6` |
 | `Indep` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Audit.Indep` |
-| `alt` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Witness.alt` |
+| `alt` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.ScoringTheorem.Witness.alt` |
 | `base` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.ScoringTheorem.Witness.base` |
 | `bw` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.bw` |
 | `course` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Witness.course` |
 | `es` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Audit.es` |
 | `evalOf` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.ScoringTheorem.evalOf` |
 | `g₂` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Witness.g₂` |
-| `ind` | def | 2026-11-10-legitimacy-definition-prosecution | wiki | `Workspace.Deference.Contrib.ScoringTheorem.ind` |
+| `ind` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.ScoringTheorem.ind` |
 | `joint` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.ScoringTheorem.joint` |
 | `marg` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.marg` |
 | `mk` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.ScoringTheorem.Witness.mk` |
@@ -1485,7 +1588,7 @@ change, and the count of those is the size of the free choice remaining.
 | `declAtS` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.Sincerity.declAtS` |
 | `deviatesS` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.Sincerity.deviatesS` |
 | `frameS` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.Sincerity.frameS` |
-| `lift` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.Sincerity.Rows.lift` |
+| `lift` | def | 2026-10-01-thin-legitimacy-and-effective-authority | prose | `Workspace.Deference.Contrib.Sincerity.Rows.lift` |
 | `row20Lie` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.Sincerity.Rows.row20Lie` |
 | `row20TrueLie` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.Sincerity.Rows.row20TrueLie` |
 | `sincere` | def | 2026-10-01-thin-legitimacy-and-effective-authority | prose | `Workspace.Deference.Contrib.Sincerity.sincere` |
@@ -2088,7 +2191,7 @@ change, and the count of those is the size of the free choice remaining.
 | `l1` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.GatedChoice.l1` |
 | `massOff` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.GatedChoice.massOff` |
 | `pref` | def | unrecorded | prose | `Workspace.Normativity.Contrib.GatedChoice.Witness.pref` |
-| `ramp` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.GatedChoice.ramp` |
+| `ramp` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.GatedChoice.ramp` |
 | `softGate` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.GatedChoice.softGate` |
 | `total` | def | unrecorded | note, prose | `Workspace.Normativity.Contrib.GatedChoice.total` |
 | `u` | def | unrecorded | wiki, note, prose | `Workspace.Normativity.Contrib.GatedChoice.Witness.u` |

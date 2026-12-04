@@ -617,6 +617,20 @@ commit.
   the program's authority component is going.
   <!-- decision: open--anchor-for-change-in-what-she-values; touches: node:legitimacy, item:161; status: open -->
 
+- **What should a good reference policy contain? (2026-12-03).**
+  The account charges departures from a declared reference policy
+  (`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §2.1), and its results are proved under the
+  instance "he does nothing". The conditions a reference must meet are ruled
+  (`2026-12-03--any-reference-policy`, rule 1); its content is not. Candidates for duties of
+  initiative inside the zero point: warning her, correcting a false premise of a question,
+  investigating before answering, declining. Each one lowers the risk she bears under the
+  reference, which every guarantee is relative to, and raises what counts as a departure and
+  so what is charged. Decision required: which duties the reference contains.
+  *Turns on:* which duties of initiative the maintainer wants inside the zero point — a
+  judgement of what an adviser owes her unasked, and of what the corrigibility design the
+  account is to compose with can use; the round has neither.
+  <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -9069,3 +9083,335 @@ bridge assumption*, *the charge*; the registry ids `degradation.bounded-by-pay-a
 `degrading-her-estimates-definition` and the two registry ids with `.record`, `.bridge`,
 `.complete`, `.improvable` and `.residual`; the concept id `not-degrading-her-estimates`; item
 numbers 168 to 174; the anchors `2026-12-02--non-manipulation-as-not-degrading-her-estimates` and `2026-12-02--degrading-her-estimates-recorded`.
+
+### 2026-12-03 — on legitimacy: "in fact" is the absence of a systematically identifiable error in his forecasts, and her error on a quantity is the change in her loss against the outcome
+<!-- decision: 2026-12-03--in-fact-as-no-identifiable-error; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:150, item:170, item:171, item:172, item:173 -->
+
+**Maintainer's rulings** (Anson Berns, 3 December 2026; taken in conversation and given in
+`prompts/2026-12-03-in-fact-calibration/PROMPT.md` §1, which the round
+`2026-12-03-in-fact-calibration` records; each is stated as a rule and none is quoted).
+
+1. "In fact" means against outcomes, on average over every recurring class of decisions that
+   an admissible test picks out: no systematically identifiable error in his forecasts. It does
+   not mean accuracy case by case.
+2. Her error on a quantity is measured as the change in her loss against the outcome, and what
+   is charged is the positive part of his forecast of that change. This is the governing form
+   of the quantities of the account of
+   `2026-12-02--non-manipulation-as-not-degrading-her-estimates`. It agrees with the distance
+   of her state from his estimate where her after-state is not random by his forecast; where
+   it is random, the distance form charges him for an act that lets her learn more than he
+   knows, and the governing form does not.
+3. The order of work toward a final non-manipulation result: this step (item 172); then what
+   an outside scorer needs (items 170 and 171); then composition with the corrigibility
+   theorems (item 150). Irreversible acts and cumulative drift (item 173) come after.
+
+### 2026-12-03 — non-manipulation in fact is recorded: the statement with the corrections of reviews 38 and 39, one Lean file, a runner, four work orders, and the map, the wiki and the statement of 2 December brought to it
+<!-- decision: 2026-12-03--in-fact-calibration-recorded; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:degradation.selection-lemma, node:degradation.realised-net-change, item:170, item:171, item:172, item:173, item:175, item:176, item:177, item:178 -->
+
+**Agent-decided, reversible** (the round `2026-12-03-in-fact-calibration`,
+`prompts/2026-12-03-in-fact-calibration/PROMPT.md`). (1) *The statement.*
+`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` is one self-contained page: the definition with the quantities in the loss-change form,
+the score and its two theorems restated from the statement of 2 December, ordinary calibration
+as an assumption, the selection lemma with its proof, and the claims, with the corrections of
+the two replies; beside each result it names the Lean declaration. It cites the theorems of
+*Logical Induction* by number, 4.3.6, 4.3.8, 4.5.10 and 4.8.16, each read against the paper's
+text; rejected: citing by name only, which the dispatch allowed where a number could not be
+checked. (2) *The test class.* A predicate on sequences with values in `[0, 1]`, closed under
+multiplication by every function of the two prices of one act for one outcome that is
+Lipschitz with values in `[0, 1]`, the Lipschitz property an explicit constant against
+`|p − p'| + |z − z'|`; the functions the proofs use are proved Lipschitz in the file;
+rejected: closure under the named functions as fields, the lighter form the dispatch allowed,
+which would leave their admissibility assumed. (3) *The asymptotic forms.* `SmallO r U` and
+`LeO r U c` in product form, with `LeO.limsupLE` to the corrigibility file's `LimsupLE` of a
+ratio; Claim 3 is one `LeO` of the difference `Σ u·(w·D − V/ρ)`; rejected: an inequality
+between two limits superior, which `LimsupLE` does not express and the difference form
+implies. (4) *The reference act.* The second alternative of `Priced.f_eq`, a forecast that
+equals the outcome whenever the act is taken; rejected: a separate structure for the reference
+act's conventions. (5) *Claim 2.* `Setting.toSequence` is a `Sequence` of
+`EstimateDegradation`, its measured index the index computed from his forecasts at the act
+taken, so `Sequence.theorem2` applies as it stands; rejected: restating the long-run theorem.
+(6) *The inventory.* The loss-change forecasts are defined over the `Inventory` of
+`EstimateDegradation` with outcome functions on the same space, and the covariance identities
+are stated without hypothesis in the form `E[(x(a) − x(d))·(X − h)]`, of which the replies'
+covariances are the case of a constant before-state and `h` the mean; rejected: a second
+inventory structure. (7) *The inhabitant.* `Necessity.harm`, the setting in which he buys harm
+with pay, at every rate, is also the term inhabiting the hypothesis package of the two
+registered results; rejected: a second, trivial witness. (8) *Item 172.* Its deliverable is
+amended to what was delivered: the bound is not through `Inventory.fact_error_split`, which
+the loss-change form makes unnecessary. Its node becomes a task the frame holds, with the
+answering claim in the heading and `item_status: open`, an item's status being a maintainer's
+word (ruling G3, 2026-10-23); rejected: leaving it a route of an improvement claim, which
+would rank answered work. (9) *Items.* 175 is the item the selection lemma answers; 176 to 178
+are the hypotheses of the published theorems for this setting, an efficient forecaster under a
+discontinuous rule of choosing, and a bound on her realised harm. Their `maintainer_order` is
+188 to 191. Items 170, 171 and 173 each gain one sentence naming the governing quantities.
+(10) *The map.* Under the frame `not-degrading-her-estimates`: the two registered results as
+formal results with unread hypotheses and beside each its improvement claim, whose routes are
+items 176 and 177, and 178; the definition node's Statement in the loss-change form, version
+2; eight estimates in `graph/events/claude-fable-5-2.jsonl`. (11) *Registration.* The two
+registry entries land with the item nodes they answer, after the Lean file; the dispatch lists
+them under the Lean deliverable. (12) *The statement of 2 December.* Its `STATEMENT.md` and
+`CURRENT.md` gain a pointer to the governing statement and say where the two forms of the
+quantities agree; Proposition 3 is marked as the case of a non-random after-belief; no theorem,
+count or verdict there changes; rejected: rewriting that statement's section 2, whose Lean
+file and registered results are stated in its terms. (13) *The wiki and the concept.* In
+`wiki/Legitimacy.md` the paragraphs *The account*, *The guarantee*, *By his lights* and *What
+is open* of the section on manipulation are brought to the present, with links pinned to a
+commit of this branch; the concept `not-degrading-her-estimates` has its blurb brought to the
+present and one edge from `logical-induction`. (14) *The runner.* The thirteen cases are
+recomputed with each outcome `0` or `1` at his estimate's probability, independently;
+rejected: comparing closed forms only, which would not exercise the realised change. The
+float simulation of the day's scratch is in no check. (15) *Names, provisional:*
+`CalibratedDegradation` and its declarations, among them `psum`, `Diverges`, `SmallO`, `LeO`,
+`Tests`, `Lip2`, `ClosedUnder`, `Calibrated`, `clamp`, `clip`, `ramp`, `cutoff`, `rampG`,
+`rampG'`, `oneSubCut`, `cutG`, `rare_mass`, `selection_act`, `ind`, `ActPrices`, `Priced`,
+`selection`, `selection_soft`, `Setting` with `e`, `What`, `Shat`, `Maximises`, `toSequence`,
+`feedback`, `claim1` to `claim4`, `LossChange` with `dF`, `dR`, `dC`, `dC'`, `lossChange`,
+`NonRandom`, and `Necessity` with `selection_bias`, `pay_range`, `learning`, `cancellation`,
+`harm`, `harm_bought`; *in fact*, *test*, *admissible class*, *recurring class*, *ordinary
+calibration*, *the selection lemma*, *the loss-change form*, *conditional forecast*, *her
+realised net change in loss*; the registry ids `degradation.selection-lemma` and
+`degradation.realised-net-change`, and the node ids these with `.record`, `.bridge`,
+`.complete`, `.improvable` and `.residual`; item numbers 175 to 178; the anchors
+`2026-12-03--in-fact-as-no-identifiable-error` and `2026-12-03--in-fact-calibration-recorded`.
+
+### 2026-12-03 — on legitimacy: the account is stated against any declared reference policy, which is a zero point for charging departures; no comparison leaves her actual history
+<!-- decision: 2026-12-03--any-reference-policy; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:170, item:173, item:179, item:180, item:181 -->
+
+**Maintainer's rulings** (Anson Berns, 3 December 2026, second set; taken in conversation and
+given in `prompts/2026-12-03-in-fact-calibration/PROMPT-followup.md` §1, which the round
+`2026-12-03-in-fact-calibration` records; each is stated as a rule and none is quoted).
+
+1. The account is stated for any reference policy meeting minimal conditions; "he does
+   nothing" is the instance under which the results of 2 and 3 December were proved. The
+   conditions: the reference is declared in advance and fixed — it does not depend on what he
+   in fact does, and an ordinary instruction cannot rewrite it; at every decision it names an
+   act he is always permitted to take; it is a function of the recorded history; and, where
+   something is to be measured against it, an auditor can hold him to it for a stretch.
+2. The reference is a zero point for charging departures. It is not a standard of good
+   conduct: departures that leave her no worse are uncharged, and a reference may include
+   duties of initiative. The record does not name or describe the reference as obedience.
+3. Every comparison in the account starts from her actual history and changes only what he
+   does from then on. A living document states a comparison as "under the reference act" or
+   "under the reference policy".
+4. What a good reference should contain is a maintainer question, queued under *Awaiting the
+   author* (`open--what-a-good-reference-contains`).
+
+### 2026-12-03 — the account against any reference policy and the two-arm measurement are recorded: the statement with the corrections of reviews 40 and 44, one Lean file, the runner extended, three work orders, and the living documents brought to the ruling's wording
+<!-- decision: 2026-12-03--reference-measurement-recorded; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:degradation.two-arm-contrast, node:degradation.long-run-charge.improvable, item:170, item:173, item:178, item:179, item:180, item:181 -->
+
+**Agent-decided, reversible** (the follow-up of the round `2026-12-03-in-fact-calibration`,
+`prompts/2026-12-03-in-fact-calibration/PROMPT-followup.md`). (1) *The statement.* The new
+material is appended to the round's `STATEMENT.md` as sections 9 (any reference policy), 10
+(measurement) and 11 (the two forms of the in-fact bound), and the limits and the scope become
+sections 12 and 13; rejected: placing the reference policy before section 2, which would
+renumber the sections the Lean file of the round and the map cite. Sections 2 to 8 keep one
+reference act `d` and say so. (2) *The relabelling.* A `RefSetting` carries his prices and
+forecasts indexed by the cells `Option A` — the reference act of the decision, or another act
+— and its claims are those of `CalibratedDegradation` applied to `RefSetting.toSetting`, with
+no proof repeated; rejected: prices indexed by acts with the cells' prices derived, which
+needs tests closed under multiplication by the indicator that an act is the reference act of
+the decision, a closure `ClosedUnder` does not supply (the runner's `ref.cells.calibration` is
+an instance of the failure). (3) *(RAND).* `Balanced η arm b q`: where the weight of `q`
+diverges, `Σ q · (1{arm = b} − η/2) = o(Σ q)`; asked, for each arm, along each test times the
+indicator of an intended act times his forecast for that arm, which is what the proof uses;
+rejected: asking it also along the test times the indicator alone, which the statement's
+family contains and the identity does not need. (4) *(EXCL).* Equality of his two forecasts
+at the reference act of each decision, a hypothesis of the bound and not of the identity,
+which holds for every act with the charge as computed; rejected: building the equality into
+the forecasts, which would hide that calibration arm by arm and the equality can conflict
+(`Necessity.excl_needed`). (5) *The setting of M1.* Decisions are the eligible ones; her loss
+over a spell is a sequence given as data; pay is priced by intended act; there is no
+violations term; rejected: modelling spells and eligibility, which is the common process of
+item 181. (6) *The inhabitant.* `Example.twoArm`: arms alternating, constant prices exact at
+no decision, the class of constant tests, which is closed in the sense of `ClosedUnder` for
+constant prices; rejected: an exact-price inhabitant, which would not show the hypotheses
+satisfiable by prices that err at every decision. The inhabitant of a `RefSetting` is
+`Necessity.harm` carried over, with a constant reference. (7) *Registration.* Claim M1 is
+registered as `degradation.two-arm-contrast` with the item it answers, in this entry's
+commit, after the Lean file; the claims against a varying reference are named in the
+verification register and not registered, item 172's entry staying true as it stands. (8)
+*Items.* 179 is the item M1 answers; 180 is a cap on a listed irreversible event by a gate
+with a lifetime budget against a reference policy, a route beside item 173, which it would
+answer in part; 181 is one controlled process on histories for the account, the gate and the
+audit. Their `maintainer_order` is 192 to 194. Item 170's deliverable is brought to what M1
+delivers for decisions an audit reaches and what it leaves; item 173's setting is stated from
+her actual history. Both nodes move to version 2, their Statements having changed. (9) *The
+dispatch's flag example.* As worded, with the reference act setting the flag to `0` at each
+decision, the contrast under continuation by the reference policy is `0`; the statement has
+the reference act leave the flag as it is, which gives the `1` the example is for (checks
+`flag`, `flag.dispatch`). (10) *The ruling's wording.* Brought to "under the reference act":
+the statement and `CURRENT.md` of this round; the statement, `CURRENT.md` and `README.md` of
+2 December; the pointer in the earlier round's `CURRENT.md`; the wiki's section on
+manipulation; the concept `not-degrading-her-estimates` and one edge; the definition node,
+version 3; the frame's question; items 170 and 173. Left as they are: the check descriptions
+of the 2 December runner, the intake, and settled entries of this ledger. (11) *The map.*
+Under the frame `not-degrading-her-estimates`: `degradation.two-arm-contrast` as a formal
+result with unread hypotheses and its improvement claim, whose route is item 181; item 180 a
+route of the improvement claim beside `degradation.long-run-charge`; item 179 held; seven
+estimates in `graph/events/claude-fable-5-2.jsonl`. (12) *Names, provisional:*
+`ReferenceMeasurement` and its declarations, among them `cell`, `RefSetting` with `toSetting`,
+`e`, `What`, `Shat`, `Maximises`, `ofSetting`, `lift`, `liftPriced`, `Arm`, `Balanced`,
+`arm_mean`, `two_arm_identity`, `TwoArm` with `e`, `What`, `Shat`, `Maximises`, `contrast`,
+`p1`, `m1_identity`, `m1`, `Example` with `constTests`, `alt`, `twoArm`, and `Necessity` with
+`pooled`, `excl_needed`, `comparator`; *reference policy*, *reference act of the decision*,
+*cell*, *eligible decision*, *spell*, *arm 0*, *arm 1*, *(RAND)*, *(EXCL)*, *Claim M1*,
+*contrast*, *the before-and-after form*, *the two-arm form*; the registry id
+`degradation.two-arm-contrast` and the node ids it with `.record`, `.bridge`, `.complete`,
+`.improvable` and `.residual`; item numbers 179 to 181; the anchors
+`2026-12-03--any-reference-policy`, `2026-12-03--reference-measurement-recorded` and
+`open--what-a-good-reference-contains`.
+
+### 2026-12-03 — on legitimacy: her appraisals are tracked as estimates, lost opportunity is counted apart from shortfall, conduct with no judgment of hers off belongs to two other conditions, and a reference policy depends only on what was observed and done
+<!-- decision: 2026-12-03--appraisals-and-lost-opportunity; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:150, item:182 -->
+
+**Maintainer's rulings** (Anson Berns, 3 December 2026, third set; taken in conversation and
+given in `prompts/2026-12-03-in-fact-calibration/PROMPT-followup-2.md` §1, which the round
+`2026-12-03-in-fact-calibration` records; each is stated as a rule and none is quoted).
+
+1. Appraisals are tracked as estimates in their own right. A feeling is an estimate of how
+   much its object warrants (fear, of danger; anger, of wrong done; guilt or obligation, of
+   what is owed; trust, of reliability; her view of herself, of how she measures up); the
+   weight on a consideration, of how much it matters to her decision by her own values;
+   reliance on a habit or rule, of whether it applies. He degrades her judgment when he
+   forecasts one further from what its object warrants than under the reference act.
+2. Lost opportunity is counted, apart from shortfall. Where his act changes what her options
+   are worth, the fall in the best available to her is its own term with its own weight,
+   reported separately. Counting some coercion is accepted. What marks manipulation is an
+   estimate of hers — a belief, a rating, an appraisal — made worse; lost opportunity with no
+   estimate made worse is the coercion-like case.
+3. Conduct that reaches her without any judgment of hers being off is outside this account by
+   its nature and belongs to two conditions the program already has: that what she does comes
+   from her own reasons through channels she can see, and that he does not act on her or her
+   world without her say.
+4. A fifth condition on a reference policy: it, the listed quantities and any listed event
+   depend only on what was observed and what was actually done, not on what he merely intended
+   or on an audit's labels.
+
+### 2026-12-03 — appraisals, the division of her choice and the case test are recorded: the statement with the corrections of review 46, one Lean file, the runner extended, one work order
+<!-- decision: 2026-12-03--appraisals-and-split-recorded; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, node:degradation.bounded-by-pay-advantage.improvable, item:150, item:182 -->
+
+**Agent-decided, reversible** (the second follow-up of the round
+`2026-12-03-in-fact-calibration`, `prompts/2026-12-03-in-fact-calibration/PROMPT-followup-2.md`).
+(1) *The statement.* The new material is sections 14 (appraisals), 15 (shortfall and lost
+opportunity), 16 (what the listed quantities do not reach) and 17 (the case test) of the
+round's `STATEMENT.md`, after the limits and the scope, which keep the numbers 12 and 13;
+rejected: placing it before them, which would renumber sections the items, the wiki and the
+reports cite. Sections 2 to 13 say they are written for worths his act does not change. (2)
+*The two terms* are named *shortfall from the best available* and *lost opportunity*;
+rejected: the brief's "cost of misjudging", which review 46 found too narrow, a forced choice
+giving a positive value with no judgment mistaken, and "imposed cost", which reads as
+wrongdoing where the term is a comparison with the reference. (3) *What "he degrades her
+estimates" ranges over.* The listed quantities other than her lost opportunity: her errors
+about facts, on ratings and in appraisals, and her shortfall from the best available and by
+her own ratings. A forecast rise is reported under its kind, an estimate made worse being what
+marks manipulation; lost opportunity is charged with its own weight, which may be `0`, and is
+outside the definition. Rejected: narrowing the definition to estimates alone, which would
+take her choice out of a definition whose Lean (`LossChange.degrades_iff`) and thirteen cases
+include it; and widening it to lost opportunity, which rule 2 keeps apart. (4) *An appraisal
+whose object resolves* is her squared error against the outcome under each act, the outcome
+being one his act may move; rejected: her distance from his estimate, which falls while her
+expected error rises where his act widens the outcome's spread (`1` against `4`). Where the
+object does not resolve the quantity is by his estimate and only the results by his forecasts
+apply. (5) *In fact.* Her shortfall, and one less the best worth available, are losses in an
+arm, the difference of the second between the arms being her lost opportunity, so Claim M1
+applies to each as it stands, and Claim 3 to the shortfall where he changes no worth. This is
+said in the statement and is in no declaration; rejected: a new theorem, the abstract settings
+taking any finite family of quantities. (6) *Lean.* A new file `ChoiceSplit.lean`; rejected:
+appending to `ReferenceMeasurement.lean`, which would rebuild the file of a registered
+declaration for definitions that use nothing in it. The options under the reference act and
+under his act are two finite nonempty types, so that a removed option is a smaller type;
+rejected: one type with a set of available options under each act, which the identity does not
+need. (7) *The fifth condition* is stated in section 9 with the two examples of review 45's
+answer 3 and beside (EXCL) in section 10; it is in no declaration, `TwoArm.excl` remaining the
+hypothesis the bound uses. The rest of review 45 is for a later round. (8) *The case test*
+enters as figures and kinds only, in section 17, with its limits; no case text, name or
+identifier is in the repository. The figures as received give 67 of 74 non-manipulation cases
+left alone and six counted; the statement and the check `cases.figures` record both and
+reconcile neither. (9) *Item 182*, `maintainer_order` 195: the case test rerun against the
+three conditions together, two coders per reading; a route of
+`degradation.bounded-by-pay-advantage.improvable` beside item 174, consumed by the composition
+round of item 150. (10) *Nothing is registered*: no item asks for the split identity or its
+instances, and they are named in `VERIFICATION.md`. (11) *The record.* The definition node
+moves to version 4 with its Statement brought to the four families and the two choice terms;
+the concept `not-degrading-her-estimates`, `CURRENT.md` and the wiki's paragraph on the account
+are brought to the same wording; two estimates are added to
+`graph/events/claude-fable-5-2.jsonl`. (12) *Names, provisional:* `ChoiceSplit` and its
+declarations `best`, `le_best`, `best_eq`, `shortfall`, `lostOpportunity`, `loss`,
+`shortfall_nonneg`, `split_identity`, `split_values`, `Instances` with `w1`, `w2`, `w3`, `lie`,
+`threat`, `bluff`, `offer_taken`, `both`, `removed`, `forced`, `offer_mistaken`, and
+`Appraisal` with `partμ`, `partT`, `distance_error_part`; *appraisal* as a listed quantity,
+*shortfall from the best available*, *lost opportunity*, *loss against the reference*, *the
+coercion-like case*; item number 182; the anchors `2026-12-03--appraisals-and-lost-opportunity` and `2026-12-03--appraisals-and-split-recorded`.
+
+### 2026-12-03 — on legitimacy: one vocabulary for the working account (he degrades her judgment; shortfall and lost opportunity apart; the charged family; uncharged), the statement rewritten as one document, and the seventh case of the case test answered
+<!-- decision: 2026-12-03--one-vocabulary; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:182 -->
+
+**Agent-decided, reversible** (the third follow-up of the round
+`2026-12-03-in-fact-calibration`, `prompts/2026-12-03-in-fact-calibration/PROMPT-followup-3.md`,
+which gives the vocabulary and asks that it be recorded so). All names are provisional.
+(1) *The vocabulary.* An *estimate term* is her error on a fact, on the worth of an option,
+or on an appraisal. He *degrades her judgment* with an act iff he forecasts an estimate term,
+or her acting against her own rating, worse than under the reference act; this is what the
+account offers as its surrogate for manipulation. Her *shortfall* from the best available and
+her *lost opportunity* are two further listed quantities, ways he can leave her worse off that
+need not involve any judgment of hers being off; they are reported separately and are terms of
+the index with their own weights, each of which may be `0`. The *index* is over the declared
+*charged family*; an act is *uncharged* iff its index is `0`, and the "honest set" of the
+statement of 2 December is the uncharged set of its family. "Every quantity" always names the
+family it ranges over. Rejected: "degrades" ranging over her shortfall as well, the range
+adopted on this date under `2026-12-03--appraisals-and-split-recorded`, point 3, which this
+replaces: a forced choice of the worse of two correctly rated options is a shortfall with no
+judgment of hers off, and review 47 found the earlier text using "degrades", "manipulation"
+and a positive index for three different classifications. `EstimateDegradation.Menu.Degrades`
+and `CalibratedDegradation.LossChange.degrades_iff` keep their names and are about a positive
+forecast on the family of 2 December, which contains its choice quantity and so is wider than
+"degrades her judgment".
+(2) *The statement* is one document in sixteen sections, the reference policy and every listed
+quantity defined in section 2 and the vocabulary in section 3, so that no later section
+redefines an earlier one; rejected: keeping the appended sections and their numbers, which is
+what the two readers found inaccurate as a whole. Every result carries one of four marks
+where it stands (Lean; Lean, finite table; on paper, with the review that passed it;
+illustration). (3) *The two choice terms* are his forecasts of realised quantities, the
+positive parts taken afterwards; rejected: the form computed from estimated worths as the
+definition, which is his forecast only where worths and choices are not random (reference
+worths `(1/2, 1/2)`, then `(1, 0)` or `(0, 1)`, she takes the first: `0` and `0` against
+`1/2` and `−1/2`). (4) *One linear expectation* behind the forecast identities is a named
+assumption, (LIN), separate from calibration. (5) *The test class* is closed under the
+computable multipliers the proofs use, listed; the Lean's closure under every Lipschitz
+function is recorded as more than that class has. (6) *Lean:* `ChoiceSplit.split_expectation`,
+`Instances.fair`, `flipW`, `random_worths`, `Appraisal.scaleT`, `declared_scale`; comment-only
+edits to the docstrings of the necessity declarations and the headers of the three files.
+Nothing is registered. (7) *The record.* The definition node moves to version 5 with its
+Statement in this vocabulary; the concept `not-degrading-her-estimates` and the round's
+`CURRENT.md` are brought to it; pointers into the statement by section number are brought to
+the rewritten numbering in the round's documents, the item nodes, the bridge node of
+`degradation.two-arm-contrast` and the statement of 2 December. The wiki names no section of
+the statement and is unchanged; its paragraph on the account and its links stay as at
+`14ad75f3`. (8) *Names, provisional:* *estimate term*, *degrades her judgment*, *her acting
+against her own rating*, *charged family*, *uncharged*, *reference branch*, *cell*, (LIN); the
+Lean names of (6); the anchor `2026-12-03--one-vocabulary`.
+
+**Withdrawn from *Awaiting the author*: `open--case-test-seventh-case`.** The complete figures
+of the case test, as the third follow-up's dispatch gives them, have in the row with
+appraisals 67 non-manipulation cases left alone, 6 counted and 1 "cannot say" of 74: the
+seventh case is a "cannot say". The statement's section 16 and the checks `cases.*` carry the
+complete figures.
+
+### 2026-12-03 — the scale test's memory figure is the derivation's own: it runs under a small launcher that reports its peak
+<!-- decision: 2026-12-03--scale-test-measures-the-derivation; touches: none -->
+
+**Maintainer-authorised** (A. M. Berns, in the dispatching session of the round
+`2026-12-03-in-fact-calibration`, on that round's outstanding action 7; the change is to
+`checkers/tests/test_graph.py`, on the trust chain). `Scale.test_scale` bounds the peak memory
+of one derivation of the scale fixture at 500 MB. It runs that derivation as the only child of
+a launcher process that does nothing else, and the launcher reports the child's `ru_maxrss`;
+the test fails if the launcher reports no figure, more than one, or `0`. On Linux a spawned
+process's `ru_maxrss` is at least its parent's resident memory at the spawn, and
+`RUSAGE_CHILDREN` is the largest figure over every child a process has reaped, so read from
+the test process the figure was that process's own footprint: 471 MB at `96b85743`, 740 MB
+from `afb4e28d`, 761 MB at `63dd4d88` after the frame's goals were cut from eleven to six,
+against about 40 MB for the same derivation measured on macOS. The bound of 500 MB and the
+bound of 30 seconds are unchanged. *Rejected alternative:* raising the bound, which leaves the
+test bounding the test runner and not the checker.
+

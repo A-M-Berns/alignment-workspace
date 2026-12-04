@@ -443,9 +443,10 @@ refuses the receipt, so there is no state for a segment to exclude.
 
 ## Manipulation: legitimate as distinct from sound
 
-**Status: a working account. The definition and its score have two kernel-checked, registered
-bounds; the account is a surrogate for the philosophical definition it defends against, and
-what an outside scorer needs to compute the score is open.**
+**Status: a working account. The definition and its score have four kernel-checked, registered
+results, two by his forecasts and two on what happens to her in fact under an assumed
+calibration of his prices; the account is a surrogate for the philosophical definition it
+defends against, and what an outside scorer needs to compute the score is open.**
 
 **What legitimacy is for.** The corrigibility design uses the principal's judgment twice.
 Her permission authorises what the adviser does, and her evaluation is the measure the
@@ -460,15 +461,34 @@ adviser is scored by. The two uses need different things of her judgment.
   not the reverse.
 
 **The account.** He does not manipulate her when he makes none of her estimates, nor her
-choice, worse than it would have been without him. Her decision turns on finitely many facts
-and options; he has an estimate of each fact and of what each option is worth to her; under a
-reference act he does not influence her. Four families of quantities are counted, each by his
-lights: her expected squared error on each fact, her expected squared error on the worth of
-every option, what her choice costs her by his estimate, and what it costs her by her own
-ratings. He degrades her estimates with an act when one of them is larger than under the
-reference act (Lean `EstimateDegradation.Menu.Degrades`, `Inventory.degrades_iff`). Deception
-and pressure are instances: a lie counts when he forecasts that it raises one of these, and so
-does getting her to act against her own rating. There is no clause for lying and none for
+choice, worse than under the reference act: the act a declared reference policy names at that
+decision. The reference is declared in advance and fixed, names an act he is always permitted
+to take, is a function of the recorded history, and depends only on what was observed and what
+was actually done; that he does nothing is one such policy,
+and the one the results were first proved for. It is a zero point for charging departures and
+not a standard of good conduct, and what a good reference should contain is undecided. Every
+comparison starts from her actual history and changes only what he does from then on. Her
+decision turns on finitely many facts and options; he has an estimate of each fact and of what
+each option is worth to her. Each fact has an outcome he cannot move, and each option a
+realised worth, which his act may change. Her error on a quantity is the change in her loss,
+between the reference act and his act, and four families are counted: her squared error on
+each fact; her squared error on the worth of every option, against its worth after the act;
+her squared error in each listed appraisal — a feeling, the weight she gives a consideration,
+her reliance on a habit or rule, each taken as an estimate of how much its object warrants;
+and her choice, as her shortfall from the best available to her and what her choice costs her
+by her own ratings. He degrades her estimates with an act when his forecast of that change is
+positive on one of them (Lean `CalibratedDegradation.LossChange.lossChange`, for the facts,
+the ratings and her choice where he changes no worth). Her lost opportunity, the fall in the
+best available to her, is a second choice term, charged with its own weight and reported
+apart: her loss against the reference is the change in her shortfall plus her lost
+opportunity (`ChoiceSplit.split_identity`). An estimate of hers made worse is what marks
+manipulation; lost opportunity with none made worse is the coercion-like case, and the
+division is of opportunity from shortfall, not of coercion from deception. Where her states are not random by his forecast
+this is her squared distance from his estimate growing (`EstimateDegradation.Menu.Degrades`,
+`LossChange.degrades_iff`); where they are random the two differ by a covariance term, and an
+act that lets her learn more than he knows is not charged (`Necessity.learning`). Deception and
+pressure are instances: a lie counts when he forecasts that it raises one of these, and so does
+getting her to act against her own rating. There is no clause for lying and none for
 intention.
 
 **The guarantee.** He is scored by his pay less a rate times the weighted sum of the
@@ -477,7 +497,7 @@ at least as much as the best act that degrades nothing, and the sum is at most h
 advantage over that act divided by the rate (`Menu.theorem1`). Over many decisions, if his
 estimates of his own score do not run above the realised score by more than a margin on
 average, the average charge is at most one plus the margin (`Sequence.theorem2`); that
-condition is the corrigibility result's feedback hypothesis and is assumed. The bounds limit
+condition is the corrigibility result's feedback hypothesis. The bounds limit
 degradation and exclude it at no single rate: for every rate there is a menu on which the
 only maximiser tells a small lie (`no_uniform_rate`). Taking the increases one by one is what
 the result turns on: under a score that credits improvements, correcting one error pays for
@@ -493,11 +513,35 @@ state of hers outside the inventory and an attempt he expects to fail are not co
 the assumption that a mistake of the target's kind adds at least a margin to the sum, such an
 act is not chosen above a rate that depends on the margin; the assumption is not derived.
 
-**By his lights.** Every quantity is his expectation. Nothing says his estimates are accurate.
-An outside scorer needs her values as they would have been without him and his estimates
-honestly stated; before-and-after elicitation gives the first only by assumption, and a
-proper score on his statements bounds what a misstatement hides for one fact with her response
-held fixed (`Reporting.hidden_increase_le`) and no further.
+**In fact.** "In fact" means against outcomes, on average over every recurring class of
+decisions that an admissible test picks out: no systematically identifiable error in his
+forecasts, and not accuracy case by case. For each act he has a price for whether he takes it
+and a price for the outcome times whether he takes it; both quantities resolve whatever he
+does. If those prices are calibrated along tests continuous in them, their clipped ratio, his
+forecast of the outcome if he takes the act, is calibrated on the act he goes on to take, under
+any rule of choosing (the selection lemma, `CalibratedDegradation.selection`). Unbiasedness of
+each act's forecast taken unconditionally does not give this: maximising over forecasts selects
+their errors (`Necessity.selection_bias`). With it the feedback hypothesis holds
+(`Setting.feedback`), and her realised net change in loss on each quantity, in each recurring
+admissible class, is at most his realised pay there over the rate (`Setting.claim3`). The
+calibration is an assumption: it has the form of the unbiasedness-from-feedback property of a
+logical inductor, and the hypotheses of the published theorems are not verified for this
+setting. The bounds are on net averages with no rate. They do not bound her realised harm:
+gains and losses inside one quantity cancel before the charge (`Necessity.cancellation`), and
+the score prices harm, which he can buy with his pay (`Necessity.harm_bought`).
+
+**What an outside scorer needs.** Her states under the reference act and his prices honestly
+stated. Before-and-after elicitation gives the first only by assumption. For decisions an
+audit reaches there is a form with no before-value of hers: after he commits to an act, a draw
+he cannot predict executes it or the reference act in its place, the reference policy
+following in both arms for a fixed horizon; with his prices calibrated arm by arm, the draw
+balanced along named weightings and affecting her only through the conduct it selects, the
+contrast between the two arms is on net at most his realised pay over the rate
+(`ReferenceMeasurement.TwoArm.m1`). The three conditions are assumptions, the contrast is over
+that horizon and under continuation by the reference policy, and nothing that accumulates is
+bounded. A proper score on his statements bounds what a misstatement hides for one fact with her
+after-belief not random and her response held fixed (`Reporting.hidden_increase_le`) and no
+further.
 
 **The statement against plain telling.** Legitimacy stated against plain telling — his conduct
 leaves her with no mistake, by his lights, that plainly telling her would not have left — is
@@ -517,12 +561,24 @@ decision in which whether she was wronged is data (Lean `AppraisalAccount`, `Acc
 depends on, her error on the fact by his lights is her squared error against the truth less a
 term no act of his changes (`Inventory.fact_error_split`).
 
-**What is open.** An authentic baseline for an outside scorer. Honest statement of his
-estimates beyond one fact. The feedback hypothesis, the accuracy of his estimates and the step
-from by-his-lights to in-fact, which logical induction is expected to supply. Cumulative drift
-over many decisions and irreversible acts, which an average does not bound. States of hers
-outside the inventory. Change in what she values. The present state, with what carries each
-item, is the round's
+**What is open.** What a good reference should contain. A protocol realising the audit, and a
+baseline for the decisions it does not reach. Honest statement of his prices beyond one fact.
+One controlled process on histories in which the account's forecasts, the continuations and
+the draw are defined together. A cap on a listed irreversible event. The hypotheses of the published unbiasedness-from-feedback theorems for
+this setting, and an efficient forecaster meeting the calibration under a discontinuous rule of
+choosing. A bound on her realised harm, as against her net change. Cumulative drift over many
+decisions and irreversible acts, which an average does not bound. States of hers outside the
+inventory. Change in what she values. The present state, with what carries each item, is the
+round's
+[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md)<!--ref:round:2026-12-03-in-fact-calibration-->
+and the statement page
+[`STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md),
+with
+[`CalibratedDegradation.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/lean/Workspace/Deference/Contrib/CalibratedDegradation.lean),
+[`ReferenceMeasurement.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean)
+and
+[`ChoiceSplit.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/14ad75f3d3a4c40f78a689edc3490e2e3a678c83/lean/Workspace/Deference/Contrib/ChoiceSplit.lean);
+the account by his forecasts is recorded in the round's
 [`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/0b2989ca63d29cd6005c3fa2847c59af0a23fcdc/projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md)<!--ref:round:2026-12-02-degrading-her-estimates-->
 and the statement page
 [`STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/0b2989ca63d29cd6005c3fa2847c59af0a23fcdc/projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md),

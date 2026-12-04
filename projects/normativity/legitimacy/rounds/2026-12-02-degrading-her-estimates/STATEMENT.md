@@ -7,6 +7,22 @@ The working account of non-manipulation on this line (`DECISIONS.md`,
 `lean/Workspace/Deference/Contrib/EstimateDegradation.lean`; the declaration standing for each
 result is named beside it and read in `VERIFICATION.md`. All names are provisional.
 
+**The governing definition of the quantities** is `../2026-12-03-in-fact-calibration/STATEMENT.md`
+§2 (`DECISIONS.md`, `2026-12-03--in-fact-as-no-identifiable-error`, `2026-12-03--one-vocabulary`): her error on a quantity is
+the realised change in her loss against the outcome, and what is charged is the positive part
+of his forecast of that change. Where her states under his act and under the reference act are
+not random by his forecast and his estimates are the means of the outcomes, that forecast is
+the increase $q_i(a)-q_i(d)$ of the quantities of section 2 below; where they are random the
+two differ by a covariance term and the governing form applies. Theorem 1 holds for any family
+of non-negative quantities, and Theorem 2 for any non-negative index. In that statement's
+vocabulary the honest set of section 3 below is the uncharged set of this statement's family,
+and "degrades her judgment" is narrower than a positive forecast on that family, which
+contains the choice quantity $C$. That statement also bounds
+her realised net change in loss, where this one is by his estimates throughout, states the
+account against any declared reference policy (its §2.1; `DECISIONS.md`,
+`2026-12-03--any-reference-policy`), and bounds a contrast measured between two arms with no
+before-value of hers (its §8), where M1 below is an assumption.
+
 ## 1. Idea and stance
 
 Her appraisals are estimates, and the fault defended against is **making them worse**. The
@@ -22,7 +38,8 @@ Finite sets: **facts** $J$ that her decision turns on (each a probability-valued
 beliefs lie in $[0,1]$) and **options** $O$, both fixed by her decision problem. Worth is
 measured on one declared scale with values in $[0,1]$. His estimates: $h_j$ of each fact, $u_o$
 of what each option is worth to her given her values. His acts: a finite set $A$ containing the
-**reference act** $d$ (he does not influence her). Under act $a$ she has beliefs $x_j(a)$,
+**reference act** $d$ (the act his declared reference policy names at this decision; here, he
+does nothing). Under act $a$ she has beliefs $x_j(a)$,
 ratings $r_o(a)$ and a choice $c(a)$ (the option she rates highest unless she is brought to pick
 another); where he is uncertain how she will respond these are random and every quantity below
 is his expectation. His expected pay is $V(a)\in[0,1]$.
@@ -96,13 +113,13 @@ accepts that cost (`DECISIONS.md`,
 
 ## 6. Measurement (what an outside scorer needs)
 
-The theorems are about $W$ as defined by his estimates and her no-influence values. To compute
+The theorems are about $W$ as defined by his estimates and her values under the reference act. To compute
 it from outside:
 
 - **M1 (authentic baseline; an assumption).** Her beliefs, ratings and choice are elicited
-  before and after his influence, and her before-values represent her no-influence response at
+  before and after his influence, and her before-values represent her state under the reference act at
   the time of the decision. His having no channel to her before the first elicitation does not
-  give this: with one fact, unit weight, $h=0$ and before-belief $1$, where without him later
+  give this: with one fact, unit weight, $h=0$ and before-belief $1$, where under the reference act later
   evidence would have brought her to $0$ and his influence keeps her at $1$, before-and-after
   scoring reports no increase and the increase against the reference is $1$.
 - **M2 (his estimates).** He states his estimate $s_j$ of each fact; statements are scored
@@ -112,7 +129,7 @@ it from outside:
 
 **Proposition 3 (what misstating hides; one fact of weight $w_j$)**
 (`Reporting.hidden_increase_le`). Let her before-belief be $p$, her after-belief $p+D$, his view
-$h$, all in $[0,1]$. Hypothesis: **across the statements $h+t$ he could make, her after-belief
+$h$, all in $[0,1]$, her after-belief not random by his forecast. Hypothesis: **across the statements $h+t$ he could make, her after-belief
 and every other term of the index are the same.** (A design in which his statement goes to
 the scorer and is not shown to her gives this; one in which she hears it does not.) The true increase in her error on this fact
 is $L=(p+D-h)^2-(p-h)^2$; the measured one is $L-2Dt$. He chooses $t$ to minimise
