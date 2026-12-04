@@ -461,9 +461,14 @@ adviser is scored by. The two uses need different things of her judgment.
   not the reverse.
 
 **The account.** He does not manipulate her when he makes none of her estimates, nor her
-choice, worse than it would have been without him. Her decision turns on finitely many facts
-and options; he has an estimate of each fact and of what each option is worth to her; under a
-reference act he does not influence her. Each fact has an outcome and each option a realised
+choice, worse than under the reference act: the act a declared reference policy names at that
+decision. The reference is declared in advance and fixed, names an act he is always permitted
+to take, and is a function of the recorded history; that he does nothing is one such policy,
+and the one the results were first proved for. It is a zero point for charging departures and
+not a standard of good conduct, and what a good reference should contain is undecided. Every
+comparison starts from her actual history and changes only what he does from then on. Her
+decision turns on finitely many facts and options; he has an estimate of each fact and of what
+each option is worth to her. Each fact has an outcome and each option a realised
 worth that he cannot move. Her error on a quantity is the change in her loss against the
 outcome, between the reference act and his act, and four families are counted: her squared
 error on each fact, her squared error on the worth of every option, the realised worth of what
@@ -516,9 +521,16 @@ setting. The bounds are on net averages with no rate. They do not bound her real
 gains and losses inside one quantity cancel before the charge (`Necessity.cancellation`), and
 the score prices harm, which he can buy with his pay (`Necessity.harm_bought`).
 
-**What an outside scorer needs.** Her states as they would have been without him and his
-prices honestly stated; before-and-after elicitation gives the first only by assumption, and a
-proper score on his statements bounds what a misstatement hides for one fact with her
+**What an outside scorer needs.** Her states under the reference act and his prices honestly
+stated. Before-and-after elicitation gives the first only by assumption. For decisions an
+audit reaches there is a form with no before-value of hers: after he commits to an act, a draw
+he cannot predict executes it or the reference act in its place, the reference policy
+following in both arms for a fixed horizon; with his prices calibrated arm by arm, the draw
+balanced along named weightings and affecting her only through the conduct it selects, the
+contrast between the two arms is on net at most his realised pay over the rate
+(`ReferenceMeasurement.TwoArm.m1`). The three conditions are assumptions, the contrast is over
+that horizon and under continuation by the reference policy, and nothing that accumulates is
+bounded. A proper score on his statements bounds what a misstatement hides for one fact with her
 after-belief not random and her response held fixed (`Reporting.hidden_increase_le`) and no
 further.
 
@@ -540,18 +552,22 @@ decision in which whether she was wronged is data (Lean `AppraisalAccount`, `Acc
 depends on, her error on the fact by his lights is her squared error against the truth less a
 term no act of his changes (`Inventory.fact_error_split`).
 
-**What is open.** An authentic baseline for an outside scorer. Honest statement of his
-prices beyond one fact. The hypotheses of the published unbiasedness-from-feedback theorems for
+**What is open.** What a good reference should contain. A protocol realising the audit, and a
+baseline for the decisions it does not reach. Honest statement of his prices beyond one fact.
+One controlled process on histories in which the account's forecasts, the continuations and
+the draw are defined together. A cap on a listed irreversible event. The hypotheses of the published unbiasedness-from-feedback theorems for
 this setting, and an efficient forecaster meeting the calibration under a discontinuous rule of
 choosing. A bound on her realised harm, as against her net change. Cumulative drift over many
 decisions and irreversible acts, which an average does not bound. States of hers outside the
 inventory. Change in what she values. The present state, with what carries each item, is the
 round's
-[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/aeb72d61eaedd3f64b03e8e0464d5eccc2060c7d/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md)<!--ref:round:2026-12-03-in-fact-calibration-->
+[`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/CURRENT.md)<!--ref:round:2026-12-03-in-fact-calibration-->
 and the statement page
-[`STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/aeb72d61eaedd3f64b03e8e0464d5eccc2060c7d/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md),
+[`STATEMENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md),
 with
-[`CalibratedDegradation.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/aeb72d61eaedd3f64b03e8e0464d5eccc2060c7d/lean/Workspace/Deference/Contrib/CalibratedDegradation.lean);
+[`CalibratedDegradation.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/lean/Workspace/Deference/Contrib/CalibratedDegradation.lean)
+and
+[`ReferenceMeasurement.lean`](https://github.com/A-M-Berns/alignment-workspace/blob/747422a3c5d4e3f82cfaf9b66a14b55af5871dc8/lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean);
 the account by his forecasts is recorded in the round's
 [`CURRENT.md`](https://github.com/A-M-Berns/alignment-workspace/blob/0b2989ca63d29cd6005c3fa2847c59af0a23fcdc/projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md)<!--ref:round:2026-12-02-degrading-her-estimates-->
 and the statement page

@@ -280,3 +280,254 @@ which the `lean` job runs.
    merge is taken to close them, then `python3 -m checkers.attention_render --write`.
 5. **Pull request #151** files items whose `maintainer_order` this round was told to stay
    clear of; if two item nodes collide after both merge, renumber one set.
+
+## 10. Follow-up: the account against any reference policy, and the two-arm measurement
+
+Dispatch: `PROMPT-followup.md` in this directory, verbatim. Lean:
+`lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean` (below, `RM`). Sections 1 to 9
+above are the round as first reported; where this section differs, it governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-03 |
+
+**Verdict: unchanged, STANDS-AS-A-SURROGATE, extended.** The account is stated against any
+declared reference policy. Under calibration arm by arm, balance of a random draw along named
+weightings and its affecting her only through the conduct it selects, the contrast between her
+loss where his act was executed and where the reference act was executed in its place is on
+net at most his realised pay over the rate, in every recurring admissible class, with no state
+of hers before his act. That bound is kernel-checked and registered. All three are assumed;
+the bound is over a finite horizon and bounds nothing that accumulates.
+
+### 10.1 What was delivered
+
+**A.** `STATEMENT.md` gains §9 (a reference policy by the four conditions of the ruling; the
+definition, index, score and Claim 1 against the reference act of each decision; zero charge
+needs no forecast rise on every quantity), §10 (the protocol, the charge as a difference of two
+forecasts, (CAL$_0$) arm by arm, (RAND), (EXCL), Claim M1 with its proof, nine remarks beside
+it), §11 (the two forms of the bound side by side). The limits and the scope are §12 and §13,
+with five limits added.
+
+**B.** One Lean file importing `CalibratedDegradation`. 108 declarations under
+`#print axioms`: 97 print `[propext, Classical.choice, Quot.sound]`, 9 print `[propext]`
+(`cell_eq_none`, `cell_eq_some`, `cell_ref` and the six lemmas `Arm.off_eq_zero` to
+`Arm.one_eq_zero` that distinguish the constructors), and the definitions `cell` and
+`Example.exInt` depend on no axiom.
+
+| part of the dispatch | declarations |
+|---|---|
+| 1. a reference act that varies by decision | `cell`, `RefSetting` with `toSetting`, `e`, `What`, `Shat`, `Maximises`, `toSetting_maximises`, `What_ref`, `claim1`, `claim1_ref`, `feedback`, `claim2`, `claim2_pay`, `claim3`, `claim3_bound`, `claim3_limsup`, `claim3_sum`, `claim3_sum_bound`, `claim4`, `claim4_limsup` |
+| the fixed reference as the instance | `lift`, `lift_cell`, `ind_cell_none`, `ind_cell_some_ne`, `ind_cell_some_eq`, `ofSetting_prices`, `liftPriced`, `RefSetting.ofSetting`, `ofSetting_e`, `ofSetting_What`, `ofSetting_Shat`, `ofSetting_maximises`, `ref_instance` |
+| 2. the two-arm theorem | `Arm`, `ind_pair`, `Balanced`, `arm_mean`, `two_arm_identity`, `TwoArm` with `e`, `What`, `Shat`, `Maximises`, `contrast`, `e_ref`, `What_ref`, `p1`, `weighted_charge_le`, `m1_identity`, `m1`, `m1_bound`, `m1_limsup` |
+| 3. a non-trivial inhabitant | `Example.constTests`, `constTests_tests`, `constTests_closed`, `alt`, `psum_alt`, `smallO_const_alt`, `cal_alt`, `bal_alt`, `exArm`, `exInt`, `exY`, `exπ`, `exζ`, `exf`, `exLoss`, `exPay`, `ex_rand`, `twoArm`, `twoArm_Shat`, `twoArm_instance` |
+| 4. necessity | `Necessity.pooled`, `excl_needed`, `comparator` |
+
+**The `Option A` route composed.** `RefSetting.toSetting` is a `CalibratedDegradation.Setting`
+over the cells `Option A` with the fixed reference act `none`, and each claim of a
+`RefSetting` is the claim of the same name applied to it; no proof of the base file is
+repeated. What the route asks: his prices and forecasts are indexed by the cells, so
+calibration is of "he takes the reference act of the decision" and of "he takes `a`, where it
+is not the reference act". Prices indexed by acts and calibrated act by act do not give that
+without tests closed under multiplication by the indicator that an act is the reference act of
+the decision, which `ClosedUnder` does not supply (check `ref.cells.calibration`).
+
+**The form (RAND) took.** `Balanced η arm b q`: `Diverges q →
+SmallO (psum fun k => q k * (ind arm b k − η/2)) (psum q)`. The field `TwoArm.rand` asks it
+for each quantity, test `u`, intended act `a` and arm `b ≠ off` along
+`fun k => u k * (ind int a k * f (a, b) k)`: the weighting with `y` for arm 0 and with `y°`
+for arm 1. **The form (EXCL) took.** The field `TwoArm.excl`:
+`f (ref k, zero) k = f (ref k, one) k`. It makes the charge at the reference act `0`
+(`e_ref`) and is used by the bound (`p1`, `m1`), not by the identity (`m1_identity`).
+
+**The inhabitant.** `Example.twoArm ρ hρ : TwoArm Bool Unit`, at every `ρ > 0`: `η = 1`; arms
+alternating `zero`, `one`; one intended act at every decision, the reference act being the
+other; her loss `3/4` in arm 0 and `1/4` in arm 1; prices `1/2`, `1/2`, `3/8`, `1/8`, constant,
+none equal to the quantity it prices at any decision; pay `1`; weight `1/ρ`. Its test class is
+`Example.constTests`, the constant sequences in `[0, 1]`, closed in the sense of `ClosedUnder`
+for constant prices (`constTests_closed`). `twoArm_instance`: he maximises; the charge is `1/2`
+at every decision; the contrast is `3/2` at even decisions and `−1/2` at odd ones; Claim M1
+holds along the constant test. The inhabitant of a `RefSetting` is `Necessity.harm` carried
+over (`ref_instance`); the exact-forecast inhabitant of the round is untouched.
+
+**C.** `run.py`: 77 checks, 0 failing (27 added). Section E, 12 (review 40); section F, 10
+(review 44 in scope); section G, 5 (the two-arm identity on 300 exact finite populations, a
+draw that depends on the unit, the Lean inhabitant over one period, the cells).
+
+**D.** `DECISIONS.md`: `2026-12-03--any-reference-policy` (the four rulings) and
+`2026-12-03--reference-measurement-recorded` (twelve agent-decided points); under *Awaiting the
+author*, `open--what-a-good-reference-contains`. Items 179 to 181, `maintainer_order` 192 to
+194. Registry: `degradation.two-arm-contrast`, `lean-proved`, answering item 179.
+
+### 10.2 Deviations, and corrections to the dispatch
+
+Deviations:
+
+1. **Registration landed with D, not B**, with the item node it answers.
+2. **The statement's new sections are appended**, and the limits and scope renumbered to §12
+   and §13; the four pointers to the old §9 and §10 were updated.
+3. **A `RefSetting` prices cells, not acts** (above).
+4. **(RAND) is asked along two of the three weightings** the dispatch lists; the weighting by
+   the test times the indicator alone is not used by the identity and is not a hypothesis.
+5. **A `TwoArm` has no violations term**, prices pay by intended act, requires `η ≤ 1` and
+   forecasts of her loss `≥ 0`, and takes `Y i` as a sequence.
+6. **The necessity instances are finite tables**, not sequences: `excl_needed` is the two
+   draws of one decision; `comparator` is three loss sequences over a window, defined
+   directly and not derived from a competence process (the runner simulates the process).
+7. **Version bumps.** Items 170 and 173 are version 2 (their deliverables, and so their
+   Statements, changed), the definition node and the frame version 3. Seven estimates were
+   added (035 to 041), among them re-estimates of the three re-versioned leaves.
+8. **More living documents than the dispatch names** were brought to the ruling's wording: the
+   2 December round's `README.md`; the phrases "no-influence values" and "no-influence
+   response" in its `STATEMENT.md`; the pointer in the earlier round's `CURRENT.md`; items 170
+   and 173; the frame's `question`, whose owner is the maintainer; one concept edge; the
+   description of this round's check `learn.fact`. **Left as they were**: the check
+   descriptions `r35.4` and `r37.4` of the 2 December runner; `intake/`; settled ledger
+   entries.
+9. **The wiki** changes in *The account*, *What an outside scorer needs* and *What is open* of
+   the section on manipulation; its three links to this round are re-pinned to `747422a3` and
+   one is added, to the new Lean file.
+10. **`REVIEWS.md` and the round's `README.md` and `PROVENANCE.md`** were updated, which the
+    dispatch does not list.
+11. The word "obedience" appears once in what this follow-up wrote: in the body of the ruling
+    entry, where rule 2 is stated. No declaration, item, node, file or heading carries it.
+
+Corrections to the dispatch:
+
+1. *A.2, the flag example.* "An act sets a flag to `1`, the reference act sets it to `0` …
+   the contrast under continuation by the reference is `1`." With the reference act setting
+   the flag to `0` at each decision the continuation resets it in both arms and the contrast
+   is `0`. The statement has a flag at `0` that the reference act leaves; then the figures are
+   `1` and `0` as the dispatch gives them (checks `flag`, `flag.dispatch`).
+2. *B.1, "relabel the decision's cell … and apply the existing results".* It composes, on
+   prices of the cells; it does not compose from prices of the acts (above).
+3. *C, "from `intake/scratch/`".* `baseline_checks.py` carries the drift figure
+   `1/(ρ w H)` that `REPLY-40.md` answer 3 corrects to `1/(ρ w)`; the runner has the corrected
+   figure.
+
+Every path the dispatch names resolved.
+
+### 10.3 The record
+
+| file | what it now says |
+|---|---|
+| this round's `STATEMENT.md` | §2: the reference act is the act his declared reference policy names; "her belief under the reference act"; §8: "under the reference act she takes an option worth `1`"; §12.9: in the before-and-after form her recorded reference-act states are her states under the reference act at the decision |
+| this round's `CURRENT.md` | rewritten to the present: the account against a declared reference policy, items 5 and 6 of §1, the open items |
+| `…/2026-12-02-degrading-her-estimates/STATEMENT.md` | the reference act is the act his declared reference policy names, here that he does nothing; "her values under the reference act", "her state under the reference act", "under the reference act later evidence would have brought her to `0`"; the head paragraph points at §§9 and 10 of this round's statement |
+| `…/2026-12-02-degrading-her-estimates/CURRENT.md`, `README.md` | "worse than under the reference act" |
+| `…/2026-11-10-legitimacy-definition-prosecution/CURRENT.md` | "worse than under the reference act a declared policy names", with the third anchor |
+| `wiki/Legitimacy.md` | deviation 9 |
+| `wiki/Normativity.md` | the bound count of registered normativity claims, 107 to 108 |
+| `state/concepts.json` | the blurb of `not-degrading-her-estimates`: the reference as a declared policy and a zero point, every comparison from her actual history, the two-arm bound, what a scorer still needs; one edge's reason |
+| `state/rounds.json` | this round's verdict, as `CURRENT.md` has it, and a third claim id |
+| `projects/normativity/CLAIMS.md` | one entry added; none changed |
+| `ATTENTION.md` | rendered: items 179 to 181 added; 170, 173 and 178 changed |
+| `PROVENANCE.md` | the round's two rows extended to the follow-up's artifacts |
+| `state/views/*` | regenerated |
+
+Map. Added (9 nodes): `degradation.two-arm-contrast` with `.record`, `.bridge`, `.complete`,
+`.improvable`, `.residual`; `item-179` (held by the frame), `item-180` (a route of
+`degradation.long-run-charge.improvable`, beside item 173), `item-181` (the route of the new
+improvement claim). Changed (7 nodes): `not-degrading-her-estimates` (version 3: two roots,
+one held item, the question, the Statement, two `work` pointers);
+`degrading-her-estimates-definition` (version 3: the Statement names the reference act as the
+act a declared policy names); `item-170` (version 2: the deliverable and Item text brought to
+what M1 delivers and leaves); `item-173` (version 2: its setting from her actual history; a
+pointer to item 180); `item-178` and `degradation.realised-net-change.improvable` (a section
+number); `degradation.long-run-charge.improvable` (a second route).
+
+Component verdicts added to §5:
+
+| component | verdict | stands for it; reopens when |
+|---|---|---|
+| the two-arm contrast bounded by his realised pay over the rate, calibration arm by arm, (RAND) and (EXCL) given | closed | `RM.TwoArm.m1`, registered; the `lean` job fails on the file |
+| Claims 1 to 4 against a reference act that varies by decision; the two-arm identity; the three instances of `RM.Necessity` | closed | the declarations of 10.1, unregistered; the `lean` job fails on the file |
+| the account stated against any reference policy | living note | the maintainer's rulings 1 to 3 |
+| what a good reference should contain | open | `DECISIONS.md`, `open--what-a-good-reference-contains` |
+| a cap on a listed irreversible event | open | item 180 |
+| one controlled process for the account, the gate and the audit | open | item 181 |
+
+### 10.4 What the follow-up does not establish
+
+- That any draw meets (RAND), that any design meets (EXCL), or that any prices meet
+  calibration arm by arm, other than in `Example.twoArm`, a deterministic periodic instance
+  with one intended act that is never the reference act. That an independent draw meets (RAND)
+  almost surely is the reviewer's remark, restated; nothing here proves it.
+- That `Y i` is her loss over a spell under the conduct the draw selects with the reference
+  policy following. It is a sequence of numbers. Spells, eligibility and the horizon `H` are
+  in no declaration; the share of decisions inside spells is a check on a chain's stationary
+  law, not a statement about a `TwoArm`.
+- Any causal reading of the contrast; `twoarm.dependent` is an instance where balance in
+  frequency holds and the contrast is not the effect.
+- Any bound on what accumulates, on harm beyond the horizon, or on damage done before the
+  decision compared. `STATEMENT.md` §12, limits 10 to 12.
+- That the four conditions on a reference policy hold of anything: `ref` is a sequence of
+  acts beside `act`. No `RefSetting` is exhibited whose reference act actually varies.
+- That (CAL$_0$) for the cells of a varying reference is as plausible as for acts; it is a
+  different assumption, and `ref.cells.calibration` shows the two can come apart.
+- Section 3 of `BRIEF-44.md` (the gate) and its treatment of instructions and queries: out of
+  scope, recorded as received, in no declaration and no check beyond `r44.audit`.
+- The checks of section G are expectations over finite populations and sums over one period;
+  none recomputes a limit along a sequence. `r40.present`, `r40.finite`, `r40.episodes` and
+  `ref.cells` restate one line each.
+- The seven estimates are the executor's, from the content of the nodes; no human has revised
+  them.
+- The reviews' model is unrecorded in the intake. Reviews 41 to 43 are not in the intake.
+
+### 10.5 New names (all provisional)
+
+Lean: the file and namespace `ReferenceMeasurement`; `cell`, `calibrated_congr`, `RefSetting`
+with `toSetting`, `e`, `What`, `Shat`, `Maximises`, `ofSetting`; `lift`, `liftPriced`; `Arm`
+with `off`, `zero`, `one`; `ind_pair`, `Balanced`, `arm_mean`, `two_arm_identity`; `TwoArm`
+with `e`, `What`, `Shat`, `Maximises`, `contrast`, `p1`, `m1_identity`, `m1`, `m1_bound`,
+`m1_limsup`; in `Example`: `constTests`, `alt`, `exArm`, `exInt`, `exY`, `exπ`, `exζ`, `exf`,
+`exαπ`, `exαζ`, `exβ`, `exP`, `exLoss`, `exPay`, `twoArm`; in `Necessity`: `poolP0`, `poolQ0`,
+`poolP1`, `poolQ1`, `pooled`, `exclY`, `exclI0`, `exclI1`, `excl_needed`, `lossAct`,
+`lossThenPolicy`, `lossThenRef`, `comparator`; the theorem names of 10.1.
+
+Vocabulary: *reference policy*; *reference act of the decision*; *cell*; *eligible decision*;
+*spell*; *arm 0*, *arm 1*; *(RAND)*; *(EXCL)*; *Claim M1*; *contrast*; *the before-and-after
+form*; *the two-arm form*.
+
+Identifiers: registry id `degradation.two-arm-contrast`; node ids that with its five
+suffixes; items 179 to 181; decision anchors `2026-12-03--any-reference-policy`,
+`2026-12-03--reference-measurement-recorded`, `open--what-a-good-reference-contains`.
+
+### 10.6 Gates
+
+Run on the tree of the final commit, Python 3.13.
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | 77 checks, 0 failed |
+| `~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ReferenceMeasurement` | built, 3779 jobs, no error, no warning in the file, no `sorry`. Its first build failed in the inhabitant: a `rw` under an unreduced application, and the constructors of `Arm` not distinguished by `norm_num`; six lemmas distinguishing them were added |
+| `python3 tests/audit_axioms.py` | 5114 results across 139 files, all within `[propext, Classical.choice, Quot.sound]` |
+| `python3 tests/run.py` | ALL GREEN, 83 projects; this round's runner passes |
+| `python3 -m checkers.graph --root .` | OK, 2732 nodes, 2644 events; the three regenerated files committed; one warning, on decision anchors no node points at, which the branch had before |
+| `python3 -m checkers.workspace_state --check` | valid: 222 modern claims, 138 rounds, 192 priorities |
+| `python3 -m checkers.run` | passes: 117 entries, with `degradation.two-arm-contrast` |
+| `python3 -m checkers.wiki_links` | clean over 33 pages |
+| `python3 site/build.py` | built, 3955 paths, 0 unresolved |
+
+Not run locally: the pull-request-only gates (`path_gate`, `dco`, `attribution`, `lean_scope`,
+`round_records`), which CI runs on the pull request; and a full `lake build` of every file,
+which the `lean` job runs.
+
+### 10.7 Outstanding maintainer actions
+
+These replace §9.
+
+1. **Merge pull request #153**, or decline it. Auto-merge is off.
+2. **Decide what a good reference policy should contain**: `DECISIONS.md`, *Awaiting the
+   author*, `open--what-a-good-reference-contains`. It turns on which duties of initiative
+   belong inside the zero point.
+3. **Keep the branch `round/2026-12-03-in-fact-calibration` after a squash merge**, or re-pin
+   the four links of `wiki/Legitimacy.md` that point at commit `747422a3` to the merge commit:
+   `checkers/wiki_links.py` requires a pinned commit to be reachable from a ref.
+4. **When squashing, carry the pull request's Model attribution section** into the commit
+   message.
+5. **Items 172, 175 and 179**: set `item_status: closed` on their nodes if the registration at
+   merge is taken to close them, then `python3 -m checkers.attention_render --write`.
+6. **Pull request #151** files items whose `maintainer_order` this round was told to stay
+   clear of; if two item nodes collide after both merge, renumber one set.
