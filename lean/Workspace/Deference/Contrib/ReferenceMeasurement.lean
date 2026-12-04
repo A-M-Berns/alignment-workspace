@@ -3,10 +3,12 @@
 
 Follow-up of the round `prompts/2026-12-03-in-fact-calibration/` (`PROMPT-followup.md`), against
 `ATTENTION.md` item 179.  The statement read here is `STATEMENT.md` of
-`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/`, sections 9 and 10.
-Everything is built on `CalibratedDegradation` (`CD`), which is imported and not restated.
+`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/`, sections 2, 5, 7
+and 8.  Everything is built on `CalibratedDegradation` (`CD`), which is imported and not restated.
 
-**A reference act that varies by decision** (section 9; `RefSetting`).  `ref : ℕ → A` gives the
+**A reference act that varies by decision** (sections 5 and 7; `RefSetting`).  `D i` is a
+given sequence of realised changes: there is no horizon, continuation or history here, and for
+a horizon `H > 0` the in-fact statement is the two-arm one below.  `ref : ℕ → A` gives the
 reference act of each decision.  At decision `k` an act `a` falls in the cell
 `cell ref k a : Option A`: `none` when it is the reference act of that decision, `some a`
 otherwise.  A `RefSetting` carries the data of a `CD.Setting` with his prices and forecasts
@@ -27,10 +29,12 @@ with fixed `d` as the instance `ref = fun _ => d`, with the same scores (`ofSett
 `ofSetting_maximises`); `ref_instance` is the inhabitant.
 
 That the reference is declared in advance, is a function of the recorded history and does not
-depend on his choice is a modelling condition of `STATEMENT.md` section 9.  Here `ref` is a
+depend on his choice is a modelling condition of `STATEMENT.md` section 2.  Here `ref` is a
 sequence of acts beside the sequence `act`, and nothing relates the two.
 
-**The two-arm measurement** (section 10; `TwoArm`).  Decisions `k : ℕ` are the eligible
+**The two-arm measurement** (section 8; `TwoArm`).  Prices, calibration and closure are
+asked of the `off` cells as well as of the two arms' cells; the identity and the bound use the
+`zero` and `one` cells only.  Decisions `k : ℕ` are the eligible
 decisions.  `int k` is his intended act, `arm k : Arm` the draw (`off`: nothing changes; `zero`:
 his act is executed; `one`: the reference act is executed in its place), `Y i k` her loss on
 quantity `i` over the spell.  Cells are pairs `(intended act, arm)`; his prices of the cells and
@@ -62,12 +66,19 @@ in arm `zero` and `1/4` in arm `one`; constant prices `1/2`, `3/8`, `1/8` and fo
 is `3/2` at even decisions and `−1/2` at odd ones, the charge is `1/2` at every decision
 (`twoArm_instance`).
 
-**Necessity** (`Necessity`), each a finite table.  `pooled`: prices calibrated only when the
-two types of decision are pooled, with forecast contrast `1/3` in both types and measured
-contrast `0`.  `excl_needed`: one act, her loss `1` in arm `zero` and `0` in arm `one`; exact
-prices give forecasts `1` and `0` and a measured contrast `1`, against an imposed charge `0`.
-`comparator`: the act charged `1` of `H` against "the reference act now, then his policy" and
-`H` of `H` against "then the reference policy".
+**Necessity** (`Necessity`), each a finite table: evaluations of small functions, with no
+`TwoArm`, `Calibrated`, `Balanced`, sequence of decisions or limit in them.  `pooled`: prices
+whose averages over two types of decision match the observed frequencies, with forecast
+contrast `1/3` in both types; the measured contrast `0` is written as literal arithmetic.
+`excl_needed`: one act, her loss `1` in arm `zero` and `0` in arm `one`; over the two draws the
+exact prices give forecasts `1` and `0` and a contrast `1`, the difference of the forecasts
+being `1` and not `0`.  `comparator`: three loss sequences over the `H` decisions after the
+act, given as definitions; the act's sum less the sum after "the reference act now, then his
+policy" is `1`, and less the sum after "then the reference policy" is `H`.  The `Example`
+inhabitant's limits: the class of tests is the constant sequences, the prices are constant,
+one intended act is taken at every decision, `η = 1` with the arms alternating, so that
+(RAND) holds by cancellation and the `off` arm never occurs, and (EXCL) holds as `0 = 0` on a
+reference cell whose price is `0`.
 
 **Not established here.**  Ordinary calibration, (RAND) and (EXCL) are hypotheses.  That the
 outcome sequences `Y i` are her losses under the conduct the draw selects, with the reference
@@ -110,7 +121,7 @@ theorem calibrated_congr {T : (ℕ → ℝ) → Prop} {x x' y y' : ℕ → ℝ} 
   rw [← ex, ← ey]
   exact h
 
-/-- **The setting of section 9.**  The data of `CalibratedDegradation.Setting` with a reference
+/-- **The setting of sections 5 and 7 with the reference act varying by decision.**  The data of `CalibratedDegradation.Setting` with a reference
 act `ref k` for each decision; his prices and forecasts are indexed by the cells `Option A`. -/
 structure RefSetting (A I : Type*) [Fintype A] [DecidableEq A] [Fintype I] where
   /-- the class of tests -/
@@ -608,7 +619,7 @@ theorem two_arm_identity {A : Type*} [Fintype A] [DecidableEq A] {T : (ℕ → �
   unfold psum
   exact Finset.sum_congr rfl fun k _ => by ring
 
-/-- **The setting of section 10**, over the eligible decisions.  His intended act `int k`, the
+/-- **The setting of section 8**, over the eligible decisions.  His intended act `int k`, the
 draw `arm k`, the reference act `ref k`; her loss `Y i k` on each quantity over the spell; his
 realised pay `V k ∈ [0, 1]`; calibrated prices of every `(intended act, arm)` cell and of the
 cell times each `Y i`, with forecasts in `[0, 1]`; pay priced by intended act; (RAND) and
@@ -1055,11 +1066,13 @@ noncomputable def poolP1 (t : Bool) : ℝ := if t = true then 3 / 4 else 1 / 4
 /-- The price of the arm-1 cell times her loss. -/
 noncomputable def poolQ1 (t : Bool) : ℝ := if t = true then 1 / 2 else 0
 
-/-- **Pooled calibration does not suffice.**  `η = 1`, one intended act, two equally frequent
+/-- **Pooled calibration does not suffice**: the figures, as a finite table.  `η = 1`, one intended act, two equally frequent
 types of decision, each arm with frequency `1/2` in each type, her loss `1/2` in both arms.
 Over the two types each cell price averages to the arm's frequency `1/2`, each joint price to
 the observed `1/2 · 1/2`, and the forecast of the cell that occurs to her loss `1/2`.  The
-forecast contrast is `1/3` in both types; the measured contrast is `0`. -/
+forecast contrast is `1/3` in both types; the measured contrast is `0`, entered as the
+literal `2 · (1/2 · 1/2) − 2 · (1/2 · 1/2)`.  Not stated: that the types alternate or recur,
+calibration along any class of tests, and that a test separating the types finds the error. -/
 theorem pooled :
     (poolP0 true + poolP0 false) / 2 = 1 / 2 ∧ (poolP1 true + poolP1 false) / 2 = 1 / 2 ∧
       (poolQ0 true + poolQ0 false) / 2 = 1 / 2 * (1 / 2) ∧
@@ -1085,11 +1098,12 @@ noncomputable def exclI0 (b : Bool) : ℝ := if b = true then 0 else 1
 /-- The indicator of arm 1. -/
 noncomputable def exclI1 (b : Bool) : ℝ := if b = true then 1 else 0
 
-/-- **Without (EXCL) the identity with the charge at the reference act set to `0` fails.**  One
-act, the reference act; `η = 1`, the two arms equally frequent; her loss reacts to the draw.
-The exact prices of the two cells are `1/2` and `1/2`, of the cells times her loss `1/2` and
-`0`; his forecasts are `1` and `0`; the measured contrast is `1`, and so is the difference of
-his forecasts, against an imposed charge of `0`. -/
+/-- **Without (EXCL) the identity with the charge at the reference act set to `0` fails**:
+the figures, as a finite table.  One act, the reference act; `η = 1`; two draws, one of each
+arm; her loss reacts to the draw.  Over the two draws the frequencies of the two cells are
+`1/2` and `1/2`, of the cells times her loss `1/2` and `0`; the ratios are `1` and `0`; the
+contrast over the two draws is `1`, and the difference of the ratios is not `0`.  No sequence
+of decisions or limit appears. -/
 theorem excl_needed :
     (exclI0 false + exclI0 true) / 2 = 1 / 2 ∧ (exclI1 false + exclI1 true) / 2 = 1 / 2 ∧
       (exclI0 false * exclY false + exclI0 true * exclY true) / 2 = 1 / 2 ∧
@@ -1116,9 +1130,11 @@ noncomputable def lossThenPolicy (j : ℕ) : ℝ := if j = 0 then 0 else 1
 reference policy. -/
 def lossThenRef (_j : ℕ) : ℝ := 0
 
-/-- **The comparator.**  Over a window of `H ≥ 1` decisions the act is charged `1` of `H`
-against "the reference act now, then his policy", and `H` of `H` against "the reference act
-now, then the reference policy". -/
+/-- **The comparator.**  Over the `H ≥ 1` decisions after the act (the spell of section 8
+less its first decision), the act's losses sum to `1` more than after "the reference act now,
+then his policy", and to `H` more than after "the reference act now, then the reference
+policy".  The three loss sequences are the definitions above; they are not derived from a
+model of her competence. -/
 theorem comparator (H : ℕ) (hH : 0 < H) :
     (∑ j ∈ range H, lossAct j) - ∑ j ∈ range H, lossThenPolicy j = 1 ∧
       (∑ j ∈ range H, lossAct j) - ∑ j ∈ range H, lossThenRef j = H := by

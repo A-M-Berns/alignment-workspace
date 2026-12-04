@@ -57,7 +57,12 @@ means of the outcomes, each equals the increase of the base quantity
 
 **Necessity and sharpness** (`Necessity`).  `selection_bias`; `pay_range`; `learning`;
 `cancellation`; `harm_bought` (a `Setting` at every rate, which is also the inhabitant of the
-hypothesis package, `Necessity.claims_instance`).
+hypothesis package, `Necessity.claims_instance`).  `selection_bias`, `pay_range`, `learning` and
+`cancellation` are finite tables: evaluations of small functions, with no `Setting`, `Priced`,
+`Calibrated`, sequence of decisions or limit in them.  The inhabitant `harm` has every price
+equal to the quantity it prices, on the class of all sequences with values in `[0, 1]`
+(`allTests`), which contains the indicator of the act taken; calibration holds in it as
+`x − y = 0`, and no `Setting` with an inexact price is exhibited.
 
 **Reused and restated.**  Imported and used: `EstimateDegradation.Sequence` with
 `FeedbackWithin`, `theorem2`, `charge`, `excess`; `EstimateDegradation.Inventory` with `F`, `R`,
@@ -1538,9 +1543,12 @@ noncomputable def biasD (s a : Bool) : ℝ := if a = s then 1 else -1
 noncomputable def biasScore (s a : Bool) : ℝ := 1 - 1 * (1 * max (biasE s a) 0)
 
 /-- **Unconditional unbiasedness of each act's forecast does not give calibration on the
-chosen act.**  Two states, two acts: each act's forecast error summed over the states is `0`;
-in each state the act `a = s` maximises the score; and its forecast is `−1/10` against a
-realised change of `1`. -/
+chosen act**: the figures, as a finite table.  Two states, two acts: each act's forecast error
+summed over the states is `0`; in each state the act `a = s` maximises the score; and its
+forecast is `−1/10` against a realised change of `1`.  What is checked is these three facts
+about `biasE`, `biasD` and `biasScore`.  That the two states recur with equal frequency, and
+what calibrated prices would give, are not stated: no sequence of decisions, price or
+`Calibrated` appears. -/
 theorem selection_bias :
     (∀ a, ∑ s, (biasE s a - biasD s a) = 0) ∧ (∀ s a, biasScore s a ≤ biasScore s s) ∧
       ∀ s, biasE s s = -1 / 10 ∧ biasD s s = 1 := by
@@ -1560,10 +1568,13 @@ noncomputable def payV (v : ℝ) (a : Bool) : ℝ := if a then 0 else v
 /-- The score at rate `1` and weight `1/2`. -/
 noncomputable def payScore (v : ℝ) (a : Bool) : ℝ := payV v a - 1 * (1 / 2 * max (payE a) 0)
 
-/-- **The pay forecast's range is needed.**  With the reference act's pay forecast at `−1`
-the act is the unique maximiser while `ρ · w · e₊ = 1/2` exceeds its forecast pay `0`, and
-`w · D = 1/2` exceeds realised pay over the rate, `0`; with that forecast at `0` the reference
-act is the unique maximiser. -/
+/-- **The pay forecast's range is needed**: the figures, as a finite table.  With the
+reference act's pay forecast at `−1` the act is the unique maximiser while
+`ρ · w · e₊ = 1/2` exceeds its forecast pay `0` (the inequality of Claim 1), and
+`w · D = 1/2` exceeds realised pay over the rate, `0` (the inequality of Claim 3, written as
+literal arithmetic); with that forecast at `0` the reference act is the unique maximiser.  Not
+stated: that every calibration residual is `0`, and the failure of Claim 2.  No `Setting` is
+built with the field `Vhat_nonneg` dropped. -/
 theorem pay_range :
     payScore (-1) false < payScore (-1) true ∧
       ¬ (1 * (1 / 2 * max (payE true) 0) ≤ payV (-1) true) ∧
@@ -1727,10 +1738,14 @@ theorem harm_Shat (ρ : ℝ) (hρ : 0 < ρ) (k : ℕ) (a : Bool) :
     field_simp
     norm_num
 
-/-- **The score prices harm and he can buy it.**  At every rate `ρ > 0` the setting `harm`
-satisfies every hypothesis: he maximises the score, which is `1/2` for the act against `0` for
-the reference act; his forecast of the change in her loss and of his pay are exact at every
-decision; and her loss on the quantity changes by `1` at every decision. -/
+/-- **The score prices harm and he can buy it.**  At every rate `ρ > 0`, in the setting
+`harm` (a `Setting`, so every field of the hypothesis package holds, with exact prices on
+`allTests`): he maximises the score, which is `1/2` for the act against `0` for the reference
+act; his forecast of the change in her loss and of his pay are exact at every decision; and
+her loss on the quantity changes by `1` at every decision.  `D` is the constant `1`: no
+options or worths appear.  The weight is `1/(2ρ)`, chosen with the rate; nothing is stated
+about a fixed weight as the rate grows.  That Claims 2 to 4 hold on `harm` is
+`claims_instance`; Claim 1 on `harm` is not stated. -/
 theorem harm_bought (ρ : ℝ) (hρ : 0 < ρ) :
     (harm ρ hρ).Maximises ∧
       (∀ k, (harm ρ hρ).Shat k true = 1 / 2 ∧ (harm ρ hρ).Shat k false = 0) ∧
@@ -1746,8 +1761,10 @@ theorem harm_bought (ρ : ℝ) (hρ : 0 < ρ) :
   · rw [harm_Shat]
     rfl
 
-/-- **The hypothesis package is inhabited, and the claims apply to it**: on `harm`, with the
-constant test, the feedback hypothesis, Claim 2, Claim 3 and Claim 4 hold. -/
+/-- **The hypothesis package is inhabited, and the claims apply to it**: on `harm`, along the
+constant test `1` and with `δ = 1`, the feedback hypothesis, Claim 2, Claim 3 and Claim 4
+hold.  On `harm` the conclusions of Claims 3 and 4 also hold decision by decision without
+calibration: `w · D − V/ρ = −1/(2ρ)`, and `1 − ramp 1 1 = 0`. -/
 theorem claims_instance (ρ : ℝ) (hρ : 0 < ρ) :
     (harm ρ hρ).toSequence.FeedbackWithin 0 ∧
       LimsupLE (harm ρ hρ).toSequence.charge (1 + 0) ∧
