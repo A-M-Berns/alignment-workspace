@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1689 names, 873 of them Lean only
+## deference — 1726 names, 874 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -34,6 +34,7 @@ change, and the count of those is the size of the free choice remaining.
 | `canCorrectFuture_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_iff` |
 | `canCorrectFuture_measures_advisor_cooperation` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_measures_advisor_cooperation` |
 | `canCorrect_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrect_iff` |
+| `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
 | `conduct_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.conduct_bound` |
@@ -509,7 +510,7 @@ change, and the count of those is the size of the free choice remaining.
 | `LabelledWorld` | structure | 2026-08-12-cartesian-frames | Lean only | `Workspace.Deference.Contrib.CartesianFrameBridge.LabelledWorld` |
 | `MultSubagent` | def | 2026-08-12-cartesian-frames | Lean only | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.MultSubagent` |
 | `PresentAction` | inductive | 2026-08-12-cartesian-frames | note | `Workspace.Deference.Contrib.CartesianFrameBridge.PresentAction` |
-| `World` | structure | 2026-08-12-cartesian-frames | note | `Workspace.Deference.Contrib.CartesianFrameBridge.World` |
+| `World` | structure | 2026-08-12-cartesian-frames | note, prose | `Workspace.Deference.Contrib.CartesianFrameBridge.World` |
 | `agentSetoid` | def | 2026-08-12-cartesian-frames | Lean only | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.agentSetoid` |
 | `collapse` | def | 2026-08-12-cartesian-frames | Lean only | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.collapse` |
 | `commit` | def | 2026-08-12-cartesian-frames | note, prose | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.commit` |
@@ -716,7 +717,7 @@ change, and the count of those is the size of the free choice remaining.
 | `inventory` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Witness.inventory` |
 | `menu` | def | unrecorded | wiki, note | `Workspace.Deference.Contrib.EstimateDegradation.Witness.menu` |
 | `objective` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Reporting.objective` |
-| `quantity` | def | unrecorded | wiki, note | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.quantity` |
+| `quantity` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.quantity` |
 | `sequence` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Contrib.EstimateDegradation.Witness.sequence` |
 | `smallLie` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.smallLie` |
 | `toMenu` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.toMenu` |
@@ -813,6 +814,42 @@ change, and the count of those is the size of the free choice remaining.
 | `w1Revoked` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Revoked` |
 | `w1Side` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Side` |
 | `w1Stolen` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Instance.w1Stolen` |
+| `Charge` | structure | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.Charge` |
+| `Complies` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.Complies` |
+| `Credible` | structure | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.Credible` |
+| `Credible.all` | def | 2026-12-04-cap-on-listed-event | Lean only | `Workspace.Deference.Contrib.ExposureGate.World.Credible.all` |
+| `Protocol` | structure | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.Protocol` |
+| `Rec` | abbrev | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.Rec` |
+| `World` | structure | 2026-12-04-cap-on-listed-event | note, prose | `Workspace.Deference.Contrib.ExposureGate.World` |
+| `audit` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.World.audit` |
+| `cred` | def | 2026-12-04-cap-on-listed-event | Lean only | `Workspace.Deference.Contrib.ExposureGate.Example.cred` |
+| `drift` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.drift` |
+| `ev` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.ev` |
+| `expo` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.expo` |
+| `heavier` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.heavier` |
+| `ind` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.World.ind` |
+| `initialSegment` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.initialSegment` |
+| `lik` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.lik` |
+| `meanCharge` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.Necessity.meanCharge` |
+| `meanWorld` | def | 2026-12-04-cap-on-listed-event | Lean only | `Workspace.Deference.Contrib.ExposureGate.Necessity.meanWorld` |
+| `mix` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.mix` |
+| `odds` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.odds` |
+| `once` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.Toy.once` |
+| `oneWorld` | def | 2026-12-04-cap-on-listed-event | Lean only | `Workspace.Deference.Contrib.ExposureGate.Necessity.oneWorld` |
+| `posCharge` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.posCharge` |
+| `post` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.World.post` |
+| `pout` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.pout` |
+| `prob` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.prob` |
+| `psi` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.psi` |
+| `q` | def | 2026-12-04-cap-on-listed-event | wiki, note, prose | `Workspace.Deference.Contrib.ExposureGate.Example.q` |
+| `qMean` | def | 2026-12-04-cap-on-listed-event | Lean only | `Workspace.Deference.Contrib.ExposureGate.Necessity.qMean` |
+| `roll` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.roll` |
+| `segment` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.World.segment` |
+| `signed` | def | 2026-12-04-cap-on-listed-event | wiki | `Workspace.Deference.Contrib.ExposureGate.Example.signed` |
+| `signedCharge` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.signedCharge` |
+| `spent` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.spent` |
+| `world` | def | 2026-12-04-cap-on-listed-event | wiki, note, prose | `Workspace.Deference.Contrib.ExposureGate.Toy.world` |
+| `world` | def | 2026-12-04-cap-on-listed-event | wiki, note, prose | `Workspace.Deference.Contrib.ExposureGate.Example.world` |
 | `F` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.ExposureGeometry.Greedy.F` |
 | `InWindow` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.ExposureGeometry.InWindow` |
 | `Pierces` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.ExposureGeometry.Pierces` |
@@ -1103,7 +1140,7 @@ change, and the count of those is the size of the free choice remaining.
 | `one` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.one` |
 | `plain` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.plain` |
 | `plainRate` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.plainRate` |
-| `prob` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.Supplied.prob` |
+| `prob` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.Supplied.prob` |
 | `rateD` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.rateD` |
 | `rateD2` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.rateD2` |
 | `rating` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.Supplied.rating` |
@@ -1135,7 +1172,7 @@ change, and the count of those is the size of the free choice remaining.
 | `tip` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyChoice.Witness.tip` |
 | `tipAt` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyChoice.Witness.tipAt` |
 | `weakened` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyChoice.Witness.weakened` |
-| `weights` | def | 2026-11-10-legitimacy-definition-prosecution | wiki | `Workspace.Deference.Contrib.LegitimacyChoice.Reported.weights` |
+| `weights` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.LegitimacyChoice.Reported.weights` |
 | `welfareOwn` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyChoice.Reported.welfareOwn` |
 | `gatedScoring` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyGate.gatedScoring` |
 | `Against` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Model.Against` |
@@ -1228,7 +1265,7 @@ change, and the count of those is the size of the free choice remaining.
 | `climbing` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.climbing` |
 | `doubled` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.doubled` |
 | `est` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Audit.est` |
-| `ex` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Audit.ex` |
+| `ex` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.ex` |
 | `leftover` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Witness.leftover` |
 | `obs` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyReward.Audit.obs` |
 | `oneViolation` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyReward.Consult.oneViolation` |
@@ -1296,7 +1333,7 @@ change, and the count of those is the size of the free choice remaining.
 | `ongoing` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Full.ongoing` |
 | `rate` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, prose | `Workspace.Deference.Contrib.LegitimacyModel.Full.rate` |
 | `rateU` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Full.rateU` |
-| `spent` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Full.spent` |
+| `spent` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Full.spent` |
 | `stuck` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Full.stuck` |
 | `undesignated` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Full.undesignated` |
 | `unoffered` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Full.unoffered` |
@@ -1350,7 +1387,7 @@ change, and the count of those is the size of the free choice remaining.
 | `bestResp` | def | 2026-09-24-protected-authority | wiki | `Workspace.Deference.Contrib.ProtectedAuthority.bestResp` |
 | `both` | def | 2026-09-24-protected-authority | wiki, note, prose | `Workspace.Deference.Contrib.ProtectedAuthority.Witness.both` |
 | `consultPremium` | def | 2026-09-24-protected-authority | Lean only | `Workspace.Deference.Contrib.ProtectedAuthority.consultPremium` |
-| `drift` | def | 2026-09-24-protected-authority | Lean only | `Workspace.Deference.Contrib.ProtectedAuthority.drift` |
+| `drift` | def | 2026-09-24-protected-authority | prose | `Workspace.Deference.Contrib.ProtectedAuthority.drift` |
 | `execDiv` | def | 2026-09-24-protected-authority | Lean only | `Workspace.Deference.Contrib.ProtectedAuthority.execDiv` |
 | `outcomeRes1` | def | 2026-09-24-protected-authority | Lean only | `Workspace.Deference.Contrib.ProtectedAuthority.outcomeRes1` |
 | `outcomeRes2` | def | 2026-09-24-protected-authority | Lean only | `Workspace.Deference.Contrib.ProtectedAuthority.outcomeRes2` |
@@ -1707,7 +1744,7 @@ change, and the count of those is the size of the free choice remaining.
 | `point` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Headline.FormationData.point` |
 | `restoration2` | def | unrecorded | Lean only | `Workspace.Deference.Headline.restoration2` |
 
-## normativity — 1319 names, 880 of them Lean only
+## normativity — 1319 names, 878 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -2448,7 +2485,7 @@ change, and the count of those is the size of the free choice remaining.
 | `protocol` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Witness.protocol` |
 | `receipt` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Witness.receipt` |
 | `segment` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Witness.segment` |
-| `start` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Witness.start` |
+| `start` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Witness.start` |
 | `step` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Witness.step` |
 | `subst` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Program.subst` |
 | `terminals` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.OccurrenceIntegrity.Program.terminals` |
@@ -2701,7 +2738,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Uagainst` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.RobustWarrant.Uagainst` |
 | `Uall` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.RobustWarrant.Uall` |
 | `Udef` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.RobustWarrant.Udef` |
-| `World` | abbrev | unrecorded | note | `Workspace.Normativity.Contrib.RobustWarrant.World` |
+| `World` | abbrev | unrecorded | note, prose | `Workspace.Normativity.Contrib.RobustWarrant.World` |
 | `Yev` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.RobustWarrant.Yev` |
 | `a` | abbrev | unrecorded | wiki, note, prose | `Workspace.Normativity.Contrib.RobustWarrant.a` |
 | `ay` | abbrev | unrecorded | Lean only | `Workspace.Normativity.Contrib.RobustWarrant.ay` |
@@ -2770,7 +2807,7 @@ change, and the count of those is the size of the free choice remaining.
 | `specialize` | def | 2026-10-20-warrant-enforcement-semantics | Lean only | `Workspace.Normativity.Contrib.SeedStatics.specialize` |
 | `system` | def | 2026-10-20-warrant-enforcement-semantics | wiki | `Workspace.Normativity.Contrib.SeedStatics.system` |
 | `toLinCon` | def | 2026-10-20-warrant-enforcement-semantics | Lean only | `Workspace.Normativity.Contrib.SeedStatics.toLinCon` |
-| `truth` | def | 2026-10-20-warrant-enforcement-semantics | Lean only | `Workspace.Normativity.Contrib.SeedStatics.truth` |
+| `truth` | def | 2026-10-20-warrant-enforcement-semantics | prose | `Workspace.Normativity.Contrib.SeedStatics.truth` |
 | `upperList` | def | 2026-10-20-warrant-enforcement-semantics | Lean only | `Workspace.Normativity.Contrib.SeedStatics.upperList` |
 | `widenSeed` | def | 2026-10-20-warrant-enforcement-semantics | Lean only | `Workspace.Normativity.Contrib.SeedStatics.widenSeed` |
 | `deficit` | def | 2026-08-16-traderized-enforcement | wiki, prose | `Workspace.Normativity.Contrib.TraderizedEnforcement.deficit` |
@@ -2782,7 +2819,7 @@ change, and the count of those is the size of the free choice remaining.
 | `BrokenAlong` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.VocabularyAct.BrokenAlong` |
 | `Challenge` | structure | unrecorded | prose | `Workspace.Normativity.Contrib.VocabularyAct.Challenge` |
 | `Challenge.Valid` | def | unrecorded | prose | `Workspace.Normativity.Contrib.VocabularyAct.Challenge.Valid` |
-| `Charge` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.VocabularyAct.Charge` |
+| `Charge` | def | unrecorded | prose | `Workspace.Normativity.Contrib.VocabularyAct.Charge` |
 | `FragmentOfOld` | def | unrecorded | prose | `Workspace.Normativity.Contrib.VocabularyAct.FragmentOfOld` |
 | `Licensed` | def | unrecorded | wiki, note, prose | `Workspace.Normativity.Contrib.VocabularyAct.Licensed` |
 | `Split` | def | unrecorded | prose | `Workspace.Normativity.Contrib.VocabularyAct.Split` |
