@@ -9415,3 +9415,86 @@ against about 40 MB for the same derivation measured on macOS. The bound of 500 
 bound of 30 seconds are unchanged. *Rejected alternative:* raising the bound, which leaves the
 test bounding the test runner and not the checker.
 
+### 2026-12-04 — on legitimacy: the cap on a listed irreversible event is worked next, against any declared reference policy; after it the account is composed with the corrigibility theorems, and not with the authorship conditions
+<!-- decision: 2026-12-04--cap-on-listed-event-next; touches: node:not-degrading-her-estimates, node:gate.listed-event-cap, item:150, item:173, item:180, item:186 -->
+
+**Maintainer's ruling** (Anson Berns, 4 December 2026; taken in conversation and given in
+`prompts/2026-12-04-cap-on-listed-event/PROMPT.md` §1, which the round
+`2026-12-04-cap-on-listed-event` records; stated as rules and not quoted).
+
+1. The cap on a listed irreversible event is the next result worked on the line, as its own
+   round and pull request.
+2. It is stated against any declared reference policy, reviewed on paper first and then put in
+   Lean.
+3. After it, the account is composed with the corrigibility theorems (item 150). That
+   composition is with corrigibility. The authorship conditions (`ReasonMediatedAuthorship`,
+   `TransparentChannel`) are a separate line and are not part of it.
+
+### 2026-12-04 — the cap on a listed irreversible event is recorded: the statement with the corrections of review 49, one Lean file for the finite form, the positive-part charge adopted, one registry entry, four work orders
+<!-- decision: 2026-12-04--cap-on-listed-event-recorded; touches: node:not-degrading-her-estimates, node:gate.listed-event-cap, node:degradation.long-run-charge.improvable, item:173, item:180, item:183, item:184, item:185, item:186, item:F14 -->
+
+**Agent-decided, reversible** (the round `2026-12-04-cap-on-listed-event`,
+`prompts/2026-12-04-cap-on-listed-event/PROMPT.md`). All names are provisional.
+(1) *The charge.* The account adopts the positive-part charge: an act is charged the largest
+positive part, over the credible set, of the expected rise in her exposure, and an act every
+credible model expects to lower her exposure earns nothing back; rejected: the signed charge,
+under which such an act refunds budget. The reason is the score of 3 December, which credits
+no improvement. The cap is stated and proved for any admissible charge, of which both are
+instances (`World.posCharge`, `World.signedCharge`).
+(2) *The protocol in Lean.* A `Protocol` gives, at an executed record and a bookkeeping state
+of a finite type, a distribution over the executed act and the next bookkeeping state; it does
+not mention the model, and the next observation is drawn from the model's kernel at the
+executed act, so the common protocol and the one-step condition hold by construction;
+rejected: a process on a probability space with the two conditions as hypotheses, which needs
+measure theory the file does not use and gives the finite theorem nothing. The audit is an
+instance, with bookkeeping the number of forced reference decisions left; its intended act is
+a function of the executed record and its label is not stored.
+(3) *The credible set in Lean.* A `Credible` is any assignment of a finite set of models to
+each record such that a model outside it has posterior weight below one minus the level;
+rejected: fixing the shortest initial segment in the theorem's statement. That segment is the
+instance `World.initialSegment`; that it is the shortest is read from its definition and is
+stated by no declaration.
+(4) *The gate in Lean.* `Complies` asks that, before the horizon, from any record whose
+running total is within the budget, every act of positive probability keeps it there, at
+every such record and not only at reachable ones; rejected: a reachability predicate, which
+the reference act's being free makes unnecessary.
+(5) *Registration.* One entry, `gate.listed-event-cap`, with statement of record
+`World.cap_from`, the cap from every record, of which the cap from the start (`World.cap`) is
+an instance; rejected: a second entry for the bound on the truth leaving the credible set
+(`World.truth_stays_from`), which is kernel-checked and named in the entry's note and is a
+component of the cap and no separate headline.
+(6) *The examples.* Two are instances of the structures (`Necessity.mean_charge`,
+`Necessity.coefficient`) and four are finite tables (`free_retries`, `learning`,
+`audit_raises_risk`, `unnormalised`); the runner computes each on an exact model.
+(7) *Items.* Item 180 carries what was delivered and is held by the frame as answered, its
+status left `open`, a maintainer's word; item 173 says what the cap answers of it and what
+stays open. Filed, with `maintainer_order` 196 to 199: 183, a setting in which a useful
+adviser passes the gate; 184, enforcement or audit of the gate; 185, the cap for an unbounded
+horizon and a countable class in Lean; 186, what the composition with the corrigibility
+theorems needs from the cap, which feeds item 150. Item 150's entry is left as it is. Filed
+under *Workspace friction*, `maintainer_order` 200: F14, the naming audit takes a Lean
+definition's round from the `PROVENANCE.md` beside the Lean file, where four files of the
+rounds of 2 and 3 December have no row; this round's file has one there.
+(8) *The map.* `gate.listed-event-cap` as a formal result with unread hypotheses and its
+improvement claim, whose routes are items 183 to 186, held by the frame
+`not-degrading-her-estimates` with item 180; rejected: filing them as roots of that frame,
+whose question is about the score and the estimates it charges, which the cap is no part of.
+Item 180 leaves the routes of `degradation.long-run-charge.improvable`. Six estimates in
+`graph/events/claude-fable-5-2.jsonl`.
+(9) *The living documents.* The statement of 3 December and its `CURRENT.md` each gain one
+pointer to `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md`, saying what is now bounded and under what assumptions; a
+concept `cap-on-listed-event` is added to `state/concepts.json`. The wiki is unchanged but for the state-bound count of registered claims on `wiki/Normativity.md`, 108 to 109.
+(10) *Names, provisional:* `ExposureGate` and its declarations, among them `Rec`, `World`,
+`Protocol`, `ev`, `roll`, `expo`, `psi`, `drift`, `lik`, `mix`, `post`, `odds`, `Credible`,
+`segment`, `heavier`, `initialSegment`, `pout`, `truth_stays_from`, `truth_stays`, `Charge`,
+`spent`, `Complies`, `prob`, `cap_from`, `cap`, `posCharge`, `signedCharge`, `audit`,
+`audit_complies`, `audit_cap`, `spell_law`, `arm_law`, `arms_agree`, `Toy`, `Example`,
+`Necessity` with `meanCharge`, `mean_charge`, `coefficient`, `free_retries`, `learning`,
+`audit_raises_risk`, `unnormalised`; *executed record*, *execution protocol*, *the one-step
+condition*, *exposure*, *drift*, *credible set*, *admissible charge*, *positive-part charge*,
+*signed charge*, *lottery charge*, *running total*, *budget*, *gate*, *complies*; the registry
+id `gate.listed-event-cap` and the node ids it with `.record`, `.bridge`, `.complete`,
+`.improvable` and `.residual`; the concept id `cap-on-listed-event`; item numbers 183 to 186
+and F14;
+the anchors `2026-12-04--cap-on-listed-event-next` and
+`2026-12-04--cap-on-listed-event-recorded`.

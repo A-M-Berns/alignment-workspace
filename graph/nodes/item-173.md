@@ -22,6 +22,8 @@ work:
   - {kind: decision, ref: 2026-12-02--degrading-her-estimates-recorded}
   - {kind: decision, ref: 2026-12-03--in-fact-as-no-identifiable-error}
   - {kind: decision, ref: 2026-12-03--any-reference-policy}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event}
+  - {kind: decision, ref: 2026-12-04--cap-on-listed-event-recorded}
 context: ["projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates/VERIFICATION.md", "lean/Workspace/Deference/Contrib/EstimateDegradation.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -47,7 +49,7 @@ bound (`HISTORY.md` §4, item 1). The form wanted is a bound on the probability 
 cumulative or irreversible worsening ever occurs, in the style of Cohen and Hutter (2020),
 *Pessimism About Unknown Unknowns Inspires Conservatism*, Theorem 11; the sequential
 corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`,
-`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. Item 180 files the part that concerns a listed irreversible event. No maintainer decision is waited on.
+`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. The part that concerns a listed irreversible event is answered by `World.cap_from`, registered `gate.listed-event-cap` (item 180; `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md`): a bound on the probability that the event ever occurs, by her exposure under the reference policy plus a lifetime budget plus a term for the truth leaving the credible set. Open here: a bound on the cumulative index or on its ever exceeding a threshold, where no listed event registers the worsening (that statement's §4, limit 2); and (c), the instance of one irreversible act that satisfies every hypothesis of `Sequence.theorem2`. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

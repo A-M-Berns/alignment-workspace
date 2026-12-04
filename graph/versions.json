@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "a5f7b3af69078ca77f3a28d4",
-  "index.json": "73508f29917e4b2dbef03a63"
+  "derived.json": "7cdffdab8dee25eb25eacdf6",
+  "index.json": "545e8ce903deb7a5125d8d6e"
  },
- "generated_hash": "2fa3396120a41b05cd3ac019",
+ "generated_hash": "9d05a47658b1d3b07c1c2946",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -7813,6 +7813,48 @@
     "version": 1
    }
   ],
+  "gate.listed-event-cap": [
+   {
+    "date": "2026-12-04",
+    "normalized": "the cap on a listed irreversible event in its finite form for finitely many observations acts models and bookkeeping states and a finite horizon with positive prior weights summing to one a reference policy and an event that are functions of the executed record the event closed under extension a credible set outside which a models posterior weight is below one minus the level a charge that is zero at the reference act and at least every credible models expected rise in exposure and an execution protocol the same under every model that keeps the running total of the charges within the budget the probability under the true model that the event occurs by the horizon from any executed record of positive likelihood under it whose total is within the budget and any bookkeeping state is at most her exposure under the reference policy at that record plus the budget remaining plus one minus the level over the true models posterior weight there",
+    "version": 1
+   }
+  ],
+  "gate.listed-event-cap.bridge": [
+   {
+    "date": "2026-12-04",
+    "normalized": "the declaration workspace deference contrib exposuregate world cap_from formalizes the claim as the statement page reads it the cap on a listed irreversible event in its finite form for finitely many observations acts models and bookkeeping states and a finite horizon with positive prior weights summing to one a reference policy and an event that are functions of the executed record the event closed under extension a credible set outside which a models posterior weight is below one minus the level a charge that is zero at the reference act and at least every credible models expected rise in exposure and an execution protocol the same under every model that keeps the running total of the charges within the budget the probability under the true model that the event occurs by the horizon from any executed record of positive likelihood under it whose total is within the budget and any bookkeeping state is at most her exposure under the reference policy at that record plus the budget remaining plus one minus the level over the true models posterior weight there",
+    "version": 1
+   }
+  ],
+  "gate.listed-event-cap.complete": [
+   {
+    "date": "2026-12-04",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.listed-event-cap.improvable": [
+   {
+    "date": "2026-12-04",
+    "normalized": "the cap on a listed irreversible event as world cap_from states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.listed-event-cap.record": [
+   {
+    "date": "2026-12-04",
+    "normalized": "the declaration workspace deference contrib exposuregate world cap_from is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.listed-event-cap.residual": [
+   {
+    "date": "2026-12-04",
+    "normalized": "a refinement of world cap_from that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "gated-average-translation-reading": [
    {
     "date": "2026-10-20",
@@ -10022,6 +10064,34 @@
     "version": 2
    }
   ],
+  "item-183": [
+   {
+    "date": "2026-12-04",
+    "normalized": "item 183 a setting in which a useful adviser passes the gate is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported conditions on the model class and on what the reference policy and acts of charge zero let him observe under which the charges of acts that are in truth harmless are summable along the path with high probability so that a positive budget admits them at every later decision the statement that vanishing charges do not suffice with its instance and an instance of at least two models in which an adviser kept to the gate executes a harmless departure infinitely often or at every decision of a finite horizon after a stated time",
+    "version": 1
+   }
+  ],
+  "item-184": [
+   {
+    "date": "2026-12-04",
+    "normalized": "item 184 enforcement or audit of the gate itself is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a setting in which compliance with the gate is not assumed either a party other than him computes or checks the charges from the executed record and the declared class with what that party must be given and a bound on the events probability when it errs or is misled or an audit that detects a departure executed outside the budget with a stated probability and the bound that follows with the instance in which a gate he computes himself from a class he misreports gives the event probability above the cap",
+    "version": 1
+   }
+  ],
+  "item-185": [
+   {
+    "date": "2026-12-04",
+    "normalized": "item 185 the cap for an unbounded horizon and a countable class in lean is delivered in the shape its entry states lean proved the lemma and claims 1 and 2 of statement md for a countable class of models with positive weights summing to one and an unbounded horizon exposure as the probability that the record ever enters the event under the reference policy restarted at a record the bound on the probability that the event has occurred by decision k uniform in k either by passing to the limit in the horizon from world cap_from with the monotonicity in the horizon that needs or on a measure over infinite records",
+    "version": 1
+   }
+  ],
+  "item-186": [
+   {
+    "date": "2026-12-04",
+    "normalized": "item 186 what the composition with the corrigibility theorems needs from the cap is delivered in the shape its entry states lean proved where a statement is in lean otherwise a verification document with an exact model under tests run py the cap stated in the vocabulary of lean workspace deference contrib deconfusingcorrigibility lean which of that files objects is the executed record which acts are departures from a declared reference policy and whether its violation count is an event with a finite witness on the executed record the hypotheses under which the cap and a theorem of that file hold of one process together and the conclusion they give jointly and each hypothesis of the cap that the corrigibility setting does not supply named",
+    "version": 1
+   }
+  ],
   "item-19": [
    {
     "date": "2026-10-22",
@@ -10661,6 +10731,13 @@
    {
     "date": "2026-11-29",
     "normalized": "item f13 a case bank on main since before the rule gives one line descriptions of a books cases is answered as its entry specifies",
+    "version": 1
+   }
+  ],
+  "item-f14": [
+   {
+    "date": "2026-12-04",
+    "normalized": "item f14 the naming audit reports the lean names of four rounds as of no recorded round is answered as its entry specifies",
     "version": 1
    }
   ],

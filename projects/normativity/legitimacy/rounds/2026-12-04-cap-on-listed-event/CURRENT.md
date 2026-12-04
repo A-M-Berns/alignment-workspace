@@ -12,8 +12,8 @@ at most her exposure under the reference policy at the start, plus the budget, p
 the credible level over the truth's prior weight; from every later record the same holds with
 her exposure there, the budget remaining and the truth's posterior weight. Kernel-checked and
 registered, in the finite form (finite observations, acts, models and bookkeeping, a finite
-horizon): the bound on the truth leaving the credible set and the cap from every record, for
-any admissible charge. Kernel-checked beside them: the positive-part charge and the signed
+horizon): the cap from every record, for any admissible charge. Kernel-checked beside it: the
+bound on the truth leaving the credible set; the positive-part charge and the signed
 charge are admissible; the audit as a protocol, complying whenever the intended act fits in
 full before the draw, with the law of the record inside a spell the reference policy's; an
 inhabitant with two models, a departure executed within the budget and the bound at 7/10; the
@@ -30,8 +30,8 @@ manipulation.
    the same under every model, and the next observation given everything realised before it
    has the model's law at the executed record and executed act. The reference policy, the
    event, exposure, the posterior and the charges are functions of the executed record.
-2. **The lemma** (§2.1; `EG.World.truth_stays_from`, `truth_stays`; registered `lean-proved`
-   as `gate.truth-stays-credible`). The probability under the truth that it is ever outside
+2. **The lemma** (§2.1; `EG.World.truth_stays_from`, `truth_stays`; kernel-checked, not
+   registered). The probability under the truth that it is ever outside
    the credible set is at most `(1 − β)` over its weight.
 3. **The cap, for any admissible charge** (§§2.2, 2.3, 2.5; `EG.World.cap_from`, `cap`;
    registered `lean-proved` as `gate.listed-event-cap`). One backward induction on the

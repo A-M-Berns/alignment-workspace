@@ -1005,6 +1005,15 @@ process on histories, in which every continuation of sections 2.4 and 8 is defin
 conduct the draw selects has the law the forecasts are about, is assumed and not constructed.
 Intention is not formalised.
 
+**One irreversible effect is bounded elsewhere**, in
+`../2026-12-04-cap-on-listed-event/STATEMENT.md`: for one listed event with a finite witness on
+the executed record, the probability that it ever happens is at most her exposure to it under
+the reference policy, plus a lifetime budget, plus a term for the true model leaving a credible
+set. Its assumptions are a class of models that contains the truth with positive weight and a
+gate, assumed complied with, that keeps the running total of the charges of his executed acts
+within the budget. It is a bound on that event's probability and on none of the listed
+quantities of this statement.
+
 What an outside scorer needs, by route:
 
 - **On one path** (Claims 2 to 4): at each decision, her recorded states before his act,

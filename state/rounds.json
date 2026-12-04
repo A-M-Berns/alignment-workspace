@@ -2427,6 +2427,25 @@
         "degradation.realised-net-change",
         "degradation.two-arm-contrast"
       ]
+    },
+    {
+      "id": "2026-12-04-cap-on-listed-event",
+      "date": "2026-12-04",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event",
+      "verdict": "CAP-STANDS-ON-THE-EXECUTED-RECORD — for one listed event with a finite witness on the executed record, a declared reference policy, a class of models containing the truth with positive prior weight, and a protocol that keeps the running total of an admissible charge within a lifetime budget, the probability that the event ever happens is at most her exposure under the reference policy at the start, plus the budget, plus one minus the credible level over the truth's prior weight; from every later record the same holds with her exposure there, the budget remaining and the truth's posterior weight. Kernel-checked and registered, in the finite form (finite observations, acts, models and bookkeeping, a finite horizon): the cap from every record, for any admissible charge. Kernel-checked beside it: the bound on the truth leaving the credible set; the positive-part charge and the signed charge are admissible; the audit as a protocol, complying whenever the intended act fits in full before the draw, with the law of the record inside a spell the reference policy's; an inhabitant with two models, a departure executed within the budget and the bound at 7/10; the posterior-mean charge failing; the budget's coefficient not improvable. On paper, passed by the outside review of 4 December with the corrections made: the infinite horizon and the countable class. Compliance with the gate and the grain of truth are assumptions; the result does not show that a useful adviser passes the gate, and it is not a statement about manipulation.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/CURRENT.md",
+      "depends_on": [
+        "2026-12-03-in-fact-calibration"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2026-12-04-cap-on-listed-event/PROMPT.md",
+      "claim_changes": [
+        "gate.listed-event-cap"
+      ]
     }
   ]
 }

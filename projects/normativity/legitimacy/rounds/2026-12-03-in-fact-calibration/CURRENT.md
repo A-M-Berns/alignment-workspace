@@ -141,6 +141,13 @@ that meets them all. Acts with irreversible effects and drift over many decision
 every hypothesis. The limits of 2 December stand: states of hers outside the inventory,
 attempts he expects to fail, change in what she values.
 
+One irreversible effect is bounded in `../2026-12-04-cap-on-listed-event/STATEMENT.md`: the
+probability that one listed event with a finite witness on the executed record ever happens is
+at most her exposure under the reference policy plus a lifetime budget plus a term for the
+true model leaving a credible set, under a class of models containing the truth with positive
+weight and a gate assumed complied with. It bounds none of the listed quantities of this
+account.
+
 ## 3. Open
 
 By `ATTENTION.md` item:

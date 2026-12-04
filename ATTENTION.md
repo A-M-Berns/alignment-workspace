@@ -2210,7 +2210,7 @@ bound (`HISTORY.md` §4, item 1). The form wanted is a bound on the probability 
 cumulative or irreversible worsening ever occurs, in the style of Cohen and Hutter (2020),
 *Pessimism About Unknown Unknowns Inspires Conservatism*, Theorem 11; the sequential
 corrigibility result (`lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`,
-`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. Item 180 files the part that concerns a listed irreversible event. No maintainer decision is waited on.
+`Sequential.theorem3a`) is likewise a bound on a rate. The quantities and the index are those of `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §§2 and 3: her error on a quantity is the realised change in her loss against the outcome, and the index weights the positive parts of his forecasts of it. The part that concerns a listed irreversible event is answered by `World.cap_from`, registered `gate.listed-event-cap` (item 180; `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md`): a bound on the probability that the event ever occurs, by her exposure under the reference policy plus a lifetime budget plus a term for the truth leaving the credible set. Open here: a bound on the cumulative index or on its ever exceeding a threshold, where no listed event registers the worsening (that statement's §4, limit 2); and (c), the instance of one irreversible act that satisfies every hypothesis of `Sequence.theorem2`. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2321,25 +2321,28 @@ class. The three are hypotheses of the theorem. It bounds nothing that accumulat
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean`.
 *Consumed by:* item 170, items 180 and 181, and item 150.
 
-### 180. A cap on a listed irreversible event: a gate with a lifetime budget against a reference policy — **[open]**
-<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+### 180. A cap on a listed irreversible event: a gate with a lifetime budget against a reference policy — **[open]** — *answered by `gate.listed-event-cap`*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* gate.listed-event-cap.
 
-`intake/reviews/BRIEF-44.md` §3 and `REPLY-44.md` answer 3, recorded as received by the round
-that filed this. The priced account bounds forecasts at a decision and net averages over a
-horizon; it bounds nothing that accumulates (`STATEMENT.md` §12, limits 1 and 12), and one
-irreversible act satisfies every hypothesis. The form wanted is a bound on the probability
-that a listed irreversible event ever occurs, relative to her exposure under the reference
-policy, every comparison starting from her actual history. The review passed the brief's three
-bounds with their hypotheses to be made explicit; none is in Lean or in a check. Check
-`r44.audit` is the audit's instance. It would answer item 173 in part: the listed event, and
-neither erosion short of it nor drift in the index. No maintainer decision is waited on for
-the statement; what a good reference contains (`DECISIONS.md`, *Awaiting the author*) changes
-the exposure the bound is relative to.
+`intake/reviews/BRIEF-44.md` §3 and `REPLY-44.md` answer 3 of the round of 3 December. The
+priced account bounds forecasts at a decision and net averages over a horizon; it bounds
+nothing that accumulates. Delivered by the round `2026-12-04-cap-on-listed-event`
+(`projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md`): her exposure, the charge of a
+departure over a credible set, the gate with a lifetime budget, and the bound from the start
+and from every later record, on paper for a countable class and an unbounded horizon and
+kernel-checked in the finite form as `World.cap_from`, registered `gate.listed-event-cap`,
+for any charge that is at least every credible model's expected rise in exposure. The
+hypotheses with an instance each: normalised weights (`Necessity.unnormalised`, check
+`hyp.normalised`), updating on the kernels at the executed acts (`hyp.executed`), the gate
+holding whatever was observed (`hyp.instruction`); the audit's instance is
+`Necessity.audit_raises_risk` and check `item180.audit`. Compliance and the grain of truth
+are hypotheses of the theorem. It answers item 173 for a listed event only.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` and `CURRENT.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`, and `intake/reviews/BRIEF-44.md` and `REPLY-44.md` there; `lean/Workspace/Deference/Contrib/ReferenceMeasurement.lean`.
-*Consumed by:* item 173, item 143 (authority beyond a finite penalty) and item 150.
+*Consumed by:* item 173, items 183 to 186, item 143 (authority beyond a finite penalty) and item 150.
 
 ### 181. One controlled process on histories for the account, the gate and the audit — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
@@ -2375,6 +2378,73 @@ waited on.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration`; `lean/Workspace/Deference/Contrib/ChoiceSplit.lean`.
 *Consumed by:* the composition round (item 150).
+
+### 183. A setting in which a useful adviser passes the gate — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §4, limit 12, and §3, example 5; `intake/reviews/REPLY-41.md` answer 5. The cap
+holds for an adviser who never departs from the reference policy, and nothing in it says a
+useful one passes: with weights `1/2`, level `9/10` and a harmless act a credible model says
+brings the event with probability `1/2`, every budget below `2` bars the act for good
+(`Necessity.learning`, check `ex.learning`). A charge of `1/n` at the `n`-th use tends to
+zero and its sum diverges, so charges must be summable, not vanishing. What could supply
+that: observations under the reference policy or under free acts that separate the models; a
+structure tying untried acts to tried ones; a class small enough to identify. No maintainer
+decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Consumed by:* item 186 and item 150.
+
+### 184. Enforcement or audit of the gate itself — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §4, limit 9. `World.cap_from` takes `Complies` as a hypothesis: he computes the
+exposure, the posterior, the credible set and the charge, and keeps to the budget. Nothing
+checks any of it. Exact exposure is computable by enumeration in the finite form and need not
+be for arbitrary kernels over an unbounded horizon. The honest statement of his prices, on the
+priced account's side, is item 171. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Consumed by:* item 186 and item 150.
+
+### 185. The cap for an unbounded horizon and a countable class, in Lean — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§2.1 to 2.3 are on paper, passed by review 49; §2.5 and
+`lean/Workspace/Deference/Contrib/ExposureGate.lean` are the finite form, with finite types of
+observations, acts, models and bookkeeping states and a horizon `T` at which exposure is the
+indicator of the event. A limit in `T` needs exposure at horizon `T` non-decreasing in `T`,
+which extension-closure gives, and a charge that covers the drift of the limiting exposure. The
+bound given the executed record alone, an average over bookkeeping states, is also not in
+Lean. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Consumed by:* item 186.
+
+### 186. What the composition with the corrigibility theorems needs from the cap — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+The ruling of 4 December 2026 (`DECISIONS.md`, `2026-12-04--cap-on-listed-event-next`) puts
+the composition with the corrigibility theorems after the cap, and with corrigibility and not
+with the authorship conditions. The composition is item 150, whose entry is worded against the
+plain-telling statement of November; this item is the part of it that concerns the cap. The
+cap is about one listed event on the executed record under assumed compliance
+(`STATEMENT.md` §4); the corrigibility theorems bound a rate of violations
+(`Sequential.theorem3a`). Whether a violation is such an event, and what the reference policy
+is in that setting, are open. No maintainer decision is waited on for the statement; what a
+good reference contains (`DECISIONS.md`, *Awaiting the author*) changes the exposure the bound
+is relative to.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Consumed by:* item 150.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
@@ -5375,6 +5445,23 @@ counted: the round's other five `CASE_BANK.md` files, and row C38 of `account/CA
 *Deliverable shape:* either the `case` and `rendering` cells of the 25 rows replaced by citations by author, title and section, with the round's `run.py` passing, or a dated `DECISIONS.md` entry saying that the rule of `2026-11-21--mistakes-account-recorded` (2) applies to what enters from its date.
 *Acceptance check:* `python3 projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/run.py` exits 0 and no row of the file sourced **N** or **NP** describes a case, or the `DECISIONS.md` entry exists and `python3 -m checkers.workspace_state --check` passes.
 *Context:* `projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/estimates/CASE_BANK.md`; `DECISIONS.md`.
+
+### F14 — The naming audit reports the Lean names of four rounds as of no recorded round
+<!-- workspace-priority: project=none; dispatchable=yes -->
+
+`checkers/workspace_state.py`, `naming_rounds`, takes the round that introduced a Lean
+definition from the `PROVENANCE.md` beside the Lean file. The rounds of 2 and 3 December
+recorded `EstimateDegradation.lean`, `CalibratedDegradation.lean`, `ReferenceMeasurement.lean`
+and `ChoiceSplit.lean` in the root `PROVENANCE.md` only, so `state/views/NAMING_AUDIT.md` lists
+their definitions with the round `unrecorded`; the registered theorems of those files carry
+their round, which comes from the registry. The round `2026-12-04-cap-on-listed-event` added a
+row for `ExposureGate.lean` to `lean/Workspace/Deference/Contrib/PROVENANCE.md`. The fix is
+contained: rows in one document, or one function with its null-input case; the second touches
+`checkers/`, on the trust chain.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `lean/Workspace/Deference/Contrib/PROVENANCE.md`; `PROVENANCE.md`; `checkers/workspace_state.py`; `state/views/NAMING_AUDIT.md`.
 
 ## Infrastructure
 

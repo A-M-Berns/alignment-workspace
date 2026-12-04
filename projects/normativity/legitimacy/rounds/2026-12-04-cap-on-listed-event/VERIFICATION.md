@@ -23,7 +23,6 @@ Registered `lean-proved` in `projects/normativity/CLAIMS.md`:
 | claim id | declaration | hypotheses | inhabited by |
 |---|---|---|---|
 | `gate.listed-event-cap` (Claim 2, finite form; §§2.3, 2.5) | `World.cap_from` | a `World O A M` over finite `O` and `M`: kernels `≥ 0` summing to `1`, weights `> 0` summing to `1`, a reference policy, an event closed under extension, a horizon `T`. A `Protocol O A B` over finite `A` and `B`. `β < 1`. A `Credible W β`: a model outside the set has posterior weight below `1 − β`. A `Charge W C`: `0` at the reference act; at least `drift ν p a` for every credible `ν` where `\|p\| < T`. `Complies P c Λ`. A record with `\|p\| + n = T`, `0 < lik μ p`, `spent c p ≤ Λ`; any bookkeeping state. | `Example.world`, `Toy.once`, `Example.cred`, `posCharge`, budget `1/5`: `Example.complies`, `Example.departs`, `Example.cap_instance`; the figures `Example.prob_eq` (`1/10`) and `Example.bound_eq` (`7/10`) |
-| `gate.truth-stays-credible` (the Lemma, finite form; §§2.1, 2.5) | `World.truth_stays_from` | a `World`, a `Protocol`, `β < 1`, a `Credible W β`, a record with `0 < lik μ p`; any bookkeeping state and any number of decisions `n`. No charge, gate or horizon. | `Example.truth_stays_instance` |
 
 Compliance (`Complies`) and that the truth is a model of the class with positive weight are
 hypotheses. `Complies` is asked at every record before the horizon whose total is within the
@@ -34,6 +33,7 @@ Named and not registered:
 
 | result | declaration | what it states |
 |---|---|---|
+| the Lemma from every record (§§2.1, 2.5) | `World.truth_stays_from` | for `β < 1`, a `Credible W β` and a record with `0 < lik μ p`: `pout P C μ n p b ≤ (1 − β)/post μ p`, for any protocol, bookkeeping state and `n`; no charge, gate or horizon. Inhabited by `Example.truth_stays_instance` |
 | Claim 1, finite form | `World.cap` | from the start, with `0 ≤ Λ`: `prob P μ T [] b ≤ expo μ T [] + Λ + (1 − β)/w μ` |
 | the Lemma from the start | `World.truth_stays` | `pout P C μ n [] b ≤ (1 − β)/w μ` |
 | the two minima with `1` | `World.prob_le_one`, `World.pout_le_one` | both probabilities are at most `1` |
