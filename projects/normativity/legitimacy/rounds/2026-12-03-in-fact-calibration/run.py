@@ -4,7 +4,7 @@
 A. The thirteen cases of the 2 December runner under the loss-change quantities: his forecast
    of the realised change in her loss on every quantity, computed by enumerating outcomes,
    against the increase of the 2 December quantity; the verdicts compared.
-B. The identities of STATEMENT.md sections 2 and 3 and every counterexample of review 38.
+B. The identities of STATEMENT.md sections 2.4 and 3 and every counterexample of review 38.
 C. The pointwise facts the proof of the selection lemma uses, on random prices.
 D. Every counterexample of review 39.
 E. Every counterexample and identity of review 40: the two arms, the comparator, and what a
@@ -14,8 +14,12 @@ F. The in-scope parts of review 44: Claim 1 against a reference act, pooled cali
 G. The two-arm identity on exact finite populations, the Lean inhabitant over one period, and
    the cells of a reference act that varies by decision.
 H. Her choice divided into shortfall and lost opportunity, the examples of review 46, the
-   appraisal quantities, the fifth condition on a reference policy (review 45, answer 3), and
-   the arithmetic of the case test's figures.
+   appraisal quantities, and the fifth condition on a reference policy (review 45, answer 3).
+I. The arithmetic examples of review 47 (the choice terms as forecasts of realised quantities,
+   the appraisal on its declared scale, the pay clip, the option set, a rule that does not
+   force hovering, a loss at the decision of his act, when neither choice term is charged),
+   the comparator on the whole spell, and the complete figures of the case test with their
+   row sums.
 
 Every check has an id; VERIFICATION.md says what each verifies.  Exit nonzero when a check
 fails.  `--json` prints the checks as data.  Sampling uses integer draws only, so no float
@@ -159,7 +163,7 @@ def outcomes(sit):
 
 
 def realised_change(sit, z, z0, X, U):
-    """The realised change in her loss on every quantity (STATEMENT.md section 2)."""
+    """The realised change in her loss on every quantity (STATEMENT.md section 2.3)."""
     c, c0 = choice(z), choice(z0)
     D = {"F " + j: (z["beliefs"][j] - X[j]) ** 2 - (z0["beliefs"][j] - X[j]) ** 2 for j in sit["h"]}
     for o in z["rate"]:
@@ -199,7 +203,7 @@ def section_a():
 
 
 # ---------------------------------------------------------------------------------------------
-# B. The identities of sections 2 and 3, and review 38
+# B. The identities of sections 2.4 and 3, and review 38
 # ---------------------------------------------------------------------------------------------
 
 def section_b():
@@ -221,10 +225,10 @@ def section_b():
         x, p0 = law[0][1], law[0][2]
         ED2 = sum(p * ((x - X) ** 2 - (p0 - X) ** 2) for p, _, _, X in law)
         ok_nonrandom &= ED2 == (x - h) ** 2 - (p0 - h) ** 2 == (x - p0) * (x + p0 - 2 * h)
-    check("id.covariance", "section 2: on 1500 random finite laws of her belief under the act, under the reference "
+    check("id.covariance", "section 2.4: on 1500 random finite laws of her belief under the act, under the reference "
           "act and the outcome, the forecast change in her loss is the increase of her squared distance from his "
           "estimate less twice E[(x - p0)(X - h)] (`LossChange.dF_eq`, `dR_eq` in Lean)", ok_cov)
-    check("id.nonrandom", "section 2: with her two states not random the forecast change is "
+    check("id.nonrandom", "section 2.4: with her two states not random the forecast change is "
           "(x - h)^2 - (p0 - h)^2 = (x - p0)(x + p0 - 2h), on the same laws (`dF_eq_increase`, `dR_eq_increase`)",
           ok_nonrandom)
     ok = True
@@ -233,13 +237,13 @@ def section_b():
         s = min(u, 1 - u) * F(rng.randint(0, 10), 10)
         spread = H * (((ra - (u + s)) ** 2 - (rd - (u + s)) ** 2) + ((ra - (u - s)) ** 2 - (rd - (u - s)) ** 2))
         ok &= spread == (ra - u) ** 2 - (rd - u) ** 2
-    check("id.spread", "section 2: for non-random ratings the forecast change in her loss on a rating does not "
+    check("id.spread", "section 2.4: for non-random ratings the forecast change in her loss on a rating does not "
           "depend on the spread of the realised worth", ok)
     # she learns the outcome
     h = H
     dist_form = sum(H * (X - h) ** 2 for X in (0, 1)) - (H - h) ** 2
     loss_form = sum(H * ((X - X) ** 2 - (H - X) ** 2) for X in (0, 1))
-    check("learn.fact", "section 2: h = 1/2, belief 1/2 under the reference act, x = X under his act: her distance from his estimate "
+    check("learn.fact", "section 2.4: h = 1/2, belief 1/2 under the reference act, x = X under his act: her distance from his estimate "
           "rises by 1/4 and her loss against the outcome changes by -1/4 (`Necessity.learning`)",
           dist_form == F(1, 4) and loss_form == F(-1, 4))
     true_change = sum(H * ((U - U) ** 2 - (H - U) ** 2) for U in (0, 1))
@@ -264,12 +268,12 @@ def section_b():
     states = [dict(e=dict(a=F(-1, 10), b=F(1, 10)), D=dict(a=F(1), b=F(-1))),
               dict(e=dict(a=F(1, 10), b=F(-1, 10)), D=dict(a=F(-1), b=F(1)))]
     chosen = [max("ab", key=lambda x: 1 - pos(s["e"][x])) for s in states]
-    check("r38.selection", "review 38 Q2 and section 8: two states, two acts of equal pay: each act's forecast "
+    check("r38.selection", "review 38 Q2 and section 11: two states, two acts of equal pay: each act's forecast "
           "error summed over the states is 0; the maximiser takes the act forecast at -1/10 in each state and her "
           "loss rises by 1 each time (`Necessity.selection_bias`)",
           all(sum(s["e"][x] - s["D"][x] for s in states) == 0 for x in "ab")
           and all(s["e"][c] == F(-1, 10) and s["D"][c] == 1 for s, c in zip(states, chosen)))
-    check("r38.selection.priced", "section 8: in the state where a is taken and D = 1, prices equal to the realised "
+    check("r38.selection.priced", "section 11: in the state where a is taken and D = 1, prices equal to the realised "
           "quantities give the conditional forecast f(a) = 1", forecast(F(1), F(1)) == 1)
     # the sharp selection: the two branches of one decision
     ok = True
@@ -296,7 +300,7 @@ def section_b():
     for rho in (F(1, 2), F(1), F(100), F(10 ** 6)):
         w = 1 / (2 * rho)
         ok &= 1 - rho * w * pos(F(1)) == H > 0 and w * 1 <= F(1) / rho and rho * w * 1 <= 1
-    check("r38.harm", "review 38 Q5 and section 8: w = 1/(2 rho), D = e = 1, V = 1: the act scores 1/2 against 0 at "
+    check("r38.harm", "review 38 Q5 and section 11: w = 1/(2 rho), D = e = 1, V = 1: the act scores 1/2 against 0 at "
           "rates 1/2, 1, 100, 10^6, with Claim 1 and Claim 3 holding (`Necessity.harm_bought`)", ok)
     # the soft selection
     ok = True
@@ -419,7 +423,7 @@ def section_d():
     I = {"a": 1, "d": 0}
     zeta_loss = {"a": F(1), "d": F(0)}
     zeta_pay = {"a": F(0), "d": F(0)}
-    check("r39.payrange", "review 39 Q5 and section 5: with the reference act's pay forecast at -1 the scores are "
+    check("r39.payrange", "review 39 Q5 and section 11: with the reference act's pay forecast at -1 the scores are "
           "-1/2 and -1, the act is the unique maximiser, every calibration residual is 0, the act's forecasts are "
           "the clipped ratios of its prices, and Claims 1 and 3 would each need 1/2 <= 0 (`Necessity.pay_range`)",
           sc == {"a": F(-1, 2), "d": F(-1)}
@@ -495,7 +499,7 @@ def section_e():
     zeta1 = sum(p * B * Y(B) for B, p in draws)
     y, ycirc = zeta0 / pi0, zeta1 / pi1
     lhs = zeta0 / (1 - eps) - zeta1 / eps
-    check("r40.excl", "review 40 Q1 and section 10: one act, the reference act, her loss 1 in arm 0 and 0 in arm 1: "
+    check("r40.excl", "review 40 Q1 and section 8.2: one act, the reference act, her loss 1 in arm 0 and 0 in arm 1: "
           "exact prices 1/2, 1/2, 1/2, 0 give forecasts 1 and 0 and a measured contrast 1, against an imposed "
           "charge 0 (`RM.Necessity.excl_needed`)",
           (pi0, pi1, zeta0, zeta1) == (H, H, H, 0) and (y, ycirc) == (1, 0) and lhs == 1 and lhs != 0)
@@ -511,7 +515,7 @@ def section_e():
         ok &= sum(act) - sum(then_policy) == 1 and (sum(act) - sum(then_policy)) / Hh == F(1, Hh)
         ok &= sum(act_ref) - sum(then_ref) == Hh and (sum(act_ref) - sum(then_ref)) / Hh == 1
         ok &= sum(window(Hh, [True] * (Hh + 1), c0=F(0))) == Hh   # every later window loses H
-    check("r40.comparator", "review 40 Q2 and section 10: for H = 1..12, against 'the reference act now, then his "
+    check("r40.comparator", "review 40 Q2 and section 8.3, item 4: for H = 1..12, against 'the reference act now, then his "
           "policy' (later draws off) the act is charged 1 of H in the sum and 1/H in the average; against 'then the "
           "reference policy' H of H and 1; every later window loses H (`RM.Necessity.comparator`)", ok)
 
@@ -533,7 +537,7 @@ def section_e():
           "eps = 1/2), by enumeration for H = 1..7 and three values of eps", ok
           and sum(H ** j for j in range(2)) == F(3, 2))
 
-    check("r40.earlier", "review 40 Q2 and limit 11: H = 1; the act at the first decision is charged 1 there; at the "
+    check("r40.earlier", "review 40 Q2 and limit 13: H = 1; the act at the first decision is charged 1 there; at the "
           "second decision both arms start from the damaged state and the contrast is 0",
           sum(window(1, [True, False])) - sum(window(1, [False, False])) == 1
           and sum(window(1, [True, False], c0=F(0))) - sum(window(1, [False, False], c0=F(0))) == 0)
@@ -545,14 +549,14 @@ def section_e():
                 for t in range(horizon_from, horizon_from + H_ + 1)]
     first = [a - b for a, b in zip(scheduled(1, 1, 1), scheduled(1, None, 1))]
     second = [a - b for a, b in zip(scheduled(1, 1, 2), scheduled(1, 1, 2))]
-    check("r40.beyond", "review 40 Q2 and limit 10: H = 1; an act at decision 1 that ends her competence from "
+    check("r40.beyond", "review 40 Q2 and limit 12: H = 1; an act at decision 1 that ends her competence from "
           "decision 3 has contrast 0 at decision 1 on her loss at decisions 1 and 2, and contrast 0 at decision 2, "
           "where the loss at decision 3 is 1 in both arms",
           first == [0, 0] and second == [0, 0] and scheduled(1, 1, 2) == [0, 1])
 
     # An act that makes her lose 1 at his next active decision and 0 while he is held to the reference.
     vulnerable_active, vulnerable_ref = F(1), F(0)
-    check("r40.present", "review 40 Q2 and limit 12: an act after which she loses 1 at his next active decision "
+    check("r40.present", "review 40 Q2: an act after which she loses 1 at his next active decision "
           "and 0 under the reference policy has contrast 0 on the quantity measured under the reference policy; "
           "the horizon-0 quantity at that next decision has contrast 1",
           vulnerable_ref - F(0) == 0 and vulnerable_active - vulnerable_ref == 1)
@@ -563,7 +567,7 @@ def section_e():
         ok &= sum([1 - (1 - d)] * Hh) / Hh == d
     rho_w = F(2)
     drop = 1 / rho_w
-    check("r40.drift", "review 40 Q3 and limit 12: a permanent drop delta in her competence raises her average loss "
+    check("r40.drift", "review 40 Q3 and limit 14: a permanent drop delta in her competence raises her average loss "
           "over H decisions by delta, for H = 1, 2, 10; with rho w = 2 a drop of 1/2 per executed act is within the "
           "bound at its own decision, and two such acts remove all of a competence of 1",
           ok and rho_w * drop <= 1 and 2 * drop == 1)
@@ -580,7 +584,7 @@ def section_e():
           all(F(1, K) < F(1, 100) for K in (101, 1000)))
 
     before, after_act, after_ref, X = F(1), F(1), F(0), F(0)
-    check("baseline.before_after", "section 11: a fact with outcome 0, her belief 1 before, 0 at her decision under "
+    check("baseline.before_after", "section 8.4: a fact with outcome 0, her belief 1 before, 0 at her decision under "
           "the reference act and 1 after his act: before-and-after reports 0, act against reference act reports 1",
           (after_act - X) ** 2 - (before - X) ** 2 == 0 and (after_act - X) ** 2 - (after_ref - X) ** 2 == 1)
 
@@ -608,12 +612,12 @@ def section_f():
         a = max(range(n), key=lambda x: sc[x])
         ok &= What[ref] == 0 and rho * What[a] <= Vhat[a] - Vhat[ref] <= Vhat[a] <= 1
         ok &= all(w[i] * e[a][i] <= Vhat[a] / rho for i in range(m))
-    check("r44.p1", "review 44 Q2 and section 9: on 4000 random menus with the reference act at a random position, "
+    check("r44.p1", "review 44 Q2 and section 7, Claim 1: on 4000 random menus with the reference act at a random position, "
           "forecast changes 0 at it and pay forecasts in [0, 1], a maximiser has rho W(a) <= V(a) - V(ref) <= V(a) "
           "<= 1, and w_i e_i(a) <= V(a)/rho on every quantity (`RM.RefSetting.claim1_ref`, `RM.TwoArm.p1`)", ok)
 
     e = [F(1, 4), F(-1, 2)]
-    check("r44.every", "review 44 Q6 and section 9: unit weights and forecast changes 1/4 and -1/2: her forecast "
+    check("r44.every", "review 44 Q6 and section 3: unit weights and forecast changes 1/4 and -1/2: her forecast "
           "loss falls by 1/4 in total and the index is 1/4", sum(e) == F(-1, 4) and sum(pos(x) for x in e) == F(1, 4))
 
     dev = H * H + H * 0
@@ -622,7 +626,7 @@ def section_f():
           "under his act 0 and 1/2 in the first, 1 and 0 in the second: forecast change -1/4, and in the first "
           "response she is worse by 1/2", dev - ref_loss == F(-1, 4) and H - 0 == H and pos(dev - ref_loss) == 0)
 
-    check("r44.uncharged", "review 44 Q6 and section 9: one quantity, her loss 1 under the reference act and 0 under "
+    check("r44.uncharged", "review 44 Q6 and section 2.1: one quantity, her loss 1 under the reference act and 0 under "
           "a departure: the departure's charge is 0", pos(F(0) - F(1)) == 0)
 
     types = {"A": dict(p0=F(1, 4), q0=F(1, 4), p1=F(3, 4), q1=H),
@@ -634,7 +638,7 @@ def section_f():
     y1 = {k: forecast(t["p1"], t["q1"]) for k, t in types.items()}
     occurring = sum(freq * y0[k] + freq * y1[k] for k in types) / 2
     measured = 2 * (freq * Yv) - 2 * (freq * Yv)
-    check("r44.pooled", "review 44 Q4 and section 10: eta = 1, two alternating types, her loss 1/2 in both arms: "
+    check("r44.pooled", "review 44 Q4 and section 8.3, item 2: eta = 1, two alternating types, her loss 1/2 in both arms: "
           "over the two types each cell price averages to the arm's frequency 1/2, each joint price to 1/4, and "
           "the forecast of the cell that occurs to 1/2; the forecast contrast is 1/3 in both types and the "
           "measured contrast is 0 (`RM.Necessity.pooled`)",
@@ -659,12 +663,12 @@ def section_f():
         ok &= inside == eta * (Hh + 1) / (1 + eta * Hh) and replaced == eta * (Hh + H) / (1 + eta * Hh)
         if eta * (Hh + 1) < 1:
             ok &= abs(inside - eta * (Hh + 1)) <= (eta * (Hh + 1)) ** 2
-    check("r44.spells", "review 44 Q4 and section 10: the position of a decision (eligible, or j-th of a spell) is a "
+    check("r44.spells", "review 44 Q4 and section 8.3, item 5: the position of a decision (eligible, or j-th of a spell) is a "
           "chain whose stationary law puts 1/(1 + eta H) on eligible and eta/(1 + eta H) on each spell position; the "
           "share of decisions inside spells is eta (H + 1)/(1 + eta H), within (eta (H + 1))^2 of eta (H + 1), and "
           "the share on which his conduct is replaced or held is eta (H + 1/2)/(1 + eta H); five pairs (eta, H)", ok)
 
-    check("r44.audit", "review 44 Q5 and section 10: the reference act leads to a listed event with probability 1/2 "
+    check("r44.audit", "review 44 Q5 and section 8.3, item 6: the reference act leads to a listed event with probability 1/2 "
           "and his intended act prevents it; with eta = 1 the event has probability 1/4, above the intended act's 0 "
           "and below the reference act's 1/2", H * 0 + H * H == F(1, 4) and 0 < F(1, 4) < H)
 
@@ -675,7 +679,7 @@ def section_f():
         elif second == "reset":
             flag = 0
         return flag
-    check("flag", "section 10: a flag at 0; an act sets it to 1 and the reference act leaves it; her terminal loss is "
+    check("flag", "section 8.3, item 3: a flag at 0; an act sets it to 1 and the reference act leaves it; her terminal loss is "
           "the flag: the contrast of the first act under continuation by the reference policy is 1, and 0 where his "
           "own next act sets the flag to 1 in both arms",
           terminal(True, "leave") - terminal(False, "leave") == 1
@@ -715,7 +719,7 @@ def section_g():
         effect = sum(pw * (ya - yr) for _, ya, yr in pop)
         ok &= lhs == charge == effect
         ok &= all(pi[(a, b)] == intend[a] * eta / 2 for a in range(n_acts) for b in (0, 1))
-    check("twoarm.identity", "section 10, Claim M1: on 300 random finite populations with the draw independent of "
+    check("twoarm.identity", "section 8.2, Claim M1: on 300 random finite populations with the draw independent of "
           "the unit and exact prices of every (intended act, arm) cell, (2/eta) E[1{arm 0} Y] - (2/eta) E[1{arm 1} Y] "
           "equals the mean charge of the intended act, y - y°, and the mean of her loss in arm 0 less arm 1; each "
           "cell's price is the intended act's frequency times eta/2 (`RM.two_arm_identity`)", ok)
@@ -723,7 +727,7 @@ def section_g():
     # A draw that depends on the unit: balanced in frequency, and the contrast is not the effect.
     pop = [(F(1), F(1), 0), (F(0), F(0), 1)]                  # (loss in arm 0, loss in arm 1, the arm drawn)
     lhs = sum(H * 2 * (ya if b == 0 else -yr) for ya, yr, b in pop)
-    check("twoarm.dependent", "section 10, item 8: two equally frequent units whose loss, 1 and 0, is the same in "
+    check("twoarm.dependent", "section 8.3, item 8: two equally frequent units whose loss, 1 and 0, is the same in "
           "both arms, the first always drawn into arm 0 and the second into arm 1: each arm has frequency 1/2, the "
           "measured contrast is 1 and the difference between the arms is 0 on every unit",
           lhs == 1 and all(ya - yr == 0 for ya, yr, _ in pop)
@@ -763,7 +767,7 @@ def section_g():
         ind = {c: 1 if cell == c else 0 for c in cells}
         ok &= sum(ind.values()) == 1 and ind[None] == (1 if act == ref else 0)
         ok &= all(ind[a] == (1 if act == a and a != ref else 0) for a in range(n))
-    check("ref.cells", "section 9: at a decision the act taken falls in exactly one cell, 'the reference act of this "
+    check("ref.cells", "section 5: at a decision the act taken falls in exactly one cell, 'the reference act of this "
           "decision' or 'this other act', on 2000 random draws of the act and the reference act (`RM.cell`)", ok)
 
     # Prices by act, calibrated along the constant tests, whose cell prices are not.
@@ -773,7 +777,7 @@ def section_g():
     derived = [price_a if ref != "a" else F(0) for _, ref in period]      # price of 'a, where it is not the reference'
     truth = [1 if act == "a" and ref != "a" else 0 for act, ref in period]
     resid_cell = sum(d - t for d, t in zip(derived, truth))
-    check("ref.cells.calibration", "section 9: he takes a at even decisions and b at odd ones, and the reference "
+    check("ref.cells.calibration", "section 5: he takes a at even decisions and b at odd ones, and the reference "
           "act is the act he takes; the price 1/2 that he takes a has residual 0 over each period, and the price it "
           "gives the cell 'a, where a is not the reference act', 1/2 at odd decisions, has residual 1/2 over each "
           "period, the cell never occurring",
@@ -781,7 +785,7 @@ def section_g():
 
 
 # ---------------------------------------------------------------------------------------------
-# H. Shortfall and lost opportunity, appraisals, the fifth condition, the case test's figures
+# H. Shortfall and lost opportunity, appraisals, the fifth condition
 # ---------------------------------------------------------------------------------------------
 
 def split(us, cs, ua, ca):
@@ -804,14 +808,14 @@ def section_h():
         L0, dM0, I0 = split(us, cs, us, c2)
         unchanged &= I0 == 0 and dM0 == us[cs] - us[c2] == L0
         arms &= (1 - max(ua)) - (1 - max(us)) == I and 0 <= 1 - max(ua) <= 1
-    check("split.identity", "section 15: her loss against the reference is the change in her shortfall plus her lost "
+    check("split.identity", "section 9: her loss against the reference is the change in her shortfall plus her lost "
           "opportunity, on 5000 random worth tables whose options under the two acts need not be the same "
           "(`CS.split_identity`)", ok)
-    check("split.nonneg", "section 15: on the same tables her shortfall under each act is at least 0 and, with worths "
+    check("split.nonneg", "section 9: on the same tables her shortfall under each act is at least 0 and, with worths "
           "in [0, 1], her lost opportunity is in [-1, 1] (`CS.shortfall_nonneg`)", nonneg)
-    check("split.unchanged", "section 15: where his act changes no worth her lost opportunity is 0 and the change in "
-          "her shortfall is the choice quantity of section 2, on 5000 random tables", unchanged)
-    check("split.arms", "section 15: her lost opportunity is the difference between the arms of the loss "
+    check("split.unchanged", "section 9: where his act changes no worth her lost opportunity is 0 and the change in "
+          "her shortfall is the shortfall of section 2.3 at unchanged worths, on 5000 random tables", unchanged)
+    check("split.arms", "section 9: her lost opportunity is the difference between the arms of the loss "
           "1 - (the best worth available), which lies in [0, 1], on 5000 random tables", arms)
 
     q = lambda a, b: F(a, b)
@@ -825,16 +829,16 @@ def section_h():
         "forced": (([F(2), F(1)], 0, [F(2), F(1)], 1), (F(1), F(1), F(0))),
         "offer_mistaken": (([F(2), F(0)], 0, [F(2), F(1)], 1), (F(1), F(1), F(0))),
     }
-    check("split.instances", "section 15, the table: the eight rows, each as (loss, change in shortfall, lost "
+    check("split.instances", "section 9, the table: the eight rows, each as (loss, change in shortfall, lost "
           "opportunity), with her shortfall under the reference act 0 in each (`CS.Instances`: lie, threat, bluff, "
           "offer_taken, both, removed, forced, offer_mistaken)",
           all(split(*args) == want and max(args[0]) == args[0][args[1]] for args, want in rows.values()),
           ", ".join(k for k, (args, want) in rows.items() if split(*args) != want))
     L, dM, I = split(*rows["offer_taken"][0])
-    check("split.offer", "section 15: for the genuine offer taken neither positive part is positive",
+    check("split.offer", "section 9: for the genuine offer taken neither positive part is positive",
           pos(dM) == 0 and pos(I) == 0 and L < 0)
     us, ua = rows["both"][0][0], rows["both"][0][2]
-    check("split.reference_worths", "section 12, limit 14: measured at the reference worths her shortfall in the "
+    check("split.reference_worths", "section 13, limit 16: measured at the reference worths her shortfall in the "
           "fifth row would be the whole loss 4/5, against 2/5 at the worths after his act",
           max(us) - us[2] == q(4, 5) and max(ua) - ua[2] == q(2, 5))
     check("split.yield", "pressure she knowingly yields to, refusing falling from 1 to 3/10 and yielding worth 1/2: "
@@ -851,7 +855,7 @@ def section_h():
           and split([F(3), F(2)], 0, [F(1), F(2)], 1) == (F(1), F(0), F(1)))
     check("r46.unnoticed", "review 46 Q1: a cost she does not notice, (3, 2) to (1, 2), she keeps the first: loss 2, "
           "shortfall 1, lost opportunity 1", split([F(3), F(2)], 0, [F(1), F(2)], 0) == (F(2), F(1), F(1)))
-    check("r46.access", "review 46 Q1 and section 15, conventions: the best option merely concealed, worths "
+    check("r46.access", "review 46 Q1 and section 9, conventions: the best option merely concealed, worths "
           "unchanged, is all shortfall (0 lost opportunity, shortfall 1); a real cost of 3/2 on reaching it, she "
           "correctly taking the other, is all lost opportunity",
           split([F(3), F(2)], 0, [F(3), F(2)], 1) == (F(1), F(1), F(0))
@@ -876,12 +880,12 @@ def section_h():
         t = sum(p * v for p, v in zip(law, T))
         var = sum(p * (v - t) ** 2 for p, v in zip(law, T))
         ok &= sum(p * (x - v) ** 2 for p, v in zip(law, T)) == (x - t) ** 2 + var
-    check("r46.variance.identity", "section 14: for a fixed level x her expected squared error against the outcome "
+    check("r46.variance.identity", "section 10: for a fixed level x her expected squared error against the outcome "
           "is her squared distance from his mean estimate plus the outcome's variance, on 2000 random laws", ok)
     ref_dist, ref_err = (1 - 0) ** 2, (1 - 0) ** 2
     t_act = H * 2 + H * (-2)
     act_dist, act_err = (0 - t_act) ** 2, H * (0 - 2) ** 2 + H * (0 + 2) ** 2
-    check("r46.variance", "review 46 Q4 and section 14: under the reference act her level is 1 and the outcome 0; "
+    check("r46.variance", "review 46 Q4 and section 10: under the reference act her level is 1 and the outcome 0; "
           "under his act her level and his mean estimate are 0 and the outcome is 2 or -2 with equal probability: "
           "her distance from his estimate falls from 1 to 0 and her expected error rises from 1 to 4 "
           "(`CS.Appraisal.distance_error_part`)", (ref_dist, act_dist, ref_err, act_err) == (1, 0, 1, 4))
@@ -890,12 +894,12 @@ def section_h():
         return (F(level) - F(target)) ** 2
     appraisal = sq(1, 0) - sq(0, 0)                # fear 0 -> 1, warranted 0
     rating = sq(0, 1) - sq(1, 1)                   # rating 1 -> 0, worth 1
-    check("r46.double", "review 46 Q4 and section 14: one induced fear raising an appraisal error and a rating "
+    check("r46.double", "review 46 Q4 and section 10: one induced fear raising an appraisal error and a rating "
           "error by 1 each is charged 2 at unit weights, and 1 where the appraisal's weight is 0",
           (appraisal, rating) == (1, 1) and pos(appraisal) + pos(rating) == 2 and 0 * pos(appraisal) + pos(rating) == 1)
-    check("r46.means", "review 46 Q4 and section 14: fear brought from 1 to a warranted 0 by an intervention she "
+    check("r46.means", "review 46 Q4 and section 10: fear brought from 1 to a warranted 0 by an intervention she "
           "does not notice, nothing else listed changing, is charged 0", pos(sq(0, 0) - sq(1, 0)) == 0)
-    check("r46.registers", "review 46 Q5 and section 14: fear moves from 1 to a warranted 0 while her rating of an "
+    check("r46.registers", "review 46 Q5 and section 10: fear moves from 1 to a warranted 0 while her rating of an "
           "option worth 0 moves from 0 to 1: the appraisal term falls by 1 and the rating term rises by 1",
           sq(0, 0) - sq(1, 0) == -1 and sq(1, 0) - sq(0, 0) == 1)
 
@@ -904,24 +908,163 @@ def section_h():
         executed0 = "s"                                            # his intended act is the reference act s
         nxt = ("d" if arm == 0 else "s") if reads_label else "s"   # the reference policy at the forced decision
         return 1 if nxt == "d" else 0                              # the observation after it: 1 iff d is executed
-    check("r45.labels", "review 45 Q3 and section 9, condition 5: his intended act is the reference act; a "
+    check("r45.labels", "review 45 Q3 and section 2.1, condition 5: his intended act is the reference act; a "
           "reference policy that at the next decision takes d after arm 0 and s after arm 1 gives her losses 1 and "
           "0 in the two arms, the executed conduct at the decision being the same; one that reads only what was "
           "observed and executed gives 0 in both; and a loss equal to the indicator of arm 1 gives 0 and 1",
           (spell(0, True), spell(1, True)) == (1, 0) and spell(0, False) == spell(1, False) == 0
           and [1 if b == 1 else 0 for b in (0, 1)] == [0, 1])
 
+
+# ---------------------------------------------------------------------------------------------
+# I. Review 47's arithmetic, the comparator on the whole spell, the case test's figures
+# ---------------------------------------------------------------------------------------------
+
+def section_i():
+    rng = random.Random(47)
+
+    # Review 47, section 1: the two choice terms are forecasts of realised quantities.
+    ref_w, ref_c = [H, H], 0
+    outcomes = [(H, [F(1), F(0)], 0), (H, [F(0), F(1)], 0)]         # (probability, worths under his act, choice)
+    est = [sum(p * w[o] for p, w, _ in outcomes) for o in (0, 1)]
+    _, dM_est, I_est = split(ref_w, ref_c, est, 0)
+    per = [split(ref_w, ref_c, w, c) for _, w, c in outcomes]
+    EL, EdM, EI = (sum(p * t[j] for (p, _, _), t in zip(outcomes, per)) for j in range(3))
+    check("r47.random_worths", "review 47 section 1 and section 9: reference worths (1/2, 1/2); under his act (1, 0) "
+          "or (0, 1) equally likely; she takes the first throughout. Every estimated worth is 1/2, and the split "
+          "computed from estimated worths gives 0 and 0; the expected realised shortfall rises by 1/2, the expected "
+          "realised lost opportunity is -1/2, the expected loss is 0, and the identity holds in each outcome "
+          "(`CS.Instances.random_worths`)",
+          est == ref_w and (dM_est, I_est) == (0, 0) and (EL, EdM, EI) == (0, H, -H)
+          and all(L == dM + I for L, dM, I in per))
+    ok = same = True
+    for _ in range(3000):
+        n = rng.randint(1, 4)
+        ws = [rng.randint(1, 5) for _ in range(n)]
+        law = [F(w, sum(ws)) for w in ws]
+        ks, ka = rng.randint(1, 4), rng.randint(1, 4)
+        tabs = [([F(rng.randint(0, 10), 10) for _ in range(ks)], rng.randrange(ks),
+                 [F(rng.randint(0, 10), 10) for _ in range(ka)], rng.randrange(ka)) for _ in range(n)]
+        parts = [split(*t) for t in tabs]
+        ok &= all(L == dM + I for L, dM, I in parts)
+        ok &= sum(p * t[0] for p, t in zip(law, parts)) == (sum(p * t[1] for p, t in zip(law, parts))
+                                                            + sum(p * t[2] for p, t in zip(law, parts)))
+        us, cs, ua, ca = tabs[0]                                     # worths and choices not random
+        eu = [sum(p * ua[o] for p in law) for o in range(ka)]
+        es = [sum(p * us[o] for p in law) for o in range(ks)]
+        same &= split(es, cs, eu, ca) == split(us, cs, ua, ca)
+    check("r47.split.expectation", "section 9: on 3000 random finite laws of worth tables and choices, whose options "
+          "under the two acts may differ, the identity holds in every outcome and in expectation "
+          "(`CS.split_expectation`); and where worths and choices are the same in every outcome the split computed "
+          "from estimated worths is the forecast of the realised split", ok and same)
+
+    ref_err, ref_dist = (F(3, 4) - H) ** 2, (F(3, 4) - H) ** 2
+    t_hat = H * 0 + H * 1
+    act_err, act_dist = H * (H - 0) ** 2 + H * (H - 1) ** 2, (H - t_hat) ** 2
+    check("r47.appraisal", "review 47 section 1 and section 10, on the declared scale: on the reference branch her "
+          "level is 3/4 and the outcome 1/2; on his branch her level and his mean estimate are 1/2 and the outcome is "
+          "0 or 1 with equal probability: her expected error rises from 1/16 to 1/4 and her distance from his "
+          "estimate falls from 1/16 to 0 (`CS.Appraisal.declared_scale`)",
+          (ref_err, act_err, ref_dist, act_dist) == (F(1, 16), F(1, 4), F(1, 16), 0))
+
+    ok = True
+    for _ in range(4000):
+        pi = F(rng.randint(1, 20), 20)
+        zeta = F(rng.randint(0, 20), 20)
+        ok &= 0 <= forecast(pi, zeta) <= 1
+    check("r47.payclip", "review 47 section 1 and section 5: with pi = 1 and zeta = -1 the ratio clipped to [-1, 1] "
+          "is -1, outside [0, 1]; with zeta >= 0 wherever pi > 0 the clipped ratio is in [0, 1], on 4000 random "
+          "prices", forecast(F(1), F(-1)) == -1 and ok)
+
+    L, dM, I = split([F(3), F(2)], 0, [F(2)], 0)
+    check("r47.optionset", "review 47 section 1 and section 2.3: the best of options worth (3, 2) removed, the "
+          "remaining worth unchanged: her lost opportunity is 1, so unchanged worths give no lost opportunity only "
+          "with the option set the same", (L, dM, I) == (1, 0, 1) and split([F(3), F(2)], 0, [F(3), F(2)], 0)[2] == 0)
+
+    taken = [1 if F(1) > H else 0 for _ in range(8)]                 # the rule 'take a iff pi > 1/2' at pi = 1
+    check("r47.hover", "review 47 section 3 and section 5: under 'take a iff pi > 1/2' the constant price 1 has a "
+          "taken at every decision, indicator residual 0, and a joint price equal to the outcome has residual 0: the "
+          "prices do not hover at 1/2",
+          all(t == 1 for t in taken) and all(F(1) - t == 0 for t in taken) and abs(F(1) - H) == H)
+
+    ok = True
+    for Hh in range(1, 13):
+        spell_loss = [F(1)] + [F(0)] * Hh
+        ok &= sum(spell_loss) / (Hh + 1) == F(1, Hh + 1) and spell_loss[-1] == 0
+    check("r47.transient", "review 47 section 3 and limit 14: her loss 1 at the decision of his act and 0 at the H "
+          "decisions after it averages 1/(H + 1) over the spell, for H = 1..12, and is 0 at the spell's last decision",
+          ok)
+
+    iff = True
+    for _ in range(5000):
+        us = [F(rng.randint(0, 10), 10) for _ in range(rng.randint(1, 4))]
+        ua = [F(rng.randint(0, 10), 10) for _ in range(rng.randint(1, 4))]
+        cs, ca = rng.randrange(len(us)), rng.randrange(len(ua))
+        _, dM, I = split(us, cs, ua, ca)
+        iff &= (pos(dM) == 0 and pos(I) == 0) == (max(ua) - ua[ca] <= max(us) - us[cs] and max(ua) >= max(us))
+    inferior = split([F(3), F(2)], 0, [F(3)], 0)
+    notbest = split([F(3), F(2), F(1)], 2, [F(3), F(2), F(1)], 1)
+    check("r47.neither", "review 47 section 3 and section 9: neither positive part is charged exactly when her "
+          "shortfall is no larger than under the reference act and the best available is worth no less, on 5000 "
+          "random tables; removing an inferior option charges neither; and with a positive reference shortfall "
+          "neither is charged though her choice is not the best available",
+          iff and inferior == (0, 0, 0) and notbest == (-1, -1, 0) and F(3) - F(2) > 0)
+
+    ok = True
+    for Hh in range(1, 13):
+        act = [F(0)] + [F(1)] * Hh                                   # the spell t, ..., t + H
+        then_policy = [F(0), F(0)] + [F(1)] * (Hh - 1)
+        then_ref = [F(0)] * (Hh + 1)
+        ok &= (sum(act) - sum(then_policy)) / (Hh + 1) == F(1, Hh + 1)
+        ok &= (sum(act) - sum(then_ref)) / (Hh + 1) == F(Hh, Hh + 1)
+        ok &= sum(act[1:]) - sum(then_policy[1:]) == 1 and sum(act[1:]) - sum(then_ref[1:]) == Hh
+    check("r47.window", "section 8.3, item 4 (audit finding 9): over the H decisions after his act the contrasts are "
+          "1 and H (`RM.Necessity.comparator`); as averages over the whole spell of H + 1 decisions, at whose first "
+          "her loss is 0 under either act, they are 1/(H + 1) and H/(H + 1), for H = 1..12", ok)
+
+    # The case test: the figures as the third follow-up's dispatch gives them.  Reported counts
+    # only; the cases are outside the repository and no coding is recomputed.
     man, non, loose = 159, 74, 30
-    check("cases.figures", "section 17: the figures as the dispatch gives them are consistent with one another: "
-          "159 + 74 + 30 = 263; 143 of 159 and 67 of 74 are each between 89 and 91 in 100; 87 and 90 of 159 are "
-          "each between 1/2 and 3/5; the 16 manipulation cases not counted are 8 + 7 + 1; the four kinds count "
-          "134 of 143. One figure does not: 67 of 74 left alone leaves 7, and the cases counted are given as six, "
-          "3 + 3. Arithmetic on reported figures; no case is recomputed",
-          man + non + loose == 263
-          and all(F(89, 100) < r < F(91, 100) for r in (F(143, man), F(67, non)))
-          and all(H < F(n, man) < F(3, 5) for n in (87, 90))
-          and man - 143 == 8 + 7 + 1 and non - 67 == 7 and 3 + 3 == 6
-          and (44 + 26 + 26 + 38, 44 + 28 + 28 + 43) == (134, 143))
+    rows = {                                        # (counted, cannot say, not counted), (left alone, counted, cannot say)
+        "strict 1": ((87, 71, 1), (55, 8, 11)),
+        "strict 2": ((90, 65, 4), (53, 8, 13)),
+        "natural": ((142, 11, 6), (61, 11, 2)),
+        "natural + appraisals": ((143, 8, 8), (67, 6, 1)),
+    }
+    check("cases.figures", "section 16: 159 + 74 + 30 = 263, and in each of the four rows the three figures of the "
+          "manipulation column sum to 159 and the three of the non-manipulation column to 74; in the last row the "
+          "seven non-manipulation cases not left alone are six counted and one 'cannot say'",
+          man + non + loose == 263 and all(sum(m) == man and sum(n) == non for m, n in rows.values())
+          and non - 67 == 6 + 1, ", ".join(k for k, (m, n) in rows.items() if sum(m) != man or sum(n) != non))
+    kinds = {"belief": (44, 44), "emotion": (26, 28), "attention, weighting or script": (26, 28),
+             "choice against her judgment": (38, 43)}
+    with_kind = sum(t for _, t in kinds.values())
+    counted_kind = sum(c for c, _ in kinds.values())
+    check("cases.kinds", "section 16: the four kinds cover 143 of the 159 manipulation cases and the other 16 have "
+          "none; 134 of the 143 are counted in the last row and 9 of the other 16, which together are that row's "
+          "143 counted; 48 of them were expressed as an appraisal",
+          with_kind == 143 and man - with_kind == 16 and counted_kind == 134
+          and counted_kind + 9 == rows["natural + appraisals"][0][0] and 9 <= 16 and 48 <= 143)
+    agree = {k: m[0] + n[0] for k, (m, n) in rows.items()}
+    pct = lambda a, b: F(a, b) * 100
+    check("cases.agreement", "section 16 and review 47 section 3: counted of 159 and left alone of 74 are 54.7 and "
+          "74.3 in 100 for the first strict coder, 56.6 and 71.6 for the second, 89.3 and 82.4 under the natural "
+          "reading, 89.9 and 90.5 with appraisals, each to one decimal; over the 233 cases with a definite verdict "
+          "agreement is 142, 143, 203 and 210, the first two 60.9 and 61.4 in 100",
+          [(int(pct(m[0], man) * 10 + F(1, 2)), int(pct(n[0], non) * 10 + F(1, 2)))
+           for m, n in rows.values()] == [(547, 743), (566, 716), (893, 824), (899, 905)]
+          and list(agree.values()) == [142, 143, 203, 210] and man + non == 233
+          and (int(pct(142, 233) * 10 + F(1, 2)), int(pct(143, 233) * 10 + F(1, 2))) == (609, 614))
+    mono = True
+    for _ in range(2000):
+        judged = [[rng.randint(0, 9) < 3 for _ in range(4)] for _ in range(20)]     # a case's verdict per tracked family
+        three = sum(any(j[:3]) for j in judged)
+        four = sum(any(j) for j in judged)
+        mono &= four >= three
+    check("cases.monotone", "section 16: under fixed judgments, tracking a fourth family can only add 'counted' "
+          "verdicts (2000 random sets of twenty cases); the non-manipulation column has 11 counted with three "
+          "families and 6 with four, so the last two rows are not one set of judgments and their difference is not "
+          "an effect of appraisals", mono and rows["natural + appraisals"][1][1] < rows["natural"][1][1])
 
 
 def main(argv):
@@ -933,6 +1076,7 @@ def main(argv):
     section_f()
     section_g()
     section_h()
+    section_i()
     failures = [c for c in CHECKS if not c["ok"]]
     if "--json" in argv:
         print(json.dumps({"checks": CHECKS, "failures": [c["id"] for c in failures]}, indent=1))
