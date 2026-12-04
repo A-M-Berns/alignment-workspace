@@ -997,13 +997,19 @@ of review 48 were not taken (`REVIEWS.md`).
 
 **The frame's goals (dispatching session, same date).** CI's `python` job has failed on this
 branch since the first follow-up at `checkers.tests.test_graph.Scale.test_scale`, whose memory
-bound of 500 MB read 471 MB at `96b85743` and 740 MB from `afb4e28d` on; locally the same test
-reads about 40 MB and passes, and on Linux the figure it reads is not the child's alone. The
-frame `not-degrading-her-estimates` had grown from five goals on `main` to eleven. Its five
-registered results are moved from `roots` to `holds` (a registered result filed under its
-programme is held and listed, not ranked), leaving the definition and the five improvement
-claims as goals; the node's Statement is unchanged and the checker regenerated its three
-files. Whether this clears the bound is what the next CI run shows; if it does not, the
-commit is to be reverted and the bound is a question for the maintainer. The test is not
-edited.
+bound of 500 MB read 471 MB at `96b85743` and 740 MB from `afb4e28d` on. Locally the same test
+reads about 40 MB and passes. A trial that moved the frame's five registered results from
+`roots` to `holds` (commit `63dd4d88`) read 761 MB and is reverted: the figure does not follow
+the number of the frame's goals. The test spawns one child and reads `RUSAGE_CHILDREN`; on
+Linux a child that is forked and then executes reports at least its parent's resident memory at
+the fork, so what CI reads is the test runner's own footprint at that moment, not the child's.
+The test is not edited here. Filed for the maintainer under *Outstanding maintainer actions*:
+the bound, or what the test measures, is a change to the checker.
+
+## 14. Outstanding maintainer actions (added by the dispatching session)
+
+7. `checkers/tests/test_graph.py`, `Scale.test_scale`: decide between raising the bound of
+   500 MB and measuring the child's own memory (for instance by spawning it from a small
+   launcher process, so that the memory it inherits at the fork is the launcher's). Until one
+   is done the `python` job fails on this branch and pull request #153 cannot merge.
 
