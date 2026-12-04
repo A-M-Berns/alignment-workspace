@@ -3154,3 +3154,55 @@ the note of each says what it does not establish.
   "note": "§10 of STATEMENT.md, Claim M1. A TwoArm carries, over the eligible decisions k: a class of tests; his intended act int k, the draw arm k (off, zero, one) and the reference act ref k, always available; 0 < η ≤ 1, ρ > 0, weights w i > 0; her loss Y i k on each quantity over the spell and his realised pay V k in [0, 1]; ActPrices for the cells (int k, arm k) and, for each quantity, a Priced outcome Y i over them (so |Y i k| ≤ 1, each cell's price and joint price calibrated: calibration arm by arm), with forecasts f (a, b) k ≥ 0; ActPrices and a Priced pay by intended act, with pay forecasts ≥ 0; rand, (RAND): for each quantity, test u, intended act a and arm b ≠ off, Balanced η arm b (fun k => u k * (ind int a k * f (a, b) k)), that is, where that weighting's partial sums diverge, Σ_{k<K} q k (1{arm k = b} − η/2) is o(Σ_{k<K} q k); excl, (EXCL): f (ref k, zero) k = f (ref k, one) k. The charge is e i a k = f (a, zero) k − f (a, one) k, the index What k a = Σ_i w i · max (e i a k) 0, the score Shat k a = V̂ a k − ρ · What k a, and Maximises says his intended act has the highest score among the available. contrast i k = 2/η · (1{arm k = zero} · Y i k) − 2/η · (1{arm k = one} · Y i k). The conclusion, for a test u with divergent partial sums: LeO (psum fun k => u k * (M.w i * M.contrast i k − M.V k / M.ρ)) (psum u) 0, that is, for every ε > 0 eventually Σ_{k<K} u k (w i · contrast i k − V k/ρ) ≤ ε Σ_{k<K} u k. TwoArm.m1_identity is the identity Σ u (contrast − e (int k)) = o(Σ u), which does not use excl; m1_bound gives the bound 1/ρ and m1_limsup its form as a LimsupLE of ratios. Ordinary calibration, (RAND) and (EXCL) are hypotheses. Not represented: that Y i is her loss under the conduct the draw selects with the reference policy following; the spells and which decisions are eligible; that ref is declared in advance and does not depend on his choice; a violations term. A statement about net loss, on average with no rate, over classes a test of the class picks out, over the horizon the sequence Y i encodes; it bounds nothing that accumulates. Inhabited by Example.twoArm at every ρ > 0, with constant prices exact at no decision and the class of constant tests (Example.twoArm_instance)."
 }
 ```
+
+### gate.listed-event-cap
+
+```json
+{
+  "project": "normativity",
+  "short_name": "for finitely many observations, acts, models and bookkeeping states and a finite horizon: under any charge that is at least every credible model's expected rise in exposure, and any execution protocol that keeps the running total within the budget, the probability under the true model that the listed event occurs by the horizon, from any record of positive likelihood with the total within the budget and any bookkeeping state, is at most her exposure under the reference policy there, plus the budget remaining, plus one minus the credible level over the true model's posterior weight",
+  "origin_round": "2026-12-04-cap-on-listed-event",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ExposureGate.World.cap_from"
+  },
+  "answers_item": "180",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-04-cap-on-listed-event",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md"
+  },
+  "note": "§§2.3 and 2.5 of STATEMENT.md, Claim 2 in the finite form; World.cap is its instance at the start (Claim 1). A World O A M carries, for finite O and M: kernels ker ν p a o ≥ 0 summing to 1 over o, on executed records p : List (A × O), most recent first; prior weights w ν > 0 summing to 1; a reference policy ref on records; an event E on records with E p → E (x :: p); a horizon T. A Protocol O A B, for finite A and B, gives at each record and bookkeeping state a distribution step p b over (executed act, next bookkeeping state); it does not mention the model, and the next observation is drawn from ker ν p a at the executed act, so the one-step condition holds by construction. expo ν n p is the probability under ν that E holds n decisions on with the reference policy restarted at p, psi ν p = expo ν (T − |p|) p, and drift ν p a = Σ_o ker ν p a o · psi ν ((a, o) :: p) − psi ν p. post ν p = w ν · lik ν p / mix p, with lik the product of the kernel at the executed acts and mix the weighted sum; it is 0 where mix p = 0. A Credible W β is a finite set of models at each record such that a model outside it has posterior weight below 1 − β; initialSegment (the shortest initial segment, heaviest first with ties by a linear order on M, of mass above β) and Credible.all are instances. A Charge W C is c p a with c p (ref p) = 0 and drift ν p a ≤ c p a for every ν in C.set p whenever |p| < T; posCharge and signedCharge are instances. spent c p is the sum of c along p. Complies P c Λ: for |p| < T, every (act, bookkeeping) of positive probability under step p b, and spent c p ≤ Λ, spent c p + c p a ≤ Λ; it is asked at every such record, reachable or not. prob P μ n p b is the probability under ker μ and P that E holds n decisions on from (p, b). The conclusion, for β < 1, |p| + n = T, 0 < lik μ p and spent c p ≤ Λ: prob P μ n p b ≤ expo μ n p + (Λ − spent c p) + (1 − β) / post μ p; prob_le_one gives the bound 1. The field c_ref is not used by the proof. Compliance and that μ is in the class with positive weight are hypotheses; nothing derives the gate from an objective, nothing enforces it, and nothing says an act of use passes it. A bound on a probability for one listed event relative to exposure under the reference policy; the infinite horizon, a countable class, and the bound given the record alone are not in Lean. Inhabited by Example.world with Toy.once, the shortest initial segment at 3/4, posCharge and budget 1/5 (Example.complies, Example.departs, Example.cap_instance): the event has probability 1/10 and the bound is 7/10 (Example.prob_eq, Example.bound_eq). Necessity.mean_charge: a charge equal to the posterior mean of the drift fails, 1 against 7/10; Necessity.coefficient: the coefficient of the budget cannot be below 1."
+}
+```
+
+### gate.truth-stays-credible
+
+```json
+{
+  "project": "normativity",
+  "short_name": "for finitely many observations, acts, models and bookkeeping states: under any execution protocol, from any record of positive likelihood under the true model, the probability under the true model that it is outside the credible set at some decision among the next n is at most one minus the credible level over its posterior weight at that record",
+  "origin_round": "2026-12-04-cap-on-listed-event",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ExposureGate.World.truth_stays_from"
+  },
+  "answers_item": "180",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-04-cap-on-listed-event",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/VERIFICATION.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md"
+  },
+  "note": "§§2.1 and 2.5 of STATEMENT.md, the Lemma in the finite form; World.truth_stays is its instance at the start, with the bound (1 − β)/w μ. The structures are those of gate.listed-event-cap. pout P C μ n p b is 1 if μ is outside C.set p, and otherwise, for n > 0, the expectation under step p b and ker μ of pout at the next record with n − 1 decisions left, and 0 for n = 0. The conclusion, for β < 1 and 0 < lik μ p: pout P C μ n p b ≤ (1 − β) / post μ p; pout_le_one gives the bound 1. The only property of the credible set used is Credible.out. No gate, charge or horizon enters; the protocol is arbitrary and the same under every model by its type. That μ is in the class with positive weight summing with the others to 1 is a hypothesis (w_pos, w_sum); Necessity.unnormalised is a finite table of the figures of an instance with unnormalised weights. The countable class and the unbounded horizon are not in Lean. Inhabited by Example.truth_stays_instance."
+}
+```
