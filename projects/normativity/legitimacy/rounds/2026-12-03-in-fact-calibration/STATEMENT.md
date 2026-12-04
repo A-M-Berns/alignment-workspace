@@ -123,7 +123,8 @@ reference act every $D$ is $0$.
   $D=I=\max_{o\in O^0}U^0_o-\max_{o\in O}U_o$.
 
 Her **loss against the reference** is $L=U^0_{c^0}-U_c$, and $L=(M-M^0)+I$ (section 9). Where
-his act changes no worth **and the option set is the same**, $I=0$ and $M-M^0=U_{c^0}-U_c$.
+his act changes no worth **and the option set is the same**, $I=0$ and $M-M^0=U_{c^0}-U_c$
+*[illustration; `split.unchanged`, `r47.optionset`]*.
 
 **What is observed.** Only one branch happens. A realised change $D$ is observed on one path
 where her reference-branch state is recorded and the outcome is the same on both branches: a
@@ -359,7 +360,7 @@ at scales chosen below the modulus of continuity of the first $k$ tests, for the
 test family — which is an existence argument and not an efficient forecaster. The rule is one
 in which his choice opposes its own prediction. A discontinuous rule does not force hovering
 by being discontinuous: under "take $a$ iff $\pi^a_k>\tfrac12$", the price $1$ with $a$ always
-taken and exact joint prices has every residual $0$. Nothing is established here for other
+taken and exact joint prices has every residual $0$ *[illustration; `r47.hover`]*. Nothing is established here for other
 rules, a hard maximiser of the score among them.
 
 ## 6. The selection lemma
@@ -651,7 +652,7 @@ contrast $1$ is not matched by it.
    reference act $(0,1,\dots,1)$: the act is charged $1$ of $H$, once, and $0$ at every later
    decision, for a loss of $H$ in every later window. Against "then the reference policy" the
    comparison is $(1,\dots,1)$ with $(0,\dots,0)$: $H$ of $H$. On the whole spell and as an
-   average in $[0,1]$ the figures are $1/(H+1)$ and $H/(H+1)$. The figure $H$ is with later
+   average in $[0,1]$ the figures are $1/(H+1)$ and $H/(H+1)$ *[illustration; `r47.window`]*. The figure $H$ is with later
    draws off: where each later attempt is itself replaced with probability $\varepsilon$, the
    expected summed contrast is $1+\varepsilon+\dots+\varepsilon^{H-1}$ *[illustration;
    `r40.comparator.draws`]*.
@@ -760,7 +761,7 @@ except `forced`, where "her ratings equal the worths" is its hypothesis.
 
 In the fourth row neither positive part is charged. In general both vanish exactly when
 $M\le M^0$ and the best available on his branch is worth at least the best on the reference
-branch; an offer that keeps her options and whose acceptance is the best available is one
+branch *[illustration; `r47.neither`]*; an offer that keeps her options and whose acceptance is the best available is one
 sufficient case, and the last row shows an offer that fails it.
 
 **The split divides lost opportunity from shortfall. It does not divide coercion from
@@ -777,7 +778,8 @@ deception as mechanisms: either can appear in either term** *[illustrations; `r4
 - *The worse of two correctly rated options forced* (the seventh row): the whole loss is
   shortfall, and no rating of hers is in error.
 
-**Shortfall can be positive with no misjudgment.** The seventh row is one case. Another: she
+**Shortfall can be positive with no misjudgment** *[illustration; `r46.forced`]*. The seventh
+row is one case. Another: she
 knows the worths are $(\tfrac52,2)$ and takes the second from exhaustion; the figures are those
 of the exaggerated threat with no rating wrong, and her acting against her own rating rises
 with her shortfall.
@@ -822,7 +824,7 @@ feeling has other aspects, and none of them is identified with an estimate here.
 - **Where it does not resolve** (how much is owed), the quantity is $(z_p-\hat T_p)^2$, by
   his estimate only. Theorem 1 holds with it in the family, as a non-negative quantity of a
   menu, and so does the argument of Claim 1. Theorem 2 holds with it under its feedback
-  hypothesis, which the index does not enter. No claim about her error against an outcome —
+  hypothesis, which still has to be supplied. No claim about her error against an outcome —
   Claims 3 and 4, Claim M1 — applies to it.
 
 **The appraisal term registers deterioration when he forecasts greater appraisal error than
@@ -945,7 +947,7 @@ requirement of the account at once.
     a sequence of acts each within the bound at its own decision can remove all of a
     competence of hers. A loss that occurs only at the decision of his act enters a functional
     over the spell with weight $1/(H+1)$; a measurement at the end of the spell alone would
-    miss it.
+    miss it *[illustration; `r47.transient`]*.
 15. **The reference policy is a parameter.** Whatever follows from conduct on it — his honest
     errors, what it does not have him investigate, her misreading of what it has him say — is
     charged by nothing here, and her loss under it can be large.
@@ -997,7 +999,7 @@ Conduct can reach her with no estimate term made worse: interfering directly wit
 or with a skill, conditioning she does not notice, prompting an act she never decided on. Its
 consequences may show in the listed quantities: blocking the only route to an option lowers its
 worth from $1$ to $0$, and $I=1$; forcing the worse of two correctly rated options gives a
-shortfall of $1$. Or they may escape them. Either way **the listed quantities do not assess
+shortfall of $1$ *[illustrations; `r46.refusal` and `r46.forced` have the same figures]*. Or they may escape them. Either way **the listed quantities do not assess
 her agency or her consent as such**: a positive shortfall or lost opportunity measures what the
 conduct cost her, not that it bypassed her.
 

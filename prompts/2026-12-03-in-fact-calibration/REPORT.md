@@ -741,3 +741,240 @@ These replace 10.7.
    merge is taken to close them, then `python3 -m checkers.attention_render --write`.
 7. **Pull request #151** files items whose `maintainer_order` this round was told to stay
    clear of; if two item nodes collide after both merge, renumber one set.
+
+## 12. Third follow-up: the statement rewritten as one document
+
+Dispatch: `PROMPT-followup-3.md` in this directory, verbatim. Where this section differs from
+sections 1 to 11, it governs. Section numbers of `STATEMENT.md` cited in sections 1 to 11 are
+those the statement had when each was written, except three pointers brought to the present
+numbering (in 10.4 and 11.3 and 11.4); 12.3 maps the earlier numbers to the present ones.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-3.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-03 |
+
+**Verdict: unchanged, STANDS-AS-A-SURROGATE.** No result is added or withdrawn. The statement
+is one document in which each term is defined once; "he degrades her judgment" ranges over the
+estimate terms and her acting against her own rating, and her shortfall and her lost
+opportunity are listed apart; the two choice terms are his forecasts of realised quantities.
+What the statement claims is conditional bounds on weighted net loss contrasts, on average, in
+admissible classes, and a surrogate for manipulation whose agreement with one book's verdicts
+was measured once, under a simpler question, mostly by single coders.
+
+### 12.1 What was delivered
+
+**A.** `STATEMENT.md`, rewritten whole, sixteen sections: 1 idea and stance; 2 setting (2.1
+decisions, acts, the reference policy; 2.2 her states and the outcomes; 2.3 the listed
+quantities; 2.4 his forecasts); 3 vocabulary and definition; 4 the score and its bounds by his
+forecasts; 5 prices, tests, ordinary calibration; 6 the selection lemma; 7 what holds in fact,
+decision by decision; 8 measurement at a horizon: two arms (8.1 protocol, prices, hypotheses;
+8.2 the claim; 8.3 what stands beside it; 8.4 the two in-fact forms); 9 her choice: shortfall
+and lost opportunity; 10 appraisals; 11 examples and what each shows; 12 the inhabitants;
+13 limits; 14 scope, and what an outside scorer needs; 15 what the listed quantities do not
+reach; 16 how a simpler form of the definition did on cases. `REVIEWS.md` has a row for
+review 47, a row for the audit, and a table from each finding of either to the place that
+answers it; two findings of review 47 are not taken and the table says why.
+
+**B.** `ChoiceSplit.lean`: six new declarations under `#print axioms`, each printing
+`[propext, Classical.choice, Quot.sound]`.
+
+| part of the dispatch | declarations |
+|---|---|
+| the split in expectation | `CS.split_expectation` (finitely many outcomes under any weighting: the identity outcome by outcome, then linearity) |
+| the instance of A.3's example | `CS.Instances.fair`, `flipW`, `random_worths` |
+| the appraisal instance on the declared scale | `CS.Appraisal.scaleT`, `declared_scale` |
+
+Comment-only edits: the docstrings of `CD.Necessity.selection_bias`, `pay_range`,
+`harm_bought`, `claims_instance`, of `RM.Necessity.pooled`, `excl_needed`, `comparator`, of
+`CS.Instances.forced` and `offer_mistaken`, and the headers of the three files, each brought to
+what its declaration checks and to the statement's section numbers. No statement or proof of
+an existing declaration changed.
+
+**C.** `run.py`: 110 checks, 0 failing. A section I has thirteen: nine `r47.*` and four
+`cases.*`, of which `cases.figures` replaces the check of that name with the row sums of the
+complete figures; the
+descriptions of 40 earlier checks carry the statement's present section numbers.
+`VERIFICATION.md` is brought to the rewritten numbering, the new declarations and checks.
+
+**D.** `DECISIONS.md`: `2026-12-03--one-vocabulary` (agent-decided, reversible), which also
+records the withdrawal of `open--case-test-seventh-case` from *Awaiting the author*. The
+definition node at version 5, item 182 at version 2, the concept, `CURRENT.md`, the round's
+verdict in `state/rounds.json`, and the pointers of 12.3.
+
+### 12.2 Deviations, and corrections to the dispatch
+
+Deviations:
+
+1. **Order.** The suggested order, with two changes: the claims against a reference act that
+   varies by decision are stated once, in sections 5 to 7, through the cells of a decision;
+   and the two in-fact forms are compared inside section 8.
+2. **A fifth form of status** appears twice, *on paper; put to no review*: that an independent
+   draw meets (RAND) almost surely (§8.1), and that prices by act give the cells' calibration
+   where the tests are closed under the reference-act indicator (§5). No review passed either,
+   and the dispatch's four statuses would have had one of them claim a review.
+3. **The Lean's closure condition** is reported in §5 as more than the statement's test class
+   has: `CD.ClosedUnder` asks closure under every Lipschitz function of the two prices, and
+   the statement's class is closed under the computable multipliers the proofs use. Neither
+   reader raised it in this form; review 47 asked for the multipliers to be specified.
+4. **`CD.LossChange.degrades_iff` and `ED.Menu.Degrades`** are described as about a positive
+   forecast on the family of 2 December, which contains its choice quantity and so is wider
+   than "degrades her judgment". The names are unchanged; statements and proofs there are
+   outside the dispatch.
+5. **The division of the sixteen manipulation cases not counted** into eight, seven and one,
+   which the second follow-up's dispatch gave, is not in §16: the complete figures give eight
+   "cannot say" and eight not counted and do not say how the earlier division falls across
+   them. The six non-manipulation cases counted keep their division into three and three.
+6. **Checks beyond those the dispatch lists**: `r47.split.expectation`, `r47.window` (audit
+   finding 9), `r47.payclip`, `r47.optionset`, `r47.hover`, `r47.transient`, `r47.neither`,
+   `cases.kinds`, `cases.agreement`, `cases.monotone`. The description of `r40.present` no
+   longer cites a limit: the statement's limit 14 says only what a loss at the decision of his
+   act enters.
+7. **Item 182** moves to version 2, its deliverable and entry citing §16 and "estimate term",
+   and its entry no longer assigning the three imposed-cost cases to lost opportunity. Each of
+   the two re-versioned nodes has a new estimate (`claude-fable-5-2-044`, `-045`).
+8. **The statement of 2 December**: its head paragraph's three pointers; "Theorems 1 and 2
+   hold for any family of quantities" becomes the non-negative family of Theorem 1 and the
+   non-negative index of Theorem 2; a sentence relates its honest set and its family to the
+   present vocabulary.
+9. **The wiki is unchanged.** It cites no section of the statement. Its paragraph on the
+   account is in the vocabulary of the statement at `14ad75f3`, to which its links are pinned.
+10. **This report's earlier sections** keep the section numbers they were written with where
+    they narrate what a follow-up added; three pointers a reader would follow are renumbered.
+11. **The concept's title, the node ids and the Lean names** keep "estimates"; the statement's
+    title and prose say "judgment".
+12. **`README.md`, the round's `PROVENANCE.md`, the root `PROVENANCE.md` row and the frame
+    node's `work` list** were updated, which the dispatch does not list. The entry
+    `open--what-a-good-reference-contains` has its pointer renumbered and is otherwise as it
+    was.
+
+Corrections to the dispatch: none to a figure, a path or a count. Every row of the case-test
+table sums to 159 and to 74; the four kinds total 143 and their counted cases 134; 134 and 9
+are the last row's 143. Every path and declaration the dispatch names resolved.
+
+### 12.3 The record
+
+Sections of `STATEMENT.md`, as cited in sections 1 to 11 of this report and now:
+
+| then | now |
+|---|---|
+| §1, §3, §4, §5, §6, §7 | the same numbers |
+| §2 | §2.2 to §2.4 |
+| §8 | §11 |
+| §9 | §2.1 (the reference policy), §2.4 (forecasts at a horizon), §5 (cells), §7 (the claims), §3 (the uncharged act) |
+| §10 | §8.1 to §8.3 |
+| §11 | §8.4 |
+| §12; its limits 1 to 6 | §13; the same numbers |
+| limits 7, 8, 9, 10, 11, 12, 13 | limit 2 with §11, limit 7, limit 10, limit 12, limit 13, limit 14, limit 15 |
+| limits 14, 15, 16, 17 | limits 16, 17, 18, 21 |
+| §13 | §14 |
+| §14, §15, §16, §17 | §10, §9, §15, §16 |
+
+Documents whose pointers by section number were brought to the present numbering:
+
+| file | what changed |
+|---|---|
+| `VERIFICATION.md`, `REVIEWS.md`, `CURRENT.md`, `run.py` in the round directory | every section and limit number |
+| the three Lean files | the headers and three docstrings |
+| `graph/nodes/degrading-her-estimates-definition.md` | Source: §2, §3, §§9 and 10; Notes: §15, §16 |
+| `graph/nodes/degradation.two-arm-contrast.bridge.md` | Source: §8 |
+| `graph/nodes/item-170.md`, `graph/nodes/item-182.md`; `ATTENTION.md`, rendered | §2.1; §16 and §15 |
+| `…/2026-12-02-degrading-her-estimates/STATEMENT.md` | §2.1, §8 |
+| `DECISIONS.md`, *Awaiting the author* | §2.1 |
+| this report | 10.4, 11.3, 11.4 |
+
+The bridge nodes of `degradation.selection-lemma` and `degradation.realised-net-change` cite
+§6 and §7, Claim 3, which keep their numbers. The dated entries of `DECISIONS.md` and the
+events of `graph/events/` keep the numbers they were written with.
+
+Other changes to the record: `state/concepts.json`, the blurb of
+`not-degrading-her-estimates` in the vocabulary of §3, with the case test's figures in place
+of "nine cases in ten"; `state/rounds.json`, the verdict as `CURRENT.md` has it;
+`state/views/*`, regenerated. Map: no node added; three changed (the definition, version 5;
+item 182, version 2; the frame, one `work` pointer, version unchanged); two estimates added.
+
+Component verdicts added to §5:
+
+| component | verdict | stands for it; reopens when |
+|---|---|---|
+| the split in expectation; the table in which the estimated-worth form and his forecast of the realised split part; the appraisal instance on its scale | closed | `CS.split_expectation`, `CS.Instances.random_worths`, `CS.Appraisal.declared_scale`, unregistered; the `lean` job fails on the file |
+| the vocabulary; the statement's order and status marks | living note | `DECISIONS.md`, `2026-12-03--one-vocabulary`, agent-decided |
+| the definition against the literature's cases | living note | `STATEMENT.md` §16; the checks `cases.*` recompute row sums of reported figures and no coding |
+
+### 12.4 What the third follow-up does not establish
+
+- That the rewritten statement is accurate as a whole. The audit and review 47 read the text
+  at `b3ab79f5`; no reader has read this one. Where a finding is answered, the answer is the
+  executor's.
+- The two remarks marked *put to no review*.
+- That the Lean theorems apply to a class of efficiently computable tests. They are stated
+  for a class closed under every Lipschitz function of the two prices; that their proofs use
+  only the multipliers the statement lists is read from the proofs and is in no declaration.
+- (LIN). It is an assumption; `CD.LossChange` has it over a finite weighting with worths his
+  act does not change, and nothing links it to the prices of a `Setting`.
+- Any link between `CS` and a `Setting` or a `TwoArm`. That Claim M1 applies to her shortfall
+  and to one less the best worth available rests on the coordinates being forecasts of those
+  realised losses from cell prices, which no declaration exhibits.
+- Anything about the case test beyond arithmetic on the figures the dispatch gives. The
+  executor did not see the cases. The question coded was the simpler form; "degrades her
+  judgment" as §3 now defines it was put to no coder.
+- That the finite tables are instances of the structures the theorems are about. Each is the
+  arithmetic its docstring names.
+- The wiki in the present vocabulary.
+- The two estimates are the executor's, from the content of the nodes; no human has revised
+  them.
+
+### 12.5 New names (all provisional)
+
+Lean: `ChoiceSplit.split_expectation`; in `Instances`: `fair`, `flipW`, `random_worths`; in
+`Appraisal`: `scaleT`, `declared_scale`.
+
+Vocabulary: *estimate term*; *degrades her judgment*; *her acting against her own rating*;
+*charged family*; *uncharged*; *reference branch*; *cell* for the two-way division of a
+decision's acts; (LIN); the status marks *Lean*, *Lean, finite table*, *on paper*,
+*illustration*.
+
+Identifiers: the decision anchor `2026-12-03--one-vocabulary`; the checks `r47.*`,
+`cases.kinds`, `cases.agreement`, `cases.monotone`.
+
+### 12.6 Gates
+
+Python 3.13. `tests/run.py`, the map checker, the state check, the registry checker, the wiki
+checkers and the site build ran on the tree of this section's commit less this table; the Lean
+build and the axiom audit ran on the tree of `1fe651b5`, whose Lean files are the same.
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | 110 checks, 0 failed |
+| `~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ReferenceMeasurement Workspace.Deference.Contrib.ChoiceSplit` | built at the first attempt, 3780 jobs, no error, no `sorry`; no warning in `ChoiceSplit.lean` or `ReferenceMeasurement.lean`; one in `CalibratedDegradation.lean`, on a section variable unused in `Priced.selection_act`, at a declaration this follow-up did not change |
+| `python3 tests/audit_axioms.py` | 5143 results across 140 files, all within `[propext, Classical.choice, Quot.sound]` |
+| `python3 tests/run.py` | ALL GREEN, 83 projects, at the first run; this round's runner passes |
+| `python3 -m checkers.graph --root .` | OK, 2733 nodes, 2648 events; the three regenerated files committed; one warning, on decision anchors no node points at, which the branch had before |
+| `python3 -m checkers.workspace_state --check` | valid: 222 modern claims, 138 rounds, 193 priorities |
+| `python3 -m checkers.run` | passes: 117 entries, none added |
+| `python3 -m checkers.wiki_links` | clean over 33 pages |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages, 3 bindings |
+| `python3 site/build.py` | built, 3960 paths, 0 unresolved |
+
+Not run locally: the pull-request-only gates (`path_gate`, `dco`, `attribution`, `lean_scope`,
+`round_records`), which CI runs on the pull request; and a full `lake build` of every file,
+which the `lean` job runs.
+
+### 12.7 Outstanding maintainer actions
+
+These replace 11.7. Its action 3 is withdrawn: the seventh case is a "cannot say".
+
+1. **Merge pull request #153**, or decline it. Auto-merge is off.
+2. **Decide what a good reference policy should contain**: `DECISIONS.md`, *Awaiting the
+   author*, `open--what-a-good-reference-contains`. It turns on which duties of initiative
+   belong inside the zero point; what counts as lost opportunity depends on the answer.
+3. **Keep the branch `round/2026-12-03-in-fact-calibration` after a squash merge**, or re-pin
+   the five links of `wiki/Legitimacy.md` that point at commit `14ad75f3` to the merge commit:
+   `checkers/wiki_links.py` requires a pinned commit to be reachable from a ref.
+4. **When squashing, carry the pull request's Model attribution section** into the commit
+   message.
+5. **Items 172, 175 and 179**: set `item_status: closed` on their nodes if the registration at
+   merge is taken to close them, then `python3 -m checkers.attention_render --write`.
+6. **Pull request #151** files items whose `maintainer_order` this round was told to stay
+   clear of; if two item nodes collide after both merge, renumber one set.
