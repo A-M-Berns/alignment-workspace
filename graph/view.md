@@ -465,11 +465,11 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 #### not-degrading-her-estimates
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - a programme (sub-frame): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-- steps: degrading-her-estimates-definition, degradation.bounded-by-pay-advantage, degradation.bounded-by-pay-advantage.improvable, degradation.long-run-charge, degradation.long-run-charge.improvable, degradation.selection-lemma, degradation.selection-lemma.improvable, degradation.realised-net-change, degradation.realised-net-change.improvable, degradation.two-arm-contrast, degradation.two-arm-contrast.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
+- steps: degrading-her-estimates-definition, degradation.bounded-by-pay-advantage.improvable, degradation.long-run-charge.improvable, degradation.selection-lemma.improvable, degradation.realised-net-change.improvable, degradation.two-arm-contrast.improvable; leading step: none has a value yet; the programme's value is its best non-conceded step's, or its outside option (default-trajectory) once every step is conceded
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 13 node(s)
+- frame owner @A-M-Berns; holds 18 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 13 node(s)
+Owner @A-M-Berns; holds 18 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1123,79 +1123,49 @@ Owner @A-M-Berns; holds 13 node(s)
 - load-bearing shared leaves: none
 - informs 0 goals (a single claim no goal reads: offered to connect)
 - best next unit: none
-#### degradation.bounded-by-pay-advantage
-- preset worst-case; status **open**; weakest proof-set leaf at V 2
-- rests on AI numbers (no human judgment yet): degradation.bounded-by-pay-advantage.bridge
-- safety margin: no established leaves
-- load-bearing shared leaves: none
-- informs 7 goals
-- best next unit: gestalt degradation.bounded-by-pay-advantage
 #### degradation.bounded-by-pay-advantage.improvable
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - rests on AI numbers (no human judgment yet): degradation.bounded-by-pay-advantage.residual
 - safety margin: no established leaves
 - load-bearing shared leaves: none
 - informs 1 goal
-- best next unit: vet degradation.bounded-by-pay-advantage.complete
-#### degradation.long-run-charge
-- preset worst-case; status **open**; weakest proof-set leaf at V 2
-- rests on AI numbers (no human judgment yet): degradation.long-run-charge.bridge
-- safety margin: no established leaves
-- load-bearing shared leaves: none
-- informs 5 goals
-- best next unit: gestalt degradation.long-run-charge
+- best next unit: improve degradation.bounded-by-pay-advantage.residual
 #### degradation.long-run-charge.improvable
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - rests on AI numbers (no human judgment yet): degradation.long-run-charge.residual
 - safety margin: no established leaves
 - load-bearing shared leaves: none
 - informs 1 goal
-- best next unit: vet degradation.long-run-charge.complete
-#### degradation.selection-lemma
-- preset worst-case; status **open**; weakest proof-set leaf at V 2
-- rests on AI numbers (no human judgment yet): degradation.selection-lemma.bridge
-- safety margin: no established leaves
-- load-bearing shared leaves: none
-- informs 5 goals
-- best next unit: gestalt degradation.selection-lemma
+- best next unit: improve degradation.long-run-charge.residual
 #### degradation.selection-lemma.improvable
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - rests on AI numbers (no human judgment yet): degradation.selection-lemma.residual
 - safety margin: no established leaves
 - load-bearing shared leaves: none
 - informs 1 goal
-- best next unit: vet degradation.selection-lemma.complete
-#### degradation.realised-net-change
-- preset worst-case; status **open**; weakest proof-set leaf at V 2
-- rests on AI numbers (no human judgment yet): degradation.realised-net-change.bridge
-- safety margin: no established leaves
-- load-bearing shared leaves: none
-- informs 4 goals
-- best next unit: gestalt degradation.realised-net-change
+- best next unit: improve degradation.selection-lemma.residual
 #### degradation.realised-net-change.improvable
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - rests on AI numbers (no human judgment yet): degradation.realised-net-change.residual
 - safety margin: no established leaves
 - load-bearing shared leaves: none
 - informs 1 goal
-- best next unit: vet degradation.realised-net-change.complete
-#### degradation.two-arm-contrast
-- preset worst-case; status **open**; weakest proof-set leaf at V 2
-- rests on AI numbers (no human judgment yet): degradation.two-arm-contrast.bridge
-- safety margin: no established leaves
-- load-bearing shared leaves: none
-- informs 4 goals
-- best next unit: gestalt degradation.two-arm-contrast
+- best next unit: improve degradation.realised-net-change.residual
 #### degradation.two-arm-contrast.improvable
 - preset worst-case; status **open**; weakest proof-set leaf at V 2
 - rests on AI numbers (no human judgment yet): degradation.two-arm-contrast.residual
 - safety margin: no established leaves
 - load-bearing shared leaves: none
 - informs 1 goal
-- best next unit: vet degradation.two-arm-contrast.complete
+- best next unit: improve degradation.two-arm-contrast.residual
 
 ### Held
 Nodes this frame is about that are no goals of the ranking (held, not roots): listed with their kinds, no status or value here.
+- degradation.bounded-by-pay-advantage (and)
+- degradation.long-run-charge (and)
+- degradation.selection-lemma (and)
+- degradation.realised-net-change (and)
+- degradation.two-arm-contrast (and)
 - item-168 (leaf/task)
 - item-169 (leaf/task)
 - item-172 (leaf/task)
@@ -5536,35 +5506,35 @@ The outside option and the undescribed failure, each a cases node over the outco
 | deference-martingale-lean-checked | leaf/task | 2 (both) | AI number | open | 0 | 1 |
 | deference-protects-from-outprediction-not-deception | leaf/step | 2 (both) | AI number, given deference-martingale-lean-checked, no belief | open | 1 | 1 |
 | deference-toward-bounded-agents | frame | 2 (both) | interval not a bound (negative evidential edge) | open | 1 | 0 (informs no goal) |
-| degradation.bounded-by-pay-advantage.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 7 |
-| degradation.bounded-by-pay-advantage.complete | leaf/completeness | 2 (both) |  | open | 1 | 7 |
+| degradation.bounded-by-pay-advantage.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
+| degradation.bounded-by-pay-advantage.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
 | degradation.bounded-by-pay-advantage.improvable | or | 2 (both) | improvement claim on degradation.bounded-by-pay-advantage (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
-| degradation.bounded-by-pay-advantage | and | 2 (both) | hypotheses unread | open | 1 | 7 |
-| degradation.bounded-by-pay-advantage.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 7 |
+| degradation.bounded-by-pay-advantage | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
+| degradation.bounded-by-pay-advantage.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 6 |
 | degradation.bounded-by-pay-advantage.residual | leaf/route | 2 (both) | AI number, given degradation.bounded-by-pay-advantage@valid, given: conditionals not judged | open | 0 | 2 |
-| degradation.long-run-charge.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 5 |
-| degradation.long-run-charge.complete | leaf/completeness | 2 (both) |  | open | 1 | 5 |
+| degradation.long-run-charge.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 4 |
+| degradation.long-run-charge.complete | leaf/completeness | 2 (both) |  | open | 0 | 4 |
 | degradation.long-run-charge.improvable | or | 2 (both) | improvement claim on degradation.long-run-charge (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
-| degradation.long-run-charge | and | 2 (both) | hypotheses unread | open | 1 | 5 |
-| degradation.long-run-charge.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 5 |
+| degradation.long-run-charge | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 4 |
+| degradation.long-run-charge.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | degradation.long-run-charge.residual | leaf/route | 2 (both) | AI number, given degradation.long-run-charge@valid, given: conditionals not judged | open | 0 | 2 |
-| degradation.realised-net-change.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
-| degradation.realised-net-change.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| degradation.realised-net-change.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
+| degradation.realised-net-change.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
 | degradation.realised-net-change.improvable | or | 2 (both) | improvement claim on degradation.realised-net-change (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
-| degradation.realised-net-change | and | 2 (both) | hypotheses unread | open | 1 | 4 |
-| degradation.realised-net-change.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 4 |
+| degradation.realised-net-change | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 3 |
+| degradation.realised-net-change.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 3 |
 | degradation.realised-net-change.residual | leaf/route | 2 (both) | AI number, given degradation.realised-net-change@valid, given: conditionals not judged | open | 0 | 2 |
-| degradation.selection-lemma.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 5 |
-| degradation.selection-lemma.complete | leaf/completeness | 2 (both) |  | open | 1 | 5 |
+| degradation.selection-lemma.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 4 |
+| degradation.selection-lemma.complete | leaf/completeness | 2 (both) |  | open | 0 | 4 |
 | degradation.selection-lemma.improvable | or | 2 (both) | improvement claim on degradation.selection-lemma (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
-| degradation.selection-lemma | and | 2 (both) | hypotheses unread | open | 1 | 5 |
-| degradation.selection-lemma.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 5 |
+| degradation.selection-lemma | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 4 |
+| degradation.selection-lemma.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | degradation.selection-lemma.residual | leaf/route | 2 (both) | AI number, given degradation.selection-lemma@valid, given: conditionals not judged | open | 0 | 2 |
-| degradation.two-arm-contrast.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 4 |
-| degradation.two-arm-contrast.complete | leaf/completeness | 2 (both) |  | open | 1 | 4 |
+| degradation.two-arm-contrast.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
+| degradation.two-arm-contrast.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
 | degradation.two-arm-contrast.improvable | or | 2 (both) | improvement claim on degradation.two-arm-contrast (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 1 | 1 |
-| degradation.two-arm-contrast | and | 2 (both) | hypotheses unread | open | 1 | 4 |
-| degradation.two-arm-contrast.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 1 | 4 |
+| degradation.two-arm-contrast | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 3 |
+| degradation.two-arm-contrast.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 3 |
 | degradation.two-arm-contrast.residual | leaf/route | 2 (both) | AI number, given degradation.two-arm-contrast@valid, given: conditionals not judged | open | 0 | 2 |
 | degrading-her-estimates-definition | leaf/assumption | 2 (both) | AI number, stale | open | 1 | 0 (informs no goal) |
 | degree-based-implementation | leaf/question | 2 (both) | AI number, given computation-implies-triviality | open | 0 | 1 |
@@ -7692,4 +7662,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: cdae56091994f4d58aca5373 -->
+<!-- generated_hash: 9b701343c2815ee3045cee1c -->

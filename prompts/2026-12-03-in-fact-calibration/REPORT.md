@@ -995,3 +995,15 @@ item or node changed.
 **Not shown.** The edited statement has been read by no reviewer after these edits. Two requests
 of review 48 were not taken (`REVIEWS.md`).
 
+**The frame's goals (dispatching session, same date).** CI's `python` job has failed on this
+branch since the first follow-up at `checkers.tests.test_graph.Scale.test_scale`, whose memory
+bound of 500 MB read 471 MB at `96b85743` and 740 MB from `afb4e28d` on; locally the same test
+reads about 40 MB and passes, and on Linux the figure it reads is not the child's alone. The
+frame `not-degrading-her-estimates` had grown from five goals on `main` to eleven. Its five
+registered results are moved from `roots` to `holds` (a registered result filed under its
+programme is held and listed, not ranked), leaving the definition and the five improvement
+claims as goals; the node's Statement is unchanged and the checker regenerated its three
+files. Whether this clears the bound is what the next CI run shows; if it does not, the
+commit is to be reverted and the bound is a question for the maintainer. The test is not
+edited.
+
