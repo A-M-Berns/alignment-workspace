@@ -795,8 +795,9 @@ movement or a skill is interfered with directly, or she is conditioned or prompt
 deciding (section 16); seven whose description fits both an innocent and a manipulative
 reading; one genuine incentive. The six non-manipulation cases counted: three in which he
 imposes a real cost and she ends with a choice worth less than had he done nothing, which in
-the terms of section 15 is lost opportunity; three deceptions the book excuses. The test did
-not report shortfall and lost opportunity separately.
+the terms of section 15 is lost opportunity; three deceptions the book excuses. The figures as
+received give 67 of 74 left alone and six counted; the seventh is not accounted for in them.
+The test did not report shortfall and lost opportunity separately.
 
 Limits of the test: the descriptions were written by coders who knew the book's verdicts; the
 outside coder may know the cases; the natural reading lets the coder infer his expectation from

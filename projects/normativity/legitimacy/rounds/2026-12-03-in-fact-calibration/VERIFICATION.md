@@ -1,21 +1,23 @@
 # Verification
 
 Two judges: the Lean kernel for the declarations of
-`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean` and
-`ReferenceMeasurement.lean` beside it, and `run.py` for the exact computations. Section numbers
-are those of `STATEMENT.md`. Declaration names are relative to the namespace
+`lean/Workspace/Deference/Contrib/CalibratedDegradation.lean`, `ReferenceMeasurement.lean` and
+`ChoiceSplit.lean` beside it, and `run.py` for the exact computations. Section numbers are
+those of `STATEMENT.md`. Declaration names are relative to the namespace
 `Workspace.Deference.Contrib.CalibratedDegradation`; those written `RM.` are relative to
-`Workspace.Deference.Contrib.ReferenceMeasurement`.
+`Workspace.Deference.Contrib.ReferenceMeasurement` and those written `CS.` to
+`Workspace.Deference.Contrib.ChoiceSplit`.
 
 ## Rerun
 
-    python3 run.py                    # 77 checks; exit nonzero on any failure
+    python3 run.py                    # 98 checks; exit nonzero on any failure
     python3 run.py --json             # the checks as data
-    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ReferenceMeasurement    # from lean/; builds both files
+    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ReferenceMeasurement    # from lean/; builds it and CalibratedDegradation
+    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.ChoiceSplit             # from lean/
     python3 tests/audit_axioms.py     # from the repository root: every declaration on the three axioms
 
 `run.py` is standard library, exact rationals, integer draws from fixed seeds (1, 7, 11, 40,
-44).
+44, 46).
 `python3 tests/run.py` at the repository root runs it through `tests/run.py` here.
 
 ## Lean: the claims and their hypotheses
@@ -64,6 +66,9 @@ Named and not registered:
 | pooled calibration does not suffice | `RM.Necessity.pooled` | the two-type table of section 10 |
 | (EXCL) is needed for the imposed charge | `RM.Necessity.excl_needed` | one act, her loss `1` in arm 0 and `0` in arm 1: forecasts `1` and `0`, measured contrast `1` |
 | the comparator | `RM.Necessity.comparator` | for a window of `H ≥ 1` decisions, `1` of `H` against "then his policy" and `H` of `H` against "then the reference policy" |
+| the split (section 15) | `CS.best`, `shortfall`, `lostOpportunity`, `loss`, `CS.split_identity`, `shortfall_nonneg`, `split_values` | for finite nonempty types of options under the reference act and under his act, which need not be the same: `loss = (shortfall ua ca − shortfall us cs) + lostOpportunity us ua`; `0 ≤ shortfall`; the three terms where a best option under each act is named. No other hypothesis; the instances inhabit it |
+| the worth tables of section 15 | `CS.Instances.lie`, `threat`, `bluff`, `offer_taken`, `both`, `removed`, `forced`, `offer_mistaken` | each row of the table: her loss, her shortfall under each act and her lost opportunity; for `offer_taken` both positive parts are `0`; for `removed` the options under his act are a one-element type; for `forced` her ratings equal the worths and every rating error is `0` |
+| an appraisal's two measures (section 14) | `CS.Appraisal.distance_error_part` | his mean estimate under his act is `0`; her distance from it falls from `1` to `0`; her expected squared error against the outcome rises from `1` to `4` |
 
 What the Lean does not say: section 5's efficient computability of tests (a test class is any
 predicate with the closure properties); that ordinary calibration holds of any forecaster; the
@@ -75,7 +80,10 @@ recorded history and does not depend on his choice (`ref` is a sequence beside `
 sequences `Y i` of a `TwoArm` are her losses under the conduct the draw selects with the
 reference policy following; the protocol's eligible decisions and spells (the index of a
 `TwoArm` is the eligible decisions); a violations term in a `TwoArm`; any bound on what
-accumulates.
+accumulates; the fifth condition on a reference policy; any link between the definitions of
+`CS` and the quantities of a `Setting` or a `TwoArm` (an appraisal, her shortfall and her lost
+opportunity enter those as further indices `i`, with outcomes that are data); which worth
+table is coercion and which deception.
 
 ## `run.py`: what each check verifies
 
@@ -138,6 +146,21 @@ the numbers of `RM.Example.twoArm` over one period. `ref.cells`: the cells parti
 `ref.cells.calibration`: prices by act calibrated along the constant tests whose cell prices
 are not.
 
+**H. The split, appraisals, the fifth condition, the case test (21 checks).** `split.identity`,
+`split.nonneg`, `split.unchanged`, `split.arms`: the identity, the ranges, the case of worths he
+does not change, and lost opportunity as a difference between the arms of one loss, on 5000
+random worth tables whose options under the two acts may differ. `split.instances`,
+`split.offer`: the eight rows of section 15's table. `split.reference_worths`: limit 14.
+`split.yield`, `split.already`: the two remaining examples of `intake/scratch/split_checks.py`.
+`r46.exaggerated`, `r46.unnoticed`, `r46.access`, `r46.forced`, `r46.refusal`: the worth tables
+of review 46's answers 1 to 3. `r46.variance.identity`, `r46.variance`: expected error as
+distance plus variance on 2000 random laws, and the example in which the two part.
+`r46.double`, `r46.means`, `r46.registers`: the three appraisal examples of section 14.
+`r45.labels`: the two examples of section 9's condition 5. `cases.figures`: the figures of
+section 17 are consistent with one another except the six cases counted against the seven that
+67 of 74 leaves; it is arithmetic on reported figures, the cases are outside the repository and
+no check recomputes a coding.
+
 Not recomputed by any check: the limit of the sharp-selection construction; the existence of
 prices meeting ordinary calibration under a discontinuous rule; any limit of Claim M1 along a
 sequence (the checks of G are expectations over finite populations and sums over one period). The float simulation of
@@ -145,4 +168,4 @@ sequence (the checks of G are expectations over finite populations and sums over
 
 ## Not established
 
-`STATEMENT.md` section 12, and the report's section on what was not shown.
+`STATEMENT.md` sections 12 and 17, and the report's sections on what was not shown.

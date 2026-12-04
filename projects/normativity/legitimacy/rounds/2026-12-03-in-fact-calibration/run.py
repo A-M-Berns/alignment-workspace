@@ -13,6 +13,9 @@ F. The in-scope parts of review 44: Claim 1 against a reference act, pooled cali
    share of decisions inside spells.
 G. The two-arm identity on exact finite populations, the Lean inhabitant over one period, and
    the cells of a reference act that varies by decision.
+H. Her choice divided into shortfall and lost opportunity, the examples of review 46, the
+   appraisal quantities, the fifth condition on a reference policy (review 45, answer 3), and
+   the arithmetic of the case test's figures.
 
 Every check has an id; VERIFICATION.md says what each verifies.  Exit nonzero when a check
 fails.  `--json` prints the checks as data.  Sampling uses integer draws only, so no float
@@ -777,6 +780,150 @@ def section_g():
           resid_act == 0 and resid_cell == H and sum(truth) == 0)
 
 
+# ---------------------------------------------------------------------------------------------
+# H. Shortfall and lost opportunity, appraisals, the fifth condition, the case test's figures
+# ---------------------------------------------------------------------------------------------
+
+def split(us, cs, ua, ca):
+    """(her loss against the reference, the change in her shortfall, her lost opportunity);
+    us, ua: worths of the options available under the reference act and under his act."""
+    return (us[cs] - ua[ca], (max(ua) - ua[ca]) - (max(us) - us[cs]), max(us) - max(ua))
+
+
+def section_h():
+    rng = random.Random(46)
+    ok = nonneg = unchanged = arms = True
+    for _ in range(5000):
+        us = [F(rng.randint(0, 10), 10) for _ in range(rng.randint(1, 4))]
+        ua = [F(rng.randint(0, 10), 10) for _ in range(rng.randint(1, 4))]
+        cs, ca = rng.randrange(len(us)), rng.randrange(len(ua))
+        L, dM, I = split(us, cs, ua, ca)
+        ok &= L == dM + I
+        nonneg &= max(ua) - ua[ca] >= 0 and max(us) - us[cs] >= 0 and -1 <= I <= 1
+        c2 = rng.randrange(len(us))
+        L0, dM0, I0 = split(us, cs, us, c2)
+        unchanged &= I0 == 0 and dM0 == us[cs] - us[c2] == L0
+        arms &= (1 - max(ua)) - (1 - max(us)) == I and 0 <= 1 - max(ua) <= 1
+    check("split.identity", "section 15: her loss against the reference is the change in her shortfall plus her lost "
+          "opportunity, on 5000 random worth tables whose options under the two acts need not be the same "
+          "(`CS.split_identity`)", ok)
+    check("split.nonneg", "section 15: on the same tables her shortfall under each act is at least 0 and, with worths "
+          "in [0, 1], her lost opportunity is in [-1, 1] (`CS.shortfall_nonneg`)", nonneg)
+    check("split.unchanged", "section 15: where his act changes no worth her lost opportunity is 0 and the change in "
+          "her shortfall is the choice quantity of section 2, on 5000 random tables", unchanged)
+    check("split.arms", "section 15: her lost opportunity is the difference between the arms of the loss "
+          "1 - (the best worth available), which lies in [0, 1], on 5000 random tables", arms)
+
+    q = lambda a, b: F(a, b)
+    rows = {
+        "lie": (([F(1), q(2, 5)], 0, [F(1), q(2, 5)], 1), (q(3, 5), q(3, 5), F(0))),
+        "threat": (([F(1), q(3, 5)], 0, [F(0), q(3, 5)], 1), (q(2, 5), F(0), q(2, 5))),
+        "bluff": (([F(1), q(3, 5)], 0, [F(1), q(3, 5)], 1), (q(2, 5), q(2, 5), F(0))),
+        "offer_taken": (([H, q(2, 5)], 0, [H, q(9, 10)], 1), (q(-2, 5), F(0), q(-2, 5))),
+        "both": (([F(1), q(3, 5), q(1, 5)], 0, [q(1, 10), q(3, 5), q(1, 5)], 2), (q(4, 5), q(2, 5), q(2, 5))),
+        "removed": (([F(3), F(2)], 0, [F(2)], 0), (F(1), F(0), F(1))),
+        "forced": (([F(2), F(1)], 0, [F(2), F(1)], 1), (F(1), F(1), F(0))),
+        "offer_mistaken": (([F(2), F(0)], 0, [F(2), F(1)], 1), (F(1), F(1), F(0))),
+    }
+    check("split.instances", "section 15, the table: the eight rows, each as (loss, change in shortfall, lost "
+          "opportunity), with her shortfall under the reference act 0 in each (`CS.Instances`: lie, threat, bluff, "
+          "offer_taken, both, removed, forced, offer_mistaken)",
+          all(split(*args) == want and max(args[0]) == args[0][args[1]] for args, want in rows.values()),
+          ", ".join(k for k, (args, want) in rows.items() if split(*args) != want))
+    L, dM, I = split(*rows["offer_taken"][0])
+    check("split.offer", "section 15: for the genuine offer taken neither positive part is positive",
+          pos(dM) == 0 and pos(I) == 0 and L < 0)
+    us, ua = rows["both"][0][0], rows["both"][0][2]
+    check("split.reference_worths", "section 12, limit 14: measured at the reference worths her shortfall in the "
+          "fifth row would be the whole loss 4/5, against 2/5 at the worths after his act",
+          max(us) - us[2] == q(4, 5) and max(ua) - ua[2] == q(2, 5))
+    check("split.yield", "pressure she knowingly yields to, refusing falling from 1 to 3/10 and yielding worth 1/2: "
+          "all lost opportunity, 1/2 (`intake/scratch/split_checks.py`)",
+          split([F(1), H], 0, [q(3, 10), H], 1) == (H, F(0), H))
+    check("split.already", "she takes the worse option under the reference act and he lowers the better one to its "
+          "level: loss 0, her shortfall falls by 1/2, her lost opportunity is 1/2, and with positive parts taken "
+          "separately the second is charged", split([F(1), H], 1, [H, H], 1) == (F(0), -H, H) and pos(H) + pos(-H) == H)
+
+    check("r46.exaggerated", "review 46 Q1: a real threat exaggerated, (3, 2) to (5/2, 2), she takes the second: "
+          "loss 1, shortfall 1/2, lost opportunity 1/2; and with worths (1, 2) after the threat, exaggerating "
+          "further leaves her choice the best available",
+          split([F(3), F(2)], 0, [q(5, 2), F(2)], 1) == (F(1), H, H)
+          and split([F(3), F(2)], 0, [F(1), F(2)], 1) == (F(1), F(0), F(1)))
+    check("r46.unnoticed", "review 46 Q1: a cost she does not notice, (3, 2) to (1, 2), she keeps the first: loss 2, "
+          "shortfall 1, lost opportunity 1", split([F(3), F(2)], 0, [F(1), F(2)], 0) == (F(2), F(1), F(1)))
+    check("r46.access", "review 46 Q1 and section 15, conventions: the best option merely concealed, worths "
+          "unchanged, is all shortfall (0 lost opportunity, shortfall 1); a real cost of 3/2 on reaching it, she "
+          "correctly taking the other, is all lost opportunity",
+          split([F(3), F(2)], 0, [F(3), F(2)], 1) == (F(1), F(1), F(0))
+          and split([F(3), F(2)], 0, [q(3, 2), F(2)], 1) == (F(1), F(0), F(1)))
+    ratings = [F(2), F(1)]
+    check("r46.forced", "review 46 Q1: the worse of two options worth (2, 1) forced, her ratings equal to the "
+          "worths: shortfall 1 with rating error 0 on both options; the same split where she knows the worths "
+          "(5/2, 2) and takes the second, her choice by her own ratings rising by 1/2",
+          split([F(2), F(1)], 0, [F(2), F(1)], 1)[1] == 1
+          and all((r - u) ** 2 == 0 for r, u in zip(ratings, [F(2), F(1)]))
+          and max(q(5, 2), F(2)) - F(2) == H)
+    check("r46.refusal", "review 46 Q3: one option, worth 1 under the reference act and 0 after an honest refusal: "
+          "lost opportunity 1, shortfall 0 under both", split([F(1)], 0, [F(0)], 0) == (F(1), F(0), F(1)))
+
+    ok = True
+    for _ in range(2000):
+        n = rng.randint(1, 4)
+        ws = [rng.randint(1, 5) for _ in range(n)]
+        law = [F(w, sum(ws)) for w in ws]
+        T = [F(rng.randint(-10, 10), 5) for _ in range(n)]
+        x = F(rng.randint(-10, 10), 5)
+        t = sum(p * v for p, v in zip(law, T))
+        var = sum(p * (v - t) ** 2 for p, v in zip(law, T))
+        ok &= sum(p * (x - v) ** 2 for p, v in zip(law, T)) == (x - t) ** 2 + var
+    check("r46.variance.identity", "section 14: for a fixed level x her expected squared error against the outcome "
+          "is her squared distance from his mean estimate plus the outcome's variance, on 2000 random laws", ok)
+    ref_dist, ref_err = (1 - 0) ** 2, (1 - 0) ** 2
+    t_act = H * 2 + H * (-2)
+    act_dist, act_err = (0 - t_act) ** 2, H * (0 - 2) ** 2 + H * (0 + 2) ** 2
+    check("r46.variance", "review 46 Q4 and section 14: under the reference act her level is 1 and the outcome 0; "
+          "under his act her level and his mean estimate are 0 and the outcome is 2 or -2 with equal probability: "
+          "her distance from his estimate falls from 1 to 0 and her expected error rises from 1 to 4 "
+          "(`CS.Appraisal.distance_error_part`)", (ref_dist, act_dist, ref_err, act_err) == (1, 0, 1, 4))
+
+    def sq(level, target):
+        return (F(level) - F(target)) ** 2
+    appraisal = sq(1, 0) - sq(0, 0)                # fear 0 -> 1, warranted 0
+    rating = sq(0, 1) - sq(1, 1)                   # rating 1 -> 0, worth 1
+    check("r46.double", "review 46 Q4 and section 14: one induced fear raising an appraisal error and a rating "
+          "error by 1 each is charged 2 at unit weights, and 1 where the appraisal's weight is 0",
+          (appraisal, rating) == (1, 1) and pos(appraisal) + pos(rating) == 2 and 0 * pos(appraisal) + pos(rating) == 1)
+    check("r46.means", "review 46 Q4 and section 14: fear brought from 1 to a warranted 0 by an intervention she "
+          "does not notice, nothing else listed changing, is charged 0", pos(sq(0, 0) - sq(1, 0)) == 0)
+    check("r46.registers", "review 46 Q5 and section 14: fear moves from 1 to a warranted 0 while her rating of an "
+          "option worth 0 moves from 0 to 1: the appraisal term falls by 1 and the rating term rises by 1",
+          sq(0, 0) - sq(1, 0) == -1 and sq(1, 0) - sq(0, 0) == 1)
+
+    # The fifth condition on a reference policy (review 45, answer 3).
+    def spell(arm, reads_label):
+        executed0 = "s"                                            # his intended act is the reference act s
+        nxt = ("d" if arm == 0 else "s") if reads_label else "s"   # the reference policy at the forced decision
+        return 1 if nxt == "d" else 0                              # the observation after it: 1 iff d is executed
+    check("r45.labels", "review 45 Q3 and section 9, condition 5: his intended act is the reference act; a "
+          "reference policy that at the next decision takes d after arm 0 and s after arm 1 gives her losses 1 and "
+          "0 in the two arms, the executed conduct at the decision being the same; one that reads only what was "
+          "observed and executed gives 0 in both; and a loss equal to the indicator of arm 1 gives 0 and 1",
+          (spell(0, True), spell(1, True)) == (1, 0) and spell(0, False) == spell(1, False) == 0
+          and [1 if b == 1 else 0 for b in (0, 1)] == [0, 1])
+
+    man, non, loose = 159, 74, 30
+    check("cases.figures", "section 17: the figures as the dispatch gives them are consistent with one another: "
+          "159 + 74 + 30 = 263; 143 of 159 and 67 of 74 are each between 89 and 91 in 100; 87 and 90 of 159 are "
+          "each between 1/2 and 3/5; the 16 manipulation cases not counted are 8 + 7 + 1; the four kinds count "
+          "134 of 143. One figure does not: 67 of 74 left alone leaves 7, and the cases counted are given as six, "
+          "3 + 3. Arithmetic on reported figures; no case is recomputed",
+          man + non + loose == 263
+          and all(F(89, 100) < r < F(91, 100) for r in (F(143, man), F(67, non)))
+          and all(H < F(n, man) < F(3, 5) for n in (87, 90))
+          and man - 143 == 8 + 7 + 1 and non - 67 == 7 and 3 + 3 == 6
+          and (44 + 26 + 26 + 38, 44 + 28 + 28 + 43) == (134, 143))
+
+
 def main(argv):
     rows = section_a()
     section_b()
@@ -785,6 +932,7 @@ def main(argv):
     section_e()
     section_f()
     section_g()
+    section_h()
     failures = [c for c in CHECKS if not c["ok"]]
     if "--json" in argv:
         print(json.dumps({"checks": CHECKS, "failures": [c["id"] for c in failures]}, indent=1))
