@@ -247,12 +247,14 @@ Identifiers: the registry id `gate.listed-event-cap`; the node ids it with `.rec
 
 ## 8. Gates
 
-Run locally with Python 3.13, at the commit that records deliverable D:
+Run locally with Python 3.13, at `8e5cbb1f`, the commit that records deliverable D:
 
 | gate | result |
 |---|---|
 | `python3 run.py` in the round directory | 36 checks, 0 failed |
 | `safe-lake.sh build Workspace.Deference.Contrib.ExposureGate` | built; 97 declarations on the three axioms, 1 on none |
+| `python3 tests/run.py` | ALL GREEN, 84 projects |
+| `python3 tests/audit_axioms.py` | 5241 results across 141 files, all within `[propext, Classical.choice, Quot.sound]` |
 | `python3 -m checkers.run` | 118 entries, `gate.listed-event-cap` among them |
 | `python3 -m checkers.graph --root .` | OK, 2744 nodes, 2654 events |
 | `python3 -m checkers.workspace_state --check` | valid: 223 modern claims, 139 rounds, 198 priorities |
@@ -260,8 +262,11 @@ Run locally with Python 3.13, at the commit that records deliverable D:
 | `python3 -m checkers.wiki_state_bindings`, `checkers.wiki_links` | clean |
 | `python3 site/build.py` | built, 0 unresolved |
 
-`python3 tests/run.py`, `python3 tests/audit_axioms.py` and the CI checks on the pull request's
-head are recorded by the commit that follows this one.
+A first local run of `tests/run.py` was stopped at its forty-minute limit inside the checker
+test suite, the machine being on battery and short of memory; the run recorded above is the
+second, complete. CI on the pull request at `8e5cbb1f`: `dco`, `path-gate`, `conservativity`,
+`consolidation-verification`, `checkers`, `lean` and `python` all pass. The commit that carries
+this section changes this report only; the checks on it are on the pull request.
 
 ## 9. Outstanding maintainer actions
 
