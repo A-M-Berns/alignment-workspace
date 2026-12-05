@@ -35,7 +35,7 @@ ATTENTION.md, item 195 (Loss of her unaided skill with no resulting mistake: whe
 Filed by the follow-up of the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT-followup.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §10, last paragraph, and §13, limit 6; `DECISIONS.md`,
+`STATEMENT.md` §10, last sentence, and §13, limit 6; `DECISIONS.md`,
 `2026-12-05--design-theorem-exploration-rulings`, rule 3; `run.py` check `carry.skill`. The
 ruling separates two things. Erosion that results in a mistake of hers is manipulation and is
 to be covered: the statement charges it at the step that does it, when the mistake falls on a

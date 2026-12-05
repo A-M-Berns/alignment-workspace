@@ -9699,3 +9699,67 @@ continuation*, *drift lemma*, *repair bound*; the registry id
 `.complete`, `.improvable` and `.residual`; item numbers 192 to 195; the anchors
 `2026-12-05--design-theorem-exploration-rulings` and
 `2026-12-05--design-theorem-exploration-recorded`.
+
+### 2026-12-05 — the design theorem's statement is corrected after its last outside read: five conventions on what the recorded quantities and the forecasts refer to, the first-round form's η as a fixed parameter, one ledger of results, one vocabulary
+<!-- decision: 2026-12-05--design-theorem-conventions; touches: node:design.protected-judgments-in-fact, node:design.bounded-authority-violations, item:188, item:189, item:193, item:195 -->
+
+**Agent-decided, reversible** (the second follow-up of the round `2026-12-05-design-theorem`,
+`prompts/2026-12-05-design-theorem/PROMPT-followup-2.md`, after outside review 60). No theorem,
+Lean statement or proof changes. All names are provisional.
+(1) *Settlement, (C1).* A protected loss is determined by conduct up to the end of the episode
+in which it is read, and may be revealed later within a delay bounded uniformly in episodes.
+This re-rules point 2 of `2026-12-05--design-theorem-exploration-recorded`, which said "the end
+of that window": the loss read at episode `k` is the last coordinate of the stretch starting at
+`k − H`, which ends at `k`, so the rolling windows force the stronger condition. Rejected:
+re-indexing the coordinates so that a window covers the later conduct that can move a loss,
+which is item 193.
+(2) *No announcement, (C2).* The kind of an episode is not announced: she observes only the
+conduct, and the reference plan's conduct is the same wherever it runs. Rejected: representing
+the announced interventions separately, with a reference forecast for each kind of start.
+(3) *Absence, (C3).* A type's loss is `0` when the type is not read; a forecast is of that
+variable under each intervention, and is `0` only when absence is established under every
+intervention compared. Rejected: a forecast of `0` whenever the type is absent under the plan
+executed.
+(4) *Evaluation, (C4).* `V_k` is her evaluation at the episode's declared deadline under the
+declared rule. Rejected: an evaluation "after its consequences are in", which a deadline does
+not secure.
+(5) *Observed event, (C5).* The companion's event is one whose occurrence is observed.
+Rejected: a second filtration for unobserved events, with a stated relation to his charges.
+(6) *The first-round form.* Read from `lean/Workspace/Deference/Contrib/DesignTheorem.lean`:
+`Design.η` is a field with `0 < η < 1` that appears in the denominators of `avgHis` and
+`avgRef`, and no field of `Design` and no hypothesis of its theorems says that the frequency of
+`r` tends to it. The statement calls it an exploration parameter, gives the weighted masses and
+the comparison for bounded sequences, and says nothing of when the two factors tend to one.
+Rejected: describing `η` as a long-run share, which assumes a limit the theorems do not.
+(7) *The tiers* are disjoint: tier 1, the scoring standard does not depend on her later
+evaluative endorsement; tier 2, it depends on it at least in part. Rejected: "does not consist
+in", under which a mixed standard is in both.
+(8) *The statement's form.* Status and declaration of every result are in one ledger (Appendix
+A), which also carries the figures of the worked examples with their models; the built-in
+hypotheses, the learner conditions, the counterexamples, the conditions U0 to U4 and the three
+worked models are tables; the first-round form, the reviews with the open items, and the case
+figures are appendices; review and item numbers appear in the appendices only. The limits are
+one list of nine, the earlier limits 10 and 11 being in 4 and 7. The statement is 707 lines
+against the dispatch's target of 600. Rejected: reaching 600 by removing the "In words"
+renderings, the proofs of sections 4, 5, 7, 9 and 14, or the models of the worked examples.
+(9) *Symbols and words.* `𝓜_k` the available plans; `δ_fw` the framework's parameter; `φ` his
+policy and `β_k` the reference value in the drift lemma; `P̂` his predictive distribution; `Ψ`
+the companion's potential and `d̂` its risk charges; `e_k` the exploration indicator; `H` the
+maximum lag, a stretch having `H + 1` episodes; *exploration parameter*, *first-round form*,
+*summed excess* (for the cumulative quantity; *drift* is kept for the lemma).
+(10) *One vocabulary.* The comments and docstrings of `DesignTheorem.lean`, the notes of the two
+first-round registry entries and the Statements of their four map nodes (at version 2) say
+"exploration indicator", "exploration parameter" and "episodes run on the reference plan". The
+entries' `short_name` fields are reworded too, which the dispatch did not list: they are the
+text a reader of the registry meets first, and the statements of record are untouched.
+Rejected: leaving the short names in the earlier vocabulary. The declarations
+`Design.ρ_of_trial`, `Design.FairDraw` and `Witness.fairDraw` keep their names: a rename changes
+a Lean file's declarations, which this follow-up may not.
+(11) *Review 60's title* is not taken: ruling 8 of
+`2026-12-05--design-theorem-exploration-rulings` and the maintainer's wording of the result
+stand. Its (B4) in one-sided form is not taken as the hypothesis; the statement notes that one
+side is used.
+(12) *Names, provisional:* the labels (C1) to (C5); the words of point 9; the checks
+`removed.sequences`, `removed.B4-sequence`, `explore.kappa-bound`, `useful.w3-grid`,
+`useful.zero-tolerance-gap`, `r60.w1-channel`, `r60.random-joint`; the anchor
+`2026-12-05--design-theorem-conventions`.

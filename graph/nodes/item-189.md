@@ -36,7 +36,7 @@ ATTENTION.md, item 189 (Publication usefulness: permitted publication improves o
 Filed by the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §12, *Floor*, and §13, limits 7 and 10; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
+`STATEMENT.md` §12, *Floor*, and §13, limits 4 and 7; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
 Nothing in the design theorem shows that a useful plan is admissible or that an admissible
 plan is useful. `Design.u5` gives an improvement by his estimates once some admissible plan is
 estimated above the reference plan by more than the choice tolerance; it gives neither a true

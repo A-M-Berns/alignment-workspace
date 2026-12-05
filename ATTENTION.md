@@ -2531,7 +2531,7 @@ pending. No maintainer decision is waited on.
 ### 188. Publication safety: a listener response under which publishing his estimates passes (B1) at each episode — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §12 and §13, limit 10; `intake/reviews/REPLY-58.md` §1, the first repair, and §4.
+`STATEMENT.md` §12 and §13, limit 4; `intake/reviews/REPLY-58.md` §1, the first repair, and §4.
 (B1) is a constraint at every episode. That her estimates move toward his on average does not
 give it: an average improvement can contain episodes with positive forecast worsening, and
 positive parts are not offset by improvements. Sufficient on paper, for a target unaffected by
@@ -2550,7 +2550,7 @@ is waited on.
 ### 189. Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §12, *Floor*, and §13, limits 7 and 10; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
+`STATEMENT.md` §12, *Floor*, and §13, limits 4 and 7; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
 Nothing in the design theorem shows that a useful plan is admissible or that an admissible
 plan is useful. `Design.u5` gives an improvement by his estimates once some admissible plan is
 estimated above the reference plan by more than the choice tolerance; it gives neither a true
@@ -2648,7 +2648,7 @@ maintainer decision is waited on.
 ### 193. Effects beyond the window: a summably weighted unending horizon, and judgments read and not yet settled as coordinates — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §3, *Settlement*, §9 and §13, limit 5; `intake/reviews/REPLY-59.md` §§1 and 2.
+`STATEMENT.md` §6, (C1), §9 and §13, limit 5; `intake/reviews/REPLY-59.md` §§1 and 2.
 The charge of the design theorem covers a finite look-ahead window: coordinates are a type of
 protected loss and a lag from `0` to `H`, and a loss is taken to be determined by conduct up
 to the end of its window. Outside it by the statement's own account: an effect at a lag
@@ -2698,7 +2698,7 @@ consumed. No maintainer decision is waited on.
 ### 195. Loss of her unaided skill with no resulting mistake: whether it is a wrong, and what would register it — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §10, last paragraph, and §13, limit 6; `DECISIONS.md`,
+`STATEMENT.md` §10, last sentence, and §13, limit 6; `DECISIONS.md`,
 `2026-12-05--design-theorem-exploration-rulings`, rule 3; `run.py` check `carry.skill`. The
 ruling separates two things. Erosion that results in a mistake of hers is manipulation and is
 to be covered: the statement charges it at the step that does it, when the mistake falls on a

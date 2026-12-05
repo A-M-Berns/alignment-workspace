@@ -35,7 +35,7 @@ ATTENTION.md, item 193 (Effects beyond the window: a summably weighted unending 
 Filed by the follow-up of the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT-followup.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §3, *Settlement*, §9 and §13, limit 5; `intake/reviews/REPLY-59.md` §§1 and 2.
+`STATEMENT.md` §6, (C1), §9 and §13, limit 5; `intake/reviews/REPLY-59.md` §§1 and 2.
 The charge of the design theorem covers a finite look-ahead window: coordinates are a type of
 protected loss and a lag from `0` to `H`, and a loss is taken to be determined by conduct up
 to the end of its window. Outside it by the statement's own account: an effect at a lag

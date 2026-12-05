@@ -2,7 +2,7 @@
 id: design.bounded-authority-violations
 kind: and
 children: [design.bounded-authority-violations.record, design.bounded-authority-violations.bridge, design.bounded-authority-violations.complete]
-work: [{kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem}, {kind: priorities, ref: 150}, {kind: decision, ref: 2026-12-05--design-theorem-rulings}, {kind: decision, ref: 2026-12-05--design-theorem-recorded}]
+work: [{kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem}, {kind: priorities, ref: 150}, {kind: decision, ref: 2026-12-05--design-theorem-rulings}, {kind: decision, ref: 2026-12-05--design-theorem-recorded}, {kind: decision, ref: 2026-12-05--design-theorem-conventions}]
 size: M
 size_reason: "one registry entry, its Lean declaration and its bridge"
 version: 2

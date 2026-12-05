@@ -36,7 +36,7 @@ ATTENTION.md, item 188 (Publication safety: a listener response under which publ
 Filed by the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §12 and §13, limit 10; `intake/reviews/REPLY-58.md` §1, the first repair, and §4.
+`STATEMENT.md` §12 and §13, limit 4; `intake/reviews/REPLY-58.md` §1, the first repair, and §4.
 (B1) is a constraint at every episode. That her estimates move toward his on average does not
 give it: an average improvement can contain episodes with positive forecast worsening, and
 positive parts are not offset by improvements. Sufficient on paper, for a target unaffected by
