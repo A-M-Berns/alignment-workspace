@@ -20,5 +20,10 @@ The line's name is provisional.
   description of least total excess, what every such description has in common, and
   a rule for combining certificates of optimality; what is not shown.
 
+- `rounds/2026-12-04-from-a-record-to-a-reward/README.md` — for a controller that acts on a noisy reading of the
+  state in two environments with one reward: that one shared reward fixes which value
+  of the reading stands for which state; the statistic recovering the reading; variables
+  from redundant copies; a procedure joining them; what is not shown.
+
 - Completed rounds: `rounds/`
 - No claims registry yet: the line has registered nothing.
