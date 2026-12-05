@@ -2470,6 +2470,18 @@
       "registered_classes": [],
       "prompt": "prompts/2026-12-03-what-a-record-fixes/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2026-12-04-from-a-record-to-a-reward",
+      "date": "2026-12-04",
+      "project": "naturalized-agency",
+      "path": "projects/naturalized-agency/rounds/2026-12-04-from-a-record-to-a-reward",
+      "verdict": "PROVED-ON-PAPER-NOTHING-REGISTERED — for a controller that acts, with noise, on a reading of the state, in two environments with one reward: requiring a single reward to explain both environments fixes which value of the reading stands for which state, for every pair of discounts and almost every reward and pair of transition kernels, and fails to do so when the two environments coincide, when transitions ignore the action, and when the reward is the logarithm of a fixed table. Beside it: the statistic that recovers the reading from a record, with three limits on it shown by example; the recovery of variables from exact redundant copies, which no measurement noise survives; and a procedure joining these, run in floating point on nine instances. The procedure does not tell an agent from a device that draws its act from a table. Every component is open.",
+      "verdict_source": "projects/naturalized-agency/rounds/2026-12-04-from-a-record-to-a-reward/README.md",
+      "depends_on": [],
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-04-from-a-record-to-a-reward/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }
