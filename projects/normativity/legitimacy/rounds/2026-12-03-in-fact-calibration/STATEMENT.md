@@ -1018,9 +1018,10 @@ quantities of this statement.
 `../2026-12-05-design-theorem/STATEMENT.md`: there his forecast worsening of her protected
 judgments against the reference is a limit on which plans he may propose, where this statement
 prices it in the score; violations of her authority are weighed in the score he maximises; and
-a random fraction of episodes is run on the reference plan. Under three one-sided long-run
-conditions on his estimates, assumed, the long-run rate of violations and her observed loss
-under his plans against her observed loss under the reference plan are bounded.
+he explores by running the reference plan on sampled stretches. Under three one-sided long-run
+conditions on his estimates, assumed, the long-run rate of violations is bounded, and so is her
+recorded loss under his plans against her recorded loss under the reference plan on the sampled
+stretches.
 
 What an outside scorer needs, by route:
 

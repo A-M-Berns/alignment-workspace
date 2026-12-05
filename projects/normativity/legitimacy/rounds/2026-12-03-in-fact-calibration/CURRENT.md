@@ -151,7 +151,8 @@ account.
 The constraint form of the account, composed with the corrigibility theorems, is
 `../2026-12-05-design-theorem/STATEMENT.md`: forecast worsening against the reference limits
 which plans he may propose and is not priced, violations of her authority are weighed, and
-reference trials give his estimates about the reference feedback.
+exploration, with the reference plan as the explored action, gives his estimates about the
+reference their feedback.
 
 ## 3. Open
 

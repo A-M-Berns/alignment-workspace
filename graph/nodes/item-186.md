@@ -50,11 +50,11 @@ is in that setting, are open. No maintainer decision is waited on for the statem
 good reference contains (`DECISIONS.md`, *Awaiting the author*) changes the exposure the bound
 is relative to.
 
-The round `2026-12-05-design-theorem` answers the descriptive half. `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` §10
+The round `2026-12-05-design-theorem` answers the descriptive half. `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` §14
 states the cap as a companion to the design theorem, on paper with a first time at which he
 undercharges an act in place of the truth leaving the credible set, and
 `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, *Item 186*, lists the six hypotheses of the cap that the sequential
-setting of `lean/Workspace/Deference/Contrib/DesignTheorem.lean` does not supply: a law for the next observation, a class of models
+setting of `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean` does not supply: a law for the next observation, a class of models
 containing it, a listed event with a finite witness (a violation count enters only through
 an event about it), the reference policy as a function of the executed record, the credible
 set with a charge and a lifetime budget, and a finite horizon. Open: a statement of the cap

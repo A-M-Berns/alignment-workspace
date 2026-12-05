@@ -81,8 +81,8 @@ The round `2026-12-05-design-theorem` (`projects/normativity/legitimacy/rounds/2
 non-manipulation with the corrigibility theorems (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rules 1, 4 and 5).
 This entry's deliverable is worded against the plain-telling statement of November, which
 that account replaced: no `Sequential` is built from `Problem`s and `legitScoring` is not used.
-Delivered in `lean/Workspace/Deference/Contrib/DesignTheorem.lean`: `Design.conclusion2`, the bound of `Sequential.theorem3a` with reference
-trials, an allowance in the feedback hypothesis and an approximate maximiser over the plans
+Delivered in `lean/Workspace/Deference/Contrib/DesignTheorem.lean`: `Design.conclusion2`, the bound of `Sequential.theorem3a` with a share of
+episodes run on the reference plan, an allowance in the feedback hypothesis and an approximate maximiser over the plans
 whose forecast worsening of her protected judgments is within a tolerance (registered
 `design.bounded-authority-violations`); `Design.conclusion3`, the same for
 `Sequential.theorem3b`; `Design.conclusion4`, the long-run bound on her observed loss under
@@ -91,7 +91,13 @@ his plans against her observed loss under the reference plan (registered
 four finite tables in which a condition is removed (`Removed.*`). The hypotheses relating his
 estimates to what is realised are (L1) to (L3), taken by the theorems that use them and
 derived nowhere (item 187). The theorems are proved directly and are not instances of
-`Sequential`, whose structure has no trial indicator.
+`Sequential`, whose structure has no indicator of the episodes run on the reference plan.
+The round's follow-up restates the theorem as exploration with a look-ahead window
+(`lean/Workspace/Deference/Contrib/DesignExploration.lean`: `Explore.conclusion2`,
+`Explore.conclusion3`, `Explore.conclusion4`, `Window.conclusion4`), with averages by the number
+of sampled occasions, and builds the framework's `Exploration` from the setting where his choice
+is an exact maximiser (`Explore.toExploration`); `STATEMENT.md` §8 of that round says what does
+and does not line up.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

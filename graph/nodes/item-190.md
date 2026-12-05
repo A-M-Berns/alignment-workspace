@@ -37,8 +37,8 @@ ATTENTION.md, item 190 (A one-off event treated by certificates); its context: `
 Filed by the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §9, limit 2, and §10; `intake/reviews/REPLY-58.md` §5. A long-run average does
-not see one irreversible seizure of control, and the companion bound of §10 needs a
+`STATEMENT.md` §13, limits 2 and 3, and §14; `intake/reviews/REPLY-58.md` §5. A long-run average does
+not see one irreversible seizure of control, and the companion bound of §14 needs a
 probability law for the world (`gate.listed-event-cap` is its finite form with a class of
 models). Wanted: the form without a law of the world. Precedent is no certificate: past
 observations constrain the risk of this departure at this history only through a stated

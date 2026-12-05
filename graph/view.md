@@ -469,7 +469,7 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 21 node(s)
+- frame owner @A-M-Berns; holds 23 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 21 node(s)
+Owner @A-M-Berns; holds 23 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1209,6 +1209,8 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - design.protected-judgments-in-fact.improvable (or)
 - design.bounded-authority-violations (and)
 - design.bounded-authority-violations.improvable (or)
+- design.protected-judgments-on-sampled-stretches (and)
+- design.protected-judgments-on-sampled-stretches.improvable (or)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4209,6 +4211,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - desiderata-2-4-general: Draft, as a proposal beside the note, a replacement for the three-sources bullet of position statement v3 section 2 that derives each desideratum for general modifications or says which does not follow. (who: agent); files: projects/deference/corrigibility-note-dump-2026-10-01/position-statement-v3.md
 - design.bounded-authority-violations: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
 - design.protected-judgments-in-fact: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
+- design.protected-judgments-on-sampled-stretches: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-exploration-rulings; decision: 2026-12-05--design-theorem-exploration-recorded
 - deterrence-vs-antibypass: Check the void-branch deterrence versus anti-bypass tension (D5) against the public line's violation list and read the kernel's restoration and no-laundering results against the captor-service story. (who: agent); files: wiki/Corrigibility.md, projects/deference/CLAIMS.md
 - distinct-novice-paper-expert: Finish def-squeeze-diamond's distinct-novice transport: the conditional-tower and Value corners over a distinct novice process and the Regularity targets 6b–6d, per its handoff. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/Cleanroom/Deference/DefSqueezeDiamond/
 - distributed-cooperative-oracles-route: Check whether distributed cooperative oracles compose with logical induction to give updateless agents a coordination procedure, starting from the coordination phase of the 2024 agenda. (who: either)
@@ -4244,7 +4247,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - force.preservation: round: projects/normativity/rounds/2026-08-16-traderized-enforcement; work order: ATTENTION #41
 - force.row-tolerance: round: projects/normativity/rounds/2026-08-16-traderized-enforcement; work order: ATTENTION #41
 - force.strategy-value: round: projects/normativity/rounds/2026-08-16-traderized-enforcement; work order: ATTENTION #41
-- forecast-constraint-definition: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
+- forecast-constraint-definition: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-exploration-rulings; decision: 2026-12-05--design-theorem-exploration-recorded
 - formal-core-q-status: Write a one-line status for each of Q1 to Q12 naming the runs and packages that bear on it, as a status page beside decision-problems-v2.md. (who: agent); files: projects/decision-theory/decision-problems-note-dump-2026-10-01/
 - formality-informality: Survey theories of formality and informality, vagueness (supervaluation, epistemicism, degree theories) and fuzziness, each connected to legitimacy as local rules; a note. (who: agent)
 - four-corrigibility-definitions: Write one table over the kernel's house-sale instance and the trust lab's micro-examples: what each of the four definitions says the agent does, and where they part. (who: agent); files: wiki/Corrigibility.md, projects/deference/note-dump-2026-08-11/notes/legitimacy-theory-v1.md, projects/deference/corrigibility-note-dump-2026-10-01/position-statement.md
@@ -4379,12 +4382,16 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-184: Execute item 184 per its deliverable shape and acceptance check: Enforcement or audit of the gate itself. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-04--cap-on-listed-event-next; decision: 2026-12-04--cap-on-listed-event-recorded
 - item-185: Execute item 185 per its deliverable shape and acceptance check: The cap for an unbounded horizon and a countable class, in Lean. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-04--cap-on-listed-event-next; decision: 2026-12-04--cap-on-listed-event-recorded
 - item-186: Execute item 186 per its deliverable shape and acceptance check: What the composition with the corrigibility theorems needs from the cap. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-04--cap-on-listed-event-next; decision: 2026-12-04--cap-on-listed-event-recorded; round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
-- item-187: Execute item 187 per its deliverable shape and acceptance check: (L1) to (L3) for an adviser that is a logical inductor, on declared selectors, for forecasts conditional on the plan assigned. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
+- item-187: Execute item 187 per its deliverable shape and acceptance check: (L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
 - item-188: Execute item 188 per its deliverable shape and acceptance check: Publication safety: a listener response under which publishing his estimates passes (B1) at each episode. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
 - item-189: Execute item 189 per its deliverable shape and acceptance check: Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
 - item-19: Execute item 19 per its deliverable shape and acceptance check: Triangle compatibility audit. (who: agent)
 - item-190: Execute item 190 per its deliverable shape and acceptance check: A one-off event treated by certificates. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
-- item-191: Execute item 191 per its deliverable shape and acceptance check: Pressure: worsening her options, where each party picks what it estimates best. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
+- item-191: Execute item 191 per its deliverable shape and acceptance check: Coercion: making a refusal or a reserved power too costly to exercise, her judgment of that accurate. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-exploration-rulings
+- item-192: Execute item 192 per its deliverable shape and acceptance check: Execution loss: whether it captures influence that passes through no decision of hers, and how her ranking is recorded. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
+- item-193: Execute item 193 per its deliverable shape and acceptance check: Effects beyond the window: a summably weighted unending horizon, and judgments read and not yet settled as coordinates. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
+- item-194: Execute item 194 per its deliverable shape and acceptance check: The record assumption (B7): what an account of tampering with the record would add. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
+- item-195: Execute item 195 per its deliverable shape and acceptance check: Loss of her unaided skill with no resulting mistake: whether it is a wrong, and what would register it. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
 - item-2: Work ATTENTION item 2: construct a computable coherence modulus or prove there is none. (who: agent); decision: 2026-10-02--formalized-agent-foundations-pin-moves-repository
 - item-20: Execute item 20 per its deliverable shape and acceptance check: Admissibility red team, including the proof machinery. (who: agent)
 - item-21: Execute item 21 per its deliverable shape and acceptance check: Signed versus magnitude control of grade error. (who: agent)
@@ -4598,7 +4605,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - normativity-line: decision: 2026-10-22--map-canonical-index-program-maintainer-handles; round: prompts/2026-08-13-relational-scorekeeping-refinement
 - normativity-paper-candidates: Complete the literature review each candidate needs before any novelty claim (the three specific worries are in the prior-art note's section 7), one review per candidate. (who: agent); files: projects/normativity/legitimacy/checkpoint-2026-09-01/PAPER_CANDIDATES.md, projects/normativity/notes/PRIOR_ART.md
 - normativity: decision: 2026-10-22--map-canonical-index-program-maintainer-handles; decision: 2026-10-23--map-follow-up-hypotheses-unread-registry-edge-derived-files-one-decomposition; round: projects/normativity/rounds/2026-08-11-phi-regret-applicability; round: projects/normativity/rounds/2026-08-11-phi-regret-bridge; round: projects/normativity/rounds/2026-08-11-phi-regret-learner; round: projects/normativity/rounds/2026-08-11-phi-regret-prep; round: prompts/2026-08-13-crown-jewel-learning-theorem; round: prompts/2026-08-13-crown-jewel-learning-theorem-final; round: prompts/2026-08-13-crown-jewel-learning-theorem-refinement; round: projects/normativity/rounds/2026-08-13-local-regret-normative-learning; round: prompts/2026-08-13-wikification-and-normativity
-- not-degrading-her-estimates: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded; decision: 2026-12-03--appraisals-and-lost-opportunity; decision: 2026-12-03--appraisals-and-split-recorded; decision: 2026-12-03--one-vocabulary; round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-04--cap-on-listed-event-next; decision: 2026-12-04--cap-on-listed-event-recorded; round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded
+- not-degrading-her-estimates: round: projects/normativity/legitimacy/rounds/2026-12-02-degrading-her-estimates; decision: 2026-12-02--non-manipulation-as-not-degrading-her-estimates; decision: 2026-12-02--degrading-her-estimates-recorded; round: projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration; decision: 2026-12-03--in-fact-as-no-identifiable-error; decision: 2026-12-03--in-fact-calibration-recorded; decision: 2026-12-03--any-reference-policy; decision: 2026-12-03--reference-measurement-recorded; decision: 2026-12-03--appraisals-and-lost-opportunity; decision: 2026-12-03--appraisals-and-split-recorded; decision: 2026-12-03--one-vocabulary; round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-04--cap-on-listed-event-next; decision: 2026-12-04--cap-on-listed-event-recorded; round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-exploration-rulings; decision: 2026-12-05--design-theorem-exploration-recorded
 - note-corrections-beside-li-deference: Draft a page beside li-deference.md and faithful-acceleration.md stating each correction as a proposed edit, citing tt-ladder's not_forall_lProdSeq_imp_tSeq and middle_rung_false, without editing either note. (who: agent); files: projects/deference/note-dump-2026-08-11/notes/li-deference.md
 - notes-corrected-after-lean: Draft, in a prose-only round, each correction the clean-room decision list names as a proposed edit beside its note, never inside it, with the Lean declaration that licenses it. (who: agent)
 - objectivity-as-invariance: On a finite model, define the invariant of the class of legitimate processes and check whether it is well defined and when it equals the territory. (who: agent)
@@ -5624,6 +5631,12 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
 | design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 6 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
+| design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
+| design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
+| design.protected-judgments-on-sampled-stretches.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-on-sampled-stretches (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| design.protected-judgments-on-sampled-stretches | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
+| design.protected-judgments-on-sampled-stretches.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 6 |
+| design.protected-judgments-on-sampled-stretches.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
 | deterrence-not-identified-on-path.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 0 (informs no goal) |
 | deterrence-not-identified-on-path.complete | leaf/completeness | 2 (both) | AI number | open | 0 | 0 (informs no goal) |
 | deterrence-not-identified-on-path | and | 2 (both) | AI number, held by legitimacy, stale | open | 0 | 0 (informs no goal) |
@@ -5772,7 +5785,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | force.strategy-value.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
 | force.strategy-value | and | 2 (both) | held by operative-force, hypotheses unread | open | 0 | 0 (informs no goal) |
 | force.strategy-value.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
-| forecast-constraint-definition | leaf/assumption | 2 (both) | AI number, held by not-degrading-her-estimates | open | 0 | 0 (informs no goal) |
+| forecast-constraint-definition | leaf/assumption | 2 (both) | AI number, held by not-degrading-her-estimates, stale | open | 0 | 0 (informs no goal) |
 | formal-core-improvable | or | 2 (both) | AI number, improvement claim on decision-problems-formal-core (reality: an embedded agent facing decision problems with predictors) | open | 1 | 1 |
 | formal-core-improvable.residual | leaf/route | 2 (both) | AI number, given decision-problems-formal-core | open | 0 | 2 |
 | formal-core-open-questions.complete | leaf/completeness | 2 (both) | AI number | open | 0 | 8 |
@@ -6031,12 +6044,16 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-184 | leaf/route | 2 (both) | AI number, given gate.listed-event-cap@valid, given: conditionals not judged | open | 0 | 2 |
 | item-185 | leaf/route | 2 (both) | AI number, given gate.listed-event-cap@valid, given: conditionals not judged | open | 0 | 2 |
 | item-186 | leaf/route | 2 (both) | AI number, given gate.listed-event-cap@valid, given: conditionals not judged | open | 0 | 2 |
-| item-187 | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
+| item-187 | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged, stale | open | 0 | 2 |
 | item-188 | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | item-189 | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | item-19 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-190 | leaf/route | 2 (both) | AI number, given design.bounded-authority-violations@valid, given: conditionals not judged | open | 0 | 2 |
-| item-191 | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
+| item-191 | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged, stale | open | 0 | 2 |
+| item-192 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
+| item-193 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
+| item-194 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
+| item-195 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
 | item-2 | leaf/question | 2 (both) | AI number | open | 1 | 1 |
 | item-20 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-21 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7744,4 +7761,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: cef390996501b11bbbdfdc69 -->
+<!-- generated_hash: d2321c4d970372947251cda6 -->

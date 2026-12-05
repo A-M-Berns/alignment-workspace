@@ -14,7 +14,7 @@ version: 1
 Conclusion 2 of the design theorem, as `Design.conclusion2` states it, can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well.
 
 ## Source
-graph/PROTOCOL.md, section 2, Improvement claims; the reality phrase follows the line's stated aim, safety theorems for the corrigibility design (projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md, first paragraph); the routes are ATTENTION.md item 190, and projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md, §9, lists what the result does not show.
+graph/PROTOCOL.md, section 2, Improvement claims; the reality phrase follows the line's stated aim, safety theorems for the corrigibility design (projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md, first paragraph); the routes are ATTENTION.md item 190, and projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md, §13, lists what the result does not show.
 
 ## Notes
 Filed by the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT.md): the improvement claim beside the registered result, its routes the work orders the round files against it.

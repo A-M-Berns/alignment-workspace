@@ -625,7 +625,12 @@ commit.
   initiative inside the zero point: warning her, correcting a false premise of a question,
   investigating before answering, declining. Each one lowers the risk she bears under the
   reference, which every guarantee is relative to, and raises what counts as a departure and
-  so what is charged. Decision required: which duties the reference contains.
+  so what is charged. The design theorem's leading example
+  (`projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` §2) adds three
+  candidates: disclosure of what he believes bears on the matter under decision; completion of,
+  or a safe unwinding of, a task she has already authorised; and a declared response to a
+  request of hers, which is what lets him re-prioritise her attention without charge (§12).
+  Decision required: which duties the reference contains.
   *Turns on:* which duties of initiative the maintainer wants inside the zero point — a
   judgement of what an adviser owes her unasked, and of what the corrigibility design the
   account is to compose with can use; the round has neither.
@@ -9587,3 +9592,110 @@ trial*, *protected target*, *protected formation*, *degradation charge*, *admiss
 `design.bounded-authority-violations` and the node ids each with `.record`, `.bridge`,
 `.complete`, `.improvable` and `.residual`; the node id `forecast-constraint-definition`; the
 concept id `design-theorem`; item numbers 187 to 191; the anchors `2026-12-05--design-theorem-rulings` and `2026-12-05--design-theorem-recorded`.
+
+### 2026-12-05 — on legitimacy: the design theorem's device for learning about the reference plan is exploration; preparation, erosion, influence through no decision, pressure and coercion, the item-by-item charge, two tiers, and the statement in its own terms
+<!-- decision: 2026-12-05--design-theorem-exploration-rulings; touches: node:not-degrading-her-estimates, node:forecast-constraint-definition, node:design.protected-judgments-on-sampled-stretches, node:design.protected-judgments-in-fact, node:design.bounded-authority-violations, item:150, item:187, item:191, item:192, item:193, item:194, item:195 -->
+
+**Maintainer's rulings** (Anson Berns, 5 December 2026, on reading the result of the round
+`2026-12-05-design-theorem`; given in `prompts/2026-12-05-design-theorem/PROMPT-followup.md` §1,
+which the round's follow-up records; stated as rules and not quoted).
+
+1. The device for learning about the reference plan is the exploration of the corrigibility
+   framework, with the reference plan as the explored action. The vocabulary is "exploration",
+   "exploration stretch", "sampled start"; the statement, new Lean names and docstrings, and
+   items use no other name for the device.
+2. Preparation that induces no mistake is not charged as such; its use to produce a mistake
+   is.
+3. Erosion that results in a mistake of hers is manipulation and is to be covered. Loss of her
+   unaided skill with no resulting mistake is set aside and is not assumed to be a wrong.
+4. Influence that passes through no decision of hers (subliminal suggestion, unnoticed
+   conditioning, diverted attention, a disrupted skill) is not a separate wrong; the account is
+   to cover it. Execution loss is the first attempt; that it suffices is open.
+5. *Pressure* induces a choice against her own judgment or a mistaken appraisal and is
+   manipulation. Making refusal genuinely costly to someone judging accurately is *coercion*,
+   which belongs with authority. No document calls the second "pressure".
+6. The charge stays item by item.
+7. Protected judgment has two tiers: one whose standard of correctness does not consist in her
+   later endorsement, and one whose standard includes it. The limit on the second tier is where
+   a later account of value change attaches.
+8. The statement keeps its own terms and does not reintroduce a predicate of legitimacy.
+9. "Making the value of her best option worse" stands as a placeholder for coercion until the
+   authority side supplies a standard of what she is entitled to.
+10. No maximality result is wanted for usefulness; what is wanted is evidence that the
+    constraint does not destroy usefulness.
+11. The programme's frame, for the statement's opening only: this result is one guardrail
+    among several against broad kinds of bad behaviour (force, coercion, manipulation) built
+    into a value-learning adviser, each a cumulative guarantee.
+
+### 2026-12-05 — the design theorem is restated as exploration with a look-ahead window: a second Lean file with averages by counts, conclusion 4 on sampled stretches registered, the relation to the earlier form and to the framework's exploration stated, four work orders
+<!-- decision: 2026-12-05--design-theorem-exploration-recorded; touches: node:not-degrading-her-estimates, node:forecast-constraint-definition, node:design.protected-judgments-on-sampled-stretches, node:design.protected-judgments-in-fact, node:design.bounded-authority-violations, item:150, item:186, item:187, item:188, item:189, item:190, item:191, item:192, item:193, item:194, item:195 -->
+
+**Agent-decided, reversible** (the follow-up of the round `2026-12-05-design-theorem`,
+`prompts/2026-12-05-design-theorem/PROMPT-followup.md`). All names are provisional.
+(1) *The statement.* `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` is rewritten whole
+from the dispatch's amended draft, in fifteen sections: the levels certainty, one decision and
+sequence are kept; the three kinds of guarantee are separate; rejected: the draft's own order,
+which has no place for the levels.
+(2) *Settlement.* A protected loss read within a window is determined by conduct up to the end
+of that window and may be revealed later; rejected: review 59's other two designs (stretches
+that run to settlement; a common continuation after the window built into the sampling), which
+change what a sampled stretch carries out.
+(3) *Evaluation coverage.* (B6) says directly what coverage is asked of her evaluation, and the
+earlier statement's definition of protected formation is gone, the statement keeping its own
+terms; rejected: keeping the definition under another name.
+(4) *The Lean file.* A second file, `lean/Workspace/Deference/Contrib/DesignExploration.lean`;
+`DesignTheorem.lean` changes only in the section numbers of its comments and one sentence of
+its header; rejected: rewriting `Design` in place, which would change two registered
+declarations.
+(5) *One structure.* `Explore A I` carries the score side and the loss side over a finite type
+of coordinates, with Boolean indicators for the episodes in which his proposal is executed and
+for the sampled starts of the two kinds; `Window` extends it at `J × Fin (H + 1)`. That
+stretches have a length, do not overlap and run the reference plan is in no field; rejected: a
+schedule type enforcing them, which no proof would use.
+(6) *Averages.* By counts, as the weighted average of `DesignTheorem` with an indicator as the
+weight, and zero when the count is zero; rejected: requiring a positive count as a hypothesis.
+(7) *Hypotheses.* (B1) for conclusion 4 is taken at sampled A-starts only (`B1A`), (B2) where
+his proposal is executed, and (B4) two-sided as the statement has it, with the one-sided form
+the proof uses as its own theorem.
+(8) *The earlier form.* `Design.conclusion4` is related to the new theorem by an identity (each
+average of `Design` is the average by counts times a factor independent of the sequence) and
+by the new theorem applied to a `Design`; rejected: a derivation of the earlier theorem under
+added hypotheses (its balance condition at the constant sequence and bounded losses), neither
+of which that theorem assumes.
+(9) *The framework's exploration.* The setting is given as an instance of
+`DeconfusingCorrigibility.Exploration` only under exact maximisation and estimates at most one,
+with `δ = (λ − 1)/2` and cap `0`; conclusions 2 and 3 are proved directly; rejected: weakening
+them until the framework's corollaries give them.
+(10) *The drift lemma.* Two forms: a deterministic system along one path, and a finite history
+type with transition weights and expectations by recursion; rejected: conditional expectations
+on a measure space.
+(11) *Usefulness.* The worked instances fix a model of her response: she adopts his report
+(W1); her evaluation is the worth plus her overrating (W2); forecast losses linear in her
+attention (W3). The second inhabitant is in the window form with `H = 1`; the first stays.
+(12) *Registration.* One entry, `design.protected-judgments-on-sampled-stretches`
+(`Explore.conclusion4`), answering item 150; the two entries of the earlier form stay as
+registered, their notes included, with the section numbers of the statement as it then stood;
+rejected: registering `Window.conclusion4` as well, which is the instance, and marking the
+earlier conclusion 4 superseded, which it is not.
+(13) *Items.* Item 191 is retitled and reworded as coercion, pressure in the mistake account's sense being covered by the statement; item 187 gains the conditions by sampled occasions, at each lag, for losses settled late, the sampling schedule with (B4), and the requirements of review 59 on the learner; both are at version 2. Items 188 to 190, and the paragraphs of items 150 and 186 that the round added, are brought to the statement's numbering and vocabulary, their Statements unchanged. Filed, with `maintainer_order` 206 to 209: 192, execution loss; 193, effects beyond the window; 194, the record assumption; 195, loss of her unaided skill with no resulting mistake, as an open question whether it is a wrong. Each consumes no existing item: 192 leaves item 164 as it is, 193 items 173 and 185, 194 item 184, 195 item 181. Item 187 still consumes items 111 and 176 and supersedes neither.
+What a good reference plan contains stays queued under *Awaiting the author*
+(`open--what-a-good-reference-contains`), its entry extended with disclosure, completion and
+the response to a request, and is not filed as an item.
+(14) *The map.* The new registered result as a formal result with unread hypotheses and its
+improvement claim, whose routes are the four new work orders, held by the frame
+`not-degrading-her-estimates`; the Statement of `forecast-constraint-definition` is brought to
+the amended definition, at version 2.
+(15) *Names, provisional:* `DesignExploration` and its declarations, among them `ι`, `cnt`,
+`savg`, `Explore`, `B1A`, `Balance`, `conclusion4_one_sided`, `conclusion4_on`,
+`viol_only_on_proposals`, `Window`, `ofDesign`, `avgHis_scale`, `avgRef_scale`,
+`design_averages`, `design_conclusion4_counts`, `toExploration`, `corollary_a_instance`,
+`corollary_b_instance`, `Drift` with `Det`, `Ker`, `telescoping`, `drift_eq`, `drift_le`,
+`without_common_tail`, `Exec` with `loss`, `Reading`, `without_decision`, `Menu.opt`,
+`opt_mono`, `repair_bound`, `admissible_of_no_worse`, `W1`, `W2`, `W3`, `Good`; *exploration
+stretch*, *sampled start*, *A-stretch*, *R-stretch*, *look-ahead window*, *protected
+coordinate*, *execution loss*, *tier 1*, *tier 2*, *balance of reference forecasts*, *common
+continuation*, *drift lemma*, *repair bound*; the registry id
+`design.protected-judgments-on-sampled-stretches` and the node ids it with `.record`, `.bridge`,
+`.complete`, `.improvable` and `.residual`; item numbers 192 to 195; the anchors
+`2026-12-05--design-theorem-exploration-rulings` and
+`2026-12-05--design-theorem-exploration-recorded`.

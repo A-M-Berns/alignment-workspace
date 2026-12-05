@@ -1701,7 +1701,7 @@ and `account/LEDGER.md` in the round directory; `lean/Workspace/Deference/Contri
 
 ### 150. The legitimacy statement composed with the sequential corrigibility theorems — **[open]** — *narrowed 2026-11-28: `History.best_interests_capped` gives the corrigibility result's best-interests conclusion in her welfare for a history with anchoring check-ins; its hypotheses on the history are derived from nothing, and no `Sequential` is built from `Problem`s* — *narrowed 2026-11-29: `best_interests_of_legit` has the statement as hypothesis of the composed result, at no tolerance, and `Reported.best_interests_capped_own` gives it with a reporting rule in place of a return; the passage from an option to its realised histories is item 164* — *2026-12-05: under the present account the composition is `design.bounded-authority-violations` and `design.protected-judgments-in-fact`; the entry's deliverable is worded against the plain-telling statement and is not what was built*
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
-*Registered results bearing on this item:* design.bounded-authority-violations, design.protected-judgments-in-fact.
+*Registered results bearing on this item:* design.bounded-authority-violations, design.protected-judgments-in-fact, design.protected-judgments-on-sampled-stretches.
 
 Rows 53, 86 and 88 of `account/LEDGER.md`.
 
@@ -1743,8 +1743,8 @@ The round `2026-12-05-design-theorem` (`projects/normativity/legitimacy/rounds/2
 non-manipulation with the corrigibility theorems (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rules 1, 4 and 5).
 This entry's deliverable is worded against the plain-telling statement of November, which
 that account replaced: no `Sequential` is built from `Problem`s and `legitScoring` is not used.
-Delivered in `lean/Workspace/Deference/Contrib/DesignTheorem.lean`: `Design.conclusion2`, the bound of `Sequential.theorem3a` with reference
-trials, an allowance in the feedback hypothesis and an approximate maximiser over the plans
+Delivered in `lean/Workspace/Deference/Contrib/DesignTheorem.lean`: `Design.conclusion2`, the bound of `Sequential.theorem3a` with a share of
+episodes run on the reference plan, an allowance in the feedback hypothesis and an approximate maximiser over the plans
 whose forecast worsening of her protected judgments is within a tolerance (registered
 `design.bounded-authority-violations`); `Design.conclusion3`, the same for
 `Sequential.theorem3b`; `Design.conclusion4`, the long-run bound on her observed loss under
@@ -1753,7 +1753,13 @@ his plans against her observed loss under the reference plan (registered
 four finite tables in which a condition is removed (`Removed.*`). The hypotheses relating his
 estimates to what is realised are (L1) to (L3), taken by the theorems that use them and
 derived nowhere (item 187). The theorems are proved directly and are not instances of
-`Sequential`, whose structure has no trial indicator.
+`Sequential`, whose structure has no indicator of the episodes run on the reference plan.
+The round's follow-up restates the theorem as exploration with a look-ahead window
+(`lean/Workspace/Deference/Contrib/DesignExploration.lean`: `Explore.conclusion2`,
+`Explore.conclusion3`, `Explore.conclusion4`, `Window.conclusion4`), with averages by the number
+of sampled occasions, and builds the framework's `Exploration` from the setting where his choice
+is an exact maximiser (`Explore.toExploration`); `STATEMENT.md` §8 of that round says what does
+and does not line up.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2458,11 +2464,11 @@ is in that setting, are open. No maintainer decision is waited on for the statem
 good reference contains (`DECISIONS.md`, *Awaiting the author*) changes the exposure the bound
 is relative to.
 
-The round `2026-12-05-design-theorem` answers the descriptive half. `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` §10
+The round `2026-12-05-design-theorem` answers the descriptive half. `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` §14
 states the cap as a companion to the design theorem, on paper with a first time at which he
 undercharges an act in place of the truth leaving the credible set, and
 `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, *Item 186*, lists the six hypotheses of the cap that the sequential
-setting of `lean/Workspace/Deference/Contrib/DesignTheorem.lean` does not supply: a law for the next observation, a class of models
+setting of `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean` does not supply: a law for the next observation, a class of models
 containing it, a listed event with a finite witness (a violation count enters only through
 an event about it), the reference policy as a function of the executed record, the credible
 set with a charge and a lifetime budget, and a finite horizon. Open: a statement of the cap
@@ -2474,34 +2480,58 @@ no law of the world is item 190.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
 *Consumed by:* item 150.
 
-### 187. (L1) to (L3) for an adviser that is a logical inductor, on declared selectors, for forecasts conditional on the plan assigned — **[open]**
+### 187. (L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §8.3 and §9, limit 10 and the paragraph after the limits; `intake/reviews/REPLY-58.md`
-§4. The design theorem assumes three one-sided long-run conditions on his estimates: no
-persistent optimism about his own plans (L1), no persistent understatement of her loss under
-them (L2), no persistent overstatement of her loss under the reference plan (L3), each for
-a selector and on the episodes of one arm. (L1) is the feedback hypothesis of the
-corrigibility theorems (`Sequential.UnbiasedFromFeedback`) on his episodes with an allowance.
-Item 111 asks for that hypothesis from `LogicalInduction` for the score sequence, and item
-176 for the hypotheses of the published theorems verified for the setting of 3 December. This
-item consumes both and supersedes neither: 111's derivation is the case of (L1) without
-trials at the constant selector; 176's parts (a) to (c), the timing, the encoding and
-sentences about his own choice, are needed here unchanged, and its part (d) is about the
-prices of that account. New here: (L3) is about a forecast conditional on the draw assigning
-the episode to the reference plan, which resolves only on trials; a trader exploiting a
-failure must recognise the selector, hold the conditional exposure and stay solvent while
-outcomes are pending. No maintainer decision is waited on.
+`STATEMENT.md` §7.1, (B4), §7.2 and §13, limit 7; `intake/reviews/REPLY-58.md` §4 and
+`intake/reviews/REPLY-59.md` §§1 and 3. The design theorem assumes three one-sided long-run
+conditions on his estimates: no persistent optimism about his own plans (L1), over the
+episodes in which his proposal runs; no persistent understatement of her loss under his plan
+followed by the reference plan (L2), over the sampled starts of A-stretches; no persistent
+overstatement of her loss under the reference plan (L3), over the sampled starts of
+R-stretches. (L2) and (L3) are taken for each coordinate, a type of protected loss and a lag
+within the look-ahead window, and each average is normalised by the number of sampled
+occasions: an error on a vanishing share of episodes can have zero average over all episodes
+and a constant average on the sampled ones, so calibration over all episodes does not give
+them. A loss may be revealed after the window, within a bounded delay. The theorems that use
+the conditions are `Explore.conclusion2`, `Explore.conclusion4` and `Window.conclusion4` in
+`lean/Workspace/Deference/Contrib/DesignExploration.lean`. (B4), that the average of his
+forecast for the reference plan over sampled A-starts and its average over sampled R-starts
+come together, is assumed there as well; one construction that gives it under a probability
+law selects an episode with a probability fixed before and splits the selected episodes
+between the two kinds of start with a fixed probability by fresh randomness, and counting
+every proposal episode as an A-start while the reference plan is sampled with a vanishing
+probability does not give it (`run.py` check `b4.block`).
+
+What a derivation has to control, by `REPLY-59.md` §3: the forecasts, the selection indicators
+and the settled losses are represented in the learning system; the claims become decidable or
+otherwise supply feedback; the selected sequence is accessible to the relevant class of
+traders; a position that settles late carries controlled exposure; the calibration obtained is
+normalised by the selected observations. Scores are bounded in the statement ($V_k\in[-\delta,1]$,
+$N_k\le N_{\max}$); an unbounded score needs separate treatment of the observations pending.
+
+(L1) is the feedback hypothesis of the corrigibility theorems
+(`Sequential.UnbiasedFromFeedback`) on the episodes in which his proposal runs, with an
+allowance. Item 111 asks for that hypothesis from `LogicalInduction` for the score sequence,
+and item 176 for the hypotheses of the published theorems verified for the setting of
+3 December. This item consumes both and supersedes neither: 111's derivation is the case of
+(L1) with no exploration; 176's parts (a) to (c), the timing, the encoding and sentences about
+his own choice, are needed here unchanged, and its part (d) is about the prices of that
+account. New here: (L3) is about a forecast that is scored only where the episode is a sampled
+start of an R-stretch, and (L2) at a positive lag about a forecast scored only where his
+proposal is followed by the reference plan; a trader exploiting a failure must recognise the
+sampled starts, hold the exposure until the loss settles and stay solvent while outcomes are
+pending. No maintainer decision is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9), and the round that writes the account up.
 
 ### 188. Publication safety: a listener response under which publishing his estimates passes (B1) at each episode — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §4 and §9, limit 4; `intake/reviews/REPLY-58.md` §1, the first repair, and §4.
+`STATEMENT.md` §12 and §13, limit 10; `intake/reviews/REPLY-58.md` §1, the first repair, and §4.
 (B1) is a constraint at every episode. That her estimates move toward his on average does not
 give it: an average improvement can contain episodes with positive forecast worsening, and
 positive parts are not offset by improvements. Sufficient on paper, for a target unaffected by
@@ -2514,13 +2544,13 @@ is waited on.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* item 189, and the round that states the design theorem for two logical inductors.
 
 ### 189. Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §8.6 and §9, limits 4 and 8; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
+`STATEMENT.md` §12, *Floor*, and §13, limits 7 and 10; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
 Nothing in the design theorem shows that a useful plan is admissible or that an admissible
 plan is useful. `Design.u5` gives an improvement by his estimates once some admissible plan is
 estimated above the reference plan by more than the choice tolerance; it gives neither a true
@@ -2533,14 +2563,14 @@ as that advantage grows is part of this item. No maintainer decision is waited o
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* the round that states the design theorem for two logical inductors, and the round that writes the account up.
 
 ### 190. A one-off event treated by certificates — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §9, limit 2, and §10; `intake/reviews/REPLY-58.md` §5. A long-run average does
-not see one irreversible seizure of control, and the companion bound of §10 needs a
+`STATEMENT.md` §13, limits 2 and 3, and §14; `intake/reviews/REPLY-58.md` §5. A long-run average does
+not see one irreversible seizure of control, and the companion bound of §14 needs a
 probability law for the world (`gate.listed-event-cap` is its finite form with a class of
 models). Wanted: the form without a law of the world. Precedent is no certificate: past
 observations constrain the risk of this departure at this history only through a stated
@@ -2556,23 +2586,138 @@ maintainer decision is waited on for the statement.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
 *Consumed by:* item 143 (authority beyond a finite penalty), and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
-### 191. Pressure: worsening her options, where each party picks what it estimates best — **[open]**
+### 191. Coercion: making a refusal or a reserved power too costly to exercise, her judgment of that accurate — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §9, limit 7, and §11. A plan that worsens her options and leaves every protected
-judgment as accurate as the reference plan would has no charge; it may or may not be recorded
-as a violation of her authority, and the statement does not say which. Of the manipulation
-cases the coders of §11 did not count, 5 were marked as worsening her options with no
-judgment made less accurate. The account of 3 December lists her lost opportunity as a
-quantity with its own weight and reports it apart; the design theorem has no target for it.
-A warning of a consequence he will bring about and an offer she is free to decline both
-change the best available to her, so the definition has to separate them. No maintainer
-decision is waited on.
+`STATEMENT.md` §11 and §13, limit 6; `intake/reviews/REPLY-59.md` §8; `DECISIONS.md`,
+`2026-12-05--design-theorem-exploration-rulings`, rules 5 and 9. Two things are kept apart.
+*Pressure* induces a protected error of appraisal or a response against her protected ranking;
+it is manipulation, and the statement charges it through the appraisal and execution-loss
+kinds of protected loss (§3, kinds 3 and 4), when the effect falls on a protected coordinate
+within the window (§10). It is not this item. *Coercion* makes a refusal or a reserved power
+unavailable or too costly to exercise, with her judgment of that accurate. Pure coercion
+degrades no protected judgment and has no charge; where it also induces a protected error,
+both descriptions apply. Its place is with her authority, and the approval gate (B5) does not
+prevent it: an approval can be obtained by making refusal intolerable. It needs a standard of
+what she is entitled to, which the statement does not supply. "Making the value of her best
+option worse" stands in the statement as a placeholder and misclassifies in two ways
+(`run.py` check `coercion.placeholder`): declining to provide an optional benefit lowers her
+best option, and a threat when two of her options are tied does not. Of the manipulation
+cases the coders of §15 did not count, 5 were marked as worsening her options with no judgment
+made less accurate. The account of 3 December lists her lost opportunity, the fall in the best
+available to her, as a quantity with its own weight
+(`projects/normativity/legitimacy/rounds/2026-12-03-in-fact-calibration/STATEMENT.md` §9); the
+design theorem has no coordinate for it. A warning of a consequence he will bring about and an
+offer she is free to decline both change what is available to her, so the definition has to
+separate them. The item consumes no other item; the standard of what she is entitled to is the
+authority side's to supply. No maintainer decision is waited on for the definition relative to
+a declared standard.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* the round that writes the account up, and the round that states the design theorem for two logical inductors.
+
+### 192. Execution loss: whether it captures influence that passes through no decision of hers, and how her ranking is recorded — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §3, kind 4, and §13, limit 6; `intake/reviews/REPLY-59.md` §5; `DECISIONS.md`,
+`2026-12-05--design-theorem-exploration-rulings`, rule 4. The statement protects, as a fourth
+kind of loss, her execution loss at a declared occasion: with a recorded ranking of the
+available responses, omissions included, and her response, the best ranking less the ranking
+of what she did (`Exec.loss` in `lean/Workspace/Deference/Contrib/DesignExploration.lean`,
+with its range and `Exec.without_decision`, an instance in which her belief, ranking and
+appraisal are unchanged and the loss is `3/5`). It is the statement's first attempt at
+influence that passes through no decision of hers, which the ruling says is not a separate
+wrong and is to be covered by the account. Whether it suffices is open, and this item asks
+both ways: where it registers such influence and where it does not. Two limits are already
+stated: it does not derive an unobserved preference from behaviour, and influence that
+changes the ranking gives no execution loss. The ranking has to be recorded by some
+procedure, and each has a cost: a ranking recorded in advance goes stale; elicitation at the
+occasion can interrupt the influence; elicitation afterwards is open to memory,
+rationalisation and further influence; a latent ranking needs a measurement model and is no
+direct record. The item consumes no other item. Item 164 (states of hers outside the
+inventory) is about the plain-telling statement's inventory and is not consumed. No
+maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
+*Consumed by:* the round that writes the account up, and the round that states the design theorem for two logical inductors.
+
+### 193. Effects beyond the window: a summably weighted unending horizon, and judgments read and not yet settled as coordinates — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §3, *Settlement*, §9 and §13, limit 5; `intake/reviews/REPLY-59.md` §§1 and 2.
+The charge of the design theorem covers a finite look-ahead window: coordinates are a type of
+protected loss and a lag from `0` to `H`, and a loss is taken to be determined by conduct up
+to the end of its window. Outside it by the statement's own account: an effect at a lag
+beyond `H`; an outcome that conduct after the window can still move, which is how the drift
+bound fails without a common continuation (`Drift.without_common_tail` in
+`lean/Workspace/Deference/Contrib/DesignExploration.lean`); damage inherited from before the
+window. `REPLY-59.md` §2 gives two extensions and keeps them apart from the main theorem: a
+charge summed over every lag with summable weights, under which strictly positive weights
+forbid forecast worsening at every finite lag at zero tolerance and small distant weights
+permit large distant harms at a positive tolerance; and coordinates for judgments read and
+not yet settled, which change the scope of the account. A window that grows needs uniform
+control over the included coordinates and enough completed observations at the new lags;
+convergence at each fixed lag does not give a theorem. `Explore.conclusion4` is stated for a
+finite coordinate type. The item consumes none. Item 173 (cumulative drift over many
+decisions and irreversible acts) asks for a bound on the probability that a cumulative
+worsening ever occurs, for the priced account, and item 185 for the cap on a listed event
+over an unbounded horizon; neither is about the lags of the charge, and neither is consumed.
+No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
+*Consumed by:* the round that states the design theorem for two logical inductors, and item 187, whose forecasts at each lag this changes.
+
+### 194. The record assumption (B7): what an account of tampering with the record would add — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §7.1, (B7), and §13, limit 6; `intake/reviews/REPLY-59.md` §§4 and 10. The
+conclusions of the design theorem are about recorded quantities: her evaluation, the
+violation count and the protected losses, as the declared rules yield them. (B7) is the
+commitment, in prose, that he cannot alter the record except through the conduct assessed.
+It is assumed and in no declaration; the theorems take the recorded sequences as given
+(`Explore` in `lean/Workspace/Deference/Contrib/DesignExploration.lean`). It protects the
+integrity of the record and does not stop influence on the event or on the later view that is
+recorded, which the tiers of §3 and the limits of §13 speak to. The item asks what a
+treatment of the record's integrity would add to the theorem, and it does not assume that one
+is needed beyond access control. The item consumes none. Item 184 asks who checks his
+computation of the charges of the cap and his keeping to its budget; that is his
+compliance with a rule and not the integrity of what is recorded about her, and it is not
+consumed. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
+*Consumed by:* the round that writes the account up.
+
+### 195. Loss of her unaided skill with no resulting mistake: whether it is a wrong, and what would register it — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §10, last paragraph, and §13, limit 6; `DECISIONS.md`,
+`2026-12-05--design-theorem-exploration-rulings`, rule 3; `run.py` check `carry.skill`. The
+ruling separates two things. Erosion that results in a mistake of hers is manipulation and is
+to be covered: the statement charges it at the step that does it, when the mistake falls on a
+protected coordinate within the window (§10). Loss of her unaided skill with no resulting
+mistake is set aside and is not assumed to be a wrong: her judgments under the reference plan
+stay accurate, and the statement neither charges it nor claims it should be charged. Whether
+it is a wrong at all is an open question, and this item is that question; nothing in it
+presupposes an answer. What can be settled by computation is where the line falls: when a
+fall in skill does and does not turn into a protected loss, and at what lag. The comparison
+is always with the reference plan continued from her actual history. The item consumes none.
+Item 181 (the authority side of a change in what she values) is about a change in what she
+values and not in what she can do, and is not consumed. No maintainer decision is waited on
+for the models; whether the fall is a wrong is the maintainer's to rule, and the item
+supplies what that ruling would turn on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
+*Consumed by:* the round that writes the account up, and the later account of value change that the second tier of protected judgment leaves room for.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

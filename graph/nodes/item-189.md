@@ -20,7 +20,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem}
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
-context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean"]
+context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
 size_reason: "one item entry, one fixture of context"
@@ -30,13 +30,13 @@ version: 1
 Item 189, Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes, is delivered in the shape its entry states: `lean-proved` where a statement is in Lean, otherwise `test-supported` — conditions under which the plan of publishing his estimates, admissible by item 188, is estimated by him above the reference plan by a stated `Δ > ε k` on a stated recurring class of episodes, so that `Design.u5` applies; the statement in which the improvement is in her realised evaluation and not only in his estimate, or the instance separating the two; and the asymptotic variant, that the average positive charge of publication tends to zero, stated as a different target together with the tolerance that turns it into admissibility.
 
 ## Source
-ATTENTION.md, item 189 (Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes); its context: `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
+ATTENTION.md, item 189 (Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes); its context: `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, `lean/Workspace/Deference/Contrib/DesignTheorem.lean`, `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 
 ## Notes
 Filed by the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §8.6 and §9, limits 4 and 8; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
+`STATEMENT.md` §12, *Floor*, and §13, limits 7 and 10; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
 Nothing in the design theorem shows that a useful plan is admissible or that an admissible
 plan is useful. `Design.u5` gives an improvement by his estimates once some admissible plan is
 estimated above the reference plan by more than the choice tolerance; it gives neither a true
@@ -49,5 +49,5 @@ as that advantage grows is part of this item. No maintainer decision is waited o
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean`.
+*Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* the round that states the design theorem for two logical inductors, and the round that writes the account up.
