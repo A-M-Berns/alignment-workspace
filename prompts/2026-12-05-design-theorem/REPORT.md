@@ -547,3 +547,190 @@ follow-up's closing message, not here: a commit recording it would restart the c
 
 Nothing new is reserved to the maintainer by this follow-up; the question of what a good
 reference plan contains was already queued and its entry is extended.
+
+## 10. Second follow-up: the statement corrected after its last outside read, shortened, in one vocabulary
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-2.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-05 |
+
+Same branch and pull request (#155). No theorem, Lean statement or proof changed. Section numbers
+of `STATEMENT.md` in section 9 above are those of the statement at commit `a745c1f0`; in this
+section they are the present ones. Old to new: §7.5 → Appendix B; §7.6 → §7.5 and Appendix B;
+§7.7 → §7.6 and Appendix B; §15 → Appendix D; the status marks → Appendix A; the rest keep their
+numbers. Limits 10 and 11 of §13 are in limits 4 and 7.
+
+**The verdict keeps its token**, DESIGN-THEOREM-STANDS-AS-A-CONDITIONAL, with the text of
+`CURRENT.md`: a conditional theorem along one history that connects admissibility, sampled
+forecast residuals and observed average losses, with a score-based bound on violations of her
+authority. It does not establish a generally non-manipulative or generally useful adviser.
+
+### 10.1 What was delivered
+
+**A.** `STATEMENT.md`: 707 lines, from 848. Sections: the head (what is claimed; status); 1 the
+problem in one episode; 2 the reference plan; 3 what is protected; 4 the constraint under
+certainty; 5 one decision under uncertainty; 6 the sequence: exploration with a look-ahead window
+(with the conventions (C1) to (C5)); 7 hypotheses and conclusions (7.1 what is built in, 7.2 the
+learner, 7.3 the conclusions, 7.4 dependencies and proofs, 7.5 the hypotheses are satisfiable, 7.6
+counterexamples when a condition is removed); 8 relation to the exploration corollary of the
+corrigibility framework; 9 the drift lemma; 10 what the window and the kinds of loss charge; 11
+pressure and coercion; 12 usefulness: what is shown and what it costs; 13 what it does not say;
+14 the companion; Appendix A, result ledger; Appendix B, the first-round form with an exploration
+parameter; Appendix C, reviews, rulings and open questions; Appendix D, case figures.
+`REVIEWS.md` has a row for review 60 and tables for its §1 (by section), §3 and §6, with what of
+its §2 and §5 was taken.
+
+**B.** One vocabulary, in: `lean/Workspace/Deference/Contrib/DesignTheorem.lean` (docstrings and
+comments); `lean/Workspace/Deference/Contrib/DesignExploration.lean` (the docstrings of `W1`,
+`W2`, `W3`, and section numbers); the two first-round entries of
+`projects/normativity/CLAIMS.md` (notes and short names);
+`graph/nodes/design.protected-judgments-in-fact.md`,
+`graph/nodes/design.bounded-authority-violations.md` and their `.bridge` nodes (Statements, at
+version 2); the round's `VERIFICATION.md`, `README.md`, `CURRENT.md`, `run.py`; the concept
+`design-theorem` of `state/concepts.json`; the round's verdict in `state/rounds.json`. Both Lean
+files rebuilt: 153 and 137 `#print axioms` lines, as before.
+
+**C.** `run.py`: 53 checks, 0 failing (7 added: `removed.sequences`, `removed.B4-sequence`,
+`explore.kappa-bound`, `useful.zero-tolerance-gap`, `useful.w3-grid`, `r60.w1-channel`,
+`r60.random-joint`). `VERIFICATION.md` at the new numbering.
+
+**D.** `DECISIONS.md`, `2026-12-05--design-theorem-conventions` (twelve points, agent-decided,
+reversible); pointers by section number in item nodes 188, 189, 193 and 195 and the two
+first-round `.bridge` nodes, with `ATTENTION.md` rendered; provenance rows; the handoff views.
+
+### 10.2 Which reading of `η` the Lean supports
+
+The fixed parameter. `Design.η` is a field with `0 < η < 1`; it appears in the denominators of
+`avgHis` and `avgRef` and in `bal`. No field of `Design` and no hypothesis of `conclusion1` to
+`conclusion4`, `conclusion2_his` or `conclusion3_his` says that the frequency of `r` tends to
+`η`. `Balanced b 1` would say it; it is a conjunct of `FairDraw`, which no theorem takes whole,
+and no proof uses it. Appendix B calls `η` a fixed design parameter and assumes no limiting
+frequency.
+
+### 10.3 Deviations from the dispatch, and corrections to it
+
+1. **707 lines, against a target of 600.** The file is 62.7 kB against 59.0 kB before: the prose
+   outside tables is shorter, and the ledger and the tables carry what the marks and the worked
+   figures did. Cut: the per-sentence status marks and declaration names; the "for him, for her"
+   pairs that repeated a definition; the second and third statements of scope; review and item
+   numbers in sections 1 to 14; the account of when the two normalisations' factors tend to one;
+   the worked figures of the examples of §§4, 6, 7.5 and 10, which are rows of the ledger with
+   their models. Not cut, and what keeps the count above 600: the "In words" renderings, the
+   proofs of §§4, 5, 7, 9 and 14 (the last two added at review 60's request), the models of
+   (W1) to (W3), the conventions, and the ledger itself (44 rows). The count is at a wrap of 100
+   columns; the earlier text was wrapped near 96.
+2. **Tables where the earlier text had lists**: the conventions, (B1) to (B7), (L1) to (L3), the
+   counterexamples of §7.6, U0 to U4, and the three worked models.
+3. **The registry entries' short names are reworded**, which the dispatch's "notes only" did not
+   list. The statements of record are unchanged.
+4. **Appendix B states no figure of its inhabitant.** The dispatch allows the first-round figures
+   to be cited to the declaration; `DT.Witness.attained` and `run.py` `witness.sequence` carry
+   $\tfrac38$, $\tfrac94$, $\tfrac1{10}$, and `DT.Removed.without_B3` carries $\tfrac56$ against
+   $\tfrac13$.
+5. **Convention (C1) is stated for every episode.** The dispatch says the rolling windows already
+   force it. They force it for $k\ge H$; for $k<H$ the tightest window ends at $H$, and the
+   convention is the stronger condition there.
+6. **Check 5 of `intake/scratch/review60_checks.py`** asserts `0 <= 1 - 0 <= 1`, which tests
+   nothing. The runner's `useful.zero-tolerance-gap` checks the bound on 20000 random menus.
+7. **Where the earlier vocabulary remains**, beyond the completed records the dispatch lists: the
+   declaration names `Design.ρ_of_trial`, `Design.FairDraw`, `Witness.fairDraw`; a docstring of
+   `lean/Workspace/Deference/Contrib/ExposureGate.lean`, a file of the round of 4 December;
+   `graph/versions.json`, which keeps the normalised text of every version of a Statement; the
+   `DECISIONS.md` entries before this one.
+8. **Not re-filed**: the estimates of the four map nodes whose version changed. Their Statements
+   changed in words only.
+9. **Dropped pointers**: the head no longer names `wiki/Deconfusing-Corrigibility-Companion.md`
+   or `Sequential.theorem3a`; the file `DeconfusingCorrigibility.lean` is the citation.
+10. **Two of review 60's proposals are not taken**: its title (ruling 8 and the maintainer's
+    wording stand), and (B4) restated one-sided (the hypothesis stays two-sided, with the note
+    that one side is used). The proof of the mixture lemma is not added to the statement; it is
+    `DT.Useful.mixture`.
+11. No subagent and no outside model was used. The wiki is untouched.
+
+### 10.4 Where each blocking item of `REPLY-60.md` §6 is answered
+
+1. Intervention and settlement objects consistent: §6, (C1) settlement by the end of the reading
+   episode, (C2) no announcement, (C3) absence under each intervention, (C4) evaluation at the
+   declared deadline, (C5) the companion's event observed.
+2. The normalisation account: Appendix B.
+3. The usefulness claims: §12 (the floor with its slack; plans forecast no worse on every
+   coordinate; uncharged overshoots; the random response's joint; (W1) with a fair prior and a
+   symmetric channel; (W2) with its protected loss; (W3) as a continuous model with the
+   finite-grid value; the bound of one on the cost of zero tolerance; Pareto efficiency).
+4. Coercion and the tiers: §11; §3 (*Two tiers*, and kind 4 for ranking changes).
+5. Tightness and necessity examples: §7.6 (the sequence on which conclusion 4 fails without
+   (B4); the three tables as sequences); Appendix B (the first-round figures cited to the
+   declaration; "attains the bounds at these values").
+6. The companion's conventions: §14 (a controlled process, the charges committed before the
+   transition, stopping before the first undercharged act, the observed event).
+
+Its two non-blocking items: 7, not taken (10.3, point 10); 8, the symbols are renamed (`REVIEWS.md`)
+and provenance and figures are in the appendices.
+
+### 10.5 Component verdicts
+
+Those of 9.5 stand, with these changes and additions.
+
+| component | verdict | statement of record or reopening condition |
+|---|---|---|
+| the conventions (C1) to (C5) | **living note** | `STATEMENT.md` §6; `DECISIONS.md`, `2026-12-05--design-theorem-conventions` |
+| conclusion 4 fails on a sequence without (B4) | **open** as to a declaration | `run.py` `removed.B4-sequence` checks each $n$ up to 200; no Lean declaration |
+| the comparison of the two normalisations for bounded sequences | **open** | on paper; `run.py` `explore.kappa-bound` at finite $n$ |
+| (W1) under a symmetric channel; (W3) on a finite grid | **open** as to Lean | the channel is in a docstring; `run.py` `r60.w1-channel`, `useful.w3-grid` |
+
+### 10.6 What the follow-up does not establish
+
+- Anything new in Lean. The corrections are to prose, and what they add is on paper or in
+  `run.py`.
+- That the bound of conclusion 4 fails in the limit on the sequences of §7.6: the runner checks
+  every $n$ up to 200 on periodic sequences, and the limit is by their period.
+- (W1)'s conclusion from its channel: the Lean theorems are about a function of his estimate, and
+  that a fair prior with a symmetric channel gives that estimate is checked by `run.py` on a grid.
+- The companion's bound, whose proof is now in the statement, on paper.
+- What the source says of the 30 cases outside its two verdict categories: Appendix D says it
+  cannot be said from the repository.
+- The statement in its present form has been read by no reviewer: review 60 read it before its
+  corrections were made.
+
+### 10.7 New names (all provisional)
+
+Labels (C1) to (C5). Symbols of the statement: $\mathcal M_k$, $\delta_{\rm fw}$, $\phi$,
+$\beta_k$, $\hat P$, $\Psi$, $\hat d$, $e_k$. Vocabulary: *maximum lag*, *exploration
+parameter*, *exploration indicator*, *first-round form*, *summed excess*, *result ledger*.
+Checks: `removed.sequences`, `removed.B4-sequence`, `explore.kappa-bound`,
+`useful.zero-tolerance-gap`, `useful.w3-grid`, `r60.w1-channel`, `r60.random-joint`. Decision
+anchor `2026-12-05--design-theorem-conventions`. No Lean name is new.
+
+### 10.8 Gates
+
+Run locally with Python 3.13 on the tree of the commit that carries this section, before the
+table was filled in:
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | 53 checks, 0 failed |
+| `safe-lake.sh build Workspace.Deference.Contrib.DesignExploration` | built; 137 declarations of `DE` and 153 of `DesignTheorem.lean` within the three axioms |
+| `python3 tests/run.py` | ALL GREEN, 85 projects |
+| `python3 tests/audit_axioms.py` | 5530 results across 143 files, all within `[propext, Classical.choice, Quot.sound]` |
+| `python3 -m checkers.run` | 121 entries, the three `design.*` entries among them |
+| `python3 -m checkers.graph --root .` | OK, 2772 nodes, 2673 events |
+| `python3 -m checkers.workspace_state --check` | valid: 226 modern claims, 140 rounds, 207 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (207 items) |
+| `python3 -m checkers.wiki_state_bindings`, `checkers.wiki_links` | clean |
+| `python3 site/build.py` | built, 0 unresolved |
+
+The final state of each CI check on the pull request's head is in the pull request and in the
+follow-up's closing message, not here: a commit recording it would restart the checks.
+
+### 10.9 Outstanding maintainer actions
+
+1. **Merge pull request #155**, or say what blocks it: `gh pr merge 155 --squash`, carrying the
+   *Model attribution* section into the squashed message. Auto-merge is off.
+2. **Item 150's status**: set `item_status: closed` in `graph/nodes/item-150.md` and rerun
+   `python3 -m checkers.graph --root .`, or leave it open.
+3. **Pull request #151** carries `maintainer_order` 181 to 183 on its items 165 to 167, which
+   `main` gives to items 168 to 170: renumber on that branch before it merges.
+
+Nothing new is reserved to the maintainer by this follow-up.
