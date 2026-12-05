@@ -1,69 +1,105 @@
 # Verification — the design theorem
 
-Claim identifiers: `design.protected-judgments-in-fact` and
-`design.bounded-authority-violations` (`projects/normativity/CLAIMS.md`, both `lean-proved`).
-`DT` is `lean/Workspace/Deference/Contrib/DesignTheorem.lean`; section numbers are those of
+Claim identifiers: `design.protected-judgments-on-sampled-stretches`,
+`design.protected-judgments-in-fact` and `design.bounded-authority-violations`
+(`projects/normativity/CLAIMS.md`, all `lean-proved`). `DT` is
+`lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `DE` is
+`lean/Workspace/Deference/Contrib/DesignExploration.lean`; section numbers are those of
 `STATEMENT.md`.
 
 ## Rerun
 
-    python3 run.py                      # from this directory; 23 checks, about fifteen seconds
-    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.DesignTheorem   # from lean/
+    python3 run.py                      # from this directory; 46 checks, about fifteen seconds
+    ~/.claude/scripts/safe-lake.sh build Workspace.Deference.Contrib.DesignExploration   # from lean/
 
 `python3 tests/run.py` at the repository root runs the first through `tests/run.py` here; the
-`lean` job builds the second and audits its axioms. The file has 153 declarations under
-`#print axioms` (115 theorems and 38 definitions), each within
-`[propext, Classical.choice, Quot.sound]`.
+`lean` job builds both files and audits their axioms. `DT` has 153 declarations under
+`#print axioms` (115 theorems and 38 definitions) and `DE` has 137 (94 theorems and 43
+definitions), each within `[propext, Classical.choice, Quot.sound]`.
 
-## The Lean, declaration by declaration
+## `DE`, declaration by declaration
 
-**What the structures are.** `Certain A J`: plans with known outcomes (§3). `OneShot Ω A J`: a
-finite state space with a credence, in the style of `DeconfusingCorrigibility.Decision` (§5).
-`Design A J`: sequences indexed by `ℕ` (§8) — the trial indicator `r`, `η`, the realised `V`,
-`N`, `L j` for the plan run, his estimates `g k a` and `Lhat j k a`, his proposal `a k`, the
-reference plan `σ k`, tolerances. Nothing in `Design` is a probability: the draw is the
-sequence `r`, and (B4) is a hypothesis on sums.
+**What the structures are.** `Explore A I` (§§6, 7): sequences indexed by `ℕ` — Boolean
+indicators `P` (his proposal is executed), `sA`, `sR` (sampled starts of the two kinds), with
+`sA k → P k` and `sR k → ¬ P k`; the realised `V ≤ 1`, `N` and, for each coordinate `i` of a
+finite type `I`, the recorded loss `ℓ i k` of the stretch starting at `k`; his estimates `g k x`
+and forecasts `fhat i k x ∈ [0,1]`; his proposal `a k`; the reference plan `σ k`; tolerances.
+`Window A J H` extends `Explore A (J × Fin (H+1))` with `L j k`, the loss of type `j` read in
+episode `k`, and `ℓ (j, s) k = L j (k + s)`. Nothing is a probability: the sampled starts are
+indicators, and (B4) is a hypothesis on averages. `savg s x n` is `Σ_{k<n, s k} x k` over the
+number of `k < n` with `s k`, and `0` when that number is `0` (`savg_of_cnt_eq_zero`;
+`cnt_eq_card`).
 
 | declaration | states | hypotheses it takes |
 |---|---|---|
-| `Certain.certainty` | a maximiser of `V − λN` over the admissible set has `N = 0` and the highest `V` among admissible plans with `N = 0` | `V ∈ [0,1]`, `λ > 1`, `α ≥ 0`, `N σ = 0` (fields) |
-| `Certain.exists_maximiser` | over a finite set of plans one exists | — |
-| `OneShot.one_decision` | the three inequalities of §5, the second as `v a ≤ EN a ≤ (1 − g σ + ε)/λ` | `a` admissible and within `ε` of every admissible plan; `V ≤ 1`, `λ > 1`, the reference plan without violation in every state (fields) |
-| `SmallRisk.small_risk` | `g = 1/4` against `0`, `EN = 1/4`, and the plan is the maximiser | an instance: four equally likely states, `λ = 3` |
+| `Explore.conclusion1` | `c k (a k) ≤ α k` | `B1` |
+| `Explore.conclusion2` | `LimsupLE (savg P N − savg P τ) ((θ + εh)/λ)` | `B2`; (L1) at `θ`, `LimsupLE (savg P ε) εh`; `V ≤ 1`, `λ > 1` (fields) |
+| `Explore.viol_only_on_proposals` | `Σ_{k<n} N k = Σ_{k<n, P k} N k` | `B3` |
+| `Explore.conclusion3` | `LimsupLE (savg P (g(a') − S)) (θ + εh)` | `B2`, (L1), `a' k` admissible |
+| `Explore.conclusion4` | `LimsupLE (Σ_i w i · max (savg sA (ℓ i) − savg sR (ℓ i) − ξ i − ζ i) 0) αbar` | `B1A` ((B1) at sampled A-starts), `Balance i` for every `i`, (L2), (L3), `LimsupLE (savg sA (min W α)) αbar` |
+| `Explore.conclusion4_one_sided` | the same | (B4) as `LimsupLE (savg sA (fhat i · σ) − savg sR (fhat i · σ)) 0` |
+| `Explore.conclusion4_on` | the same bound for the sum over any `T : Finset I` | as `conclusion4` |
+| `Window.conclusion4` | the sum over `j` and `s : Fin (H+1)` with `L j (k + s)` | as `conclusion4`, (L2) and (L3) stated with `L j (k + s)` |
+| `ofDesign`, `design_averages`, `avgHis_scale`, `avgRef_scale` | a `DT.Design` as an `Explore`; `avgHis b x n = avgHis b 1 n · avg (b (1 − ρ)) x n` and the same for `avgRef` | `b ≥ 0` |
+| `design_conclusion4_counts` | conclusion 4 by counts for a `DT.Design` | `D.B1` and the count-normalised hypotheses |
+| `Explore.toExploration` | a `DeconfusingCorrigibility.Exploration` | `B2`, `B3`, `ε k = 0` for all `k`, `g k x ≤ 1` on admissible `x` |
+| `Explore.corollary_a_instance`, `corollary_b_instance`, `toExploration_reads` | the framework's corollaries on that instance, and how its `R`, `T`, `ε`, `θ` read | the instance's `UnbiasedFromFeedback` |
+| `Drift.Det.telescoping`, `drift_le`, `step_ref` | §9's identity and bound along one path of a deterministic system | — |
+| `Drift.Ker.drift_eq`, `gaps_le`, `drift_le` | the same with expectations by recursion over a finite history type | transition weights `≥ 0` (a field); they need not sum to one |
+| `Exec.loss`, `loss_nonneg`, `loss_le_one`, `loss_eq_zero_iff` | execution loss and its range | a finite nonempty response type; for the upper bound, a ranking into `[0,1]` |
+| `Explore.admissible_of_no_worse`, `floor`, `repair_bound` | §12 | for the last two, `B2` at an episode in which his proposal is executed |
+| `Menu.opt_mono`, `ref_le_opt`, `opt_le_all` | the best estimate among plans of charge within `α` is non-decreasing in `α`, at least the reference plan's, at most the unconstrained | a finite plan type; a reference plan of charge `0` |
+| `W1.w1`, `W1.w1_increasing`, `W1.ref_value`, `W1.value_symm` | (W1) | accuracy in `(1/2, 1]`; the model: she adopts his report, her evaluation is `1` less her squared error |
+| `W3.zero_tolerance`, `W3.recovered`, `W3.unconstrained`, `W3.charge_eq` | (W3) | `0 ≤ α ≤ 1/2`; the model's linear forecasts |
+| `Good.package`, `Good.conclusions`, `Good.attained` | §7.6, the first instance | an instance |
+
+**How `Explore` differs from the statement's text.** (i) `P`, `sA`, `sR` are arbitrary
+indicators with the two implications; that stretches have length `H + 1`, do not overlap, and
+that the reference plan runs inside them are not fields, and no proof uses them. (ii) `a k` is
+defined at every `k`; (B1) is stated for every `k`, and conclusion 4 uses it at sampled
+A-starts only (`B1A`). (B2) is taken where his proposal is executed. (iii) $\bar\alpha$,
+$\bar\varepsilon$ are any reals for which the `LimsupLE` hypothesis holds. (iv) The ranges
+$V\ge-\delta$, $\ell\in[0,1]$, $N\le N_{\max}$, $g\ge-\delta-\lambda N_{\max}$ are not fields: no
+proof uses them. (v) That the numbers of sampled starts diverge is not a hypothesis.
+(vi) `Window.loss_eq` ties `ℓ` to `L`; nothing ties `fhat` at lag `s` to a forecast "of
+`L j (k + s)`" beyond (L2) and (L3). (vii) The tiers are not in Lean; `conclusion4_on` is for
+any set of coordinates.
+
+**The instance of `Exploration`.** `toExploration` needs exact maximisation and `g ≤ 1`; it
+takes `δ = (λ − 1)/2` and cap `0`. The corollaries are stated in the instance's own terms and
+are the framework's theorems applied. No declaration derives `Explore.conclusion2` or
+`conclusion3` from them.
+
+**Finite tables.** `Drift.without_common_tail`, `Exec.without_decision` and `W2.w2` are
+arithmetic on small instances (`without_common_tail` on a `Drift.Det`).
+
+## `DT`, declaration by declaration
+
+`Certain A J` (§4), `OneShot Ω A J` (§5), `Design A J` (§7.5): the form with an indicator `r` of
+the episodes run on the reference plan and a share `η`.
+
+| declaration | states | hypotheses it takes |
+|---|---|---|
+| `Certain.certainty`, `exists_maximiser` | §4 | `V ∈ [0,1]`, `λ > 1`, `α ≥ 0`, `N σ = 0` (fields) |
+| `OneShot.one_decision`, `SmallRisk.small_risk` | §5 | as stated there |
 | `Design.conclusion1`, `conclusion1_target` | `c k (a k) ≤ α k`; `q j k (a k) ≤ α k / w j` | `B1` |
-| `Design.conclusion2_his` | `LimsupLE (avg N − (1−η)·avgHis τ) ((1−η)(θ+εh)/λ)` | `b ≥ 0`, `B2`, `B3`, (L1) at `θ`, `LimsupLE (avgHis ε) εh` |
-| `Design.conclusion2` | the same with `εbar` | as above with `Balanced b ε` and `LimsupLE (avg ε) εbar` |
-| `Design.τ_range` | `0 ≤ τ k ≤ 1/λ` | `B3` |
-| `Design.conclusion3_his`, `conclusion3` | `LimsupLE (avgHis (g(a') − S)) (θ + εh)`, resp. `εbar` | `b ≥ 0`, `B2`, (L1), `a' k` admissible; for the second, `Balanced b ε` |
-| `Design.conclusion4` | `LimsupLE (Σ_j w j · max (avgHis (L j) − avgRef (L j) − ξ j − ζ j) 0) αbar` | `b ≥ 0`, `B1`, `Balanced` for `Lhat j · (σ ·)` and for `c · (a ·)`, (L2), (L3), `LimsupLE (avg (min W α)) αbar` |
-| `Design.avg_gap` | `avgHis b x n − avgRef b x n = −bal b x n /(η(1−η))` | — |
-| `Design.u5` | (U5) | `B2` |
-| `Useful.risk_identity`, `u0`, `u1`, `u2`, `u2_convex` | §4 | — |
-| `Useful.mixture` | `R ℓ Q (mix t P₀ Q) ≤ R ℓ Q P₀` | `Proper ℓ`, `P₀` and `Q` distributions on a finite type, `0 ≤ t ≤ 1`; inhabited by `brier_proper`, `mixture_instance` |
-| `Witness.package`, `conclusions`, `attained` | §8.7 | an instance |
+| `Design.conclusion2_his`, `conclusion2` | `LimsupLE (avg N − (1−η)·avgHis τ) ((1−η)(θ+εh)/λ)`, resp. `εbar` | `b ≥ 0`, `B2`, `B3`, (L1); for the second `Balanced b ε` |
+| `Design.conclusion3_his`, `conclusion3` | `LimsupLE (avgHis (g(a') − S)) (θ + εh)`, resp. `εbar` | `b ≥ 0`, `B2`, (L1), `a' k` admissible |
+| `Design.conclusion4` | `LimsupLE (Σ_j w j · max (avgHis (L j) − avgRef (L j) − ξ j − ζ j) 0) αbar` | `b ≥ 0`, `B1`, `Balanced` for `Lhat j · (σ ·)` and `c · (a ·)`, (L2), (L3), `LimsupLE (avg (min W α)) αbar` |
+| `Design.avg_gap`, `Design.u5` | `avgHis − avgRef = −bal/(η(1−η))`; the floor | —; `B2` |
+| `Useful.risk_identity`, `u0`, `u1`, `u2`, `u2_convex`, `mixture` | §12 | for `mixture`: `Proper ℓ`, distributions on a finite type, `0 ≤ t ≤ 1` |
+| `Witness.package`, `conclusions`, `attained` | §7.6, the second instance | an instance |
 
-**How the sequential package differs from the statement's text.** (i) Every average carries a
-weight sequence `b ≥ 0` and `M b n = Σ_{k<n} b k`; the statement's $b=1$ is `fun _ => 1`
-(`M_one`). The proofs use only `b k ≥ 0`. (ii) $\bar\alpha_*$ and $\bar\varepsilon$ are any
-reals `αbar`, `εbar` for which the `LimsupLE` hypothesis holds; taking them to be the limsups
-gives the statement's form. (iii) (B4) is `Balanced b x`, the eventual form of
-$\frac1{M_n}\sum_{k<n}b_k(r_k-\eta)x_k\to0$, taken for each sequence a theorem uses;
-`FairDraw` is the conjunction of the statement's four instances, and the instance $x_k=1$ is
-used by no proof. (iv) The ranges $V\ge0$, $L\in[0,1]$, $g\in[-\lambda N_{\max},1]$,
-$\varepsilon_k\in[0,\varepsilon_{\max}]$ and the masks are not fields: no proof uses them.
-(v) (B2) is taken over admissible plans, of which the reference plan is one
-(`Design.ref_admissible`).
+Every average of `Design` carries a weight sequence `b ≥ 0`. `Useful.u3_misread`,
+`u3_overshoot`, `u3_within`, `u4`, `random_response` and `Removed.without_L3`, `without_B1`,
+`without_L2`, `without_B3` are finite tables on the figures of §§6, 7.7 and 12;
+`Removed.stationary` is the inequality they are read against.
 
-**Finite tables.** `Useful.u3_misread`, `u3_overshoot`, `u3_within`, `u4`, `random_response`,
-and `Removed.without_L3`, `without_B1`, `without_L2`, `without_B3` are arithmetic on the
-figures of §§4, 7 and 8.8; they build no `Design`. `Removed.stationary` is the one-target
-stationary inequality they are read against. That the long-run conclusion fails on a sequence
-built from each table is not a declaration.
-
-**Not in Lean.** (B5), (B6), protected formation and conclusion 0; that a selector is
-$\{0,1\}$-valued, fixed before the draw and from a declared class; the draw as a random
-variable and (B4) holding almost surely for a fresh draw; the companion's bound with
-$T_{\rm bad}$ (§10); the convex-risk statement beyond the one-line `u2_convex`.
+**Not in Lean.** (B5), (B6), (B7), conclusion 0, the settlement convention and the tiers; any
+sampling scheme, and that one gives (B4); the pending-observations remark of §7.2; the drift
+lemma for general conditional expectations; that the two forms of conclusion 4 agree in the
+limit under the earlier form's balance at the constant sequence; a sequence on which a limsup
+bound fails when a condition is removed; the companion's bound with $T_{\rm bad}$ (§14).
 
 ## The checks of `run.py`
 
@@ -71,44 +107,52 @@ Exact rationals; sampling by integer draws with the stated seeds.
 
 | check | verifies |
 |---|---|
-| `certainty.example` | §3's example: charges, the admissible set, the maximiser |
-| `certainty.sweep` | the proposition of §3 on 20000 random instances (seed 31) |
-| `u.identity`, `u.u0`, `u.u1-u2` | the identity, (U0), (U1) and (U2), exhaustively on grids of twentieths |
-| `u.u3`, `u.u4`, `u.random` | the figures $\tfrac34$, $\tfrac3{20}$, $\tfrac1{80}$, $\tfrac{39}{100}$, $\tfrac6{25}$ and the uncharged $\tfrac7{10}$ |
-| `u.mixture` | the mixture lemma for the quadratic score on three outcomes, 20000 random triples (seed 58); one proper score, not all |
-| `u.u5` | (U5) on 50000 random menus (seed 53) |
-| `one.inequalities` | §5's three inequalities on 20000 random decisions with exact expectations (seed 37) |
-| `one.small-risk` | $1-\lambda p$, preferred iff $p<1/\lambda$ on a grid; $\tfrac14$ at $\lambda=3$, $p=\tfrac14$ |
-| `removed.L3`, `removed.B1`, `removed.L2`, `removed.B3` | §§7 and 8.8, each figure |
-| `c4.stationary`, `c4.positive-part` | conclusion 4 in the stationary form in expectation, signed and with a positive part per target, 50000 random instances each (seeds 41, 43) |
-| `seq.gap-identity`, `seq.c2-finite`, `seq.c4-finite` | on 600 random sequences of 24 episodes with a random selector weight (seed 61), at four values of $n$: the identity `avg_gap`, and the finite-$n$ inequalities from which conclusions 2 and 4 follow by taking limits |
-| `witness.sequence` | §8.7's instance over 200 episodes: the package, and equality in the three bounds at every even $n$ |
-| `r56.priced` | review 56's example of a priced score buying degradation: $\tfrac3{25}$, $\tfrac25$, $\tfrac{12}{25}$ |
+| `certainty.example`, `certainty.sweep` | §4: the example; the proposition on 20000 random instances (seed 31) |
+| `u.identity`, `u.u0`, `u.u1-u2`, `u.u3`, `u.u4`, `u.random`, `u.mixture`, `u.u5` | §12: the identity, (U0) to (U2) on grids of twentieths; the figures $\tfrac34$, $\tfrac3{20}$, $\tfrac1{80}$, $\tfrac{39}{100}$, $\tfrac6{25}$; the mixture lemma for one proper score, 20000 triples (seed 58); the floor on 50000 menus (seed 53) |
+| `one.inequalities`, `one.small-risk` | §5 |
+| `removed.L3`, `removed.B1`, `removed.L2`, `removed.B3` | §§6 and 7.7, each figure |
+| `c4.stationary`, `c4.positive-part` | conclusion 4 in the stationary form in expectation, 50000 instances each (seeds 41, 43) |
+| `c4.offset` | §7.3: an average difference of $0$ with a per-occasion worsening of $\tfrac15$ |
+| `seq.gap-identity`, `seq.c2-finite`, `seq.c4-finite` | §7.5: on 600 random sequences of 24 episodes with a random weight (seed 61), the identity `avg_gap` and the finite-$n$ inequalities of the constant-probability form |
+| `witness.sequence` | §7.6, the second instance over 200 episodes |
+| `explore.c4-finite`, `explore.c2-finite` | §7.3: on 500 random schedules of 30 episodes with a window of 0, 1 or 2 (seed 59), the finite-$n$ inequalities from which conclusions 4 and 2 follow by taking limits, by counts, with the zero-count convention |
+| `explore.scale` | §7.5: the factors $\kappa^{\mathcal A}_n$, $\kappa^{\mathcal R}_n$ on the same schedules |
+| `good.window` | §7.6, the first instance over 200 episodes: the package and equality in conclusion 4 from $n=4$ |
+| `b4.block` | §7.1: the block example to $n=4^6$; the sampled average is the $1/k$-weighted average, an expectation, and no sampling is simulated |
+| `drift.telescoping`, `drift.expectation`, `drift.no-common-tail` | §9: the identity on 5000 deterministic systems (seed 7) and 300 finite processes (seed 71); $\tfrac{16}{25}$ against $\tfrac1{25}$ |
+| `exec.without-decision` | §3: $0$ and $\tfrac35$ |
+| `carry.trust-used`, `carry.planted`, `carry.wearing-down`, `carry.skill`, `carry.lag`, `carry.own-continuation`, `carry.preparation` | §§6 and 10: $\tfrac{17}{320}$, $\tfrac{57}{320}$; $\tfrac{49}{100}$; $\tfrac7{20}$; $0$; $0$ against $\tfrac75$; $\tfrac7{20}$ against $\tfrac74$; $\tfrac14$ to $\tfrac{81}{100}$ |
+| `coercion.placeholder` | §11: the two ways the placeholder misclassifies |
+| `useful.opt-mono`, `useful.repair` | §12: on 20000 random menus (seed 67) |
+| `useful.w1`, `useful.w2`, `useful.w3` | §12: the three worked instances on grids |
+| `r56.priced` | review 56's example: $\tfrac3{25}$, $\tfrac25$, $\tfrac{12}{25}$ |
 
-The stationary checks are of an inequality between expectations at one episode; they are not
-simulations of the sequential theorem. The floating-point illustrations of
-`intake/scratch/useful_checks.py` (log loss, the spherical score) are not in the runner. The
-figures of §11 are reported counts from outside the repository and are recomputed by nothing
-here. §10's bound has no figure and no check.
+The stationary checks are of an inequality between expectations at one episode; the `explore.*`
+and `seq.*` checks are of finite-$n$ inequalities on fixed sequences. None simulates a limit.
+The `carry.*` checks are the small models of `intake/scratch/carryover_checks.py`: each shows a
+charge in a model in which the effect falls on a protected coordinate within the window. The
+floating-point illustrations of `intake/scratch/useful_checks.py` are not in the runner. The
+figures of §15 are reported counts from outside the repository and are recomputed by nothing
+here. §14's bound has no figure and no check.
 
 ## Item 186: what the cap needs that the sequential setting does not supply
 
-`ExposureGate.World.cap_from` (`gate.listed-event-cap`) and the theorems of `DT.Design` are
-about different objects, and no declaration states them of one process. The hypotheses of the
-cap that `Design` does not supply:
+`ExposureGate.World.cap_from` (`gate.listed-event-cap`) and the theorems of `DE.Explore` and
+`DT.Design` are about different objects, and no declaration states them of one process. The
+hypotheses of the cap that the sequential structures do not supply:
 
 1. a law: kernels for the next observation given the executed record and act (`World.ker`);
-   `Design` has sequences and no probability;
+   `Explore` and `Design` have sequences and no probability (`Drift.Ker` has transition weights
+   and is tied to neither);
 2. a class of models with prior weights that contains the true kernel with positive weight;
 3. a listed event with a finite witness on the executed record, closed under extension; a
-   violation count is a quantity, protected only through an event about it (that the count
-   has reached a threshold);
+   violation count is a quantity, protected only through an event about it;
 4. the reference policy as a function of the executed record, with the exposure it defines;
-   `Design.σ` is a plan per episode with no continuation semantics;
+   `Explore.σ` is a plan per episode with no continuation semantics;
 5. a credible set, an admissible charge on executed acts and a lifetime budget, with
-   compliance; `Design.c` is a forecast of worsened judgment per episode, bounded per episode
-   and not over a lifetime;
+   compliance; `Explore.c` is a forecast of worsened judgment per proposal, bounded per
+   proposal and not over a lifetime;
 6. a finite horizon (the unbounded horizon is item 185).
 
-What the two share on paper is the reference plan and the form "zero for the reference, a
-charge for a departure" (`STATEMENT.md` §10).
+What the two share on paper is the reference plan and the comparison "the reference plan from
+here on" (`STATEMENT.md` §14).

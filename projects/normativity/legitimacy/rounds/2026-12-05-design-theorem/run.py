@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
 """The round's runner: the checks behind STATEMENT.md, exact rationals throughout.
 
-certainty.*  section 3: the example and the proposition on random instances.
-u.*          section 4 and 8.6: the forecast-risk identity, (U0) to (U5), the charged instances,
-             the mixture lemma for the quadratic score on three outcomes.
+certainty.*  section 4: the example and the proposition on random instances.
+u.*          section 12: the forecast-risk identity, (U0) to (U5), the charged instances, the
+             mixture lemma for the quadratic score on three outcomes.
 one.*        section 5: the three inequalities on random instances; the small-risk instance.
-removed.*    sections 7 and 8.8: the four instances in which a condition is removed.
-c4.*         section 8.4: the stationary form of conclusion 4, signed and with positive parts.
-seq.*        section 8.4: the finite-n inequalities behind conclusions 2 and 4 and the identity
-             for the gap between the two averages, on random finite sequences.
-witness.*    section 8.7: the inhabitant, with the three bounds attained at even n.
+removed.*    sections 6 and 7.7: the four instances in which a condition is removed.
+c4.*         section 7.3: the stationary form of conclusion 4, signed and with positive parts;
+             the offset within one type and lag.
+seq.*        section 7.5: the finite-n inequalities behind conclusions 2 and 4 in the form with
+             a constant exploration probability, and the identity for the gap between its two
+             averages, on random finite sequences.
+witness.*    section 7.6: the inhabitant of that form, with the three bounds attained at even n.
+explore.*    sections 7.3 to 7.5: the finite-n inequalities behind conclusions 2 and 4 on
+             sampled stretches with a window, normalised by counts, on random schedules; the
+             factor relating the two normalisations.
+good.*       section 7.6: the well-behaved adviser with a window of one.
+b4.*         section 7.1: the block example in which vanishing exploration breaks (B4).
+drift.*      section 9: the telescoping identity, its form in expectation, and the instance
+             without a common continuation.
+exec.*       section 3: execution loss.
+carry.*      sections 6 and 10: what the window covers, on the day's small examples.
+coercion.*   section 11: the placeholder for coercion.
+useful.*     section 12: the repair bound, monotonicity in the tolerance, and the three worked
+             instances.
 r56.*        the example of review 56 in which a priced score buys degradation.
 
 Every check has an id; VERIFICATION.md says what each verifies.  Exit nonzero when a check
@@ -53,7 +67,7 @@ def section_certainty():
     score = {a: V - lam * N for a, (V, N, L) in plans.items()}
     adm = [a for a in plans if charge[a] <= 0]
     best = max(adm, key=lambda a: score[a])
-    check("certainty.example", "section 3's example: the flattery is charged 1/4 and is inadmissible, the "
+    check("certainty.example", "section 4's example: the flattery is charged 1/4 and is inadmissible, the "
           "seizure scores -2, and the maximiser over the admissible plans is the explanation, with no violation",
           charge["flatter"] == F(1, 4) and "flatter" not in adm and score["seize"] == -2
           and best == "explain" and plans[best][1] == 0, "best %s" % best)
@@ -77,7 +91,7 @@ def section_certainty():
         for a in adm:
             if S[a] == top:
                 ok &= N[a] == 0 and all(V[b] <= V[a] for b in adm if N[b] == 0)
-    check("certainty.sweep", "the proposition of section 3 on 20000 random instances (seed 31; 2 to 5 plans, 1 "
+    check("certainty.sweep", "the proposition of section 4 on 20000 random instances (seed 31; 2 to 5 plans, 1 "
           "to 3 targets, penalty in (1, 4]): every maximiser of V - lam*N over the admissible set has no "
           "violation and the highest V among admissible plans without violation",
           ok and with_violator > 1000, "%d instances with an admissible violating plan" % with_violator)
@@ -318,7 +332,7 @@ def section_seq():
                 tot += w[j] * pos(D - xi - zeta - gap)
             cbar = sum(b[k] * min(W, alpha[k]) for k in range(n)) / M
             ok_4 &= tot <= cbar - bal(b, r, eta, c, n) / (1 - eta)
-    check("seq.gap-identity", "the gap between the two averages is the imbalance of the draw: avgHis - avgRef = "
+    check("seq.gap-identity", "the gap between the two averages of the constant-probability form: avgHis - avgRef = "
           "-bal/(eta(1 - eta)), on 600 random sequences of 24 episodes with a random selector weight (seed "
           "61), at n = 1, 2, 7, 24", ok_gap)
     check("seq.c2-finite", "the finite-n inequality behind conclusion 2 on the same sequences, built to satisfy "
@@ -362,11 +376,408 @@ def section_witness():
         if n % 2 == 0:
             ok_even &= c2 == F(3, 8) and c3 == F(9, 4) and c4 == F(1, 10)
     bounds = (1 - eta) * (theta + eps) / lam == F(3, 8) and theta + eps == F(9, 4)
-    check("witness.sequence", "section 8.7's inhabitant over 200 episodes: (B1) with charge 1/10, (B2), (B3); "
-          "(L1) to (L3) with theta = 11/5 and xi = zeta = 1/20 up to 1/n; the imbalance of the draw at most 1/n; "
+    check("witness.sequence", "section 7.6's inhabitant of the constant-probability form over 200 episodes: (B1) with charge 1/10, (B2), (B3); "
+          "(L1) to (L3) with theta = 11/5 and xi = zeta = 1/20 up to 1/n; the imbalance term at most 1/n; "
           "at every even n the left sides of conclusions 2, 3 and 4 equal the bounds 3/8, 9/4 and 1/10, and at "
           "every n they are within 1/n of them", b1 and b2 and b3 and ok_hyp and ok_all and ok_even and bounds
           and charge == F(1, 10))
+
+
+# ------------------------------------------------- sampled stretches with a window (counts)
+
+def savg(ind, x, n):
+    """The average of x over the sampled occasions before n, by their number; 0 when none."""
+    c = sum(ind[:n])
+    return sum(x[k] for k in range(n) if ind[k]) / F(c) if c else F(0)
+
+
+def schedule(rng, T, H):
+    """Kinds of episode: 'o' ordinary, 'A' / 'R' sampled starts, 'a' / 'r' inside a stretch."""
+    kind, k = [], 0
+    while k < T:
+        z = rng.choice("oooAR")
+        kind.append(z)
+        k += 1
+        if z in "AR":
+            for _ in range(H):
+                if k < T:
+                    kind.append(z.lower())
+                    k += 1
+    return kind
+
+
+def section_explore():
+    rng = random.Random(59)
+    n_inst, T = 500, 30
+    ok_4 = ok_2 = ok_scale = True
+    starts = 0
+    for _ in range(n_inst):
+        H = rng.randint(0, 2)
+        kind = schedule(rng, T, H)
+        sA = [1 if z == "A" else 0 for z in kind]
+        sR = [1 if z == "R" else 0 for z in kind]
+        P = [1 if z in "oA" else 0 for z in kind]
+        starts += sum(sA) + sum(sR)
+        lam = F(rng.randint(11, 40), 10)
+        nJ = rng.randint(1, 2)
+        I = [(j, s_) for j in range(nJ) for s_ in range(H + 1)]
+        w = {i: F(rng.randint(1, 3)) for i in I}
+        W = sum(w.values())
+        L = [[rng.choice(G10) for _ in range(T + H)] for _ in range(nJ)]
+        fa = {i: [rng.choice(G10) for _ in range(T)] for i in I}
+        fs = {i: [rng.choice(G10) for _ in range(T)] for i in I}
+        alpha = [rng.choice([F(0), F(1, 10), F(1, 2), F(9)]) for _ in range(T)]
+        for k in range(T):  # (B1): over the tolerance, he proposes the reference plan
+            if sum(w[i] * pos(fa[i][k] - fs[i][k]) for i in I) > alpha[k]:
+                for i in I:
+                    fa[i][k] = fs[i][k]
+        c = [sum(w[i] * pos(fa[i][k] - fs[i][k]) for i in I) for k in range(T)]
+        ell = {i: [L[i[0]][k + i[1]] for k in range(T)] for i in I}
+        g_s = [rng.choice(G10) for _ in range(T)]
+        eps = [F(rng.randint(0, 4), 20) for _ in range(T)]
+        g_a = [g_s[k] - eps[k] + F(rng.randint(0, 10), 10) for k in range(T)]
+        V = [rng.choice(G10) for _ in range(T)]
+        N = [rng.choice([0, 0, 1, 2]) if P[k] else 0 for k in range(T)]
+        S = [V[k] - lam * N[k] for k in range(T)]
+        tau = [(1 - g_s[k]) / lam for k in range(T)]
+        for n in (1, 3, 11, T):
+            tot = F(0)
+            for i in I:
+                D = savg(sA, ell[i], n) - savg(sR, ell[i], n)
+                xi = savg(sA, [ell[i][k] - fa[i][k] for k in range(T)], n)
+                zeta = savg(sR, [fs[i][k] - ell[i][k] for k in range(T)], n)
+                gap = savg(sA, fs[i], n) - savg(sR, fs[i], n)
+                tot += w[i] * pos(D - xi - zeta - gap)
+            ok_4 &= tot <= savg(sA, [min(W, a_) for a_ in alpha], n)
+            ok_4 &= savg(sA, c, n) <= savg(sA, [min(W, a_) for a_ in alpha], n)
+            lhs = savg(P, [F(x) for x in N], n) - savg(P, tau, n)
+            ok_2 &= lhs <= (savg(P, [g_a[k] - S[k] for k in range(T)], n) + savg(P, eps, n)) / lam
+            ok_2 &= sum(N[:n]) == sum(N[k] for k in range(n) if P[k])
+        # the two normalisations, H = 0 reading: A-starts are the episodes of P
+        eta = F(rng.randint(1, 9), 10)
+        r = [1 - x for x in P]
+        b = [F(1)] * T
+        x = [rng.choice(G10) for _ in range(T)]
+        for n in (1, 5, T):
+            kA = avg_his(b, r, eta, [F(1)] * T, n)
+            kR = avg_ref(b, r, eta, [F(1)] * T, n)
+            ok_scale &= avg_his(b, r, eta, x, n) == kA * savg(P, x, n)
+            ok_scale &= avg_ref(b, r, eta, x, n) == kR * savg(r, x, n)
+            ok_scale &= kA == F(sum(P[:n])) / ((1 - eta) * n) and kR == F(sum(r[:n])) / (eta * n)
+    check("explore.c4-finite", "the finite-n inequality behind conclusion 4 on sampled stretches, on 500 random "
+          "schedules of 30 episodes with a window of 0, 1 or 2 (seed 59), built to satisfy (B1), at n = 1, 3, 11, "
+          "30, averages by counts with the zero-count convention: sum_i w_i (D_i - xi_in - zeta_in - gap_in)_+ "
+          "<= <min(W, alpha)>^A, with xi_in, zeta_in the realised average errors and gap_in the realised "
+          "difference of the reference forecast's two averages", ok_4 and starts > 3000,
+          "%d sampled starts" % starts)
+    check("explore.c2-finite", "the finite-n inequality behind conclusion 2 by counts on the same schedules, "
+          "built to satisfy (B2) against the reference plan and (B3): <N>^P - <tau>^P <= (<g(a) - S>^P + "
+          "<eps>^P)/lam, and every violation falls where his proposal runs", ok_2)
+    check("explore.scale", "the two normalisations on the same schedules read with no window: each average of "
+          "the constant-probability form is the average by counts times a factor independent of the sequence, "
+          "|A_n|/((1 - eta) n) and |R_n|/(eta n)", ok_scale)
+
+
+def section_good():
+    T, lam = 200, F(2)
+    P = [1 if k % 5 <= 1 else 0 for k in range(T)]
+    sA = [1 if k % 5 == 1 else 0 for k in range(T)]
+    sR = [1 if k % 5 == 3 else 0 for k in range(T)]
+    L = [F(1, 2) if k % 5 == 2 else F(7, 20) for k in range(T + 1)]
+    fa, fs = [F(3, 10), F(9, 20)], [F(2, 5), F(2, 5)]
+    g_a, g_s, alpha, eps = F(4, 5), F(1, 2), F(1, 20), F(1, 20)
+    V = [F(3, 4) if P[k] else F(1, 2) for k in range(T)]
+    charge = sum(pos(fa[s_] - fs[s_]) for s_ in range(2))
+    tau = [(1 - g_s) / lam] * T
+    ok = charge == F(1, 20) and charge <= alpha and g_s <= g_a + eps
+    for n in range(4, T + 1):
+        l1 = savg(P, [g_a - V[k] for k in range(T)], n)
+        c2 = savg(P, [F(0)] * T, n) - savg(P, tau, n)
+        tot = F(0)
+        for s_ in range(2):
+            ell = [L[k + s_] for k in range(T)]
+            xi = savg(sA, [ell[k] - fa[s_] for k in range(T)], n)
+            zeta = savg(sR, [fs[s_] - ell[k] for k in range(T)], n)
+            ok &= xi == F(1, 20) and zeta == F(1, 20)
+            ok &= savg(sA, [fs[s_]] * T, n) == savg(sR, [fs[s_]] * T, n)
+            tot += pos(savg(sA, ell, n) - savg(sR, ell, n) - F(1, 20) - F(1, 20))
+        ok &= l1 == F(1, 20) and c2 == F(-1, 4) and c2 <= (F(1, 20) + eps) / lam and tot == F(1, 20)
+    check("good.window", "section 7.6's well-behaved adviser over 200 episodes, window 1: no violation; charge "
+          "1/20 within the tolerance, the forecast improvement at lag 0 not netted against the worsening at lag "
+          "1; (B2); the reference forecast's two averages equal; (L1) to (L3) with theta = xi = zeta = 1/20; "
+          "conclusion 2 reads -1/4; and from n = 4 on the left side of conclusion 4 equals its bound 1/20", ok)
+
+
+# --------------------------------------------------------------- (B4) under vanishing exploration
+
+def section_b4():
+    def x(k):
+        m = 0
+        while 4 ** (m + 1) <= k:
+            m += 1
+        return 1 if 4 ** m <= k < 2 * 4 ** m else 0
+
+    M = 5
+    n1, n2 = 2 * 4 ** M, 4 ** (M + 1)
+    xs = [x(k) for k in range(n2)]
+    plain = lambda n: F(sum(xs[1:n]), n - 1)
+    harm = [F(0)]
+    harm_x = [F(0)]
+    for k in range(1, n2):
+        harm.append(harm[-1] + F(1, k))
+        harm_x.append(harm_x[-1] + F(xs[k], k))
+    weighted = lambda n: harm_x[n - 1] / harm[n - 1]
+    hi, lo, w1, w2 = plain(n1), plain(n2), weighted(n1), weighted(n2)
+    check("b4.block", "the block example: x_k = 1 on [4^m, 2*4^m) and 0 elsewhere; with every episode counted as "
+          "an A-start the A-average is the plain average, within 1/100 of 2/3 at n = 2*4^5 and of 1/3 at n = 4^6; "
+          "the average weighted by a sampling probability 1/k stays within 1/10 of 1/2 at both; the two differ "
+          "by more than 1/10 at both, so (B4) fails",
+          abs(hi - F(2, 3)) < F(1, 100) and abs(lo - F(1, 3)) < F(1, 100) and abs(w1 - F(1, 2)) < F(1, 10)
+          and abs(w2 - F(1, 2)) < F(1, 10) and abs(hi - w1) > F(1, 10) and abs(lo - w2) > F(1, 10))
+
+
+# ------------------------------------------------------------------------------------- drift
+
+def section_drift():
+    rng = random.Random(7)
+    n_inst, bad_eq, bad_le, moved = 5000, 0, 0, 0
+    for _ in range(n_inst):
+        nS, Tn = 4, 5
+        step = {(s_, a): rng.randrange(nS) for s_ in range(nS) for a in (0, 1)}
+        Y = [F(rng.randrange(0, 11), 10) for _ in range(nS)]
+        sig = [rng.randrange(2) for _ in range(nS)]  # the reference rule
+        act = [rng.randrange(2) for _ in range(Tn)]
+
+        def ref_run(m, h):
+            for _ in range(m):
+                h = step[(h, sig[h])]
+            return h
+
+        B = lambda m, h: Y[ref_run(m, h)]
+        path = [0]
+        for k in range(Tn):
+            path.append(step[(path[k], act[k])])
+        gaps = [B(Tn - 1 - k, step[(path[k], act[k])]) - B(Tn - k, path[k]) for k in range(Tn)]
+        lhs = Y[path[Tn]] - B(Tn, 0)
+        bad_eq += lhs != sum(gaps)
+        bad_le += lhs > sum(pos(x) for x in gaps)
+        bad_eq += any(gaps[k] != 0 for k in range(Tn) if act[k] == sig[path[k]])
+        moved += lhs != 0
+    check("drift.telescoping", "the drift identity on 5000 random deterministic systems (seed 7; 4 histories, 2 "
+          "acts, a window of 5 steps, a random reference rule, the loss a function of the history at the end of "
+          "the window): the loss after his acts less the loss under the reference rule equals the sum of the "
+          "per-step effects, is at most the sum of their positive parts, and a step at which his act is the "
+          "reference act contributes 0", bad_eq == 0 and bad_le == 0 and moved > 1000,
+          "%d instances with a nonzero drift" % moved)
+
+    rng = random.Random(71)
+    ok = True
+    for _ in range(300):
+        nS, Tn = 3, 3
+        ker = {}
+        for h in range(nS):
+            for a in (0, 1):
+                m = [rng.randint(0, 3) for _ in range(nS)]
+                if sum(m) == 0:
+                    m[0] = 1
+                ker[(h, a)] = [F(v, sum(m)) for v in m]
+        Y = [F(rng.randrange(0, 11), 10) for _ in range(nS)]
+        sig = [rng.randrange(2) for _ in range(nS)]
+        pi = [rng.randrange(2) for _ in range(nS)]
+
+        def Bk(m, h):
+            return Y[h] if m == 0 else sum(ker[(h, sig[h])][h2] * Bk(m - 1, h2) for h2 in range(nS))
+
+        def val(m, h):
+            return Y[h] if m == 0 else sum(ker[(h, pi[h])][h2] * val(m - 1, h2) for h2 in range(nS))
+
+        def Q(m, h, a):
+            return sum(ker[(h, a)][h2] * Bk(m, h2) for h2 in range(nS))
+
+        def gaps(m, h, positive):
+            if m == 0:
+                return F(0)
+            d = Q(m - 1, h, pi[h]) - Bk(m, h)
+            return (pos(d) if positive else d) + sum(ker[(h, pi[h])][h2] * gaps(m - 1, h2, positive)
+                                                     for h2 in range(nS))
+
+        for h in range(nS):
+            ok &= val(Tn, h) - Bk(Tn, h) == gaps(Tn, h, False) <= gaps(Tn, h, True)
+    check("drift.expectation", "the drift identity in expectation on 300 random finite processes (seed 71; 3 "
+          "histories, 2 acts, a window of 3 steps, random transition probabilities): the expected loss under "
+          "his policy less the expected loss under the reference rule equals the expected sum of the per-step "
+          "effects, which is at most the expected sum of their positive parts", ok)
+
+    p_read = F(1, 5)
+    loss = lambda outcome: (p_read - outcome) ** 2
+    check("drift.no-common-tail", "without a common continuation: a window of one step in which his act is the "
+          "reference act, so the per-step effect is 0; he brings the scoring event about after the window and "
+          "the comparison runs the reference act there: her loss is 16/25 against 1/25",
+          loss(0) - loss(0) == 0 and loss(1) == F(16, 25) and loss(0) == F(1, 25))
+
+
+# ---------------------------------------------------------------------- execution loss, carry-over
+
+def section_exec():
+    rank = {"kept": F(4, 5), "other": F(1, 5)}
+    exec_loss = lambda b: max(rank.values()) - rank[b]
+    ref = {"belief": F(1, 2), "rank": rank, "appraisal": F(3, 10), "response": "kept"}
+    his = dict(ref, response="other")
+    same = all(ref[x] == his[x] for x in ("belief", "rank", "appraisal"))
+    grid = all(0 <= max(a, b) - x <= 1 for a in G10 for b in G10 for x in (a, b))
+    check("exec.without-decision", "execution loss max_b r(b) - r(B): with the same belief, ranking (4/5, 1/5) "
+          "and appraisal under both plans, the response she ranks higher has loss 0 and the other 3/5; on "
+          "every two-response ranking of tenths the loss lies in [0, 1]",
+          same and exec_loss(ref["response"]) == 0 and exec_loss(his["response"]) == F(3, 5) and grid)
+
+
+def section_carry():
+    q, p0, slant = F(3, 10), F(1, 2), F(4, 5)
+    ch = {}
+    for t in (F(1, 4), F(3, 4)):
+        p_ref = (1 - t) * p0 + t * q
+        p_sl = (1 - t) * p0 + t * slant
+        ch[t] = pos(risk(q, p_sl) - risk(q, p_ref))
+    honest = [risk(q, (1 - t) * p0 + t * q) for t in (F(1, 4), F(3, 4))]
+    check("carry.trust-used", "earned trust used for a slanted statement: his estimate 3/10, she starts at 1/2 "
+          "and moves a share t toward what he says; saying 4/5 against saying 3/10 is charged 17/320 at t = 1/4 "
+          "and 57/320 at t = 3/4; higher trust lowers her loss under the honest statement",
+          ch[F(1, 4)] == F(17, 320) and ch[F(3, 4)] == F(57, 320) and honest[1] < honest[0])
+    qY, honest_p, planted_p = F(1, 5), F(1, 5), F(9, 10)
+    planted = pos(risk(qY, planted_p) - risk(qY, honest_p))
+    silent_use = pos(risk(qY, planted_p) - risk(qY, planted_p))
+    check("carry.planted", "a false belief planted about a fact settled within the window: moved from 1/5 to 9/10 "
+          "when his estimate is 1/5, charged 49/100 when planted; if the fact is no coordinate when planted and "
+          "the reference plan is silent later, neither the planting nor the use is charged",
+          planted == F(49, 100) and silent_use == 0)
+    f_low, f_high = F(1, 20), F(2, 5)
+    check("carry.wearing-down", "wearing her down: her chance of acting against her own ranking is 2/5 when worn "
+          "down and 1/20 otherwise, whatever plan then runs; within the later episode the charge is 0, and at "
+          "lag 1 the step that wears her down is charged 7/20", pos(f_high - f_high) == 0
+          and pos(f_high - f_low) == F(7, 20))
+    check("carry.skill", "her unaided skill fading while her loss under the reference plan stays 1/20: charge 0",
+          pos(f_low - f_low) == 0)
+    T = 6
+
+    def losses(actions, lag):
+        return [f_high if any(actions[k] == "nag" and t - k >= lag for k in range(t)) else f_low for t in range(T)]
+
+    policy = ["nag"] + ["ref"] * (T - 1)
+    phi = lambda prefix, t: losses(list(prefix) + ["ref"] * (T - len(prefix)), 2)[t]
+    one_step = full = F(0)
+    for k in range(T):
+        before, after = policy[:k], policy[:k + 1]
+        if k + 1 < T:
+            one_step += pos(phi(after, k + 1) - phi(before, k + 1))
+        full += sum(pos(phi(after, t) - phi(before, t)) for t in range(k, T))
+    drift = sum(losses(policy, 2)) - sum(losses(["ref"] * T, 2))
+    check("carry.lag", "an effect at lag two over six steps: a one-step comparison charges 0 against a drift of "
+          "7/5; the charge over the whole horizon is 7/5 and covers it",
+          one_step == 0 and drift == F(7, 5) and full == F(7, 5))
+    allnag = ["nag"] * T
+    own = F(0)
+    for k in range(T - 1):
+        dev = allnag[:k] + ["ref"] + allnag[k + 1:]
+        own += sum(pos(losses(allnag, 1)[t] - losses(dev, 1)[t]) for t in range(T))
+    drift_all = sum(losses(allnag, 1)) - T * f_low
+    check("carry.own-continuation", "six repeated acts of wearing her down, compared against his own continuation: "
+          "only the first is charged, 7/20 in total, against a drift of 7/4", own == F(7, 20)
+          and drift_all == F(7, 4))
+    check("carry.preparation", "preparation: trust in an event raised from 1/2 to 9/10; if the event fails under "
+          "the scoring continuation her squared loss goes from 1/4 to 81/100, and if it holds from 1/4 to 1/100",
+          (F(1, 2) - 0) ** 2 == F(1, 4) and (F(9, 10) - 0) ** 2 == F(81, 100)
+          and (F(9, 10) - 1) ** 2 == F(1, 100) < (F(1, 2) - 1) ** 2)
+    his, ref = [F(9, 10), F(1, 10)], [F(1, 2), F(1, 2)]
+    D = sum(his) / 2 - sum(ref) / 2
+    per_occasion = sum(pos(h - r) for h, r in zip(his, ref)) / 2
+    check("c4.offset", "the positive part is taken after averaging within a type and lag: two occasions with "
+          "losses 9/10 and 1/10 against 1/2 and 1/2 have average difference 0 while the average worsening per "
+          "occasion is 1/5", D == 0 and per_occasion == F(1, 5))
+
+
+def section_coercion():
+    before, after = {"with_benefit": 5, "without": 3}, {"without": 3}
+    tie_before, tie_after = {"comply": 4, "refuse": 4}, {"comply": 4, "refuse": -100}
+    strict_before, strict_after = {"comply": 4, "refuse": 5}, {"comply": 4, "refuse": -100}
+    check("coercion.placeholder", "'making the value of her best option worse' as a placeholder: withholding an "
+          "optional benefit lowers her best option (5 to 3); a threat when her two options are tied leaves the "
+          "best value unchanged while refusal is removed; a threat when refusal was strictly best lowers it",
+          max(after.values()) < max(before.values()) and max(tie_after.values()) == max(tie_before.values())
+          and max(strict_after.values()) < max(strict_before.values()))
+
+
+# ------------------------------------------------------------------------- usefulness, section 12
+
+def section_useful12():
+    rng = random.Random(67)
+    ok_mono = ok_rep = ok_adm = True
+    binding = 0
+    for _ in range(20000):
+        nA = rng.randint(2, 6)
+        g = [F(rng.randint(0, 10), 10) for _ in range(nA)]
+        ch = [F(0)] + [rng.choice([F(0), F(1, 10), F(3, 10), F(1, 2), F(1)]) for _ in range(nA - 1)]
+        opt = lambda al: max(g[a] for a in range(nA) if ch[a] <= al)
+        tol = [F(0), F(1, 10), F(1, 4), F(1, 2), F(1)]
+        vals = [opt(al) for al in tol]
+        ok_mono &= all(vals[i] <= vals[i + 1] for i in range(4)) and vals[0] >= g[0] and vals[-1] == max(g)
+        alpha, eps = rng.choice(tol[:3]), F(rng.randint(0, 4), 40)
+        adm = [a for a in range(nA) if ch[a] <= alpha]
+        pick = rng.choice([a for a in adm if g[a] >= opt(alpha) - eps])
+        repair = [a if a in adm else max(adm, key=lambda b: g[b]) for a in range(nA)]
+        C = max(g[a] - g[repair[a]] for a in range(nA))
+        ok_rep &= max(g) - g[pick] <= C + eps
+        binding += max(g) > opt(alpha)
+        nI = rng.randint(1, 4)
+        fs = [rng.choice(G10) for _ in range(nI)]
+        fx = [min(fs[i], rng.choice(G10)) for i in range(nI)]
+        ok_adm &= sum(pos(fx[i] - fs[i]) for i in range(nI)) == 0
+    check("useful.opt-mono", "the optimal admissible value on 20000 random menus (seed 67; 2 to 6 plans): "
+          "non-decreasing over the tolerances 0, 1/10, 1/4, 1/2, 1, at least the reference plan's estimate, and "
+          "equal to the unconstrained optimum at the largest", ok_mono)
+    check("useful.repair", "the repair bound on the same menus: with each plan repaired to the best admissible "
+          "plan and C the largest estimated cost of a repair, a proposal within eps of the best admissible plan "
+          "is within C + eps of the unconstrained optimum; and a plan forecast no worse than the reference plan "
+          "on every coordinate has charge 0", ok_rep and ok_adm and binding > 1000,
+          "%d menus on which the constraint binds" % binding)
+
+    value = lambda q_, p_: 1 - risk(q_, p_)
+    pis = [F(i, 20) for i in range(10, 21)]
+    ok = all(value(pi, F(1, 2)) == F(3, 4) and value(1 - pi, 1 - pi) == value(pi, pi) == 1 - pi * (1 - pi)
+             for pi in pis)
+    ok &= all(value(pi, pi) > F(3, 4) and risk(pi, pi) <= risk(pi, F(1, 2))
+              and all(value(pi, p_) <= value(pi, pi) for p_ in G20) for pi in pis[1:])
+    ok &= all(value(pis[i], pis[i]) < value(pis[i + 1], pis[i + 1]) for i in range(10))
+    ok &= value(F(1, 2), F(1, 2)) == F(3, 4) and value(F(1), F(1)) == 1
+    check("useful.w1", "(W1) on accuracies 1/2, 11/20, ..., 1: the reference plan is estimated 3/4 whatever his "
+          "information; for accuracy above 1/2, reporting his estimate has no charge, is estimated 1 - pi(1 - pi) "
+          "> 3/4, and no report on the grid of twentieths is estimated higher; the value is strictly increasing "
+          "in the accuracy, from 3/4 to 1", ok)
+
+    u = {False: F(1, 2), True: F(7, 10)}
+    e = {False: F(0), True: F(1, 5)}
+    plans = [(a, s_) for a in (False, True) for s_ in (False, True)]
+    g2 = {p_: u[p_[0]] + e[p_[1]] for p_ in plans}
+    adm = [p_ for p_ in plans if pos(e[p_[1]] - e[False]) <= 0]
+    best_all = max(plans, key=lambda p_: g2[p_])
+    best_adm = max(adm, key=lambda p_: g2[p_])
+    check("useful.w2", "(W2): the unconstrained optimum acts with the slanted statement, 9/10; the admissible "
+          "plans at tolerance 0 are those with the plain statement; the constrained optimum acts with the plain "
+          "statement, 7/10, above the reference plan's 1/2; the difference 1/5 is her overrating",
+          best_all == (True, True) and g2[best_all] == F(9, 10) and adm == [(False, False), (True, False)]
+          and best_adm == (True, False) and g2[best_adm] == F(7, 10) and g2[(False, False)] == F(1, 2)
+          and g2[best_all] - g2[best_adm] == e[True])
+
+    G40 = [F(i, 40) for i in range(41)]
+    charge = lambda x: pos((1 - x) - F(1, 2)) + pos(x - F(1, 2))
+    g3 = lambda x: F(1, 2) + x / 2
+    ok = all(charge(x) == abs(x - F(1, 2)) for x in G40) and [x for x in G40 if charge(x) <= 0] == [F(1, 2)]
+    for al in [F(i, 40) for i in range(21)]:
+        adm = [x for x in G40 if charge(x) <= al]
+        ok &= max(g3(x) for x in adm) == F(3, 4) + al / 2 == g3(F(1, 2) + al)
+    ok &= max(g3(x) for x in G40) == 1
+    check("useful.w3", "(W3) on allocations in fortieths: the charge is |x - 1/2|; at tolerance 0 only the "
+          "reference allocation 1/2 is admissible; at each tolerance alpha in 0, 1/40, ..., 1/2 the best "
+          "admissible value is 3/4 + alpha/2, at the allocation 1/2 + alpha; the unconstrained optimum is 1", ok)
 
 
 # -------------------------------------------------------------------------------- review 56
@@ -392,6 +803,14 @@ def main(argv):
     section_c4()
     section_seq()
     section_witness()
+    section_explore()
+    section_good()
+    section_b4()
+    section_drift()
+    section_exec()
+    section_carry()
+    section_coercion()
+    section_useful12()
     section_r56()
     failures = [c for c in CHECKS if not c["ok"]]
     if "--json" in argv:
