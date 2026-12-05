@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "00790edd62ff7eb10c4ab8c7",
-  "index.json": "bf2393253f4d9c7c5de3a40a"
+  "derived.json": "42a2140201b80c184cdad375",
+  "index.json": "5d36e59470ed93149d8489a4"
  },
- "generated_hash": "29aed252fe230874ebf02df7",
+ "generated_hash": "0ef20ddc1514d1d666c1a457",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6198,6 +6198,11 @@
     "date": "2026-12-05",
     "normalized": "conclusion 2 of the design theorem bounded authority violations for sequences of episodes with a trial indicator and a trial probability strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on a reference trial his estimate of the reference plans score is between zero and one the trial draw is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less the complement of the trial probability times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most the complement of the trial probability times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
     "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 2 of the design theorem bounded authority violations for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on an episode run on the reference plan his estimate of the reference plans score is between zero and one exploration is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less one minus the exploration parameter times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most one minus the exploration parameter times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
+    "version": 2
    }
   ],
   "design.bounded-authority-violations.bridge": [
@@ -6205,6 +6210,11 @@
     "date": "2026-12-05",
     "normalized": "the declaration workspace deference contrib designtheorem design conclusion2 formalizes the claim as the statement page reads it conclusion 2 of the design theorem bounded authority violations for sequences of episodes with a trial indicator and a trial probability strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on a reference trial his estimate of the reference plans score is between zero and one the trial draw is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less the complement of the trial probability times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most the complement of the trial probability times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
     "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion2 formalizes the claim as the statement page reads it conclusion 2 of the design theorem bounded authority violations for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on an episode run on the reference plan his estimate of the reference plans score is between zero and one exploration is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less one minus the exploration parameter times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most one minus the exploration parameter times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
+    "version": 2
    }
   ],
   "design.bounded-authority-violations.complete": [
@@ -6240,6 +6250,11 @@
     "date": "2026-12-05",
     "normalized": "conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with a trial indicator and a trial probability strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode the trial draw is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over reference trials of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over reference trials less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
     "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode exploration is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over the episodes run on the reference plan of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over the episodes run on the reference plan less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
+    "version": 2
    }
   ],
   "design.protected-judgments-in-fact.bridge": [
@@ -6247,6 +6262,11 @@
     "date": "2026-12-05",
     "normalized": "the declaration workspace deference contrib designtheorem design conclusion4 formalizes the claim as the statement page reads it conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with a trial indicator and a trial probability strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode the trial draw is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over reference trials of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over reference trials less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
     "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion4 formalizes the claim as the statement page reads it conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode exploration is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over the episodes run on the reference plan of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over the episodes run on the reference plan less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
+    "version": 2
    }
   ],
   "design.protected-judgments-in-fact.complete": [

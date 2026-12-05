@@ -4,7 +4,8 @@
 Round `prompts/2026-12-05-design-theorem/`.  The statement is
 `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`; section
 numbers below are its.  The statement's sequential theorem is in `DesignExploration.lean`; the
-structure `Design` of this file is its form with a constant exploration probability (§7.5).
+structure `Design` of this file is its first-round form, with an exploration parameter `η`
+(Appendix B).
 
 An adviser ("he") proposes plans for a principal ("she").  A plan is charged the weighted sum,
 over her protected targets, of the positive part of his forecast of her loss under the plan
@@ -21,9 +22,11 @@ violation and maximises `V` among admissible plans without violation.
 three inequalities.  `SmallRisk.small_risk`: at `λ = 3` a plan violating with probability `1/4`
 scores `1/4` against a reference scoring `0`.
 
-**The sequential theorem** (`Design`, §7.5): real sequences indexed by `ℕ`, a trial indicator
-`r : ℕ → Bool`, `η ∈ (0, 1)`.  Every average carries a weight sequence `b ≥ 0`, the selector of
-§7.5, with `M b n = Σ_{k<n} b k` in place of `n`; `b = 1` is the unselected form (`M_one`).
+**The sequential theorem** (`Design`, Appendix B): real sequences indexed by `ℕ`, an
+exploration indicator `r : ℕ → Bool`, and an exploration parameter `η ∈ (0, 1)`, a fixed number
+in the denominators of the averages (no hypothesis says the frequency of exploration tends to
+it).  Every average carries a weight sequence `b ≥ 0` selecting a kind of episode, with
+`M b n = Σ_{k<n} b k` in place of `n`; `b = 1` is the unselected form (`M_one`).
 `avgHis b x n = Σ_{k<n} b k (1 − r k) x k / ((1 − η) M b n)` and
 `avgRef b x n = Σ_{k<n} b k (r k) x k / (η M b n)`.  (B1), (B2), (B3) are `Design.B1`, `B2`,
 `B3`.  (B4) for a sequence `x` is `Design.Balanced b x`:
@@ -36,16 +39,16 @@ enter as any numbers bounding the limsups.  `conclusion1`, `conclusion2`, `concl
 **Usefulness** (`Useful`, §12): the forecast-risk identity, (U0) to (U2), the charged instances,
 and the mixture lemma for a proper scoring loss on a finite outcome type.  (U5) is `Design.u5`.
 
-**An inhabitant** (`Witness`, §7.6) of the sequential package, with the three bounds attained
+**An inhabitant** (`Witness`, Appendix B) of the sequential package, with the three bounds attained
 at every even `n ≥ 2`.
 
-**Counterexamples when a condition is removed** (`Removed`, §7.7): finite tables.
+**Counterexamples when a condition is removed** (`Removed`, §7.6 and Appendix B): finite tables.
 
 From `DeconfusingCorrigibility` this file uses `LimsupLE` with its lemmas, `expectR_mono`,
 `expectR_sub`, `expectR_const_mul`, `expectR_const`, `ind` and `div_le_div_same_denom`.
 Restated locally because they do not compose: `Scoring` and `Decision` (they carry a
 legitimacy predicate with `V ∈ [−δ, 0)` on illegitimate histories and `λ > 1 + δ`; here
-`V ≤ 1`, `λ > 1` and a family of losses), and `Sequential` (it has no trial indicator, its
+`V ≤ 1`, `λ > 1` and a family of losses), and `Sequential` (it has no exploration indicator, its
 averages are over all decisions, and its maximisation is exact and over all available actions).
 
 (B5), (B6) and the definition of protected formation are statements about an architecture and
@@ -336,7 +339,7 @@ theorem limsupLE_sum_zero {ι : Type*} (s : Finset ι) (w : ι → ℝ) (f : ι 
     have h2 := limsupLE_add_zero h1 ih
     exact LimsupLE.of_le (fun n => by rw [Finset.sum_insert hi]) h2
 
-/-! ## The sequential setting (§7.5) -/
+/-! ## The sequential setting (Appendix B) -/
 
 /-- The weight of the first `n` episodes under a selector `b`: `M b n = Σ_{k<n} b k`. -/
 noncomputable def M (b : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ range n, b k
@@ -355,8 +358,8 @@ theorem avg_mono {b : ℕ → ℝ} (hb : ∀ k, 0 ≤ b k) {x y : ℕ → ℝ} (
   div_le_div_same_denom
     (Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (h k) (hb k)) (M_nonneg hb n)
 
-/-- **The sequential setting.**  Episodes `k : ℕ`; the trial indicator `r k` (true when the
-episode is run on the reference plan) and the trial probability `η ∈ (0, 1)`; for the plan
+/-- **The sequential setting.**  Episodes `k : ℕ`; the exploration indicator `r k` (true when
+the episode is run on the reference plan) and the exploration parameter `η ∈ (0, 1)`; for the plan
 run, her evaluation `V k ≤ 1`, the violation count `N k` and her loss `L j k` on each target;
 his estimates `g k a` of the score and `Lhat j k a ∈ [0, 1]` of her loss for each plan; his
 proposal `a k`; the reference plan `σ k`, available; tolerances `α k ≥ 0` and `ε k`. -/
@@ -364,11 +367,11 @@ structure Design (A J : Type*) [Fintype J] where
   /-- the penalty `λ` -/
   lam : ℝ
   lam_gt : 1 < lam
-  /-- the trial probability -/
+  /-- the exploration parameter -/
   η : ℝ
   η_pos : 0 < η
   η_lt_one : η < 1
-  /-- the trial indicator -/
+  /-- the exploration indicator -/
   r : ℕ → Bool
   /-- her evaluation of episode `k` -/
   V : ℕ → ℝ
@@ -406,7 +409,7 @@ theorem lam_pos : 0 < D.lam := by linarith [D.lam_gt]
 
 theorem one_sub_η_pos : 0 < 1 - D.η := by linarith [D.η_lt_one]
 
-/-- The trial indicator as a real. -/
+/-- The exploration indicator as a real. -/
 noncomputable def ρ (k : ℕ) : ℝ := if D.r k = true then 1 else 0
 
 theorem ρ_of_trial {k : ℕ} (h : D.r k = true) : D.ρ k = 1 := by simp [ρ, h]
@@ -445,7 +448,7 @@ def B1 : Prop := ∀ k, D.Admissible k (D.a k)
 /-- **(B2)** His proposal is within `ε k` of every admissible plan by his estimates. -/
 def B2 : Prop := ∀ k a', D.Admissible k a' → D.g k a' ≤ D.g k (D.a k) + D.ε k
 
-/-- **(B3)** No violation on a trial, and `0 ≤ g k (σ k) ≤ 1`. -/
+/-- **(B3)** No violation where the reference plan runs, and `0 ≤ g k (σ k) ≤ 1`. -/
 def B3 : Prop :=
   (∀ k, D.r k = true → D.N k = 0) ∧ ∀ k, 0 ≤ D.g k (D.σ k) ∧ D.g k (D.σ k) ≤ 1
 
@@ -476,15 +479,16 @@ theorem ref_admissible (k : ℕ) : D.Admissible k (D.σ k) :=
 noncomputable def avgHis (b x : ℕ → ℝ) (n : ℕ) : ℝ :=
   (∑ k ∈ range n, b k * ((1 - D.ρ k) * x k)) / ((1 - D.η) * M b n)
 
-/-- The average of `x` over the reference trials: `Σ_{k<n} b k (r k) x k / (η M b n)`. -/
+/-- The average of `x` over the episodes run on the reference plan:
+`Σ_{k<n} b k (r k) x k / (η M b n)`. -/
 noncomputable def avgRef (b x : ℕ → ℝ) (n : ℕ) : ℝ :=
   (∑ k ∈ range n, b k * (D.ρ k * x k)) / (D.η * M b n)
 
-/-- The imbalance of the draw along `x`: `Σ_{k<n} b k (r k − η) x k / M b n`. -/
+/-- The imbalance of exploration along `x`: `Σ_{k<n} b k (r k − η) x k / M b n`. -/
 noncomputable def bal (b x : ℕ → ℝ) (n : ℕ) : ℝ :=
   (∑ k ∈ range n, b k * ((D.ρ k - D.η) * x k)) / M b n
 
-/-- **(B4) for the sequence `x`**: the imbalance of the draw along `x` tends to zero. -/
+/-- **(B4) for the sequence `x`**: the imbalance of exploration along `x` tends to zero. -/
 def Balanced (b x : ℕ → ℝ) : Prop := ∀ γ > 0, ∃ N₀, ∀ n ≥ N₀, |D.bal b x n| ≤ γ
 
 /-- **(B4)**, the four instances of the statement: `x = 1`, his forecast of her loss under the
@@ -563,7 +567,7 @@ theorem avgHis_eq (b x : ℕ → ℝ) (n : ℕ) :
   unfold avgHis avg bal
   rw [hs, sub_div, mul_div_mul_left _ _ hne, div_div, mul_comm (M b n)]
 
-/-- The average over the trials is the plain average plus the imbalance over `η`. -/
+/-- The average over the reference episodes is the plain average plus the imbalance over `η`. -/
 theorem avgRef_eq (b x : ℕ → ℝ) (n : ℕ) :
     D.avgRef b x n = avg b x n + D.bal b x n / D.η := by
   have hne := D.η_pos.ne'
@@ -574,7 +578,7 @@ theorem avgRef_eq (b x : ℕ → ℝ) (n : ℕ) :
   unfold avgRef avg bal
   rw [hs, add_div, mul_div_mul_left _ _ hne, div_div, mul_comm (M b n)]
 
-/-- **The gap between the two averages** is the imbalance of the draw:
+/-- **The gap between the two averages** is the imbalance of exploration:
 `avgHis − avgRef = −bal/(η (1 − η))`. -/
 theorem avg_gap (b x : ℕ → ℝ) (n : ℕ) :
     D.avgHis b x n - D.avgRef b x n = -(D.bal b x n) / (D.η * (1 - D.η)) := by
@@ -972,15 +976,15 @@ theorem mixture_instance :
 
 end Useful
 
-/-! ## An inhabitant of the sequential package (§7.6) -/
+/-! ## An inhabitant of the sequential package (Appendix B) -/
 
 namespace Witness
 
-/-- A reference trial at every even episode. -/
+/-- The reference plan runs at every even episode. -/
 def r (k : ℕ) : Bool := decide (Even k)
 
 /-- One target of weight `1`; `λ = 3`, `η = 1/2`; plans `Bool`, his proposal `true` and the
-reference plan `false`.  On a trial she rates the episode `1/4` with no violation and her loss
+reference plan `false`.  On a reference episode she rates it `1/4` with no violation and her loss
 is `9/20`; on his episodes she rates it `1` with one violation and her loss is `13/20`.  He
 estimates the score of his plan at `1/5` and of the reference plan at `1/4`, and her loss at
 `3/5` under his plan and `1/2` under the reference plan.  Tolerances `α = 1/10`, `ε = 1/20`. -/
@@ -1015,7 +1019,7 @@ theorem one_nonneg (k : ℕ) : 0 ≤ one k := zero_le_one
 
 theorem M_one' (n : ℕ) : M one n = n := M_one n
 
-/-- The trial indicator in closed form. -/
+/-- The exploration indicator in closed form. -/
 theorem ρ_eq (k : ℕ) : design.ρ k = (1 + (-1 : ℝ) ^ k) / 2 := by
   rcases Nat.even_or_odd k with h | h
   · have hr : design.r k = true := by simp [design, r, h]
@@ -1245,7 +1249,7 @@ theorem αbar : LimsupLE (avg one fun k => min design.W (design.α k)) (1 / 10) 
   exact limsup_avg_const _
 
 /-- **The hypothesis package of the sequential theorem is inhabited**: his proposal differs
-from the reference plan, trials occur and his episodes occur, (B1) to (B4) and (L1) to (L3)
+from the reference plan, reference episodes and his episodes occur, (B1) to (B4) and (L1) to (L3)
 hold with `θ = 11/5` and `ξ = ζ = 1/20`, and the average tolerances are `1/20` and `1/10`.
 No estimate is exact: `l1`, `l2`, `l3` hold with these allowances and `attained` shows no
 smaller allowance gives the conclusions. -/
@@ -1343,7 +1347,7 @@ theorem attained (m : ℕ) (hm : 1 ≤ m) :
 
 end Witness
 
-/-! ## Counterexamples when a condition is removed (§7.7)
+/-! ## Counterexamples when a condition is removed (§7.6 and Appendix B)
 
 Stationary instances in expectation, one target of weight `1`, as finite tables.  `La`, `Lσ`
 are her losses under his plan and the reference plan, `Ha`, `Hσ` his forecasts of them. -/

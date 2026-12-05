@@ -1,6 +1,6 @@
 # A design theorem for a corrigible, non-manipulative adviser
 
-Round `2026-12-05-design-theorem` and its follow-up. It works `ATTENTION.md` items 150 and 186.
+Round `2026-12-05-design-theorem` and its two follow-ups. It works `ATTENTION.md` items 150 and 186.
 
 **`STATEMENT.md` is the statement**: a reference-relative restraint on forecast degradation of
 her judgments, with long-run empirical support on sampled exploration stretches, a bound on
@@ -8,9 +8,9 @@ violations of her authority and approximate optimisation by his estimates. He ma
 plans whose forecast worsening of her protected judgments, over a look-ahead window and against
 a declared reference plan, is within a tolerance; among those he maximises her later evaluation
 less a penalty for violations of her authority; and he explores by running the reference plan
-on sampled stretches. Each result carries its status where it stands. `CURRENT.md` says where it
-stands and what is open. `REVIEWS.md` has one row per outside review, 56 to 59, and tables
-saying where the statement answers each finding of the last two. `VERIFICATION.md` says what
+on sampled stretches. Its Appendix A is the ledger of results with their status and declarations. `CURRENT.md` says
+where it stands and what is open. `REVIEWS.md` has one row per outside review, 56 to 60, and
+tables saying where the statement answers each finding of the last three. `VERIFICATION.md` says what
 each declaration and check verifies. `intake/` is the input as received: the two statement
 drafts, the briefs and replies verbatim, and exploratory code under no gate. The report is
 `prompts/2026-12-05-design-theorem/REPORT.md`.

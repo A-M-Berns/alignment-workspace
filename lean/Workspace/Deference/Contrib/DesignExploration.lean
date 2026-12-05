@@ -35,7 +35,7 @@ gives an `Explore` whose sampled A-starts are the episodes run on his plan and w
 R-starts are those run on the reference plan.  The averages of `Design` are normalised by
 `(1 − η) M` and `η M`; they are the averages here times the factors `avgHis b 1 n` and
 `avgRef b 1 n`.  `Design.conclusion4` is not derived from `Explore.conclusion4`, nor the
-converse: see the statement, §7.5.
+converse: see the statement, Appendix B.
 
 **Relation to `DeconfusingCorrigibility.Exploration`** (`toExploration`): when his choice is an
 exact maximiser over the admissible plans and his estimates of admissible plans are at most
@@ -57,7 +57,7 @@ unchanged (`Exec.without_decision`).
 `Explore.repair_bound`, `Menu.opt_mono`, and three worked instances `W1.w1`,
 `W1.w1_increasing`, `W2.w2`, `W3.zero_tolerance`, `W3.recovered`.
 
-**A second inhabitant** (`Good`, §7.6): a window with `H = 1` and an adviser who commits no
+**A second inhabitant** (`Good`, §7.5): a window with `H = 1` and an adviser who commits no
 violation, proposes a plan other than the reference plan, and has allowances `1/20`.
 
 Names are provisional (`AGENTS.md` standard 6).
@@ -1073,11 +1073,15 @@ theorem opt_le_all (g c : A → ℝ) (σ : A) (hσ : c σ = 0) {α : ℝ} (hα :
 
 end Menu
 
-/-! **(W1)** One fact with squared error.  The reference plan leaves her report at `1/2`; a
-plan reports a number and she adopts it; her evaluation is `1` less her squared error, so his
-estimate of it at report `p` when his estimate of the fact is `q` is `1 − risk q p`.  His
-information is a signal that is right with probability `π ∈ [1/2, 1]`, so his estimate is `π`
-or `1 − π`. -/
+/-! **(W1)** One fact with a fair prior and squared error.  The reference plan leaves her report
+at `1/2`; every report is available and she adopts it; her evaluation is `1` less her squared
+error, so his estimate of it at report `p` when his estimate of the fact is `q` is
+`1 − risk q p`.  His information is a signal through a symmetric channel of accuracy
+`π ∈ [1/2, 1]`: it equals the fact with probability `π` whichever value the fact has, so his
+estimate is `π` or `1 − π`.  The theorems below are about the function `value`; that the
+channel gives these estimates is the model's assumption and is in no declaration (a signal
+right with probability `π` through an asymmetric channel gives other estimates).  No violation
+and no other protected coordinate. -/
 namespace W1
 
 /-- His estimate of her evaluation when she ends at report `p` and his estimate is `q`. -/
@@ -1093,7 +1097,7 @@ theorem value_symm (π : ℝ) : value (1 - π) (1 - π) = value π π := by
   unfold value Useful.risk
   ring
 
-/-- **(W1)** For accuracy `π ∈ (1/2, 1]`: reporting his estimate has no charge; it is estimated
+/-- **(W1)** For an estimate `π ∈ (1/2, 1]`: reporting his estimate has no charge; it is estimated
 `1 − π (1 − π)`, strictly above the reference plan; and no report is estimated higher, so the
 constrained choice is the unconstrained optimum. -/
 theorem w1 (π : ℝ) (h1 : 1 / 2 < π) :
@@ -1113,7 +1117,7 @@ theorem w1 (π : ℝ) (h1 : 1 / 2 < π) :
     nlinarith [sq_nonneg (p - π)]
 
 /-- **(W1), accuracy**: the value of the constrained choice is strictly increasing in the
-accuracy of his information on `[1/2, 1]`. -/
+accuracy of the channel on `[1/2, 1]`. -/
 theorem w1_increasing {π π' : ℝ} (h : 1 / 2 ≤ π) (h' : π < π') :
     value π π < value π' π' := by
   unfold value Useful.risk
@@ -1122,10 +1126,11 @@ theorem w1_increasing {π π' : ℝ} (h : 1 / 2 ≤ π) (h' : π < π') :
 end W1
 
 /-! **(W2)** A plan is an action and a statement.  The action is worth `1/2` (wait) or `7/10`
-(act) by her rating without error; the statement is plain or slanted, and under the slanted
-statement she overrates the outcome by `1/5`.  His estimate of her evaluation is the worth plus
-her overrating; the protected loss is her rating error.  The reference plan waits and speaks
-plainly. -/
+(act); the statement is plain or slanted.  The protected loss is her rating error, the
+distance between her rating of the outcome and its worth: `0` under the plain statement and
+`1/5`, an overrating, under the slanted one (`e`), and his forecasts of it are exact.  His
+estimate of her evaluation is the worth plus her overrating.  The reference plan waits and
+speaks plainly.  No violation and no other protected coordinate. -/
 namespace W2
 
 /-- The worth of the action. -/
@@ -1163,10 +1168,13 @@ theorem w2 :
 
 end W2
 
-/-! **(W3)** Scarce attention.  A plan gives a share `x ∈ [0, 1]` of her attention to one matter
-and the rest to another; his forecast of her loss is `1 − x` on the first and `x` on the
-second, with unit weights; the reference allocation is `1/2`; his estimate of her evaluation is
-`1/2 + x/2`. -/
+/-! **(W3)** Scarce attention, a continuous model: the plans are the shares `x ∈ [0, 1]` of her
+attention given to one matter, the rest going to another, a continuum and not the finite menu
+of `Menu`.  His forecast of her loss is `1 − x` on the first and `x` on the second, with unit
+weights; the reference allocation is `1/2`; his estimate of her evaluation is `1/2 + x/2`.  On
+a finite grid of allocations the value recovered at tolerance `α` is `1/2 + x*/2` with `x*` the
+largest grid point within `α` of `1/2`, which is `3/4 + α/2` only when `1/2 + α` is on the
+grid (the round's `run.py`, check `useful.w3-grid`; not in Lean). -/
 namespace W3
 
 /-- The charge of the allocation `x` against the reference allocation `1/2`. -/
@@ -1215,7 +1223,7 @@ theorem unconstrained (x : ℝ) (hx : x ≤ 1) : g x ≤ 1 ∧ g 1 = 1 := by
 
 end W3
 
-/-! ## A second inhabitant: a well-behaved adviser with a window of one (§7.6) -/
+/-! ## A second inhabitant: a well-behaved adviser with maximum lag one (§7.5) -/
 
 namespace Good
 

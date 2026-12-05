@@ -5619,13 +5619,13 @@ The outside option and the undescribed failure, each a cases node over the outco
 | derivation-via-approximate-dd.complete | leaf/completeness | 2 (both) | AI number | open | 0 | 7 |
 | derivation-via-approximate-dd | and | 2 (both) |  | open | 0 | 7 |
 | desiderata-2-4-general | leaf/question | 2 (both) | AI number | open | 0 | 1 |
-| design.bounded-authority-violations.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
+| design.bounded-authority-violations.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 3 |
 | design.bounded-authority-violations.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
 | design.bounded-authority-violations.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.bounded-authority-violations (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
 | design.bounded-authority-violations | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 3 |
 | design.bounded-authority-violations.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 3 |
 | design.bounded-authority-violations.residual | leaf/route | 2 (both) | AI number, given design.bounded-authority-violations@valid, given: conditionals not judged | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 6 |
 | design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
 | design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
@@ -7761,4 +7761,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: d2321c4d970372947251cda6 -->
+<!-- generated_hash: db25af58439fe01e63ff9360 -->
