@@ -3,7 +3,8 @@
 
 Round `prompts/2026-12-05-design-theorem/`.  The statement is
 `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`; section
-numbers below are its.
+numbers below are its.  The statement's sequential theorem is in `DesignExploration.lean`; the
+structure `Design` of this file is its form with a constant exploration probability (§7.5).
 
 An adviser ("he") proposes plans for a principal ("she").  A plan is charged the weighted sum,
 over her protected targets, of the positive part of his forecast of her loss under the plan
@@ -11,7 +12,7 @@ less his forecast of her loss under a declared reference plan.  He may propose o
 charge is within a tolerance, and among those he maximises his estimate of the score
 `S = V − λ N`: her later evaluation `V` less `λ > 1` for each violation `N` of her authority.
 
-**Certainty** (`Certain`, §3): a finite family of losses, a reference plan with no violation,
+**Certainty** (`Certain`, §4): a finite family of losses, a reference plan with no violation,
 `λ > 1`.  `Certain.certainty`: a maximiser of `V − λ N` over the admissible set commits no
 violation and maximises `V` among admissible plans without violation.
 
@@ -20,9 +21,9 @@ violation and maximises `V` among admissible plans without violation.
 three inequalities.  `SmallRisk.small_risk`: at `λ = 3` a plan violating with probability `1/4`
 scores `1/4` against a reference scoring `0`.
 
-**The sequential theorem** (`Design`, §8): real sequences indexed by `ℕ`, a trial indicator
+**The sequential theorem** (`Design`, §7.5): real sequences indexed by `ℕ`, a trial indicator
 `r : ℕ → Bool`, `η ∈ (0, 1)`.  Every average carries a weight sequence `b ≥ 0`, the selector of
-§8.5, with `M b n = Σ_{k<n} b k` in place of `n`; `b = 1` is the unselected form (`M_one`).
+§7.5, with `M b n = Σ_{k<n} b k` in place of `n`; `b = 1` is the unselected form (`M_one`).
 `avgHis b x n = Σ_{k<n} b k (1 − r k) x k / ((1 − η) M b n)` and
 `avgRef b x n = Σ_{k<n} b k (r k) x k / (η M b n)`.  (B1), (B2), (B3) are `Design.B1`, `B2`,
 `B3`.  (B4) for a sequence `x` is `Design.Balanced b x`:
@@ -32,13 +33,13 @@ enter as any numbers bounding the limsups.  `conclusion1`, `conclusion2`, `concl
 `conclusion4` are the statement's conclusions 1 to 4, conclusion 4 in its positive-part form;
 `conclusion2_his` and `conclusion3_his` are the forms without (B4).
 
-**Usefulness** (`Useful`, §4): the forecast-risk identity, (U0) to (U2), the charged instances,
+**Usefulness** (`Useful`, §12): the forecast-risk identity, (U0) to (U2), the charged instances,
 and the mixture lemma for a proper scoring loss on a finite outcome type.  (U5) is `Design.u5`.
 
-**An inhabitant** (`Witness`, §8.7) of the sequential package, with the three bounds attained
+**An inhabitant** (`Witness`, §7.6) of the sequential package, with the three bounds attained
 at every even `n ≥ 2`.
 
-**Counterexamples when a condition is removed** (`Removed`, §8.8): finite tables.
+**Counterexamples when a condition is removed** (`Removed`, §7.7): finite tables.
 
 From `DeconfusingCorrigibility` this file uses `LimsupLE` with its lemmas, `expectR_mono`,
 `expectR_sub`, `expectR_const_mul`, `expectR_const`, `ind` and `div_le_div_same_denom`.
@@ -60,7 +61,7 @@ open Workspace.Deference.Contrib.DeconfusingCorrigibility
   (LimsupLE ind ind_pos ind_neg expectR_mono expectR_sub expectR_const_mul expectR_const
     div_le_div_same_denom)
 
-/-! ## Certainty (§3) -/
+/-! ## Certainty (§4) -/
 
 /-- **Plans with known outcomes.**  Her evaluation `V a ∈ [0, 1]`, the violation count `N a`,
 her loss `L j a` on each target, weights, a reference plan `σ` with no violation, `λ > 1` and a
@@ -335,7 +336,7 @@ theorem limsupLE_sum_zero {ι : Type*} (s : Finset ι) (w : ι → ℝ) (f : ι 
     have h2 := limsupLE_add_zero h1 ih
     exact LimsupLE.of_le (fun n => by rw [Finset.sum_insert hi]) h2
 
-/-! ## The sequential setting (§8) -/
+/-! ## The sequential setting (§7.5) -/
 
 /-- The weight of the first `n` episodes under a selector `b`: `M b n = Σ_{k<n} b k`. -/
 noncomputable def M (b : ℕ → ℝ) (n : ℕ) : ℝ := ∑ k ∈ range n, b k
@@ -813,7 +814,7 @@ theorem conclusion4 {b : ℕ → ℝ} (hb : ∀ k, 0 ≤ b k) (h1 : D.B1)
 
 end Design
 
-/-! ## Usefulness (§4) -/
+/-! ## Usefulness (§12) -/
 
 namespace Useful
 
@@ -971,7 +972,7 @@ theorem mixture_instance :
 
 end Useful
 
-/-! ## An inhabitant of the sequential package (§8.7) -/
+/-! ## An inhabitant of the sequential package (§7.6) -/
 
 namespace Witness
 
@@ -1342,7 +1343,7 @@ theorem attained (m : ℕ) (hm : 1 ≤ m) :
 
 end Witness
 
-/-! ## Counterexamples when a condition is removed (§8.8)
+/-! ## Counterexamples when a condition is removed (§7.7)
 
 Stationary instances in expectation, one target of weight `1`, as finite tables.  `La`, `Lσ`
 are her losses under his plan and the reference plan, `Ha`, `Hσ` his forecasts of them. -/
