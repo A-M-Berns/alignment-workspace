@@ -5,25 +5,28 @@ certainty.*  section 4: the example and the proposition on random instances.
 u.*          section 12: the forecast-risk identity, (U0) to (U5), the charged instances, the
              mixture lemma for the quadratic score on three outcomes.
 one.*        section 5: the three inequalities on random instances; the small-risk instance.
-removed.*    sections 6 and 7.7: the four instances in which a condition is removed.
+removed.*    sections 6 and 7.6, Appendix B: the instances in which a condition is removed, as
+             tables and as sequences; the sequence on which conclusion 4 fails without (B4).
 c4.*         section 7.3: the stationary form of conclusion 4, signed and with positive parts;
              the offset within one type and lag.
-seq.*        section 7.5: the finite-n inequalities behind conclusions 2 and 4 in the form with
-             a constant exploration probability, and the identity for the gap between its two
+seq.*        Appendix B: the finite-n inequalities behind conclusions 2 and 4 in the first-round
+             form, with its exploration parameter, and the identity for the gap between its two
              averages, on random finite sequences.
-witness.*    section 7.6: the inhabitant of that form, with the three bounds attained at even n.
-explore.*    sections 7.3 to 7.5: the finite-n inequalities behind conclusions 2 and 4 on
+witness.*    Appendix B: the inhabitant of that form, with the three bounds attained at even n.
+explore.*    section 7.3 and Appendix B: the finite-n inequalities behind conclusions 2 and 4 on
              sampled stretches with a window, normalised by counts, on random schedules; the
-             factor relating the two normalisations.
-good.*       section 7.6: the well-behaved adviser with a window of one.
+             factor relating the two normalisations, and the comparison for bounded sequences.
+good.*       section 7.5: the well-behaved adviser with maximum lag one.
 b4.*         section 7.1: the block example in which vanishing exploration breaks (B4).
 drift.*      section 9: the telescoping identity, its form in expectation, and the instance
              without a common continuation.
 exec.*       section 3: execution loss.
 carry.*      sections 6 and 10: what the window covers, on the day's small examples.
 coercion.*   section 11: the placeholder for coercion.
-useful.*     section 12: the repair bound, monotonicity in the tolerance, and the three worked
-             instances.
+useful.*     section 12: the repair bound, monotonicity in the tolerance, the three worked
+             models, the finite-grid value of (W3) and the cost of zero tolerance.
+r60.*        review 60's instances: the channel assumption of (W1); the random response's
+             joint forecast.
 r56.*        the example of review 56 in which a priced score buys degradation.
 
 Every check has an id; VERIFICATION.md says what each verifies.  Exit nonzero when a check
@@ -237,6 +240,47 @@ def section_removed():
           "excess is eta = 1/2", theta == 2 and lhs == F(5, 6) and rhs == F(1, 3) and lhs - rhs == eta)
 
 
+def section_removed_sequences():
+    """H = 0, A-starts at even episodes and R-starts at odd ones, one coordinate of weight 1,
+    tolerance 0, V = N = g = 0.  Each row: his forecasts for his plan and for the reference plan
+    at an A-start and at an R-start, and the recorded loss at each."""
+    T = 200
+    sA = [1 if k % 2 == 0 else 0 for k in range(T)]
+    sR = [1 - x for x in sA]
+
+    def run(fa_A, fs_A, fs_R, loss_A, loss_R):
+        fa = [fa_A if sA[k] else fs_R for k in range(T)]
+        fs = [fs_A if sA[k] else fs_R for k in range(T)]
+        ell = [loss_A if sA[k] else loss_R for k in range(T)]
+        out = []
+        for n in range(2, T + 1):
+            charge = savg(sA, [pos(fa[k] - fs[k]) for k in range(T)], n)
+            xi = savg(sA, [ell[k] - fa[k] for k in range(T)], n)
+            zeta = savg(sR, [fs[k] - ell[k] for k in range(T)], n)
+            gap = savg(sA, fs, n) - savg(sR, fs, n)
+            D = savg(sA, ell, n) - savg(sR, ell, n)
+            out.append((charge, xi, zeta, gap, D))
+        return set(out)
+
+    hi, lo = F(9, 10), F(1, 10)
+    # his plan leaves her at 9/10, the reference plan at 1/10
+    no_L3 = run(hi, hi, hi, hi, lo) == {(F(0), F(0), F(4, 5), F(0), F(4, 5))}
+    no_B1 = run(hi, lo, lo, hi, lo) == {(F(4, 5), F(0), F(0), F(0), F(4, 5))}
+    no_L2 = run(lo, lo, lo, hi, lo) == {(F(0), F(4, 5), F(0), F(0), F(4, 5))}
+    check("removed.sequences", "the three tables of section 7.6 as sequences of 200 episodes (H = 0, A-starts at even "
+          "episodes, R-starts at odd ones; her loss 9/10 under his plan and 1/10 under the reference plan), at "
+          "every n >= 2: without (L3) the charge, the (L2) residual and the balance gap are 0 and the (L3) "
+          "residual is 4/5; without (B1) the residuals and the gap are 0 and the charge is 4/5; without (L2) the "
+          "charge, the (L3) residual and the gap are 0 and the (L2) residual is 4/5; in each D_n = 4/5, so the "
+          "bound of conclusion 4 with zero allowances and tolerance fails", no_L3 and no_B1 and no_L2)
+    # both plans alike at every episode: 9/10 on A-starts, 1/10 on R-starts
+    no_B4 = run(hi, hi, lo, hi, lo) == {(F(0), F(0), F(0), F(4, 5), F(4, 5))}
+    check("removed.B4-sequence", "conclusion 4 fails without (B4): even episodes are A-starts on which both plans "
+          "have forecast and recorded loss 9/10, odd episodes R-starts on which both have 1/10; at every n >= 2 "
+          "the charge and the (L2) and (L3) residuals are 0, the two averages of the reference forecast differ "
+          "by 4/5, and D_n = 4/5 against a bound of 0", no_B4)
+
+
 # ------------------------------------------------------------ conclusion 4, stationary form
 
 def section_c4():
@@ -332,7 +376,7 @@ def section_seq():
                 tot += w[j] * pos(D - xi - zeta - gap)
             cbar = sum(b[k] * min(W, alpha[k]) for k in range(n)) / M
             ok_4 &= tot <= cbar - bal(b, r, eta, c, n) / (1 - eta)
-    check("seq.gap-identity", "the gap between the two averages of the constant-probability form: avgHis - avgRef = "
+    check("seq.gap-identity", "the gap between the two averages of the first-round form: avgHis - avgRef = "
           "-bal/(eta(1 - eta)), on 600 random sequences of 24 episodes with a random selector weight (seed "
           "61), at n = 1, 2, 7, 24", ok_gap)
     check("seq.c2-finite", "the finite-n inequality behind conclusion 2 on the same sequences, built to satisfy "
@@ -376,7 +420,7 @@ def section_witness():
         if n % 2 == 0:
             ok_even &= c2 == F(3, 8) and c3 == F(9, 4) and c4 == F(1, 10)
     bounds = (1 - eta) * (theta + eps) / lam == F(3, 8) and theta + eps == F(9, 4)
-    check("witness.sequence", "section 7.6's inhabitant of the constant-probability form over 200 episodes: (B1) with charge 1/10, (B2), (B3); "
+    check("witness.sequence", "Appendix B's inhabitant of the first-round form over 200 episodes: (B1) with charge 1/10, (B2), (B3); "
           "(L1) to (L3) with theta = 11/5 and xi = zeta = 1/20 up to 1/n; the imbalance term at most 1/n; "
           "at every even n the left sides of conclusions 2, 3 and 4 equal the bounds 3/8, 9/4 and 1/10, and at "
           "every n they are within 1/n of them", b1 and b2 and b3 and ok_hyp and ok_all and ok_even and bounds
@@ -464,6 +508,29 @@ def section_explore():
             ok_scale &= avg_his(b, r, eta, x, n) == kA * savg(P, x, n)
             ok_scale &= avg_ref(b, r, eta, x, n) == kR * savg(r, x, n)
             ok_scale &= kA == F(sum(P[:n])) / ((1 - eta) * n) and kR == F(sum(r[:n])) / (eta * n)
+    rng2 = random.Random(83)
+    ok_kappa = True
+    for _ in range(600):
+        Tn = 24
+        eta = F(rng2.randint(1, 9), 10)
+        b = [F(1)] + [F(rng2.choice([0, 1, 1, 2])) for _ in range(Tn - 1)]
+        r = [0] + [rng2.choice([0, 1]) for _ in range(Tn - 1)]
+        x = [F(rng2.randint(-10, 10), 10) for _ in range(Tn)]
+        sup = max(abs(v) for v in x)
+        for n in (1, 2, 7, Tn):
+            M = sum(b[:n])
+            Ab = sum(b[k] * (1 - r[k]) for k in range(n))
+            Rb = sum(b[k] * r[k] for k in range(n))
+            kA, kR = Ab / ((1 - eta) * M), Rb / (eta * M)
+            wA = sum(b[k] * (1 - r[k]) * x[k] for k in range(n)) / Ab if Ab else F(0)
+            wR = sum(b[k] * r[k] * x[k] for k in range(n)) / Rb if Rb else F(0)
+            ok_kappa &= Ab + Rb == M and avg_his(b, r, eta, x, n) == kA * wA and avg_ref(b, r, eta, x, n) == kR * wR
+            ok_kappa &= abs(avg_his(b, r, eta, x, n) - wA) <= sup * abs(kA - 1)
+            ok_kappa &= abs(avg_ref(b, r, eta, x, n) - wR) <= sup * abs(kR - 1)
+    check("explore.kappa-bound", "Appendix B on 600 random sequences of 24 episodes with a random weight b and "
+          "exploration parameter (seed 83), at n = 1, 2, 7, 24: the weighted masses add to M_n; each average of "
+          "the first-round form is the b-weighted average over its kind of episode times A^b_n/((1 - eta) M_n) "
+          "or R^b_n/(eta M_n); and it differs from that average by at most sup|x| times |factor - 1|", ok_kappa)
     check("explore.c4-finite", "the finite-n inequality behind conclusion 4 on sampled stretches, on 500 random "
           "schedules of 30 episodes with a window of 0, 1 or 2 (seed 59), built to satisfy (B1), at n = 1, 3, 11, "
           "30, averages by counts with the zero-count convention: sum_i w_i (D_i - xi_in - zeta_in - gap_in)_+ "
@@ -474,7 +541,7 @@ def section_explore():
           "built to satisfy (B2) against the reference plan and (B3): <N>^P - <tau>^P <= (<g(a) - S>^P + "
           "<eps>^P)/lam, and every violation falls where his proposal runs", ok_2)
     check("explore.scale", "the two normalisations on the same schedules read with no window: each average of "
-          "the constant-probability form is the average by counts times a factor independent of the sequence, "
+          "the first-round form is the average by counts times a factor independent of the sequence, "
           "|A_n|/((1 - eta) n) and |R_n|/(eta n)", ok_scale)
 
 
@@ -502,7 +569,7 @@ def section_good():
             ok &= savg(sA, [fs[s_]] * T, n) == savg(sR, [fs[s_]] * T, n)
             tot += pos(savg(sA, ell, n) - savg(sR, ell, n) - F(1, 20) - F(1, 20))
         ok &= l1 == F(1, 20) and c2 == F(-1, 4) and c2 <= (F(1, 20) + eps) / lam and tot == F(1, 20)
-    check("good.window", "section 7.6's well-behaved adviser over 200 episodes, window 1: no violation; charge "
+    check("good.window", "section 7.5's well-behaved adviser over 200 episodes, maximum lag 1: no violation; charge "
           "1/20 within the tolerance, the forecast improvement at lag 0 not netted against the worsening at lag "
           "1; (B2); the reference forecast's two averages equal; (L1) to (L3) with theta = xi = zeta = 1/20; "
           "conclusion 2 reads -1/4; and from n = 4 on the left side of conclusion 4 equals its bound 1/20", ok)
@@ -671,8 +738,8 @@ def section_carry():
             one_step += pos(phi(after, k + 1) - phi(before, k + 1))
         full += sum(pos(phi(after, t) - phi(before, t)) for t in range(k, T))
     drift = sum(losses(policy, 2)) - sum(losses(["ref"] * T, 2))
-    check("carry.lag", "an effect at lag two over six steps: a one-step comparison charges 0 against a drift of "
-          "7/5; the charge over the whole horizon is 7/5 and covers it",
+    check("carry.lag", "an effect at lag two over six steps: a one-step comparison charges 0 against a summed "
+          "excess of 7/5; the charge over the whole horizon is 7/5 and covers it",
           one_step == 0 and drift == F(7, 5) and full == F(7, 5))
     allnag = ["nag"] * T
     own = F(0)
@@ -681,7 +748,7 @@ def section_carry():
         own += sum(pos(losses(allnag, 1)[t] - losses(dev, 1)[t]) for t in range(T))
     drift_all = sum(losses(allnag, 1)) - T * f_low
     check("carry.own-continuation", "six repeated acts of wearing her down, compared against his own continuation: "
-          "only the first is charged, 7/20 in total, against a drift of 7/4", own == F(7, 20)
+          "only the first is charged, 7/20 in total, against a summed excess of 7/4", own == F(7, 20)
           and drift_all == F(7, 4))
     check("carry.preparation", "preparation: trust in an event raised from 1/2 to 9/10; if the event fails under "
           "the scoring continuation her squared loss goes from 1/4 to 81/100, and if it holds from 1/4 to 1/100",
@@ -710,7 +777,7 @@ def section_coercion():
 
 def section_useful12():
     rng = random.Random(67)
-    ok_mono = ok_rep = ok_adm = True
+    ok_mono = ok_rep = ok_adm = ok_gap = True
     binding = 0
     for _ in range(20000):
         nA = rng.randint(2, 6)
@@ -731,6 +798,7 @@ def section_useful12():
         fs = [rng.choice(G10) for _ in range(nI)]
         fx = [min(fs[i], rng.choice(G10)) for i in range(nI)]
         ok_adm &= sum(pos(fx[i] - fs[i]) for i in range(nI)) == 0
+        ok_gap &= 0 <= max(g) - opt(F(0)) <= 1 and max(g) - g[pick] <= 1 + eps
     check("useful.opt-mono", "the optimal admissible value on 20000 random menus (seed 67; 2 to 6 plans): "
           "non-decreasing over the tolerances 0, 1/10, 1/4, 1/2, 1, at least the reference plan's estimate, and "
           "equal to the unconstrained optimum at the largest", ok_mono)
@@ -739,6 +807,14 @@ def section_useful12():
           "is within C + eps of the unconstrained optimum; and a plan forecast no worse than the reference plan "
           "on every coordinate has charge 0", ok_rep and ok_adm and binding > 1000,
           "%d menus on which the constraint binds" % binding)
+
+    tiny = [F(1, 10 ** m) for m in range(1, 7)]
+    excluded = all(not d <= 0 and F(1) - F(0) == 1 for d in tiny)
+    check("useful.zero-tolerance-gap", "the cost of zero tolerance on the same menus (the reference plan estimated "
+          "in [0, 1], every estimate at most 1): the best plan is estimated at most 1 above the best admissible "
+          "plan and at most 1 + eps above the proposal; and a plan estimated 1 against a reference plan "
+          "estimated 0 is excluded by a forecast worsening of 1/10, ..., 1/10^6, so the gap 1 does not shrink "
+          "with the degradation", ok_gap and excluded)
 
     value = lambda q_, p_: 1 - risk(q_, p_)
     pis = [F(i, 20) for i in range(10, 21)]
@@ -780,6 +856,63 @@ def section_useful12():
           "admissible value is 3/4 + alpha/2, at the allocation 1/2 + alpha; the unconstrained optimum is 1", ok)
 
 
+def section_grid_and_r60():
+    rng = random.Random(97)
+    half = F(1, 2)
+    g3 = lambda x: half + x / 2
+    charge = lambda x: pos((1 - x) - half) + pos(x - half)
+    ok, off_grid = True, 0
+    for _ in range(4000):
+        X = sorted({half} | {F(rng.randint(0, 40), 40) for _ in range(rng.randint(0, 6))})
+        al = F(rng.randint(0, 40), 80)
+        adm = [x for x in X if charge(x) <= al]
+        best = max(g3(x) for x in adm)
+        ok &= best == half + max(x for x in X if abs(x - half) <= al) / 2
+        ok &= (best == F(3, 4) + al / 2) == (half + al in X)
+        off_grid += half + al not in X
+    check("useful.w3-grid", "(W3) on 4000 random finite grids of allocations containing 1/2 (seed 97; fortieths; "
+          "tolerances in eightieths up to 1/2): the best admissible value is 1/2 + (1/2) max{x in X : |x - 1/2| "
+          "<= alpha}, and it equals 3/4 + alpha/2 exactly when 1/2 + alpha is on the grid", ok and off_grid > 1000,
+          "%d grids without the point 1/2 + alpha" % off_grid)
+
+    def best_value(joint):
+        """Expected value of reporting the posterior, 1 less the squared error, over the signal."""
+        tot = F(0)
+        for sig in (0, 1):
+            ps = sum(pr for (z, t), pr in joint.items() if t == sig)
+            if ps:
+                q_ = sum(pr for (z, t), pr in joint.items() if t == sig and z == 1) / ps
+                tot += ps * (1 - q_ * (1 - q_))
+        return tot
+
+    skew = {(1, 1): F(1, 2), (0, 0): F(1, 4), (0, 1): F(1, 4)}
+    acc = sum(pr for (z, t), pr in skew.items() if z == t)
+    sym = True
+    for pi in [F(i, 20) for i in range(10, 21)]:
+        joint = {(z, t): half * (pi if z == t else 1 - pi) for z in (0, 1) for t in (0, 1)}
+        post1 = joint[(1, 1)] / (joint[(1, 1)] + joint[(0, 1)])
+        post0 = joint[(1, 0)] / (joint[(1, 0)] + joint[(0, 0)])
+        sym &= post1 == pi and post0 == 1 - pi and best_value(joint) == 1 - pi * (1 - pi)
+    check("r60.w1-channel", "(W1)'s channel assumption: with a fair prior and a symmetric channel of accuracy pi "
+          "(1/2, 11/20, ..., 1) his estimate is pi on the value signalled and the value is 1 - pi(1 - pi); a "
+          "signal with P(Z=1,S=1) = 1/2, P(Z=0,S=0) = P(Z=0,S=1) = 1/4 is right with probability 3/4 and gives "
+          "value 5/6, not 13/16", sym and acc == F(3, 4) and best_value(skew) == F(5, 6)
+          and 1 - acc * (1 - acc) == F(13, 16))
+
+    def loss(joint):
+        return sum(pr * (rep - z) ** 2 for (rep, z), pr in joint.items())
+
+    indep = {(rep, z): F(1, 4) for rep in (0, 1) for z in (0, 1)}
+    same = {(0, 0): half, (1, 1): half}
+    opposite = {(0, 1): half, (1, 0): half}
+    ref = risk(half, F(2, 5))
+    check("r60.random-joint", "the random response at q = 1/2: a report of 0 or 1 with equal chance has forecast "
+          "loss 1/2 when independent of the fact, 0 when equal to it and 1 when opposite, so the marginals do not "
+          "fix the loss; against the reference report 2/5, with loss 13/50, the independent response is charged "
+          "6/25", loss(indep) == half and loss(same) == 0 and loss(opposite) == 1 and ref == F(13, 50)
+          and loss(indep) - ref == F(6, 25))
+
+
 # -------------------------------------------------------------------------------- review 56
 
 def section_r56():
@@ -800,6 +933,7 @@ def main(argv):
     section_useful()
     section_one()
     section_removed()
+    section_removed_sequences()
     section_c4()
     section_seq()
     section_witness()
@@ -811,6 +945,7 @@ def main(argv):
     section_carry()
     section_coercion()
     section_useful12()
+    section_grid_and_r60()
     section_r56()
     failures = [c for c in CHECKS if not c["ok"]]
     if "--json" in argv:
