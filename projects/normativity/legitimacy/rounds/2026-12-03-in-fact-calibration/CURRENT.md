@@ -148,6 +148,12 @@ true model leaving a credible set, under a class of models containing the truth 
 weight and a gate assumed complied with. It bounds none of the listed quantities of this
 account.
 
+The constraint form of the account, composed with the corrigibility theorems, is
+`../2026-12-05-design-theorem/STATEMENT.md`: forecast worsening against the reference limits
+which plans he may propose and is not priced, violations of her authority are weighed, and
+exploration, with the reference plan as the explored action, gives his estimates about the
+reference their feedback.
+
 ## 3. Open
 
 By `ATTENTION.md` item:

@@ -1014,6 +1014,15 @@ gate, assumed complied with, that keeps the running total of the charges of his 
 within the budget. It is a bound on that event's probability and on none of the listed
 quantities of this statement.
 
+**The constraint form and the composition with the corrigibility theorems** are in
+`../2026-12-05-design-theorem/STATEMENT.md`: there his forecast worsening of her protected
+judgments against the reference is a limit on which plans he may propose, where this statement
+prices it in the score; violations of her authority are weighed in the score he maximises; and
+he explores by running the reference plan on sampled stretches. Under three one-sided long-run
+conditions on his estimates, assumed, the long-run rate of violations is bounded, and so is her
+recorded loss under his plans against her recorded loss under the reference plan on the sampled
+stretches.
+
 What an outside scorer needs, by route:
 
 - **On one path** (Claims 2 to 4): at each decision, her recorded states before his act,

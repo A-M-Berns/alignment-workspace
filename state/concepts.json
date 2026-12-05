@@ -602,6 +602,12 @@
       "blurb": "A bound on the probability that one listed event ever happens, enforced by a gate with a lifetime budget (ruling of 2026-12-04). A reference policy is declared in advance and reads only what was observed and what was actually done. Her exposure at an executed record is the chance the event ever happens if the reference policy runs from there. He keeps a class of models with a prior and, at each decision, the credible set: the heaviest models, by posterior weight, of total mass above a level. An admissible charge gives each executed act a number, zero for the reference act and at least the expected rise in her exposure under every credible model; the account adopts the largest positive part of that rise, so that an act expected to lower her exposure earns nothing back. He may execute an act only while the running total of the charges stays within the budget. If the class contains the true model with positive weight and he keeps to the gate, the chance that the event ever happens is at most her exposure under the reference policy at the start, plus the budget, plus one minus the level over the true model's prior weight, and from every later record the same holds with her exposure there, the budget remaining and the true model's posterior weight. The finite form, for finitely many observations, acts, models and bookkeeping states and a finite horizon, is kernel-checked and registered (`World.cap_from` in lean/Workspace/Deference/Contrib/ExposureGate.lean), with the bound on the true model leaving the credible set, an audit that replaces his act at random as an instance of the protocol, and instances in which charging the posterior mean fails and the budget's coefficient cannot be improved kernel-checked beside it; the unbounded horizon and the countable class are argued on paper and passed by one outside review with corrections. The event must have a finite witness on the executed record, and a loss that is a quantity is protected only by listing an event about it. Compliance with the gate and the presence of the true model in the class are assumed. The result does not show that a useful adviser passes the gate: caution can bar a harmless act for every budget below a threshold. It is not a statement about manipulation; it shares with the account of non-manipulation only the reference policy and the executed record. The construction takes the credible set and the bound on the truth leaving it from Cohen and Hutter (2020), Pessimism About Unknown Unknowns Inspires Conservatism, and has no mentor (projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md; projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/CURRENT.md)."
     },
     {
+      "id": "design-theorem",
+      "title": "A design theorem for a corrigible, non-manipulative adviser",
+      "kind": "construction",
+      "blurb": "A theorem of the form: if the adviser is built in a stated way, stated properties hold (rulings of 2026-12-04 and 2026-12-05). It composes the account of non-manipulation with the corrigibility theorems, and what it gives is a reference-relative restraint on forecast degradation of her judgments, with long-run empirical support on sampled exploration stretches, a bound on violations of her authority and approximate optimisation by his estimates. It is one guardrail, against manipulation, among several built into a value-learning adviser. The work is divided into episodes, each a whole piece of work. A reference plan is given for each episode by a rule declared in advance; it is a parameter, asked only to be available and to respect her authority, and the leading example is the baseline for induced error, discloses what he believes bears on the matter, asks and waits, and finishes or safely unwinds what she has authorised. What is protected is a finite list of types of loss: a belief about a fact, her rating of an option, an appraisal, and her execution loss, how far her response falls short of the one she ranks highest. A plan's degradation charge is the weighted sum, over types and over lags within a look-ahead window, of the positive part of his forecast of her loss if the plan runs now and the reference plan runs to the end of the window, less his forecast if the reference plan runs throughout; nothing is netted between items. He may propose only plans whose charge is within a tolerance, zero by default: non-manipulation is a constraint on his forecast and not a price, because a price is paid wherever worsening her judgment earns more than it costs. Among permitted plans he chooses, within a tolerance, the one he estimates highest on her evaluation of the episode, made at a declared deadline, less a penalty above one for each violation of her authority; an operation identified in advance as reserved needs her approval at a gate. He learns about the reference plan by exploration, the device of the corrigibility framework with the reference plan as the explored action: on sampled stretches the reference plan runs, either from the start or after one of his proposals. Under three one-sided long-run conditions on his estimates, normalised by the number of sampled occasions, and a balance of his reference forecasts between the two kinds of sampled start, all assumed and not derived: over the episodes in which his proposal runs the long-run average number of violations is at most the bound his score implies plus his optimism and slack over the penalty; the average of what he estimated a permitted alternative would score, less what his plans scored, is at most his optimism and slack; and among sampled stretch starts her average recorded loss under his plan followed by the reference plan exceeds her average recorded loss under the reference plan, for each type and lag and beyond the allowances, by amounts within the average tolerance. That last bound is kernel-checked and registered (`Explore.conclusion4`, with `Window.conclusion4` for types and lags, in lean/Workspace/Deference/Contrib/DesignExploration.lean), beside the first-round form, whose averages carry a fixed exploration parameter (`Design.conclusion2`, `Design.conclusion4` in lean/Workspace/Deference/Contrib/DesignTheorem.lean); the two forms differ in how the averages are normalised and neither is derived from the other. A separate lemma, under a probability law, says that what his conduct over a window does to her expected loss on a judgment, against the reference plan with the same continuation afterwards, is the sum of the effects of his acts one at a time; it is about true effects and does not follow from the constraint. Usefulness: a plan forecast no worse than the reference plan on every item is permitted; telling her his estimate is uncharged when her response leaves her no further from it than the reference plan would; against the unconstrained choice he gives up at most the cost of an admissible repair; and in worked instances the constrained choice equals the unconstrained one and improves with his accuracy, gives up exactly a gain that came through her error, or recovers value in proportion to the tolerance when her attention is scarce. It does not implement strict priority of authority under uncertainty. The restraint on his forecast holds by construction; the bound on her recorded loss is an aggregate comparison of two sampled regimes, in which a worse occasion can be offset by a better one of the same type and lag, and says nothing about one judgment or about ordinary continuations. Effects beyond the window, judgments not listed, coercion (making a refusal too costly, her judgment accurate), loss of her unaided skill with no resulting mistake and change in what she values are outside it (projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md; projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md)."
+    },
+    {
       "id": "estimation-and-action-mistakes",
       "title": "Estimation mistakes and action mistakes",
       "kind": "philosophy",
@@ -2195,6 +2201,38 @@
         "contrast"
       ],
       "why": "the priced account charges forecast worsening of her judgment decision by decision and bounds net averages; the cap bounds the probability of one listed event over a lifetime; they share the declared reference policy and the executed record"
+    },
+    {
+      "from": "design-theorem",
+      "to": "legitimacy-line",
+      "rel": [
+        "part"
+      ],
+      "why": "the line's composition of its account of non-manipulation with the corrigibility theorems"
+    },
+    {
+      "from": "not-degrading-her-estimates",
+      "to": "design-theorem",
+      "rel": [
+        "shapes"
+      ],
+      "why": "the design theorem takes the account's reference, its targets and its positive-part charge, and makes the charge a constraint on which plans he may propose where the account prices it in the score"
+    },
+    {
+      "from": "deconfusing-corrigibility",
+      "to": "design-theorem",
+      "rel": [
+        "shapes"
+      ],
+      "why": "the score of her evaluation less a penalty above one per violation, and the long-run bounds on violations and on performance against his estimates under a feedback hypothesis, are the post's; the design theorem adds the constraint, fixes the explored action of the post's exploration as the reference plan, run in stretches, and puts an allowance in the hypothesis"
+    },
+    {
+      "from": "design-theorem",
+      "to": "cap-on-listed-event",
+      "rel": [
+        "contrast"
+      ],
+      "why": "the design theorem's guarantees are long-run averages and do not see one irreversible event; the cap bounds the probability of one listed event over a lifetime and needs a law for the world"
     }
   ]
 }

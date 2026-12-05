@@ -49,6 +49,12 @@ defers to a mentor; here there is no mentor, the gate is imposed directly, and w
 budgeted is exposure against a reference policy. No result of that paper is used in a proof
 below.
 
+**Beside the design theorem.** `../2026-12-05-design-theorem/STATEMENT.md` composes the account
+of non-manipulation, as a constraint on his forecast, with the corrigibility theorems; its
+guarantees are long-run averages and do not see one irreversible event, and its §14 states
+this cap as the companion for that case, with a first time at which he undercharges an act in
+place of the truth leaving the credible set.
+
 ## 1. Setting
 
 The setting defines **a class of processes**, one for each execution protocol and each model.
