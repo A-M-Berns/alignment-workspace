@@ -9498,3 +9498,92 @@ id `gate.listed-event-cap` and the node ids it with `.record`, `.bridge`, `.comp
 and F14;
 the anchors `2026-12-04--cap-on-listed-event-next` and
 `2026-12-04--cap-on-listed-event-recorded`.
+
+### 2026-12-05 — on legitimacy: the target is a design theorem composed with the corrigibility theorems; non-manipulation is a constraint on his forecast, violations of her authority stay weighed, the unit is a whole piece of work, and the setting is a process of decisions without end
+<!-- decision: 2026-12-05--design-theorem-rulings; touches: node:not-degrading-her-estimates, node:forecast-constraint-definition, node:design.protected-judgments-in-fact, node:design.bounded-authority-violations, item:150, item:186 -->
+
+**Maintainer's rulings** (Anson Berns, 4 and 5 December 2026; taken in conversation and given in
+`prompts/2026-12-05-design-theorem/PROMPT.md` §1, which the round `2026-12-05-design-theorem`
+records; stated as rules and not quoted).
+
+1. The composition is with the corrigibility theorems, and not with the authorship conditions
+   (`ReasonMediatedAuthorship`, `TransparentChannel`), which stay a separate line.
+2. The target is a design theorem: if the adviser is built in a stated way, then stated
+   properties hold. A hypothesis about how he is built is a construction condition; it is not
+   demoted for being uncheckable from his behaviour. Audits and measurement are supporting
+   results.
+3. No hypothesis bounds his capability; he is to stay useful.
+4. Non-manipulation is a constraint on his forecast worsening of her protected judgments
+   against the reference plan; the priced form is a recorded variant.
+5. Violations of her authority stay weighed in the score, uncertainty about whether an act
+   oversteps being the usual case; a gate that requires her approval applies to operations
+   identified in advance as reserved, as the clear-cut special case, and is not the main
+   statement.
+6. The unit is a whole piece of work.
+7. He is scored on her evaluation after the consequences are in; there is no separate term
+   for the worth of an outcome.
+8. The setting is a process of decisions without end.
+9. The long-term target is a setting in which both parties are logical inductors; one-off
+   catastrophes are to be treated in that framework eventually; questions that never resolve
+   belong to another line.
+
+### 2026-12-05 — the design theorem is recorded: the statement in the order of review 58, one Lean file with the selector as a weight on every average, conclusions 4 and 2 registered, five work orders
+<!-- decision: 2026-12-05--design-theorem-recorded; touches: node:not-degrading-her-estimates, node:forecast-constraint-definition, node:design.protected-judgments-in-fact, node:design.bounded-authority-violations, item:111, item:150, item:176, item:186, item:187, item:188, item:189, item:190, item:191 -->
+
+**Agent-decided, reversible** (the round `2026-12-05-design-theorem`,
+`prompts/2026-12-05-design-theorem/PROMPT.md`). All names are provisional.
+(1) *The statement.* `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` is the dispatch's draft in the order of review 58,
+with the figures on cases as a last section and one paragraph on what a derivation for a
+logical inductor must supply; rejected: a section on that programme, which the dispatch
+excludes.
+(2) *Evaluation coverage.* Protected formation of every scored evaluation is an architectural
+hypothesis, (B6), as in the draft; rejected: review 58's second implementation, a scored
+evaluation set to zero where formation is not protected, which changes the recorded evaluation.
+(3) *The selector in Lean.* Every average of `Design` carries a weight sequence `b ≥ 0` with
+`M b n = Σ_{k<n} b k` in place of `n`, and the unselected theorem is the instance `b = 1`;
+rejected: the unselected form alone with the selected one on paper. That a selector is
+`{0,1}`-valued, fixed before the draw and from a declared class is in no declaration.
+(4) *The draw in Lean.* (B4) is a hypothesis `Balanced b x` on sums, taken for each sequence a
+theorem uses, and the two average tolerances are any reals bounding the limsups; rejected: a
+probability space with (B4) derived almost surely, which the file's framework
+(`DeconfusingCorrigibility.LimsupLE`) does not use.
+(5) *Counterexamples.* The four instances in which a condition is removed are finite tables
+read against the stationary inequality `Removed.stationary`; rejected: sequences with a proof
+that the limsup bound fails, at a cost the tables' content does not need.
+(6) *The inhabitant.* `Witness.design` attains the three bounds at every even `n`, which takes
+an adviser who violates in each of his episodes with optimism `11/5`; rejected: an instance
+without violations, in which conclusion 2 holds with slack and shows nothing about its constant.
+(7) *Registration.* Two entries, `design.protected-judgments-in-fact` (`Design.conclusion4`)
+and `design.bounded-authority-violations` (`Design.conclusion2`), each answering item 150;
+rejected: a third for `Design.conclusion3`, the form of `Sequential.theorem3b` with trials and
+an allowance, named in the entries' notes.
+(8) *Items.* Items 150 and 186 carry what was delivered, their status left `open`, a
+maintainer's word. Filed, with `maintainer_order` 201 to 205: 187, (L1) to (L3) for an adviser
+that is a logical inductor; 188, publication safety; 189, publication usefulness; 190, a
+one-off event by certificates; 191, pressure where each party picks what it estimates best.
+Item 187 consumes items 111 and 176 and supersedes neither: 111's derivation is the case of
+(L1) without trials at the constant selector, and 176's parts (a) to (c) are needed by 187
+unchanged while its part (d) concerns the prices of the account of 3 December. What a good
+reference plan contains is queued under *Awaiting the author* (`open--what-a-good-reference-contains`)
+and is not filed again.
+(9) *The map.* The two registered results as formal results with unread hypotheses, each with
+its improvement claim, and the claim `forecast-constraint-definition` beside
+`degrading-her-estimates-definition`, which is left as it is; all five are held by the frame
+`not-degrading-her-estimates`; rejected: filing them as its roots, whose question is about the
+priced score. Items 187, 188, 189 and 191 are routes of the first improvement claim and item
+190 of the second. Ten estimates in `graph/events/claude-fable-5-2.jsonl`.
+(10) *The living documents.* The statements of 3 and 4 December and their `CURRENT.md` each
+gain one pointer to `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`; a concept `design-theorem` is added to
+`state/concepts.json`. The wiki is unchanged but for the state-bound count of registered
+claims on `wiki/Normativity.md`, 109 to 111.
+(11) *Names, provisional:* `DesignTheorem` and its declarations, among them `Certain`,
+`OneShot`, `SmallRisk`, `Design`, `M`, `avg`, `avgHis`, `avgRef`, `bal`, `Balanced`, `FairDraw`,
+`B1`, `B2`, `B3`, `conclusion1` to `conclusion4`, `conclusion2_his`, `conclusion3_his`,
+`avg_gap`, `u5`, `Useful` with `risk`, `u0`, `u1`, `u2`, `u2_convex`, `mixture`, `Proper`,
+`brier`, `Witness`, `Removed`, `Example`; *design theorem*, *reference plan*, *reference
+trial*, *protected target*, *protected formation*, *degradation charge*, *admissible plan*,
+*score-implied authority bound*, *selector*, *forecast restraint*, *evaluation coverage*,
+*approval gate*; the registry ids `design.protected-judgments-in-fact` and
+`design.bounded-authority-violations` and the node ids each with `.record`, `.bridge`,
+`.complete`, `.improvable` and `.residual`; the node id `forecast-constraint-definition`; the
+concept id `design-theorem`; item numbers 187 to 191; the anchors `2026-12-05--design-theorem-rulings` and `2026-12-05--design-theorem-recorded`.

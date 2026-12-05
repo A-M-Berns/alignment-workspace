@@ -2446,6 +2446,28 @@
       "claim_changes": [
         "gate.listed-event-cap"
       ]
+    },
+    {
+      "id": "2026-12-05-design-theorem",
+      "date": "2026-12-05",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem",
+      "verdict": "DESIGN-THEOREM-STANDS-AS-A-CONDITIONAL — for an adviser who proposes only plans whose forecast worsening of her protected judgments against a declared reference plan is within a tolerance (B1), who chooses within tolerance of the best such plan by his own estimates of her later evaluation less a penalty above one for each violation of her authority (B2), whose reference plan commits no violation (B3), and a fraction of whose episodes is run on the reference plan by a balanced draw (B4): under three one-sided long-run conditions on his estimates, assumed and not derived (L1 to L3), the long-run rate of violations is at most the bound his score implies plus his optimism and slack over the penalty; his plans score at least what he estimated of any permitted alternative; and her average observed loss under his plans exceeds her average observed loss under the reference plan, target by target and beyond the allowances, by at most the average tolerance. Kernel-checked, for any non-negative weighting of episodes: conclusions 1 to 4, and 2 and 3 without (B4); the same under certainty and for one decision; the conditions under which telling is uncharged for squared error and the mixture lemma for a proper scoring loss; an inhabitant in which the three bounds are attained; four finite tables in which a condition is removed. Registered: conclusions 4 and 2. It does not implement strict priority of authority under uncertainty, conclusion 1 holds by construction, conclusion 4 is an aggregate comparison of two streams of executed plans, and nothing shows a useful adviser is admissible beyond the sufficient conditions of section 4.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md",
+      "depends_on": [
+        "2026-12-03-in-fact-calibration",
+        "2026-12-04-cap-on-listed-event",
+        "2026-10-17-post-companion-formalization"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2026-12-05-design-theorem/PROMPT.md",
+      "claim_changes": [
+        "design.protected-judgments-in-fact",
+        "design.bounded-authority-violations"
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@ title: "What the composition with the corrigibility theorems needs from the cap"
 section: "Normativity line — legitimacy"
 maintainer_order: 199
 difficulty: "open"
-heading_notes: ""
+heading_notes: " — *2026-12-05: the unsupplied hypotheses are listed; no joint statement is in Lean*"
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
@@ -20,6 +20,9 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event}
   - {kind: decision, ref: 2026-12-04--cap-on-listed-event-next}
   - {kind: decision, ref: 2026-12-04--cap-on-listed-event-recorded}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem}
+  - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
+  - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
 context: ["projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/VERIFICATION.md", "lean/Workspace/Deference/Contrib/ExposureGate.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -46,6 +49,17 @@ cap is about one listed event on the executed record under assumed compliance
 is in that setting, are open. No maintainer decision is waited on for the statement; what a
 good reference contains (`DECISIONS.md`, *Awaiting the author*) changes the exposure the bound
 is relative to.
+
+The round `2026-12-05-design-theorem` answers the descriptive half. `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md` §10
+states the cap as a companion to the design theorem, on paper with a first time at which he
+undercharges an act in place of the truth leaving the credible set, and
+`projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, *Item 186*, lists the six hypotheses of the cap that the sequential
+setting of `lean/Workspace/Deference/Contrib/DesignTheorem.lean` does not supply: a law for the next observation, a class of models
+containing it, a listed event with a finite witness (a violation count enters only through
+an event about it), the reference policy as a function of the executed record, the credible
+set with a charge and a lifetime budget, and a finite horizon. Open: a statement of the cap
+and a theorem of the corrigibility setting about one process, in Lean. A one-off event with
+no law of the world is item 190.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

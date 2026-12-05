@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1726 names, 874 of them Lean only
+## deference — 1768 names, 879 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -37,6 +37,8 @@ change, and the count of those is the size of the free choice remaining.
 | `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
+| `conclusion2` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion2` |
+| `conclusion4` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion4` |
 | `conduct_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.conduct_bound` |
 | `content_fact_eq` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.Sincerity.content_fact_eq` |
 | `control_maximizer_floods_module` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.control_maximizer_floods_module` |
@@ -653,6 +655,46 @@ change, and the count of those is the size of the free choice remaining.
 | `gradeMargin` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.DelegationBridge.gradeMargin` |
 | `p` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.DelegationBridge.E1.p` |
 | `valuation` | def | 2026-08-11-phase-ii-promotion | wiki, note | `Workspace.Deference.Contrib.DelegationBridge.valuation` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Certain.Admissible` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.Admissible` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.Admissible` |
+| `B1` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.B1` |
+| `B2` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.B2` |
+| `B3` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.B3` |
+| `Balanced` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.Balanced` |
+| `Certain` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Certain` |
+| `Design` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design` |
+| `EL` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.OneShot.EL` |
+| `EN` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.OneShot.EN` |
+| `FairDraw` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.FairDraw` |
+| `IsDist` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.Useful.IsDist` |
+| `M` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.M` |
+| `OneShot` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot` |
+| `Plan` | inductive | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.Example.Plan` |
+| `Proper` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.Proper` |
+| `R` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.R` |
+| `S` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Certain.S` |
+| `S` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.S` |
+| `T` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.T` |
+| `W` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.W` |
+| `avg` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.avg` |
+| `avgHis` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.avgHis` |
+| `avgRef` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.avgRef` |
+| `bal` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.bal` |
+| `brier` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.brier` |
+| `c` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.c` |
+| `certain` | def | 2026-12-05-design-theorem | wiki | `Workspace.Deference.Contrib.DesignTheorem.Example.certain` |
+| `charge` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.Certain.charge` |
+| `charge` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.charge` |
+| `design` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.design` |
+| `g` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.g` |
+| `mix` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.mix` |
+| `one` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.one` |
+| `q` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.q` |
+| `r` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.r` |
+| `risk` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.risk` |
+| `shot` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.SmallRisk.shot` |
+| `v` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.v` |
 | `CrossingDue` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.CrossingDue` |
 | `DepState` | structure | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.DepState` |
 | `FloodShortfall` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.EffectiveAuthority.FloodShortfall` |
@@ -1744,7 +1786,7 @@ change, and the count of those is the size of the free choice remaining.
 | `point` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Headline.FormationData.point` |
 | `restoration2` | def | unrecorded | Lean only | `Workspace.Deference.Headline.restoration2` |
 
-## normativity — 1319 names, 878 of them Lean only
+## normativity — 1319 names, 877 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -1921,7 +1963,7 @@ change, and the count of those is the size of the free choice remaining.
 | `IsCredence` | structure | 2026-08-16-traderized-enforcement | Lean only | `Workspace.Normativity.Contrib.CoherenceModulus.IsCredence` |
 | `gap` | def | 2026-08-16-traderized-enforcement | wiki, note, prose | `Workspace.Normativity.Contrib.CoherenceModulus.gap` |
 | `l1` | def | 2026-08-16-traderized-enforcement | Lean only | `Workspace.Normativity.Contrib.CoherenceModulus.l1` |
-| `mixture` | def | 2026-08-16-traderized-enforcement | Lean only | `Workspace.Normativity.Contrib.CoherenceModulus.mixture` |
+| `mixture` | def | 2026-08-16-traderized-enforcement | prose | `Workspace.Normativity.Contrib.CoherenceModulus.mixture` |
 | `AddsNothing` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Conservativity.AddsNothing` |
 | `Conservative` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Conservativity.Conservative` |
 | `Forces` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Conservativity.Forces` |

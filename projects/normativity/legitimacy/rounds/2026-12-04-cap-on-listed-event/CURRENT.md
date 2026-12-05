@@ -56,6 +56,11 @@ passes it; manipulation as such. In Lean only the finite form stands: the infini
 the countable class, the bound given the executed record alone, a randomised intention in the
 audit and the audit's label as bookkeeping are on paper.
 
+`../2026-12-05-design-theorem/STATEMENT.md` is the design theorem this cap stands beside: the
+constraint form of non-manipulation composed with the corrigibility theorems, whose long-run
+guarantees do not see one irreversible event; its `VERIFICATION.md` lists the hypotheses of
+the cap that its sequential setting does not supply.
+
 ## 3. Open
 
 By `ATTENTION.md` item:

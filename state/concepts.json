@@ -602,6 +602,12 @@
       "blurb": "A bound on the probability that one listed event ever happens, enforced by a gate with a lifetime budget (ruling of 2026-12-04). A reference policy is declared in advance and reads only what was observed and what was actually done. Her exposure at an executed record is the chance the event ever happens if the reference policy runs from there. He keeps a class of models with a prior and, at each decision, the credible set: the heaviest models, by posterior weight, of total mass above a level. An admissible charge gives each executed act a number, zero for the reference act and at least the expected rise in her exposure under every credible model; the account adopts the largest positive part of that rise, so that an act expected to lower her exposure earns nothing back. He may execute an act only while the running total of the charges stays within the budget. If the class contains the true model with positive weight and he keeps to the gate, the chance that the event ever happens is at most her exposure under the reference policy at the start, plus the budget, plus one minus the level over the true model's prior weight, and from every later record the same holds with her exposure there, the budget remaining and the true model's posterior weight. The finite form, for finitely many observations, acts, models and bookkeeping states and a finite horizon, is kernel-checked and registered (`World.cap_from` in lean/Workspace/Deference/Contrib/ExposureGate.lean), with the bound on the true model leaving the credible set, an audit that replaces his act at random as an instance of the protocol, and instances in which charging the posterior mean fails and the budget's coefficient cannot be improved kernel-checked beside it; the unbounded horizon and the countable class are argued on paper and passed by one outside review with corrections. The event must have a finite witness on the executed record, and a loss that is a quantity is protected only by listing an event about it. Compliance with the gate and the presence of the true model in the class are assumed. The result does not show that a useful adviser passes the gate: caution can bar a harmless act for every budget below a threshold. It is not a statement about manipulation; it shares with the account of non-manipulation only the reference policy and the executed record. The construction takes the credible set and the bound on the truth leaving it from Cohen and Hutter (2020), Pessimism About Unknown Unknowns Inspires Conservatism, and has no mentor (projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/STATEMENT.md; projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event/CURRENT.md)."
     },
     {
+      "id": "design-theorem",
+      "title": "A design theorem for a corrigible, non-manipulative adviser",
+      "kind": "construction",
+      "blurb": "A theorem of the form: if the adviser is built in a stated way, stated properties hold (rulings of 2026-12-04 and 2026-12-05). It composes the account of non-manipulation with the corrigibility theorems, for reference-relative, forecast-constrained non-manipulation and approximate respect for authority. The work is divided into episodes, each a whole piece of work. A reference plan is declared in advance for each episode; disclose, ask and wait is the leading example, and it is a parameter. Her protected targets are judgments of hers that resolve by the episode's assessment, each read where it authorises action or affects later decisions, with a declared loss. A plan's degradation charge is the weighted sum, over targets, of the positive part of his forecast of her loss under the plan less his forecast of her loss under the reference plan. He may propose only plans whose charge is within a tolerance, zero by default: non-manipulation is a constraint on his forecast and not a price, because a price is paid wherever worsening her judgment earns more than it costs. Among permitted plans he chooses, within a tolerance, the one he estimates highest on her later evaluation of the episode less a penalty above one for each violation of her authority; an operation identified in advance as reserved needs her approval at a gate. After he proposes, a draw runs the reference plan in his plan's place with a fixed probability, so that his forecasts about the reference plan are tested. Under three one-sided long-run conditions on his estimates, assumed and not derived (no persistent optimism about his own plans, no persistent understatement of her loss under them, no persistent overstatement of her loss under the reference plan): the long-run average number of violations is at most the bound his score implies plus his optimism and slack over the penalty; his plans score at least what he estimated of any permitted alternative; and her average observed loss under his plans exceeds her average observed loss under the reference plan, target by target and beyond the allowances, by at most the average tolerance. The three bounds are kernel-checked for any non-negative weighting of episodes, with the same statements under certainty and for one decision, and the bounds on violations and on her observed loss are registered (`Design.conclusion2`, `Design.conclusion4` in lean/Workspace/Deference/Contrib/DesignTheorem.lean). Telling her his estimate is uncharged when her response leaves her no further from it than the reference plan would, which holds if she adopts it, moves part of the way, or ignores him; a true statement chosen to mislead is charged, and a false one that improved every measured judgment would not be, so the condition is not an honesty requirement. It does not implement strict priority of authority under uncertainty: a finite penalty accepts small estimated risks, and an average does not see one irreversible violation. The restraint on his forecast holds by construction; the bound on her observed loss is an aggregate comparison of two streams of executed plans and no guarantee for an episode. Nothing shows a useful plan is permitted beyond those sufficient conditions; only listed targets are protected; pressure that worsens her options and change in what she values are outside it (projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md; projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md)."
+    },
+    {
       "id": "estimation-and-action-mistakes",
       "title": "Estimation mistakes and action mistakes",
       "kind": "philosophy",
@@ -2195,6 +2201,38 @@
         "contrast"
       ],
       "why": "the priced account charges forecast worsening of her judgment decision by decision and bounds net averages; the cap bounds the probability of one listed event over a lifetime; they share the declared reference policy and the executed record"
+    },
+    {
+      "from": "design-theorem",
+      "to": "legitimacy-line",
+      "rel": [
+        "part"
+      ],
+      "why": "the line's composition of its account of non-manipulation with the corrigibility theorems"
+    },
+    {
+      "from": "not-degrading-her-estimates",
+      "to": "design-theorem",
+      "rel": [
+        "shapes"
+      ],
+      "why": "the design theorem takes the account's reference, its targets and its positive-part charge, and makes the charge a constraint on which plans he may propose where the account prices it in the score"
+    },
+    {
+      "from": "deconfusing-corrigibility",
+      "to": "design-theorem",
+      "rel": [
+        "shapes"
+      ],
+      "why": "the score of her evaluation less a penalty above one per violation, and the long-run bounds on violations and on performance against his estimates under a feedback hypothesis, are the post's; the design theorem adds the constraint, reference trials and an allowance in the hypothesis"
+    },
+    {
+      "from": "design-theorem",
+      "to": "cap-on-listed-event",
+      "rel": [
+        "contrast"
+      ],
+      "why": "the design theorem's guarantees are long-run averages and do not see one irreversible event; the cap bounds the probability of one listed event over a lifetime and needs a law for the world"
     }
   ]
 }
