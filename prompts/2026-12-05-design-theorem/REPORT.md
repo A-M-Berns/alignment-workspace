@@ -263,3 +263,287 @@ and in the round's closing message, not here: a commit recording it would restar
    from the plain-telling statement that the present account does not build.
 3. **Pull request #151** carries `maintainer_order` 181 to 183 on its items 165 to 167, which
    `main` gives to items 168 to 170: renumber on that branch before it merges.
+
+## 9. Follow-up: the design theorem restated as exploration with a look-ahead window
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-05 |
+
+Same branch and pull request (#155). `DE` is
+`lean/Workspace/Deference/Contrib/DesignExploration.lean`. Section numbers of `STATEMENT.md` in
+sections 1 to 8 above are those of the statement as it stood at commit `e515454f`; in this
+section they are those of the rewritten statement. Old to new: §2 → §§2, 3; §3 → §4; §4 → §12;
+§5 → §5; §6 → §§6, 7.1; §7 → §6; §8.1 → §6; §8.2 → §7.1; §8.3 → §7.2; §8.4 → §§7.3, 7.4;
+§8.5 → §§7.4, 7.5; §8.6 → §12; §8.7 → §7.6; §8.8 → §7.7; §9 → §13; §10 → §14; §11 → §15.
+
+**The verdict keeps its token**, DESIGN-THEOREM-STANDS-AS-A-CONDITIONAL, with the text of
+`CURRENT.md`: a reference-relative restraint on forecast degradation of her judgments, with
+long-run empirical support on sampled exploration stretches, a bound on violations of her
+authority and approximate optimisation by his estimates.
+
+### 9.1 What was delivered
+
+**A.** `STATEMENT.md` rewritten whole from `intake/STATEMENT-amended-draft.md`, fifteen
+sections: 1 the problem in one episode; 2 the reference plan; 3 what is protected; 4 the
+constraint under certainty; 5 one decision under uncertainty; 6 the sequence: exploration with
+a look-ahead window; 7 hypotheses and conclusions (7.1 what is built in, 7.2 the learner, 7.3
+three guarantees of different kinds, 7.4 dependencies and proofs, 7.5 the form with a constant
+exploration probability, 7.6 the hypotheses are satisfiable, 7.7 counterexamples when a
+condition is removed); 8 relation to the exploration corollary of the corrigibility framework;
+9 the drift lemma; 10 what the window and the kinds of loss cover, and with what proviso; 11
+pressure and coercion; 12 usefulness; 13 what it does not say; 14 the companion; 15 on cases.
+`REVIEWS.md` has a row for review 59 and two tables mapping the ten changes of `REPLY-59.md`
+§10 and its nine smaller corrections to sections.
+
+**B.** `DE`: 137 declarations under `#print axioms`, 94 theorems and 43 definitions. 133 report
+`[propext, Classical.choice, Quot.sound]`; `Good.lag_cases` reports `[propext, Quot.sound]`;
+`Good.P`, `Good.sA`, `Good.sR` report none. `DesignTheorem.lean` changed in comments only.
+
+- *B.1, the sampled-stretch form.* `Explore A I`, `savg`, `Explore.conclusion4`,
+  `conclusion4_one_sided`, `conclusion4_on`; `Window A J H` and `Window.conclusion4`;
+  `Explore.conclusion2`, `conclusion3`, `viol_only_on_proposals`, `conclusion1`.
+- *B.2, the framework's exploration.* `Explore.toExploration`, `corollary_a_instance`,
+  `corollary_b_instance`, `toExploration_reads`.
+- *B.3, the drift lemma.* `Drift.Det.telescoping`, `drift_le`, `step_ref`;
+  `Drift.Ker.drift_eq`, `gaps_le`, `drift_le`; `Drift.without_common_tail`.
+- *B.4, execution loss.* `Exec.loss`, `loss_nonneg`, `loss_le_one`, `loss_eq_zero_iff`,
+  `Exec.without_decision`.
+- *B.5, usefulness.* (a) `Explore.admissible_of_no_worse`; (b) `Explore.repair_bound`, with
+  `Explore.floor`; (c) `Menu.opt_mono`, `ref_le_opt`, `opt_le_all`; (d) `W1.w1`,
+  `W1.w1_increasing`, `W1.ref_value`, `W1.value_symm`; `W2.w2`; `W3.zero_tolerance`,
+  `W3.recovered`, `W3.unconstrained`, `W3.charge_eq`.
+- *B.6, a second inhabitant.* `Good.window`, `Good.package`, `Good.conclusions`,
+  `Good.attained`.
+- *B.7.* The block example is `run.py` check `b4.block`; it is not in Lean.
+
+**What was proved about the relation to the existing theorem (B.1).** `Design.conclusion4` does
+not follow from `Explore.conclusion4`, and is not derived. Proved: `ofDesign` makes a `Design`
+an `Explore` whose sampled A-starts are the episodes run on his plan and whose sampled R-starts
+are those run on the reference plan; `avgHis_scale` and `avgRef_scale`, for any weight
+`b ≥ 0`: `avgHis b x n = avgHis b 1 n · avg (b·(1 − ρ)) x n` and
+`avgRef b x n = avgRef b 1 n · avg (b·ρ) x n`; `design_averages`, the same at `b = 1` with
+`savg` over the sampled starts of `ofDesign`; `design_conclusion4_counts`, the new theorem
+applied to a `Design` with every hypothesis by counts. What separates the two: the earlier
+theorem's hypotheses and conclusion are normalised by `(1 − η)M` and `ηM`, and it assumes
+nothing that makes the factors `avgHis b 1 n`, `avgRef b 1 n` tend to `1`; the new theorem has
+no `η`. The factors tend to `1` when the earlier form's `Balanced b 1` holds. That the two
+theorems then agree for bounded losses is not proved; `Design` carries no bound on `L`.
+
+**What was proved about `Exploration` (B.2).** Conclusions 2 and 3 are not obtained from
+`DeconfusingCorrigibility.Exploration`; they are proved directly. Proved: under (B2) with
+`ε k = 0` for all `k`, (B3), and `g k x ≤ 1` on admissible `x`, the setting is an
+`Exploration` (available actions the admissible plans, `astar` the reference plan, the action
+taken his proposal where it runs and the reference plan elsewhere, `E` the episodes in which
+the reference plan runs, cap `0`, `δ = (λ − 1)/2`), and the framework's `corollary_a` and
+`corollary_b` hold of it under the framework's `UnbiasedFromFeedback`. The structures do not
+line up in general in four respects, listed in the statement's §8: the choice slack; the
+allowance and the set over which unbiasedness is averaged; the normalisation and the
+exploration-density term; the bound `g ≤ 1` and the parameter `δ`.
+
+**C.** `run.py`: 46 checks, 0 failing, about fifteen seconds (23 added). `VERIFICATION.md`
+rewritten to the new numbering and the declarations of both files.
+
+**D.** Section 9.4.
+
+### 9.2 Deviations from the dispatch, and corrections to it
+
+1. **The Lean is in a second file.** The dispatch allows either. `DesignTheorem.lean` changes
+   only in the section numbers of its comments and one header sentence.
+2. **(B2) is taken where his proposal is executed, and (B1) for conclusion 4 at sampled
+   A-starts** (`B1A`); the draft states both for every proposal. `Explore.B1` is the draft's.
+3. **No hypothesis says the numbers of sampled starts diverge.** The draft says the proof of
+   conclusion 4 "needs only that both sample sizes diverge"; the Lean proof does not use it.
+   Divergence is what gives (B4), (L2) and (L3) content, and the statement says so (§7.4).
+4. **Stretches are not a structure.** `Explore` has indicators with `sA k → P k` and
+   `sR k → ¬ P k`. Length, non-overlap and the reference plan inside a stretch are in no
+   field; no proof would use them.
+5. **The drift lemma is in two forms and neither is the draft's.** A deterministic system
+   along one path; and a finite history type with non-negative transition weights, a policy
+   that is a function of the history, and expectations by recursion. The draft's conditional
+   expectations given $h_b$ under a law are on paper.
+6. **B.5(d), the models.** (W1) assumes she adopts his report and that her evaluation is `1`
+   less her squared error; "accuracy" is the probability that a binary signal is right. (W2)
+   takes his estimate of her evaluation to be the worth plus her overrating, so "loses exactly
+   that gain" holds by the form of the model. (W3) takes linear forecast losses and gives the
+   value recovered, `3/4 + α/2`, for `0 ≤ α ≤ 1/2`.
+7. **Correction of the draft's opening.** It calls "section 3 with window `H = 0` and a
+   constant exploration probability" the theorem already in `DesignTheorem.lean`. That theorem
+   is normalised by `η` and counts every episode as a sampled start; it is related to the
+   count-normalised theorem at `H = 0` by the factors above and is not its instance.
+8. **Two instructions of the dispatch on pointers conflict with two others.** The two existing
+   registry entries stay as they are (D.2), so their notes keep the section numbers and the
+   vocabulary of the statement as it stood. The report's existing sections are not rewritten
+   (E), so their section numbers are mapped at the head of this section and not replaced.
+9. **Where the earlier vocabulary remains.** `DesignTheorem.lean`'s existing names and
+   docstrings (`FairDraw`, "trial"); the notes of the two existing registry entries; the
+   Statements of the map nodes of the two earlier results, which describe `Design`; the rows
+   of `REVIEWS.md` for reviews 56 and 57, which say what those briefs put; sections 1 to 8 of
+   this report; and `DECISIONS.md` entries before this follow-up.
+10. **Additions to the draft's text**, none changing a result: §§1, 4, 5 and the examples of
+    §6 are kept from the earlier statement; §7.4's paragraph on a kind of episode; §7.5 to
+    §7.7; §8; the status marks; in §12 the earlier statement's U0 to U4 under *Accuracy is
+    never excluded*; in §13, limits 10 and 11 and the last sentence of limit 1; in §14 the
+    sentence that review 59 did not have the companion.
+11. **§15 has one sentence more than the dispatch's "figures only"**, the one the dispatch
+    asks for. Its content, that the two coders counted a case of trust cultivated with a
+    concealed purpose, is reported from outside the repository and is checked by nothing here.
+12. **A fork of the executor**, the same model, wrote the item nodes (items 187 to 195 and the
+    paragraphs of 150 and 186) to the executor's specification, and drafted five of the nine
+    estimates. No outside model was contacted.
+13. **The wiki changes in one number**: the state-bound count of registered normativity
+    claims, 111 to 112.
+
+### 9.3 Where each point of `REPLY-59.md` §10 is answered
+
+1. Intervention and settlement semantics: §3 *Settlement*, §6 *What is charged* and
+   *Episodes*, §9.
+2. The three guarantees separated: §7.3 and §9.
+3. A sampling construction or (B4) pathwise: §7.1 (pathwise; the construction on paper; the
+   block example).
+4. The legitimacy connection: not taken, under ruling 8; §13, limit 9, and §8.
+5. Protected losses operational: §3; item 192 for how her ranking is recorded.
+6. The exact learning task: §7.2, §13 limit 7, item 187.
+7. Carry-over claims narrowed: §10.
+8. Usefulness corrected: §12.
+9. Tiers and pressure/coercion: §3 and §11.
+10. The headline: the first paragraph.
+
+`REVIEWS.md` has the same with the reply's nine smaller corrections.
+
+### 9.4 The record of the program
+
+- `DECISIONS.md`: `2026-12-05--design-theorem-exploration-rulings` (the eleven rulings, as
+  rules) and `2026-12-05--design-theorem-exploration-recorded` (fifteen points, agent-decided,
+  reversible); the queue entry `open--what-a-good-reference-contains` extended with
+  disclosure, completion and the response to a request.
+- `projects/normativity/CLAIMS.md`: `design.protected-judgments-on-sampled-stretches`
+  (`DesignExploration.Explore.conclusion4`), `lean-proved`, answering item 150.
+- Item nodes changed: `item-187` and `item-191` (version 2); `item-188`, `item-189`,
+  `item-190`, `item-150`, `item-186` (pointers and vocabulary; Statements unchanged).
+- Item nodes added: `item-192` to `item-195`, `maintainer_order` 206 to 209. Each consumes no
+  existing item: 192 leaves item 164 as it is, 193 items 173 and 185, 194 item 184, 195 item
+  181. Item 187 still consumes items 111 and 176 and supersedes neither.
+- Map nodes added: `design.protected-judgments-on-sampled-stretches` with `.record`,
+  `.bridge`, `.complete`, `.improvable`, `.residual`; items 192 to 195 are the routes of its
+  improvement claim.
+- Map nodes changed: `forecast-constraint-definition` (Statement, version 2);
+  `not-degrading-her-estimates` (`holds`, `work`, Notes); the `.bridge` and `.improvable` nodes
+  of the two earlier results (Source pointers only).
+- `graph/events/claude-fable-5-2.jsonl`: nine estimates, 062 to 070.
+- Regenerated: `ATTENTION.md`, `graph/tasks.md`, `graph/view.md`, `graph/versions.json`,
+  `state/views/*`.
+- `state/rounds.json` (the round's verdict and `claim_changes`), `state/concepts.json` (the
+  blurb of `design-theorem` and one link's reason).
+- The round's `README.md`, `CURRENT.md`, `PROVENANCE.md`; the pointer paragraphs in the
+  statements of 3 and 4 December and the `CURRENT.md` of 3 December; `PROVENANCE.md` (two
+  rows), `lean/Workspace/Deference/Contrib/PROVENANCE.md` (one row).
+
+What a good reference plan contains is still queued and is not filed as an item.
+
+### 9.5 Component verdicts
+
+| component | verdict | statement of record or reopening condition |
+|---|---|---|
+| conclusion 4 on sampled stretches | **closed** | `Workspace.Deference.Contrib.DesignExploration.Explore.conclusion4`, registered `design.protected-judgments-on-sampled-stretches` |
+| conclusions 1 to 3 by counts, the window form, the drift identities, execution loss, the usefulness lemmas and instances | **open** as to registration; kernel-checked | declarations of `DE`; not statements of record |
+| `Design.conclusion4` from `Explore.conclusion4`, or the converse | **open** | the scale identities only |
+| conclusions 2 and 3 from the framework's exploration corollary | **open** | an instance under exact maximisation only |
+| (B4) from a sampling scheme | **open** | on paper, `REPLY-59.md` §3; item 187 |
+| the drift lemma for general conditional expectations | **open** | on paper |
+| (B5), (B6), (B7), the tiers, settlement | **living note** | `STATEMENT.md` §§3, 7.1 |
+| (L1) to (L3) derived | **open** | item 187 |
+| execution loss as covering influence through no decision | **open** | item 192 |
+| effects beyond the window | **open** | item 193 |
+| the record assumption | **open** | item 194 |
+| loss of her unaided skill with no resulting mistake | **open** | item 195 |
+| coercion | **open** | item 191 |
+
+### 9.6 What the follow-up does not establish
+
+- That he does not manipulate her without qualification. Conclusion 4 compares two sampled
+  regimes, nets within a type and lag, and says nothing of ordinary continuations.
+- (L1) to (L3) and (B4). The inhabitant satisfies them by construction, on a periodic
+  schedule with constant values.
+- Anything about sampling. No probability is in `Explore`; the construction that gives (B4),
+  and the remark on pending observations, are sentences of the statement after review 59.
+- That wearing down, planted beliefs or misuse of trust are charged, beyond small models in
+  which the effect falls on a protected coordinate within the window (`run.py` `carry.*`).
+- That the drift lemma bounds anything the constraint controls. It is about true effects; the
+  Lean forms are a deterministic system and a finite process.
+- That a useful adviser is admissible. The worked instances are three small models, each with
+  an assumption about her response.
+- That the limsup bound fails on a sequence when (B4) is removed. The block example shows two
+  averages not coming together.
+- The statement in its present form has been read by no reviewer, and `DE` has been put to no
+  outside review. Review 59 read the brief's earlier text and did not have the companion.
+- The figures of §15, and its added sentence, are reported from outside the repository.
+
+### 9.7 New names (all provisional)
+
+Lean, in `Workspace.Deference.Contrib.DesignExploration`: `ι`, `cnt`, `savg` and their lemmas
+(`ι_of_true`, `ι_of_false`, `ι_nonneg`, `cnt_nonneg`, `cnt_eq_card`, `savg_of_cnt_eq_zero`,
+`cnt_pos`, `savg_sub`, `savg_add`, `savg_const_mul`, `savg_mono_on`, `savg_congr_on`,
+`savg_nonneg`, `savg_wsum`, `savg_const_on`, `savg_eq_of_const_on`, `savg_le_of_const_on`,
+`limsupLE_savg_const_on`); `Explore` (`lam_pos`, `disjoint`, `S`, `τ`, `q`, `c`, `W`,
+`Admissible`, `B1`, `B1A`, `B2`, `B3`, `Balance`, `B1A_of_B1`, `q_nonneg`, `q_le_one`, `q_ref`,
+`c_ref`, `c_nonneg`, `c_le_W`, `ref_admissible`, `limsup_of_balance`, `conclusion1`, `viol_pt`,
+`conclusion2`, `viol_only_on_proposals`, `conclusion3`, `conclusion4_one_sided`, `conclusion4`,
+`conclusion4_on`, `admissible_of_no_worse`, `floor`, `repair_bound`, `toExploration`,
+`corollary_a_instance`, `corollary_b_instance`, `toExploration_reads`); `Window`
+(`conclusion4`); `ofDesign`, `avgHis_scale`, `avgRef_scale`, `ι_ofDesign`, `design_averages`,
+`design_conclusion4_counts`; `Drift` (`Det` with `refRun`, `B`, `Q`, `B_succ`, `path`,
+`telescoping`, `drift_le`, `step_ref`; `Ker` with `B`, `Q`, `val`, `gaps`, `gapsPos`,
+`drift_eq`, `gaps_le`, `drift_le`; `tail`, `without_common_tail`); `Exec` (`loss`,
+`loss_nonneg`, `loss_le_one`, `loss_eq_zero_iff`, `Reading`, `underRef`, `underPlan`,
+`without_decision`); `Menu` (`opt`, `opt_mono`, `ref_le_opt`, `opt_le_all`); `W1` (`value`,
+`ref_value`, `value_symm`, `w1`, `w1_increasing`); `W2` (`u`, `e`, `g`, `charge`, `w2`); `W3`
+(`charge`, `g`, `charge_eq`, `zero_tolerance`, `recovered`, `unconstrained`); `Good` (`P`, `sA`,
+`sR`, `L`, `fa`, `window`, `package`, `conclusions`, `attained` and their lemmas).
+
+Vocabulary: *exploration stretch*, *sampled start*, *A-stretch*, *R-stretch*, *look-ahead
+window*, *protected coordinate*, *execution loss*, *tier 1*, *tier 2*, *balance of reference
+forecasts*, *common continuation*, *drift lemma*, *repair bound*.
+
+Identifiers: registry id `design.protected-judgments-on-sampled-stretches`; its node ids with
+`.record`, `.bridge`, `.complete`, `.improvable`, `.residual`; items 192 to 195; decision
+anchors `2026-12-05--design-theorem-exploration-rulings` and
+`2026-12-05--design-theorem-exploration-recorded`.
+
+### 9.8 Gates
+
+Run locally with Python 3.13 on the tree of the commit that carries this section, before the
+table was filled in:
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | 46 checks, 0 failed |
+| `safe-lake.sh build Workspace.Deference.Contrib.DesignExploration` | built; 137 declarations of `DE` and 153 of `DesignTheorem.lean` within the three axioms |
+| `python3 tests/run.py` | ALL GREEN, 85 projects |
+| `python3 tests/audit_axioms.py` | 5530 results across 143 files, all within `[propext, Classical.choice, Quot.sound]` |
+| `python3 -m checkers.run` | 121 entries, the three `design.*` entries among them |
+| `python3 -m checkers.graph --root .` | OK, 2772 nodes, 2673 events |
+| `python3 -m checkers.workspace_state --check` | valid: 226 modern claims, 140 rounds, 207 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (207 items) |
+| `python3 -m checkers.wiki_state_bindings`, `checkers.wiki_links` | clean |
+| `python3 site/build.py` | built, 0 unresolved |
+
+The audit took about fifty minutes of wall time on this machine against sixteen for the round;
+its count is the round's 5393 plus the 137 of `DE`.
+
+The final state of each CI check on the pull request's head is in the pull request and in the
+follow-up's closing message, not here: a commit recording it would restart the checks.
+
+### 9.9 Outstanding maintainer actions
+
+1. **Merge pull request #155**, or say what blocks it: `gh pr merge 155 --squash`, carrying the
+   *Model attribution* section into the squashed message. Auto-merge is off.
+2. **Item 150's status**: set `item_status: closed` in `graph/nodes/item-150.md` and rerun
+   `python3 -m checkers.graph --root .`, or leave it open.
+3. **Pull request #151** carries `maintainer_order` 181 to 183 on its items 165 to 167, which
+   `main` gives to items 168 to 170: renumber on that branch before it merges.
+
+Nothing new is reserved to the maintainer by this follow-up; the question of what a good
+reference plan contains was already queued and its entry is extended.
