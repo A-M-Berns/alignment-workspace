@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1726 names, 874 of them Lean only
+## deference — 1815 names, 882 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -37,6 +37,9 @@ change, and the count of those is the size of the free choice remaining.
 | `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
+| `conclusion2` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion2` |
+| `conclusion4` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion4` |
+| `conclusion4` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignExploration.Explore.conclusion4` |
 | `conduct_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.conduct_bound` |
 | `content_fact_eq` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.Sincerity.content_fact_eq` |
 | `control_maximizer_floods_module` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.control_maximizer_floods_module` |
@@ -622,7 +625,7 @@ change, and the count of those is the size of the free choice remaining.
 | `rampMass` | def | 2026-09-25-decision-component | Lean only | `Workspace.Deference.Contrib.DecisionComponent.rampMass` |
 | `Act` | inductive | 2026-10-17-post-companion-formalization | Lean only | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.Act` |
 | `Decision` | structure | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Decision` |
-| `Exploration` | structure | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Exploration` |
+| `Exploration` | structure | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Exploration` |
 | `LimsupLE` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.LimsupLE` |
 | `Maximizes` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.Maximizes` |
 | `Params` | structure | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Params` |
@@ -637,7 +640,7 @@ change, and the count of those is the size of the free choice remaining.
 | `UnbiasedFromFeedback` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.UnbiasedFromFeedback` |
 | `decision` | def | 2026-10-17-post-companion-formalization | wiki, note, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.decision` |
 | `excess` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.excess` |
-| `exploration` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.exploration` |
+| `exploration` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.exploration` |
 | `hist` | def | 2026-10-17-post-companion-formalization | wiki | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.hist` |
 | `ind` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.ind` |
 | `scoring` | def | 2026-10-17-post-companion-formalization | wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Witness.scoring` |
@@ -653,6 +656,92 @@ change, and the count of those is the size of the free choice remaining.
 | `gradeMargin` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.DelegationBridge.gradeMargin` |
 | `p` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.DelegationBridge.E1.p` |
 | `valuation` | def | 2026-08-11-phase-ii-promotion | wiki, note | `Workspace.Deference.Contrib.DelegationBridge.valuation` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.Admissible` |
+| `B` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Det.B` |
+| `B` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Ker.B` |
+| `B1` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.B1` |
+| `B1A` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.B1A` |
+| `B2` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.B2` |
+| `B3` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.B3` |
+| `Balance` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.Balance` |
+| `Det` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Det` |
+| `Explore` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore` |
+| `Ker` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Ker` |
+| `L` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Good.L` |
+| `P` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Good.P` |
+| `Q` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Det.Q` |
+| `Q` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Ker.Q` |
+| `Reading` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Exec.Reading` |
+| `S` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Explore.S` |
+| `W` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Explore.W` |
+| `Window` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Window` |
+| `c` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Explore.c` |
+| `charge` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignExploration.W2.charge` |
+| `charge` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignExploration.W3.charge` |
+| `cnt` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.cnt` |
+| `e` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.W2.e` |
+| `fa` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Good.fa` |
+| `g` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.W2.g` |
+| `g` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.W3.g` |
+| `gaps` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Drift.Ker.gaps` |
+| `gapsPos` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Drift.Ker.gapsPos` |
+| `loss` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Exec.loss` |
+| `ofDesign` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.ofDesign` |
+| `opt` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Menu.opt` |
+| `path` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignExploration.Drift.Det.path` |
+| `q` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.Explore.q` |
+| `refRun` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Drift.Det.refRun` |
+| `sA` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Good.sA` |
+| `sR` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Good.sR` |
+| `savg` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.savg` |
+| `tail` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Drift.tail` |
+| `toExploration` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignExploration.Explore.toExploration` |
+| `u` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.W2.u` |
+| `underPlan` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Exec.underPlan` |
+| `underRef` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Exec.underRef` |
+| `val` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignExploration.Drift.Ker.val` |
+| `value` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignExploration.W1.value` |
+| `window` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignExploration.Good.window` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Certain.Admissible` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.Admissible` |
+| `Admissible` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.Admissible` |
+| `B1` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.B1` |
+| `B2` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.B2` |
+| `B3` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.B3` |
+| `Balanced` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.Balanced` |
+| `Certain` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Certain` |
+| `Design` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design` |
+| `EL` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.OneShot.EL` |
+| `EN` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.OneShot.EN` |
+| `FairDraw` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.FairDraw` |
+| `IsDist` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.Useful.IsDist` |
+| `M` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.M` |
+| `OneShot` | structure | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot` |
+| `Plan` | inductive | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.Example.Plan` |
+| `Proper` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.Proper` |
+| `R` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.R` |
+| `S` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Certain.S` |
+| `S` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.S` |
+| `T` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.T` |
+| `W` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.W` |
+| `avg` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.avg` |
+| `avgHis` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.avgHis` |
+| `avgRef` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.avgRef` |
+| `bal` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Design.bal` |
+| `brier` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.brier` |
+| `c` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.c` |
+| `certain` | def | 2026-12-05-design-theorem | wiki | `Workspace.Deference.Contrib.DesignTheorem.Example.certain` |
+| `charge` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.Certain.charge` |
+| `charge` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.charge` |
+| `design` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.design` |
+| `g` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.g` |
+| `mix` | def | 2026-12-05-design-theorem | prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.mix` |
+| `one` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.one` |
+| `q` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.q` |
+| `r` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.Witness.r` |
+| `risk` | def | 2026-12-05-design-theorem | wiki, prose | `Workspace.Deference.Contrib.DesignTheorem.Useful.risk` |
+| `shot` | def | 2026-12-05-design-theorem | Lean only | `Workspace.Deference.Contrib.DesignTheorem.SmallRisk.shot` |
+| `v` | def | 2026-12-05-design-theorem | wiki, note, prose | `Workspace.Deference.Contrib.DesignTheorem.OneShot.v` |
 | `CrossingDue` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.CrossingDue` |
 | `DepState` | structure | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.DepState` |
 | `FloodShortfall` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.EffectiveAuthority.FloodShortfall` |
@@ -723,7 +812,7 @@ change, and the count of those is the size of the free choice remaining.
 | `toMenu` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.toMenu` |
 | `trueIncrease` | def | unrecorded | prose | `Workspace.Deference.Contrib.EstimateDegradation.Reporting.trueIncrease` |
 | `weight` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Inventory.weight` |
-| `C1` | def | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Programs.C1` |
+| `C1` | def | 2026-09-09-evaluation-ecosystem-realization | prose | `Workspace.Deference.Contrib.EvaluationEcosystem.Programs.C1` |
 | `EvalReq` | structure | 2026-09-09-evaluation-ecosystem-realization | prose | `Workspace.Deference.Contrib.EvaluationEcosystem.EvalReq` |
 | `Event` | structure | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Event` |
 | `Kind` | inductive | 2026-09-09-evaluation-ecosystem-realization | Lean only | `Workspace.Deference.Contrib.EvaluationEcosystem.Kind` |
@@ -1003,7 +1092,7 @@ change, and the count of those is the size of the free choice remaining.
 | `expectR` | def | 2026-09-15-li-corrigibility | wiki | `Workspace.Deference.Contrib.LICorrigibility.expectR` |
 | `gate` | def | 2026-09-15-li-corrigibility | wiki, prose | `Workspace.Deference.Contrib.LICorrigibility.gate` |
 | `indR` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.indR` |
-| `indicator` | def | 2026-09-15-li-corrigibility | wiki | `Workspace.Deference.Contrib.LICorrigibility.indicator` |
+| `indicator` | def | 2026-09-15-li-corrigibility | wiki, prose | `Workspace.Deference.Contrib.LICorrigibility.indicator` |
 | `neg` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.neg` |
 | `pair` | def | 2026-09-15-li-corrigibility | prose | `Workspace.Deference.Contrib.LICorrigibility.Witness.pair` |
 | `ramp` | def | 2026-09-15-li-corrigibility | wiki, prose | `Workspace.Deference.Contrib.LICorrigibility.ramp` |
@@ -1065,7 +1154,7 @@ change, and the count of those is the size of the free choice remaining.
 | `StartRule` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Model.StartRule` |
 | `StartRule` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Case.StartRule` |
 | `Stops` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Case.Stops` |
-| `Window` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Case.Window` |
+| `Window` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Case.Window` |
 | `earlier` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Case.earlier` |
 | `gap` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyModel.Case.gap` |
 | `init` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.St.init` |
@@ -1101,7 +1190,7 @@ change, and the count of those is the size of the free choice remaining.
 | `b11` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b11` |
 | `b2` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b2` |
 | `b3` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b3` |
-| `b4` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b4` |
+| `b4` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b4` |
 | `b5` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b5` |
 | `b6` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b6` |
 | `b6r` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Cases.b6r` |
@@ -1194,7 +1283,7 @@ change, and the count of those is the size of the free choice remaining.
 | `PrefersStop` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Model.PrefersStop` |
 | `ProperOffer` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Model.ProperOffer` |
 | `Stops` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Model.Stops` |
-| `Window` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyModel.Model.Window` |
+| `Window` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Model.Window` |
 | `earlier` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.Model.earlier` |
 | `gap` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyModel.Model.gap` |
 | `legitScoring` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyModel.legitScoring` |
@@ -1226,8 +1315,8 @@ change, and the count of those is the size of the free choice remaining.
 | `Regrets` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Regrets` |
 | `Short` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Short` |
 | `W` | def | 2026-11-10-legitimacy-definition-prosecution | wiki, note, prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W` |
-| `W2` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W2` |
-| `W3` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W3` |
+| `W2` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W2` |
+| `W3` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W3` |
 | `W4` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Witness.W4` |
 | `Weighing` | def | 2026-11-10-legitimacy-definition-prosecution | Lean only | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Weighing` |
 | `Will` | def | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.LegitimacyPlainTelling.Problem.Will` |
@@ -1744,7 +1833,7 @@ change, and the count of those is the size of the free choice remaining.
 | `point` | def | unrecorded | wiki, note, prose | `Workspace.Deference.Headline.FormationData.point` |
 | `restoration2` | def | unrecorded | Lean only | `Workspace.Deference.Headline.restoration2` |
 
-## normativity — 1319 names, 878 of them Lean only
+## normativity — 1319 names, 875 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -1921,7 +2010,7 @@ change, and the count of those is the size of the free choice remaining.
 | `IsCredence` | structure | 2026-08-16-traderized-enforcement | Lean only | `Workspace.Normativity.Contrib.CoherenceModulus.IsCredence` |
 | `gap` | def | 2026-08-16-traderized-enforcement | wiki, note, prose | `Workspace.Normativity.Contrib.CoherenceModulus.gap` |
 | `l1` | def | 2026-08-16-traderized-enforcement | Lean only | `Workspace.Normativity.Contrib.CoherenceModulus.l1` |
-| `mixture` | def | 2026-08-16-traderized-enforcement | Lean only | `Workspace.Normativity.Contrib.CoherenceModulus.mixture` |
+| `mixture` | def | 2026-08-16-traderized-enforcement | prose | `Workspace.Normativity.Contrib.CoherenceModulus.mixture` |
 | `AddsNothing` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Conservativity.AddsNothing` |
 | `Conservative` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Conservativity.Conservative` |
 | `Forces` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.Conservativity.Forces` |
@@ -2320,8 +2409,8 @@ change, and the count of those is the size of the free choice remaining.
 | `RobustOpenActual` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.NonCapture.Scenario.RobustOpenActual` |
 | `Scenario` | structure | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.NonCapture.Scenario` |
 | `W0` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.NonCapture.Witness.W0` |
-| `W1` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.NonCapture.Witness.W1` |
-| `W2` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.NonCapture.Witness.W2` |
+| `W1` | def | unrecorded | prose | `Workspace.Normativity.Contrib.NonCapture.Witness.W1` |
+| `W2` | def | unrecorded | prose | `Workspace.Normativity.Contrib.NonCapture.Witness.W2` |
 | `active` | def | unrecorded | wiki, prose | `Workspace.Normativity.Contrib.NonCapture.CovState.active` |
 | `actualClosedS` | def | unrecorded | Lean only | `Workspace.Normativity.Contrib.NonCapture.Witness.actualClosedS` |
 | `adequate` | def | unrecorded | wiki | `Workspace.Normativity.Contrib.NonCapture.CovState.adequate` |

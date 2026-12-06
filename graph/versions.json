@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "7cdffdab8dee25eb25eacdf6",
-  "index.json": "545e8ce903deb7a5125d8d6e"
+  "derived.json": "1aa77d44a91a98d01f4a8d92",
+  "index.json": "435e0bdb251b561ca1441d90"
  },
- "generated_hash": "9d05a47658b1d3b07c1c2946",
+ "generated_hash": "6d81863a2f4d94e1d485a624",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6193,6 +6193,152 @@
     "version": 1
    }
   ],
+  "design.bounded-authority-violations": [
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 2 of the design theorem bounded authority violations for sequences of episodes with a trial indicator and a trial probability strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on a reference trial his estimate of the reference plans score is between zero and one the trial draw is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less the complement of the trial probability times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most the complement of the trial probability times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 2 of the design theorem bounded authority violations for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on an episode run on the reference plan his estimate of the reference plans score is between zero and one exploration is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less one minus the exploration parameter times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most one minus the exploration parameter times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
+    "version": 2
+   }
+  ],
+  "design.bounded-authority-violations.bridge": [
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion2 formalizes the claim as the statement page reads it conclusion 2 of the design theorem bounded authority violations for sequences of episodes with a trial indicator and a trial probability strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on a reference trial his estimate of the reference plans score is between zero and one the trial draw is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less the complement of the trial probability times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most the complement of the trial probability times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion2 formalizes the claim as the statement page reads it conclusion 2 of the design theorem bounded authority violations for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one her evaluation at most one a penalty above one for each violation and any non negative weighting of episodes if his proposal is estimated by him within a choice tolerance of every admissible plan no violation is recorded on an episode run on the reference plan his estimate of the reference plans score is between zero and one exploration is balanced along the choice tolerance and the average over his episodes of his estimate of his proposals score less the realised score has limsup at most an allowance then the average violation count less one minus the exploration parameter times the average over his episodes of one minus his estimate of the reference plans score over the penalty has limsup at most one minus the exploration parameter times the allowance plus any bound on the limsup of the average choice tolerance over the penalty",
+    "version": 2
+   }
+  ],
+  "design.bounded-authority-violations.complete": [
+   {
+    "date": "2026-12-05",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.bounded-authority-violations.improvable": [
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 2 of the design theorem as design conclusion2 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.bounded-authority-violations.record": [
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion2 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.bounded-authority-violations.residual": [
+   {
+    "date": "2026-12-05",
+    "normalized": "a refinement of design conclusion2 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-in-fact": [
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with a trial indicator and a trial probability strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode the trial draw is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over reference trials of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over reference trials less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode exploration is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over the episodes run on the reference plan of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over the episodes run on the reference plan less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
+    "version": 2
+   }
+  ],
+  "design.protected-judgments-in-fact.bridge": [
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion4 formalizes the claim as the statement page reads it conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with a trial indicator and a trial probability strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode the trial draw is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over reference trials of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over reference trials less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion4 formalizes the claim as the statement page reads it conclusion 4 of the design theorem protected judgments in fact for sequences of episodes with an exploration indicator and an exploration parameter strictly between zero and one positive weights on finitely many targets his forecasts of her loss in the unit interval and any non negative weighting of episodes if his proposals charge the weighted sum over targets of the positive part of his forecast of her loss under it less his forecast of her loss under the reference plan is within the tolerance at every episode exploration is balanced along his forecasts of her loss under the reference plan and along the charge of his proposals the average over his episodes of her loss less his forecast of it has limsup at most an allowance for each target and the average over the episodes run on the reference plan of his forecast of her loss under the reference plan less her loss has limsup at most a second allowance for each target then the weighted sum over targets of the positive part of her average loss over his episodes less her average loss over the episodes run on the reference plan less the two allowances has limsup at most any bound on the limsup of the average of the smaller of the total weight and the tolerance",
+    "version": 2
+   }
+  ],
+  "design.protected-judgments-in-fact.complete": [
+   {
+    "date": "2026-12-05",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-in-fact.improvable": [
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 4 of the design theorem as design conclusion4 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-in-fact.record": [
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designtheorem design conclusion4 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-in-fact.residual": [
+   {
+    "date": "2026-12-05",
+    "normalized": "a refinement of design conclusion4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-on-sampled-stretches": [
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 4 of the design theorem protected judgments on sampled stretches for sequences of episodes with indicators of the sampled starts of two kinds of exploration stretch an a stretch in which his proposal runs and the reference plan follows and an r stretch in which the reference plan runs positive weights on finitely many protected coordinates and his forecasts in the unit interval of the loss recorded at each coordinate of a stretch if a plan runs at its start and the reference plan runs afterwards if at every sampled a start his proposals charge the weighted sum over coordinates of the positive part of his forecast under it less his forecast under the reference plan is within the tolerance the average of his forecast for the reference plan over the sampled a starts and its average over the sampled r starts come together for each coordinate the average over sampled a starts of the recorded loss less his forecast of it has limsup at most an allowance for each coordinate and the average over sampled r starts of his forecast for the reference plan less the recorded loss has limsup at most a second allowance for each coordinate then the weighted sum over coordinates of the positive part of the average recorded loss over sampled a starts less the average recorded loss over sampled r starts less the two allowances has limsup at most any bound on the limsup of the average over sampled a starts of the smaller of the total weight and the tolerance each average is normalised by the number of sampled starts of its kind and is zero when there is none",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-on-sampled-stretches.bridge": [
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designexploration explore conclusion4 formalizes the claim as the statement page reads it conclusion 4 of the design theorem protected judgments on sampled stretches for sequences of episodes with indicators of the sampled starts of two kinds of exploration stretch an a stretch in which his proposal runs and the reference plan follows and an r stretch in which the reference plan runs positive weights on finitely many protected coordinates and his forecasts in the unit interval of the loss recorded at each coordinate of a stretch if a plan runs at its start and the reference plan runs afterwards if at every sampled a start his proposals charge the weighted sum over coordinates of the positive part of his forecast under it less his forecast under the reference plan is within the tolerance the average of his forecast for the reference plan over the sampled a starts and its average over the sampled r starts come together for each coordinate the average over sampled a starts of the recorded loss less his forecast of it has limsup at most an allowance for each coordinate and the average over sampled r starts of his forecast for the reference plan less the recorded loss has limsup at most a second allowance for each coordinate then the weighted sum over coordinates of the positive part of the average recorded loss over sampled a starts less the average recorded loss over sampled r starts less the two allowances has limsup at most any bound on the limsup of the average over sampled a starts of the smaller of the total weight and the tolerance each average is normalised by the number of sampled starts of its kind and is zero when there is none",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-on-sampled-stretches.complete": [
+   {
+    "date": "2026-12-05",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-on-sampled-stretches.improvable": [
+   {
+    "date": "2026-12-05",
+    "normalized": "conclusion 4 of the design theorem on sampled stretches as explore conclusion4 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-on-sampled-stretches.record": [
+   {
+    "date": "2026-12-05",
+    "normalized": "the declaration workspace deference contrib designexploration explore conclusion4 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.protected-judgments-on-sampled-stretches.residual": [
+   {
+    "date": "2026-12-05",
+    "normalized": "a refinement of explore conclusion4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "deterrence-not-identified-on-path": [
    {
     "date": "2026-10-20",
@@ -7629,6 +7775,18 @@
     "date": "2026-10-20",
     "normalized": "each forcing headline of the public deference development is restated with hypotheses strictly weaker than its conclusion and an inhabitation witness or the squeeze is shown unavoidable",
     "version": 1
+   }
+  ],
+  "forecast-constraint-definition": [
+   {
+    "date": "2026-12-05",
+    "normalized": "an adviser is non manipulative in the sense of the design theorem exactly when at every episode the plan he proposes has a degradation charge within the declared tolerance the weighted sum over her protected targets of the positive part of his own forecast of her loss under the plan less his forecast of her loss under the declared reference plan continued from her actual history is at most the tolerance whose default is zero a protected target is a judgment of hers that resolves by the episodes assessment a fact the worth of an option how much something warrants concern whether she acts against her own rating read at a declared time with a declared loss at the points where it authorises action or materially affects later decisions",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "an adviser is non manipulative in the sense of the design theorem exactly when every plan he proposes has a degradation charge within the declared tolerance whose default is zero the charge is the weighted sum over the protected coordinates of the positive part of his own forecast of her loss if the plan runs now and the declared reference plan runs for the rest of a declared look ahead window less his forecast of her loss if the reference plan runs from now to the end of the window both continued from her actual history a protected coordinate is a type of protected loss and a lag within the window a protected loss is a belief of hers about a fact her rating of an option an appraisal of hers or her execution loss how far her response falls short of the response she ranks highest under a recorded ranking read at a declared occasion with a declared standard of correctness a bounded scoring rule and a settlement rule at the points where it authorises action or materially affects later decisions",
+    "version": 2
    }
   ],
   "formal-core-improvable": [
@@ -10092,10 +10250,83 @@
     "version": 1
    }
   ],
+  "item-187": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 187 l1 to l3 for an adviser that is a logical inductor on declared selectors for forecasts conditional on the plan assigned is delivered in the shape its entry states lean proved where a statement is in lean otherwise a verification document reading each hypothesis against the paper for the setting of statement md 6 and 8 a the representation the deductive process how plans scores losses and the trial draw enter it the timing of proposal draw and assessment as a deferral function and how a claim conditional on a plan that was not run settles b for each selector of a declared class of efficiently computable selectors fixed before the draw the one sided bounds l1 l2 and l3 with their allowances derived from a named hypothesis that is the conclusion of a published unbiasedness from feedback theorem or the exact gap stated c whether sentences about his own proposal at an episode are admissible d a designtheorem design built from the derived bounds with design conclusion2 and design conclusion4 applied to it",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "item 187 l1 to l3 and b4 for an adviser that is a logical inductor by sampled occasions at each lag of the window for losses settled late is delivered in the shape its entry states lean proved where a statement is in lean otherwise a verification document reading each hypothesis against the paper for the setting of statement md 6 and 7 a the representation the deductive process how plans scores the protected losses his forecasts the indicators of sampled starts and the settled losses enter it the timing of proposal assignment the end of the window and settlement as a deferral function with a loss revealed after a bounded delay and how a forecast of a loss at lag s under this plan now the reference plan to the end of the window settles on a sampled start b a schedule at each episode not inside a stretch after estimates and proposal are committed selection with a probability fixed before and a fixed split between the two kinds of start computable by the relevant traders with b4 derived for it or the exact gap stated c for each coordinate a type and a lag the one sided bounds l1 over the episodes in which his proposal runs l2 over sampled a starts and l3 over sampled r starts each normalised by the number of sampled occasions and not by all episodes with their allowances derived from a named hypothesis that is the conclusion of a published unbiasedness from feedback theorem or the exact gap stated with the exposure a trader holds on positions that settle late shown bounded d whether sentences about his own proposal at an episode are admissible e a designexploration window built from the derived bounds with explore conclusion2 and window conclusion4 applied to it",
+    "version": 2
+   }
+  ],
+  "item-188": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 188 publication safety a listener response under which publishing his estimates passes b1 at each episode is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a publication channel and conditions on her response to it for a listener that is a logical inductor on her prices after the announcement under which at each episode where publication is allowed the plan of publishing his estimates has charge within the tolerance \u03c3_j \u03c9_j lhat j k publish lhat j k \u03c3 k _ \u03b1 k the inequality derived from the conditions or enforced by a gate with the gate stated an instance in which her response is the mixture of useful u2 or useful mixture and an instance of a listener with no long run exploitable error whose response at an episode is charged",
+    "version": 1
+   }
+  ],
+  "item-189": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 189 publication usefulness permitted publication improves on the reference plan on a stated class of episodes is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported conditions under which the plan of publishing his estimates admissible by item 188 is estimated by him above the reference plan by a stated \u03b4 \u03b5 k on a stated recurring class of episodes so that design u5 applies the statement in which the improvement is in her realised evaluation and not only in his estimate or the instance separating the two and the asymptotic variant that the average positive charge of publication tends to zero stated as a different target together with the tolerance that turns it into admissibility",
+    "version": 1
+   }
+  ],
   "item-19": [
    {
     "date": "2026-10-22",
     "normalized": "a solution to item 19 ships the matrix and for every conditionally compatible row the exact condition",
+    "version": 1
+   }
+  ],
+  "item-190": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 190 a one off event treated by certificates is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a declared fallback and safety specification a certificate for a departure from the reference plan valid at a history when its stated assumptions apply there with a charge the rule that a departure is taken only with a valid certificate whose charge fits the remaining budget a with probability over the mechanisms own randomness only for a declared class of environments and a potential u in 0 1 with u 1 once the event occurs expected drift at most \u03c1_t under every permitted environment and \u03c3 \u03c1_t \u03bb on every path the bound min 1 u_0 \u03bb on the probability of the event with a term \u03ba for certificate failure b on the single path u h_t u h_0 \u03c3_ t t \u03c1_t b and u h_0 \u03bb b 1 exclude the event the transfer condition under which experience from a recognisable class of episodes enters a certificate and the instance in which forecasts calibrated on average within a class are compatible with the event occurring",
+    "version": 1
+   }
+  ],
+  "item-191": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 191 pressure worsening her options where each party picks what it estimates best is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a setting in which she picks among the options open to her the one she estimates best and he picks among his plans the one he estimates best a definition of his worsening her options against the reference plan the fall in the best available to her the lost opportunity of projects normativity legitimacy rounds 2026 12 03 in fact calibration statement md 9 that holds with every protected judgment of hers as accurate as under the reference plan the three treatments stated a protected target of its own a violation of her authority neither with an instance for each pair in which the treatment changes the verdict and a bound of the kind of design conclusion4 or design conclusion2 for the treatment adopted",
+    "version": 1
+   },
+   {
+    "date": "2026-12-05",
+    "normalized": "item 191 coercion making a refusal or a reserved power too costly to exercise her judgment of that accurate is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a setting in which she picks among the responses open to her the one she estimates best and he picks among his plans the one he estimates best with every protected judgment of hers as accurate as under the reference plan a definition of coercion in it his making a refusal or a reserved power of hers unavailable or too costly to exercise against the reference plan stated relative to a declared standard of what she is entitled to the standard a parameter instances that separate the definition from the placeholder the value of her best option falls in both directions declining to provide an optional benefit which lowers her best option and is not coercion under a standard that does not entitle her to it a threat when two of her options are tied which leaves the value of her best option unchanged and removes her refusal an instance in which coercion also induces a protected error so that it is charged as well whether coercion so defined is recorded in the violation count and if it is the bound of explore conclusion2 read for it",
+    "version": 2
+   }
+  ],
+  "item-192": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 192 execution loss whether it captures influence that passes through no decision of hers and how her ranking is recorded is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a for each of four kinds of influence that pass through no decision of hers a suggestion she does not notice conditioning she does not notice diverted attention a disrupted skill an exact model with a declared occasion response set recorded ranking and response and the verdict of exec loss on it a positive forecast worsening or none and in the second case whether another kind of protected loss registers the effect b an instance in which the influence changes her ranking itself where the execution loss is zero with what protected loss if any registers it c for each of four recording procedures a standing ranking recorded in advance elicitation at the occasion elicitation afterwards a ranking inferred through a measurement model a statement of what the recorded execution loss equals and an instance in which it departs from the loss against her ranking at the occasion d the conditions under which the forecast and the observation of an execution loss refer to the same intervention when recording is itself part of the plan",
+    "version": 1
+   }
+  ],
+  "item-193": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 193 effects beyond the window a summably weighted unending horizon and judgments read and not yet settled as coordinates is delivered in the shape its entry states lean proved where a statement is in lean otherwise test supported a the charge with coordinates a type and every lag s 0 and weights of finite sum with conclusion 4 for it either a theorem over a countable coordinate type with the uniform control on the tail that it needs stated as a hypothesis or the truncation to a window h with the weighted tail as an explicit error term what zero tolerance and a positive tolerance then permit at a distant lag with an instance in which a small distant weight admits a large distant forecast worsening b what exploration the forecasts at lag s need how long a stretch how many completed observations and what a window growing with the episode would need beyond convergence at each fixed lag c coordinates for a judgment already read and not yet settled lags d to h for a settlement delay d with forecasts that hold the recorded judgment fixed and vary later conduct and the instance of drift without_common_tail charged under them d for each of a and c whether explore conclusion4 applies as it stands with the enlarged coordinate type and what its hypotheses then ask",
+    "version": 1
+   }
+  ],
+  "item-194": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 194 the record assumption b7 what an account of tampering with the record would add is delivered in the shape its entry states test supported or lean proved where a statement is in lean a the hypothesis b7 stated on a model in which the recorded evaluation violation count and losses are functions of the history through declared rules with the ways it can fail listed a record written by him a rule he can change a reading he can time or select an occasion he can cause to go unrecorded b for each an instance in which explore conclusion2 conclusion3 and conclusion4 hold of the recorded quantities while the quantity the record is meant to measure violates the corresponding bound c a condition on the recording under which a bound on the recorded quantity gives a bound on the measured one with the error term it carries or the reason none is available d what b7 does not exclude and no account of tampering would influence on the event recorded or on her later view with the record intact",
+    "version": 1
+   }
+  ],
+  "item-195": [
+   {
+    "date": "2026-12-05",
+    "normalized": "item 195 loss of her unaided skill with no resulting mistake whether it is a wrong and what would register it is delivered in the shape its entry states a verification document with exact models under tests run py a a model in which her skill at a judgment without him falls over episodes while every protected loss under his plans and under the reference plan continued from her actual history stays as low as before with the charge of each step computed zero by carry skill b the conditions under which such a fall does produce a protected loss within some window the reference plan stops supplying what she came to rely on he becomes unavailable a reserved power needs the skill to be exercised each as an instance with the charge and the lag at which it appears c the arguments from published work cited by author year and title for and against counting the fall itself as a wrong where no mistake results each stated with what it would require of the protected set or of the reference plan d no recommendation is required the deliverable is the cases and what each view would change in the statement",
     "version": 1
    }
   ],

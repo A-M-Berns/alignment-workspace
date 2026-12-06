@@ -2446,6 +2446,29 @@
       "claim_changes": [
         "gate.listed-event-cap"
       ]
+    },
+    {
+      "id": "2026-12-05-design-theorem",
+      "date": "2026-12-05",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem",
+      "verdict": "DESIGN-THEOREM-STANDS-AS-A-CONDITIONAL — a conditional theorem along one history that connects admissibility, sampled forecast residuals and observed average losses, with a score-based bound on violations of her authority. For an adviser who proposes only plans whose forecast worsening of her protected judgments, over the types and lags of a look-ahead window and against a declared reference plan continued to the end of the window, is within a tolerance (B1); who chooses within tolerance of the best such plan by his own estimates of her evaluation less a penalty above one for each violation of her authority (B2); whose reference plan commits no violation (B3); and who explores by running the reference plan on sampled stretches, his forecasts for the reference plan balanced between the sampled starts of the two kinds (B4): under three one-sided long-run conditions on his estimates, normalised by the number of sampled occasions, assumed and not derived (L1 to L3), over the episodes in which his proposal runs the long-run average number of violations is at most the bound his score implies plus his optimism and slack over the penalty; the average of what he estimated a permitted alternative would score, less what his plans scored, is at most his optimism and slack; and among sampled stretch starts her average recorded loss under his plan followed by the reference plan exceeds her average recorded loss under the reference plan, coordinate by coordinate and beyond the allowances, by amounts within the average tolerance. Kernel-checked: conclusions 1 to 4 in that form and for a window; the first-round form with an exploration parameter and any non-negative weighting of episodes, with the factor that relates the two normalisations; the setting as an instance of the corrigibility framework's exploration under exact maximisation; the drift identity along a path and in expectation over a finite process, and its failure without a common continuation; execution loss and its range; the same constraint under certainty and for one decision; the conditions under which telling is uncharged, a repair bound, monotonicity in the tolerance and three worked models; two inhabitants; finite tables in which a condition is removed. Registered: conclusion 4 on sampled stretches, and conclusions 4 and 2 of the first-round form. It does not establish a generally non-manipulative or generally useful adviser, and it does not implement strict priority of authority under uncertainty; conclusion 1 holds by construction; conclusion 4 nets within a type and lag and is about sampled stretches; the drift lemma is about true effects and does not follow from the constraint.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md",
+      "depends_on": [
+        "2026-12-03-in-fact-calibration",
+        "2026-12-04-cap-on-listed-event",
+        "2026-10-17-post-companion-formalization"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2026-12-05-design-theorem/PROMPT.md",
+      "claim_changes": [
+        "design.protected-judgments-in-fact",
+        "design.bounded-authority-violations",
+        "design.protected-judgments-on-sampled-stretches"
+      ]
     }
   ]
 }
