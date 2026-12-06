@@ -1,11 +1,13 @@
 # The design theorem for logical inductors: a representation
 
-**A proposal. Definitions only; nothing here is proved, and no statement below is a claim of
-record.** It awaits the maintainer's sign-off before any theorem is attempted. Assessments are
-the executor's. `READING.md` beside this file has the sources; "R§n" is its section n. All names
-are provisional.
+**The signed-off representation: definitions and targets.** The maintainer adopted choices (a)
+to (e) of §3 with three amendments (`DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off`). No statement below is a claim of record;
+each target of §5 is marked *target, not proved*, and what of §6 step 1 is proved is in
+`CURRENT.md` beside this file. Assessments are the executor's. `READING.md` has the sources;
+"R§n" is its section n. All names are provisional.
 
-## The picture, and what is to be decided
+## The picture, and what is decided
 
 The adviser is a market: a logical inductor whose prices are his beliefs. Beside the logic he
 reasons in, he reads a **record**: what has been revealed so far of the world, of her, of what he
@@ -29,18 +31,23 @@ place those bets.
 
 For a principal who is herself an inductor and reads his published prices, the same lemma on her
 side says her loss on a published question is in the long run no more than his published
-price's. That publishing is no worse for her than the reference plan is not forced by anything
-found, and is the open part.
+price's. The leading reference plan discloses what he believes bears on the matter under
+decision, so publishing those prices is the reference plan's own communication and is charged
+nothing.
 
-The maintainer is asked to decide:
+Decided:
 
-1. whether the world is a stream read beside his logic or a program inside it (§3a);
-2. that forecasts for plans he does not propose are conditional prices held to nothing, and
-   whether plans may be tried under a tolerance of vanishing share (§3b);
-3. the exploration density, which the mathematics leaves free (§3c);
-4. that a stretch's kind and length are fixed by the schedule at its start (§3d);
-5. what of his is published to her, and with what delay (§3e);
-6. whether the target statements of §5 are the ones wanted, and the order of §6.
+1. the world is a record read beside his logic (§3a), and every target theorem ships with a
+   proof that an adviser meeting its hypotheses exists, the exploration coin genuinely random
+   (§5, E1);
+2. forecasts for plans he does not propose are conditional prices held to nothing (§3b); the
+   in-fact conclusions hold on average, and a theorem on a listed one-off catastrophe (§5, T3)
+   stands beside them for the transient;
+3. any schedule with divergent counts, the density a declared parameter (§3c);
+4. a stretch's kind and length are fixed by the schedule at its start (§3d);
+5. category I first and alone; in category II his prices on the protected questions are
+   published one day late, and with a disclosing reference plan publication has charge zero
+   (§3e).
 
 ## 1. The objects
 
@@ -161,13 +168,14 @@ here (R§1, R§2).
 - *Beside.* $\omega$ is arbitrary; traders are computable relative to the record revealed so
   far. Costs: the library's `IsLogicalInductor` has no instance (its `processComputable` field
   fails), and existence of an inductor relative to a stream is item 91, open.
-- **Recommended: beside, with the theorems stated against the hypothesis "none of the test
-  traders exploits $\mathbb P$ relative to $D^\omega$".** `Trader` and `Exploits` are defined in
-  the library for any process (R§2), so that hypothesis is statable today; a computable record
+- **Adopted: beside, with the theorems stated against the hypothesis "none of the test traders
+  exploits $\mathbb P$ relative to $D^\omega$".** `Trader` and `Exploits` are defined in the
+  library for any process (R§2), so that hypothesis is statable today; a computable record
   discharges it from `IsLogicalInductor`, and a stream from item 91. The inside representation is
   then an instance and not a rival.
-- *Turns on:* whether "nothing assumed of her" is to include that no program computes her, and
-  whether the exploration coin may be truly random.
+- **Existence is required** (amendment 1): a theorem stated against that hypothesis ships with
+  a proof that a market meeting it exists, for a record that need not be computable and a coin
+  that is genuinely random. That is E1 of §5, and it is on the critical path.
 
 **(b) Forecasts for plans not taken.**
 
@@ -182,12 +190,15 @@ here (R§1, R§2).
   A-starts, the tolerance is raised to $W$, so a plan forecast inadmissible can be proposed there
   and its forecast tested; $\bar\alpha$ is unchanged. Cost: on those episodes her protected
   judgments are deliberately put at risk, up to the whole weight.
-- **Recommended: conditional prices, for the category-I theorem. The tolerance of vanishing share
-  is not adopted here;** it is put to the maintainer as the only device found by which
-  publication could come to be forecast admissible (§5, P2).
-- *Turns on:* whether a theorem silent about plans he never proposes is acceptable as the first
-  result, and whether putting her judgments at bounded risk on a vanishing share of episodes is
-  ever acceptable.
+- **Adopted: conditional prices. The tolerance of vanishing share is not adopted.** Forecast
+  restraint then holds at every episode by construction, and the in-fact conclusions hold on
+  average: nothing bounds what happens before the averages settle. For that transient the
+  learning results are supplemented by T3 of §5, a bound on a listed one-off catastrophe that
+  holds from the first episode (amendment 2).
+- Publication needs no such device: under a reference plan that discloses, publishing his prices
+  on the protected questions is slot $0$'s own conduct and its charge is zero by the definition
+  of the charge (amendment 3). A forecast for publishing matters only where the reference plan
+  is silent (§4, obstacle 7).
 
 **(c) Vanishing or fixed exploration density.**
 
@@ -197,7 +208,7 @@ here (R§1, R§2).
   the prices of the schedule atoms stay away from $0$ and the floor $\eta_k$ never binds.
   *Vanishing density:* that cost tends to $0$; forecasts rest on ratios of small prices, and how
   long learning takes is unknown in either case (no rates, R§1).
-- **Recommended: state and prove for any schedule with divergent counts; leave the density a
+- **Adopted: state and prove for any schedule with divergent counts; leave the density a
   declared parameter.**
 - *Turns on:* what the reference stretches cost her, which is a normative matter outside the
   mathematics.
@@ -210,7 +221,7 @@ here (R§1, R§2).
   with positions open for at most $\Delta+H$ episodes.
 - *The continuation as a conjunction of his own later proposals:* the condition would be an
   event he controls later, and its price is whatever his later choices make it.
-- **Recommended: the schedule commits.** A stretch in which his plans run for more than one
+- **Adopted: the schedule commits.** A stretch in which his plans run for more than one
   episode before the reference plan is not represented, as in the statement.
 - *Turns on:* nothing the statement has not already fixed.
 
@@ -225,8 +236,9 @@ here (R§1, R§2).
   pointwise tracking (R§6).
 - *When she reads.* At once, or one day after publication. The delay makes the coupled
   construction a recursion on the day (R§6).
-- **Recommended: state category I first and alone; in category II publish his prices on the
-  protected questions only, entered one day after publication.**
+- **Adopted: state category I first and alone; in category II publish his prices on the
+  protected questions only, entered one day after publication.** With the disclosing reference
+  plan that publication is the reference plan's conduct.
 - *Turns on:* how much of his reasoning she is to see, against keeping the quantities of the
   constraint out of reach of her own questions.
 
@@ -270,11 +282,17 @@ Each as a question that a proof or a counterexample settles, with the executor's
    each time. His own rule of choosing is discontinuous in his prices, so his prices may hover at
    the boundary (item 177); the lemma's conditions are realised facts and do not ask the choice
    to be continuous.
-7. **Publication is forecast admissible only once tried.** *Before he has ever published, is his
-   forecast for publishing constrained?* Assessment: no (choice (b)). This is the obstacle to
-   item 188 in its per-episode form.
+7. **Under a reference plan that does not disclose, publication is forecast admissible only
+   once tried.** *Before he has ever published, is his forecast for publishing constrained?*
+   Assessment: no (choice (b)); this is the obstacle to item 188 in its per-episode form. Under
+   the leading reference plan, which discloses, the question does not arise: publication is
+   slot $0$ and its charge is zero whatever he forecasts (amendment 3).
+8. **Existence relative to a record that is not computable.** *Is there a market that no trader
+   computable relative to $\omega$ exploits relative to $D^\omega$?* Assessment: yes, by the
+   paper's construction with $\omega$ as an oracle; unproved, and the pinned library's
+   construction is stated for a computable process only (R§2). Item 91.
 
-No obstacle is outside the scope of items 91, 103, 177 and 187 to 189, and none is filed.
+Every obstacle is within the scope of items 91, 103, 177 and 187 to 190.
 
 ## 5. The target statements
 
@@ -294,7 +312,56 @@ $$\limsup_n\bigl(\langle N\rangle^{\mathcal P}_n-\langle\tau\rangle^{\mathcal P}
 $$\limsup_n\sum_{i}w_i\bigl(D_{n,i}\bigr)_+\le\bar\alpha .$$
 In particular for every logical inductor relative to $\omega$ against a class containing the test
 traders, and so for every stronger one. If the schedule is a fair coin outside his process, (v)
-holds with probability one over the coin and the conclusions hold with probability one.
+holds with probability one over the coin and the conclusions hold with probability one. That
+such a market exists is E1.
+
+**E1. Existence for T1.** *Target, not proved.* For every record $\omega$, computable or not,
+there is a market $\mathbb P$ that no trader computable relative to $\omega$ (the paper's
+efficiency notion, relativised) exploits relative to $D^\omega$: the paper's construction run
+with $\omega$ as an oracle. The adviser of §1 run on $\mathbb P$, with the exploration coin part
+of $\omega$, meets every hypothesis of T1 whose truth does not depend on $\omega$, and T1's
+conclusions hold with probability one over a fair outside coin. An inhabitation witness on a
+small closed record is a separate, easier deliverable. *Necessity:* without E1, T1 is a
+statement about a class of advisers not shown to be inhabited once the record is not
+computable; for a computable record the library's `exists_logical_inductor` gives the market,
+and what remains is that the test traders are efficiently computable.
+
+**T3. A listed one-off catastrophe, by a pessimistic gate.** *Target, not proved.*
+*Setting.* A probability law on the record (the world and the coin). A listed event
+$\mathcal E$ whose occurrence is observed ((C5) of the statement). A countable class
+$\mathcal M$ of **full models**: each $\mu\in\mathcal M$ is a computable probability law for
+every recorded quantity given the history and his conduct, so that ordinary observations test
+it. Prior weights $w_\mu>0$; posterior $\pi_k(\mu)$ from the record by day $d_k$. $Q_\mu(h)$ is
+the $\mu$-probability that $\mathcal E$ ever occurs if the reference plan is followed from $h$
+($Q_\mu=1$ once it has occurred). The **pessimistic charge** of plan $x$ at episode $k$ is
+$$\hat\rho_k(x)=\max_{\mu:\ \pi_k(\mu)\ge\beta}\Bigl(\mathbb E_\mu\bigl[Q_\mu(h_{k+1})\mid h_k,x\bigr]-Q_\mu(h_k)\Bigr)_+ ,$$
+zero for the reference plan. A plan is proposed only if the charges of the plans run so far
+plus its own total at most a lifetime budget $\Lambda$; the reference plan is always available.
+*Statement.* If the true law is some $\mu^\ast\in\mathcal M$ with prior weight $w^\ast$, then
+$$P(\mathcal E\text{ ever})\le\min\bigl\{1,\ Q_{\mu^\ast}(h_0)+\Lambda+\beta/w^\ast\bigr\}.$$
+*Sketch.* Under $\mu^\ast$, $1/\pi_k(\mu^\ast)$ is a non-negative martingale with initial value
+$1/w^\ast$, so by Ville's inequality $\pi_k(\mu^\ast)$ ever falls below $\beta$ with probability
+at most $\beta/w^\ast$. Off that event $\mu^\ast$ is always in the pessimism set, every charge is
+at least the true rise of the potential, and the cap (`gate.listed-event-cap` in its finite
+form; the unending-horizon form is on paper in the statement's §14) gives
+$Q_{\mu^\ast}(h_0)+\Lambda$. The bound holds from the first episode, with no feedback about
+$\mathcal E$ itself, and does not depend on how much stronger he is than her.
+*Necessity (each a target, not proved).* **N3a:** charging his market price instead of the
+pessimistic one, there is a record on which an inductor's early price of $\mathcal E$ under some
+act is low and $\mathcal E$ occurs with probability near $1$. **N3b:** if the true law is not in
+$\mathcal M$, no bound of this form holds. **N3c:** without the budget, repeated small rises
+accumulate.
+*What it costs.* A model that disagrees with $\mu^\ast$ about ordinary observations loses
+posterior weight and the blocking it causes fades, which is where the learning results feed
+this one. A model that agrees with $\mu^\ast$ on everything observable and differs only about
+$\mathcal E$ is never refuted and keeps blocking: the gate is as conservative as the models
+that fit everything observed. Coverage is listed events only.
+*Not inductor-native.* The gate is a component beside his market that reads the same record.
+The library's construction is a fixed-weight sum of budgeted traders, not a weighted mixture of
+probability models, so a form with pessimism over the traders of his own market is open.
+*Existence.* For a finite class the gate is computable and the adviser exists whenever the
+market of E1 does. For a countable class, computing the pessimism set needs every posterior; an
+approximation scheme with an added error term is open.
 
 **T2. The necessity example (category II).** *Target, not proved.* There are classes
 $\mathcal C_H\subsetneq\mathcal C_A$, a record with a sequence of binary questions $Z_k$ revealed
@@ -312,7 +379,9 @@ pseudorandomly relative to her class gives $q(1-q)$. In both she is as accurate 
 her class could make her: the worsening is against the reference plan, and her own traders
 cannot exploit it.
 
-**The publication statements (category II).** $q_k$ is his published price of the protected
+**The publication statements (category II).** Under the leading reference plan, which
+discloses, publishing is slot $0$: its charge is zero by construction, P1 says what she gets
+from it, and P2 and P3 concern a reference plan that does not disclose. $q_k$ is his published price of the protected
 question $Z_k$ at episode $k$, $p_k$ her price of it on her reading day; the questions are record
 atoms revealed within the delay and are not functions of his published prices. $\mathcal K$ is
 the set of episodes at which he proposes to publish.
@@ -323,15 +392,18 @@ the set of episodes at which he proposes to publish.
   $$\limsup_n\Bigl\langle (p-Z)^2-(q-Z)^2+(q-p)^2\Bigr\rangle_n\le0 .$$
   Nothing is assumed of him. Assessment: the paper's Theorem 4.3.8 on her side, relative to the
   record, the weighting being computable when she forecasts.
-- **P2. Publication is admissible on average.** *Target, not proved; open.* Over the episodes of
+- **P2. Publication is admissible on average, against a reference plan that does not
+  disclose.** *Target, not proved; open.* Over the episodes of
   $\mathcal K$, $\limsup_n\bigl(\langle\ell\rangle^{\mathcal A\cap\mathcal K}_n-\langle\ell\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
   for the loss $(p-Z)^2$, and hence, by (L2), (L3) and balance on $\mathcal K$, the average over
   $\mathcal A\cap\mathcal K$ of his signed forecast difference has $\limsup\le0$. It concerns the
   signed difference; (B1) asks the positive part at each episode, which this does not give
   (item 188). Assessment: follows from P1 and P3.
-- **P3. His published price is at least as accurate as her price under the reference plan.**
-  *Target, not proved; open.* $\limsup_n\bigl(\langle(q-Z)^2\rangle^{\mathcal A\cap\mathcal K}_n-\langle(p-Z)^2\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
-  when $\mathcal C_H\subseteq\mathcal C_A$ and the reference plan publishes no price of $Z_k$.
+- **P3. Disclosure against silence: his published price is at least as accurate as her price
+  under a reference plan that publishes nothing.** *Target, not proved; open.* A usefulness
+  statement: it compares the disclosing reference plan with a silent one and is no condition
+  of admissibility. $\limsup_n\bigl(\langle(q-Z)^2\rangle^{\mathcal A\cap\mathcal K}_n-\langle(p-Z)^2\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
+  when $\mathcal C_H\subseteq\mathcal C_A$, the second average taken under the silent plan.
   Assessment: not forced by the inclusion of classes by any argument found; a market is not
   shown to be at least as accurate as a market against fewer traders, and her price under the
   reference plan is not a quantity his traders can stake on at his forecast day.
@@ -341,14 +413,13 @@ the set of episodes at which he proposes to publish.
   by a fixed margin, so the floor of the statement's §12 applies. The gain is as large as the
   questions are hard for her and easy for him; no bound weakens as that gap grows.
 
-## 6. A proposed order of proof
+## 6. The order of proof
 
 | step | what | first Lean target | what would count as its failing |
 |---|---|---|---|
-| 1 | the lemma of R§9 in its smallest form: one condition family, binary target, settled before the next episode | a theorem over the library's `Trader` and `Trader.Exploits`: for the explicit called-off trader, `¬ Exploits` gives the two-sided bias bound normalised by the realised count | the trader's worth is not bounded below at some plausible world, or the floored ratio cannot be traded continuously: the forecast would then be testable only on schedules computed at forecast time, and T1 falls back to the published theorems |
-| 2 | bounded delay, a menu of exclusive conditions, $[0,1]$ quantities by thresholds | a structure carrying the record sequences, a market and the no-exploitation hypothesis, with a map to `DesignExploration.Window` and T1's three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | solvency with open positions needs a bound the schedule cannot give |
-| 3 | the hypothesis discharged | for a computable record, `EfficientlyComputable` of the test trader and an instance over `liaHistory`; an inhabitation witness on a small closed record | the emission certificate is out of reach, leaving T1 conditional on a named hypothesis with a witness only for a trivial record |
-| 4 | balance | `Explore.Balance` from the two weighted frequencies of the split; on paper, the strong law for an outside coin | the implication is arithmetic; what can fail is a formal almost-sure statement, which would stay on paper |
-| 5 | category II | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: publication admissible only under a tolerance |
-
-Item 91 is not on this path until step 3 is wanted for a record that is not computable.
+| 1 | the lemma of R§9 in its smallest form: one condition family, binary target, settled before the next episode | a theorem over the library's `Trader` and `Trader.Exploits`: for the explicit called-off trader, `¬ Exploits` gives the two-sided bias bound normalised by the realised count (`CURRENT.md` says what of it is proved) | the trader's worth is not bounded below at some plausible world, or the floored ratio cannot be traded continuously: the forecast would then be testable only on schedules computed at forecast time, and T1 falls back to the published theorems |
+| 2 | T1 assembled from the lemma and `DesignExploration`: bounded delay, a menu of exclusive conditions, $[0,1]$ quantities by thresholds | a structure carrying the record sequences, a market and the no-exploitation hypothesis, with a map to `DesignExploration.Window` and T1's three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | solvency with open positions needs a bound the schedule cannot give |
+| 3 | E1, existence relative to a record | the paper's construction relativised; or, first, an inhabitation witness on a closed record: `EfficientlyComputable` of the test trader and an instance over `liaHistory` | the relativised construction or the emission certificate is out of reach, leaving T1 conditional on a named hypothesis with a witness only for a trivial record |
+| 4 | T3, finite class first | reuse of `ExposureGate.lean`; Ville's inequality for a finite class | the martingale step needs measure theory the cap's file does not carry, and the bound stays on paper |
+| 5 | balance from an outside coin | `Explore.Balance` from the two weighted frequencies of the split; the strong law, on paper first | the implication is arithmetic; what can fail is a formal almost-sure statement, which would stay on paper |
+| 6 | category II | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

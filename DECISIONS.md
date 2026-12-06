@@ -636,25 +636,6 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
-- **The representation for the design theorem over logical inductors: sign-off (2026-12-05).**
-  `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`
-  is a proposal on which no theorem is to be attempted before the maintainer signs it off. The
-  decisions it asks for, each with the round's recommendation: (a) the world as a record read
-  beside his deductive process, with theorems stated against "the test traders do not exploit
-  him", or as a program inside it — recommended: beside; (b) forecasts for plans he does not
-  propose as conditional prices held to nothing, and whether a plan may be tried under a
-  tolerance on a vanishing share of sampled starts — recommended: conditional prices, the
-  tolerance not adopted; (c) the exploration density — recommended: any schedule with divergent
-  counts, the density a declared parameter; (d) a stretch's kind and length fixed by the schedule
-  at its start — recommended; (e) category I stated first and alone, and for a principal who is
-  an inductor his prices on the protected questions published into her ledger one day late, his
-  loss forecasts not published — recommended; (f) whether the target statements of its §5 and
-  the order of its §6 are the ones wanted. *Turns on:* where the programme is going, which the
-  round lacks: whether "nothing assumed of her" is to include that no program computes her;
-  whether her judgments may ever be put at bounded risk to learn that a plan is safe; what the
-  reference stretches cost her; and how much of his reasoning she is to see.
-  <!-- decision: open--two-inductor-representation-sign-off; touches: item:187; status: open -->
-
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -9782,3 +9763,41 @@ side is used.
 `removed.sequences`, `removed.B4-sequence`, `explore.kappa-bound`, `useful.w3-grid`,
 `useful.zero-tolerance-gap`, `r60.w1-channel`, `r60.random-joint`; the anchor
 `2026-12-05--design-theorem-conventions`.
+
+### 2026-12-06 — on legitimacy: the representation for the design theorem over logical inductors is signed off, with three amendments: existence of the adviser is required, the transient is supplemented by a theorem on a listed one-off catastrophe, and publication is the disclosing reference plan's own communication
+<!-- decision: 2026-12-06--two-inductor-representation-signed-off; touches: item:91, item:187, item:188, item:190 -->
+
+**Maintainer's ruling** (Anson Berns, 6 December 2026, on reading
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`;
+given in `prompts/2026-12-05-two-inductor-representation/PROMPT-followup.md` §1 and
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/REPRESENTATION-amendments.md`,
+which the round's follow-up records; stated as rules and not quoted). It answers the queue entry
+`open--two-inductor-representation-sign-off`.
+
+Choices (a) to (e) of the representation's §3 are adopted as recommended there: (a) the world
+is a record read beside his deductive process, and theorems are stated against "the test
+traders do not exploit him"; (b) forecasts for plans he does not propose are conditional prices
+held to nothing, and the tolerance on a vanishing share of sampled starts is not adopted; (c)
+any schedule with divergent counts, the density a declared parameter; (d) a stretch's kind and
+length are fixed by the schedule at its start; (e) category I is stated first and alone, and
+for a principal who is an inductor his prices on the protected questions are published into her
+ledger one day late, his loss forecasts not published. Three amendments:
+
+1. **Existence is required.** Every target theorem ships with a proof that an adviser meeting
+   all of its hypotheses exists, including an exploration coin that is genuinely random. Under
+   choice (a) this is the existence of a market that the relevant traders do not exploit
+   relative to a record that need not be computable (item 91). It is on the critical path.
+2. **The transient.** Under choice (b) forecast restraint holds at every episode by
+   construction and the in-fact conclusions hold on average. This is supplemented by a strong
+   theorem on a listed one-off catastrophe in the same setting, alongside the learning results.
+3. **Publication.** The leading reference plan discloses what he believes bears on the matter
+   under decision. Publishing his prices on the protected questions is then the reference plan's
+   own communication and has charge zero by construction. The admissibility of publication on
+   average and the obstacle that his forecast for publishing is unconstrained before he has
+   published arise only for a reference plan that does not disclose; the comparison of his
+   published price with her price becomes a usefulness statement of category II, comparing
+   disclosure with silence.
+
+The representation's §§3 to 6 carry the amendments, with the targets E1 (existence) and T3 (the
+listed one-off catastrophe) and the amended order of proof. Names, provisional: E1, T3, N3a to
+N3c; the anchor `2026-12-06--two-inductor-representation-signed-off`.
