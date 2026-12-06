@@ -2521,7 +2521,13 @@ account. New here: (L3) is about a forecast that is scored only where the episod
 start of an R-stretch, and (L2) at a positive lag about a forecast scored only where his
 proposal is followed by the reference plan; a trader exploiting a failure must recognise the
 sampled starts, hold the exposure until the loss settles and stay solvent while outcomes are
-pending. No maintainer decision is waited on.
+pending.
+
+A reading of the published theorems and the pinned library against this setting, with a table
+of the nearest existing theorem for each of (L1) to (L3) and (B4) and what closing the gap
+takes, is `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`,
+section 10. `REPRESENTATION.md` beside it proposes part (a); the maintainer's sign-off on it is
+waited on (`DECISIONS.md`, `open--two-inductor-representation-sign-off`).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

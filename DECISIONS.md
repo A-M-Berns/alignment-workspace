@@ -636,6 +636,25 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
+- **The representation for the design theorem over logical inductors: sign-off (2026-12-05).**
+  `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`
+  is a proposal on which no theorem is to be attempted before the maintainer signs it off. The
+  decisions it asks for, each with the round's recommendation: (a) the world as a record read
+  beside his deductive process, with theorems stated against "the test traders do not exploit
+  him", or as a program inside it — recommended: beside; (b) forecasts for plans he does not
+  propose as conditional prices held to nothing, and whether a plan may be tried under a
+  tolerance on a vanishing share of sampled starts — recommended: conditional prices, the
+  tolerance not adopted; (c) the exploration density — recommended: any schedule with divergent
+  counts, the density a declared parameter; (d) a stretch's kind and length fixed by the schedule
+  at its start — recommended; (e) category I stated first and alone, and for a principal who is
+  an inductor his prices on the protected questions published into her ledger one day late, his
+  loss forecasts not published — recommended; (f) whether the target statements of its §5 and
+  the order of its §6 are the ones wanted. *Turns on:* where the programme is going, which the
+  round lacks: whether "nothing assumed of her" is to include that no program computes her;
+  whether her judgments may ever be put at bounded risk to learn that a plan is safe; what the
+  reference stretches cost her; and how much of his reasoning she is to see.
+  <!-- decision: open--two-inductor-representation-sign-off; touches: item:187; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer

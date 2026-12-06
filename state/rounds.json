@@ -2469,6 +2469,21 @@
         "design.bounded-authority-violations",
         "design.protected-judgments-on-sampled-stretches"
       ]
+    },
+    {
+      "id": "2026-12-05-two-inductor-representation",
+      "date": "2026-12-05",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation",
+      "verdict": "REPRESENTATION-PROPOSED-AND-OPEN — a reading and a proposal; nothing is proved and no component is closed. The published unbiasedness-from-feedback theorems of the Logical Induction paper (Theorems 4.3.8, 4.5.10 and 4.8.16) and their forms in the pinned library test a forecast on days selected by a weighting the adviser's traders compute when the forecast is made; they cover a sampled subsequence of vanishing density with divergent count, and they do not cover occasions selected after the forecast by a schedule he cannot then compute or by his own choice, which is what the learner conditions (L1) to (L3) of the design theorem need. The balance condition (B4) is a property of the exploration schedule and follows from no property of an inductor. The representation proposed takes the world as a record read beside his deductive process, his estimates as conditional prices on record sentences, and the schedule as a coin outside his process; on it (L1) to (L3) with allowances zero would follow from one lemma, unbiasedness of a conditional price over the occasions on which its condition is realised, which is sketched and not proved. The representation awaits the maintainer's sign-off.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/CURRENT.md",
+      "depends_on": [
+        "2026-12-05-design-theorem"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-05-two-inductor-representation/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }
