@@ -1,42 +1,153 @@
-# The design theorem for logical inductors: where it stands (2026-12-05)
+# The design theorem for logical inductors: where it stands (2026-12-06)
 
-**Verdict of the round.** REPRESENTATION-PROPOSED-AND-OPEN — a reading and a proposal; nothing is
-proved and no component is closed. The published unbiasedness-from-feedback theorems of the
-Logical Induction paper (Theorems 4.3.8, 4.5.10 and 4.8.16) and their forms in the pinned
-library test a forecast on days selected by a weighting the adviser's traders compute when the
-forecast is made; they cover a sampled subsequence of vanishing density with divergent count, and
-they do not cover occasions selected after the forecast by a schedule he cannot then compute or
-by his own choice, which is what the learner conditions (L1) to (L3) of the design theorem need.
-The balance condition (B4) is a property of the exploration schedule and follows from no
-property of an inductor. The representation proposed takes the world as a record read beside his
-deductive process, his estimates as conditional prices on record sentences, and the schedule as a
-coin outside his process; on it (L1) to (L3) with allowances zero would follow from one lemma,
-unbiasedness of a conditional price over the occasions on which its condition is realised, which
-is sketched and not proved. The representation awaits the maintainer's sign-off.
+**Verdict of the round.** REPRESENTATION-SIGNED-OFF-AND-LEMMA-PROVED — the representation for the
+design theorem over logical inductors is signed off with three amendments, and the one lemma it
+rests on is kernel-checked in its smallest form; the design theorem for an inductor is not proved.
+The maintainer adopted the world as a record read beside the adviser's deductive process, his
+estimates as conditional prices on record sentences, and the schedule as a coin outside his process,
+and added that every target theorem ships with a proof that an adviser meeting its hypotheses
+exists, that the average-case conclusions are supplemented by a bound on a listed one-off
+catastrophe, and that under a reference plan that discloses, publishing his prices is the reference
+plan's own conduct. Closed, as the declaration Bet.unbiased of
+lean/Workspace/Deference/Contrib/CalledOffBet.lean (registered as
+called-off-bet.unbiased-on-realised-occasions): for a family of conditional bets each settled before
+the next forecast day, if no called-off trader of either side with a rational stake fraction up to
+1/6 exploits the market, the floored, capped conditional price is unbiased with both signs over the
+occasions on which its condition was realised, normalised by their number, whatever their density;
+it is inhabited by a market on which the condition is realised exactly at the powers of two. It
+reopens if the lean job fails on that declaration after a change of the pin in lean/lakefile.toml.
+Open: the lemma for a menu of exclusive conditions, for positions held over a lag and a delay, and
+for a quantity in the unit interval; that the called-off traders are efficiently computable when the
+record is; existence of a market unexploited relative to a record that no program computes (item
+91); the balance condition for an outside coin; the bound on a listed one-off catastrophe; and
+everything about a principal who is herself an inductor.
+
+## The lemma: verification register
+
+**Claim.** `called-off-bet.unbiased-on-realised-occasions`, class `lean-proved`, in
+`projects/normativity/CLAIMS.md`. Statement of record:
+`Workspace.Deference.Contrib.CalledOffBet.Bet.unbiased` in
+`lean/Workspace/Deference/Contrib/CalledOffBet.lean`. It answers item 187 in part.
+
+**Objects.** A `Bet`: forecast days `d k`, strictly increasing; sentences `φ k` (the target) and
+`ψ k` (the condition) of the pinned library; rational floors `η k` with `0 < η k ≤ 1`; Boolean
+sequences `r k` (the condition is realised) and `y k` (the target holds, read only where `r k`).
+A market `P : History` and a deductive process `DP`. With `a k = P (d k) (φ k ⋏ ψ k)` and
+`b k = P (d k) (ψ k)`, the forecast is `forecast k = min 1 (a k / max (b k) (η k))`: the
+conditional forecast of `REPRESENTATION.md` §1 with the floor a declared sequence.
+
+**The traders.** `Bet.calledOff B up ε`, one for each side `up` and rational `ε`, a
+`LogicalInduction.Trader` defined from the bet and from no market. On day `d k` it stakes
+`ε · wealth k`; on other days it does nothing. `wealth k` is the product over `j < k` of
+`1 + ε · (realised unit gain of episode j)`, an expressible feature of the prices of days
+`d j`, `j < k`, in which the realised indicators are rational constants. With `up = true` it
+buys `φ k ⋏ ψ k` and sells `forecast k` shares of `ψ k`, both scaled by the gate
+`max 0 (1 − max 0 (a − max b η) / η)`; with `up = false` it sells `φ k ⋏ ψ k` and buys
+`forecast k` shares of `ψ k`. Every coefficient has rank at most the day (`Bet.rank_trades`).
+
+**Hypotheses** (`Bet.Hyp B P DP`, all five, and the hypothesis on the traders).
+
+1. `floor_summable`: the partial sums of `η` are bounded.
+2. `price_nonneg`: `0 ≤ a k` and `0 ≤ b k` for every `k`.
+3. `settled`: every world consistent with `DP.D (d (k + 1))` has `ψ k` true exactly when `r k`,
+   and `φ k ⋏ ψ k` true exactly when `y k` and `r k`.
+4. `consistent`: every stage `DP.D n` has a consistent world.
+5. `diverges`: for every `C` the realised count `cnt r n` is eventually at least `C`.
+6. For both sides and every rational `ε` with `0 < ε ≤ 1/6`, `calledOff B up ε` does not exploit
+   `P` relative to `DP` (`LogicalInduction.Trader.Exploits`).
+
+**Conclusion.** `LimsupLE (savg r (fun k => ι y k − forecast k)) 0` and
+`LimsupLE (savg r (fun k => forecast k − ι y k)) 0`: over the `k < n` with `r k`, the average of
+the target's indicator less the forecast has limsup at most `0` and liminf at least `0`.
+`savg` is `DesignExploration.savg`, normalised by the realised count; `LimsupLE` is
+`DeconfusingCorrigibility.LimsupLE`. No hypothesis mentions the density of the realised
+occasions among the episodes.
+
+**Against the dispatch's statement.** The dispatch asks for the conclusion from two traders, one
+per side. Proved: from a family, one per side and rational `ε` in `(0, 1/6]`. One trader gives
+`limsup ≤ 4 ε` for its side (`Bet.bias_le_eps`), and that is all two traders give. The
+representation's test traders are indexed by a rational `ε` (`REPRESENTATION.md` §1,
+*Stronger*), so the hypothesis of T1, that none of the test traders exploits him, is the
+hypothesis here; a single trader mixing the stake fractions is not constructed. Added
+hypotheses: 2, 4, and `η k ≤ 1`. A logical inductor meets 2: `ComputableMarket` puts every price
+in `[0, 1]`. 4 is a property of the process and holds for any record whose revealed sentences
+are true in one world; the library's feedback theorems take it too (`hworld`). The floor is the
+designer's. A logical inductor meets 6 when the called-off traders are efficiently computable
+(`Bet.unbiased_of_inductor`, which assumes exactly that); for a record that an efficient program
+computes this is expected and is not proved, and for a record that no program computes it is
+item 91.
+
+**The four points of `READING.md` §9.**
+
+- (a) *The trader reads each realised value in time.* Holds in the form: the realised indicators
+  of episodes before `k` are constants of the day-`d k` strategy. One position is open at a time,
+  settled before the next forecast day; several open positions are not treated.
+- (b) *The deductive process contains those facts by then.* Hypothesis 3; with it the net worth
+  in every plausible world is the settled wealth less one plus the last stake's gain in that
+  world (`Hyp.netWorth_decomp`), and is at least `−1` (`Hyp.bddBelow`).
+- (c) *The trade is continuous where the condition's price is near zero.* Holds: the floor is
+  inside the forecast, and where it binds the buying side pays at most `η k` (`cost_bounds`).
+  **One sentence of the sketch is false**: that in the capped case each direction of the trade
+  has cost of the favourable sign. Where `a > max b η` the forecast is `1`, the buyer pays
+  `a − b > 0`, and the payoff `1_ψ (1_φ − 1)` is at most zero. The gate repairs it: the buying
+  side's cost is at most `2 η k` at every price (`gate_cost`, `gain_ge`), and the gate is `1`
+  wherever the forecast is below `1`, so nothing is lost on the occasions that matter. The
+  sketch's separate trader buying `ψ k` is not needed: the theorem is about the floored
+  forecast, and no hypothesis keeps the condition's price above the floor. Incoherent prices
+  need no hypothesis.
+- (d) *A `[0, 1]`-valued quantity through its thresholds.* Not treated.
+
+**Witness.** `Witness.bet`, `Witness.market`, `Witness.process`: day `k` is the forecast day of
+episode `k`; the condition is atom `k`, realised exactly when `k` is a power of two; the target
+is `⊤`; `η k = 2^−(k+1)`; the process reveals by day `n` the literal of each atom below `n`; the
+market prices every sentence at its truth value in the realised world. `Witness.hyp` is
+hypotheses 1 to 5 and `Witness.not_exploits` is 6. The realised count before `n` is at most
+`Nat.log 2 n + 1` (`Witness.count_le_log`), so the realised occasions have density zero, and at
+least `j` before `2 ^ j` (`Witness.le_count`). `Witness.unbiased` is the conclusion on it. On
+this market every forecast error is zero and every trader's settled wealth stays `1`: it
+inhabits the hypotheses and exhibits no learning.
+
+**What the check verifies, and how to rerun it.** The Lean kernel accepts every declaration of
+the file, and each `#print axioms` line reports a subset of `propext`, `Classical.choice`,
+`Quot.sound`. From `lean/`: `lake build Workspace.Deference.Contrib.CalledOffBet`. The audit:
+`python3 tests/audit_axioms.py`. The registry line: `python3 -m checkers.run` on
+`projects/normativity/CLAIMS.md`.
+
+**Not shown.** That any trader of the family is efficiently computable. Existence of a market
+meeting hypothesis 6 other than the witness's. A menu of exclusive conditions; positions open
+over a lag or a delay; a `[0, 1]`-valued target; hence none of (L1), (L2), (L3) as the design
+theorem states them. Any rate: the constant in `Hyp.sum_le` is the logarithm of a bound on the
+trader's wealth that non-exploitation supplies and nothing computes. That the family in `ε` can
+be replaced by one trader per side.
 
 ## What is read and what is inferred
 
 `READING.md` marks each inference as an assessment. Read: every statement quoted from the paper,
-the library and the workspace's Lean. Inferred: that the lemma of its section 9 holds; that it
-gives (L1) to (L3); that a property forced by fixed traders is uniform in the adviser's trader
-class; the fate of each result of the trust-between-inductors notes under the ruling that her
-unadvised prices are not the standard.
+the library and the workspace's Lean. Inferred: that the lemma, extended as step 2 of
+`REPRESENTATION.md` §6 describes, gives (L1) to (L3); that a property forced by fixed traders is
+uniform in the adviser's trader class; the fate of each result of the trust-between-inductors
+notes under the ruling that her unadvised prices are not the standard. `REPRESENTATION.md` §5
+marks every target as not proved; E1 and T3 are sketches from
+`intake/REPRESENTATION-amendments.md`.
 
 ## What is open
 
-1. The sign-off on `REPRESENTATION.md`: its six decisions are listed at its head, and the queue
-   entry is `open--two-inductor-representation-sign-off` in `DECISIONS.md`.
-2. The lemma of `READING.md` section 9. It is the first step of the proposed order of proof and
-   the content of item 187, part (c).
-3. Existence of an inductor relative to a record that no program computes: item 91.
-4. (B4) for an outside coin as a formal statement: item 187, part (b).
-5. Publication, for a principal who is an inductor: that her loss when she reads his price is at
-   most her loss under the reference plan is not forced by any argument found
-   (`REPRESENTATION.md` §5, P2 and P3); items 188 and 189.
-6. Forecasts for plans he does not propose are held to nothing; usefulness is not obtained
+1. Step 2 of the order of proof: the lemma for a menu of exclusive conditions, with bounded
+   delay and a `[0, 1]`-valued quantity, and T1 assembled from it and `DesignExploration`
+   (item 187, part (c) and part (e)).
+2. That the called-off traders are efficiently computable for an efficiently computable record,
+   and an inhabitant of T1 over the library's constructed market.
+3. E1: existence of a market unexploited relative to a record that no program computes
+   (item 91), required by the sign-off.
+4. T3 and its necessity statements, finite class first (item 190 holds the form without a law
+   of the world).
+5. (B4) for an outside coin as a formal statement (item 187, part (b)).
+6. Category II: P1, T2, P4; and P3, disclosure against silence (items 188 and 189).
+7. Forecasts for plans he does not propose are held to nothing; usefulness is not obtained
    (items 103, 188, 189).
 
-## What would reopen the reading
+## What would reopen
 
-A revision of the pinned library past the revision `READING.md` names, or a correction to the
-paper's statements of Theorems 4.3.8, 4.5.10 or 4.8.16.
+For the reading: a revision of the pinned library past the revision `READING.md` names, or a
+correction to the paper's statements of Theorems 4.3.8, 4.5.10 or 4.8.16. For the lemma: the
+`lean` job failing on `CalledOffBet.lean` after a change of the pin in `lean/lakefile.toml`.

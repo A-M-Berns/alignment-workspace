@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1815 names, 882 of them Lean only
+## deference — 1847 names, 900 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -136,6 +136,7 @@ change, and the count of those is the size of the free choice remaining.
 | `theorem3a_rate` | theorem | 2026-10-17-post-companion-formalization | registry, wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.theorem3a_rate` |
 | `theorem3b` | theorem | 2026-10-17-post-companion-formalization | registry, wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Sequential.theorem3b` |
 | `three_channels` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.three_channels` |
+| `unbiased` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.unbiased` |
 | `unbiased_of_feedback` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.AccountJoin.unbiased_of_feedback` |
 | `unitTrader_netWorth_eq` | theorem | 2026-08-11-phase-ii-prediction | registry, note | `Workspace.Deference.Contrib.MagnitudePrediction.unitTrader_netWorth_eq` |
 | `unpredictability_separates` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.SubstitutionSeparation.unpredictability_separates` |
@@ -500,6 +501,37 @@ change, and the count of those is the size of the free choice remaining.
 | `rampG` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.rampG` |
 | `rampG'` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.rampG'` |
 | `toSequence` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.toSequence` |
+| `Bet` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Bet` |
+| `Hyp` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.Hyp` |
+| `a` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.a` |
+| `b` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.b` |
+| `bet` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.bet` |
+| `calledOff` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.calledOff` |
+| `eA` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.eA` |
+| `eB` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.eB` |
+| `eFc` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.eFc` |
+| `eGain` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.eGain` |
+| `eGt` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.eGt` |
+| `eMin` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.eMin` |
+| `eNeg` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.eNeg` |
+| `eSub` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.eSub` |
+| `eWealth` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.eWealth` |
+| `epi` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.epi` |
+| `fc` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.fc` |
+| `forecast` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.forecast` |
+| `gain` | def | 2026-12-05-two-inductor-representation | wiki | `Workspace.Deference.Contrib.CalledOffBet.gain` |
+| `gt` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.gt` |
+| `market` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.market` |
+| `pow2` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Witness.pow2` |
+| `process` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.process` |
+| `qi` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.qi` |
+| `revealed` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.revealed` |
+| `rgain` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.rgain` |
+| `sg` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.sg` |
+| `trades` | def | 2026-12-05-two-inductor-representation | note, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.trades` |
+| `wealth` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.wealth` |
+| `world` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.world` |
+| `z` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.z` |
 | `AddSubagent` | def | 2026-08-12-cartesian-frames | Lean only | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.AddSubagent` |
 | `AgentInert` | def | 2026-08-12-cartesian-frames | note | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.AgentInert` |
 | `BiextEquiv` | def | 2026-08-12-cartesian-frames | note | `Workspace.Deference.Contrib.CartesianFrameBridge.Frame.BiextEquiv` |
@@ -934,7 +966,7 @@ change, and the count of those is the size of the free choice remaining.
 | `qMean` | def | 2026-12-04-cap-on-listed-event | Lean only | `Workspace.Deference.Contrib.ExposureGate.Necessity.qMean` |
 | `roll` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.roll` |
 | `segment` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.World.segment` |
-| `signed` | def | 2026-12-04-cap-on-listed-event | wiki | `Workspace.Deference.Contrib.ExposureGate.Example.signed` |
+| `signed` | def | 2026-12-04-cap-on-listed-event | wiki, prose | `Workspace.Deference.Contrib.ExposureGate.Example.signed` |
 | `signedCharge` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.signedCharge` |
 | `spent` | def | 2026-12-04-cap-on-listed-event | prose | `Workspace.Deference.Contrib.ExposureGate.World.spent` |
 | `world` | def | 2026-12-04-cap-on-listed-event | wiki, note, prose | `Workspace.Deference.Contrib.ExposureGate.Toy.world` |
@@ -3135,7 +3167,7 @@ change, and the count of those is the size of the free choice remaining.
 | `loZ0` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantInductorWitness.loZ0` |
 | `occZ` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantInductorWitness.occZ` |
 | `payoutVec` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantInductorWitness.payoutVec` |
-| `process` | def | 2026-10-22-normative-inductor-integration | wiki, note | `Workspace.Normativity.Contrib.WarrantInductorWitness.process` |
+| `process` | def | 2026-10-22-normative-inductor-integration | wiki, note, prose | `Workspace.Normativity.Contrib.WarrantInductorWitness.process` |
 | `protocol` | def | 2026-10-22-normative-inductor-integration | wiki | `Workspace.Normativity.Contrib.WarrantInductorWitness.protocol` |
 | `res` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantInductorWitness.res` |
 | `rowA4` | def | 2026-10-22-normative-inductor-integration | Lean only | `Workspace.Normativity.Contrib.WarrantInductorWitness.rowA4` |

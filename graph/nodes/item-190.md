@@ -21,6 +21,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event}
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
+  - {kind: decision, ref: 2026-12-06--two-inductor-representation-signed-off}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -48,6 +49,14 @@ suffice: one unforeseen irreversible event is compatible with perfect limiting a
 Obtaining a pathwise certificate is most of the safety problem and is not derived from
 logical induction. The reference plan must include what she does after being asked. No
 maintainer decision is waited on for the statement.
+
+For the setting in which the adviser is a logical inductor, a target with a law of the world is
+stated as T3 in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2): a pessimistic
+charge over a countable class of full models with posterior weight above a threshold, a
+lifetime budget, and the bound `Q(h_0) + Λ + β/w*` when the true law is in the class, with its
+necessity statements N3a to N3c. It is a target, not proved, and it is the companion form with
+a class of models, not the form without a law that this item asks for.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

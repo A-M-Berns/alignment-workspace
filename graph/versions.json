@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "5b889de944a49f2933661cd5",
-  "index.json": "523032e473d977ad9e75683c"
+  "derived.json": "e8984a6cb5bd09cebf502d57",
+  "index.json": "837438d7d71045022425f19d"
  },
- "generated_hash": "9a15562f80cc3f50915b688d",
+ "generated_hash": "451be898d46faa92184d7d83",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -2104,6 +2104,34 @@
    {
     "date": "2026-10-20",
     "normalized": "calibration of the subjective states a decision procedure holds at its decision points is a fairness condition on decision problems and the formal cores results are defences of that condition",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma a conditional price unbiased on the occasions its condition is realised for a market a deductive process strictly increasing forecast days and for each episode a condition and a target sentences a rational floor in 0 1 and realised indicators of the condition and of the target that every world consistent with the deductive process at the next forecast day agrees with if the floors have bounded partial sums the markets prices of the condition and of the conjunction of target and condition at each forecast day are nonnegative every stage of the deductive process has a consistent world the number of episodes at which the condition is realised tends to infinity and no called off trader of either side with a rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the episodes at which the condition is realised the average of the targets indicator less the forecast the smaller of one and the price of the conjunction over the larger of the conditions price and the floor at the forecast day has limsup at most zero and so has the average of the forecast less the targets indicator each average is normalised by the number of realised episodes a called off trader is built from the conditions targets floors and realised indicators alone at each forecast day it stakes a fixed fraction of its settled wealth on buying the conjunction and selling forecast many shares of the condition one side scaled by a gate that closes as the conjunctions price rises above the floored condition price or on the reverse trade the other side",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledoffbet bet unbiased formalizes the claim as the representation reads it the called off bet lemma for a market a deductive process strictly increasing forecast days and for each episode a condition and a target sentences a rational floor in 0 1 and realised indicators of the condition and of the target that every world consistent with the deductive process at the next forecast day agrees with if the floors have bounded partial sums the markets prices of the condition and of the conjunction of target and condition at each forecast day are nonnegative every stage of the deductive process has a consistent world the number of episodes at which the condition is realised tends to infinity and no called off trader of either side with a rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the episodes at which the condition is realised the average of the targets indicator less the forecast the smaller of one and the price of the conjunction over the larger of the conditions price and the floor at the forecast day has limsup at most zero and so has the average of the forecast less the targets indicator each average is normalised by the number of realised episodes a called off trader is built from the conditions targets floors and realised indicators alone at each forecast day it stakes a fixed fraction of its settled wealth on buying the conjunction and selling forecast many shares of the condition one side scaled by a gate that closes as the conjunctions price rises above the floored condition price or on the reverse trade the other side",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledoffbet bet unbiased is accepted by the lean kernel in the repositorys lean library",
     "version": 1
    }
   ],

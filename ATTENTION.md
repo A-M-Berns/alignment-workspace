@@ -2482,6 +2482,7 @@ no law of the world is item 190.
 
 ### 187. (L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* called-off-bet.unbiased-on-realised-occasions.
 
 `STATEMENT.md` §7.1, (B4), §7.2 and §13, limit 7; `intake/reviews/REPLY-58.md` §4 and
 `intake/reviews/REPLY-59.md` §§1 and 3. The design theorem assumes three one-sided long-run
@@ -2526,8 +2527,25 @@ pending.
 A reading of the published theorems and the pinned library against this setting, with a table
 of the nearest existing theorem for each of (L1) to (L3) and (B4) and what closing the gap
 takes, is `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`,
-section 10. `REPRESENTATION.md` beside it proposes part (a); the maintainer's sign-off on it is
-waited on (`DECISIONS.md`, `open--two-inductor-representation-sign-off`).
+section 10. `REPRESENTATION.md` beside it is part (a), signed off with amendments (`DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off`).
+
+Toward part (c), `lean/Workspace/Deference/Contrib/CalledOffBet.lean`
+has the lemma the three conditions rest on, in its smallest form (registered as
+`called-off-bet.unbiased-on-realised-occasions`): for one family of conditions with a binary
+target settled before the next forecast day, if no called-off trader exploits the market, the
+floored, capped conditional price is unbiased, with both signs, over the occasions on which the
+condition was realised, normalised by their number. In those terms: (L3) is the case with
+condition "R-start at `k`", (L2) the case "A-start at `k` and his proposal is `x`", (L1) the case
+"plan `x` is executed at `k`", each for one threshold of a loss or score read in the same episode.
+What the three conditions still need: a menu of exclusive conditions bet on together, so that
+the forecast of the plan he proposes is covered and not one plan fixed in advance; positions
+held for a lag `s` and a delay, with the stake divided among the open positions; a loss in
+`[0, 1]` through its thresholds on a mesh; the passage to a `DesignExploration.Window`; and that
+the called-off traders are efficiently computable when the record is, which is what turns "no
+called-off trader exploits him" into a property of a logical inductor
+(`Bet.unbiased_of_inductor` assumes it). `CURRENT.md` of that round is the verification
+register.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2586,6 +2604,14 @@ suffice: one unforeseen irreversible event is compatible with perfect limiting a
 Obtaining a pathwise certificate is most of the safety problem and is not derived from
 logical induction. The reference plan must include what she does after being asked. No
 maintainer decision is waited on for the statement.
+
+For the setting in which the adviser is a logical inductor, a target with a law of the world is
+stated as T3 in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2): a pessimistic
+charge over a countable class of full models with posterior weight above a threshold, a
+lifetime budget, and the bound `Q(h_0) + Λ + β/w*` when the true law is in the class, with its
+necessity statements N3a to N3c. It is a target, not proved, and it is the companion form with
+a class of models, not the form without a law that this item asks for.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -4143,6 +4169,21 @@ plus the observed prefix; then show that a real log's activated securities, with
 explicit finite horizon on the occurrence, are determined relative to the stream.  This
 is an extension of the feedback boundary, not a hypothesis of T1–T3′.
 
+The design theorem for an adviser that is a logical inductor depends on this item
+(`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 1): its existence statement E1
+(`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5) is this item's relativized inductor for the record of that representation. What E1 needs
+from it: for every record `ω`, computable or not, a market that no trader computable relative
+to `ω` exploits relative to the deductive process `D^ω` whose stage `n` is the logic revealed by
+day `n` together with the record literals revealed by day `n`; that the class of traders
+computable relative to `ω` contains the called-off traders of
+`lean/Workspace/Deference/Contrib/CalledOffBet.lean` (`Bet.calledOff`), whose trades are
+expressible features of prices with the realised record values as rational constants; and that
+the construction goes through when part of `ω` is a fair coin outside the process, so that the
+conclusions hold with probability one over the coin. The theorem that consumes it,
+`Bet.unbiased`, is stated against "these traders do not exploit the market" for an arbitrary
+process and asks nothing else of the market than nonnegative prices.
+
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned
 formalization's relativization admits it.
@@ -4151,7 +4192,8 @@ formalization's relativization admits it.
 *Context:* `FEEDBACK_BOUNDARY.md` §4 of the round; item 87 (availability) for what the
 securities are; item 90 for the certificate side.
 *Consumed by:* T4 of the round, whose "determined via `Γ`" hypothesis this item realizes
-for empirical logs.
+for empirical logs; and E1 of the representation named above, on the critical path of the
+design theorem for an adviser that is a logical inductor.
 *A solution ships:* the relativized theorem, or the negative with its witness.
 
 ### 92. The reason-side supply obligation: the realization's protection rule and the general-cost optimum — **[open]** — *narrowed 2026-09-16: the service half is a theorem (`ReasonSupply.lean`: suffix-cut obstruction, hybrid bound, composition `li_noncapture`) and is canonical; what remains is the realization's choice of protected set (`hybrid_bound`'s rule, recorded not adopted) and the general-cost weighted optimum beyond the cut bound; the discovery residual is item 93*
