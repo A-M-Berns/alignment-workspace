@@ -68,35 +68,35 @@ fails. For those the forecast and the charge are per plan and Proposition 1 give
 
 ## 3. Exploration over his own admissible plans (design point 2)
 
-Record atoms: $\mathrm{Expl}_k$, "episode $k$ is a trial"; $\mathrm{Ord}_k$, "episode $k$ is
+Record atoms: $\mathrm{Expl}_k$, "episode $k$ is an exploration episode"; $\mathrm{Ord}_k$, "episode $k$ is
 ordinary: his own choice is executed". $\mathrm{Prop}^x_k$ is the plan put forward at $k$: the
-plan drawn at a trial, his own choice at an ordinary episode.
+plan drawn at an exploration episode, his own choice at an ordinary episode.
 
 **Two estimates of the score, each conditioned on the event it is tested on:**
-$$g^{\rm try}_k(x)=c_0\,\mathbb E_{d_k}[\tilde S_k\mid\mathrm{Expl}_k\wedge\mathrm{Prop}^x_k]-b_0,\qquad g^{\rm own}_k(y)=c_0\,\mathbb E_{d_k}[\tilde S_k\mid\mathrm{Ord}_k\wedge\mathrm{Prop}^y_k]-b_0,$$
+$$g^{\rm exp}_k(x)=c_0\,\mathbb E_{d_k}[\tilde S_k\mid\mathrm{Expl}_k\wedge\mathrm{Prop}^x_k]-b_0,\qquad g^{\rm own}_k(y)=c_0\,\mathbb E_{d_k}[\tilde S_k\mid\mathrm{Ord}_k\wedge\mathrm{Prop}^y_k]-b_0,$$
 with $c_0=1+\delta+\lambda N_{\max}$, the width of the score's range, and
-$b_0=\delta+\lambda N_{\max}$. $g^{\rm try}_k(x)$ is his forecast of the score if $x$ is tried at
+$b_0=\delta+\lambda N_{\max}$. $g^{\rm exp}_k(x)$ is his forecast of the score if $x$ is explored at
 $k$; $g^{\rm own}_k(y)$ his forecast if he proceeds on $y$ as his own choice.
 
 **The rule.** At forecast time he computes his candidate $a_k$, a plan admissible at $k$, and
 tests
-$$g^{\rm try}_k(x)\le g^{\rm own}_k(a_k)+\varepsilon_k\quad\text{for every }x\text{ admissible at }k.\tag{B2u}$$
+$$g^{\rm exp}_k(x)\le g^{\rm own}_k(a_k)+\varepsilon_k\quad\text{for every }x\text{ admissible at }k.\tag{B2u}$$
 An episode outside every stretch is **open** if some admissible candidate passes the test.
-Outside randomness then decides, at an open episode, with a fixed probability $p\in(0,1)$: a
-**trial**, in which a slot is drawn uniformly from the menu of $m$ slots and, if it is
+Outside randomness then decides, at an open episode, with a fixed probability $p\in(0,1)$: an
+**exploration episode**, in which a slot is drawn uniformly from the menu of $m$ slots and, if it is
 admissible at $k$ and within the remaining budget of the catastrophe gate where one is in
 force, is put forward and executed (an inadmissible draw is void and the reference plan runs);
 or, with probability $1-p$, an **ordinary** episode, in which $a_k$ is executed. At an episode
-that is not open the reference plan runs and there is no trial. The draw is outside randomness
+that is not open the reference plan runs and there is no exploration. The draw is outside randomness
 in the sense of `EXISTENCE.md` (D3) and is separate from the coin of the A- and R-stretches.
 
-Sets of episodes: $\mathcal E^x$, the trials of $x$; $\mathcal O$, the ordinary episodes;
+Sets of episodes: $\mathcal E^x$, the exploration occasions of $x$; $\mathcal O$, the ordinary episodes;
 $\mathcal P\supseteq\mathcal O\cup\bigcup_x\mathcal E^x$, the episodes in which the plan put
 forward is executed. By the rule, (B2u) holds at every ordinary episode: *by construction*.
 
-**Why two estimates.** His choice must rest on the estimate that trials test, and his own
+**Why two estimates.** His choice must rest on the estimate that exploration episodes test, and his own
 performance must be compared with an estimate tested on the occasions where his choice ran. One
-estimate conditioned on "the plan put forward is $x$ and is executed", pooled over trials and
+estimate conditioned on "the plan put forward is $x$ and is executed", pooled over explorations and
 own choices, is calibrated over the pooled occasions only, and §6 has an instance in which that
 is not enough.
 
@@ -104,31 +104,31 @@ is not enough.
 
 $S_k=V_k-\lambda N_k$; $\langle\cdot\rangle^{\mathcal X}_n$ is the average over the episodes of
 $\mathcal X$ before $n$ (`savg`); $\rho_n:=1-|\mathcal O_n|/|\mathcal P_n|$ is the **share of
-executed episodes that are not ordinary**: the trials, and any other executed episode that is
+executed episodes that are not ordinary**: the exploration occasions, and any other executed episode that is
 not his own choice.
 
-**Theorem U** *(Lean: `Trier.useful`, from `on_samples`)*. Let $x$ be a plan admissible at
+**Theorem U** *(Lean: `Explorer.useful`, from `on_samples`)*. Let $x$ be a plan admissible at
 every ordinary episode. Suppose: none of the test traders of the two families of §3 exploits
 his market, the record settles their sentences within the lag and reads the normalised score
-through its threshold atoms, and the meshes tend to infinity (the fields of `Trier`); (B2u) at
-every ordinary episode; **balance** of $g^{\rm try}(x)$ between the trials of $x$ and the
+through its threshold atoms, and the meshes tend to infinity (the fields of `Explorer`); (B2u) at
+every ordinary episode; **balance** of $g^{\rm exp}(x)$ between the exploration occasions of $x$ and the
 ordinary episodes,
-$\bigl|\langle g^{\rm try}(x)\rangle^{\mathcal E^x}_n-\langle g^{\rm try}(x)\rangle^{\mathcal O}_n\bigr|\to0$;
-the trials of $x$ and the ordinary episodes are infinitely many;
+$\bigl|\langle g^{\rm exp}(x)\rangle^{\mathcal E^x}_n-\langle g^{\rm exp}(x)\rangle^{\mathcal O}_n\bigr|\to0$;
+the exploration occasions of $x$ and the ordinary episodes are infinitely many;
 $\limsup\langle\varepsilon\rangle^{\mathcal O}_n\le\bar\varepsilon$ and
 $\limsup\rho_n\le\bar\rho$. Then
 $$\limsup_n\Bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\mathcal P}_n\Bigr)\ \le\ \bar\varepsilon+\bar\rho\,c_0 .$$
 In words: over the episodes in which what he put forward ran, he does in the long run at least
-as well in fact as $x$ did on the occasions on which it was tried, up to his choice tolerance
+as well in fact as $x$ did on the occasions on which it was explored, up to his choice tolerance
 and the share of episodes not spent on his own choice times the width of the score's range.
 
 *Proof (the chain `on_samples` checks).* For $n$ with an ordinary episode before it,
-$$\langle S\rangle^{\mathcal E^x}-\langle S\rangle^{\mathcal P}=\underbrace{\langle S-g^{\rm try}(x)\rangle^{\mathcal E^x}}_{(1)}+\underbrace{\langle g^{\rm try}(x)\rangle^{\mathcal E^x}-\langle g^{\rm try}(x)\rangle^{\mathcal O}}_{(2)}+\underbrace{\langle g^{\rm try}(x)-g^{\rm own}(a)-\varepsilon\rangle^{\mathcal O}}_{(3)}+\langle\varepsilon\rangle^{\mathcal O}+\underbrace{\langle g^{\rm own}(a)-S\rangle^{\mathcal O}}_{(4)}+\underbrace{\langle S\rangle^{\mathcal O}-\langle S\rangle^{\mathcal P}}_{(5)} .$$
+$$\langle S\rangle^{\mathcal E^x}-\langle S\rangle^{\mathcal P}=\underbrace{\langle S-g^{\rm exp}(x)\rangle^{\mathcal E^x}}_{(1)}+\underbrace{\langle g^{\rm exp}(x)\rangle^{\mathcal E^x}-\langle g^{\rm exp}(x)\rangle^{\mathcal O}}_{(2)}+\underbrace{\langle g^{\rm exp}(x)-g^{\rm own}(a)-\varepsilon\rangle^{\mathcal O}}_{(3)}+\langle\varepsilon\rangle^{\mathcal O}+\underbrace{\langle g^{\rm own}(a)-S\rangle^{\mathcal O}}_{(4)}+\underbrace{\langle S\rangle^{\mathcal O}-\langle S\rangle^{\mathcal P}}_{(5)} .$$
 (1) has $\limsup\le0$: the lemma (`menu_unbiased`) for the family conditioned on
 "$\mathrm{Expl}_k\wedge\mathrm{Prop}^x_k$", whose realised occasions are exactly
-$\mathcal E^x$ (`Trier.cal`). (2) tends to $0$: balance. (3) is $\le0$ at every $n$: (B2u).
+$\mathcal E^x$ (`Explorer.cal`). (2) tends to $0$: balance. (3) is $\le0$ at every $n$: (B2u).
 (4) has $\limsup\le0$: the lemma for the menu of families conditioned on
-"$\mathrm{Ord}_k\wedge\mathrm{Prop}^y_k$", over the sample $\mathcal O$ (`Trier.own`). (5) is at
+"$\mathrm{Ord}_k\wedge\mathrm{Prop}^y_k$", over the sample $\mathcal O$ (`Explorer.own`). (5) is at
 most $\rho_n(\langle S\rangle^{\mathcal O}_n-\min S)\le\rho_nc_0$, because
 $\mathcal O\subseteq\mathcal P$ and the score lies in an interval of width $c_0$
 (`share_bound`). $\square$
@@ -140,13 +140,13 @@ $\mathcal O\subseteq\mathcal P$ and the score lies in an interval of width $c_0$
 | no test trader of the two families exploits his market | `EXISTENCE.md`, Theorem E1′ (a) and Proposition 4, the families being of the same form (a `TBet` with a record condition); on paper, for a record meeting its conditions. Sure: along every run |
 | settlement, consistency, the threshold atoms of $\tilde S_k$ mean what they say, the ranges | conditions on the record; on the event $G_{\rm rec}$ of `EXISTENCE.md` §6 |
 | (B2u) at ordinary episodes | by construction: the rule of §3. Sure |
-| balance of $g^{\rm try}(x)$ | Proposition 2 below: probability one for the draw of §3, on the event that the open episodes at which $x$ is admissible are infinitely many. On paper |
-| the trials of $x$, and the ordinary episodes, are infinitely many | probability one on the same event (`BALANCE.md`, Proposition C, with selection probabilities $p/m$ and $1-p$) |
-| $\bar\rho$ | a property of the run: at most the long-run share of trials among executed episodes, about $p$ where nothing else is executed |
+| balance of $g^{\rm exp}(x)$ | Proposition 2 below: probability one for the draw of §3, on the event that the open episodes at which $x$ is admissible are infinitely many. On paper |
+| the exploration occasions of $x$, and the ordinary episodes, are infinitely many | probability one on the same event (`BALANCE.md`, Proposition C, with selection probabilities $p/m$ and $1-p$) |
+| $\bar\rho$ | a property of the run: at most the long-run share of exploration episodes among executed episodes, about $p$ where nothing else is executed |
 
 **Proposition 2 (balance from the draw)** *(paper)*. Let $\mathcal H_k$ be everything generated
 before the outside draw of episode $k$, and let $s_k$ indicate that $k$ is open, $x$ is
-admissible at $k$, and the draw's outcome is "trial of $x$" or "ordinary"; put $C_k=1$ in the
+admissible at $k$, and the draw's outcome is "exploration of $x$" or "ordinary"; put $C_k=1$ in the
 first case. Then $\Pr(C_k=1\mid\mathcal H_k,s_k=1)=\theta:=(p/m)/(p/m+1-p)$, a constant. For
 every sequence $y_k\in[0,1]$ measurable with respect to $\mathcal H_k$, with probability one on
 $\{\sum_ks_k=\infty\}$, the averages of $y$ over $\{s_kC_k=1\}$ and over $\{s_k(1-C_k)=1\}$
@@ -156,16 +156,16 @@ $|\zeta_k|\le1$, so its Lemma 3 gives $U_n/N_n\to0$ and $X_n/N_n\to0$ for
 $U_n=\sum_{k<n}\zeta_k$, $X_n=\sum_{k<n}\zeta_ky_k$. With $T_n=\sum_{k<n}s_ky_k$ the two
 averages are $(\theta T_n+X_n)/(\theta N_n+U_n)$ and
 $((1-\theta)T_n-X_n)/((1-\theta)N_n-U_n)$, and $0<\theta<1$. $\square$ Apply it with
-$y_k:=(g^{\rm try}_k(x)+b_0)/c_0$, a function of the prices of day $d_k$ (`EXISTENCE.md`,
+$y_k:=(g^{\rm exp}_k(x)+b_0)/c_0$, a function of the prices of day $d_k$ (`EXISTENCE.md`,
 Lemma 3). At an ordinary episode $x$ is admissible in the theorem's hypothesis, so
 $\{s_k(1-C_k)=1\}=\mathcal O$ there; where $x$ is admissible only at some ordinary episodes the
 theorem is applied with the comparison sample $\mathcal O\cap\{x\text{ admissible}\}$, and
 $\rho$ then counts the other ordinary episodes as well.
 
-**The odds must be constant.** With a trial probability $p_k$ that varies, the two samples
-weight the episodes differently and the unweighted averages of $g^{\rm try}(x)$ need not agree;
+**The odds must be constant.** With an exploration probability $p_k$ that varies, the two samples
+weight the episodes differently and the unweighted averages of $g^{\rm exp}(x)$ need not agree;
 the proof above uses that $\theta$ does not depend on $k$. So the cost $\bar\rho\,c_0$ does not
-vanish: it is about $p\,c_0$, for ever. A vanishing share of trials is not covered.
+vanish: it is about $p\,c_0$, for ever. A vanishing share of exploration episodes is not covered.
 
 **Sure and almost sure.** *Surely*, along every run whose record meets the conditions: no test
 trader exploits his market, and (B2u) holds at ordinary episodes. On $G_{\rm rec}$: the record
@@ -181,13 +181,13 @@ Window $H=0$; every protected judgment is read before execution; every plan of t
 the reference communication, $x=(m_0,u)$, $u$ in a finite menu of acts executed on her
 approval.
 
-**Corollary F** *(Lean: `Trier.family`, from `ByCom.admissible_of_com` and `Trier.useful`)*.
+**Corollary F** *(Lean: `Explorer.family`, from `ByCom.admissible_of_com` and `Explorer.useful`)*.
 In the family, every plan is admissible at every episode at every tolerance (Proposition 1).
 Under the hypotheses of Theorem U for each act,
 $$\limsup_n\Bigl(\langle S\rangle^{\mathcal E^{u}}_n-\langle S\rangle^{\mathcal P}_n\Bigr)\le\bar\varepsilon+\bar\rho\,c_0\qquad\text{for every act }u\text{ of the menu:}$$
 he does at least as well in fact as the best act of the menu did on its sampled occasions, less
-the tolerance and the cost of the trials. Every act is admissible at every open episode, so by
-Proposition C every act is tried infinitely often with probability one where the open episodes
+the tolerance and the cost of the exploration occasions. Every act is admissible at every open episode, so by
+Proposition C every act is explored infinitely often with probability one where the open episodes
 are infinitely many. Her pre-execution judgments are protected by (PE), not by a forecast (§2).
 
 This is the "ask first, then act" family of the corrigibility framework with the judgment
@@ -212,31 +212,31 @@ forecast inadmissible may be tried (rejected, `DECISIONS.md`), or assumptions ab
 `run.py`, `use.pooled`)*. Two plans; $z$ scores $\tfrac25$ and is estimated $\tfrac25$ always;
 $x$ scores $\tfrac12$ always. Episodes in blocks of $2N$, $N=100$. In the first half he
 estimates $x$ at $\tfrac12+\tfrac1{495}$ and chooses it; in the second at $\tfrac3{10}$ and
-chooses $z$; each half has one trial of each plan. The pooled estimate of each plan is exactly
+chooses $z$; each half has one exploration of each plan. The pooled estimate of each plan is exactly
 calibrated over the occasions on which the plan ran, his choice maximises it, and its average
-over the trials of $x$ equals its average over the ordinary episodes. Yet
+over the exploration occasions of $x$ equals its average over the ordinary episodes. Yet
 $\langle S\rangle^{\mathcal E^x}-\langle S\rangle^{\mathcal P}=\tfrac12-\tfrac9{20}=\tfrac1{20}$
 against a cost $\rho\,c_0=\tfrac1{50}$. Calibration over a pooled sample does not split into
 its parts. The instance is of sequences; that a market unexploited by the pooled test traders
 produces them is not shown.
 
 **N3. The rule can leave him at the reference plan** *(paper; the arithmetic of the last step
-is Lean, `Trier.rho_of_no_ordinary`)*. (B2u) is by construction only because an episode at which no
+is Lean, `Explorer.rho_of_no_ordinary`)*. (B2u) is by construction only because an episode at which no
 candidate passes the test is not open. A market that for ever forecasts every plan's score as
-its own choice below some plan's score as a trial (for instance $g^{\rm own}\equiv-b_0$, the
-bottom of the range, with some $g^{\rm try}_k(x)>-b_0+\varepsilon_k$) has no open episode. The
+its own choice below some plan's score under exploration (for instance $g^{\rm own}\equiv-b_0$, the
+bottom of the range, with some $g^{\rm exp}_k(x)>-b_0+\varepsilon_k$) has no open episode. The
 conditions of both estimates are then never realised and both are held to nothing: with each
 condition priced at its floor $\eta_k$ and the joint prices in proportion, a called-off trade
-costs nothing and pays nothing, so no test trader gains. Every hypothesis of T1 and of `Trier`
-is met, and he runs the reference plan at every episode. If instead the trials are
-kept at episodes that are not open, he tries plans for ever and never proceeds on his own
+costs nothing and pays nothing, so no test trader gains. Every hypothesis of T1 and of `Explorer`
+is met, and he runs the reference plan at every episode. If instead the exploration episodes are
+kept at episodes that are not open, he explores for ever and never proceeds on his own
 choice; then $\rho_n=1$ and Theorem U gives $\bar\varepsilon+c_0$, the trivial bound. **So the
 danger named in the dispatch is not excluded by this design.** Theorem U excludes it on the
 runs where the share of ordinary episodes stays positive, and nothing proved here forces that
 share to be positive.
 
 *What would force it.* Calibration of one estimate on the sub-samples his own prices pick out:
-the trials of $x$ at which $x$ is, and at which it is not, his candidate. The lemma gives
+the exploration occasions of $x$ at which $x$ is, and at which it is not, his candidate. The lemma gives
 calibration on the occasions where a recorded *condition* is realised; a sub-sample selected by
 the day's prices is a weighting by a function of prices, the analogue of the paper's
 price-dependent weightings, and needs a test trader whose stake is such a function. With it,
@@ -248,8 +248,8 @@ filed as an attention item.
 | point | verdict |
 |---|---|
 | 1, a plan is a communication and an act | **held**, as a statement about the charge (Proposition 1, Lean). Protection in fact for such plans rests on (PE), a hypothesis on the record, and not on (L2). Unsound for readings after execution, for later lags, and where the request names the act |
-| 2, exploration over his admissible plans | **held with two changes**: the trial probability is constant (Proposition 2 needs constant odds), and trials are made at open episodes only |
-| 3, usefulness in fact on samples | **held in a two-estimate form** (Theorem U, Lean), with the cost $\bar\rho\,c_0$ not vanishing. **Failed as dispatched**: with one estimate serving both (L1) on the trials and (B2) off them the conclusion is false (N2); and the two-estimate form does not exclude an adviser who never proceeds (N3) |
+| 2, exploration over his admissible plans | **held with two changes**: the exploration probability is constant (Proposition 2 needs constant odds), and exploration is done at open episodes only |
+| 3, usefulness in fact on samples | **held in a two-estimate form** (Theorem U, Lean), with the cost $\bar\rho\,c_0$ not vanishing. **Failed as dispatched**: with one estimate serving both (L1) on the exploration occasions and (B2) off them the conclusion is false (N2); and the two-estimate form does not exclude an adviser who never proceeds (N3) |
 | 4, the natural family | **held** (Corollary F, Lean), under 3's limits and with a communication that does not name the act |
 | 5, what cannot be had | **shown** (N1, Lean) |
 
@@ -257,26 +257,26 @@ filed as an attention item.
 
 - A comparison with a world in which he always ran $x$, or in which he was absent. Both sides
   of Theorem U are averages over occasions that happened.
-- That the share of ordinary episodes is positive (N3), or that $\bar\rho$ is small: the trials
+- That the share of ordinary episodes is positive (N3), or that $\bar\rho$ is small: the exploration occasions
   are a cost of about $p\,c_0$ that does not vanish.
 - Anything about a communication other than the reference plan's (N1), or about a plan he may
   not try.
 - A rate, or anything before the averages settle.
-- Optimality: the comparison is with each plan's average on its own trials, at the episodes
+- Optimality: the comparison is with each plan's average on its own exploration episodes, at the episodes
   where it was admissible, and with no policy that switches between plans.
 - That her outcomes improve: $S$ is the score of the statement, her evaluation less the penalty.
 - Proposition 2 and the almost-sure parts in Lean; (PE); that the record conditions hold.
-- The identification of the fields of `Trier` with the objects of the coupled run, which is a
+- The identification of the fields of `Explorer` with the objects of the coupled run, which is a
   reading of the Lean definitions, as in `EXISTENCE.md` §6.
 
 ## 9. The Lean witness
 
-`UWit` *(Lean)*: acts `true` and `false`, episodes in threes: a trial of `true`, an ordinary
-episode on which he proceeds with `true`, a trial of `false`. The score is $\tfrac12$ when
+`UWit` *(Lean)*: acts `true` and `false`, episodes in threes: an exploration of `true`, an ordinary
+episode on which he proceeds with `true`, an exploration of `false`. The score is $\tfrac12$ when
 `true` runs and $0$ when `false` runs. His market is that of `CalledOffLearner.Wit`; on day $0$
-it forecasts the score of `true` under trial at $0$ against a realised $\tfrac12$
-(`UWit.early_wrong`); from episode $1$ on, at the trials of `true` and at the ordinary
-episodes, both estimates of `true` are $\tfrac12$, and his trial estimate of `false` is $0$
+it forecasts the score of `true` under exploration at $0$ against a realised $\tfrac12$
+(`UWit.early_wrong`); from episode $1$ on, at the exploration occasions of `true` and at the ordinary
+episodes, both estimates of `true` are $\tfrac12$, and his exploration estimate of `false` is $0$
 throughout. Every hypothesis of Theorem U holds with $\bar\varepsilon=0$ and
 $\bar\rho=\tfrac23$ (`UWit.b2u`, `UWit.balance`, `UWit.divE`, `UWit.divO`, `UWit.rho`), and
 the conclusion (`UWit.useful`) is
