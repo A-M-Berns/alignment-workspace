@@ -221,7 +221,7 @@ its parts. The instance is of sequences; that a market unexploited by the pooled
 produces them is not shown.
 
 **N3. The rule can leave him at the reference plan** *(paper; the arithmetic of the last step
-is Lean, `rho_of_no_ordinary`)*. (B2u) is by construction only because an episode at which no
+is Lean, `Trier.rho_of_no_ordinary`)*. (B2u) is by construction only because an episode at which no
 candidate passes the test is not open. A market that for ever forecasts every plan's score as
 its own choice below some plan's score as a trial (for instance $g^{\rm own}\equiv-b_0$, the
 bottom of the range, with some $g^{\rm try}_k(x)>-b_0+\varepsilon_k$) has no open episode. The
@@ -275,8 +275,9 @@ filed as an attention item.
 episode on which he proceeds with `true`, a trial of `false`. The score is $\tfrac12$ when
 `true` runs and $0$ when `false` runs. His market is that of `CalledOffLearner.Wit`; on day $0$
 it forecasts the score of `true` under trial at $0$ against a realised $\tfrac12$
-(`UWit.early_wrong`), and from episode $1$ on both estimates of `true` are $\tfrac12$ and both
-of `false` are $0$. Every hypothesis of Theorem U holds with $\bar\varepsilon=0$ and
+(`UWit.early_wrong`); from episode $1$ on, at the trials of `true` and at the ordinary
+episodes, both estimates of `true` are $\tfrac12$, and his trial estimate of `false` is $0$
+throughout. Every hypothesis of Theorem U holds with $\bar\varepsilon=0$ and
 $\bar\rho=\tfrac23$ (`UWit.b2u`, `UWit.balance`, `UWit.divE`, `UWit.divO`, `UWit.rho`), and
 the conclusion (`UWit.useful`) is
 $\limsup(\langle S\rangle^{\mathcal E^{\tt true}}_n-\langle S\rangle^{\mathcal P}_n)\le\tfrac23$;
