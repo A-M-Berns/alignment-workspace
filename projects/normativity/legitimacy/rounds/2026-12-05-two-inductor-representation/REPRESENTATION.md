@@ -13,8 +13,9 @@ proved*, or names the Lean declaration or the proof on paper that stands for it,
 registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md`, `BALANCE.md`,
 `ONEOFF.md`) has been checked by no machine; mathematical reviews 62 and 63 each read an
 earlier text of them, neither checked the library's declarations, and their present texts,
-which answer review 63, have been read by nobody outside (`REVIEWS.md`). `USEFULNESS.md` and
-`NOCOVERAGE.md` have been read by nobody outside.
+which answer review 63, have been read by nobody outside (`REVIEWS.md`). Review 64 read an
+earlier text of `USEFULNESS.md`; its present text, `NOCOVERAGE.md` and `TWOINDUCTOR.md` have
+been read by nobody outside.
 Repairs marked *proposed* have been read by no reviewer.
 Assessments are the executor's. `READING.md` has the sources; "R§n" is its section n. All names
 are provisional.

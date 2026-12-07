@@ -563,7 +563,9 @@ family.
 | `bR (j,s)` | $\mathrm R_k$ | $\Lambda^{j,t}_{k+s}$ | $M_{k+s}$ | $d_{k+s+\Delta}$ | $s+\Delta-1$ |
 
 (R1) holds for them when $n\mapsto$ "is $n$ some $d_k$, and which" is computable in time
-polynomial in $n$. For (R2) and (R3), for each shift $s$ a family uses, the mesh $M_{k+s}$, the
+polynomial in $n$. Each family uses a finite collection of fixed shifts $s\le H$; a shift that
+grew with the episode would need bounds uniform in that further input, and is not covered. For
+(R2) and (R3), for each shift $s$ a family uses, the mesh $M_{k+s}$, the
 rational parameters and the formulas of the family at $k$ must be computable from the family's
 episode input in time polynomial in its trading day $d_k$, with their encoded lengths and the
 mesh bounded by polynomials in $d_k$. A bound on the size of $M_{k+s}$ together with an
@@ -576,6 +578,14 @@ $d_{k+s}\le r_s(d_k)$. The example $d_k=3k$, $M_k=k+1$, $\eta_k=2^{-k}$ meets th
 trading day, takes the trader out of the proposition. The first row needs threshold atoms of the normalised score
 $\tilde S_k$ itself in the record: thresholds of $V_k$ on the grid $t/M_k$ together with $N_k$
 do not determine them. The representation's §1 names them.
+
+**The argument covers the families and the rule it was checked for.** Proposition 4 and
+Corollary 5 are for the three families of the table and the rule of choosing that maximises one
+estimate. A further family (the two exploration families and the weighted test traders of
+`USEFULNESS.md`, the gated traders of `TWOINDUCTOR.md`) or another rule of selection (the test
+of two estimates, the mixed rule) is covered only after (R1) to (R4), (S1) to (S3) and the order
+of generation within a day have been checked for it. Those checks are argued in the documents
+named, each for its own family, and are not made here.
 
 ## 6. Corollary
 

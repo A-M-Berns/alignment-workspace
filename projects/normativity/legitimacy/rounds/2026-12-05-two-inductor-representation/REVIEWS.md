@@ -5,6 +5,7 @@
 | 61 | 2026-12-06 | `REPRESENTATION.md` as signed off, `intake/REPRESENTATION-amendments.md` and `READING.md` §9, identifiers replaced by `[ref]` | `intake/reviews/REPLY-61.md` | `intake/reviews/BRIEF-61.md` |
 | 62 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `caccb491`, identifiers replaced by `[ref]` | `intake/reviews/REPLY-62.md` | `intake/reviews/BRIEF-62.md` |
 | 63 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `f87ed325`, the texts repaired after review 62, identifiers replaced by `[ref]` | `intake/reviews/REPLY-63.md` | `intake/reviews/BRIEF-63.md` |
+| 64 | 2026-12-07 | `USEFULNESS.md` as the fifth follow-up left it (two estimates and a test; §§4A to 4C not yet written), the repaired passages of `EXISTENCE.md` §§5 and 6, and the proposal for one estimate with a price-weighted lemma, identifiers replaced by `[ref]` | `intake/reviews/REPLY-64.md` | `intake/reviews/BRIEF-64.md` |
 
 Review 61 is an outside design review. It read the brief only and certifies no theorem number
 and no library interface. It keeps the record-based representation. "R" below is
@@ -30,6 +31,40 @@ arguments of O, with an effectiveness qualification. The texts that answer it ha
 by nobody outside. What neither reading checked: the paper's numbering and wording; every
 library declaration, the node counts and witness implementations among them; the
 field-by-field correspondence of E §6.
+
+Review 64 is an outside mathematical review of the usefulness statements, under the same
+restriction. Its judgment: Theorem U's inequality is sound under its stated hypotheses, and
+Proposition 2 is correct for the samples it defines; the weighted lemma is a sound target whose
+trader hypothesis has to be explicit; the proposed passage from the weighted sample to the
+exploration sample needs the score to be independent of the exploration label, and fails
+without it for one plan with exact forecasts; a design that assigns the label after the score
+settles meets that condition. The sixth follow-up, which did not have the reply, reached the
+label condition and that design independently (U §4B, (LB)). "U" below is `USEFULNESS.md`. The
+texts that answer review 64 have been read by nobody outside.
+
+## Review 64: each finding and where it is answered
+
+| document | finding | answered in |
+|---|---|---|
+| U | the catastrophe gate must constrain ordinary selections; a comparator must be exploration-eligible, not only admissible | U §3, *The gate binds every execution*; Theorem U; the table's row on balance; Proposition 2 |
+| U | $\rho_n$ is the total non-ordinary share; the table's inequality for $\bar\rho$ pointed the wrong way | U §4, the definition of $\rho_n$; the table's last row |
+| U | the forecasts used in Proposition 2 must be bounded; an unclipped ratio can exceed one on an incoherent market | U §4, *The bounded forecast convention* |
+| U | "best act" keeps its sampled meaning, the maximum inside the $\limsup$ | U §5, Corollary F |
+| U | Proposition 2: $s_k$ need not be predictable; the normalisation by the selected count | U §4, Proposition 2, second sentence; its proof already normalises by $N_n$ through `BALANCE.md` Lemma 3 |
+| U | (PE) is a condition on the loss, stronger than "the judgment was expressed before execution"; measurability before the coin is a separate assumption | U §1, (PE) and (PE⁺); §2 |
+| U | the literal message being the same is not enough; approval of a menu is a matter of authority | U §1, *The communication must be the same to her* |
+| U | forecasts per communication for a communication other than the reference one need their own calibration conditions and families | **not taken further:** U §1 defines them conditioned on $\mathrm A_k\wedge\mathrm{Com}^m_k$, a family of the lemma's form; no theorem here uses them (U §6, N1; §8) |
+| U | N1 supports an impossibility claim about the displayed hypotheses only | U §6, N1, reworded |
+| U | N3: "every hypothesis is met" and "a positive ordinary share is what Theorem U needs" are too strong | U §6, N3, both sentences reworded |
+| U | N2's arithmetic is correct; it is an instance of sequences | U §6, N2 (unchanged; `run.py`, `use.pooled`) |
+| E | a finite collection of fixed shifts; an argument for one rule and three families does not cover another | `EXISTENCE.md` §5, the two paragraphs around the family table |
+| E | the corollary's sure, on-$G_{\rm rec}$ and almost-sure parts are correctly separated | no change |
+| U | the weighted lemma: continuity of the weight is not enough; the weighted traders are further families, to be named among those assumed unexploited, with membership in the class shown | U §4A, Lemma W (*What is asked of the weight*: a feature of rank at most the forecast day, value in $[0,1]$; proved in Lean under non-exploitation of the weighted traders, `weighted_unbiased`); U §4B, *The families assumed unexploited*. Membership is argued, checked by nothing (U §8) |
+| U | **the principal gap:** conditional odds given the plan put forward do not give the transfer; the score must be independent of the label | U §4B, (LB), with the design that draws the label after the score; the instance *(LB) is needed for this form*; Proposition U1′ without it |
+| U | the continuous rule holds for a fixed menu admissible at every episode with $\varepsilon_k>0$; a uniform draw from a varying admissible set has another probability | U §4A, *The mixed rule*; §4B, *The families assumed unexploited* |
+| U | a shorter proof from pooled calibration and exploration calibration; the bound $(1-p)\bar\varepsilon+p(1-\tfrac1m)c_0$ | **not proved here:** U §4B, *A sharper constant*; it needs the pooled lower-side traders, which Theorem U1 does not assume |
+| U | a vanishing exploration share: the difference of running averages fails; a comparison with an inverse-probability-weighted sample under a schedule $p_k\asymp k^{-1/2}$ | U §4C: the failure by another instance, and Proposition V, a comparison weighted by $p_k$, in outline. **Not taken:** the reviewer's inverse-probability-weighted benchmark and its schedule, which is a further target |
+| U | limits: samples of the actual history, no rate, the score is not welfare, authority is not established | U §8 |
 
 ## Review 63: each finding and where it is answered
 

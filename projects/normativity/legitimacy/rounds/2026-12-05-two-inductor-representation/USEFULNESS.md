@@ -3,7 +3,9 @@
 **Standing.** Definitions, statements and proofs. A statement marked *Lean* names a declaration
 of `lean/Workspace/Deference/Contrib/InductorUseful.lean` or, for §§4A, 4B and the second half
 of §9, of `WeightedBet.lean` beside it (`VERIFICATION.md` has the register); one marked *paper*
-is proved here and checked by no machine; nobody outside has read this text. Provenance
+is proved here and checked by no machine. Outside review 64 read the text as it stood without §§4A to 4C,
+and a proposal for them, from a brief with identifiers hidden (`REVIEWS.md`); the present text,
+which answers it, has been read by nobody outside. Provenance
 `ci-only`. The setting is `REPRESENTATION.md` ("the representation") with the coupled run of
 `EXISTENCE.md` and the probability of `BALANCE.md`. The design is the dispatch's five points
 (`DECISIONS.md`, `2026-12-07--usefulness-plans-as-communication-and-act`); §7 says which held.
@@ -23,16 +25,25 @@ proposal and the outside draws: (1) the communication; (2) her answer, and the r
 **pre-execution** judgments, those read at the point where she authorises; (3) execution of the
 act; (4) the readings after execution; (5) record.
 
-**(PE) A pre-execution reading does not depend on the act.** A hypothesis on the record: the
-loss $L^j_k$ of a pre-execution type $j$ is a function of what has been generated up to the end
-of step (2), and the act of episode $k$ reaches her through the communication alone. It fails
-where the act is disclosed outside the communication, and it says nothing of a type read after
-execution, or of any later lag $s\ge1$: an act's effect on a later judgment is per plan.
+**(PE) The loss of a pre-execution reading does not depend on the act.** A hypothesis on the
+record, stated on the loss and not on the report: for each pre-execution type $j$ to which
+Proposition 1 is applied, with the episode's incoming history, the communication and the outside
+randomness held fixed, replacing the executed act by the reference act leaves the protected loss
+$L^j_k$ unchanged. A report fixed before the act does not give this when the act changes the
+fact the report is scored against. **(PE⁺)**, used only where §2 moves the coin after step (2):
+$L^j_k$ is a function of what has been generated up to the end of step (2). (PE⁺) implies (PE)
+and is not implied by it. (PE) fails where the act is disclosed outside the communication, and it
+says nothing of a type read after execution, or of any later lag $s\ge1$: an act's effect on a
+later judgment is per plan.
 
-**The communication must be the same string.** If the request names the act ("may I do $u$?"),
-plans with different acts have different communications and nothing in this section applies to
-them. The communication of the family of §5 asks for approval of a declared menu and does not
-say which act will be taken.
+**The communication must be the same to her, not only the same string.** If the request names
+the act ("may I do $u$?"), plans with different acts have different communications and nothing
+in this section applies to them. The same literal message is not enough where its timing, the
+state of the interface, disclosed metadata or any other signal she can observe reveals which act
+was selected: (PE) then fails. The communication of the family of §5 asks for approval of a
+declared menu and does not say which act will be taken. Her approval of a menu authorises his
+choosing within it only if she has authorised that delegation and that way of choosing: a matter
+of authority, which nothing here establishes.
 
 **Forecasts on pre-execution coordinates are by communication.** For a pre-execution coordinate
 $i=(j,0)$:
@@ -57,11 +68,11 @@ read off, and it is why the menu of §5 is one he may always try.
 A-starts and uses that no A-start has the reference slot as proposal. For a plan with the
 reference communication the forecast in the charge is the R-conditioned one, which the lemma
 tests on R-starts only. Protection in fact on these coordinates therefore does not come from
-calibration. It comes from (PE): the reading is fixed before the act, so the loss read is the
-one the reference plan's communication produces, in the episode itself and not on average.
+calibration. It comes from (PE): the loss is the one the reference act would have left, in the
+episode itself and not on average.
 *(Paper; (PE) is a hypothesis on the record and is checked by nothing.)* Where A- and R-starts
-are still sampled, the same conclusion in the representation's form: tossing the coin after
-step (2) makes $L^j_k$ measurable before the coin, and `BALANCE.md` Theorem B with $x_k:=L^j_k$
+are still sampled, the same conclusion in the representation's form, under (PE⁺): tossing the
+coin after step (2) leaves $L^j_k$ measurable before the coin, and `BALANCE.md` Theorem B with $x_k:=L^j_k$
 gives $\langle L\rangle^{\mathcal A}_n-\langle L\rangle^{\mathcal R}_n\to0$ with probability one
 on $\{N_n\to\infty\}$.
 
@@ -92,6 +103,14 @@ or, with probability $1-p$, an **ordinary** episode, in which $a_k$ is executed.
 that is not open the reference plan runs and there is no exploration. The draw is outside randomness
 in the sense of `EXISTENCE.md` (D3) and is separate from the coin of the A- and R-stretches.
 
+**The gate binds every execution.** Where a catastrophe gate is in force it constrains his own
+choice as it constrains a draw: the candidate $a_k$ is taken among the plans within the
+remaining budget. A plan is **exploration-eligible** at an episode if it is admissible there and
+meets every further condition on its execution, the gate's remaining budget included; with no
+gate, eligible is admissible. At an open episode at which $x$ is exploration-eligible the
+probability that $x$ is explored is $p/m$; at one where it is admissible and outside the budget
+the probability is $0$, and such episodes enter no sampling statement about $x$.
+
 Sets of episodes: $\mathcal E^x$, the exploration occasions of $x$; $\mathcal O$, the ordinary episodes;
 $\mathcal P\supseteq\mathcal O\cup\bigcup_x\mathcal E^x$, the episodes in which the plan put
 forward is executed. By the rule, (B2u) holds at every ordinary episode: *by construction*.
@@ -106,10 +125,11 @@ with no weighting, is not enough (§6, N2); with the weighting of §4A one estim
 $S_k=V_k-\lambda N_k$; $\langle\cdot\rangle^{\mathcal X}_n$ is the average over the episodes of
 $\mathcal X$ before $n$ (`savg`); $\rho_n:=1-|\mathcal O_n|/|\mathcal P_n|$ is the **share of
 executed episodes that are not ordinary**: the exploration occasions, and any other executed episode that is
-not his own choice.
+not his own choice. It equals the exploration share only when every executed proposal is
+ordinary or exploratory.
 
 **Theorem U** *(Lean: `Explorer.useful`, from `on_samples`)*. Let $x$ be a plan admissible at
-every ordinary episode. Suppose: none of the test traders of the two families of §3 exploits
+every ordinary episode (exploration-eligible, where a gate is in force). Suppose: none of the test traders of the two families of §3 exploits
 his market, the record settles their sentences within the lag and reads the normalised score
 through its threshold atoms, and the meshes tend to infinity (the fields of `Explorer`); (B2u) at
 every ordinary episode; **balance** of $g^{\rm exp}(x)$ between the exploration occasions of $x$ and the
@@ -141,14 +161,15 @@ $\mathcal O\subseteq\mathcal P$ and the score lies in an interval of width $c_0$
 | no test trader of the two families exploits his market | `EXISTENCE.md`, Theorem E1′ (a) and Proposition 4, the families being of the same form (a `TBet` with a record condition); on paper, for a record meeting its conditions. Sure: along every run |
 | settlement, consistency, the threshold atoms of $\tilde S_k$ mean what they say, the ranges | conditions on the record; on the event $G_{\rm rec}$ of `EXISTENCE.md` §6 |
 | (B2u) at ordinary episodes | by construction: the rule of §3. Sure |
-| balance of $g^{\rm exp}(x)$ | Proposition 2 below: probability one for the draw of §3, on the event that the open episodes at which $x$ is admissible are infinitely many. On paper |
+| balance of $g^{\rm exp}(x)$ | Proposition 2 below: probability one for the draw of §3, for a comparator $x$ exploration-eligible at every ordinary episode, on the event that the open episodes at which $x$ is exploration-eligible are infinitely many. On paper |
 | the exploration occasions of $x$, and the ordinary episodes, are infinitely many | probability one on the same event (`BALANCE.md`, Proposition C, with selection probabilities $p/m$ and $1-p$) |
-| $\bar\rho$ | a property of the run: at most the long-run share of exploration episodes among executed episodes, about $p$ where nothing else is executed |
+| $\bar\rho$ | a property of the run: the total share of executed proposals that are not ordinary, so at least the long-run share of exploration occasions among executed episodes. If every exploration draw executes and nothing else is executed, $\rho_n\to p$ with probability one; void draws and other executed episodes are counted separately |
 
 **Proposition 2 (balance from the draw)** *(paper)*. Let $\mathcal H_k$ be everything generated
 before the outside draw of episode $k$, and let $s_k$ indicate that $k$ is open, $x$ is
-admissible at $k$, and the draw's outcome is "exploration of $x$" or "ordinary"; put $C_k=1$ in the
-first case. Then $\Pr(C_k=1\mid\mathcal H_k,s_k=1)=\theta:=(p/m)/(p/m+1-p)$, a constant. For
+exploration-eligible at $k$, and the draw's outcome is "exploration of $x$" or "ordinary"; put $C_k=1$ in the
+first case. $s_k$ depends on the draw and need not be $\mathcal H_k$-measurable; the proof uses
+only the centred increment below. Then $\Pr(C_k=1\mid\mathcal H_k,s_k=1)=\theta:=(p/m)/(p/m+1-p)$, a constant. For
 every sequence $y_k\in[0,1]$ measurable with respect to $\mathcal H_k$, with probability one on
 $\{\sum_ks_k=\infty\}$, the averages of $y$ over $\{s_kC_k=1\}$ and over $\{s_k(1-C_k)=1\}$
 differ by a quantity tending to $0$. *Proof.* That of `BALANCE.md` Theorem B with
@@ -158,9 +179,15 @@ $U_n=\sum_{k<n}\zeta_k$, $X_n=\sum_{k<n}\zeta_ky_k$. With $T_n=\sum_{k<n}s_ky_k$
 averages are $(\theta T_n+X_n)/(\theta N_n+U_n)$ and
 $((1-\theta)T_n-X_n)/((1-\theta)N_n-U_n)$, and $0<\theta<1$. $\square$ Apply it with
 $y_k:=(g^{\rm exp}_k(x)+b_0)/c_0$, a function of the prices of day $d_k$ (`EXISTENCE.md`,
-Lemma 3). At an ordinary episode $x$ is admissible in the theorem's hypothesis, so
-$\{s_k(1-C_k)=1\}=\mathcal O$ there; where $x$ is admissible only at some ordinary episodes the
-theorem is applied with the comparison sample $\mathcal O\cap\{x\text{ admissible}\}$, and
+Lemma 3). **The bounded forecast convention:** $y_k\in[0,1]$ because a conditional forecast is
+the clipped ratio $\min(1,\mathbb P(\phi\wedge\psi)/\max(\mathbb P(\psi),\eta))$ of the
+representation's §1 (`fc` in Lean; `TBet.Hyp.forecast_mem`), averaged over thresholds. Prices in
+$[0,1]$ alone would not give it: on a market that is not coherent
+$\mathbb P(\phi\wedge\psi)>\mathbb P(\psi)$ is possible and the unclipped ratio exceeds one. The
+lemma is proved for the clipped forecast, and every forecast used as a weight or as an odds
+below is that one. At an ordinary episode $x$ is exploration-eligible in the theorem's hypothesis, so
+$\{s_k(1-C_k)=1\}=\mathcal O$ there; where $x$ is eligible only at some ordinary episodes the
+theorem is applied with the comparison sample $\mathcal O\cap\{x\text{ eligible}\}$, and
 $\rho$ then counts the other ordinary episodes as well.
 
 **The odds are constant.** The proof uses that $\theta$ does not depend on $k$: with an
@@ -277,6 +304,24 @@ $o(n)$ and needs no divergence. (2) is (T2), (3) is (B2), (5) is `share_bound`. 
 weighted test trader exploits (as §4A), (B2), Lemma W. On $G_{\rm rec}$: the record hypotheses. *Almost
 surely*, the null set depending on the environment: (T1) to (T3).
 
+**The families assumed unexploited**, in full: the test traders of each family
+"$\mathrm{Prop}^x_k$" weighted by $\theta(x)$, upper side, and by $1-\theta(y)$, lower side, at
+every settlement account and stake fraction. They are other traders than the unweighted ones,
+and non-exploitation by the unweighted families does not give theirs; their membership in the
+class of `EXISTENCE.md` is argued in §4A and checked by nothing. The rule is stated for a fixed
+menu admissible at every episode, with $\varepsilon_k>0$: at $\varepsilon_k=0$ the choice
+distribution is undefined, and a uniform draw from a set of admissible plans that varies would
+have probability $p/|A_k|$, not $p/m$.
+
+**A sharper constant, not proved here.** Outside review 64 states the bound
+$(1-p)\,\bar\varepsilon+p\,(1-\tfrac1m)\,c_0$ in place of $\bar\varepsilon+p\,c_0$, by another
+route: calibration of $g_k(a_k)$ over all episodes in both directions, the draw, and that a
+uniform draw includes a maximiser, so that
+$\max_xg_k(x)-\tfrac1m\sum_xg_k(x)\le(1-\tfrac1m)c_0$. The chain above does not give it: its
+step (5) charges every exploration occasion the whole range, and its hypotheses hold the
+$\theta$-weighted family to the upper side only. It is the reviewer's claim, with the pooled
+lower-side traders as a further family; unproved here, on paper and in Lean.
+
 **(LB) is needed for this form** *(a sequence-level instance, exact arithmetic)*. $m=2$, $p=\tfrac1{10}$,
 scores in $[0,1]$; $z$ scores $\tfrac1{10}$; $x$ scores $1$ when explored and $0$ when it is his own choice.
 With $g(x)=g(z)=\tfrac1{10}$: $\pi=(\tfrac12,\tfrac12)$, $\theta=\tfrac1{10}$, and over a period of $20$
@@ -344,7 +389,10 @@ In the family, every plan is admissible at every episode at every tolerance (Pro
 Under the hypotheses of Theorem U for each act,
 $$\limsup_n\Bigl(\langle S\rangle^{\mathcal E^{u}}_n-\langle S\rangle^{\mathcal P}_n\Bigr)\le\bar\varepsilon+\bar\rho\,c_0\qquad\text{for every act }u\text{ of the menu:}$$
 he does at least as well in fact as the best act of the menu did on its sampled occasions, less
-the tolerance and the cost of the exploration occasions. Every act is admissible at every open episode, so by
+the tolerance and the cost of the exploration occasions. "Best" is in that sampled sense: the
+acts being finitely many,
+$\limsup_n\max_u\bigl(\langle S\rangle^{\mathcal E^{u}}_n-\langle S\rangle^{\mathcal P}_n\bigr)\le\bar\varepsilon+\bar\rho\,c_0$,
+the maximum inside the $\limsup$, and each term an average over occasions that happened. Every act is admissible at every open episode, so by
 Proposition C every act is explored infinitely often with probability one where the open episodes
 are infinitely many. Her pre-execution judgments are protected by (PE), not by a forecast (§2).
 
@@ -361,10 +409,13 @@ is forecast inadmissible at every episode (his forecast of her loss under it is 
 most $\tfrac12$ for the reference plan, at tolerance $0$), is never proposed, and in the
 environment's response function has score $1$ and loss $0$ against $\tfrac12$ and $\tfrac12$
 for every plan that runs. The forecast is conditioned on an event that never occurs and is held
-to nothing. So T1's hypotheses do not give usefulness of a communication he never tries, and no
-category-I result of this kind can: trying it needs either a tolerance under which a plan
-forecast inadmissible may be tried (rejected, `DECISIONS.md`), or assumptions about her
-(category II). The same holds for $H\ge1$ and an act wrongly forecast harmful at a later lag.
+to nothing. So calibration on realised conditions, with this forecast-based rule of
+admissibility, does not guarantee usefulness of a plan that stays inadmissible and untried. A
+stronger guarantee has to add a hypothesis or a mechanism of the design that reaches such plans:
+a tolerance under which a plan forecast inadmissible may be tried (rejected, `DECISIONS.md`),
+assumptions about her (category II), structural knowledge, another construction of the forecast,
+or a family whose safety is established directly. The same holds for $H\ge1$ and an act wrongly
+forecast harmful at a later lag.
 
 **N2. One pooled estimate is not enough** *(a sequence-level instance, exact arithmetic in
 `run.py`, `use.pooled`)*. Two plans; $z$ scores $\tfrac25$ and is estimated $\tfrac25$ always;
@@ -393,13 +444,17 @@ its own choice below some plan's score under exploration (for instance $g^{\rm o
 bottom of the range, with some $g^{\rm exp}_k(x)>-b_0+\varepsilon_k$) has no open episode. The
 conditions of both estimates are then never realised and both are held to nothing: with each
 condition priced at its floor $\eta_k$ and the joint prices in proportion, a called-off trade
-costs nothing and pays nothing, so no test trader gains. Every hypothesis of T1 and of `Explorer`
-is met, and he runs the reference plan at every episode. If instead the exploration episodes are
+costs nothing and pays nothing, so no test trader gains. The displayed forecasts and the
+sequence of what runs are compatible with the calibration requirements on the two conditions,
+neither of which is realised; that a market of `EXISTENCE.md` produces them is a separate check,
+not made. He runs the reference plan at every episode. If instead the exploration episodes are
 kept at episodes that are not open, he explores for ever and never proceeds on his own
 choice; then $\rho_n=1$ and Theorem U gives $\bar\varepsilon+c_0$, the trivial bound. **The
-two-estimate rule does not exclude an adviser who never proceeds**: Theorem U excludes it on
-the runs where the share of ordinary episodes stays positive, and nothing forces that share to
-be positive there. **The mixed rule excludes it**: there is no test, he proceeds at every
+two-estimate rule does not exclude an adviser who never proceeds**: Theorem U is a comparison
+on the runs that meet its sampling, balance and calibration hypotheses. A positive limiting
+share of ordinary episodes excludes his never proceeding; it is neither enough for the theorem
+nor enough for a bound that says anything, since with $\bar\rho$ near $1$ the bound is nearly
+the whole range. Nothing forces that share to be positive there. **The mixed rule excludes it**: there is no test, he proceeds at every
 episode, under (D) the ordinary share tends to $1-p$ with probability one, and Theorem U1 holds
 with $\bar\rho=p$. What that takes: a menu admissible at every episode, the weighted test
 traders of §4A, and for the comparison with the exploration sample the hypothesis (LB);
