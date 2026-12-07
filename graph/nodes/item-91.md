@@ -48,19 +48,30 @@ explicit finite horizon on the occurrence, are determined relative to the stream
 is an extension of the feedback boundary, not a hypothesis of T1–T3′.
 
 The design theorem for an adviser that is a logical inductor depends on this item
-(`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 1): its existence statement E1
-(`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
-§5) is this item's relativized inductor for the record of that representation. What E1 needs
-from it: for every record `ω`, computable or not, a market that no trader computable relative
-to `ω` exploits relative to the deductive process `D^ω` whose stage `n` is the logic revealed by
-day `n` together with the record literals revealed by day `n`; that the class of traders
-computable relative to `ω` contains the called-off traders of
-`lean/Workspace/Deference/Contrib/CalledOffBet.lean` (`Bet.calledOff`), whose trades are
-expressible features of prices with the realised record values as rational constants; and that
-the construction goes through when part of `ω` is a fair coin outside the process, so that the
-conclusions hold with probability one over the coin. The theorem that consumes it,
-`Bet.unbiased`, is stated against "these traders do not exploit the market" for an arbitrary
-process and asks nothing else of the market than nonnegative prices.
+(`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 1, and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, ruling 1): its existence
+statement E1′ (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5) is this item's inductor for a causally generated record. What E1′ asks: one causal market
+algorithm, a function of the revealed prefix of the record and of past prices only, such that
+for every environment (any rule, computable or not, producing the next record entries from the
+revealed prefix, his proposals and outside randomness, with the deductive process consistent,
+a bounded delay and a fair coin independent of what is revealed before it) the coupled run of
+market, adviser and environment is well founded and no trader of a fixed effective enumeration
+of causal record-aware traders exploits the market along the record the run generates. An
+oracle for the completed record does not give that statement: it answers questions about future
+coin tosses. The paper proof has seven steps to check, listed with E1′: the enumeration and
+its syntactic guarantees; continuity in current prices with the prefix fixed; budgeting from
+the revealed process only, valid under any consistent continuation; a price-selection step that
+uses no future entry; the resource convention; the order of generation within a day;
+measurability, so that the coin's independence gives the balance condition with probability
+one. The standard, by ruling: that proof on paper, and a Lean inhabitation witness on a small
+computable record; a full Lean proof of existence relative to a record is later work. The
+witness is `Wit.learner` in `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, on a
+periodic record with a market that is the even mixture of two worlds. The theorems that consume
+E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBet.lean`, are
+stated against "these traders do not exploit the market" for an arbitrary process and ask of
+the market otherwise only nonnegative prices; that the test traders are in the enumeration
+needs their sentence families efficiently generated, and is proved nowhere.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned
@@ -70,6 +81,6 @@ formalization's relativization admits it.
 *Context:* `FEEDBACK_BOUNDARY.md` §4 of the round; item 87 (availability) for what the
 securities are; item 90 for the certificate side.
 *Consumed by:* T4 of the round, whose "determined via `Γ`" hypothesis this item realizes
-for empirical logs; and E1 of the representation named above, on the critical path of the
+for empirical logs; and E1′ of the representation named above, on the critical path of the
 design theorem for an adviser that is a logical inductor.
 *A solution ships:* the relativized theorem, or the negative with its witness.

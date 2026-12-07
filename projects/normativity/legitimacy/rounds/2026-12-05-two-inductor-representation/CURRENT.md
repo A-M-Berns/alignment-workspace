@@ -1,26 +1,32 @@
 # The design theorem for logical inductors: where it stands (2026-12-06)
 
-**Verdict of the round.** REPRESENTATION-SIGNED-OFF-AND-LEMMA-PROVED — the representation for the
-design theorem over logical inductors is signed off with three amendments, and the one lemma it
-rests on is kernel-checked in its smallest form; the design theorem for an inductor is not proved.
-The maintainer adopted the world as a record read beside the adviser's deductive process, his
-estimates as conditional prices on record sentences, and the schedule as a coin outside his process,
-and added that every target theorem ships with a proof that an adviser meeting its hypotheses
-exists, that the average-case conclusions are supplemented by a bound on a listed one-off
-catastrophe, and that under a reference plan that discloses, publishing his prices is the reference
-plan's own conduct. Closed, as the declaration Bet.unbiased of
-lean/Workspace/Deference/Contrib/CalledOffBet.lean (registered as
-called-off-bet.unbiased-on-realised-occasions): for a family of conditional bets each settled before
-the next forecast day, if no called-off trader of either side with a rational stake fraction up to
-1/6 exploits the market, the floored, capped conditional price is unbiased with both signs over the
-occasions on which its condition was realised, normalised by their number, whatever their density;
-it is inhabited by a market on which the condition is realised exactly at the powers of two. It
-reopens if the lean job fails on that declaration after a change of the pin in lean/lakefile.toml.
-Open: the lemma for a menu of exclusive conditions, for positions held over a lag and a delay, and
-for a quantity in the unit interval; that the called-off traders are efficiently computable when the
-record is; existence of a market unexploited relative to a record that no program computes (item
-91); the balance condition for an outside coin; the bound on a listed one-off catastrophe; and
-everything about a principal who is herself an inductor.
+**Verdict of the round.** REPRESENTATION-REPAIRED-AND-T1-PROVED-AGAINST-NON-EXPLOITATION — after
+design review 61 and four further rulings the representation is repaired, and the three inequalities
+of its design theorem for one inductor are kernel-checked for a market that the test traders do not
+exploit, along a record meeting stated conditions; that such a market exists for a causally
+generated record with a random coin is not proved. Closed, each as a declaration of
+lean/Workspace/Deference/Contrib/CalledOffLearner.lean, reopening if the lean job fails on it after
+a change of the pin in lean/lakefile.toml: menu_unbiased (registered as
+called-off-bet.menu-unbiased-in-unit-interval), the called-off-bet lemma for a quantity in the unit
+interval read through one aggregate threshold portfolio per episode, settled within a fixed lag
+through that many settlement accounts plus one, over a finite menu of slots each conditioned on the
+event it is tested on; and Learner.T1 (registered as design.inductor-learner-three-inequalities),
+bounded authority violations, performance by his estimates and protected judgments on sampled
+stretches with learner allowances zero, for a structure carrying the record sequences, a market and
+the no-exploitation hypothesis, with score estimates conditioned on his proposal being executed,
+loss forecasts conditioned on the kind of sampled start, and stretches sampled only where his
+proposal is not the reference plan. Both are inhabited by Wit.learner, whose market prices each kind
+of sampled start at one half and whose first score forecast is wrong. Closed earlier and unchanged:
+Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). The
+representation states existence causally (E1′, with the seven steps its paper proof must check), the
+one-off theorem with coverage and certified potentials (T3′) with its costs, and two targets on a
+version without coverage (N4, T4). Open: E1′ and its paper proof (item 91); that the test traders
+are efficiently computable; the balance condition from a coin, on paper; T3′ (item 190), N4 and T4
+(item 196); an inductor usefulness result (item 189); and everything about a principal who is
+herself an inductor.
+
+`VERIFICATION.md` is the register of the two results of `CalledOffLearner.lean`; the section below is
+the register of the lemma in its smallest form.
 
 ## The lemma: verification register
 
@@ -123,31 +129,31 @@ be replaced by one trader per side.
 ## What is read and what is inferred
 
 `READING.md` marks each inference as an assessment. Read: every statement quoted from the paper,
-the library and the workspace's Lean. Inferred: that the lemma, extended as step 2 of
-`REPRESENTATION.md` §6 describes, gives (L1) to (L3); that a property forced by fixed traders is
+the library and the workspace's Lean. Inferred: that a property forced by fixed traders is
 uniform in the adviser's trader class; the fate of each result of the trust-between-inductors
 notes under the ruling that her unadvised prices are not the standard. `REPRESENTATION.md` §5
-marks every target as not proved; E1 and T3 are sketches from
-`intake/REPRESENTATION-amendments.md`.
+marks every target as not proved; E1′, T3′, N4 and T4 follow
+`intake/REPRESENTATION-amendments-2.md` and design review 61 (`REVIEWS.md`), and the repairs
+marked *proposed* there have been read by no reviewer.
 
 ## What is open
 
-1. Step 2 of the order of proof: the lemma for a menu of exclusive conditions, with bounded
-   delay and a `[0, 1]`-valued quantity, and T1 assembled from it and `DesignExploration`
-   (item 187, part (c) and part (e)).
-2. That the called-off traders are efficiently computable for an efficiently computable record,
-   and an inhabitant of T1 over the library's constructed market.
-3. E1: existence of a market unexploited relative to a record that no program computes
-   (item 91), required by the sign-off.
-4. T3 and its necessity statements, finite class first (item 190 holds the form without a law
-   of the world).
-5. (B4) for an outside coin as a formal statement (item 187, part (b)).
+1. E1′: one causal market algorithm unexploited by a fixed enumeration of causal record-aware
+   traders along the record every environment generates with it; its paper proof, seven steps
+   (item 91).
+2. That the test traders are efficiently computable for an efficiently generated record, which
+   is what makes "no test trader exploits him" a property of a logical inductor (item 187).
+3. (B4) for the coin of the representation, a strong law on paper (item 187, part (b)).
+4. T3′ and its necessity statements, with a finite-state witness (item 190); N4 and T4, the
+   version with no coverage assumption (item 196).
+5. An inductor usefulness result in one natural family (item 189). Forecasts for plans he does
+   not propose are held to nothing and still enter his choice (items 103, 188).
 6. Category II: P1, T2, P4; and P3, disclosure against silence (items 188 and 189).
-7. Forecasts for plans he does not propose are held to nothing; usefulness is not obtained
-   (items 103, 188, 189).
+7. A delay that is not uniformly bounded; a rate.
 
 ## What would reopen
 
 For the reading: a revision of the pinned library past the revision `READING.md` names, or a
-correction to the paper's statements of Theorems 4.3.8, 4.5.10 or 4.8.16. For the lemma: the
-`lean` job failing on `CalledOffBet.lean` after a change of the pin in `lean/lakefile.toml`.
+correction to the paper's statements of Theorems 4.3.8, 4.5.10 or 4.8.16. For each registered
+result: the `lean` job failing on its declaration after a change of the pin in
+`lean/lakefile.toml`.

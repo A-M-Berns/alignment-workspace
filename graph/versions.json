@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "e8984a6cb5bd09cebf502d57",
-  "index.json": "837438d7d71045022425f19d"
+  "derived.json": "de5f3f872ee3a57eb61c3a56",
+  "index.json": "405155b608682592a80a63c2"
  },
- "generated_hash": "451be898d46faa92184d7d83",
+ "generated_hash": "87b6427c352042974142fd3f",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -2104,6 +2104,62 @@
    {
     "date": "2026-10-20",
     "normalized": "calibration of the subjective states a decision procedure holds at its decision points is a fairness condition on decision problems and the formal cores results are defences of that condition",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma for a finite menu and a quantity in the unit interval for a market a deductive process a finite set of slots a sample of episodes and a choice of slot at each episode and for each slot a family of bets strictly increasing forecast days and at each episode a condition sentence a mesh of threshold sentences a rational floor in 0 1 realised indicators of the condition and of each threshold and a lag such that the condition of a slot is realised exactly at the sampled episodes at which that slot is chosen if for each slot the floors have bounded partial sums the markets prices at forecast days of the condition and of each thresholds conjunction with it are nonnegative every world consistent with the deductive process at the forecast day lag plus one episodes later agrees with the realised indicators every stage of the deductive process has a consistent world the number of sampled episodes tends to infinity at the sampled episodes the thresholds of the chosen slot read a quantity in 0 1 threshold t holds exactly when the quantity exceeds t over the mesh the reciprocal of the mesh tends to zero uniformly over the slots and no account trader of any slot either side any of its lag plus one settlement accounts and any rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the sampled episodes the average of the quantity less the chosen slots forecast the average over its thresholds of the smaller of one and the price of the conjunction over the larger of the conditions price and the floor has limsup at most zero and so has the average of the forecast less the quantity each average is normalised by the number of sampled episodes and no slot need be chosen infinitely often an account trader is built from a slots sentences floors and realised indicators alone at the forecast days of the episodes congruent to its account modulo lag plus one it stakes a fixed fraction of its settled wealth on the average over thresholds of the called off trades",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner menu_unbiased formalizes the claim as the representation reads it the called off bet lemma for a finite menu and a quantity in the unit interval for a market a deductive process a finite set of slots a sample of episodes and a choice of slot at each episode and for each slot a family of bets strictly increasing forecast days and at each episode a condition sentence a mesh of threshold sentences a rational floor in 0 1 realised indicators of the condition and of each threshold and a lag such that the condition of a slot is realised exactly at the sampled episodes at which that slot is chosen if for each slot the floors have bounded partial sums the markets prices at forecast days of the condition and of each thresholds conjunction with it are nonnegative every world consistent with the deductive process at the forecast day lag plus one episodes later agrees with the realised indicators every stage of the deductive process has a consistent world the number of sampled episodes tends to infinity at the sampled episodes the thresholds of the chosen slot read a quantity in 0 1 threshold t holds exactly when the quantity exceeds t over the mesh the reciprocal of the mesh tends to zero uniformly over the slots and no account trader of any slot either side any of its lag plus one settlement accounts and any rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the sampled episodes the average of the quantity less the chosen slots forecast the average over its thresholds of the smaller of one and the price of the conjunction over the larger of the conditions price and the floor has limsup at most zero and so has the average of the forecast less the quantity each average is normalised by the number of sampled episodes and no slot need be chosen infinitely often an account trader is built from a slots sentences floors and realised indicators alone at the forecast days of the episodes congruent to its account modulo lag plus one it stakes a fixed fraction of its settled wealth on the average over thresholds of the called off trades",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.computable-traders": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the account traders of the called off bet lemma are efficiently computable when the sentence families the meshes and the realised indicators are efficiently generated so that a logical inductor relative to the record meets the lemmas no exploitation hypothesis",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma for a menu and a quantity in the unit interval as menu_unbiased states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner menu_unbiased is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of menu_unbiased that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.unbounded-delay": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma holds when the delay before settlement is not uniformly bounded for a schedule that starts no bet while more than a fixed number are unsettled",
     "version": 1
    }
   ],
@@ -6273,6 +6329,62 @@
     "version": 1
    }
   ],
+  "design.inductor-learner-three-inequalities": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the three inequalities of the design theorem for a learner over a record given slots with a reference slot protected types and a window the record sequences of the abstract theorem on sampled stretches the episodes in which his proposal is executed the sampled a starts and r starts her evaluation between minus delta and one a bounded count of violations her losses in 0 1 his proposals with no sampled a start at an episode where he proposes the reference slot a market and a deductive process and three families of called off bets on thresholds each conditioned on the event it is tested on for the normalised score his proposal is executed and is this slot for each loss coordinate a sampled a start with his proposal this slot and a sampled r start each meeting the hypotheses of the called off bet lemma for a menu with meshes growing and with no account trader of any family exploiting the market let his estimate of a slots score be the rescaled forecast of the first family and his forecast of a loss under a slot be the r start forecast for the reference slot and the a start forecast for any other if his proposals are admissible at sampled a starts and where executed within the choice tolerance of the best admissible slot by his estimates his reference forecasts are balanced between the two kinds of start and the executed episodes and the starts of each kind are infinitely many then in the limit over executed episodes the average count of violations exceeds the average score implied bound by at most the average choice tolerance over the penalty for any admissible alternative the average of its estimate less the realised score over executed episodes is at most the average choice tolerance and the weighted sum over coordinates of the positive part of the average loss over sampled a starts less the average over sampled r starts is at most the average degradation tolerance",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.balance-from-coin": [
+   {
+    "date": "2026-12-06",
+    "normalized": "with a fair coin tossed independently of everything revealed before it at each selected episode the balance condition on his reference forecasts holds with probability one when infinitely many episodes are selected",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner learner t1 formalizes the claim as the representation reads it the three inequalities of the design theorem for a learner over a record given slots with a reference slot protected types and a window the record sequences of the abstract theorem on sampled stretches the episodes in which his proposal is executed the sampled a starts and r starts her evaluation between minus delta and one a bounded count of violations her losses in 0 1 his proposals with no sampled a start at an episode where he proposes the reference slot a market and a deductive process and three families of called off bets on thresholds each conditioned on the event it is tested on for the normalised score his proposal is executed and is this slot for each loss coordinate a sampled a start with his proposal this slot and a sampled r start each meeting the hypotheses of the called off bet lemma for a menu with meshes growing and with no account trader of any family exploiting the market let his estimate of a slots score be the rescaled forecast of the first family and his forecast of a loss under a slot be the r start forecast for the reference slot and the a start forecast for any other if his proposals are admissible at sampled a starts and where executed within the choice tolerance of the best admissible slot by his estimates his reference forecasts are balanced between the two kinds of start and the executed episodes and the starts of each kind are infinitely many then in the limit over executed episodes the average count of violations exceeds the average score implied bound by at most the average choice tolerance over the penalty for any admissible alternative the average of its estimate less the realised score over executed episodes is at most the average choice tolerance and the weighted sum over coordinates of the positive part of the average loss over sampled a starts less the average over sampled r starts is at most the average degradation tolerance",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.causal-existence": [
+   {
+    "date": "2026-12-06",
+    "normalized": "for every causal environment there is one causal market algorithm a function of the revealed record and past prices that no causal record aware trader of a fixed enumeration exploits along the record generated so that the learner of the three inequalities exists beyond a closed record",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the design theorems three inequalities for a learner over a record as learner t1 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner learner t1 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of learner t1 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "design.protected-judgments-in-fact": [
    {
     "date": "2026-12-05",
@@ -10355,6 +10467,13 @@
    {
     "date": "2026-12-05",
     "normalized": "item 195 loss of her unaided skill with no resulting mistake whether it is a wrong and what would register it is delivered in the shape its entry states a verification document with exact models under tests run py a a model in which her skill at a judgment without him falls over episodes while every protected loss under his plans and under the reference plan continued from her actual history stays as low as before with the charge of each step computed zero by carry skill b the conditions under which such a fall does produce a protected loss within some window the reference plan stops supplying what she came to rely on he becomes unavailable a reserved power needs the skill to be exercised each as an instance with the charge and the lag at which it appears c the arguments from published work cited by author year and title for and against counting the fall itself as a wrong where no mistake results each stated with what it would require of the protected set or of the reference plan d no recommendation is required the deliverable is the cases and what each view would change in the statement",
+    "version": 1
+   }
+  ],
+  "item-196": [
+   {
+    "date": "2026-12-06",
+    "normalized": "item 196 the one off event with no coverage assumption a negative result or a weaker positive one is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py one of a n4 proved for any adviser rule whose decision to depart from the reference plan at a history depends only on the revealed record and his own market and any b 1 if the rule departs at a reachable history with an act other than the reference plans there is an environment consistent with that history and with every hypothesis of t1 in which that act brings about the listed event with probability above b with the class of environments stated exactly and the consequence that a bound on the probability of the event over all causal environments forces the reference plan at every history where some consistent environment makes departure catastrophic b n4 refuted by a rule that departs and a bound that holds in every causal environment c beside a a statement of t4 with its proof or refutation a bound that holds in every environment whose risk some member of a declared class of his own traders would have priced resting on a non negative supermartingale or a comparable finite time certificate built from the market",
     "version": 1
    }
   ],

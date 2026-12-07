@@ -9803,7 +9803,7 @@ listed one-off catastrophe) and the amended order of proof. Names, provisional: 
 N3c; the anchor `2026-12-06--two-inductor-representation-signed-off`.
 
 ### 2026-12-06 — on legitimacy: for the design theorem over logical inductors, the standard for existence is a paper proof for a causal record with a random coin and a Lean witness on a small record; a true-law-in-class hypothesis is a stated cost; the one-off theorem starts from the version with coverage and owes a result about the version without; usefulness for an inductor is a target
-<!-- decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; touches: item:91, item:187, item:189, item:190 -->
+<!-- decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; touches: item:91, item:187, item:189, item:190, item:196 -->
 
 **Maintainer's rulings** (Anson Berns, 6 December 2026, after design review 61 of the signed-off
 representation; given in `prompts/2026-12-05-two-inductor-representation/PROMPT-followup-2.md` §1

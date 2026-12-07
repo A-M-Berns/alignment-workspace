@@ -22,6 +22,7 @@ work:
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
   - {kind: decision, ref: 2026-12-06--two-inductor-representation-signed-off}
+  - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/CURRENT.md", "lean/Workspace/Deference/Contrib/CalledOffBet.lean", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -81,25 +82,28 @@ pending.
 A reading of the published theorems and the pinned library against this setting, with a table
 of the nearest existing theorem for each of (L1) to (L3) and (B4) and what closing the gap
 takes, is `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`,
-section 10. `REPRESENTATION.md` beside it is part (a), signed off with amendments (`DECISIONS.md`,
-`2026-12-06--two-inductor-representation-signed-off`).
+section 10. `REPRESENTATION.md` beside it is part (a), as signed off and ruled on (`DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off` and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`).
 
-Toward part (c), `lean/Workspace/Deference/Contrib/CalledOffBet.lean`
-has the lemma the three conditions rest on, in its smallest form (registered as
-`called-off-bet.unbiased-on-realised-occasions`): for one family of conditions with a binary
-target settled before the next forecast day, if no called-off trader exploits the market, the
-floored, capped conditional price is unbiased, with both signs, over the occasions on which the
-condition was realised, normalised by their number. In those terms: (L3) is the case with
-condition "R-start at `k`", (L2) the case "A-start at `k` and his proposal is `x`", (L1) the case
-"plan `x` is executed at `k`", each for one threshold of a loss or score read in the same episode.
-What the three conditions still need: a menu of exclusive conditions bet on together, so that
-the forecast of the plan he proposes is covered and not one plan fixed in advance; positions
-held for a lag `s` and a delay, with the stake divided among the open positions; a loss in
-`[0, 1]` through its thresholds on a mesh; the passage to a `DesignExploration.Window`; and that
-the called-off traders are efficiently computable when the record is, which is what turns "no
-called-off trader exploits him" into a property of a logical inductor
-(`Bet.unbiased_of_inductor` assumes it). `CURRENT.md` of that round is the verification
-register.
+Toward part (c), two Lean files have the derivation against the hypothesis that the test
+traders do not exploit his market. `lean/Workspace/Deference/Contrib/CalledOffBet.lean` has the
+lemma in its smallest form (`called-off-bet.unbiased-on-realised-occasions`).
+`lean/Workspace/Deference/Contrib/CalledOffLearner.lean` has it for a quantity in `[0, 1]`
+through one aggregate threshold portfolio per episode, settled within a fixed lag through
+settlement accounts, over a finite menu of slots each conditioned on the event it is tested on
+(`menu_unbiased`, registered as `called-off-bet.menu-unbiased-in-unit-interval`); and, for a
+structure carrying the record sequences, a market and the no-exploitation hypothesis, (L1),
+(L2) and (L3) with allowances zero in the forms the abstract theorem takes, and its three
+inequalities (`Learner.T1`, registered as `design.inductor-learner-three-inequalities`). The
+conditioning events are: for (L1), "his proposal is executed at `k` and is `x`"; for (L2),
+"A-start at `k` and his proposal is `x`"; for (L3), "R-start at `k`". (L2) uses that a stretch
+starts only where his proposal is not the reference plan. What the three conditions still need:
+that the test traders are efficiently computable when the record's sentence families are
+efficiently generated, which is what turns "no test trader exploits him" into a property of a
+logical inductor; existence of such a market for a causally generated record (item 91); (B4)
+from the coin, a strong law on paper; a delay that is not uniformly bounded; a rate.
+`VERIFICATION.md` of that round is the verification register.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

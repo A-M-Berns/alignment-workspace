@@ -22,6 +22,7 @@ work:
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
   - {kind: decision, ref: 2026-12-06--two-inductor-representation-signed-off}
+  - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -51,12 +52,20 @@ logical induction. The reference plan must include what she does after being ask
 maintainer decision is waited on for the statement.
 
 For the setting in which the adviser is a logical inductor, a target with a law of the world is
-stated as T3 in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
-§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2): a pessimistic
-charge over a countable class of full models with posterior weight above a threshold, a
-lifetime budget, and the bound `Q(h_0) + Λ + β/w*` when the true law is in the class, with its
-necessity statements N3a to N3c. It is a target, not proved, and it is the companion form with
-a class of models, not the form without a law that this item asks for.
+stated as T3′ in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2, and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, ruling 3): candidate models
+with a coverage condition (the true law stays in an adapted candidate set with probability at
+least `1 − δ`); for each candidate a safety potential in `[0, 1]`, equal to `1` once the event
+is observed and superharmonic under the reference policy; each executed act charged a certified
+upper bound on the rise of the potential over the candidates; a lifetime budget `Λ`; and the
+bound `U(h_0) + Λ + δ`, by stopping at the first exclusion of the true law. Its stated costs:
+coverage asks that some certified candidate describes the true law, the principal's part
+included; the gate changes the feasible set of his choice; blocking by a false candidate ends
+only on evidence the followed policy produces; a computable gate needs effective updates and
+certified bounds; the gate stands beside his market. With its necessity statements N3a to N3c
+it is a target, not proved, and it is the form with a class of models. The form with no
+coverage assumption is item 196.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

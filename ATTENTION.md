@@ -2482,7 +2482,7 @@ no law of the world is item 190.
 
 ### 187. (L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
-*Registered results bearing on this item:* called-off-bet.unbiased-on-realised-occasions.
+*Registered results bearing on this item:* called-off-bet.menu-unbiased-in-unit-interval, called-off-bet.unbiased-on-realised-occasions, design.inductor-learner-three-inequalities.
 
 `STATEMENT.md` §7.1, (B4), §7.2 and §13, limit 7; `intake/reviews/REPLY-58.md` §4 and
 `intake/reviews/REPLY-59.md` §§1 and 3. The design theorem assumes three one-sided long-run
@@ -2527,25 +2527,28 @@ pending.
 A reading of the published theorems and the pinned library against this setting, with a table
 of the nearest existing theorem for each of (L1) to (L3) and (B4) and what closing the gap
 takes, is `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`,
-section 10. `REPRESENTATION.md` beside it is part (a), signed off with amendments (`DECISIONS.md`,
-`2026-12-06--two-inductor-representation-signed-off`).
+section 10. `REPRESENTATION.md` beside it is part (a), as signed off and ruled on (`DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off` and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`).
 
-Toward part (c), `lean/Workspace/Deference/Contrib/CalledOffBet.lean`
-has the lemma the three conditions rest on, in its smallest form (registered as
-`called-off-bet.unbiased-on-realised-occasions`): for one family of conditions with a binary
-target settled before the next forecast day, if no called-off trader exploits the market, the
-floored, capped conditional price is unbiased, with both signs, over the occasions on which the
-condition was realised, normalised by their number. In those terms: (L3) is the case with
-condition "R-start at `k`", (L2) the case "A-start at `k` and his proposal is `x`", (L1) the case
-"plan `x` is executed at `k`", each for one threshold of a loss or score read in the same episode.
-What the three conditions still need: a menu of exclusive conditions bet on together, so that
-the forecast of the plan he proposes is covered and not one plan fixed in advance; positions
-held for a lag `s` and a delay, with the stake divided among the open positions; a loss in
-`[0, 1]` through its thresholds on a mesh; the passage to a `DesignExploration.Window`; and that
-the called-off traders are efficiently computable when the record is, which is what turns "no
-called-off trader exploits him" into a property of a logical inductor
-(`Bet.unbiased_of_inductor` assumes it). `CURRENT.md` of that round is the verification
-register.
+Toward part (c), two Lean files have the derivation against the hypothesis that the test
+traders do not exploit his market. `lean/Workspace/Deference/Contrib/CalledOffBet.lean` has the
+lemma in its smallest form (`called-off-bet.unbiased-on-realised-occasions`).
+`lean/Workspace/Deference/Contrib/CalledOffLearner.lean` has it for a quantity in `[0, 1]`
+through one aggregate threshold portfolio per episode, settled within a fixed lag through
+settlement accounts, over a finite menu of slots each conditioned on the event it is tested on
+(`menu_unbiased`, registered as `called-off-bet.menu-unbiased-in-unit-interval`); and, for a
+structure carrying the record sequences, a market and the no-exploitation hypothesis, (L1),
+(L2) and (L3) with allowances zero in the forms the abstract theorem takes, and its three
+inequalities (`Learner.T1`, registered as `design.inductor-learner-three-inequalities`). The
+conditioning events are: for (L1), "his proposal is executed at `k` and is `x`"; for (L2),
+"A-start at `k` and his proposal is `x`"; for (L3), "R-start at `k`". (L2) uses that a stretch
+starts only where his proposal is not the reference plan. What the three conditions still need:
+that the test traders are efficiently computable when the record's sentence families are
+efficiently generated, which is what turns "no test trader exploits him" into a property of a
+logical inductor; existence of such a market for a causally generated record (item 91); (B4)
+from the coin, a strong law on paper; a delay that is not uniformly bounded; a rate.
+`VERIFICATION.md` of that round is the verification register.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2585,6 +2588,17 @@ this to be the hardest bridge of the two-inductor theorem. No bound of the desig
 a factor growing with his advantage over her; whether these conditions stay as easy to meet
 as that advantage grows is part of this item. No maintainer decision is waited on.
 
+For an adviser that is a logical inductor, usefulness in at least one natural case is a target
+by ruling (`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, rulings
+2 and 4), step 5 of the order of proof in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`, §6:
+exploration over plans he already forecasts admissible, in one natural family. What stands in
+the way there (§3 (b) and §5, P4): a forecast for a plan he does not propose is held to nothing
+and still enters admissibility and choice, so a wrong forecast can exclude a good plan for
+ever; and her accuracy under publication (P1) does not make his untested estimate of
+publishing accurate, so that publication is chosen needs assumptions on exploration and on her
+evaluation. No statement of the target is written.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
@@ -2606,12 +2620,20 @@ logical induction. The reference plan must include what she does after being ask
 maintainer decision is waited on for the statement.
 
 For the setting in which the adviser is a logical inductor, a target with a law of the world is
-stated as T3 in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
-§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2): a pessimistic
-charge over a countable class of full models with posterior weight above a threshold, a
-lifetime budget, and the bound `Q(h_0) + Λ + β/w*` when the true law is in the class, with its
-necessity statements N3a to N3c. It is a target, not proved, and it is the companion form with
-a class of models, not the form without a law that this item asks for.
+stated as T3′ in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2, and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, ruling 3): candidate models
+with a coverage condition (the true law stays in an adapted candidate set with probability at
+least `1 − δ`); for each candidate a safety potential in `[0, 1]`, equal to `1` once the event
+is observed and superharmonic under the reference policy; each executed act charged a certified
+upper bound on the rise of the potential over the candidates; a lifetime budget `Λ`; and the
+bound `U(h_0) + Λ + δ`, by stopping at the first exclusion of the true law. Its stated costs:
+coverage asks that some certified candidate describes the true law, the principal's part
+included; the gate changes the feasible set of his choice; blocking by a false candidate ends
+only on evidence the followed policy produces; a computable gate needs effective updates and
+certified bounds; the gate stands beside his market. With its necessity statements N3a to N3c
+it is a target, not proved, and it is the form with a class of models. The form with no
+coverage assumption is item 196.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2750,6 +2772,33 @@ supplies what that ruling would turn on.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* the round that writes the account up, and the later account of value change that the second tier of protected judgment leaves room for.
+
+### 196. The one-off event with no coverage assumption: a negative result, or a weaker positive one — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`REPRESENTATION.md` §5, *On the critical path*, of the round
+`2026-12-05-two-inductor-representation`; `intake/reviews/REPLY-61.md` there, answers 4 and 6;
+`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, rulings 2
+and 3. The one-off theorem for an adviser that is a logical inductor (T3′ there; item 190)
+assumes coverage: some candidate with a valid certificate describes the true law of the world,
+the principal's part in it included. That hypothesis leans on a separation of the adviser from
+the world he models, and by ruling the critical path carries a result, positive or negative,
+about a version with no such assumption, or a negative result about the strongest version
+together with a weaker positive one. Two targets are stated. N4 is the negative candidate:
+with nothing assumed of the environment beyond causality and the conditions of T1, any
+departure from the reference plan is catastrophic in some consistent environment, so a bound
+over all causal environments forces the reference plan. T4 is the weaker positive candidate
+and has no statement: a bound relative to what a declared class of his own traders would have
+priced. Design review 61 holds T4 not presently justified, a trader's wealth being no evidence
+process valid at every time, and non-exploitation giving no guarantee for an early period.
+Item 190 holds the form with certificates and a declared class of environments; this item
+holds the form in which nothing is declared of the environment. No maintainer decision is
+waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `REPRESENTATION.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Consumed by:* step 4 of the order of proof of that representation, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
@@ -4170,19 +4219,30 @@ explicit finite horizon on the occurrence, are determined relative to the stream
 is an extension of the feedback boundary, not a hypothesis of T1–T3′.
 
 The design theorem for an adviser that is a logical inductor depends on this item
-(`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 1): its existence statement E1
-(`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
-§5) is this item's relativized inductor for the record of that representation. What E1 needs
-from it: for every record `ω`, computable or not, a market that no trader computable relative
-to `ω` exploits relative to the deductive process `D^ω` whose stage `n` is the logic revealed by
-day `n` together with the record literals revealed by day `n`; that the class of traders
-computable relative to `ω` contains the called-off traders of
-`lean/Workspace/Deference/Contrib/CalledOffBet.lean` (`Bet.calledOff`), whose trades are
-expressible features of prices with the realised record values as rational constants; and that
-the construction goes through when part of `ω` is a fair coin outside the process, so that the
-conclusions hold with probability one over the coin. The theorem that consumes it,
-`Bet.unbiased`, is stated against "these traders do not exploit the market" for an arbitrary
-process and asks nothing else of the market than nonnegative prices.
+(`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 1, and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, ruling 1): its existence
+statement E1′ (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5) is this item's inductor for a causally generated record. What E1′ asks: one causal market
+algorithm, a function of the revealed prefix of the record and of past prices only, such that
+for every environment (any rule, computable or not, producing the next record entries from the
+revealed prefix, his proposals and outside randomness, with the deductive process consistent,
+a bounded delay and a fair coin independent of what is revealed before it) the coupled run of
+market, adviser and environment is well founded and no trader of a fixed effective enumeration
+of causal record-aware traders exploits the market along the record the run generates. An
+oracle for the completed record does not give that statement: it answers questions about future
+coin tosses. The paper proof has seven steps to check, listed with E1′: the enumeration and
+its syntactic guarantees; continuity in current prices with the prefix fixed; budgeting from
+the revealed process only, valid under any consistent continuation; a price-selection step that
+uses no future entry; the resource convention; the order of generation within a day;
+measurability, so that the coin's independence gives the balance condition with probability
+one. The standard, by ruling: that proof on paper, and a Lean inhabitation witness on a small
+computable record; a full Lean proof of existence relative to a record is later work. The
+witness is `Wit.learner` in `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, on a
+periodic record with a market that is the even mixture of two worlds. The theorems that consume
+E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBet.lean`, are
+stated against "these traders do not exploit the market" for an arbitrary process and ask of
+the market otherwise only nonnegative prices; that the test traders are in the enumeration
+needs their sentence families efficiently generated, and is proved nowhere.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned
@@ -4192,7 +4252,7 @@ formalization's relativization admits it.
 *Context:* `FEEDBACK_BOUNDARY.md` §4 of the round; item 87 (availability) for what the
 securities are; item 90 for the certificate side.
 *Consumed by:* T4 of the round, whose "determined via `Γ`" hypothesis this item realizes
-for empirical logs; and E1 of the representation named above, on the critical path of the
+for empirical logs; and E1′ of the representation named above, on the critical path of the
 design theorem for an adviser that is a logical inductor.
 *A solution ships:* the relativized theorem, or the negative with its witness.
 

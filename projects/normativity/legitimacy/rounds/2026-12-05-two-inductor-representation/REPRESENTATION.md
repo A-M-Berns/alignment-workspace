@@ -185,9 +185,9 @@ step 1, which reads the revealed record.
 | (B2) | $a_k$ is within $\varepsilon_k$ of the best admissible slot by $g_k$ | by construction | none; $\varepsilon_k$ covers ties |
 | (B3) | when slot $0$ runs, $N_k=0$; and a range for $g_k(0)$ | the first clause is an assumption on the reference plan and the record. The range clause is not used by conclusions 2 to 4 (R§4). From the first clause alone $S_k\in[-\delta,1]$ under the reference plan, so the coarse authority bound is stated with $g_k(0)\ge-\delta$ as a hypothesis on his estimate and reads $\limsup\langle N\rangle\le(1+\delta+\bar\varepsilon)/\lambda$; $g_k(0)\ge0$ needs in addition that the reference continuation is one she legitimately evaluates | clamping is not used: it does not preserve average calibration |
 | (B4) | the schedule is balanced (§1) | a property of the coin: probability one for the coin of §1 | the strong law, on paper |
-| (L1) | $\limsup\langle g(a)-S\rangle^{\mathcal P}\le0$ | from the lemma with conditions $\mathrm{Exec}_k\wedge\mathrm{Prop}^x_k$, $x<m$ (§6, steps 1 and 2) | that his market is unexploited by the test traders |
-| (L2) | $\limsup\langle\ell_i-\hat\ell_i(a)\rangle^{\mathcal A}\le0$ for each $i$ | from the lemma with conditions $\mathrm A_k\wedge\mathrm{Prop}^x_k$, using that an A-start has $a_k\ne0$ | the same, with bets settled within $H+\Delta$ episodes |
-| (L3) | $\limsup\langle\hat\ell_i(\sigma)-\ell_i\rangle^{\mathcal R}\le0$ for each $i$ | from the lemma with condition $\mathrm R_k$ | the same |
+| (L1) | $\limsup\langle g(a)-S\rangle^{\mathcal P}\le0$ | proved from the lemma with conditions $\mathrm{Exec}_k\wedge\mathrm{Prop}^x_k$, $x<m$: `Learner.l1` | that his market is unexploited by the test traders |
+| (L2) | $\limsup\langle\ell_i-\hat\ell_i(a)\rangle^{\mathcal A}\le0$ for each $i$ | proved from the lemma with conditions $\mathrm A_k\wedge\mathrm{Prop}^x_k$, using that an A-start has $a_k\ne0$: `Learner.l2` | the same, with bets settled within $H+\Delta$ episodes |
+| (L3) | $\limsup\langle\hat\ell_i(\sigma)-\ell_i\rangle^{\mathcal R}\le0$ for each $i$ | proved from the lemma with condition $\mathrm R_k$: `Learner.l3` | the same |
 | (B5), (B6) | unchanged, prose | outside the representation | — |
 | (B7) | $\omega$ is what the declared rules yield, and he affects it only through conduct | assumed; it is also what makes a record atom a fact a trader can be paid on | — |
 | (C1) | every recorded quantity of episode $k$ is revealed by day $d_{k+\Delta}$ | assumed of $\omega$ | §4, obstacle 3 |
@@ -287,7 +287,7 @@ Each as a question that a proof or a counterexample settles, with the executor's
 
 1. **Calibration on a sample of vanishing density.** *Does the lemma hold when the realised
    occasions have density $0$ and infinite count?* Yes: proved (§6, step 1); no hypothesis
-   mentions density. The published theorems cover vanishing density only for weightings
+   mentions density, and in a menu no slot need be chosen infinitely often. The published theorems cover vanishing density only for weightings
    computable at forecast time.
 2. **Estimates for untaken multi-episode plans.** *Does any of conclusions 0 to 4 use the
    accuracy of a forecast for a stretch that is never run?* Assessment: no (R§4). Usefulness
@@ -358,12 +358,13 @@ the test traders exploits relative to $D^\omega$, and let his estimates and prop
 of §1. Then:
 $$\limsup_n\bigl(\langle N\rangle^{\mathcal P}_n-\langle\tau\rangle^{\mathcal P}_n\bigr)\le\frac{\bar\varepsilon}{\lambda},\qquad \limsup_n\langle g(a')-S\rangle^{\mathcal P}_n\le\bar\varepsilon\ \text{ for admissible }a',$$
 $$\limsup_n\sum_{i}w_i\bigl(D_{n,i}\bigr)_+\le\bar\alpha .$$
-Where a strict priority between realised histories is claimed, $\lambda>1+\delta$. The three
-inequalities hold for a market the test traders do not exploit, along a record meeting the
-stated conditions; whether (i) to (vi) hold is a matter of the record, and (vi) is used only to
-read the R-stretches as what the reference plan would have done at an A-start. That such a
-market exists for a causal record with a random coin is E1′. If the schedule is the coin of §1,
-(v) holds with probability one and so do the conclusions.
+Where a strict priority between realised histories is claimed, $\lambda>1+\delta$. **Proved** as
+`Learner.T1` in `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` (`VERIFICATION.md`),
+with a witness: the three inequalities hold for a market the test traders do not exploit, along
+a record meeting the stated conditions. (vi) is used by no step: it bears on reading the
+R-stretches as what the reference plan would have done at an A-start. That such a market exists
+for a causal record with a random coin is E1′, a target; that (v) holds with probability one
+for the coin of §1 is on paper still to be written.
 
 **E1′. Causal existence.** *Target, not proved.* Fix an effective enumeration of **causal
 record-aware traders**: on each day a trader receives the revealed prefix of the record and the
@@ -511,9 +512,9 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 
 | step | what | Lean | what would count as its failing |
 |---|---|---|---|
-| 1 | the lemma: a conditional price is unbiased on the occasions its condition is realised; then a quantity in $[0,1]$ by one aggregate threshold portfolio, and settlement within a bounded number of episodes by settlement accounts | proved in its smallest form as `Bet.unbiased`, `lean/Workspace/Deference/Contrib/CalledOffBet.lean`; the extensions are the second follow-up's deliverable B | the aggregate portfolio's worth is not bounded below, or an account cannot stay solvent with a position open |
-| 2 | T1 with matched events, from the lemma and the merged abstract theorem | a structure carrying the record sequences, a market and the no-exploitation hypothesis, with a map to `DesignExploration.Window` and T1's three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
-| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: an instance of step 2's structure | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
+| 1 | the lemma: a conditional price is unbiased on the occasions its condition is realised; then a quantity in $[0,1]$ by one aggregate threshold portfolio, and settlement within a bounded number of episodes by settlement accounts | proved: `Bet.unbiased` in `lean/Workspace/Deference/Contrib/CalledOffBet.lean` (smallest form); `menu_unbiased` in `CalledOffLearner.lean` beside it (thresholds, accounts, a menu) | the aggregate portfolio's worth is not bounded below, or an account cannot stay solvent with a position open |
+| 2 | T1 with matched events, from the lemma and the merged abstract theorem | proved: `Learner`, `Learner.toWindow` and `Learner.T1` in `CalledOffLearner.lean`, the three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
+| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness is in place: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; the paper proof is not written | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
 | 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | reuse of `ExposureGate.lean`; the stopped supermartingale for a finite-state model | the stopping step needs measure theory the cap's file does not carry, and the bound stays on paper |
 | 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | open; first a statement | no natural family in which an admissible plan's forecast is both tested and above the reference plan's |
 | 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

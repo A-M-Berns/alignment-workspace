@@ -20,6 +20,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem}
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
+  - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -46,6 +47,17 @@ statement over a sequence of timely questions and an explicit channel, and revie
 this to be the hardest bridge of the two-inductor theorem. No bound of the design theorem has
 a factor growing with his advantage over her; whether these conditions stay as easy to meet
 as that advantage grows is part of this item. No maintainer decision is waited on.
+
+For an adviser that is a logical inductor, usefulness in at least one natural case is a target
+by ruling (`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, rulings
+2 and 4), step 5 of the order of proof in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`, §6:
+exploration over plans he already forecasts admissible, in one natural family. What stands in
+the way there (§3 (b) and §5, P4): a forecast for a plan he does not propose is held to nothing
+and still enters admissibility and choice, so a wrong forecast can exclude a good plan for
+ever; and her accuracy under publication (P1) does not make his untested estimate of
+publishing accurate, so that publication is chosen needs assumptions on exploration and on her
+evaluation. No statement of the target is written.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
