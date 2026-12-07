@@ -203,3 +203,210 @@ on the pull request's head are a fact of the pull request; this commit cannot st
    Lean. Nothing was sent by this round.
 4. **Merge pull request #157**, or say what blocks it: `gh pr merge 157 --squash`, carrying the
    *Model attribution* section into the squashed message.
+
+---
+
+# First follow-up (2026-12-07)
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); `WEAKER.md` by a subagent of the executor, the same model |
+| date | 2026-12-07 |
+
+**Verdict: ONE-ADVISER-DESIGNED-ON-PAPER-WITH-THE-INHERITANCE-INEQUALITY-IN-LEAN-AND-TRUST-PRESERVATION-A-TARGET.**
+Sections 1 to 8 above are the round's first report and describe the tree at `830530ba`; where
+this section differs, this section holds.
+
+## F1. What changed
+
+**A.** `COMPOSITION.md`, corrected (520 lines). The selection law per drawn plan; the gate on
+the expected charge (§1 steps 1 and 2, the budget invariant, §6); the margin penalty
+`1 + δ + ε_k + η`; the odds as formula (O); Lemma K re-proved; Proposition S and the clamp
+sentence said of the choice distribution; §4 c rewritten, the invariant named forecast
+restraint relative to the reference plan; C4's starts; C5's off-support term and selection
+correction; C6 by the new Proposition E; §8 with a baseline per communication class and
+Proposition F under assignment invariance; §9's order of formalisation in eight steps.
+
+**B.** `TRUST.md` (262 lines), and `lean/Workspace/Deference/Contrib/TrustPreservation.lean`
+with its row in that directory's `PROVENANCE.md`. The condition of the dispatch's §2 B 6 was
+met: the deterministic core is proved on the page (Lemmas T1, T2, Corollary T1′, Proposition
+T3). In Lean: `cell_facts`, `mixture`, `wt_sum`, `cell_sub`, `near_grid`, `inherit`,
+`Witness.inhabited`.
+
+**D.** `WEAKER.md` (200 lines).
+
+**E.** `REVIEWS.md`; two `DECISIONS.md` entries and the queued entry rewritten under ruling 6;
+`README.md`, `CURRENT.md`, `PROVENANCE.md` of the round directory; the round's record in
+`state/rounds.json` (verdict, `registered_classes`, `claim_changes`); rows in the root
+`PROVENANCE.md`; items 198 and 199; item 200, filed under the dispatch's grant
+(`graph/nodes/item-200.md`), as a route of the improvement claim of
+`design.protected-judgments-in-fact`; the registry entry
+`design.trust-preservation-grid-inheritance` (`projects/normativity/CLAIMS.md`, class
+`lean-proved`, statement of record `Workspace.Deference.Contrib.TrustPreservation.inherit`,
+answering item 200) with its four map nodes, held by the frame `not-degrading-her-estimates`;
+`ATTENTION.md`, `graph/versions.json`, `graph/view.md`, `graph/tasks.md` and `state/views/`
+regenerated. No Statement of an existing node changed, so no version moved. No number was added
+to the AI ledger, and no improvement claim was filed beside the new result.
+
+## F2. The five statements that fell, and how each now reads
+
+The dispatch says five fell and does not number them; the count is `REVIEWS.md`'s.
+
+1. **The selection law.** Now per drawn plan:
+   `Pr(Selected_k = 1 | H_k, a_k = y) = σ_k · 1[y ≠ 0]` for every slot `y` (`COMPOSITION.md` §1).
+2. **Proposition F.** Now: under assignment invariance (the eventual scored loss is a function
+   of what precedes the coin and of the other outside inputs), a coin fair given everything
+   else, and a settlement lag, the two samples' mean losses for the reference communication
+   agree in the limit. Proved by a centred conditional moment and `ℓ + 1` delayed martingale
+   sequences. An instance has invariance under replacement of the act and a difference of `4/5`.
+3. **C5's off-support term.** Now `x̄^ρ c_0`, with `x̄^ρ` a bound on the share of off-support
+   draws weighted by the comparator's exploration weight (an instance: `1/10` unweighted, `1/5`
+   weighted), at most `p` under the law of the draws; the selection correction in (u2) is `o(n)`.
+4. **§6's sentence on the earlier round's Theorem N.** Now: a gate that charges each executed
+   plan in full cannot get the evidence that would unblock the plan. With the expected charge
+   booked: the event bound keeps its form (Proposition E); a plan charged at least `β` is ever
+   run with probability at most `Λ/β` (Proposition T).
+5. **Proposition M's continuity step.** Now argued from a positive choice weight to a lower
+   bound on the exploration weight, the odds given by a formula with a floored denominator for
+   any finite menu.
+
+## F3. Deviations from the dispatch, and corrections to it
+
+1. **The commit of deliverable A, `3526b379`, has a subject line that belongs to another
+   round.** A message file left in `/tmp` by an earlier session was used. Its content is A; its
+   trailers are right. It was pushed before the error was seen and is not rewritten: rewriting
+   a pushed commit needs a forced push, which this run had no authority to make. The next
+   commit's message states the correction.
+2. **`COMPOSITION.md` meets its cap of 520 lines at a wrap of 132 columns** (the first round's
+   wrap was 116). At 116 columns the text is about 570 lines.
+3. **The gate is redesigned, beyond booking an expected charge**: eligibility is "free of
+   charge, or budget left", and the whole mixture is scaled towards the reference plan when its
+   expected charge exceeds the budget left. The dispatch asks that the gate budget the expected
+   charge and does not say how the rule is to stay within it.
+4. **Tightness of the trade-off is proved in one class of two kernels and is otherwise a
+   target**, as the dispatch allows.
+5. **Trust preservation is stated for reports on a grid and in regret against hindsight.** The
+   dispatch's hypotheses do not include reports on a grid; off the grid the step to the grid
+   losses fails by the frequency of reports inside a cell (`TRUST.md`, Lemma T2). The payoff
+   form needs the question's resolution to balance between the two samples.
+6. **The Lean result was registered with deliverable E's commit**, not with B's; the file was
+   built before B's commit.
+7. **D was written concurrently with A**, by a subagent, and not with B as the dispatch pairs
+   them; the two are on disjoint files.
+8. **A baseline per communication class replaces the pooled baseline** of design choice 7,
+   which the rulings say stands: the dispatch's own §2 A 5 asks for baselines by class.
+9. **The history-level predicate of `TRUST.md` §5 is adopted and not queued.**
+10. **One number in the wiki is changed**: the count of the line's registered claims bound to
+    the state emission in `wiki/Normativity.md`, from 126 to 127. The dispatch's write scope
+    does not name the wiki; `checkers.wiki_state_bindings` fails without the change, and each
+    earlier round that registered a claim made the same one. Nothing else in the wiki is touched.
+11. **No exact number of this follow-up is under a runner.** The numbers of `TRUST.md` §3 and of
+    `WEAKER.md` were recomputed in rational arithmetic by scripts kept outside the repository,
+    as the dispatch's §3 allows.
+
+Corrections to the dispatch:
+
+- Its first paragraph grants write scope for "the record files named in section 4"; they are
+  named in its §2 E. Section 4 is *On return*.
+- Its write scope names the round directory, the prompt directory, the record files and one
+  Lean file. Registering the Lean result, which its §2 B 6 asks for, also touches
+  `projects/normativity/CLAIMS.md`, `lean/Workspace/Deference/Contrib/PROVENANCE.md` and map
+  nodes; they are taken as record files.
+
+Checked and found as the dispatch says: the declarations of `ThinLegitimacy.lean` it names, the
+thin-legitimacy section of `wiki/Legitimacy.md` and the entry of `wiki/Glossary.md`; `Scoring`,
+`theorem1`, `theorem3a`, `theorem3b`; `CertifiedGate`'s charge; `NoCoverageGeneral.class_bound`;
+the three documents of the earlier round it names for D.
+
+## F4. What this follow-up does not establish
+
+- **Trust preservation as a theorem about a run.** Proposition T4 takes the conclusion on her
+  judgments in fact for the grid losses as a hypothesis on sequences; that a generated run of
+  the composed rule meets it has the standing it had (Lean at sequence level for forecasts by
+  plan, the rest on paper or open). The value property of her judgment under the reference
+  plan is an assumption about her.
+- **Anything in Lean beyond the finite inequality.** Not in Lean: that a decision problem's
+  regret is proper on the grid; Proposition T4; any limit; every statement of `COMPOSITION.md`
+  and `WEAKER.md`. The Lean statement is about two weighted finite samples.
+- **That the name legitimacy is earned.** No predicate carries it. Her evaluations and values
+  are outside the target.
+- **The event bound for the composed rule in Lean.** Proposition E is on paper; the existing
+  declarations are for a gate that charges each executed plan in full.
+- **Tightness of the trade-off outside the two-kernel class.**
+- **Assignment invariance** for any fact his later conduct can move; (PE); the instance of item
+  199 (b).
+- **An outside reading** of the corrected `COMPOSITION.md`, of `TRUST.md`, of `WEAKER.md` or of
+  the Lean file. Review 68's own text and encodings were not seen; `REVIEWS.md` says what was
+  re-derived, by hand.
+- **`WEAKER.md`:** its Proposition W1 rests on a reading of a paper proof; its separation for
+  the constructed market is on a stream that depends on her report, with his side a target;
+  membership of her comparison traders at her clocks is a target; nothing of it is in Lean.
+- **The reading.** I read `ThinLegitimacy.lean` to its line 240 (the setting, the thick conditions,
+  the three thin properties) and the declarations after it by name and first line; `wiki/Legitimacy.md` at its thin-legitimacy section; the headers of
+  `Legitimacy.lean` and `GateIsLegitimacy.lean`; `Scoring` and the three theorems' statements;
+  `TWOINDUCTOR.md` §§2 and 5 and 6. `WEAKER.md`'s sources were read by the subagent; I checked
+  its arithmetic and the Lean names it cites, and did not re-read `EXISTENCE.md`.
+
+## F5. New names (all provisional)
+
+Vocabulary: *forecast restraint relative to the reference plan*, *ungated mixture*, *gate
+factor*, *expected charge* (of a draw), *budget invariant*, *assignment invariance*, *cell bet*,
+*threshold-bet loss*, *proper on the grid*, *weaker by class*, *flat trader*, *parity trader*,
+*report-diagonal stream*; the name a predicate would carry, *legitimacy for judgments of fact,
+preserved from the reference plan* (the dispatch's).
+
+Symbols: `q°_k`, `b°_k`, `γ_k`, `s_k`, `Spent_k`, `c_{1,k}`, `η`, `φ_k`, `υ_{0,k}`, `x̄^ρ`,
+`FR_k`, `b̄_t`, `ξ_t`, `τ_ν`, `𝒜^c`, `ℛ^c`, `λ_{i,t}`, `p_i`, `c_i`, `t_i`, `C(L)`, `κ_q`,
+`d_{i,n}`, `𝒞_u`; in `WEAKER.md`, `𝔈`, `Λ_H`, `Λ_A`, `𝒞_H`, `𝒞_A`, `𝒞_S`, `c_H`.
+
+Labels: (O), (AI), (Gr), (V^R), (Cl), (Sim); Lemma E, Propositions E, T, FR, Corollary L′;
+Lemmas T1, T2, Corollary T1′, Propositions T3, T4, Target TP; Proposition W1, Target W2,
+Instance S, Proposition D, Corollary W3, Target W4, N1 to N4. Proposition Lg and `Legit_k` of
+the first report's list are Proposition FR and `FR_k`.
+
+Lean: the namespace `Workspace.Deference.Contrib.TrustPreservation` and in it `cellLoss`,
+`ProperOn`, `wt`, `pr`, `base`, `gridMix`, `av`, `tele_up`, `tele_down`, `wt_sum`, `cell_facts`,
+`mixture`, `cell_sub`, `near_grid`, `av_le`, `av_add_const`, `av_lin`, `inherit`,
+`Witness.brier`, `Witness.sample`, `Witness.inhabited`, `Witness.brier_weight`.
+
+Identifiers: the documents `TRUST.md`, `WEAKER.md`, `REVIEWS.md`; the registry id
+`design.trust-preservation-grid-inheritance`; item 200; the anchors
+`2026-12-07--trust-preservation-and-expected-charge-rulings` and
+`2026-12-07--one-adviser-first-followup-design`; the verdict word
+`ONE-ADVISER-DESIGNED-ON-PAPER-WITH-THE-INHERITANCE-INEQUALITY-IN-LEAN-AND-TRUST-PRESERVATION-A-TARGET`.
+
+## F6. Gates
+
+Run locally with Python 3.13 on the tree of this section's commit:
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.TrustPreservation` | built, no warning from the file; every `#print axioms` line reads `[propext, Classical.choice, Quot.sound]` |
+| `python3 tests/audit_axioms.py` | 6366 results across 151 files, all within the three axioms |
+| `python3 tests/run.py` | ALL GREEN, 86 projects, on the second run; the first failed at `checkers.wiki_state_bindings` on the count of F3, item 10 |
+| `python3 -m checkers.graph --root .` | OK, 2890 nodes, 2687 events; one standing warning (decision anchors no node points at) |
+| `python3 -m checkers.workspace_state --check` | valid: 241 modern claims, 142 rounds, 212 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (212 items) |
+| `python3 site/build.py` | built, 142 rounds, 212 items, 0 unresolved |
+
+The CI checks on the pull request's head are a fact of the pull request; this commit cannot
+state its own.
+
+## F7. Outstanding maintainer actions
+
+1. **Decide what to do about the subject line of `3526b379`.** Either nothing (a squash merge
+   drops it: `gh pr merge 157 --squash`, with the *Model attribution* section carried into the
+   squashed message), or authorise a rewrite of the branch.
+2. **Confirm or re-rule the ten choices** of `2026-12-07--one-adviser-first-followup-design`.
+   Most likely to be re-ruled: 1 (the gate spends the budget left at the first episode whose
+   expected charge exceeds it); 6 (reports on a grid; regret against hindsight); 8 (the
+   history-level predicate, adopted and not queued). Re-rule by a dated `DECISIONS.md` entry
+   naming the point.
+3. **The queued question** `open--evaluation-range-on-legitimate-histories` stays in *Awaiting
+   the author*, and by ruling 6 waits on the trust statement; no action until then.
+4. **Send the corrected `COMPOSITION.md`, `TRUST.md` and `WEAKER.md` to an outside review** if
+   one is intended. Nothing was sent by this follow-up.
+5. **Merge pull request #157**, or say what blocks it: `gh pr merge 157 --squash`, carrying
+   the *Model attribution* section into the squashed message. The Lean file sits on the trust
+   chain's `lean` job; the registry entry registers at merge.

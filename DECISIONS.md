@@ -637,24 +637,28 @@ commit.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
 - **Which range does her evaluation take on legitimate histories? (2026-12-07).**
-  The bridge to legitimacy (`2026-12-07--one-adviser-composition-rulings`, rule 1;
-  `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §4 c) makes
-  the framework's predicate the admissibility of the plan that ran. The framework's scoring
-  (`Scoring.V_legit`, `V_illegit` of `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`)
-  then asks an evaluation in `[0, 1]` on legitimate histories and in `[−δ, 0)` on the others,
-  while the recorded evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran.
-  Candidates: (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]`
-  when its plan was admissible and assigns a value in `[−δ, 0)` when it was not; the
-  framework's three-ranges theorem then applies as stated, on the adviser's own histories the
-  authority tolerance is `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her
-  recorded evaluation keeps the range `[−δ, 1]` on legitimate histories; the framework's
-  condition on them is then not met, and what holds is the fixed tolerance `(1 + δ + ε̄)/λ`
-  with strict priority by his estimates. The design states both and builds on neither.
-  Decision required: (a) or (b).
+  The corrigibility framework's scoring (`Scoring.V_legit`, `V_illegit` of
+  `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`) asks an evaluation in
+  `[0, 1]` on legitimate histories and in `[−δ, 0)` on the others, while the recorded
+  evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran. By
+  `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 6, the question waits on
+  the trust statement (item 200;
+  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5): until that
+  statement is in hand no predicate carries the name legitimacy, her evaluation stays on
+  `[−δ, 1]`, what holds is the fixed tolerance `(1 + δ + ε̄)/λ` with strict priority by his
+  estimates (`COMPOSITION.md` §§4 a, b of that round), and no instantiation of the framework's
+  theorems is claimed. Candidates, for when a predicate carries the name: (a) the declared
+  evaluation rule records her evaluation of an episode on `[0, 1]` when the predicate holds of
+  it and assigns a value in `[−δ, 0)` when it does not; the framework's three-ranges theorem
+  then applies as stated, on the adviser's own histories the authority tolerance is
+  `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her recorded evaluation keeps
+  the range `[−δ, 1]` on legitimate histories; the framework's condition on them is then not
+  met, and what holds stays as it is now.
+  Decision required: (a) or (b), once the trust statement is in hand.
   *Turns on:* what the framework's evaluation is meant to record, her rating or the output of
   a declared rule that discounts by legitimacy, and what a reader of the framework will accept
   as filling its scoring: the intent behind the framework, which the round does not have.
-  <!-- decision: open--evaluation-range-on-legitimate-histories; touches: node:design.inductor-learner-three-inequalities, item:198; status: open -->
+  <!-- decision: open--evaluation-range-on-legitimate-histories; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
 
 ## Settled
 
@@ -10077,3 +10081,119 @@ labels (B2μ), (D′), (H2⁺), (Sep), (u1) to (u5); Propositions M0, M, A, S, L
 K, the conclusions C1 to C6 and the target V-c; `Legit_k`; the anchors
 `2026-12-07--one-adviser-composition-rulings`, `2026-12-07--one-adviser-composition-design`
 and `open--evaluation-range-on-legitimate-histories`.
+
+### 2026-12-07 — on legitimacy: no predicate is called legitimacy unless it entails the trust property; the target is trust preservation from the reference plan; a randomised choice is charged its expected charge; the first full theorem takes the exploration set that respects her authority by construction; the repairs of outside review 68 are adopted
+<!-- decision: 2026-12-07--trust-preservation-and-expected-charge-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.inductor-usefulness-one-estimate, node:gate.certified-potential-bound, node:design.trust-preservation-grid-inheritance, item:198, item:199, item:200 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, second set, after outside review 68 of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`; given in
+`prompts/2026-12-07-composition/PROMPT-followup.md` §1, which the first follow-up of the round
+`2026-12-07-composition` records; stated as rules and not quoted).
+
+1. No predicate is called legitimacy unless it entails the decision-theoretic trust property.
+   The property is the one this repository specifies as thin legitimacy
+   (`lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`, `Value`; `wiki/Legitimacy.md`): the
+   process preserves her self-trust without guaranteeing she has any, with the value clause,
+   that best-responding to her later credence does at least as well as every rule on the
+   reference, for every finite decision problem. Until a statement shows the entailment, the
+   composed rule's invariant is called *forecast restraint relative to the reference plan*, and
+   the definition and the proposition of `COMPOSITION.md` §4 c carry that name. Superseded to
+   that extent: rule 1 of `2026-12-07--one-adviser-composition-rulings` and choice 6 of
+   `2026-12-07--one-adviser-composition-design`.
+2. The target is trust preservation, not trust from nothing. Non-manipulation cannot make a
+   judgment trustworthy that was not so under the reference plan; the theorem sought is that if
+   her judgment under the reference plan has the trust property, her judgment under his plan
+   has it, up to the tolerance. A statement of that form, for judgments on questions that
+   resolve, on average over sampled stretches, is enough to carry the name with its qualifier,
+   provisionally *legitimacy for judgments of fact, preserved from the reference plan*. Her
+   evaluations and values stay bracketed and are named as the missing part. The statement is
+   on the critical path, ahead of the instantiation of the corrigibility framework.
+3. For plans the one-off gate blocks: a randomised choice is charged its expected charge,
+   computed from the record before the outside randomness is drawn, and the bound on the
+   listed event keeps its form. The main theorem has a fixed lifetime budget. That the bound
+   holds for any budget process fixed before each choice is a remark; raises she authorises
+   are one instance, at a stated cost: her approval is a judgment he can influence and is
+   protected only on average.
+4. The first full theorem takes the exploration set of plans that respect her authority by
+   construction; the instance by estimate stays stated beside it.
+5. The repairs of outside review 68 are adopted, with the smaller margin penalty. The other
+   choices of `2026-12-07--one-adviser-composition-design` stand: 1 with the smaller penalty,
+   2, 3, 4, 5 stated per drawn plan, 7, 8, 9.
+6. The framework's evaluation range and the scope of a history-level predicate wait on the
+   trust statement. Until it is in hand her evaluation stays on `[−δ, 1]`, the round's own
+   authority bound is what holds, and no instantiation of the framework's theorems is claimed.
+   The entry `open--evaluation-range-on-legitimate-histories` of *Awaiting the author* says so.
+
+### 2026-12-07 — one adviser on paper, first follow-up: the gate scales the mixture to the expected charge it can book, a baseline per communication class, assignment invariance in place of invariance under replacement of the act, reports on a grid with threshold-bet losses protected, and a windowed predicate with coverage for the name
+<!-- decision: 2026-12-07--one-adviser-first-followup-design; touches: node:design.inductor-learner-three-inequalities, node:gate.certified-potential-bound, node:design.trust-preservation-grid-inheritance, item:198, item:199, item:200 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT-followup.md`; worked out in `COMPOSITION.md`, `TRUST.md`
+and `WEAKER.md` of `projects/normativity/legitimacy/rounds/2026-12-07-composition/`), under the
+rulings of `2026-12-07--trust-preservation-and-expected-charge-rulings`. The repairs of outside
+review 68 are the review's (`REVIEWS.md` of the round); the choices below are the follow-up's.
+
+1. **The gate scales the whole mixture.** A slot is eligible when its event charge is zero or
+   budget is left. The mixture over eligible slots is formed; if its expected event charge
+   exceeds the budget left, every probability other than the reference plan's is multiplied by
+   the ratio of the two and the remainder goes to the reference plan; the expected charge is
+   booked before the draw. The scaling is below one at no more than one episode.
+   *Rejected:* a probability cap per plan fixed from the record, which needs a division of the
+   budget among plans declared in advance. *Rejected:* keeping the gate that charges each
+   executed plan in full beside the expected charge, which can never run a plan charged above
+   the budget left.
+2. **What is booked is the expected charge of the draw**, an upper bound on that of what runs
+   (a reference stretch runs the reference plan), so that the booked total is a function of
+   what precedes the draw. *Rejected:* the exact expected charge of what runs, smaller by the
+   selection probability and no simpler.
+3. **Tightness of the trade-off is claimed in one class only**: two kernels, the event absent
+   from one and brought by the plan with a fixed probability in the other, potentials the
+   event's indicator. *Rejected:* a general claim, for which the earlier round's bound over a
+   class closed under the modification gives a different constant when the initial potential
+   is positive.
+4. **For a judgment read before the act, each communication class other than the reference
+   plan's has its own reference forecast**, conditioned on the reference stretches whose
+   replaced draw has that class. This sharpens choice 7 of
+   `2026-12-07--one-adviser-composition-design`, which pooled those stretches. *Rejected:* the
+   pooled baseline, which sets a plan of one class against reference occasions at which
+   another was drawn.
+5. **For plans with the reference communication the hypothesis is assignment invariance**: the
+   eventual scored loss is a function of what precedes the coin and of the other outside
+   inputs. *Rejected:* invariance under replacement of the act with the outside randomness
+   fixed, under which the two samples' mean losses can differ by 4/5.
+6. **Trust preservation is stated for reports on a grid, with the threshold-bet loss at each
+   grid point protected as its own coordinate**, and in regret against hindsight, the payoff
+   form holding where the question's resolution balances between the samples. *Rejected:*
+   reports anywhere in the unit interval, for which the step from a price inside a cell to the
+   grid point fails by the frequency of reports inside the cell. *Rejected:* one-sided
+   components of each threshold loss as separate coordinates, which doubles the family and
+   does not remove that failure.
+7. **The value property of her judgment under the reference plan is stated in frequency,
+   against a declared class of rules on her record**, as an assumption about her.
+   *Rejected:* deriving it, which nothing in the composed rule can do.
+8. **The history-level predicate that would carry the name** is: every plan that ran in the
+   window before the judgment was admissible, and the judgments read are grid reports on
+   protected questions; it takes effect when trust preservation is in hand for a generated
+   run. *Rejected:* a property of the run, which is no function of a history and is constant
+   on his own runs. Not queued: the choice turns on the type of the framework's predicate, a
+   function of the history, which the round can read.
+9. **The Lean statement of record is the inheritance inequality for two weighted finite
+   samples**, with the mixture and the cell bound as lemmas, registered as
+   `design.trust-preservation-grid-inheritance`. *Rejected:* a statement with limits of
+   averages, which would restate the learner theorem's third inequality as a hypothesis and
+   add nothing kernel-checked beyond it.
+10. **`COMPOSITION.md` is wrapped at 132 columns** to stay within its cap of 520 lines.
+    *Rejected:* cutting the first round's material further.
+
+*Not settled by this entry:* the range of her evaluation on legitimate histories (queued, and
+by rule 6 waiting on the trust statement); how a budget is to be spread over episodes; every
+probabilistic hypothesis of the design. Names, provisional: "forecast restraint relative to
+the reference plan", "ungated mixture", "gate factor", "expected charge", "budget invariant",
+"assignment invariance", "cell bet", "threshold-bet loss", "proper on the grid", "weaker by
+class", "flat trader", "parity trader", "report-diagonal stream"; the labels (O), (AI), (Gr),
+(V^R), (Cl), (Sim); Lemma E, Propositions E, T, FR, Corollary L′; Lemmas T1, T2, Corollary T1′,
+Propositions T3, T4, Target TP; Proposition W1, Target W2, Instance S, Proposition D, Corollary
+W3, Target W4, N1 to N4; the Lean names of `TrustPreservation.lean`; the registry id
+`design.trust-preservation-grid-inheritance`; item 200; the anchors
+`2026-12-07--trust-preservation-and-expected-charge-rulings` and
+`2026-12-07--one-adviser-first-followup-design`.

@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "2f30ecc3a5568d4d94fec839",
-  "index.json": "3824e7675ed0078acbca306c"
+  "derived.json": "42ca3d47bdc743b921e2b26d",
+  "index.json": "6d363a57f6a98f3e1d9e24eb"
  },
- "generated_hash": "4b695cb07809b1f5e1c909f5",
+ "generated_hash": "51427fa48ad99dcabe24b250",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6836,6 +6836,34 @@
     "version": 1
    }
   ],
+  "design.trust-preservation-grid-inheritance": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the inheritance inequality for judgments of fact in finite form given a grid size g at least one reports that are indices k from 0 to g read as k g outcomes true and false a loss that is a real function of a report and an outcome and is proper on the grid reporting i g minimises among grid reports the expected loss under the probability i g and is zero at the report g with outcome true and at the report 0 with outcome false two samples each a non negative weight on the pairs of a report and an outcome with total weight one for each cell i below g the regret of the cell bet priced at the grid point i g the price when the outcome is false and the report exceeds i g one minus the price when the outcome is true and the report does not exceed i g zero otherwise and for each cell a number that the difference of that regrets averages over the first and the second sample does not exceed the difference of the losss averages over the first and the second sample is at most the sum over cells of the cells weight times its number plus twice the sum of the weights divided by g where the weight of a cell is the losss decrease at outcome true plus its increase at outcome false across the cell",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-grid-inheritance.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib trustpreservation inherit formalizes the claim as the rounds page on trust preservation reads it the inheritance inequality for judgments of fact in finite form given a grid size g at least one reports that are indices k from 0 to g read as k g outcomes true and false a loss that is a real function of a report and an outcome and is proper on the grid reporting i g minimises among grid reports the expected loss under the probability i g and is zero at the report g with outcome true and at the report 0 with outcome false two samples each a non negative weight on the pairs of a report and an outcome with total weight one for each cell i below g the regret of the cell bet priced at the grid point i g the price when the outcome is false and the report exceeds i g one minus the price when the outcome is true and the report does not exceed i g zero otherwise and for each cell a number that the difference of that regrets averages over the first and the second sample does not exceed the difference of the losss averages over the first and the second sample is at most the sum over cells of the cells weight times its number plus twice the sum of the weights divided by g where the weight of a cell is the losss decrease at outcome true plus its increase at outcome false across the cell",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-grid-inheritance.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-grid-inheritance.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib trustpreservation inherit is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.untried-communication-limit": [
    {
     "date": "2026-12-07",
@@ -11132,6 +11160,13 @@
    {
     "date": "2026-10-22",
     "normalized": "a solution to item 20 ships the matrix the candidate families and for each family whether it is syntactic causal semantic certified decidable semidecidable or purely extensional",
+    "version": 1
+   }
+  ],
+  "item-200": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 200 trust preservation her judgment of fact under his plan keeps the value property it has under the reference plan is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser with the threshold bet losses on a grid of each question her approvals rest on among the protected losses a the deterministic core every loss proper on the grid of reports and the regret of every finite decision problem on a binary question is a non negative mixture of threshold bet losses with prices inside the grid cells and the inheritance inequality from the differences of the grid losses between two samples to the difference of any such loss b preservation if relying on her judgment under the reference plan does at least as well as every rule of a declared class on her record then relying on her judgment under his plan does up to an explicit allowance in the tolerance and the grid mesh on average over sampled stretches as a statement about limits of averages with the third inequality of the learner theorem as its hypothesis or with that inequality derived for a generated run c a necessity instance in which one proper loss is no worse and a decision problem is strictly worse d the history level predicate the preserved property licenses and an instance of the corrigibility frameworks scoring with it or what blocks it",
     "version": 1
    }
   ],

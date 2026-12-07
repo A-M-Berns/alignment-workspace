@@ -3077,25 +3077,35 @@ comparators a gate removes; for the third, the episodes a draw or a gate takes f
 stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
 inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
 acts a stretch or a draw would force when the budget is spent. The statement keeps its own
-terms: the predicate of legitimacy is that of `DECISIONS.md`,
-`2026-12-07--one-adviser-composition-rulings`, rule 1, and no comparison is made with the principal
-unadvised or with a world without the adviser. No maintainer decision is waited on.
+terms: its invariant is forecast restraint relative to the reference plan, no predicate is
+called legitimacy until one is shown to entail the trust property (`DECISIONS.md`,
+`2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 1; item 200), and no
+comparison is made with the principal unadvised or with a world without the adviser. No
+maintainer decision is waited on.
 
-Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`). On paper, with no
-Lean statement and no exact model, so the acceptance check is not met. For (a): the combined
-protocol is specified (its §1): draw episodes and forced episodes, the eligible menu under the
-gate, the execution law at each kind of episode with the reference plan as the gate's fallback,
-the testing event of each forecast, and the sample of each average. For (b): each conclusion is
-stated for that protocol with its allowance (its §5): authority with a fixed tolerance and
-performance by his estimates, proved there at sequence level from the menu form of the
-called-off-bet lemma; recorded losses at the sampled starts, from the existing declarations
-with the draw as his proposal; the sampled-score comparison over the episodes at which the
-comparator is within the gate, from five hypotheses on sequences that are themselves targets;
-the event bound in its existing form. For (c): what each existing result gives up is stated
-with it. Left: each of these in Lean or in an exact model; the five hypotheses for a generated
-run; membership of the weighted traders in the class of the existence proof; a vanishing cost
-of exploration, a target (its §7); which range her evaluation takes on legitimate histories
-(`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`).
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`, which
+carries the repairs of outside review 68, `REVIEWS.md` there). On paper, with no Lean statement
+of the composition and no exact model, so the acceptance check is not met. For (a): the
+combined protocol is specified (its §1): draw episodes and forced episodes; the eligible menu
+(a plan free of event charge, or any plan while budget is left); the gate, which scales the
+whole mixture towards the reference plan until its expected event charge fits the budget left
+and books that expected charge before the draw; selection for a stretch at one probability per
+drawn plan; the testing event of each forecast and the sample of each average. For (b): each
+conclusion is stated for that protocol with its allowance (its §5): authority with a fixed
+tolerance and performance by his estimates, proved there at sequence level from the menu form
+of the called-off-bet lemma; recorded losses at the sampled starts, from the existing
+declarations with the draw as his proposal; the sampled-score comparison over the episodes at
+which the comparator is within the gate, from five hypotheses on sequences that are themselves
+targets, the off-support term with its own weighted bound; the event bound in its existing
+form, proved on paper for the booked expected charge, with the trade-off that a plan charged at
+least `β` is ever run with probability at most `Λ/β`, tight in one two-kernel class. For (c):
+what each existing result gives up is stated with it. Left: each of these in Lean or in an
+exact model (the existing gate theorems are for a protocol every act of which fits the budget
+in full, which the composed rule is not); the five hypotheses for a generated run; membership
+of the weighted traders in the class of the existence proof; a vanishing cost of exploration,
+a target (its §7); the trust statement (item 200), on which the framework instance and the
+range of her evaluation on legitimate histories wait (`DECISIONS.md`,
+`open--evaluation-range-on-legitimate-histories`).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3130,32 +3140,81 @@ the forecast in the charge is the R-conditioned one, tested on R-starts, and tha
 fact then rests on the invariance of the loss under replacement of the act, a hypothesis on the
 record, and not on calibration at A-starts. For another communication nothing is written.
 
-What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: the predicate
-of legitimacy is that of `DECISIONS.md`, `2026-12-07--one-adviser-composition-rulings`,
-rule 1, and no comparison is made with the principal unadvised or with a
-world without the adviser. No maintainer decision is waited on.
+What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: its invariant
+is forecast restraint relative to the reference plan, and no comparison is made with the
+principal unadvised or with a world without the adviser. No maintainer decision is waited on.
 
 Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §8). On paper, with
-no Lean statement and no exact model, so the acceptance check is not met. For (a): the
-families conditioned on "sampled A-start and the communication given is `c`" are defined, and
-the menu form of the called-off-bet lemma, with the communications as slots, gives calibration
-of the forecast by communication over the A-starts whose plan has a communication other than
-the reference plan's; that their test traders do not exploit his market is a further
-hypothesis. For (b): the third inequality is restated over the pair of samples of starts whose
-draw has such a communication, with the reference forecast conditioned on the reference
-stretches of that pair; the instance in which the two kinds of forecast differ and the
-inequality fails for one is not built. For (c): for the reference plan's communication the
-forecast in the charge is the R-conditioned one, tested on no occasion at which the plan runs;
-in place of the learner condition on A-starts stands the statement that, under the invariance
-of the loss under replacement of the act and a coin fair given the other outside inputs, the
-mean losses of the two samples of starts with the reference communication agree in the limit.
-Left: all of it in Lean or in an exact model; part (b)'s instance; the invariance, which is a
-hypothesis on the record.
+no Lean statement and no exact model, so the acceptance check is not met. For (a): for each
+communication `c` other than the reference plan's, the family conditioned on "sampled A-start
+and the communication given is `c`" is defined, with a baseline of its own, the reference
+forecast conditioned on "sampled R-start and the replaced draw has communication `c`"; the
+called-off-bet lemma gives each forecast vanishing signed mean error over its own sample; that
+their test traders do not exploit his market is a further hypothesis. For (b): the third
+inequality is restated class by class, over the pair of samples of starts whose draw has
+communication `c`; the instance in which the two kinds of forecast differ and the inequality
+fails for one is not built. For (c): for the reference plan's communication the forecast in the
+charge is the R-conditioned one, tested on no occasion at which the plan runs; the invariance
+of the loss under replacement of the act does not suffice for what stands in its place (an
+instance in which it holds and the mean losses of the two samples differ by 4/5 is given, the
+recorded coin reaching the scored fact through a later decision). Under assignment invariance,
+that the eventual scored loss is unchanged when the assignment is changed, effects through his
+later decisions included, and a coin fair given the other outside inputs, the mean losses of
+the two samples of starts with the reference communication agree in the limit; the proof is by
+a centred conditional moment and finitely many delayed martingale sequences. Left: all of it in
+Lean or in an exact model; part (b)'s instance; assignment invariance, which is a hypothesis on
+the record that nothing in the composed rule gives for a fact his later conduct can move.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `RESULT.md`, `USEFULNESS.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/InductorUseful.lean` and `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`.
 *Consumed by:* item 198, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 200. Trust preservation: her judgment of fact under his plan keeps the value property it has under the reference plan — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* design.trust-preservation-grid-inheritance.
+
+`DECISIONS.md`, `2026-12-07--trust-preservation-and-expected-charge-rulings`, rules 1, 2 and 6;
+`TRUST.md` of the round `2026-12-07-composition`. The composed rule of one adviser
+(`COMPOSITION.md` there) has the invariant *forecast restraint relative to the reference plan*:
+every plan that runs is one his recorded forecasts allowed. By ruling, no predicate is called
+legitimacy unless it entails the decision-theoretic trust property this repository specifies
+as thin legitimacy (`Value` of `lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`: for
+every finite decision problem, best-responding to her later credence does at least as well as
+every rule on the reference), and the theorem sought is preservation, not trust from nothing:
+if her judgment under the reference plan has the property, her judgment under his plan has it,
+up to the tolerance. A statement of that form for judgments on questions that resolve, on
+average over sampled stretches, is enough to carry the name with its qualifier; her
+evaluations and values are bracketed and are the missing part. The item is on the critical
+path ahead of the instantiation of the corrigibility framework. No maintainer decision is
+waited on.
+
+Where it stands (`TRUST.md`). (a) is delivered: proved on its page and, in a finite form for
+two weighted samples of reports on a grid, kernel-checked as `inherit` of
+`lean/Workspace/Deference/Contrib/TrustPreservation.lean`, with `mixture`, `cell_facts`,
+`cell_sub`, `near_grid` and the inhabitant `Witness.inhabited`; registered as
+`design.trust-preservation-grid-inheritance`. That the regret of a finite decision problem is
+proper on the grid is proved on the page and is not in Lean. (b) is delivered at sequence
+level on the page (its Proposition T4), from the conclusion of the third inequality for the
+grid losses and the hypothesis on her judgment under the reference plan, with the allowance
+`κ ᾱ + 2 C / G` (`ᾱ` the tolerance, `G` the grid size, `C` the decision problem's total
+stake, `κ` its largest stake per unit of protected weight); it is not in Lean, and the
+derivation of the third inequality for a generated run of the composed rule has the standing
+it has in item 198. (c) is delivered on the page, exact: squared loss `3/16` under the
+reference plan and `9/50` under his plan, the regret of an even-odds bet `1/8` and `1/4`; it
+is under no runner. (d): a history-level predicate is adopted as agent-decided (every plan of
+the window admissible, and the judgments read on protected questions), to take effect when
+(b) is in hand for a generated run; the instance of the framework's scoring is not built, and
+is blocked by the range of her evaluation on legitimate histories (`DECISIONS.md`,
+`open--evaluation-range-on-legitimate-histories`). Left: (b) in Lean with limits; the third
+inequality for the grid families of a generated run; a statement in her own expectation, for
+which she would have to be a market with traders at each threshold; reports off the grid;
+(d)'s instance.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `TRUST.md`, `COMPOSITION.md` and `WEAKER.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `RESULT.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`, `lean/Workspace/Deference/Contrib/TrustPreservation.lean`, `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` and `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`.
+*Consumed by:* item 198's framework instance, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
