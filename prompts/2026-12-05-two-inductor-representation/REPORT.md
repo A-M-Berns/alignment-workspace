@@ -798,3 +798,167 @@ follow-up's final message.
    `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
    message. If another open pull request also files an item numbered 196, renumber one of them
    before merging the second.
+
+---
+
+# Fourth follow-up of 2026-12-06: the paper proofs repaired after their mathematical review
+
+Dispatch: `PROMPT-followup-4.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-4.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); no subagent |
+| date | 2026-12-06 |
+
+**Verdict: T1-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-THE-ONE-OFF-BOUND-IN-FINITE-FORM**,
+the name unchanged and its text in `CURRENT.md` revised. Closed: nothing new; the five
+registered declarations stand as they were. Living notes: `EXISTENCE.md`, `BALANCE.md` and
+`ONEOFF.md` in the round directory, proofs on paper that now answer mathematical review 62 and
+whose answer nobody outside has read. Open: a reading of that answer, and the correspondence of
+`Learner`'s fields with the coupled run (items 91 and 187).
+
+## J1. What was delivered
+
+**A.** `EXISTENCE.md` (617 lines, from 526: the proofs and conventions added outweigh what was cut). **B.** `BALANCE.md`. **C.** `ONEOFF.md`.
+**D.** `REPRESENTATION.md`, `REVIEWS.md`, `CURRENT.md`, `README.md`, `VERIFICATION.md`,
+`PROVENANCE.md` and `run.py` (41 checks) in the round directory; the verdict text of the
+round's record in `state/rounds.json`; the root provenance row; item nodes 91 and 187 and the
+actions of three route nodes; `ATTENTION.md`, the map's generated files and the state views as
+regenerated. No Lean file is changed: no Lean docstring names a section of the three documents.
+
+## J2. What the repaired proofs state
+
+**Existence.** Steps (i) to (iv) are proved in `EXISTENCE.md` §3 without resting on the paper's
+lemmas, which are named beside each. Lemma B is the budget property for any nested finite
+stages, consistent or not, by the first day on which some plausible world puts the raw holdings
+at or below the budget. Lemma P is the price-selection bound: a fixed point of the clipped map
+gives a valuation at which the trade is worth at most zero in every Boolean world, and a
+rational point near it is found by a fixed search. The firm's cutoff is computed from syntax by
+a bound $\beta$ on features, and the norm bounds absolute world value, cash included. Lemma 1
+claims agreement of values along the one run and no syntactic identity with the paper's
+expressions. Theorem E1′ (b) is over total rules for proposal, selection, execution, history
+extraction and record, with a fixed realisation of the outside inputs.
+
+**Proposition 4, as now stated.** Fix the data of a family other than its realised truth
+values (forecast days, meshes, conditions, thresholds, floors, lag), a side, an account and a
+rational stake fraction. Suppose (R1) forecast-day decoding is computable in time polynomial in
+the day; (R2) the mesh and the floor of an episode are computable in time polynomial in its
+forecast day, and the mesh used on a day is bounded by a polynomial in that day; (R3) the
+condition and threshold sentences are computable in time polynomial in the forecast day. Then
+there is one clocked record-query machine, depending on neither the stages nor the prices,
+whose realised strategy sequence equals the test trader on every stage sequence that is
+admissible in the sense (R4): each atom occurring in those sentences has one truth value, its
+true literal in the stage of the settlement deadline and the opposite literal in no stage.
+
+**Its proof closes**, in the strategy encoding the document fixes (expression trees in prefix
+form, leaves written in full). The emitter's four loops are written out. With $n$ the trading
+day, $q$ the mesh bound and $p$ the bound on sentence and parameter generation: a unit
+coefficient has at most 38 nodes, the settled-wealth feature at most $1+n(90q(n)+6)$, the
+strategy at most $2q(n)$ entries each carrying one copy of that feature; encoded output, query
+cost and work are polynomial in $n$, of the order $n\,q(n)^2p(n)$ for the output. The rank check
+is explicit: every price leaf is of a forecast day at most the trading day, and those of the
+wealth feature of strictly earlier days. `run.py` recomputes the node counts and the leaf days
+on a mirror of the Lean definitions. **No bound failed to close.** Two things are outside what
+is proved: the same emitter against the library's own strategy decoder (`strategyOfOutput`),
+which the theorem does not use and which was not checked; and a mesh that is not computable in
+polynomial time or not polynomially bounded in the trading day, for which the proposition says
+nothing. The shifted meshes of the representation's loss families need $M_{k+H}\le q(d_k)$,
+which a bound in $d_{k+H}$ does not give.
+
+**The findings of review 62** are mapped one by one to the sections that answer them in
+`REVIEWS.md`, *Review 62: each finding and where it is answered*. One is not closed: the
+field-by-field correspondence of `Learner` with the coupled run is a reading of the Lean
+definitions.
+
+**`hP`.** In `CalledOffLearner.lean`, `Learner.T1` takes
+`hP : ∀ C : ℝ, ∃ N₀, ∀ n ≥ N₀, C ≤ cnt X.P n`; `X.P k` is "his proposal is executed in episode
+`k`" and `cnt` counts the `k < n` at which it holds. `Learner` has the field
+`sA_runs : ∀ k, sA k = true → P k = true`. So the count of executed proposals is at least the
+count of sampled A-starts, and `hA` gives `hP`. Consequence for `BALANCE.md`: its corollary now
+gives `h4`, `hA`, `hR` and `hP` with probability one where infinitely many episodes are
+selected, and the item "T1's other count" is gone from what it does not show. The inequality
+between the two counts is a one-line argument on paper; no Lean declaration states it.
+
+## J3. Deviations from the dispatch, and corrections to it
+
+1. **`EXISTENCE.md` §3 is ordered budgeting, firm, price selection, exploitation**, with the
+   labels (i) to (iv) kept: price selection needs the firm's coefficients to be continuous and
+   exactly computable, which the two earlier steps supply.
+2. **Rows (i) and (iii) of the confidence table are now *proved here*,** not *routine by the
+   paper*: each has its own proof in the document. Check 5 is classed *proved here, as an
+   explicit terminating procedure*, with the absence of a machine-level formalisation stated in
+   the row.
+3. **The polynomial-time Boolean evaluation of A.6 is not a hypothesis.** The sentences are
+   propositional formulas, whose truth value under an assignment to their atoms is computed in
+   linear time; (R3) says so, and the hypothesis is on the atoms' literals, (R4).
+4. **(G2).** Proposition 4 is stated for one family with its own forecast days, so it covers
+   families with separate schedules, family by family. Corollary 5 is stated for one schedule,
+   as the coupled run and `BALANCE.md` have one.
+5. **The remark of `BALANCE.md` on a smaller filtration is replaced** by the conditions under
+   which Theorem B's proof stands for another filtration; the residue-class argument is not
+   claimed.
+6. **Beyond item 91's node:** the paragraph of item 187's node on the two proofs, and the
+   actions of the routes `causal-existence`, `balance-from-coin` and `traders-in-the-class`,
+   which named gaps that are now closed or restated. No Statement changed and no version moved.
+7. **`run.py` gains seven checks,** not two: the two series, and five on the node counts and
+   price-leaf days that Proposition 4's bounds use.
+8. **`REVIEWS.md`'s title** now names the proofs on paper beside the representation.
+9. **`DECISIONS.md` is unchanged**: no ruling was given and the write scope carries none.
+10. **The executor did not re-read the paper.** The paper labels in `EXISTENCE.md` rest on the
+    third follow-up's reading; the proofs of §3 do not use them.
+11. *Correction to the dispatch.* It gives the head as `caccb491`; the branch head at the start
+    was the dispatch's own commit `72e095bf`.
+
+## J4. What this does not establish
+
+- **That anyone outside has read the repaired proofs.** Review 62 read the earlier texts, with
+  identifiers hidden; it checked neither the paper's wording nor the library's declarations.
+- **Existence to any standard but a proof on paper.** Nothing here is in Lean and nothing is a
+  registered claim. The market of E1′ is not shown to be a logical inductor in the library's
+  sense.
+- **That `Learner`'s fields are the coupled run's objects.** Corollary 5 and the corollary of
+  `BALANCE.md` read that off the Lean definitions.
+- **Membership of the test traders in the library's encoding,** or for a mesh outside (R2).
+- **That the library's two sharing constructors of features change nothing.** The document's
+  class is defined over six constructors; that the library's `var` and `letE` abbreviate such
+  expressions is taken from the library's docstring.
+- **That the coin is fair, or that infinitely many episodes are selected.** The first is a
+  hypothesis; the second depends on his proposals.
+- **Computability of the market against a machine model, or a time bound.**
+- **For the one-off bound:** the identification of `prob` and `pexcl` with cylinder
+  probabilities is argued and in no declaration; nothing beyond finite sets; no executable
+  certificate where the reference policy carries risk.
+- **The checks `ex.*` verify numbers on small instances,** not the proofs.
+
+## J5. New names introduced
+
+All provisional. Words: *generation rules*, *outside inputs*, *budget multiplier*, *fixed data*
+(of a family), *designated atoms*, *admissible* (stage sequence, for a family), *emitter*.
+Labels in `EXISTENCE.md`: (C), (N), (F), (S), Lemma B, Lemma P; (R1) to (R4) with the contents
+of its §5. In `BALANCE.md`: *Almost surely on an event*, *Another filtration*. Checks:
+`ex.budget-series`, `ex.index-series`, `ex.nodes`, `ex.rank`. No Lean name and no registry id.
+
+## J6. Gates
+
+Run locally with Python 3.13.
+
+| gate | result |
+|---|---|
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 5944 results across 146 files, all within ['Classical.choice', 'Quot.sound', 'propext']` |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 41 checks |
+| `python3 -m checkers.graph --root .` | `OK 2811 nodes, 2678 events, 2283 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 431) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 231 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4077 paths, 0 unresolved |
+
+The Lean build was not rerun: no Lean file is changed in this follow-up. The CI checks on the
+pull request's head are reported in the follow-up's final message.
+
+## J7. Outstanding maintainer actions
+
+1. **Merge pull request #156 when it is wanted** (the dispatch reserves it):
+   `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
+   message. If another open pull request also files an item numbered 196, renumber one of them
+   before merging the second.
