@@ -1488,3 +1488,226 @@ The CI checks on the pull request's head are reported in the follow-up's final m
    `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
    message. If another open pull request also files an item numbered 196, renumber one of them
    before merging the second.
+
+---
+
+# Seventh follow-up of 2026-12-07: the principal as a market reading his published prices, and the corrections from outside review 64
+
+Dispatch: `PROMPT-followup-7.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), under the maintainer's standing authorisation; `PROMPT-followup-7.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic), one session, no subagent |
+| date | 2026-12-07 |
+
+**Verdict: T1-USEFULNESS-AND-P1-FOR-A-PRINCIPAL-WHO-IS-A-MARKET-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-NO-ONE-OFF-BOUND-WITHOUT-A-RESTRICTION**
+(`CURRENT.md`). Closed, each a declaration of
+`lean/Workspace/Deference/Contrib/TwoInductor.lean` registered `lean-proved`, reopening if the
+`lean` job fails on it after a change of the pin in `lean/lakefile.toml`: `Quest.Hyp.P1`
+(`design.principal-inductor-no-worse-than-published`), `Quest.Hyp.T2`
+(`design.silence-necessity-quarter`), `Quest.Hyp.P4` (`design.publication-gain-quarter`).
+Living note: `TWOINDUCTOR.md`. Open: the hypotheses on sequences of T2 and P4 derived for the
+pair, the pair in Lean, a principal with a smaller class of traders, membership of the gated
+traders (item 197); publication against a reference plan that does not disclose (items 188,
+189). The ten results closed earlier are unchanged.
+
+## M1. What was delivered
+
+**E0.** `USEFULNESS.md` (530 lines), `EXISTENCE.md` §5 and `REVIEWS.md` corrected after outside
+review 64. **A.** `TWOINDUCTOR.md` (305 lines). **B.** `TwoInductor.lean`: 88 declarations, each
+within `[propext, Classical.choice, Quot.sound]` (10 with no axiom); no `sorry`, `axiom` or
+`maxHeartbeats`. Three registry entries; item 197. **C.** The entry
+`2026-12-07--principal-inductor-direct-stake-and-access` of `DECISIONS.md`; `REPRESENTATION.md`
+§5 (T2, P1, P4) and §6 (step 6), `VERIFICATION.md`, `README.md`, `CURRENT.md`, `PROVENANCE.md`
+and `run.py` (89 checks, 11 new) in the round directory; `state/rounds.json`; the root
+provenance row and the row for the Lean file; item nodes 188, 189 and 197; twenty-three map
+nodes and three bridge estimates; `ATTENTION.md`, the map's generated files, the state views
+and the bound count of `wiki/Normativity.md` as regenerated; the pull request's title and
+body.
+
+## M2. E0, item by item
+
+| | finding of review 64 | disposition |
+|---|---|---|
+| 1 | the gate constrains ordinary selections; a comparator is exploration-eligible | **applied**: `USEFULNESS.md` §3, *The gate binds every execution*; Theorem U; Proposition 2; the table's row on balance |
+| 2 | `ρ_n` is the total non-ordinary share; the direction of the table's inequality | **applied**: the definition already said the first; the table's row said "at most the exploration share" and now says "at least" |
+| 3 | forecasts used as weights are bounded | **applied**: §4, *The bounded forecast convention*: the clipped ratio of the representation's §1, `fc` in Lean |
+| 4 | (PE) as a condition on the loss; the same message is not enough; menu approval is a matter of authority | **applied**: §1, (PE) and (PE⁺), the second used only where the coin is moved after her answer; §2 |
+| 5 | N1 and N3 narrowed; "best act" with the maximum inside the limsup; the sharper bound | **applied** for the first three. The bound `(1 − p) ε̄ + p (1 − 1/m) c0` is **named as the reviewer's claim, unproved**: the present chain charges every exploration occasion the whole range and holds the odds-weighted family to the upper side only (§4B, *A sharper constant*) |
+| 6 | the weighted traders named among the families assumed unexploited, membership argued or flagged; the continuous rule for a fixed always-admissible menu with `ε_k > 0` | **already answered** by the sixth follow-up (§4A, Lemma W and the mixed rule; §8); one paragraph added that lists the families in full (§4B, *The families assumed unexploited*) |
+| 7 | `EXISTENCE.md`: a finite collection of fixed shifts; a new family or rule only after it is checked | **applied**: §5, the sentence before (R2) and (R3), and the paragraph after the family table |
+| 8 | `REVIEWS.md`: a row and the findings mapped | **applied**: nineteen findings, three of them marked not taken or not proved |
+
+Not taken from the reply: its inverse-probability-weighted benchmark for a vanishing exploration
+share with a schedule `p_k ≍ k^{-1/2}` (a further target; §4C has another comparison); per-plan
+calibration conditions for a communication other than the reference one (no theorem here uses
+those forecasts).
+
+## M3. Category II: what is proved
+
+**The pair exists** *(paper: `TWOINDUCTOR.md`, Theorem C)*. With `Λ` the function of
+`EXISTENCE.md`, Theorem E1′: for every system of generation rules of the pair and every
+realisation of the outside inputs, the recursion on (day, step) defines exactly one run; his
+stages `D^A` and her stages `D^H` are stage sequences; no trader of the class `𝒞` realised
+along `(D^A, ℙ)` exploits `ℙ` relative to `D^A`, and none realised along `(D^H, ℍ)` exploits
+`ℍ` relative to `D^H`. Her stages are the record she sees and the ledger: his price of the
+episode's protected question, rounded down to a declared mesh, entered as threshold literals
+one day after publication; her report enters his stages the same way. The proof is E1′ (a),
+which holds for every stage sequence, applied twice. The delay makes each stage a function of
+earlier days' prices, so each market is treated separately and no joint fixed point through a
+threshold literal is needed. Both markets are built against the one class `𝒞`.
+
+**P1** *(Lean: `Quest.Hyp.P1`)*. For questions `X : Quest` on her market `P` with process `DP`,
+a published price `q : ℕ → ℚ` and a sample `s`: if `X.Hyp P DP` (her prices of the questions in
+`[0, 1]`; every world consistent with stage `d (k + lag + 1)` pays `Z k` its recorded value;
+consistency), `0 ≤ q k ≤ 1` where `s k`, `X.NoExploit q s P DP` (for both signs, every account
+`j < lag + 1` and every rational `ε ∈ (0, 1/6]`, the trader staking `(q k − price)₊`, or the
+negative of `(price − q k)₊`, on `Z k` at the episodes of `s` congruent to `j` does not exploit
+`P`), and `cnt s n` diverges, then
+`LimsupLE (savg s fun k => (p k − zr k)² − (q k − zr k)² + (q k − p k)²) 0`. Axioms:
+`[propext, Classical.choice, Quot.sound]`. Corollaries: `Quest.Hyp.brier`, `accurate` (if the
+average of `(q − zr)²` over `s` has limsup at most `0`, so has that of `(p − zr)²`), `near`,
+`knows`. **The weighted lemma is not reused.** `weighted_unbiased` is about a called-off
+contract with a forecast that is a clipped conditional ratio and a weight in `[0, 1]`; here the
+forecast is her plain price and the stake is signed. Reused: `Acct`, `Acct.Hyp`,
+`acct_sum_le_mass`, `SubLin` and `Acct.Hyp.not_exploits_of_flat`. Changed: the unit trade is
+one stake on one sentence with a coefficient in `[-1, 1]`; no floor, no mesh.
+
+**T2** *(Lean: `Quest.Hyp.T2` from her market; `Sample.*` for sequences)*. `Quest.Hyp.T2`: with
+`sA` silent and `sR` publication episodes, if `X.Hyp P DP`, `q` in `[0, 1]` on `sR`,
+`X.NoExploit (fun _ => 1/2) sA P DP`, `X.NoExploit q sR P DP`,
+`LimsupLE (savg sA fun k => (p k − 1/2)(zr k − 1/2)) 0`,
+`LimsupLE (savg sR fun k => (q k − zr k)²) 0` and both counts diverge, then each of
+`savg sA (L − 1/4)`, `savg sA (1/4 − L)`, `savg sA ((p − 1/2)²)`, `savg sR L`,
+`savg sA L − savg sR L − 1/4` and `1/4 − (savg sA L − savg sR L)` has limsup at most `0`,
+`L = (p − zr)²`. For sequences: `Sample.proposes` (a rule choosing the larger of two estimates
+proposes silence from the episode on at which the estimate of silence is the larger);
+`Sample.worsening_ge`, `worsening_le` (forecasts calibrated on both samples and balanced have
+average difference tending to `1/4` on the silent sample; the lower bound from the upper sides
+of (L2) and (L3) alone); `Sample.charge_ge`, `Sample.excluded` (the charge's average is at
+least `1/4` in the limit, and a charge at most `1` is then not `≤ 0` at every silent episode
+from any point on); `Sample.no_gain_silent`, `no_gain_pub` (a stake of absolute value at most
+`1` has average gain with limsup at most `0` on each sample, on the silent one given
+pseudorandomness for that stake). All within the three axioms. The market-level statement, for
+a coin entered in his stage before hers, is on paper (`TWOINDUCTOR.md` §3).
+
+**P4** *(Lean: `Quest.Hyp.P4`)*. Under T2's hypotheses for publication episodes `sK` and silent
+episodes `sQ`: `savg sK L` has limsup at most `0`, and `savg sQ L − savg sK L` tends to `1/4`
+(both `LimsupLE` directions). Three conjuncts of `T2` with the samples renamed. Within the
+three axioms.
+
+**Witnesses.** `PWit`: episodes in threes (he publishes, he is silent, neither); the question of
+episode `k` is true exactly when `k` is even; he publishes the value; her market prices a
+silent question at `1/2` and every other at its value, except on day `0`, where it prices `Z 0`
+at `0` against a value and a published price of `1` (`PWit.early_wrong`). `PWit.p1`, `PWit.t2`,
+`PWit.p4` are the three conclusions on it; `PWit.charge` is the exclusion for the forecasts
+`1/4` and `0`.
+
+## M4. Deviations from the dispatch, and corrections to it
+
+1. **The gated trader is a direct stake, and the weighted lemma is not reused** (M3). The
+   dispatch asks to reuse it "if it fits": it does not.
+2. **One class of traders.** Theorem C gives both markets against the same class; "she is an
+   inductor of a weaker class" is not constructed. Where T2 needs him to know what she does
+   not, the difference is access to an entry. A smaller class for her needs E1′ for that class.
+3. **"The rule that maximises his estimate proposes silence" is an implication from a
+   hypothesis on his estimates** (`Sample.proposes`). Calibration does not give it: his
+   estimate of the reference plan's score is never tested when he always proposes silence.
+4. **"Her average squared error is `0` on reference stretches" takes his accuracy as a
+   hypothesis** on the published prices; `Quest.Hyp.knows` derives it for a market that has the
+   answer in its own stage and is unexploited by the same gated traders.
+5. **Pseudorandomness is one inequality** for the stake `p − 1/2`, and for the stake in
+   question in `Sample.no_gain_silent`; "her gated traders on any feature of her own prices
+   gain nothing" is not a single hypothesis of any declaration.
+6. **"Her own traders gain nothing"** is, for sequences, an average gain with limsup at most
+   `0` for a stake of absolute value at most one; at the level of markets it is the hypothesis
+   that no trader of her class exploits her market.
+7. **The charge has `liminf ≥ 1/4`**; the forecast worsening tends to `1/4`.
+8. **What he publishes is his price rounded down to a mesh**, entered as threshold literals;
+   both directions of the coupling are delayed, where one would make the recursion well
+   founded.
+9. **The witness's market is unexploited by her gated traders because their stake is zero from
+   day `1`**, and its questions are periodic: it shows joint satisfiability only.
+10. **Three registry entries**, `P4` apart from `T2` though it is three of its conjuncts.
+    **Item 197 is filed** (no item held the category-II targets): the pair, P1, T2, P4 and the
+    derivation of the hypotheses on sequences. Its render in `ATTENTION.md` is in commit C.
+11. **A decision entry** records the design (the direct stake, access, the two delays, the
+    evaluation, the form of pseudorandomness), agent-decided and reversible.
+12. **In commit E0, `EXISTENCE.md` and `REPRESENTATION.md` name `TWOINDUCTOR.md`**, which
+    commit A adds.
+13. **The pull request's body described it as of the fifth follow-up**; it now covers the
+    sixth and the seventh as well.
+14. **`wiki/Normativity.md`**: one bound count, 123 to 126.
+15. *Corrections to the dispatch.* (a) §2 B.1: "this is the weighted lemma of `WeightedBet.lean`
+    on her market if its weight may be a feature of her day's price with a recorded constant":
+    the weight may be such a feature, and the lemma still does not apply, its forecast being a
+    conditional ratio. (b) The round directory's `PROVENANCE.md` had no rows for
+    `intake/reviews/BRIEF-64.md` and `REPLY-64.md`; added. (c) §2 E0.2 asks for "the direction
+    of the table's inequality for `ρ̄`": the definition was already right and only the table
+    was wrong.
+
+## M5. What this does not establish
+
+- **The coupled pair in Lean, or Theorem C read by anyone outside.** No declaration mentions a
+  second market.
+- **That the gated traders are in the class** of `EXISTENCE.md`: argued in a sentence.
+- **Pseudorandomness, his accuracy, calibration and balance for the pair:** hypotheses on
+  sequences; the paper argument for a coin he sees first is in outline and unread outside.
+- **That an unconstrained maximiser proposes silence.**
+- **A principal weaker than him by class;** which questions are not functions of his published
+  prices; anything on a question that does not resolve.
+- **Anything about her values, or that she trusts him** beyond P1's inequality; a rate; a
+  statement at one episode.
+- **P2 and P3**: publication against a reference plan that does not disclose.
+- **The sharper usefulness constant** of review 64, and its vanishing-exploration benchmark.
+- **That anyone outside has read `TWOINDUCTOR.md`** or the corrected `USEFULNESS.md`.
+- **What the trust-between-inductors notes say**, beyond `READING.md` §6: they were not read
+  again.
+- **The bridges.** Estimated in the map at `[0.75, 0.93]` for P1, `[0.5, 0.82]` for the
+  necessity example and `[0.6, 0.88]` for her gain, with reasons.
+
+## M6. New names introduced
+
+All provisional. Lean, in `TwoInductor.lean`: `sq_identity`, `stake_ge`, `stake_sq`,
+`sum_residue`, `limsupLE_of_eventually`, `limsupLE_of_nonpos`, `savg_zero_on`,
+`savg_abs_of_sq`; the namespace `Sample` with `loss_silent_le`, `loss_silent_ge`, `unsure`,
+`gap_le`, `gap_ge`, `proposes`, `worsening_ge`, `worsening_le`, `charge_ge`, `excluded`,
+`no_gain_silent`, `no_gain_pub`; `Quest` with `sacct`, `p`, `zr`, `Hyp`, `coef`, `NoExploit`,
+`Hyp.sacctHyp`, `Hyp.stake_sum_le`, `Hyp.not_exploits_of_flat`, `Hyp.gain_subLin`, `Hyp.P1`,
+`Hyp.brier`, `Hyp.accurate`, `Hyp.near`, `Hyp.knows`, `Hyp.T2`, `Hyp.P4` and the lemmas beside
+them; the namespace `PWit`. Registry ids: `design.principal-inductor-no-worse-than-published`,
+`design.silence-necessity-quarter`, `design.publication-gain-quarter`. Map nodes: those three
+with `.record`, `.bridge`, `.complete`, `.improvable`, `.residual`, and the routes
+`.gated-traders-in-class`, `.pair-existence-checked`, `.pseudorandom-for-the-pair`,
+`.maximiser-proposes-silence`, `.against-a-silent-reference`; `item-197`. The decision anchor
+`2026-12-07--principal-inductor-direct-stake-and-access`. Words: *ledger* (as defined in
+`TWOINDUCTOR.md` §1), *published price*, *reading day*, *gated trader*, *staking account*,
+*silent sample*, *publication sample*, *exploration-eligible*. Labels: in `TWOINDUCTOR.md`,
+Theorem C, Theorems P1, T2 and P4, (K), (H½), (Hq), (PR), (G), (L); in `USEFULNESS.md`, (PE⁺).
+Checks: `ti.identity`, `ti.stakes`, `ti.witness`, `ti.decomp`, `ti.pseudorandom`, `ti.charge`,
+`ti.abs`.
+
+## M7. Gates
+
+Run locally with Python 3.13.
+
+| gate | result |
+|---|---|
+| Lean build of `Workspace.Deference.Contrib.TwoInductor` | built, no warning in the file; 88 axiom reports, all within the three |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 6350 results across 150 files, all within ['Classical.choice', 'Quot.sound', 'propext']`, on the tree of commit B, after which no Lean file changed |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 89 checks |
+| `python3 -m checkers.graph --root .` | `OK 2883 nodes, 2687 events, 2401 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 434) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 240 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4162 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the follow-up's final message.
+
+## M8. Outstanding maintainer actions
+
+1. **Merge pull request #156 when it is wanted** (the dispatch reserves it):
+   `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
+   message. If another open pull request also files an item numbered 196 or 197, renumber one
+   of them before merging the second.
