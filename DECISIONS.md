@@ -9927,3 +9927,50 @@ rule", "choice distribution", "exploration odds", Lemma W, Lemma T, Theorem U1, 
 U1′ and V, (D), (G), (LB); `surg`, `hit`, `stepRise`, `cap_family`, "surgery", "certified
 charge", Theorem N, Theorem P, Propositions C and R, (X), (W); the anchor
 `2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`.
+
+### 2026-12-07 — on legitimacy: for a principal who is a market reading his published prices, her test traders stake directly on the question through two positive-part gates, the difference between the two markets is access to an entry, and both directions of the coupling are delayed by a day
+<!-- decision: 2026-12-07--principal-inductor-direct-stake-and-access; touches: item:188, item:189, item:197 -->
+
+**agent-decided, reversible.** The seventh follow-up of the round
+`2026-12-05-two-inductor-representation` (`prompts/2026-12-05-two-inductor-representation/PROMPT-followup-7.md`;
+worked out in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+and `lean/Workspace/Deference/Contrib/TwoInductor.lean`). It serves choice (e) of
+`2026-12-06--two-inductor-representation-signed-off`, and every statement it governs is
+category II.
+
+1. **The gated trader is a direct stake.** Her test trader buys the question at her price in
+   the amount of the positive part of his published price less her price, and a second trader
+   sells the positive part of the reverse; the published price is a rational constant read from
+   her ledger, and membership of the publication episodes is a ledger entry
+   (`design.principal-inductor-no-worse-than-published`). *Rejected:* a called-off contract on
+   "he published at `k`" with the weighted lemma of
+   `called-off-bet.price-weighted-unbiased`: its forecast is a clipped conditional ratio, which
+   is her price of the question only on a market that prices the condition at one, and the
+   condition needs no pricing when the ledger records it before she trades. *Rejected:* one
+   trader holding the signed position: it gives the same inequality, and two gates in `[0, 1]`
+   keep the stake of the form the dispatch names.
+2. **The two markets differ by access, not by class.** The pair is built from one existence
+   theorem for one class of traders, applied to each of the two stage sequences. Where a
+   statement wants him to know what she does not, the answer is in his stage before it is in
+   hers. *Rejected for now:* a principal whose market is unexploited by a smaller class only;
+   it needs the existence theorem for that class, which has not been read for the purpose, and
+   pseudorandomness relative to a class of bounded computation, which nothing here builds.
+3. **Both directions are delayed by one day**, and what is published is his price of the
+   protected question rounded down to a declared mesh, entered as threshold literals. His
+   forecasts of her losses, his estimates and his charges are not published. *Rejected:* a
+   delay in one direction only; it is enough for the recursion and makes the order of the two
+   price steps within a day matter.
+4. **The necessity example's evaluation** is one less the square of twice her price less one:
+   highest when she prices the question at one half. *Rejected:* an evaluation built from her
+   loss, under which silence would not be preferred by any estimate.
+5. **Pseudorandomness enters as the one inequality used**: a stake that is a feature of her own
+   price, placed at the even price, gains nothing on average over the silent episodes; for the
+   example on paper it holds with probability one for a coin entered in his stage first.
+
+*Not settled by this entry:* whether a rule that maximises his estimate proposes silence
+without a hypothesis on his estimates, which an untested estimate does not give; which
+questions are not functions of his published prices; publication against a reference plan
+that does not disclose (items 188 and 189). Names, provisional: `Quest`, `sacct`, `coef`,
+`NoExploit`, `Sample`, `PWit`, "ledger", "published price", "reading day", "gated trader",
+"silent sample", "publication sample", Theorem C, Theorems P1, T2 and P4, (K), (H½), (Hq),
+(PR), (G), (L); the anchor `2026-12-07--principal-inductor-direct-stake-and-access`.

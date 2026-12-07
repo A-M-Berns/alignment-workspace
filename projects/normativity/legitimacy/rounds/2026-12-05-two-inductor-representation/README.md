@@ -1,6 +1,6 @@
 # The design theorem for logical inductors: reading, representation, and the learner conditions
 
-Round `2026-12-05-two-inductor-representation` and its six follow-ups of 2026-12-06 and
+Round `2026-12-05-two-inductor-representation` and its seven follow-ups of 2026-12-06 and
 2026-12-07.
 
 `READING.md` records, source by source, what the derivation of the learner conditions (L1) to
@@ -15,7 +15,7 @@ abstract theorem is for an inductor, the choices adopted, the obstacles, the tar
 and the order of proof. Its rulings are `DECISIONS.md`,
 `2026-12-06--two-inductor-representation-signed-off` and
 `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`. `REVIEWS.md` lists design
-review 61 and mathematical reviews 62 and 63 and where each of their findings is answered. `intake/`
+review 61 and mathematical reviews 62, 63 and 64 and where each of their findings is answered. `intake/`
 holds the amendments as received, each review's brief and reply, and review 61's checks.
 
 `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are proofs on paper, checked by no machine; reviews
@@ -39,6 +39,13 @@ vanishing exploration share. Its designs are `DECISIONS.md`,
 being a market does not help, three candidates for a weaker positive statement each with its
 verdict, and the weakest assumption found.
 
+`TWOINDUCTOR.md` is the statements that assume the principal is a market reading his published
+prices (category II), kept apart from everything above: the coupled pair and its existence on
+paper, that she does at least as well as what he published (P1), the necessity example (T2),
+her gain (P4), what of the trust-between-inductors notes is not used and why, and what is not
+established. Its design is `DECISIONS.md`,
+`2026-12-07--principal-inductor-direct-stake-and-access`.
+
 `VERIFICATION.md` is the register of the two results of
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`: the called-off-bet lemma for a menu
 and a quantity in `[0, 1]` (`called-off-bet.menu-unbiased-in-unit-interval`) and the three
@@ -57,7 +64,11 @@ usefulness on samples with one estimate and no test
 (`design.inductor-usefulness-one-estimate`); and of the two results of
 `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`: the bound showing that a restriction
 on environments is unavoidable (`gate.no-coverage-surgery-bound`) and the bound from a
-certified charge (`gate.partial-coverage-bound`).
+certified charge (`gate.partial-coverage-bound`); and of the three results of
+`lean/Workspace/Deference/Contrib/TwoInductor.lean`, each on the principal's market: that she
+does at least as well as what he published
+(`design.principal-inductor-no-worse-than-published`), the necessity example
+(`design.silence-necessity-quarter`) and her gain (`design.publication-gain-quarter`).
 `CURRENT.md` says where the round stands and is the register of the lemma in its smallest form,
 `lean/Workspace/Deference/Contrib/CalledOffBet.lean`
 (`called-off-bet.unbiased-on-realised-occasions`).

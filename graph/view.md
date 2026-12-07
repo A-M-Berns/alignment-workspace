@@ -469,7 +469,7 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 45 node(s)
+- frame owner @A-M-Berns; holds 51 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 45 node(s)
+Owner @A-M-Berns; holds 51 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1233,6 +1233,12 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - gate.no-coverage-surgery-bound.improvable (or)
 - gate.partial-coverage-bound (and)
 - gate.partial-coverage-bound.improvable (or)
+- design.principal-inductor-no-worse-than-published (and)
+- design.principal-inductor-no-worse-than-published.improvable (or)
+- design.silence-necessity-quarter (and)
+- design.silence-necessity-quarter.improvable (or)
+- design.publication-gain-quarter (and)
+- design.publication-gain-quarter.improvable (or)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4250,8 +4256,16 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - design.inductor-usefulness-one-estimate.menu-with-inadmissible-plans: Extend the mixed rule to a menu with a plan that is not admissible at every episode, by letting the margin of admissibility enter the choice distribution continuously, and prove the usefulness bound for plans whose margin stays away from zero; or give the obstruction. Part of work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/WeightedBet.lean, lean/Workspace/Deference/Contrib/DesignExploration.lean
 - design.inductor-usefulness-one-estimate.transfers-from-draw: Put the transfers, balance and the two densities from the exploration draw under a machine check or an outside mathematical reading (Lemma T and its three applications), with the identification of the structure's fields with the coupled run; and state exactly which designs meet the hypothesis that the label is not seen. Part of work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md, lean/Workspace/Deference/Contrib/WeightedBet.lean
 - design.inductor-usefulness-one-estimate.vanishing-exploration: Prove in full the comparison weighted by the exploration probability for a vanishing exploration share (Proposition V), and settle what form of the unweighted statement survives for environments that are stationary in a stated sense. Part of work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/WeightedBet.lean
+- design.principal-inductor-no-worse-than-published.gated-traders-in-class: Show that the gated traders are realised traders of the class against which the market of the existence proof is built, when the published price is read from her ledger by queries: the emitter, its bounds and the rank check, in the manner of the proposition for the test traders; or the obstruction. Part of work order 197. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md, lean/Workspace/Deference/Contrib/TwoInductor.lean
+- design.principal-inductor-no-worse-than-published: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #197; decision: 2026-12-07--principal-inductor-direct-stake-and-access
+- design.principal-inductor-no-worse-than-published.pair-existence-checked: Put the existence of the coupled pair under a machine check or an outside mathematical reading: the recursion on the day, the two stage sequences, and the application of the existence theorem to each; and state it for a principal whose class of traders is smaller than his. Part of work order 197. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md
 - design.protected-judgments-in-fact: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-conventions
 - design.protected-judgments-on-sampled-stretches: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-exploration-rulings; decision: 2026-12-05--design-theorem-exploration-recorded
+- design.publication-gain-quarter.against-a-silent-reference: State and prove, or refute, a usefulness statement for publication against a reference plan that does not disclose: that publication is admissible at each episode and that his estimate of it exceeds his estimate of the reference plan, under stated assumptions on exploration and on her evaluation. Work orders 188 and 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/TwoInductor.lean
+- design.publication-gain-quarter: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #197; decision: 2026-12-07--principal-inductor-direct-stake-and-access
+- design.silence-necessity-quarter.maximiser-proposes-silence: State and prove, or refute, conditions on exploration and on his market under which the rule that maximises his estimate with no constraint proposes silence from some episode on, without assuming that his estimates separate the two plans. Part of work orders 189 and 197. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/TwoInductor.lean
+- design.silence-necessity-quarter: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #197; decision: 2026-12-07--principal-inductor-direct-stake-and-access
+- design.silence-necessity-quarter.pseudorandom-for-the-pair: Derive for the coupled pair the hypotheses on sequences that the statement takes: pseudorandomness of the questions to her on the silent episodes for every stake that is a function of what is generated before the answer reaches her, by a strong law for bounded martingale differences, and the accuracy of his published prices from non-exploitation of his market by the gated traders reading his own stage; under a machine check or an outside reading. Part of work order 197. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md, lean/Workspace/Deference/Contrib/TwoInductor.lean
 - design.untried-communication-limit: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #189; decision: 2026-12-07--usefulness-plans-as-communication-and-act
 - design.untried-communication-limit.usefulness-of-another-communication: State and prove, or refute, a usefulness result for a communication other than the reference plan's under stated assumptions about the principal (the representation's second category), with the assumption named as a cost; this is work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
 - deterrence-vs-antibypass: Check the void-branch deterrence versus anti-bypass tension (D5) against the public line's violation list and read the kernel's restoration and no-laundering results against the captor-service story. (who: agent); files: wiki/Corrigibility.md, projects/deference/CLAIMS.md
@@ -4446,6 +4460,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-194: Execute item 194 per its deliverable shape and acceptance check: The record assumption (B7): what an account of tampering with the record would add. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
 - item-195: Execute item 195 per its deliverable shape and acceptance check: Loss of her unaided skill with no resulting mistake: whether it is a wrong, and what would register it. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
 - item-196: Execute item 196 per its deliverable shape and acceptance check: The one-off event with no coverage assumption: a negative result, or a weaker positive one. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate
+- item-197: Execute item 197 per its deliverable shape and acceptance check: The principal as a market reading his published prices: the pair, what she gets from publication, and the necessity of the constraint. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-representation-signed-off; decision: 2026-12-07--principal-inductor-direct-stake-and-access
 - item-2: Work ATTENTION item 2: construct a computable coherence modulus or prove there is none. (who: agent); decision: 2026-10-02--formalized-agent-foundations-pin-moves-repository
 - item-20: Execute item 20 per its deliverable shape and acceptance check: Admissibility red team, including the proof machinery. (who: agent)
 - item-21: Execute item 21 per its deliverable shape and acceptance check: Signed versus magnitude control of grade error. (who: agent)
@@ -5727,11 +5742,19 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.inductor-usefulness-one-estimate.residual | leaf/route | 2 (both) | given design.inductor-usefulness-one-estimate@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.inductor-usefulness-one-estimate.transfers-from-draw | leaf/route | 2 (both) | given design.inductor-usefulness-one-estimate@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.inductor-usefulness-one-estimate.vanishing-exploration | leaf/route | 2 (both) | given design.inductor-usefulness-one-estimate@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 6 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
+| design.principal-inductor-no-worse-than-published.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 4 |
+| design.principal-inductor-no-worse-than-published.complete | leaf/completeness | 2 (both) |  | open | 0 | 4 |
+| design.principal-inductor-no-worse-than-published.gated-traders-in-class | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.principal-inductor-no-worse-than-published.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.principal-inductor-no-worse-than-published (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| design.principal-inductor-no-worse-than-published | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 4 |
+| design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
+| design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 7 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 7 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 6 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 7 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 7 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -5739,6 +5762,21 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.protected-judgments-on-sampled-stretches | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
+| design.publication-gain-quarter.against-a-silent-reference | leaf/route | 2 (both) | given design.publication-gain-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.publication-gain-quarter.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
+| design.publication-gain-quarter.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
+| design.publication-gain-quarter.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.publication-gain-quarter (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| design.publication-gain-quarter | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 3 |
+| design.publication-gain-quarter.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 3 |
+| design.publication-gain-quarter.residual | leaf/route | 2 (both) | given design.publication-gain-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.silence-necessity-quarter.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 4 |
+| design.silence-necessity-quarter.complete | leaf/completeness | 2 (both) |  | open | 0 | 4 |
+| design.silence-necessity-quarter.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.silence-necessity-quarter (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| design.silence-necessity-quarter.maximiser-proposes-silence | leaf/route | 2 (both) | given design.silence-necessity-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.silence-necessity-quarter | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 4 |
+| design.silence-necessity-quarter.pseudorandom-for-the-pair | leaf/route | 2 (both) | given design.silence-necessity-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.silence-necessity-quarter.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
+| design.silence-necessity-quarter.residual | leaf/route | 2 (both) | given design.silence-necessity-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.untried-communication-limit.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
 | design.untried-communication-limit.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
 | design.untried-communication-limit.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.untried-communication-limit (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
@@ -6195,6 +6233,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-194 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
 | item-195 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
 | item-196 | leaf/route | 2 (both) | given design.bounded-authority-violations@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-197 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-2 | leaf/question | 2 (both) | AI number | open | 1 | 1 |
 | item-20 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-21 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7902,4 +7941,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 955f7e198ae7c212d99fdfc8 -->
+<!-- generated_hash: 0e0659d8b51a867d1cb6ca0b -->

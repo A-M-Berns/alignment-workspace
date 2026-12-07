@@ -13,11 +13,14 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2015 names, 998 of them Lean only
+## deference — 2037 names, 1003 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
+| `P1` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp.P1` |
+| `P4` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp.P4` |
 | `T1` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CalledOffLearner.Learner.T1` |
+| `T2` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp.T2` |
 | `advantage_estimate` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.advantage_estimate` |
 | `advisor_has_a_universal_veto` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.advisor_has_a_universal_veto` |
 | `atrophy_on_module` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.atrophy_on_module` |
@@ -512,7 +515,7 @@ change, and the count of those is the size of the free choice remaining.
 | `rampG'` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.CalibratedDegradation.rampG'` |
 | `toSequence` | def | unrecorded | prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.toSequence` |
 | `Bet` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Bet` |
-| `Hyp` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.Hyp` |
+| `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.Hyp` |
 | `a` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.a` |
 | `b` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.b` |
 | `bet` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.bet` |
@@ -529,7 +532,7 @@ change, and the count of those is the size of the free choice remaining.
 | `epi` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.epi` |
 | `fc` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.fc` |
 | `forecast` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.forecast` |
-| `gain` | def | 2026-12-05-two-inductor-representation | wiki | `Workspace.Deference.Contrib.CalledOffBet.gain` |
+| `gain` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.gain` |
 | `gt` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.gt` |
 | `market` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.market` |
 | `pow2` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Witness.pow2` |
@@ -544,8 +547,8 @@ change, and the count of those is the size of the free choice remaining.
 | `z` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.z` |
 | `Acct` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffLearner.Acct` |
 | `G` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffLearner.Acct.G` |
-| `Hyp` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffLearner.Acct.Hyp` |
-| `Hyp` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffLearner.TBet.Hyp` |
+| `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffLearner.Acct.Hyp` |
+| `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffLearner.TBet.Hyp` |
 | `Learner` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffLearner.Learner` |
 | `Ok` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffLearner.Wit.Ok` |
 | `Reads` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffLearner.TBet.Reads` |
@@ -1968,6 +1971,25 @@ change, and the count of those is the size of the free choice remaining.
 | `wRawSeq` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.Witness.wRawSeq` |
 | `xR` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.xR` |
 | `xSpec` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.xSpec` |
+| `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp` |
+| `NoExploit` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest.NoExploit` |
+| `Quest` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest` |
+| `X` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.TwoInductor.PWit.X` |
+| `Zat` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.Zat` |
+| `coef` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest.coef` |
+| `litZ` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.litZ` |
+| `market` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.TwoInductor.PWit.market` |
+| `p` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.TwoInductor.Quest.p` |
+| `process` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.TwoInductor.PWit.process` |
+| `q` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.TwoInductor.PWit.q` |
+| `sA` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.sA` |
+| `sR` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.sR` |
+| `sacct` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest.sacct` |
+| `u₁` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.u₁` |
+| `u₂` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.u₂` |
+| `w` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.TwoInductor.PWit.w` |
+| `zb` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.PWit.zb` |
+| `zr` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.TwoInductor.Quest.zr` |
 | `Balance` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Balance` |
 | `Ex` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Ex` |
 | `MixedExplorer` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer` |

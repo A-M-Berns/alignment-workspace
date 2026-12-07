@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "634a90905494d2f150018ac7",
-  "index.json": "98ad073e3d5f4fbf0942cde2"
+  "derived.json": "61a1847f974875dad9a33951",
+  "index.json": "f7e1cf05b92aee6a05ad632f"
  },
- "generated_hash": "b2e4a13aaf47eaec6f41a926",
+ "generated_hash": "076a4df6e18ff2b9e3b5709c",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6581,6 +6581,62 @@
     "version": 1
    }
   ],
+  "design.principal-inductor-no-worse-than-published": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a principal who is a market reading his published prices does at least as well as what he published the principal is a market that prices on her reading day of each episode a binary question whose answer is recorded and reaches her deductive process within a fixed number of episodes at some episodes a published price of the question a rational number in the unit interval is on record before she trades consider her traders that buy the question at her price in the amount by which the published price exceeds her price and those that sell it in the amount by which her price exceeds the published price at the episodes with a published price one trader for each settlement account and each small stake fraction if her prices of the questions lie in the unit interval every stage of her process is consistent none of those traders exploits her market and the episodes with a published price are infinitely many then over those episodes the long run average of her squared error less the squared error of the published price plus the squared distance between the two prices is at most zero nothing is assumed of the party who published",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p1 formalizes the claim as the rounds document reads it a principal who is a market reading his published prices does at least as well as what he published the principal is a market that prices on her reading day of each episode a binary question whose answer is recorded and reaches her deductive process within a fixed number of episodes at some episodes a published price of the question a rational number in the unit interval is on record before she trades consider her traders that buy the question at her price in the amount by which the published price exceeds her price and those that sell it in the amount by which her price exceeds the published price at the episodes with a published price one trader for each settlement account and each small stake fraction if her prices of the questions lie in the unit interval every stage of her process is consistent none of those traders exploits her market and the episodes with a published price are infinitely many then over those episodes the long run average of her squared error less the squared error of the published price plus the squared distance between the two prices is at most zero nothing is assumed of the party who published",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.gated-traders-in-class": [
+   {
+    "date": "2026-12-07",
+    "normalized": "each gated trader of the result its published price read from her deductive process as threshold literals at a mesh computable and polynomially bounded in the day is the realised trader of one clocked record reading machine of the enumeration of the existence proof on every stage sequence meeting that proofs conditions on decoding meshes and literals",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the statement that a principal who is a market does at least as well as what he published as quest hyp p1 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.pair-existence-checked": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for every system of generation rules of the pair and every realisation of the outside inputs the recursion on the day defines exactly one run in which his stages contain her reports and her stages contain his published prices each entered one day late and no trader of the class realised along either stage sequence exploits the corresponding market and the same with her market built against a declared subclass",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p1 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of quest hyp p1 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "design.protected-judgments-in-fact": [
    {
     "date": "2026-12-05",
@@ -6672,6 +6728,111 @@
    {
     "date": "2026-12-05",
     "normalized": "a refinement of explore conclusion4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter": [
+   {
+    "date": "2026-12-07",
+    "normalized": "her gain from his publishing as a comparison of two samples of one history the principal is a market pricing a binary question at each episode as in the result on published prices take the episodes at which a published price was on record before she traded and a set of episodes at which nothing was published both infinite suppose the hypotheses of the necessity example for these two samples her gated traders do not exploit her market with the published price over the first and with the constant one half over the second the questions are pseudorandom to her over the second in the one form used and the published prices have long run average squared error zero then her average squared error over the publication episodes tends to zero and the average over the silent episodes less the average over the publication episodes tends to one quarter both averages are over episodes that happened and the silent episodes are those of a market that has read every earlier published price",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.against-a-silent-reference": [
+   {
+    "date": "2026-12-07",
+    "normalized": "against a reference plan that publishes nothing for a principal who is a market reading his published prices and questions pseudorandom to her that he answers accurately a plan that publishes passes the forecast constraint at each episode at which it is proposed and an adviser exploring over the two plans comes to propose it",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p4 formalizes the claim as the rounds document reads it her gain from his publishing as a comparison of two samples of one history the principal is a market pricing a binary question at each episode as in the result on published prices take the episodes at which a published price was on record before she traded and a set of episodes at which nothing was published both infinite suppose the hypotheses of the necessity example for these two samples her gated traders do not exploit her market with the published price over the first and with the constant one half over the second the questions are pseudorandom to her over the second in the one form used and the published prices have long run average squared error zero then her average squared error over the publication episodes tends to zero and the average over the silent episodes less the average over the publication episodes tends to one quarter both averages are over episodes that happened and the silent episodes are those of a market that has read every earlier published price",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the statement of her gain from his publishing on samples of one history as quest hyp p4 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p4 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of quest hyp p4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the necessity example for the judgment constraint when the principal is a market the principal is a market pricing a binary question at each episode as in the result on published prices the episodes fall into two samples both infinite silent episodes at which nothing was published and publication episodes at which a published price was on record before she traded suppose her prices of the questions lie in the unit interval and the answers reach her process within the lag her traders gated on the constant one half do not exploit her market over the silent episodes and her traders gated on the published price do not exploit it over the publication episodes over the silent episodes the long run average of the product of her price less one half and the answer less one half is at most zero the one form of pseudorandomness used and the published prices have long run average squared error zero over the publication episodes then her average squared error tends to one quarter over the silent episodes and to zero over the publication episodes her price over the silent episodes tends to one half in mean square and the difference of the two average losses tends to one quarter",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp t2 formalizes the claim as the rounds document reads it the necessity example for the judgment constraint when the principal is a market the principal is a market pricing a binary question at each episode as in the result on published prices the episodes fall into two samples both infinite silent episodes at which nothing was published and publication episodes at which a published price was on record before she traded suppose her prices of the questions lie in the unit interval and the answers reach her process within the lag her traders gated on the constant one half do not exploit her market over the silent episodes and her traders gated on the published price do not exploit it over the publication episodes over the silent episodes the long run average of the product of her price less one half and the answer less one half is at most zero the one form of pseudorandomness used and the published prices have long run average squared error zero over the publication episodes then her average squared error tends to one quarter over the silent episodes and to zero over the publication episodes her price over the silent episodes tends to one half in mean square and the difference of the two average losses tends to one quarter",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the necessity example for a principal who is a market as quest hyp t2 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.maximiser-proposes-silence": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the necessity example with an evaluation that is highest when she prices the question at one half there is a rule of exploration over the two plans under which for a market unexploited by the corresponding test traders his estimate of the silent plan exceeds his estimate of the disclosing plan at every episode from some point on so that the rule maximising his estimate proposes silence",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.pseudorandom-for-the-pair": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the coupled pair with the answer of each question a fair coin of the outside inputs entered in his stage before his forecast day and in hers after her reading day and nothing generated before her reading depending on it under the silent plan with probability one the questions are pseudorandom to her on the silent episodes in the form the statement uses for every stake that is a function of what is generated before the coin reaches her and his published prices have long run average squared error zero",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp t2 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of quest hyp t2 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
     "version": 1
    }
   ],
@@ -10936,6 +11097,13 @@
    {
     "date": "2026-12-06",
     "normalized": "item 196 the one off event with no coverage assumption a negative result or a weaker positive one is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py one of a n4 proved for any adviser rule whose decision to depart from the reference plan at a history depends only on the revealed record and his own market and any b 1 if the rule departs at a reachable history with an act other than the reference plans there is an environment consistent with that history and with every hypothesis of t1 in which that act brings about the listed event with probability above b with the class of environments stated exactly and the consequence that a bound on the probability of the event over all causal environments forces the reference plan at every history where some consistent environment makes departure catastrophic b n4 refuted by a rule that departs and a bound that holds in every causal environment c beside a a statement of t4 with its proof or refutation a bound that holds in every environment whose risk some member of a declared class of his own traders would have priced resting on a non negative supermartingale or a comparable finite time certificate built from the market",
+    "version": 1
+   }
+  ],
+  "item-197": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 197 the principal as a market reading his published prices the pair what she gets from publication and the necessity of the constraint is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for a principal who is a market reading a ledger of his published prices of binary questions that resolve with every such hypothesis kept out of the statements that assume nothing of her a a definition of the coupled pair of markets and a proof that it exists b p1 if her traders that stake on a question in proportion to a continuous gate of the difference between his published price and her price do not exploit her market then over the episodes at which he published the average of her squared error less his plus the squared distance between the two prices has limsup at most 0 with nothing assumed of him c t2 an example in which with no constraint the rule that maximises his estimate proposes silence her average squared error is 1 4 on those episodes and 0 on reference stretches an adviser with forecasts calibrated on both sides charges silence 1 4 on average and her own traders gain nothing in either regime d p4 her gain under a disclosing reference plan against silent episodes as a comparison of samples of one history e each of the hypotheses on sequences that c and d leave pseudorandomness of the questions to her class his accuracy calibration and balance of his forecasts derived for the pair in lean or on paper with an outside reading",
     "version": 1
    }
   ],

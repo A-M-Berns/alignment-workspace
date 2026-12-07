@@ -25,6 +25,11 @@ use.*      USEFULNESS.md and InductorUseful.lean: the share bound and the six-te
            Theorem U on random samples; the algebra of Proposition 2; the instance N2 in which
            one pooled estimate is exactly calibrated, maximised and balanced and the conclusion
            fails; the witness's averages, estimates and share; the limit instance's charge.
+ti.*       TWOINDUCTOR.md and TwoInductor.lean, the principal as a market: the identity of P1
+           and its split into two gated stakes; the witness's prices, losses, averages and
+           stakes on a mirror of its two worlds; the decompositions of her loss on the silent
+           sample; a block on which the questions are balanced against her prices; the chain
+           from calibration and balance to the charge; the step from mean square to mean.
 
 Every number is a fractions.Fraction; the random draws are seeded and rational.
 """
@@ -812,6 +817,112 @@ for _ in range(300):
     if not (sum(s) - sum(s) ** 2 / 2 <= 1 - prod <= sum(s)):
         badc += 1
 check("nc.caps: along a path with caps s_i, sum s - (sum s)^2 / 2 <= 1 - prod(1 - s_i) <= sum s", badc == 0)
+
+# ti: the principal as a market (TWOINDUCTOR.md, TwoInductor.lean)
+grid = [F(i, 8) for i in range(9)]
+badi = [0] * 3
+for p_ in grid:
+    for q_ in grid:
+        up_, dn_ = max(q_ - p_, 0), -max(p_ - q_, 0)
+        if up_ + dn_ != q_ - p_:
+            badi[1] += 1
+        for z_ in (F(0), F(1), F(1, 3)):
+            if (p_ - z_) ** 2 - (q_ - z_) ** 2 + (q_ - p_) ** 2 != 2 * (q_ - p_) * (z_ - p_):
+                badi[0] += 1
+            if z_ in (0, 1) and not all(-1 <= c * (z_ - p_) <= 1 for c in (up_, dn_)):
+                badi[2] += 1
+check("ti.identity: (p - z)^2 - (q - z)^2 + (q - p)^2 = 2 (q - p)(z - p) on a grid", badi[0] == 0)
+check("ti.stakes: the two gated stakes sum to q - p, and each unit gain lies in [-1, 1]",
+      badi[1] == 0 and badi[2] == 0)
+
+
+def tw_world(i, n, m):
+    base = m % 2 == 0 and not (n == 0 and m == 0)
+    return (m % 3 == 1 or base) if i == 1 else (m % 3 != 1 and base)
+
+
+def tw_price(n, m):
+    return F(1, 2) * tw_world(1, n, m) + F(1, 2) * tw_world(2, n, m)
+
+
+NT = 60
+tz = [F(1) if k % 2 == 0 else F(0) for k in range(NT)]
+tp = [tw_price(k, k) for k in range(NT)]
+tR = [k % 3 == 0 for k in range(NT)]
+tA = [k % 3 == 1 for k in range(NT)]
+tL = [(tp[k] - tz[k]) ** 2 for k in range(NT)]
+tint = [(tp[k] - tz[k]) ** 2 - 0 + (tz[k] - tp[k]) ** 2 for k in range(NT)]
+check("ti.witness: her price is 1/2 at a silent episode and the value at any other episode from day 1",
+      all(tp[k] == F(1, 2) for k in range(NT) if tA[k])
+      and all(tp[k] == tz[k] for k in range(1, NT) if not tA[k]))
+check("ti.witness: on day 0 her price is 0 against a value and a published price of 1; the P1 integrand "
+      "is 2 there and 0 at every later publication episode",
+      tp[0] == 0 and tz[0] == 1 and tint[0] == 2 and all(tint[k] == 0 for k in range(3, NT) if tR[k]))
+check("ti.witness: her loss is 1/4 at every silent episode; over the first 3n episodes it averages 1/4 "
+      "on the silent ones and 1/n on the publication ones",
+      all(tL[k] == F(1, 4) for k in range(NT) if tA[k])
+      and all(savg(tA, tL, 3 * n) == F(1, 4) and savg(tR, tL, 3 * n) == F(1, n) for n in range(1, NT // 3 + 1)))
+check("ti.witness: from day 1 both gated stakes are zero, with his published price on the publication "
+      "episodes and with the constant 1/2 on the silent ones",
+      all(max(tz[k] - tp[k], 0) == 0 and max(tp[k] - tz[k], 0) == 0 for k in range(1, NT) if tR[k])
+      and all(tp[k] == F(1, 2) for k in range(NT) if tA[k]))
+check("ti.witness: the charge max(1/4 - 0, 0) is 1/4, the forecasts 1/4 and 0 being exact on the silent "
+      "sample and from episode 3 on the publication sample",
+      max(F(1, 4) - 0, 0) == F(1, 4) and all(tL[k] == 0 for k in range(3, NT) if tR[k]))
+
+badd = 0
+for p_ in grid:
+    for z_ in (F(0), F(1)):
+        L_ = (p_ - z_) ** 2
+        if L_ != F(1, 4) + (p_ - F(1, 2)) ** 2 - 2 * (p_ - F(1, 2)) * (z_ - F(1, 2)):
+            badd += 1
+        if L_ - F(1, 4) + (F(1, 2) - p_) ** 2 != 2 * (F(1, 2) - p_) * (z_ - p_):
+            badd += 1
+check("ti.decomp: for z in {0, 1}, L = 1/4 + (p - 1/2)^2 - 2 (p - 1/2)(z - 1/2), and "
+      "L - 1/4 + (1/2 - p)^2 is the P1 integrand at q = 1/2", badd == 0)
+
+badp = 0
+for _ in range(200):
+    half = rng.randrange(1, 6)
+    ps = [rnd() for _ in range(half)]
+    pp = ps + ps
+    zz = [F(0)] * half + [F(1)] * half
+    n_ = 2 * half
+    pr_ = sum((pp[k] - F(1, 2)) * (zz[k] - F(1, 2)) for k in range(n_))
+    unit = sum((F(1, 2) - pp[k]) * (zz[k] - pp[k]) for k in range(n_)) / n_
+    msq = sum((pp[k] - F(1, 2)) ** 2 for k in range(n_)) / n_
+    loss = sum((pp[k] - zz[k]) ** 2 for k in range(n_)) / n_
+    if pr_ != 0 or unit != msq or loss != F(1, 4) + msq:
+        badp += 1
+check("ti.pseudorandom: on a block in which each of her prices meets the two answers equally often, the "
+      "stake p - 1/2 at the even price gains 0, the gated stake against 1/2 gains the mean of (p - 1/2)^2 "
+      "per episode, and her mean loss is 1/4 plus that mean", badp == 0)
+
+badc2 = 0
+for _ in range(200):
+    n_ = rng.randrange(2, 12)
+    sA_ = [rng.randrange(2) == 0 for _ in range(n_)]
+    sR_ = [not a for a in sA_]
+    if not any(sA_) or not any(sR_):
+        continue
+    L_, hs_, h0_ = ([rnd() for _ in range(n_)] for _ in range(3))
+    lhs = F(1, 4) - savg(sA_, [hs_[k] - h0_[k] for k in range(n_)], n_)
+    rhs = (F(1, 4) - (savg(sA_, L_, n_) - savg(sR_, L_, n_))
+           + savg(sA_, [L_[k] - hs_[k] for k in range(n_)], n_)
+           + savg(sR_, [h0_[k] - L_[k] for k in range(n_)], n_)
+           + (savg(sA_, h0_, n_) - savg(sR_, h0_, n_)))
+    ch = savg(sA_, [max(hs_[k] - h0_[k], 0) for k in range(n_)], n_)
+    if lhs != rhs or ch < savg(sA_, [hs_[k] - h0_[k] for k in range(n_)], n_):
+        badc2 += 1
+check("ti.charge: 1/4 less the average forecast worsening on the silent sample is the sum of the four "
+      "terms of Sample.worsening_ge, and the average charge is at least the average worsening", badc2 == 0)
+
+bada = 0
+for x_ in [F(i, 8) for i in range(-8, 9)]:
+    for g_ in [F(1, 16), F(1, 4), F(1), F(3)]:
+        if abs(x_) > g_ / 2 + x_ ** 2 / (2 * g_):
+            bada += 1
+check("ti.abs: |x| <= g/2 + x^2 / (2 g), the step from mean square to mean", bada == 0)
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

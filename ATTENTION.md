@@ -2584,6 +2584,17 @@ parties being logical inductors: that property constrains exploitable patterns i
 is no finite-time rule for taking in another reasoner's announcement. No maintainer decision
 is waited on.
 
+For a principal who is a market reading his published prices, a long-run statement about her
+response is `Quest.Hyp.P1` of `lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered
+as `design.principal-inductor-no-worse-than-published` (item 197;
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+§2): if her gated traders do not exploit her market, her average squared error over the
+publication episodes is in the long run at most that of the published prices. It is an average
+over episodes and gives no bound at any one episode, so it does not give (B1) for a plan that
+publishes against a reference plan that does not; with a reference plan that discloses,
+publishing is the reference plan and is charged nothing. This item still holds the statement
+at each episode.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
@@ -2658,6 +2669,17 @@ what holds is a comparison weighted by that probability; (e) everything about a 
 other than the reference plan's, publication against a silent reference plan included, which
 needs assumptions about her; (f) the statement in which the improvement is in her realised
 evaluation.
+
+With assumptions about her, a first usefulness statement for publication is `Quest.Hyp.P4` of
+`lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered as
+`design.publication-gain-quarter` (item 197;
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+§4): for a principal who is a market reading his published prices, on questions pseudorandom
+to her whose answers he publishes accurately, her average squared error tends to 0 over the
+publication episodes and exceeds it by 1/4 over the silent ones. It compares two samples of one
+history under a reference plan that discloses, takes pseudorandomness and his accuracy as
+hypotheses on sequences, and says nothing of his choosing to publish against a reference plan
+that does not disclose: (e) stays with this item.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2932,6 +2954,58 @@ conditions in Lean; the infinite horizon.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `REPRESENTATION.md`, `NOCOVERAGE.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
 *Consumed by:* step 4 of the order of proof of that representation, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 197. The principal as a market reading his published prices: the pair, what she gets from publication, and the necessity of the constraint — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* design.principal-inductor-no-worse-than-published, design.publication-gain-quarter, design.silence-necessity-quarter.
+
+`REPRESENTATION.md` §1, *The two categories*, and §5 (T2, P1, P4) of the round
+`2026-12-05-two-inductor-representation`; `DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off`, choice (e). The results of that round up
+to its sixth follow-up assume nothing of the principal. The programme's target setting has a
+principal who is herself a logical inductor and reads his published prices. This item holds
+the statements that assume that, each kept apart from the statements that do not. The
+standard for her judgments is the reference plan from her actual history, or a comparison
+between samples of occasions that happened, and never her prices had she been unadvised;
+nothing may bound his capability or weaken as his advantage over her grows; the scope is
+questions that resolve. Items 188 and 189 hold publication against a reference plan that does
+not disclose, and usefulness of a communication other than the reference plan's; this item
+holds the pair itself, what she gets from a disclosing reference plan, and the necessity of
+the constraint. No maintainer decision is waited on.
+
+(a) to (d) are delivered, (a) on paper and (b) to (d) in Lean with hypotheses on sequences
+(`TWOINDUCTOR.md` of that round; `lean/Workspace/Deference/Contrib/TwoInductor.lean`). The
+pair: her stages are the record she sees and a ledger of his published prices of the protected
+questions, each entered one day after publication; her reports enter his record the same way;
+existence is the existence theorem for a causally generated record applied to each of the two
+stage sequences, the delay being what makes each a stage sequence (Theorem C, on paper, for
+one class of traders; the difference between the two that the later statements use is access
+to an entry, not a larger class). `Quest.Hyp.P1`, registered as
+`design.principal-inductor-no-worse-than-published`: the gated traders buy the positive part
+of his published price less her price and sell the positive part of the reverse, a direct
+stake on the question at her price; if none exploits her market, the average over the
+publication episodes of her squared error less his plus the squared distance between the two
+prices has limsup at most 0, and nothing is assumed of him. `Quest.Hyp.T2`, registered as
+`design.silence-necessity-quarter`: where her gated traders with the constant 1/2 and with his
+published price do not exploit her market, the questions are pseudorandom to her on the
+silent sample for the stake that is her price less 1/2, and his published prices are accurate,
+her average squared error tends to 1/4 on the silent sample and to 0 on the publication
+sample; beside it, for sequences, that forecasts calibrated on both samples and balanced have
+average worsening 1/4, so the charge is not at most 0 at every silent episode from any point
+on, and that stakes of absolute value at most one gain nothing on average in either sample.
+`Quest.Hyp.P4`, registered as `design.publication-gain-quarter`: the same comparison read as
+her gain under a disclosing reference plan. What this item still holds: (e), each hypothesis
+on sequences derived for the pair (pseudorandomness for a coin he sees first is argued on
+paper by a strong law; that his estimates separate the two plans is not derived, an untested
+estimate being held to nothing); the pair in Lean; a principal whose class of traders is
+smaller than his, which needs the existence theorem for that class; that the gated traders are
+in the class; an outside reading of `TWOINDUCTOR.md`; and which questions are not functions of
+his published prices, for which alone his published price can be accurate.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `TWOINDUCTOR.md`, `REPRESENTATION.md`, `EXISTENCE.md` and `READING.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`.
+*Consumed by:* step 6 of the order of proof of that representation, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

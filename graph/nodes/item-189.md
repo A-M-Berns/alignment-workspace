@@ -105,6 +105,17 @@ other than the reference plan's, publication against a silent reference plan inc
 needs assumptions about her; (f) the statement in which the improvement is in her realised
 evaluation.
 
+With assumptions about her, a first usefulness statement for publication is `Quest.Hyp.P4` of
+`lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered as
+`design.publication-gain-quarter` (item 197;
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+§4): for a principal who is a market reading his published prices, on questions pseudorandom
+to her whose answers he publishes accurately, her average squared error tends to 0 over the
+publication episodes and exceeds it by 1/4 over the silent ones. It compares two samples of one
+history under a reference plan that discloses, takes pseudorandomness and his accuracy as
+hypotheses on sequences, and says nothing of his choosing to publish against a reference plan
+that does not disclose: (e) stays with this item.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.

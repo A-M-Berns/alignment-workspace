@@ -1,6 +1,6 @@
-# Verification register: the lemma for a menu and with weights, T1's three inequalities, the one-off bound with and without coverage, and usefulness on samples
+# Verification register: the lemma for a menu and with weights, T1's three inequalities, the one-off bound with and without coverage, usefulness on samples, and the principal as a market
 
-Ten registered results, all `lean-proved`. Two are in
+Thirteen registered results, all `lean-proved`. Two are in
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` (namespace
 `Workspace.Deference.Contrib.CalledOffLearner`) and answer item 187 in part; two are in
 `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (namespace
@@ -12,7 +12,11 @@ Ten registered results, all `lean-proved`. Two are in
 `Workspace.Deference.Contrib.WeightedBet`) and answer items 103 and 189 in part, with
 `USEFULNESS.md` §§4A and 4B; two are in
 `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean` (namespace
-`Workspace.Deference.Contrib.NoCoverageGeneral`) and answer item 196, with `NOCOVERAGE.md`.
+`Workspace.Deference.Contrib.NoCoverageGeneral`) and answer item 196, with `NOCOVERAGE.md`;
+three are in `lean/Workspace/Deference/Contrib/TwoInductor.lean` (namespace
+`Workspace.Deference.Contrib.TwoInductor`) and answer item 197, with `TWOINDUCTOR.md`: they are
+category II, statements about the principal's market, and no hypothesis of theirs enters any of
+the other ten.
 The lemma in
 its smallest form is registered separately and its register is `CURRENT.md`. Names are
 provisional.
@@ -29,6 +33,9 @@ provisional.
 | `design.inductor-usefulness-one-estimate` | `MixedExplorer.useful` |
 | `gate.no-coverage-surgery-bound` | `surg_lower` |
 | `gate.partial-coverage-bound` | `cap_family` |
+| `design.principal-inductor-no-worse-than-published` | `Quest.Hyp.P1` |
+| `design.silence-necessity-quarter` | `Quest.Hyp.T2` |
+| `design.publication-gain-quarter` | `Quest.Hyp.P4` |
 
 ## How to rerun
 
@@ -51,7 +58,16 @@ provisional.
   `#print axioms` line for each of its 91 declarations; 81 report a subset of
   `[propext, Classical.choice, Quot.sound]` and 10 no axiom. No `sorry`, no `axiom`, no
   `maxHeartbeats`.
-- Exact arithmetic: `python3 run.py` in this directory (78 checks), or `python3 tests/run.py`.
+- Lean: from `lean/`, `lake build Workspace.Deference.Contrib.TwoInductor`. A `#print axioms`
+  line for each of its 88 declarations; 78 report a subset of
+  `[propext, Classical.choice, Quot.sound]` and 10 no axiom. No `sorry`, no `axiom`, no
+  `maxHeartbeats`.
+- Exact arithmetic: `python3 run.py` in this directory (89 checks), or `python3 tests/run.py`.
+  The checks named `ti.*` are for the principal as a market: the identity of P1 and the split of
+  the position into its two gated stakes on a grid, the witness's prices, losses and averages,
+  the two decompositions of her loss on the silent sample, a pseudorandom instance in which the
+  silent loss is `1/4` and no gated stake gains, and the chain from calibration and balance to
+  the charge.
   The checks named `wb.*` are for the weighted lemma and usefulness with one estimate: the
   inequality that puts the weighted mass in the normaliser, the witness's choice distributions,
   odds, averages and weighted mass, the instance N2 under the mixed rule, the instance without
@@ -534,8 +550,96 @@ on `true`, `0` on the reference act; budget `1/10`; the rule `Witness.d`.
 | the member `r = 1`; the member `r = 1/2` | `1/10` (`attained`); `1/20` (`typical`) |
 | `precedent`: `t = 9/10`, `n = 9`, `m = 1` | `387420489/10^10 ≤ 1/10` |
 
+## `Quest.Hyp.P1`: she does at least as well as what he published (category II)
+
+`TWOINDUCTOR.md` §2 states it in words.
+
+**Objects.** A `Quest X`: her reading days `d k`, strictly increasing; the question `Z k`, a
+sentence; its recorded value `zb k`; a settlement lag. `P` is her market and `DP` her deductive
+process. `X.p P k = P (d k) (Z k)`, her price on her reading day; `X.zr k`, the recorded value
+as a real. `X.Hyp P DP`: `price_mem`, her prices of the questions lie in `[0, 1]`; `settled`,
+every world consistent with `DP.D (d (k + lag + 1))` pays `Z k` its recorded value;
+`consistent`. A published price `q : ℕ → ℚ` and a sample `s : ℕ → Bool`, "he published at `k`".
+
+**The traders.** `X.sacct C hC j`: an `Acct` of `CalledOffLearner.lean` whose unit trade at an
+episode `k ≡ j` modulo `lag + 1` is the one stake `(C k, Z k, zb k)`, `C k` a feature of rank at
+most `d k`. `X.coef q s true k` is `qi (s k) · max (q k − price) 0` and `X.coef q s false k` its
+mirror with a minus sign (`den_coef_up`, `den_coef_dn`); the two sum to `ι s k · (q k − p k)`
+(`coef_sum`). `X.NoExploit q s P DP`: for both signs, every `j < lag + 1` and every rational
+`ε ∈ (0, 1/6]`, the account's trader does not exploit `P` relative to `DP`.
+
+**Statement.** If `X.Hyp P DP`, `0 ≤ q k ≤ 1` where `s k`, `X.NoExploit q s P DP` and `cnt s n`
+is eventually above every bound:
+`LimsupLE (savg s fun k => (p k − zr k)² − (q k − zr k)² + (q k − p k)²) 0`.
+
+**How it is proved.** `sq_identity`: the integrand is `2 (q − p)(zr − p)`. `Hyp.sacctHyp`: a
+staking account with `|C k| ≤ 1` on the market meets `Acct.Hyp` with floor `0` and signed error
+its realised gain. `Hyp.stake_sum_le`: `acct_sum_le_mass` of `WeightedBet.lean` for each
+account, summed over the residues (`sum_residue`). `Hyp.gain_subLin`: `SubLin.of_eps` for each
+sign and their sum. `SubLin.avg`.
+
+**Beside it, kernel-checked and not registered.** `Hyp.brier`; `Hyp.accurate`; `Hyp.near`;
+`Hyp.knows` (with `q k = zr k` on `s`, the market's own average squared error on `s` has limsup
+at most `0`); `Hyp.not_exploits_of_flat`; `coef_zero`.
+
+**The witness** (`PWit`; `run.py`, `ti.witness`). Reading day `k`, lag `1`; `Z k` is atom `k`,
+true exactly when `k` is even; the process reveals the literal of episode `k` by day `k + 2`;
+he publishes the value at `k ≡ 0` modulo `3` (`sR`) and is silent at `k ≡ 1` (`sA`). Her market
+is the even mixture of the worlds `u₁ n`, `u₂ n`.
+
+| | value |
+|---|---|
+| her price at a silent episode | `1/2` (`p_silent`) |
+| her price at any other episode `k ≥ 1` | the value (`p_right`) |
+| day `0`: her price, the value, his published price | `0`, `1`, `1` (`early_wrong`) |
+| the P1 integrand at episode `0`; at a publication episode `k ≥ 3` | `2`; `0` |
+| hypotheses; conclusion | `hyp`, `hqR`, `neR`, `divR`; `p1` |
+
+## `Quest.Hyp.T2` and `Quest.Hyp.P4`: the necessity example and her gain (category II)
+
+`TWOINDUCTOR.md` §§3 and 4 state them in words.
+
+**Statement of `T2`.** With `sA` the silent sample and `sR` the publication sample: if
+`X.Hyp P DP`; `0 ≤ q k ≤ 1` on `sR`; `X.NoExploit (fun _ => 1/2) sA P DP`;
+`X.NoExploit q sR P DP`; `LimsupLE (savg sA fun k => (p k − 1/2)(zr k − 1/2)) 0`;
+`LimsupLE (savg sR fun k => (q k − zr k)²) 0`; both counts diverge; then, with `L = (p − zr)²`,
+each of these has limsup at most `0`: `savg sA (L − 1/4)`, `savg sA (1/4 − L)`,
+`savg sA ((p − 1/2)²)`, `savg sR L`, `savg sA L − savg sR L − 1/4`,
+`1/4 − (savg sA L − savg sR L)`.
+
+**Statement of `P4`.** The fourth, fifth and sixth conjuncts, with the publication sample
+named `sK` and the silent one `sQ`.
+
+**How they are proved.** `P1` with `q ≡ 1/2` and `(1/2 − zr)² = 1/4` (`Sample.loss_silent_le`);
+`L ≥ 1/4 − 2 (p − 1/2)(zr − 1/2)` (`Sample.loss_silent_ge`); their sum (`Sample.unsure`);
+`Hyp.accurate`; `Sample.gap_le`, `Sample.gap_ge`.
+
+**Beside them, kernel-checked and not registered, for sequences.** `Sample.proposes`;
+`Sample.worsening_ge` and `Sample.worsening_le` (from `LimsupLE` hypotheses on
+`savg sA (L − ℓ̂s)`, `savg sR (ℓ̂0 − L)`, the difference of the averages of `ℓ̂0` over the two
+samples, and their mirrors: `savg sA (ℓ̂s − ℓ̂0)` tends to `1/4`); `Sample.charge_ge`;
+`Sample.excluded`; `Sample.no_gain_silent`, `Sample.no_gain_pub`, through `savg_abs_of_sq`.
+
+**The witness** (`PWit.t2`, `PWit.p4`, `PWit.charge`; `run.py`, `ti.witness`).
+
+| | value |
+|---|---|
+| her loss at a silent episode | `1/4` (`loss_silent`) |
+| her loss at publication episode `0`; at `k ≥ 3` | `1`; `0` |
+| average loss over the first `3n` episodes: silent, publication | `1/4`; `1/n` |
+| pseudorandomness for the stake `p − 1/2`; his accuracy | `pr` (the stake is `0`); `acc` (`q = zr`) |
+| forecasts in `charge` | `ℓ̂s ≡ 1/4`, `ℓ̂0 ≡ 0`; the charge is `1/4` at every episode |
+
 ## What this does not establish
 
+- For the principal as a market: the coupled pair and its existence, which are on paper
+  (`TWOINDUCTOR.md`, Theorem C); that the gated traders are in the class of `EXISTENCE.md`;
+  pseudorandomness, his accuracy, the separation of his estimates, and the calibration and
+  balance of his forecasts, which are hypotheses on sequences; anything with probability; a
+  question that does not settle within the lag or that is a function of his published price; a
+  principal whose class of traders is smaller than his; that she trusts him in any sense beyond
+  P1's inequality; anything about her values. The witness's market is unexploited by her gated
+  traders because their stake is zero from day `1`; its questions are periodic.
 - For the usefulness results: for the rule with a test, that the share of ordinary episodes is
   positive (`USEFULNESS.md` §6, N3); that `ρbar` is small; the transfers, balance from a draw,
   the densities and anything with probability, which are on paper (`USEFULNESS.md`,
@@ -571,11 +675,11 @@ on `true`, `0` on the reference act; budget `1/10`; the rule `Witness.d`.
 - Learning beyond one wrong forecast. The witness's market is right from episode `1`.
 - That the families' conditions are the intended sentences: a family is asked only that its
   condition is settled as realised exactly on its sample.
-- A rate; a delay that is not uniformly bounded; anything about a principal who is an
-  inductor.
+- A rate; a delay that is not uniformly bounded.
 - The bridges are the executor's reading, estimated in the map at `[0.7, 0.92]` for the lemma,
   `[0.55, 0.85]` for T1, `[0.65, 0.9]` for the one-off bound, `[0.85, 0.97]` for the instance
   without coverage, `[0.6, 0.88]` for usefulness on samples and `[0.8, 0.95]` for the limit
   instance, `[0.75, 0.93]` for the weighted lemma, `[0.55, 0.85]` for usefulness with one
-  estimate, `[0.6, 0.88]` for the surgery bound and `[0.75, 0.93]` for the bound from a
-  certified charge, with reasons.
+  estimate, `[0.6, 0.88]` for the surgery bound, `[0.75, 0.93]` for the bound from a
+  certified charge, `[0.75, 0.93]` for P1, `[0.5, 0.82]` for the necessity example and
+  `[0.6, 0.88]` for her gain, with reasons.

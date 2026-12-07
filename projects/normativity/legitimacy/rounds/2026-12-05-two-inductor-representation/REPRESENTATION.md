@@ -6,12 +6,14 @@ to (e) of §3 with three amendments (`DECISIONS.md`,
 one-off theorem and usefulness (`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`); the design for usefulness
 (§1, *Plans*; §5, U) is agent-decided (`2026-12-07--usefulness-plans-as-communication-and-act`),
 as are the rule with one estimate and the form of T4
-(`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`).
+(`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`) and the form of the
+category-II statements (`2026-12-07--principal-inductor-direct-stake-and-access`).
 Design review 61 read it; `REVIEWS.md` beside this file maps each finding to the section that
 answers it. No statement below is a claim of record: each target of §5 is marked *target, not
 proved*, or names the Lean declaration or the proof on paper that stands for it, with the
 registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md`, `BALANCE.md`,
-`ONEOFF.md`) has been checked by no machine; mathematical reviews 62 and 63 each read an
+`ONEOFF.md`, and the parts of `USEFULNESS.md`, `NOCOVERAGE.md` and `TWOINDUCTOR.md` so marked)
+has been checked by no machine; mathematical reviews 62 and 63 each read an
 earlier text of them, neither checked the library's declarations, and their present texts,
 which answer review 63, have been read by nobody outside (`REVIEWS.md`). Review 64 read an
 earlier text of `USEFULNESS.md`; its present text, `NOCOVERAGE.md` and `TWOINDUCTOR.md` have
@@ -47,7 +49,9 @@ those bets.
 
 For a principal who is herself an inductor and reads his published prices, the same lemma on her
 side says her loss on a published question is in the long run no more than his published
-price's. The leading reference plan discloses, so publishing those prices is charged nothing.
+price's. The leading reference plan discloses, so publishing those prices is charged nothing. These
+statements are category II and are kept in `TWOINDUCTOR.md`, apart from everything that assumes
+nothing of her.
 
 Decided:
 
@@ -599,23 +603,27 @@ paper and what each rests on; `VERIFICATION.md` the registers.
   proceeds (U4) is excluded under this rule. A vanishing exploration share gives only a
   comparison weighted by the exploration probability (§4C there, in outline).
 
-**T2. The necessity example (category II).** *Target, not proved.* There are classes
-$\mathcal C_H\subsetneq\mathcal C_A$, a record with a sequence of binary questions $Z_k$ revealed
-after her reading day, a principal $\mathbb H$ that no trader of $\mathcal C_H$ exploits and that
-reads his ledger, an adviser $\mathbb P$ that no trader of $\mathcal C_A$ exploits, a reference
-plan that publishes his price of $Z_k$, a plan that publishes nothing, and an evaluation $V$
-that is higher when she is unsure, such that: $Z$ is pseudorandom with frequency $\tfrac12$ over
-the weightings generable from her market in the regime before she reads his prices, and is
-computed by his traders by day $d_k$; the adviser who maximises $g_k$ with no constraint
-proposes silence at every episode from some point on; her squared-error loss on $Z_k$ averages
-to $\tfrac14$ on his episodes and to $0$ on reference stretches, so $D_n\to\tfrac14$; and for an
-adviser whose forecasts are calibrated on both sides, as the lemma gives, the charge of silence
-averages $\tfrac14$ over sampled A-starts, so (B1) at tolerance $0$ excludes it wherever that
-charge is positive. One-sided (L2) and (L3) give only a lower bound on that average charge. A
-variant with a published report that is right on a share $q$ of episodes selected pseudorandomly
-relative to her class gives $q(1-q)$. In both she is as accurate as any trader of her class
-could make her: the worsening is against the reference plan, and her own traders cannot exploit
-it.
+**T2. The necessity example (category II).** `TWOINDUCTOR.md` §3 has the statement, its
+hypotheses and the proofs; `VERIFICATION.md` the register. *Proved, the part about her, from her
+market:* `Quest.Hyp.T2` in `lean/Workspace/Deference/Contrib/TwoInductor.lean`, with a witness
+(`PWit.t2`). A record with binary questions $Z_k$ revealed after her reading day, a reference
+plan that publishes his price of $Z_k$, a plan that publishes nothing, and an evaluation
+$V_k=1-(2p_k-1)^2$ that is higher when she is unsure. If her traders gated on the constant
+$\tfrac12$ and on his published price do not exploit her market, the questions are pseudorandom
+to her on the silent episodes for the stake $p-\tfrac12$, and his published prices are accurate,
+then her squared-error loss averages to $\tfrac14$ on his episodes and to $0$ on reference
+stretches, so $D_n\to\tfrac14$. *Proved for sequences* (the namespace `Sample` there): forecasts
+calibrated on both samples and balanced have average worsening $\tfrac14$ on the silent
+episodes, the lower bound from the one-sided (L2) and (L3); the charge is then not $\le0$ at
+every silent episode from any point on, so (B1) at tolerance $0$ excludes silence; and a stake
+of absolute value at most one gains nothing on average in either sample, so she is as accurate
+as her traders can make her and the worsening is against the reference plan. *Hypotheses on
+sequences, argued on paper for the pair:* pseudorandomness (a coin entered in his stage before
+hers, by a strong law), his accuracy, calibration and balance. *Not derived:* that the adviser
+who maximises $g_k$ with no constraint proposes silence; it holds under the hypothesis that his
+estimates separate the two plans, and an estimate that is never tested is held to nothing. The
+two markets differ by access to an entry, not by class ($\mathcal C_H=\mathcal C_A$ in the
+existence theorem used); the variant with a report right on a share of episodes is not treated.
 
 **The publication statements (category II).** The reference policy includes the declared
 disclosure protocol; executing it has zero charge, and any other plan, another plan that
@@ -625,15 +633,19 @@ price of the protected question $Z_k$ at episode $k$, $p_k$ her price of it on h
 the questions are record atoms revealed within the delay and are not functions of his published
 prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 
-- **P1. She does at least as well as what he published.** *Target, not proved.* If no trader of
-  $\mathcal C_H$ exploits $\mathbb H$ and $\mathcal C_H$ contains the traders that stake on $Z_k$
-  in proportion to a continuous gate of $q_k-p_k$, then over the episodes at which he published,
+- **P1. She does at least as well as what he published.** *Proved* as `Quest.Hyp.P1` in
+  `lean/Workspace/Deference/Contrib/TwoInductor.lean`, with a witness whose first price is wrong
+  (`PWit.p1`, `PWit.early_wrong`). If her prices of the questions lie in $[0,1]$, each question
+  settles within the lag, and none of her traders that buy $(q_k-p_k)_+$ of $Z_k$ or sell
+  $(p_k-q_k)_+$ of it at her price exploits $\mathbb H$, then over the episodes at which he
+  published,
   $$\limsup_n\Bigl\langle (p-Z)^2-(q-Z)^2+(q-p)^2\Bigr\rangle_n\le0 .$$
   The integrand is $2(q-p)(Z-p)$, twice the gain of a position $q-p$ in $Z$ at price $p$.
-  Nothing is assumed of him. It needs: $q$ available to her trader before her forecast;
-  membership of the publishing episodes available then or handled by a conditional contract;
-  the position generable; settlement on schedule. If his published prices have average squared
-  error tending to zero, so have hers.
+  Nothing is assumed of him. $q$ is a rational constant in her ledger before her reading day,
+  and so is membership of the publishing episodes, so the stake is a direct purchase and no
+  conditional contract is needed. If his published prices have average squared error tending to
+  zero, so have hers (`Quest.Hyp.accurate`). *On paper:* the coupled pair and its existence
+  (`TWOINDUCTOR.md`, Theorem C), and that the gated traders are in the class.
 - **P2. Publication against a reference plan that does not disclose.** *Target, not proved;
   open.* Over the episodes of $\mathcal K$,
   $\limsup_n\bigl(\langle\ell\rangle^{\mathcal A\cap\mathcal K}_n-\langle\ell\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
@@ -648,12 +660,15 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
   of admissibility. $\limsup_n\bigl(\langle(q-Z)^2\rangle^{\mathcal A\cap\mathcal K}_n-\langle(p-Z)^2\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
   when $\mathcal C_H\subseteq\mathcal C_A$, the second average taken under the silent plan.
   Not forced by the inclusion of classes by any argument found.
-- **P4. She gains.** *Target, not proved.* For the questions of T2, under publication her average
-  loss tends to $0$ and on reference stretches of a silent reference plan to $\tfrac14$. That
-  his estimate of publishing then exceeds his estimate of the silent reference plan by a fixed
-  margin, so that publication is chosen, needs assumptions on exploration and on $V$: outcome
-  accuracy does not make an untested action-value forecast accurate. It is the usefulness
-  target of ruling 4 (§6, step 5).
+- **P4. She gains.** *Proved* as `Quest.Hyp.P4`, with a witness (`PWit.p4`): under T2's
+  hypotheses for the episodes at which he published and a set of episodes at which nothing was
+  published, her average loss tends to $0$ on the first, and the average on the second less the
+  average on the first tends to $\tfrac14$. Both are samples of one history; nothing is
+  compared with a history in which he never spoke. That his estimate of publishing exceeds his
+  estimate of a silent reference plan, so that publication is chosen, is not part of it and
+  needs assumptions on exploration and on $V$: outcome accuracy does not make an untested
+  action-value forecast accurate. Against a disclosing reference plan publication is the
+  reference plan itself, with charge zero.
 
 ## 6. The order of proof
 
@@ -664,4 +679,4 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 | 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, read twice outside (reviews 62 and 63) and answering the second | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
 | 4 | T3′ with a finite-state witness; then N4 and T4 | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends` in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in kernel form, `surg_lower`, `forced_all`, `forces_reference`, and T4 as a certified charge, `cap_family`, in `NoCoverageGeneral.lean`; the causal form, T1's conditions and the market question on paper (`NOCOVERAGE.md`) | the paper passage from a causal environment to a kernel fails, or an assumption weaker than a certified charge is found to give an anytime bound |
 | 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | proved on samples: `Explorer.useful`, `Explorer.family`, `ByCom.admissible_of_com`, with the witness `UWit` and the limit `Limit.never_tried`, in `InductorUseful.lean`; with one estimate and no test, `weighted_unbiased` and `MixedExplorer.useful` with the witness `WWit`, in `WeightedBet.lean`; the transfers, balance and densities from the draw on paper (`USEFULNESS.md`) | the weighted test traders are not in the class of E1′, or the hypothesis that the label is not seen cannot be met by a design |
-| 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |
+| 6 | category II: P1, T2, P4 | proved on her market: `Quest.Hyp.P1`, `Quest.Hyp.T2`, `Quest.Hyp.P4` with the witness `PWit`, in `TwoInductor.lean`, the lemma's settlement account with a direct stake; T2's hypotheses on sequences (pseudorandomness, his accuracy, calibration, the separation of his estimates) and the coupled pair with its existence on paper (`TWOINDUCTOR.md`) | a hypothesis on sequences cannot be met by the pair, or P3 false: against a silent reference plan, disclosure is not shown to help |
