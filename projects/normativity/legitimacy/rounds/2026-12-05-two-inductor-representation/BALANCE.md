@@ -1,10 +1,19 @@
 # (B4) from the coin: the schedule is balanced with probability one
 
-**Standing.** Proofs on paper. No machine has checked them and no outside reader has read them.
-Provenance `ci-only`. Nothing here is a registered claim. The setting is the coupled run of
-`EXISTENCE.md` (D1) to (D4), and the one fact taken from that file is its Lemma 3
-(measurability, §4.7). The probability used is elementary and proved here in full: no theorem is
-cited by a label. All names are provisional.
+**Standing.** Proofs on paper. No machine has checked them. One outside mathematical review
+(review 62, `REVIEWS.md`) read an earlier text with identifiers replaced by `[ref]` and found
+the argument sound with the qualifications now made in §1, §2, §5 and §6; it did not check the
+library's declarations, and nobody outside has read the present text. Provenance `ci-only`.
+Nothing here is a registered claim. The setting is the coupled run of `EXISTENCE.md` (D1) to
+(D4), and the one fact taken from that file is its Lemma 3 (measurability, §4, check 7). The
+probability used is elementary and proved here in full: no theorem is cited by a label. All
+names are provisional.
+
+**Almost surely on an event.** "With probability one, on the event $G$, $Q$" means
+$\Pr(G\cap\{Q\text{ fails}\})=0$. Nothing is conditioned on $G$; when $\Pr(G)=0$ the statement
+holds and says nothing. The null set depends on the environment and on the sequence
+weighted; countably many such statements hold together outside one null set, and no single null
+set is claimed for all environments or all adapted sequences.
 
 ## 1. The probability space
 
@@ -32,11 +41,16 @@ last $\Delta-1$ episodes, and the sums below are then not adapted to it.
 
 **(H1) Selection.** Episode $k$ is **eligible**, $e_k=1$, if it lies outside every stretch and
 $a_k\ne0$; $e_k$ is a function of $a_k$ and of the earlier starts, so it is
-$\mathcal H_k$-measurable. The selection probability $p_k\in[0,1]$ is fixed before the proposal
-and is $\mathcal H_k$-measurable; it may depend on the whole past. $s_k\le e_k$ and
-$\Pr(s_k=1\mid\mathcal H_k)=e_kp_k$.
+$\mathcal H_k$-measurable. The selection probability $p_k\in[0,1]$ is $\mathcal H_k$-measurable;
+it may depend on the whole past. $s_k\le e_k$ and $\Pr(s_k=1\mid\mathcal H_k)=e_kp_k$. The
+representation asks more, that $p_k$ be fixed before the proposal; $\mathcal H_k$ contains the
+proposal, so measurability does not say that, and no proof below uses it.
 
 **(H2) The coin.** $\Pr(C_k=1\mid\mathcal F_k)=\tfrac12$ on $\{s_k=1\}$.
+
+(H2) is a hypothesis of its own. The order within the day makes $s_k$ and the forecasts
+$\mathcal F_k$-measurable; it does not make the coin fair. A coin tossed after them can still be
+biased or correlated with what came before.
 
 Episode $k$ is a sampled A-start if $s_kC_k=1$ and a sampled R-start if $s_k(1-C_k)=1$. Counts
 before $n$: $N_n:=\sum_{k<n}s_k$, $N^{\mathrm A}_n:=\sum_{k<n}s_kC_k$,
@@ -63,10 +77,20 @@ event $\{N_n\to\infty\}$:
 reference forecast, which in `Learner` is `fhat i k ref` $=$ `(bR i).forecast mkt k`. Statement 2
 is then, word for word, `DesignExploration.Explore.Balance i` for `X.toWindow.toExplore`, the
 hypothesis `h4` of `Learner.T1` at $i$. Statement 1 gives the hypotheses `hA` and `hR` of
-`Learner.T1` (for every $C$ the counts `cnt sA n`, `cnt sR n` are eventually at least $C$). The
-coordinates are finitely many, so with probability one, on $\{N_n\to\infty\}$, `h4` holds for
-every $i$ together with `hA` and `hR`. This is the representation's "balanced" over the
-weightings "selected" and "selected, times his reference forecast at coordinate $i$".
+`Learner.T1` (for every $C$ the counts `cnt sA n`, `cnt sR n` are eventually at least $C$).
+
+`Learner.T1`'s third count is `hP : ∀ C : ℝ, ∃ N₀, ∀ n ≥ N₀, C ≤ cnt X.P n`, where `X.P k` is
+"his proposal is executed in episode `k`" and `cnt` is the number of such `k < n`
+(`DesignExploration.cnt_eq_card`). `Learner` has the field `sA_runs : ∀ k, sA k = true → P k = true`:
+a sampled A-start executes the proposal. So `cnt X.sA n ≤ cnt X.P n` for every `n`, and `hA`
+gives `hP`. That one-line step is on paper; no Lean declaration states it.
+
+The coordinates are finitely many, so with probability one, on $\{N_n\to\infty\}$, `h4` holds
+for every $i$ together with `hA`, `hR` and `hP`. This is the representation's "balanced" over
+the weightings "selected" and "selected, times his reference forecast at coordinate $i$". The
+identification of `sA`, `sR` and `fhat i k ref` with the run's indicators and forecasts is a
+reading of the Lean definitions; the remaining hypotheses of `Learner.T1` are conditions on the
+record and the market (`EXISTENCE.md`, Corollary 5).
 
 *The measurability the forecast needs.* $x_k$ must be $\mathcal F_k$-measurable and in $[0,1]$.
 It is in $[0,1]$ as an average of capped ratios of nonnegative prices. By `EXISTENCE.md`
@@ -74,7 +98,8 @@ Lemma 3 it is a function of $D_{\le d_k}$, hence $\sigma(D_{\le d_k})$-measurabl
 $\sigma(D_{\le d_k})\subseteq\mathcal H_k\subseteq\mathcal F_k$. The reason is the within-day
 order: the forecast of episode $k$ is computed from the prices of day $d_k$, which are fixed
 before the coin of episode $k$ is tossed and are a function of what was revealed before them.
-Nothing is assumed about how he computes.
+Nothing is assumed about how he computes. Lemma 3 gives measurability of a function of the
+prefix; that this function is the library's forecast is the reading above.
 
 ## 3. Two lemmas
 
@@ -159,14 +184,24 @@ in his later proposals and forecasts. All of that is inside $\mathcal F_k$ at ep
 (H2) is fairness *given* $\mathcal F_k$: what the environment cannot do is see the coin of
 episode $k$ before it is tossed. After the toss it may react to it freely; the later terms
 $\zeta_{k'}y_{k'}$ remain martingale differences because $y_{k'}$ and $s_{k'}$ need only be
-$\mathcal F_{k'}$-measurable. Three things would break the proof, and the within-day order
-excludes each: a selection indicator fixed after the coin (then $b_k$ and $s_k$ are not
+$\mathcal F_{k'}$-measurable. Three things would break the proof. The within-day order excludes
+two: a selection indicator fixed after the coin (then $b_k$ and $s_k$ are not
 $\mathcal F_k$-measurable, and selecting only where the coin shows A makes every count
-one-sided); a forecast computed after the coin; a coin whose bias depends on the past.
+one-sided), and a forecast computed after the coin. The third, a coin whose bias depends on the
+past, is excluded by (H2) and by nothing else.
 
-The selection probability plays no part in Theorem B beyond $s_k$ being fixed before the coin:
-$p_k$ may depend on the past in any measurable way, may vanish, and need not be known to him or
-hidden from him. It matters only for whether $N_n\to\infty$.
+What Theorem B uses is that $s_k$ and $x_k$ are $\mathcal F_k$-measurable, that $C_k$ is
+$\mathcal F_{k+1}$-measurable, and (H2). The selection probability plays no part in it: $p_k$
+may depend on the past in any measurable way, may vanish, and need not be known to him or
+hidden from him. Proposition C uses that $e_k$ and $p_k$ are $\mathcal H_k$-measurable and
+$\Pr(s_k=1\mid\mathcal H_k)=e_kp_k$.
+
+**Another filtration.** The proof of Theorem B stands with any increasing $(\mathcal G_k)$ in
+the place of $(\mathcal F_k)$ for which $s_k$, $N_{k+1}$ and $x_k$ are $\mathcal G_k$-measurable,
+$C_k$ is $\mathcal G_{k+1}$-measurable and (H2) holds given $\mathcal G_k$. The revealed prefix
+alone does not meet the measurability conditions when a coin is revealed later than the next
+episode; and fairness given the revealed prefix does not give fairness given a $\sigma$-algebra
+that also contains the selection or other unrevealed information.
 
 **Proposition C.** Assume (H0) and (H1). With probability one, on the event
 $\{\sum_ke_kp_k=\infty\}$, $N_n\to\infty$.
@@ -188,17 +223,14 @@ $N_n\to\infty$. $\square$
   infinitely many episodes outside every stretch, with selection probabilities there that are
   not summable. An adviser who from some episode on proposes only the reference plan has
   $N_n$ bounded, and Theorem B then says nothing; nor do (L2), (L3).
-- **T1's other count.** That his proposal is executed infinitely often (`hP`) is a condition on
-  the record and does not follow from the coin.
-- **A statement along every realisation.** The conclusion holds outside a null set of the
-  outside randomness, in contrast with `EXISTENCE.md` Theorem E1′, which holds along every
-  realisation.
-- **Weights not fixed before the coin, and all weights at once.** The theorem is for each
+- **A statement along every realisation.** The conclusion holds outside a null set, which
+  depends on the environment and on the weight sequence, in contrast with `EXISTENCE.md`
+  Theorem E1′, which holds along every realisation.
+- **Weights not measurable before the coin, and all weights at once.** The theorem is for each
   $\mathcal F$-adapted sequence $x$ separately, hence for countably many together; it fails for
   $x_k:=C_k$.
 - **A rate**, and anything about the density of the selected episodes.
-- **(H2) under a smaller $\sigma$-algebra.** If fairness is assumed only given the revealed
-  prefix, the sums above are not adapted. With every kind revealed within $\Delta$ episodes,
-  the episodes of each residue class modulo $\Delta$ would give a martingale for the revealed
-  filtration; that argument is not written out here.
 - **That a physical coin satisfies (H2).** (H0) to (H2) are the model of the coin.
+- **The identification with `Learner`.** That the selected A- and R-indicators and the forecast
+  sequences of the run are the fields `sA`, `sR` and `fhat` is read off the Lean definitions
+  and checked by no machine.
