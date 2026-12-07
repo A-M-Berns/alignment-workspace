@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2047 names, 1008 of them Lean only
+## deference — 2060 names, 1015 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -41,6 +41,7 @@ change, and the count of those is the size of the free choice remaining.
 | `cap_family` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.NoCoverageGeneral.cap_family` |
 | `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
 | `cap_thr` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CertifiedGate.cap_thr` |
+| `chain` | theorem | 2026-12-07-composition | registry, prose | `Workspace.Deference.Contrib.ChainPreservation.chain` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
 | `conclusion2` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion2` |
@@ -112,6 +113,7 @@ change, and the count of those is the size of the free choice remaining.
 | `realized_rate` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Contrib.KernelExtension.DecisionInterface.realized_rate` |
 | `reasonMediated_of_reexecution` | theorem | 2026-09-10-committed-principal-program | registry, wiki, prose | `Workspace.Deference.Contrib.EvaluationEcosystem.reasonMediated_of_reexecution` |
 | `reflection_inherited_value` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.reflection_inherited_value` |
+| `regret_inherit` | theorem | 2026-12-07-composition | registry, prose | `Workspace.Deference.Contrib.TrustPreservation.regret_inherit` |
 | `row20_lie_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.row20_lie_tainted` |
 | `row20_sincere_counts` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.row20_sincere_counts` |
 | `same_level_fails` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.same_level_fails` |
@@ -668,6 +670,11 @@ change, and the count of those is the size of the free choice remaining.
 | `thr` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.thr` |
 | `world` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Signal.world` |
 | `world` | abbrev | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Witness.world` |
+| `short` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.ChainPreservation.short` |
+| `uA` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.ChainPreservation.Witness.uA` |
+| `uC` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.ChainPreservation.Witness.uC` |
+| `uS` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.ChainPreservation.Witness.uS` |
+| `w` | def | 2026-12-07-composition | wiki, prose | `Workspace.Deference.Contrib.ChainPreservation.Witness.w` |
 | `best` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.best` |
 | `fair` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.fair` |
 | `flipW` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.flipW` |
@@ -1972,14 +1979,20 @@ change, and the count of those is the size of the free choice remaining.
 | `wRawSeq` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.Witness.wRawSeq` |
 | `xR` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.xR` |
 | `xSpec` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.xSpec` |
+| `BestResp` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.BestResp` |
 | `ProperOn` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.ProperOn` |
 | `av` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.av` |
 | `base` | def | 2026-12-07-composition | wiki, prose | `Workspace.Deference.Contrib.TrustPreservation.base` |
 | `brier` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.Witness.brier` |
 | `cellLoss` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.cellLoss` |
 | `gridMix` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.gridMix` |
+| `gsel` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.Witness.gsel` |
+| `guess` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.Witness.guess` |
 | `pr` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.pr` |
+| `regret` | def | 2026-12-07-composition | wiki, note, prose | `Workspace.Deference.Contrib.TrustPreservation.regret` |
 | `sample` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.Witness.sample` |
+| `sh` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.sh` |
+| `twoMix` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.twoMix` |
 | `wt` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.wt` |
 | `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp` |
 | `NoExploit` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.TwoInductor.Quest.NoExploit` |

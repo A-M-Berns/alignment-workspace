@@ -643,13 +643,15 @@ commit.
   evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran. By
   `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 6, the question waits on
   the trust statement (item 200;
-  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5): until that
-  statement is in hand no predicate carries the name legitimacy, her evaluation stays on
+  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5): by
+  `2026-12-07--legitimacy-of-the-process-rulings`, rule 1, a history is legitimate when a
+  trust-preserving process produced it, and until that statement is in hand for the composed
+  process no history carries the name, her evaluation stays on
   `[−δ, 1]`, what holds is the fixed tolerance `(1 + δ + ε̄)/λ` with strict priority by his
   estimates (`COMPOSITION.md` §§4 a, b of that round), and no instantiation of the framework's
-  theorems is claimed. Candidates, for when a predicate carries the name: (a) the declared
-  evaluation rule records her evaluation of an episode on `[0, 1]` when the predicate holds of
-  it and assigns a value in `[−δ, 0)` when it does not; the framework's three-ranges theorem
+  theorems is claimed. Candidates, for when the composed process is shown trust-preserving:
+  (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]` on the
+  histories of that process and assigns a value in `[−δ, 0)` elsewhere; the framework's three-ranges theorem
   then applies as stated, on the adviser's own histories the authority tolerance is
   `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her recorded evaluation keeps
   the range `[−δ, 1]` on legitimate histories; the framework's condition on them is then not
@@ -10197,3 +10199,120 @@ W3, Target W4, N1 to N4; the Lean names of `TrustPreservation.lean`; the registr
 `design.trust-preservation-grid-inheritance`; item 200; the anchors
 `2026-12-07--trust-preservation-and-expected-charge-rulings` and
 `2026-12-07--one-adviser-first-followup-design`.
+
+### 2026-12-07 — on legitimacy: legitimacy is a property of the process and a history is legitimate when a legitimate process produced it; it is a conclusion, never a wrong and never a hypothesis; coercion, opportunities, entitlements and dependency are for a later round; an exhibited joint instance is required
+<!-- decision: 2026-12-07--legitimacy-of-the-process-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.trust-preservation-grid-inheritance, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, item:198, item:199, item:200, item:201 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, third set, after outside review 69 of
+`TRUST.md`, `WEAKER.md` and `COMPOSITION.md` §§4 c, 6 of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`; given in
+`prompts/2026-12-07-composition/PROMPT-followup-2.md` §1, which the second follow-up of the
+round `2026-12-07-composition` records; stated as rules and not quoted).
+
+1. Legitimacy is a property of the process. A process is legitimate, in the qualified sense
+   this line can reach, when it preserves trust in her judgments of fact relative to the
+   reference plan; a history is legitimate when a legitimate process produced it. No predicate
+   on a finite history is claimed to make the judgment at that history trustworthy. Superseded:
+   choice 8 of `2026-12-07--one-adviser-first-followup-design`, the windowed predicate with
+   coverage as the bearer of the name.
+2. Legitimacy is a conclusion, never a wrong and never a hypothesis. The theorem sought reads:
+   if the adviser refrains from the wrongs (acting on a reserved matter without her say; making
+   her say costly or rewarded; making her judgment worse than under the reference plan) and
+   the other stated hypotheses hold, then the process preserves trust. A wrong that can be
+   excluded by construction is excluded; the others are bounded, by a long-run tolerance or a
+   probability; and the statement says which is which.
+3. Coercion and bribery, the worsening of her opportunities, standing entitlements and
+   dependency are for a later round. The present round names where each enters and adds no
+   guard.
+4. An exhibited instance in which every hypothesis holds jointly and a plan other than the
+   reference plan is in real use is required. Real existence of the adviser for every test
+   family is the round after this one.
+
+### 2026-12-07 — one adviser on paper, second follow-up: the reference deficiency as a defined quantity, coverage by one protected binary question, the process and its five declarations, shortfalls measured against the declared selector, the chain's limits written as eventual bounds, and a joint instance with no violation count and tolerance zero
+<!-- decision: 2026-12-07--one-adviser-second-followup-design; touches: node:design.inductor-learner-three-inequalities, node:gate.certified-potential-bound, node:design.trust-preservation-grid-inheritance, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, item:198, item:199, item:200, item:201 -->
+
+**agent-decided, reversible.** The second follow-up of the round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT-followup-2.md`; worked out in `TRUST.md`, `CHAIN.md`,
+`INSTANCE.md`, `COMPOSITION.md` and `WEAKER.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`), under the rulings of
+`2026-12-07--legitimacy-of-the-process-rulings`. The corrections after outside review 69 are
+the review's as the dispatch states them (`REVIEWS.md` of the round); the choices below are the
+follow-up's.
+
+1. **The reference deficiency is a defined quantity**, the positive part of the limit superior
+   of her regret under the reference plan less a declared rule's, so that preservation has no
+   hypothesis about her and the value property is the case in which the deficiency is zero.
+   *Rejected:* the value property as a hypothesis with a slack parameter, which would leave the
+   statement empty where the hypothesis fails.
+2. **A decision problem is covered when its payoff depends on the world through the resolution
+   of one protected binary question.** *Rejected:* a protected family closed under the
+   yes-or-no questions about a joint state, whose size is doubly exponential in the number of
+   questions and which the charge, a sum, would pay for in admissible plans.
+3. **The constant of the two-endpoint inheritance is the largest cell weight over the smaller
+   of the cell's two protected weights.** *Rejected:* a constant per endpoint, sharper and of
+   no use to a reader of the allowance.
+4. **A process is the composed protocol with five declarations** (reference plan, protected
+   family with coverage, selectors, comparator class, sampling scheme), and it is
+   trust-preserving with a tolerance, in an environment, when the preservation conclusion
+   holds almost surely with its allowances. The framework's `Scoring.Legit` is then read as
+   membership of the declared process's runs, the process being trust-preserving. *Rejected:*
+   a predicate on finite histories under any name as the bearer of legitimacy, by rule 1. What
+   a finite record can show keeps the name forecast restraint with coverage.
+5. **The chain's shortfalls are positive parts measured against the declared selector's act
+   and averaged over the starts at which his plan ran**, and its first hypothesis is the payoff
+   conclusion of preservation, so that the chain asks balance of the resolution; the regret
+   form without balance is a remark. *Rejected:* signed differences, under which a say better
+   than the selector's act would pay for an act that falls short of her say.
+6. **Each allowance of the chain is given one of three standings.** The judgment allowance is
+   bounded; the shortfall of what is done is zero by construction where the plan that runs
+   respects her authority by construction and is otherwise a hypothesis; the shortfall of her
+   say is a hypothesis nothing in the rule bounds. *Rejected:* bounding the shortfall of what
+   is done by the authority conclusion, which averages over the draw episodes, among which the
+   sampled starts have density zero.
+7. **Two new Lean results are registered beside the first**, the first entry's declarations
+   unchanged: `design.trust-preservation-decision-regret` (the regret of every decision problem
+   under a report-only selector, exact at both endpoints) and
+   `design.chain-from-judgment-to-act`. The chain's limits are written as bounds that hold
+   eventually for every positive margin. *Rejected:* changing the statement of record of
+   `design.trust-preservation-grid-inheritance`, which would be a registry change to a result
+   that stands; and the library's limit inferior, whose boundedness side conditions carry no
+   content here.
+8. **In Lean the regret is taken against the selector's acts at the two certain reports**,
+   shown best in hindsight, so that no finiteness of the set of acts is asked.
+   *Rejected:* a maximum over a finite type of acts.
+9. **Item 201 is filed for the chain** under the dispatch's grant, as a route of the
+   improvement claim of `design.protected-judgments-in-fact`, beside item 200.
+10. **The joint instance sets the violation bound to zero, the tolerance to zero and the
+    answer in the common record before the forecast day**, so that the clamp gap vanishes by
+    construction, no forecast of her loss is used, and the balance theorem applies to the
+    resolution. Its record is stipulated and not written out. *Rejected:* a positive violation
+    bound, which brings in a weighted family whose membership is not shown; and a record
+    written atom by atom, which is the next round's.
+11. **In the joint instance the value of her judgment under the reference plan is counted as
+    holding by a cited result given an assumption that is itself counted as not shown** (that
+    she is a market containing the known-answer traders). *Rejected:* stipulating her reports,
+    which the dispatch's route excludes.
+12. **`COMPOSITION.md`'s trade-off is restated with the truth's exclusion time**: the expected
+    number of executions before it is at most the budget over the charge, and the probability
+    of any execution at most that plus the exclusion probability, capped at one. Its §0 and
+    §4 c are brought into line with §6 and with rule 1.
+13. **`TRUST.md`, `WEAKER.md` and `COMPOSITION.md` exceed the line caps the first follow-up
+    set** (349, 223 and 549 lines against 300, 200 and 520). *Rejected:* cutting the instances
+    the corrections add.
+14. **Item 200's part (d) is reworded to the process-level form** (trust preservation as a
+    property of the process and the reading of the framework's predicate it licenses), its
+    version moving from 1 to 2. *Rejected:* leaving a deliverable that asks for a history-level
+    predicate, which rule 1 says is not claimed.
+
+*Not settled by this entry:* the range of her evaluation on legitimate histories (queued);
+any guard on her say, her opportunities, her entitlements or dependency (rule 3); real
+existence of the adviser for every test family (rule 4). Names, provisional: "process",
+"trust-preserving process", "selector", "covered" (of a decision problem), "reference
+deficiency", "cell rule", "endpoint losses", "the chain", "her say", "shortfall"; the labels
+(Sel), (Cov), (T), (C), (F); Lemma Ch, the chain theorem; the instances N-T, N-C, N-F; Targets
+W4a, W4b; the symbols `ε_R`, `ε_T`, `ε_C`, `ε_F`, `e^C_k`, `e^F_k`, `c_k`, `s_i`, `d^-_i`,
+`d^+_i`, `w^-_{q,i}`, `w^+_{q,i}`, `E_L`; the documents `CHAIN.md` and `INSTANCE.md`; the Lean
+names added to `TrustPreservation.lean` and those of `ChainPreservation.lean`; the registry
+ids `design.trust-preservation-decision-regret` and `design.chain-from-judgment-to-act`; item
+201; the anchors `2026-12-07--legitimacy-of-the-process-rulings` and
+`2026-12-07--one-adviser-second-followup-design`.

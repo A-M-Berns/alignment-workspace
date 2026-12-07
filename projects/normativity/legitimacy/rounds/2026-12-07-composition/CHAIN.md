@@ -80,7 +80,11 @@ judgment scaled by the stakes, the average shortfall of her say below her judgme
 is done below her say, and her own deficiency against the rule under the reference plan. The shortfalls are
 averaged over the A-starts, the sample the conclusion is about; the comparison side is a rule on her record, so
 no shortfall on the R-starts enters. The theorem is for one $u$, one $\delta$; since T4 holds for all covered
-problems at once, so does the chain wherever (C) and (F) do.
+problems at once, so does the chain wherever (C) and (F) do. *Remark (in regret, without balance)* *(proved
+here)*. By Lemma Ch the regret of what is done, $\max_au(a,y_k)-u(a_k,y_k)$, is at most
+$\mathrm{Reg}_u(p_k,y_k)+e^C_k+e^F_k$; with T4's regret conclusion in place of (T),
+$\limsup_n\bigl(\langle\max_au(a,y)-u(a_k,y_k)\rangle^{\mathcal A}_n-\langle\max_au(a,y)-u(\delta,y)\rangle^{\mathcal
+R}_n\bigr)\le\varepsilon_T+\varepsilon_C+\varepsilon_F+\varepsilon_R$, and balance is not asked.
 
 **Which wrong each allowance measures, and its standing in the composed rule.**
 

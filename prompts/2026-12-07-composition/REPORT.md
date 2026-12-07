@@ -410,3 +410,228 @@ state its own.
 5. **Merge pull request #157**, or say what blocks it: `gh pr merge 157 --squash`, carrying
    the *Model attribution* section into the squashed message. The Lean file sits on the trust
    chain's `lean` job; the registry entry registers at merge.
+
+---
+
+# Second follow-up (2026-12-07)
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-2.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-07 |
+
+**Verdict: ONE-ADVISER-DESIGNED-ON-PAPER-WITH-THE-INHERITANCE-AND-THE-CHAIN-IN-LEAN-A-JOINT-INSTANCE-AND-TRUST-PRESERVATION-OF-THE-PROCESS-A-TARGET.**
+The sections above describe the tree at `830530ba` and at `cee19cce`; where this section
+differs, this section holds.
+
+## S1. What changed
+
+**A.** Corrections after outside review 69: `TRUST.md` §§0 to 4, `COMPOSITION.md` §§0, 1 and 6,
+`WEAKER.md` §§3 to 5. `REVIEWS.md` of the round directory has one row per finding with where
+it is repaired; it is not repeated here.
+
+**B.** `TRUST.md` §5, rewritten: a process (the composed protocol with its reference plan,
+protected family with coverage, selectors, comparator class and sampling scheme) is
+trust-preserving with a tolerance when Proposition T4's conclusion holds almost surely with its
+allowances; the target reads "the composed process is trust-preserving"; a history is
+legitimate, for judgments of fact and relative to the reference plan, when a trust-preserving
+process produced it. `COMPOSITION.md` §4 c says the same. In
+`lean/Workspace/Deference/Contrib/TrustPreservation.lean`, added with the existing declarations
+unchanged: `cellLoss_affine`, `sh_facts`, `mixture_two`, `inherit_two_eq`, `inherit_two`,
+`BestResp`, `regret`, `best_hindsight`, `regret_nonneg`, `regret_zero`, `regret_proper`,
+`regret_inherit`, `Witness.guess_best`, `Witness.regret_inhabited`.
+
+**C.** `CHAIN.md` (177 lines) and `lean/Workspace/Deference/Contrib/ChainPreservation.lean`
+(`chain_pt`, `chain_avg`, `chain_limit`, `chain`, `Witness.inhabited`, `Witness.attained`). The
+condition of the dispatch's §2 C 6 was met: the inequality at one occasion and its averaged
+form are proved on the page.
+
+**D.** `INSTANCE.md` (127 lines).
+
+**E.** `REVIEWS.md`; two `DECISIONS.md` entries and the queued entry reworded under rule 1 of
+the new rulings; `README.md`, `CURRENT.md`, `PROVENANCE.md` of the round directory; the round's
+record in `state/rounds.json`; the round's rows in the root `PROVENANCE.md` and in the Lean
+directory's; items 198 and 199 in their Item sections; item 200 in its Item section and in part
+(d) of its deliverable, its version moving to 2; item 201, filed under the dispatch's grant
+(`graph/nodes/item-201.md`) as a route of the improvement claim of
+`design.protected-judgments-in-fact`; two registry entries in `projects/normativity/CLAIMS.md`,
+each `lean-proved` with four map nodes held by the frame `not-degrading-her-estimates`:
+`design.trust-preservation-decision-regret` (statement of record
+`Workspace.Deference.Contrib.TrustPreservation.regret_inherit`, answering item 200) and
+`design.chain-from-judgment-to-act` (statement of record
+`Workspace.Deference.Contrib.ChainPreservation.chain`, answering item 201); `ATTENTION.md`,
+`graph/versions.json`, `graph/view.md`, `graph/tasks.md` and `state/views/` regenerated. No
+number was added to the AI ledger and no improvement claim was filed beside the new results.
+
+## S2. The statements this follow-up adds
+
+**A trust-preserving process** (`TRUST.md` §5): for every covered finite decision problem `u`
+on a protected question, its declared selector and every rule `δ` of the declared class,
+almost surely `limsup (⟨Reg_u⟩^A − ⟨max_a u − u(δ)⟩^R) ≤ κ ᾱ + ε_R(u, δ)`, and in payoffs where
+the resolution balances. `ε_R` is the deficiency of her judgment against `δ` under the
+reference plan. Proved: the deterministic core (in Lean for finite samples) and the step to the
+limit statement from the conclusion on her judgments in fact (on the page). Not proved: that a
+generated run of the composed rule meets that conclusion for the endpoint losses.
+
+**The chain theorem** (`CHAIN.md` §2): with `e^C` the shortfall of her say below the selector's
+act and `e^F` the shortfall of the act implemented below her say, both in payoff at the
+resolved outcome, if `liminf (⟨u(a*(p), y)⟩^A − ⟨u(δ, y)⟩^R) ≥ −ε_T − ε_R`,
+`limsup ⟨e^C⟩^A ≤ ε_C` and `limsup ⟨e^F⟩^A ≤ ε_F`, then
+`liminf (⟨u(a_k, y_k)⟩^A − ⟨u(δ, y)⟩^R) ≥ −ε_T − ε_C − ε_F − ε_R`. Proved on the page; the step
+from the three limits is in Lean. `ε_T` is bounded by the rule (excluded by construction at
+forecast level, bounded in fact by the conclusion on her judgments, in the long run); `ε_F` is
+zero by construction where the plan that runs acts only on her recorded approval and is
+otherwise a hypothesis; `ε_C` is a hypothesis that nothing in the rule bounds; `ε_R` is about
+her. Necessity, one instance per link with the other two intact: `−1/2`, `−1/3`, `−1/4`.
+
+**The joint instance** (`INSTANCE.md`): twenty-five hypotheses; 18 hold by construction, 4 by a
+cited result (all on paper), 3 are not shown, none fails. The non-reference plan runs with
+limiting frequency at least `1/10` almost surely. Established in it: C1, C2, C6 by
+construction; C3, C4 and trust preservation with tolerance `0` through results on paper; the
+chain with `ε_T = ε_F = 0`. Not established in it: C5.
+
+## S3. Deviations from the dispatch, and corrections to it
+
+1. **Three documents exceed the caps the first follow-up set**: `TRUST.md` 349 lines (300),
+   `WEAKER.md` 223 (200), `COMPOSITION.md` 549 (520). This dispatch states no cap for them.
+2. **`COMPOSITION.md` is edited outside §6**: one sentence of §0 (the trade-off), the
+   declaration of `ε_k < λθ` in §1 with a parenthesis in §2, two paragraphs of §4 c under
+   rulings 1 and 2, the standing line.
+3. **(V^R) is no longer a hypothesis of Proposition T4.** The reference deficiency is defined
+   as the positive part of a limit superior, so T4 holds with it on the right-hand side and
+   (V^R) is the case in which it is zero.
+4. **The chain's shortfalls are averaged over the starts at which his plan ran**, where the
+   dispatch says "over the sampled starts": the conclusion is about that sample, and the
+   comparison side is a rule on her record.
+5. **A regret form of the chain, with no balance asked, is added as a remark**, and was added
+   with the record commit, after `CHAIN.md`'s own.
+6. **In Lean the chain's limits are bounds that hold eventually for every positive margin**,
+   and the hypothesis (T) carries one allowance standing for `ε_T + ε_R`. The witness uses
+   constant payoffs and is none of the page's three instances.
+7. **In Lean the regret is taken against the selector's acts at the two certain reports**, with
+   `best_hindsight` showing them best for the outcome; no finite set of acts is asked. The
+   two-endpoint statements ask neither non-negative weights nor total weight one.
+8. **Two registrations, not one**: the added theorem of `TrustPreservation.lean` is registered
+   as its own claim, the first entry and its statement of record standing unchanged.
+9. **The joint instance adds stipulations the dispatch does not name**: the violation bound is
+   zero, the tolerance is zero, the margin is one, and the answer is recorded before the
+   forecast day (the dispatch says before her report), which is what lets the balance theorem
+   apply to the resolution. The grid size and the choice slack are left as symbols.
+10. **Item 200's part (d) is reworded** to the process-level form; its Statement changes and
+    its version moves to 2.
+11. **One number in the wiki is changed**, as in the first follow-up: the bound count of the
+    line's registered claims in `wiki/Normativity.md`, from 127 to 129.
+12. **No exact number of this follow-up is under a runner**; all were recomputed in rational
+    arithmetic by a script kept outside the repository.
+
+Corrections to the dispatch:
+
+- Its §2 A (9) asks for a bounded settlement lag in place of "eventually resolves". That phrase
+  was not in `TRUST.md`, which said "within the settlement lag"; the lag is now said to be
+  bounded.
+- Its §2 D asks to conclude that `x` runs with frequency at least `1/10`. At one episode the
+  probability that `x` runs is at least `(1/10)(1 − σ_k/2)`, which is `3/40` at the first
+  episode and below `1/10` at every episode; `1/10` is the bound on the draw probability and on
+  the limiting frequency of running, which holds almost surely.
+- Its §2 D asks for (V^R) by known-answer traders. The earlier round's known-answer argument is
+  about his market. For her it needs her to be a market whose class contains those traders,
+  which is an assumption about her and is counted not shown.
+- Its §2 A names the factor-two instance by its two samples; the loss that attains it, the bet
+  of the upper cell priced at `1`, is supplied on the page.
+
+Checked and found as the dispatch says: every exact number of its §2 A; the declarations of
+`CertifiedGate` and `NoCoverageGeneral` that §6 cites; the forecast conditions of the earlier
+round's `TWOINDUCTOR.md` §3; Proposition 4 of its `EXISTENCE.md`, which is for any family whose
+fixed data meet its representation conditions.
+
+## S4. What this follow-up does not establish
+
+- **That the composed process is trust-preserving.** It is a target. The conclusion on her
+  judgments in fact for the endpoint losses of a generated run has the standing it had.
+- **Any bound on the shortfall of her say**, and any bound on the shortfall of what is done for
+  a plan outside those that respect her authority by construction. The chain theorem says what
+  follows from such bounds.
+- **Anything about the reference deficiency.** It is a quantity about her; the two routes to
+  bounding it are targets of `WEAKER.md`.
+- **Limits in Lean for trust preservation.** The Lean statements of `TrustPreservation.lean`
+  are about two finite weightings. `ChainPreservation.lean` has the limit step with its first
+  hypothesis assumed.
+- **The joint instance as a checked model.** Its record is stipulated and not written out;
+  four of its verdicts rest on paper results of the earlier round, which this follow-up cites
+  and did not re-read in full (`EXISTENCE.md` §5 and Theorem E1′'s statement were read;
+  `BALANCE.md` was read at its statement in the earlier round's `RESULT.md` only). Its C5 is
+  not established.
+- **A guard** against coercion or bribery, the worsening of her opportunities, a breach of a
+  standing entitlement, or dependency. `CHAIN.md` §4 names where each would enter.
+- **Tightness of the trade-off outside the two-kernel class**, now withdrawn as a target, and a
+  better gate, described and not built.
+- **An outside reading** of the corrected `TRUST.md`, `WEAKER.md` and `COMPOSITION.md`, of
+  `CHAIN.md`, of `INSTANCE.md` or of either Lean file. Review 69's own text and encodings were
+  not seen.
+- **Real existence of the adviser for every test family**, which the rulings assign to the
+  next round.
+
+## S5. New names (all provisional)
+
+Vocabulary: *process*, *trust-preserving process*, *selector*, *covered* (of a decision
+problem), *reference deficiency*, *cell rule*, *endpoint losses*, *the chain*, *her say*,
+*shortfall* (of her say below her judgment; of what is done below her say).
+
+Symbols: `ε_R`, `ε_T`, `ε_C`, `ε_F`, `e^C_k`, `e^F_k`, `c_k` (the act she authorises), `s_i`,
+`d^-_{i,n}`, `d^+_{i,n}`, `w^-_{q,i}`, `w^+_{q,i}`, `E_L`, `Δ_n`, `D`.
+
+Labels: (Sel), (Cov), (T), (C), (F); Lemma Ch; the instances N-T, N-C, N-F; Targets W4a, W4b;
+the verdicts C, R, N of `INSTANCE.md`.
+
+Lean: in `Workspace.Deference.Contrib.TrustPreservation`, `cellLoss_affine`, `sh`, `sh_facts`,
+`twoMix`, `mixture_two`, `av_congr`, `av_comb`, `inherit_two_eq`, `inherit_two`, `BestResp`,
+`regret`, `best_hindsight`, `regret_nonneg`, `regret_zero`, `regret_proper`, `regret_inherit`,
+`Witness.guess`, `Witness.gsel`, `Witness.guess_best`, `Witness.regret_inhabited`; the
+namespace `Workspace.Deference.Contrib.ChainPreservation` and in it `short`, `short_nonneg`,
+`chain_pt`, `chain_avg`, `chain_limit`, `chain`, `Witness.w`, `Witness.uS`, `Witness.uC`,
+`Witness.uA`, `Witness.avg_const`, `Witness.short_C`, `Witness.short_F`, `Witness.inhabited`,
+`Witness.attained`.
+
+Identifiers: the documents `CHAIN.md` and `INSTANCE.md`; the registry ids
+`design.trust-preservation-decision-regret` and `design.chain-from-judgment-to-act`; item 201;
+the anchors `2026-12-07--legitimacy-of-the-process-rulings` and
+`2026-12-07--one-adviser-second-followup-design`; the verdict word
+`ONE-ADVISER-DESIGNED-ON-PAPER-WITH-THE-INHERITANCE-AND-THE-CHAIN-IN-LEAN-A-JOINT-INSTANCE-AND-TRUST-PRESERVATION-OF-THE-PROCESS-A-TARGET`.
+
+## S6. Gates
+
+Run locally with Python 3.13 on the tree of this section's commit:
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.TrustPreservation` | built, no warning from the file; every `#print axioms` line reads `[propext, Classical.choice, Quot.sound]` |
+| `safe-lake.sh build Workspace.Deference.Contrib.ChainPreservation` | built (2700 jobs), no warning from the file; every `#print axioms` line reads `[propext, Classical.choice, Quot.sound]` |
+| `python3 tests/audit_axioms.py` | 6390 results across 152 files, all within the three axioms |
+| `python3 tests/run.py` | ALL GREEN, 86 projects; its Lean build is skipped without `WORKSPACE_LEAN=1` |
+| `python3 -m checkers.graph --root .` | OK, 2899 nodes, 2687 events; one standing warning (decision anchors no node points at) |
+| `python3 -m checkers.workspace_state --check` | valid: 243 modern claims, 142 rounds, 213 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (213 items) |
+| `python3 site/build.py` | built, 142 rounds, 213 items, 0 unresolved |
+
+The CI checks on the pull request's head are a fact of the pull request; this commit cannot
+state its own.
+
+## S7. Outstanding maintainer actions
+
+1. **Confirm or re-rule the fourteen choices** of
+   `2026-12-07--one-adviser-second-followup-design`. Most likely to be re-ruled: 4 (the
+   framework's predicate read as membership of the declared process's runs); 5 and 6 (shortfalls
+   against the declared selector, and the standing given to each allowance); 7 (two further
+   registrations); 10 (the joint instance's stipulations); 14 (item 200's part (d) reworded).
+   Re-rule by a dated `DECISIONS.md` entry naming the point.
+2. **The queued question** `open--evaluation-range-on-legitimate-histories` stays in *Awaiting
+   the author* and waits on the trust statement; no action until then.
+3. **The subject line of `3526b379`** (first follow-up, F7 item 1) is as it was: a squash merge
+   drops it.
+4. **Send `CHAIN.md`, `INSTANCE.md` and the corrected `TRUST.md`, `WEAKER.md` and
+   `COMPOSITION.md` to an outside review** if one is intended. Nothing was sent by this
+   follow-up.
+5. **Merge pull request #157**, or say what blocks it: `gh pr merge 157 --squash`, carrying the
+   *Model attribution* section into the squashed message. Two Lean files sit on the trust
+   chain's `lean` job; the three registry entries register at merge.

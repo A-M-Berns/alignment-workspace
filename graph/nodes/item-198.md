@@ -26,6 +26,8 @@ work:
   - {kind: decision, ref: open--evaluation-range-on-legitimate-histories}
   - {kind: decision, ref: 2026-12-07--trust-preservation-and-expected-charge-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-first-followup-design}
+  - {kind: decision, ref: 2026-12-07--legitimacy-of-the-process-rulings}
+  - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/NOCOVERAGE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -89,11 +91,11 @@ comparators a gate removes; for the third, the episodes a draw or a gate takes f
 stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
 inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
 acts a stretch or a draw would force when the budget is spent. The statement keeps its own
-terms: its invariant is forecast restraint relative to the reference plan, no predicate is
-called legitimacy until one is shown to entail the trust property (`DECISIONS.md`,
-`2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 1; item 200), and no
-comparison is made with the principal unadvised or with a world without the adviser. No
-maintainer decision is waited on.
+terms: its invariant is forecast restraint relative to the reference plan; legitimacy is a
+property of the process and a conclusion, a history being legitimate when a trust-preserving
+process produced it (`DECISIONS.md`, `2026-12-07--legitimacy-of-the-process-rulings`, rules 1
+and 2; items 200 and 201); and no comparison is made with the principal unadvised or with a
+world without the adviser. No maintainer decision is waited on.
 
 Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`, which
 carries the repairs of outside review 68, `REVIEWS.md` there). On paper, with no Lean statement
@@ -110,14 +112,21 @@ declarations with the draw as his proposal; the sampled-score comparison over th
 which the comparator is within the gate, from five hypotheses on sequences that are themselves
 targets, the off-support term with its own weighted bound; the event bound in its existing
 form, proved on paper for the booked expected charge, with the trade-off that a plan charged at
-least `β` is ever run with probability at most `Λ/β`, tight in one two-kernel class. For (c):
+least `β` while the truth is a candidate is ever run with probability at most
+`min(1, Λ/β + χ)`, tight in one two-kernel class and not claimed tight in general (the
+corrections after outside review 69). For (c):
 what each existing result gives up is stated with it. Left: each of these in Lean or in an
 exact model (the existing gate theorems are for a protocol every act of which fits the budget
 in full, which the composed rule is not); the five hypotheses for a generated run; membership
 of the weighted traders in the class of the existence proof; a vanishing cost of exploration,
-a target (its §7); the trust statement (item 200), on which the framework instance and the
-range of her evaluation on legitimate histories wait (`DECISIONS.md`,
-`open--evaluation-range-on-legitimate-histories`).
+a target (its §7); the trust statement (item 200) and the chain from her judgment to what is
+done (item 201), on which the framework instance and the range of her evaluation on legitimate
+histories wait (`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`). A joint
+instance on paper (`INSTANCE.md` there) gives every hypothesis of the six composed conclusions a
+verdict for a two-slot menu with one communication: those of five conclusions hold, by
+construction or by results on paper, with the non-reference plan running at limiting frequency
+at least `1/10`; the sampled-score comparison is not established in it, the traders weighted by
+the exploration odds not being shown to be in the class of the existence proof.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

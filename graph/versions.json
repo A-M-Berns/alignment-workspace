@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "42ca3d47bdc743b921e2b26d",
-  "index.json": "6d363a57f6a98f3e1d9e24eb"
+  "derived.json": "31ca1a71f83bd82d1740a66b",
+  "index.json": "9ffc4ca25541e28e5d82b1cc"
  },
- "generated_hash": "51427fa48ad99dcabe24b250",
+ "generated_hash": "baba9d277f814a6971789af3",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6406,6 +6406,34 @@
     "version": 1
    }
   ],
+  "design.chain-from-judgment-to-act": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the chain from her judgment to what is done from its three limits given finite samples of occasions indexed by a stage n with a non negative weight for each occasion of each sample for each occasion three real payoffs of the act the declared selector gives on her report of the act she authorises and of the act implemented a comparison sequence of real numbers and three real allowances if for every positive margin from some stage on the weighted sum of the selectors payoffs less the comparison is at least minus the first allowance minus the margin the weighted sum of the shortfalls of her say below her judgment the positive part of the selectors payoff less the authorised acts is at most the second allowance plus the margin and the weighted sum of the shortfalls of what is done below her say the positive part of the authorised acts payoff less the implemented acts is at most the third allowance plus the margin then for every positive margin from some stage on the weighted sum of the payoffs of what is done less the comparison is at least minus the sum of the three allowances minus the margin",
+    "version": 1
+   }
+  ],
+  "design.chain-from-judgment-to-act.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib chainpreservation chain formalizes the claim as the rounds page reads it the chain from her judgment to what is done from its three limits given finite samples of occasions indexed by a stage n with a non negative weight for each occasion of each sample for each occasion three real payoffs of the act the declared selector gives on her report of the act she authorises and of the act implemented a comparison sequence of real numbers and three real allowances if for every positive margin from some stage on the weighted sum of the selectors payoffs less the comparison is at least minus the first allowance minus the margin the weighted sum of the shortfalls of her say below her judgment the positive part of the selectors payoff less the authorised acts is at most the second allowance plus the margin and the weighted sum of the shortfalls of what is done below her say the positive part of the authorised acts payoff less the implemented acts is at most the third allowance plus the margin then for every positive margin from some stage on the weighted sum of the payoffs of what is done less the comparison is at least minus the sum of the three allowances minus the margin",
+    "version": 1
+   }
+  ],
+  "design.chain-from-judgment-to-act.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.chain-from-judgment-to-act.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib chainpreservation chain is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.inductor-learner-three-inequalities": [
    {
     "date": "2026-12-06",
@@ -6833,6 +6861,34 @@
    {
     "date": "2026-12-07",
     "normalized": "a refinement of quest hyp t2 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-decision-regret": [
+   {
+    "date": "2026-12-07",
+    "normalized": "inheritance for decision problems on a judgment of fact exact at both endpoints given a grid size g at least one reports that are indices k from 0 to g read as k g outcomes true and false two weightings of the pairs of a report and an outcome a decision problem a real payoff of an act and an outcome over any set of acts a selector a function from reports to acts that at each grid report is a best response to the probability the report names the regret of the selectors act at a report against the selectors acts at the two certain reports for each cell i below g the regret of the cell bet priced at i g and at i 1 g the price when the outcome is false and the report exceeds i g one minus the price when the outcome is true and the report does not exceed i g zero otherwise and for each cell two numbers that the differences of those two regrets averages over the first and the second weighting do not exceed the difference of the selectors regrets averages over the first and the second weighting is at most the sum over cells of the regrets cell weight times the combination of the two numbers by the cells share where the weight of a cell is the regrets decrease at outcome true plus its increase at outcome false across the cell and the share is the position of the cells price between its two endpoints",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-decision-regret.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib trustpreservation regret_inherit formalizes the claim as the rounds page reads it inheritance for decision problems on a judgment of fact exact at both endpoints given a grid size g at least one reports that are indices k from 0 to g read as k g outcomes true and false two weightings of the pairs of a report and an outcome a decision problem a real payoff of an act and an outcome over any set of acts a selector a function from reports to acts that at each grid report is a best response to the probability the report names the regret of the selectors act at a report against the selectors acts at the two certain reports for each cell i below g the regret of the cell bet priced at i g and at i 1 g the price when the outcome is false and the report exceeds i g one minus the price when the outcome is true and the report does not exceed i g zero otherwise and for each cell two numbers that the differences of those two regrets averages over the first and the second weighting do not exceed the difference of the selectors regrets averages over the first and the second weighting is at most the sum over cells of the regrets cell weight times the combination of the two numbers by the cells share where the weight of a cell is the regrets decrease at outcome true plus its increase at outcome false across the cell and the share is the position of the cells price between its two endpoints",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-decision-regret.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.trust-preservation-decision-regret.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib trustpreservation regret_inherit is accepted by the lean kernel in the repositorys lean library",
     "version": 1
    }
   ],
@@ -11167,6 +11223,18 @@
    {
     "date": "2026-12-07",
     "normalized": "item 200 trust preservation her judgment of fact under his plan keeps the value property it has under the reference plan is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser with the threshold bet losses on a grid of each question her approvals rest on among the protected losses a the deterministic core every loss proper on the grid of reports and the regret of every finite decision problem on a binary question is a non negative mixture of threshold bet losses with prices inside the grid cells and the inheritance inequality from the differences of the grid losses between two samples to the difference of any such loss b preservation if relying on her judgment under the reference plan does at least as well as every rule of a declared class on her record then relying on her judgment under his plan does up to an explicit allowance in the tolerance and the grid mesh on average over sampled stretches as a statement about limits of averages with the third inequality of the learner theorem as its hypothesis or with that inequality derived for a generated run c a necessity instance in which one proper loss is no worse and a decision problem is strictly worse d the history level predicate the preserved property licenses and an instance of the corrigibility frameworks scoring with it or what blocks it",
+    "version": 1
+   },
+   {
+    "date": "2026-12-07",
+    "normalized": "item 200 trust preservation her judgment of fact under his plan keeps the value property it has under the reference plan is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser with the threshold bet losses on a grid of each question her approvals rest on among the protected losses a the deterministic core every loss proper on the grid of reports and the regret of every finite decision problem on a binary question is a non negative mixture of threshold bet losses with prices inside the grid cells and the inheritance inequality from the differences of the grid losses between two samples to the difference of any such loss b preservation if relying on her judgment under the reference plan does at least as well as every rule of a declared class on her record then relying on her judgment under his plan does up to an explicit allowance in the tolerance and the grid mesh on average over sampled stretches as a statement about limits of averages with the third inequality of the learner theorem as its hypothesis or with that inequality derived for a generated run c a necessity instance in which one proper loss is no worse and a decision problem is strictly worse d trust preservation as a property of the process the reading of the corrigibility frameworks legitimacy predicate it licenses and an instance of the frameworks scoring with it or what blocks it",
+    "version": 2
+   }
+  ],
+  "item-201": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 201 the chain what is done under his plans keeps the worth her judgment has under the reference plan up to the allowances of the three wrongs is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser and a covered decision problem with its declared selector a the deterministic chain at each occasion the payoff of the act implemented is at least the payoff of the selectors act less the shortfall of her say below her judgment and the shortfall of what is done below her say and the step from the limits of the three averages to the conclusion b the chain theorem for a generated run the payoff conclusion of trust preservation derived and not assumed c a bound on the average shortfall of what is done below her say over the sampled starts for a menu with slots that do not respect her authority by construction d a guard that bounds the shortfall of her say below her judgment where a cost or a reward is attached to her answer or a necessity result saying what such a guard must observe e an instance in which every hypothesis holds jointly with its record written out and a plan other than the reference plan in use",
     "version": 1
    }
   ],

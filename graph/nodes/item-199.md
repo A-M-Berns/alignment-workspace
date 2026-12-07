@@ -23,6 +23,7 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-composition-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-composition-design}
   - {kind: decision, ref: 2026-12-07--one-adviser-first-followup-design}
+  - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/InductorUseful.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -87,7 +88,10 @@ later decisions included, and a coin fair given the other outside inputs, the me
 the two samples of starts with the reference communication agree in the limit; the proof is by
 a centred conditional moment and finitely many delayed martingale sequences. Left: all of it in
 Lean or in an exact model; part (b)'s instance; assignment invariance, which is a hypothesis on
-the record that nothing in the composed rule gives for a fact his later conduct can move.
+the record that nothing in the composed rule gives for a fact his later conduct can move. The
+joint instance of the round (`INSTANCE.md` there) is a case in which assignment invariance holds
+by construction: one communication for both slots, the judgment read before the act, the
+question's answer recorded before the coin.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
