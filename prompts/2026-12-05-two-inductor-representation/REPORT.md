@@ -374,3 +374,199 @@ Item 1 of §7 above is answered by the ruling of 2026-12-06.
 
 1. **Merge pull request #156,** or say what blocks it: `gh pr merge 156 --squash`, carrying the
    Model attribution section into the squashed message.
+
+---
+
+# Second follow-up of 2026-12-06: the representation repaired after design review 61, and the lemma extended to T1
+
+Dispatch: `PROMPT-followup-2.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-2.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-06 |
+
+**Verdict: REPRESENTATION-REPAIRED-AND-T1-PROVED-AGAINST-NON-EXPLOITATION.** Closed, each a
+declaration of `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` registered `lean-proved`,
+each reopening if the `lean` job fails on it after a change of the pin in `lean/lakefile.toml`:
+`menu_unbiased` (`called-off-bet.menu-unbiased-in-unit-interval`) and `Learner.T1`
+(`design.inductor-learner-three-inequalities`). Open: existence (E1′), that the test traders
+are efficiently computable, balance from a coin, the one-off theorem in both versions,
+usefulness, category II.
+
+## G1. What was delivered
+
+**A.** `DECISIONS.md`: the entry
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, the four rulings as rules.
+`REPRESENTATION.md`, 520 lines, amended in place by the intake's sections 2 to 6. `REVIEWS.md`
+in the round directory: review 61, and 46 rows mapping its findings to sections, two of them
+not taken or replaced.
+
+**B.** `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`: 195 declarations, each with a
+`#print axioms` line; 163 report `[propext, Classical.choice, Quot.sound]`, 13
+`[propext, Quot.sound]`, 19 no axiom. No `sorry`, `axiom` or `maxHeartbeats`.
+`CalledOffBet.lean` is unchanged. Two registry entries.
+
+**C.** In the round directory: `run.py` (22 checks, exact arithmetic) with `tests/run.py`,
+`VERIFICATION.md`, `README.md`, `CURRENT.md`, `PROVENANCE.md`. The round's record in
+`state/rounds.json`; the rows in `PROVENANCE.md` and in the Lean directory's. Item nodes 187,
+91, 190, 189 and a new item 196; the map nodes of the two results, each with an improvement
+claim, two routes and a residual; two estimates on the bridges; `ATTENTION.md`, the map's three
+generated files and the state views as regenerated.
+
+## G2. What B proved, part by part
+
+Every statement is against the pinned library's `Trader` and `Trader.Exploits`, for an
+arbitrary market `P : History` and deductive process `DP`. `VERIFICATION.md` has the objects.
+
+**1. Quantities in `[0, 1]`.** One aggregate portfolio per episode (`TBet.units`): for each of
+`mesh k` thresholds the two unit trades of `CalledOffBet.lean`, scaled by `1 / mesh k`. Its
+realised gain is at least the signed error of the aggregate forecast less `2 η k`
+(`avg_gain_ge`); the threshold average is within `1 / mesh k` above the quantity
+(`TBet.Reads.Ym_sub`); the average of `1 / mesh k` over the sample tends to zero
+(`savg_vanish`). Conclusion, in `menu_unbiased`: the average of `Y k − forecast k` over the
+sampled occasions has `limsup ≤ 0`, and so has the average of `forecast k − Y k`.
+
+**2. Delay and lag.** By settlement accounts. Hypothesis: every sentence of episode `k` is
+settled at stage `d (k + lag + 1)`. Account `j < lag + 1` bets at the episodes congruent to
+`j`; each is an abstract settlement account (`Acct`), for which net worth in a consistent
+world is the wealth settled before the last bet, less one, plus that bet's stake times its
+gain (`Acct.Hyp.nw_decomp`), and non-exploitation bounds the settled wealth
+(`Acct.Hyp.sum_le`). `TBet.Hyp.sum_le` adds the accounts:
+`ε Σ_{k<n} z k ≤ C + 4 ε² cnt r n`, with no hypothesis on the count.
+
+**3. A menu, the learner conditions, and T1.** `menu_unbiased` (statement in
+`VERIFICATION.md`): slots' and accounts' bounds are added as sums and divided by the sample's
+count, so no slot need be chosen infinitely often. `Learner`, `Learner.toWindow`,
+`Learner.l1`, `l2`, `l3`: (L1), (L2), (L3) with allowances `0` in exactly the forms
+`Explore.conclusion2`, `conclusion3` and `Window.conclusion4` take. `Learner.T1`: the three
+inequalities.
+
+**4. A witness with learning.** `Wit.learner`, `Wit.T1`, `Wit.early_wrong`. One witness serves
+both registered results. Its market prices each kind of sampled start at `1/2` and is wrong
+about the score of episode `0` (forecast `0`, realised `1/2`); from episode `1` every forecast
+is right.
+
+**Added hypotheses, and whether an inductor meets them.**
+
+| hypothesis | where | an inductor |
+|---|---|---|
+| nonnegative prices at forecast days | `TBet.Hyp.price_nonneg` | meets it: prices in `[0, 1]` |
+| a consistent world at every stage | `TBet.Hyp.consistent` | a property of the process |
+| settlement at stage `d (k + lag + 1)`, semantically | `TBet.Hyp.settled` | a condition on the record |
+| no account trader exploits, for each side, account and rational `ε ∈ (0, 1/6]` | `menu_unbiased`, `Learner.neS`, `neA`, `neR` | follows once those traders are efficiently computable; proved nowhere |
+| the condition of a slot is realised exactly on the sample where the slot is chosen | `hr`; `Learner.bS_r`, `bA_r`, `bR_r` | a condition on the record: the matched events |
+| the thresholds read the quantity; `1 / mesh k → 0` uniformly in the slot | `TBet.Reads`, `mesh_S`, `mesh_A`, `mesh_R` | the designer's choice of record |
+| at a sampled A-start his proposal is not the reference slot | `Learner.sA_ne` | the proposed sampling rule |
+| `V k ∈ [−δ, 1]`, `N k ≤ Nmax` | `Learner.V_ge`, `N_le` | conditions on the record |
+| (B1) at sampled A-starts, (B2), (B4), and divergence of the counts of executed episodes, A-starts and R-starts | hypotheses of `Learner.T1` | (B1), (B2) by his construction; (B4) and the counts are the record's |
+
+**The proposed sampling repair made the assembly fit.** With `sA_ne`, `fhat i k (a k)` at a
+sampled A-start is the forecast conditioned on "A-start and proposal `a k`", which the lemma
+calibrates on exactly those occasions, and `Learner.l2` follows. Nothing else was needed for
+(L2). The label condition, the intake's third repair, is used by no step of the proof.
+
+## G3. Deviations from the dispatch, and corrections to it
+
+1. **The lag convention.** The dispatch has the target of episode `k` settle "by forecast day
+   `d (k + B)`" with `B + 1` accounts. The Lean hypothesis is settlement at stage
+   `d (k + lag + 1)`, which the dispatch's implies at `lag = B`, with `lag + 1` accounts. Under
+   the dispatch's wording `B` accounts would do.
+2. **No coherence-arbitrage trader.** The intake's section 5 handles incoherent prices by a
+   separate arbitrage trader giving `Σ (a_k − b_k)_+ < ∞`. The buying side's gate already
+   bounds its cost by `2 η k` at any prices, so that trader is not among the test traders and
+   the representation says so. Its two inequalities are checked in `run.py`.
+3. **Hypotheses the representation did not list**, now in it: the realised sets matched to the
+   samples as conditions on the record; that the episodes in which his proposal is executed are
+   infinitely many, beside the sampled starts; `V_k ≥ −δ` and `N_k ≤ N_{\max}`; prices in
+   `[0, 1]`. The families of bets enter `Learner` as data with a semantic settlement condition;
+   they are not derived from a syntax of record atoms, and may have different forecast days.
+4. **T1 is registered.** The executor's judgment is that `Learner.T1` is T1 in the
+   representation's form; the registry note and `VERIFICATION.md` list where the two differ.
+   The range clause of (B3) and the coarse bound `(1 + δ + ε̄)/λ` are not in Lean; in the
+   representation the coarse bound is stated with `g_k(0) ≥ −δ` as a hypothesis on his
+   estimate, which the intake's wording leaves implicit.
+5. **One witness, small.** Window `H = 0`, one type, evaluation and loss constant. Learning is
+   one wrong forecast at episode `0`.
+6. **Improvement claims have their own route leaves.** Items 91 and 187 hold the same
+   questions and are attached elsewhere in the map; they are named in the routes' actions and
+   not given a second parent. The result registered by the first follow-up still has no
+   improvement claim.
+7. **Item 196 is filed** for N4 and T4: item 190 asks for certificates over a declared class of
+   environments, not for a result about a version with nothing declared.
+8. **`DECISIONS.md` carries the rulings only.** The follow-up's own choices (registry ids,
+   item 196, registering T1) are here and in the registry notes; the dispatch's write scope is
+   one entry.
+9. **`wiki/Normativity.md`, one number**: the bound count of registered claims of the project,
+   113 to 115. No wiki prose.
+10. **`CURRENT.md` stays the register of the first lemma**; `VERIFICATION.md` is the register
+    of the two new results.
+11. *Correction to the dispatch.* It gives the head as `e18311cd` when written; the branch
+    head at the start was the dispatch's own commit `ec428dab`.
+12. *On the intake's check file.* Its check of the sample mismatch compares constants and
+    verifies an arithmetic identity, not a property of any market; `run.py` keeps it under
+    the same name.
+
+## G4. What this does not establish
+
+- **Anything about a logical inductor in the library's sense.** No account trader is shown
+  efficiently computable. T1 holds for a market the test traders do not exploit, along a
+  record meeting the stated conditions.
+- **Existence** beyond one closed, periodic, deterministic record. E1′ is a target; its paper
+  proof is not written, and none of its seven steps was checked.
+- **(B4).** `Balance` is a hypothesis. No coin and no probability is in either Lean file.
+- **Learning in general.** The witness's market is wrong once.
+- **The repairs marked proposed** have been read by no reviewer. That the sampling rule fits
+  is shown by the Lean assembly; that it is the right rule is not a mathematical matter.
+- **T3′, N3a to N3c, N4, T4, T2, P1 to P4, and step 5.** Text only. T3′'s proof route follows
+  review 61 and was not checked beyond the two exclusion bounds on one two-model example.
+- **Review 61's claims about the paper and the library**: it read the brief only.
+- **A rate; a delay that is not uniformly bounded.**
+- **The bridges** are the executor's readings: `[0.7, 0.92]` for the lemma, `[0.55, 0.85]` for
+  T1, in the map with their reasons.
+
+## G5. New names introduced
+
+All provisional. Lean, in `Workspace.Deference.Contrib.CalledOffLearner`: `qi_nonneg`,
+`qi_le_one`, `qi_and`, `gain_ge_neg_three`, `exists_last`, `spaced`, `sum_affine`,
+`sum_range_ge`, `sum_range_le`, `avg_ge`, `avg_le`, `thr_count`, `lval`, `rval`, `eVal`,
+`scaled`, `Acct` and its fields, `Acct.eWealth`, `trades`, `trader`, `G`, `rgain`, `wealth`,
+`epi`, `Acct.Hyp` and its fields, `savg_def`, `limsup_of_sum_le`, `savg_vanish`, `avg_gain_ge`,
+`payout_of_iff`, `TBet` and its fields, `TBet.bet`, `pair`, `units`, `a`, `b`, `Ym`, `forecast`,
+`z`, `acct`, `TBet.Hyp` and its fields, `TBet.Reads`, `sum_ι_menu`, `menu_sum_le`,
+`menu_bias_le`, `menu_unbiased`, `Learner` and its fields, `Learner.c0`, `off`, `Stilde`,
+`fhat`, `toWindow`, `l1`, `l2`, `l3`, `T1`, `gain_eq_zero`, and in `Wit`: `atA`, `atR`, `atH`,
+`bot`, `w₁`, `w₂`, `u₁`, `u₂`, `market`, `litA`, `litR`, `process`, `yy`, `thrS`, `thrL`, `fam`,
+`Ok`, `sP`, `sA`, `sR`, `bS`, `bA`, `bR`, `learner`, with the theorem names of the file.
+Registry ids `called-off-bet.menu-unbiased-in-unit-interval` and
+`design.inductor-learner-three-inequalities`; map nodes of those ids with `.record`, `.bridge`,
+`.complete`, `.improvable`, `.residual`, and the routes `.computable-traders`,
+`.unbounded-delay`, `.causal-existence`, `.balance-from-coin`. Item 196. Labels E1′, T3′, N4,
+T4. Words: *settlement account*, *aggregate threshold portfolio*, *eligible* (of an episode),
+*matched* (of a conditioning event), *coverage*, *safety potential*, *learner*. Decision
+anchor `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+## G6. Gates
+
+Run locally with Python 3.13 on the tree of this section's commit.
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.CalledOffLearner` (from `lean/`) | `Build completed successfully (3779 jobs)`; no warning from the file; 195 `#print axioms` lines |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 5850 results across 145 files, all within ['Classical.choice', 'Quot.sound', 'propext']` |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 22 checks |
+| `python3 -m checkers.graph --root .` | `OK 2793 nodes, 2676 events, 2248 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 431) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 229 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4057 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the pull request and in the
+follow-up's final message.
+
+## G7. Outstanding maintainer actions
+
+1. **Merge pull request #156,** or say what blocks it: `gh pr merge 156 --squash`, carrying the
+   Model attribution section into the squashed message. If another open pull request also
+   files an item numbered 196, renumber one of them before merging the second.
