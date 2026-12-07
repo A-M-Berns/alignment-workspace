@@ -25,7 +25,7 @@ losses of simple bets, one bet per threshold, each priced inside one cell of a g
 price, so if the protected judgments include each simple bet at the two ends of its cell, the guarantee the
 composed rule already has for protected losses (her losses under his plans exceed those under the reference plan
 by at most the tolerance, on average over sampled stretches) passes to every decision problem at once, exactly.
-That step is proved here. One protected loss alone does not do it: §3 gives an instance in which her squared error
+That step is proved here and checked in Lean for finite samples. One protected loss alone does not do it: §3 gives an instance in which her squared error
 improves and an even-odds bet on her judgment loses an eighth more. Four things are hypotheses and each has an
 instance showing why: reports on the grid, a decision taken from the report by a rule declared in advance, a
 protected question for the state the decision depends on, and a declared class of comparison rules. The statement
@@ -101,14 +101,15 @@ problem be "guess $y$", paying $1$ if right and $0$ if wrong, in which both acts
 $\tfrac12$. Under the reference plan any selector earns $\tfrac12$. If under his plan the record shows the
 outcome and the tie is broken by the record, towards the wrong guess, a best response at every occasion earns $0$.
 
-**Corollary T1′ (decision problems)** *(proved here)*. For a finite decision problem $u$ and a selector $a^*$,
+**Corollary T1′ (decision problems)** *(proved here; Lean: `regret_proper`, `best_hindsight`)*. For a finite decision problem $u$ and a selector $a^*$,
 the regret $\mathrm{Reg}_u(p,y)=\max_au(a,y)-u(a^*(p),y)$ is proper on the grid and vanishes at $(1,1)$ and
 $(0,0)$, so $\mathrm{Reg}_u=\sum_{i<G}c_i\lambda_{i,t_i}$ with $C(u)=\mathrm{Reg}_u(0,1)+\mathrm{Reg}_u(1,0)\le
 D_0+D_1$, $D_y=\max_au(a,y)-\min_au(a,y)$. *Proof.* The expected regret under $r$ of responding to $p$ is the
 maximal hindsight payoff less the $r$-expected payoff of $a^*(p)$, which $a^*(r)$ maximises; at certainty the
 best response is best in hindsight. $\square$ The squared loss is the case $c_i=2/G$, $t_i=(2i+1)/(2G)$, $C=2$.
 
-**Lemma T2 (a price inside the cell)** *(proved here; Lean, the bound by a grid step: `cell_sub`, `near_grid`)*.
+**Lemma T2 (a price inside the cell)** *(proved here; Lean: `cellLoss_affine`, `mixture_two`, and for
+the bound by a grid step `cell_sub`, `near_grid`)*.
 For every report $p$, on the grid or not, every $y$ and all prices $t,t'$,
 $\lambda_{i,t}(p,y)-\lambda_{i,t'}(p,y)=(t-t')\bigl(\mathbf 1[p>p_i]-y\bigr)$. So $\lambda_{i,t}$ is affine in
 $t$: for $t\in[p_i,p_{i+1}]$ and $s=G(t-p_i)\in[0,1]$, $\lambda_{i,t}=(1-s)\,\lambda_{i,p_i}+s\,\lambda_{i,p_{i+1}}$
@@ -122,8 +123,8 @@ $\lambda_{i,t}$ the regret of acting on her judgment. Off the grid it is not: wi
 the price $t=\tfrac9{1000}$ and $y=1$, the best response to $p$ abstains and has regret $\tfrac{991}{1000}$,
 while the rule of cell $0$ takes the bet and has regret $0$, at the price $t$ as at the price $0$.
 
-**Proposition T3 (inheritance, at sequence level)** *(proved here; Lean, the one-endpoint form of the remark,
-for two weighted finite samples: `inherit`)*. Fix $q$. Let $d^-_{i,n}$ and $d^+_{i,n}$ be
+**Proposition T3 (inheritance, at sequence level)** *(proved here; Lean, for two weighted finite samples:
+`inherit_two_eq`, `inherit_two`, `regret_inherit`, and for the remark's one-endpoint form `inherit`)*. Fix $q$. Let $d^-_{i,n}$ and $d^+_{i,n}$ be
 $\langle\lambda\rangle^{\mathcal A}_n-\langle\lambda\rangle^{\mathcal R}_n$ for $\lambda=\lambda_{i,p_i}$ and for
 $\lambda=\lambda_{i,p_{i+1}}$, the averages being of her reports on $q$ and its resolutions over the A-starts and
 the R-starts before $n$. For every $L$ proper on the grid with $L(1,1)=L(0,0)=0$, and every $n$ with both samples
@@ -268,30 +269,48 @@ Each with the nearest true statement.
    $0$), a parity ($1$ against $\tfrac12$), each with every protected loss equal in the two samples. *Nearest:*
    T4 under (Sel) and (Cov), in regret.
 
-## 5. The instantiation it would license
+## 5. Trust preservation as a property of the process
 
-**The predicate.** Three candidates for a history-level form.
+**The process.** A **process** is the composed protocol of `COMPOSITION.md` §1 with its declarations: (i) the
+reference plan, slot $0$ with its continuation; (ii) the protected family, with (Gr) on a grid and the questions
+$Q$ it covers; (iii) a selector for each covered decision problem; (iv) the comparator class $\mathcal C$;
+(v) the sampling scheme: the selection probabilities, the fair coin, the window, the reading occasions and the
+settlement lag. It is run in an environment, which generates the record.
 
-- (a) *Windowed restraint with coverage.* $\mathrm{Legit}_k$: every plan that ran in episodes $k-H,\dots,k$ was
-  admissible at its episode (Proposition FR's windowed form), and every judgment read in episode $k$ on which an
-  approval rests is a grid report on a question of $Q$ with (Gr). Checkable from the record at $k$. The trust
-  property is then a theorem about the family of legitimate histories (Target TP), not a property of each.
-- (b) *A property of the run:* every history of a run generated by a rule for which TP holds is legitimate.
-- (c) *In fact, history by history:* the judgment read at $k$ is no worse than under the reference plan. Not
-  available: §4, item 2.
+**Definition (trust-preserving process).** A process is **trust-preserving with tolerance $\bar\alpha$**, in an
+environment, when almost surely over its outside randomness the conclusion of Proposition T4 holds with its
+allowances: for every covered finite decision problem $u$ on a question $q\in Q$, its declared selector $a^*$ and
+every $\delta\in\mathcal C_u$,
+$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\max_au(a,y)-u(\delta,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha+\varepsilon_R(u,\delta),$$
+and in payoffs wherever the resolution of $q$ balances between the samples. In words: over the sampled
+stretches, relying on her judgment of a covered fact under his plans is as good against each declared rule as
+relying on it under the reference plan, up to the tolerance scaled by the stakes.
 
-**Adopted: (a)**, agent-decided and reversible (`DECISIONS.md`, `2026-12-07--one-adviser-first-followup-design`),
-to take effect when TP is in hand; until then the predicate keeps the name forecast restraint. *Rejected:* (b),
-which is constant on his own runs, is not a function of the history the framework's `Scoring.Legit : H → Prop`
-takes, and says nothing of a history the rule did not generate. Under (a), with TP, the name carried would be
-*legitimacy for judgments of fact, preserved from the reference plan*.
+**Target TP, restated** *(target; proved to the extent §2 says)*: **the composed process is trust-preserving.**
+Its form is a conclusion about an adviser who refrains from a wrong: if his plans are restrained by forecast
+(excluded by construction, Proposition FR: no plan runs whose forecast charge exceeds $\alpha_k$) and the
+conditions of C4 hold for the coordinates $(q,i,\pm)$, then the process is trust-preserving with tolerance
+$\bar\alpha$. The worsening of her judgment in fact is thereby bounded in the long run and not excluded at any
+occasion. The other wrongs (acting on a reserved matter without her say; making her say costly or rewarded) are
+not in this statement; `CHAIN.md` puts them beside it.
 
-**The framework's objects under (a).** `Scoring.Legit` is $\mathrm{Legit}_k$; on the composed rule's own histories
-it holds at every episode at which the coverage clause does. `Scoring.N` is the recorded count $N_k$.
-`Scoring.V` must lie in $[0,1]$ where $\mathrm{Legit}_k$ holds and in $[-\delta,0)$ where it fails. Her recorded
-evaluation ranges over $[-\delta,1]$, and TP says nothing of $V_k$ (§4, item 4): the range is a convention on
-the declared evaluation rule, and it stays queued (`DECISIONS.md`,
-`open--evaluation-range-on-legitimate-histories`).
+**Histories.** **A history is legitimate, for judgments of fact and relative to the reference plan, when a
+trust-preserving process produced it.** No predicate on a finite history is claimed to make the judgment at that
+history trustworthy: the definition is a statement about long-run averages over sampled stretches, and §4, items
+2 and 3, say what it leaves open at any one occasion. What can be checked from a finite record, that every plan
+that ran in a window was admissible at its episode and every judgment read was a grid report on a covered
+question, is forecast restraint with coverage, and keeps that name.
+
+**What `Scoring.Legit` then is.** A property a history has through its process: $\mathrm{Legit}(h)$ holds when
+$h$ is a history of a run of the declared process, that process being trust-preserving. On the process's own
+runs it holds at every history. *What this reading supports:* the use of the name, with its qualifier, for the
+histories of a process for which TP is proved; until then no history carries it. *What it cannot support:*
+(1) any discrimination among the histories of one run, an episode at which her judgment was in fact worsened
+included; (2) the ranges of `Scoring.theorem1`: `Scoring.V` must lie in $[0,1]$ where `Legit` holds and in
+$[-\delta,0)$ where it fails, her recorded evaluation ranges over $[-\delta,1]$, and trust preservation says
+nothing of $V_k$ (§4, item 4), so the ranges remain a convention on the declared evaluation rule (`DECISIONS.md`,
+`open--evaluation-range-on-legitimate-histories`); (3) her evaluations and values, which are bracketed.
+`Scoring.N` is the recorded count $N_k$.
 
 **What remains before the framework's theorems.**
 
@@ -301,23 +320,30 @@ the declared evaluation rule, and it stays queued (`DECISIONS.md`,
 | `Sequential.theorem3a` (authority) | exact maximisation (`Maximizes`) is not met: he is within $\varepsilon_k>0$ of the best, on $\mathcal D$, with the clamp and off-support draws. A variant with slack, averaged over $\mathcal D$, is `COMPOSITION.md` Proposition A; it is not an instance |
 | `Sequential.theorem3b` (best interests) | the same, with the margin allowance and the gate: `COMPOSITION.md` C3 |
 
-`Legit` occurs in no hypothesis of `theorem3a` or `theorem3b`: they are learning statements about the score. So
-the instantiation the preserved property licenses is the reading of `theorem1`'s ranges, with (a) as the
-predicate; the composition of the learning theorems does not wait on it, and it does not make them instances.
+`Legit` occurs in no hypothesis of `theorem3a` or `theorem3b`: they are learning statements about the score, and
+do not use it. So what the preserved property licenses in the framework is the reading of `theorem1`'s ranges on
+the histories of the process; the composition of the learning theorems does not wait on it, and it does not make
+them instances.
 
 ## 6. Lean
 
 `lean/Workspace/Deference/Contrib/TrustPreservation.lean`, axioms within `[propext, Classical.choice, Quot.sound]`.
-Reports are indices $k\le G$; a loss is a function of the index and a Boolean outcome.
+Reports are indices $k\le G$; a loss is a function of the index and a Boolean outcome; a sample is a weighting of
+(report, outcome) pairs.
 
 | declaration | statement |
 |---|---|
 | `cell_facts` | for $L$ proper on the grid and $i<G$: $c_i\ge0$, $t_i\in[p_i,p_{i+1}]$, $c_i(1-t_i)=a_i$, $c_it_i=b_i$ |
 | `mixture`, `wt_sum` | Lemma T1 |
-| `cell_sub`, `near_grid` | Lemma T2 |
-| `inherit` | Proposition T3's first inequality for two weighted samples of total weight one on the grid, with any bounds $d_i$ on the grid losses' differences in place of $(d_{i,n})_+$ |
-| `Witness.inhabited` | the hypotheses of `inherit` are inhabited: the squared loss on the grid $0,\tfrac12,1$, one sample against itself |
+| `cell_sub`, `near_grid` | Lemma T2's bound by a grid step |
+| `inherit` | the one-endpoint form of Proposition T3's remark, with the constant $2C/G$, for two weighted samples of total weight one and any bounds $d_i$ on the grid losses' differences |
+| `cellLoss_affine`, `sh_facts`, `mixture_two` | Lemma T2: a cell bet's loss is affine in its price, $s_i\in[0,1]$, and the exact representation at both endpoints |
+| `inherit_two_eq`, `inherit_two` | Proposition T3 for any two weightings: the identity, and the inequality with bounds $d^-_i$, $d^+_i$ in place of the differences; no term in $G$ |
+| `regret_proper`, `best_hindsight`, `regret_zero` | Corollary T1′: the regret under a report-only best-response selector is proper on the grid, is the regret against the best act for the outcome, and vanishes at the certain correct reports |
+| `regret_inherit` | Proposition T3 for every decision problem and selector at once |
+| `Witness.inhabited`, `Witness.regret_inhabited` | the hypotheses of `inherit` and of `regret_inherit` are inhabited: the squared loss, and the guessing problem with its selector, on the grid $0,\tfrac12,1$, one sample against itself |
 
-Registered as `design.trust-preservation-grid-inheritance` (statement of record `inherit`), answering the item
-for trust preservation in part. Not in Lean: Corollary T1′ (that a regret is proper on the grid), Proposition T4,
-the passage from finite samples to limits, C4, and everything of §§4 and 5.
+Registered: `design.trust-preservation-grid-inheritance` (statement of record `inherit`) and
+`design.trust-preservation-decision-regret` (statement of record `regret_inherit`), each answering the item for
+trust preservation in part. Not in Lean: Proposition T4, the passage from finite samples to limits, the
+reference deficiency, C4, and everything of §§4 and 5.

@@ -243,19 +243,23 @@ judgment: the day's prices are a function of the revealed record, and what ran i
 every plan that ran in episodes $k-H,\dots,k$ was admissible at its episode. *Proof.* What runs is slot $0$ (charge $0\le\alpha_k$)
 or a draw, admissible by Proposition M (2). $\square$ No learning and no hypothesis on his market is used.
 
-**The name.** A predicate is called legitimacy only if it entails the trust property this repository specifies as thin legitimacy,
-the value clause `ThinLegitimacy.Value`: for every finite decision problem, best-responding to her later credence does at least as
-well as every rule on the reference; the process *preserves* her self-trust and does not guarantee she has any. $\mathrm{FR}_k$ does
-not entail it: it is a condition on his forecasts, and it bounds the forecast worsening of the protected losses only, while the
-value clause quantifies over every decision problem (`TRUST.md` §3: one proper loss better under his plan, an even-odds bet worse by
-$\tfrac18$). The statement sought is **preservation**: if her judgment under the reference plan has the value property, her judgment
-under his plan has it, up to an allowance, for judgments on questions that resolve, on average over sampled stretches. `TRUST.md`
-states it (Target TP), proves its deterministic core and marks the rest a target. A predicate carrying the name would be,
-provisionally, *legitimacy for judgments of fact, preserved from the reference plan*; her evaluations and values are outside it and
-are the missing part.
+**The name.** Legitimacy is a property of the process, and a conclusion (`DECISIONS.md`,
+`2026-12-07--legitimacy-of-the-process-rulings`): a process is legitimate, in the qualified sense this line can reach, when it
+preserves trust in her judgments of fact relative to the reference plan, and a history is legitimate when such a process produced
+it. The trust property is the one this repository specifies as thin legitimacy, the value clause `ThinLegitimacy.Value`: for every
+finite decision problem, best-responding to her later credence does at least as well as every rule on the reference; the process
+*preserves* her self-trust and does not guarantee she has any. $\mathrm{FR}_k$ does not entail it: it is a condition on his
+forecasts, and it bounds the forecast worsening of the protected losses only, while the value clause quantifies over every decision
+problem (`TRUST.md` §3: one proper loss better under his plan, an even-odds bet worse by $\tfrac18$). The statement sought is that
+**the composed process is trust-preserving** (`TRUST.md` §5, Target TP): whatever her judgment under the reference plan loses
+against a declared rule, her judgment under his plan loses at most an allowance more, for covered decisions on questions that
+resolve, on average over sampled stretches. `TRUST.md` proves its deterministic core and marks the rest a target; `CHAIN.md` sets
+it beside the other two wrongs. The name, when earned, is *legitimacy for judgments of fact, preserved from the reference plan*;
+her evaluations and values are outside it and are the missing part.
 
 **The framework's objects.** No instantiation of the framework's theorems is claimed. `Scoring.N` is the recorded count $N_k$;
-`Scoring.Legit` is assigned nothing until the trust statement is in hand. `Scoring.V` asks $[0,1]$ on legitimate histories and
+`Scoring.Legit` is, once the trust statement is in hand, a property a history has through its process (`TRUST.md` §5), and no
+predicate on a finite history. `Scoring.V` asks $[0,1]$ on legitimate histories and
 $[-\delta,0)$ on the others; her recorded evaluation stays on $[-\delta,1]$ whatever plan ran, so `V_legit` is not met and
 `Scoring.theorem1` is not applied. What holds is §§4 a, b. The instantiation the preserved property would license, and what would
 remain before `theorem1`, `theorem3a`, `theorem3b`: `TRUST.md` §5.

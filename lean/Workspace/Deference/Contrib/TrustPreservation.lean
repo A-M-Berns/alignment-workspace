@@ -25,6 +25,16 @@ average regret under the first exceeds that under the second by at most `d i`, t
 proper on the grid and zero at the certain correct reports has average under the first at most
 its average under the second plus `∑ wt L i * d i` plus twice the total weight over `G`.
 
+**Added by the round's second follow-up** (`PROMPT-followup-2.md`, §2 B), the declarations
+above keeping their names and statements.  `cellLoss_affine`, `mixture_two`: a cell bet's
+regret is affine in its price, so a proper loss is exactly a combination of the cell bets
+priced at the two ends of their cells.  `inherit_two_eq`, `inherit_two`: with both endpoint
+bets of each cell in hand the inheritance is an identity, with no term in `G`.
+`regret_proper`: the regret of a decision problem under a best-response selector that is a
+function of the report alone is proper on the grid (`best_hindsight`: it is the regret
+against the best act for the outcome).  `regret_inherit`: the inheritance inequality for
+every such decision problem.
+
 **What this does not establish.**  That any two samples satisfy the hypothesis on the cell
 bets: for the sampled stretches of the composed rule that is the round's conclusion C4, which
 is not in this file.  Anything about a judgment that is not a grid report on a binary question
@@ -361,6 +371,235 @@ theorem inherit {G : ℕ} (hG : 0 < G) {A R : ℕ → Bool → ℝ}
   have h2 : 2 * C / G = C / G + C / G := by ring
   linarith
 
+/-! ## Both endpoints of each cell: the exact form
+
+Second follow-up (`prompts/2026-12-07-composition/PROMPT-followup-2.md`, §2 B; `TRUST.md` §2,
+Lemma T2 and Proposition T3).  A cell bet's regret is affine in its price, so a loss proper on
+the grid is exactly a combination of the cell bets priced at the two ends of their cells, and
+the difference of its averages over two samples is the same combination of the differences of
+those bets' averages: no term in the mesh. -/
+
+/-- A cell bet's regret is affine in its price. -/
+theorem cellLoss_affine (i k : ℕ) (y : Bool) (s a b : ℝ) :
+    cellLoss i ((1 - s) * a + s * b) k y
+      = (1 - s) * cellLoss i a k y + s * cellLoss i b k y := by
+  cases y
+  · rw [cellLoss_false, cellLoss_false, cellLoss_false]
+    split_ifs <;> ring
+  · rw [cellLoss_true, cellLoss_true, cellLoss_true]
+    split_ifs <;> ring
+
+/-- The share of the upper endpoint in the price of cell `i`. -/
+noncomputable def sh (G : ℕ) (L : ℕ → Bool → ℝ) (i : ℕ) : ℝ :=
+  (pr G L i - (i : ℝ) / G) * G
+
+/-- The share lies in `[0, 1]`, and the cell's price is the combination of the two endpoints
+with that share. -/
+theorem sh_facts {G : ℕ} (hG : 0 < G) {L : ℕ → Bool → ℝ} (h : ProperOn G L) {i : ℕ}
+    (hi : i < G) :
+    0 ≤ sh G L i ∧ sh G L i ≤ 1 ∧
+      pr G L i = (1 - sh G L i) * ((i : ℝ) / G) + sh G L i * (((i : ℝ) + 1) / G) := by
+  have hGr : (0 : ℝ) < G := by exact_mod_cast hG
+  have hne : (G : ℝ) ≠ 0 := hGr.ne'
+  have hf := cell_facts hG h hi
+  have h1 := hf.2.1
+  have h2 := hf.2.2.1
+  have hcell : ((i : ℝ) + 1) / G = (i : ℝ) / G + 1 / G := by ring
+  refine ⟨?_, ?_, ?_⟩
+  · exact mul_nonneg (by linarith) hGr.le
+  · have hle : pr G L i - (i : ℝ) / G ≤ 1 / G := by linarith
+    calc sh G L i = (pr G L i - (i : ℝ) / G) * G := rfl
+      _ ≤ 1 / G * G := mul_le_mul_of_nonneg_right hle hGr.le
+      _ = 1 := by field_simp
+  · unfold sh
+    field_simp
+    ring
+
+/-- The combination of both endpoint bets of each cell. -/
+noncomputable def twoMix (G : ℕ) (L : ℕ → Bool → ℝ) (k : ℕ) (y : Bool) : ℝ :=
+  ∑ i ∈ range G, wt L i * ((1 - sh G L i) * cellLoss i ((i : ℝ) / G) k y
+    + sh G L i * cellLoss i (((i : ℝ) + 1) / G) k y)
+
+/-- **The mixture at the two endpoints.**  A loss proper on the grid is, at every grid report,
+its value at the certain correct report plus the combination of both endpoint bets. -/
+theorem mixture_two {G : ℕ} (hG : 0 < G) {L : ℕ → Bool → ℝ} (h : ProperOn G L) {k : ℕ}
+    (hk : k ≤ G) (y : Bool) :
+    L k y = base G L y + twoMix G L k y := by
+  have hmix := mixture hG h hk
+  have e : twoMix G L k y = ∑ i ∈ range G, wt L i * cellLoss i (pr G L i) k y := by
+    unfold twoMix
+    refine sum_congr rfl fun i hi => ?_
+    have hs := (sh_facts hG h (mem_range.mp hi)).2.2
+    rw [← cellLoss_affine, ← hs]
+  rw [e]
+  cases y
+  · show L k false = L 0 false + _
+    exact hmix.2
+  · show L k true = L G true + _
+    exact hmix.1
+
+theorem av_congr {G : ℕ} {μ f g : ℕ → Bool → ℝ} (hfg : ∀ k ≤ G, ∀ y, f k y = g k y) :
+    av G μ f = av G μ g :=
+  sum_congr rfl fun k hk => by
+    have hk' : k ≤ G := Nat.lt_succ_iff.mp (mem_range.mp hk)
+    rw [hfg k hk' true, hfg k hk' false]
+
+theorem av_comb (G : ℕ) (μ f g : ℕ → Bool → ℝ) (a b : ℝ) :
+    av G μ (fun k y => a * f k y + b * g k y) = a * av G μ f + b * av G μ g := by
+  unfold av
+  rw [mul_sum, mul_sum, ← sum_add_distrib]
+  exact sum_congr rfl fun k _ => by ring
+
+/-- **The inheritance identity, both endpoints.**  For any two weightings `A`, `R` of
+(report, outcome) pairs on the grid and any loss proper on the grid and zero at the certain
+correct reports, the difference of the loss's averages is the combination, with the loss's
+weights and shares, of the differences of the two endpoint bets' averages. -/
+theorem inherit_two_eq {G : ℕ} (hG : 0 < G) (A R : ℕ → Bool → ℝ) {L : ℕ → Bool → ℝ}
+    (h : ProperOn G L) (hL1 : L G true = 0) (hL0 : L 0 false = 0) :
+    av G A L - av G R L
+      = ∑ i ∈ range G, wt L i *
+          ((1 - sh G L i)
+              * (av G A (cellLoss i ((i : ℝ) / G)) - av G R (cellLoss i ((i : ℝ) / G)))
+            + sh G L i
+              * (av G A (cellLoss i (((i : ℝ) + 1) / G))
+                - av G R (cellLoss i (((i : ℝ) + 1) / G)))) := by
+  have key : ∀ μ : ℕ → Bool → ℝ, av G μ L
+      = ∑ i ∈ range G, wt L i *
+          ((1 - sh G L i) * av G μ (cellLoss i ((i : ℝ) / G))
+            + sh G L i * av G μ (cellLoss i (((i : ℝ) + 1) / G))) := by
+    intro μ
+    have e1 : av G μ L = av G μ (twoMix G L) := av_congr fun k hk y => by
+      have hm := mixture_two hG h hk y
+      have hb : base G L y = 0 := by
+        cases y
+        · exact hL0
+        · exact hL1
+      rw [hb, zero_add] at hm
+      exact hm
+    have e2 : av G μ (twoMix G L)
+        = ∑ i ∈ range G, wt L i * av G μ (fun k y =>
+            (1 - sh G L i) * cellLoss i ((i : ℝ) / G) k y
+              + sh G L i * cellLoss i (((i : ℝ) + 1) / G) k y) :=
+      av_lin G μ (wt L) (fun i k y =>
+        (1 - sh G L i) * cellLoss i ((i : ℝ) / G) k y
+          + sh G L i * cellLoss i (((i : ℝ) + 1) / G) k y) (range G)
+    rw [e1, e2]
+    refine sum_congr rfl fun i _ => ?_
+    rw [av_comb G μ (cellLoss i ((i : ℝ) / G)) (cellLoss i (((i : ℝ) + 1) / G))
+      (1 - sh G L i) (sh G L i)]
+  rw [key A, key R, ← sum_sub_distrib]
+  exact sum_congr rfl fun i _ => by ring
+
+/-- **The inheritance inequality, both endpoints, with no mesh term.**  If the average regret
+of each cell bet under `A` exceeds that under `R` by at most `dlo i` at the cell's lower
+endpoint price and by at most `dhi i` at its upper one, then every loss proper on the grid
+and zero at the certain correct reports has average under `A` at most its average under `R`
+plus the combination of those bounds with the loss's weights and shares. -/
+theorem inherit_two {G : ℕ} (hG : 0 < G) (A R : ℕ → Bool → ℝ) {L : ℕ → Bool → ℝ}
+    (h : ProperOn G L) (hL1 : L G true = 0) (hL0 : L 0 false = 0) {dlo dhi : ℕ → ℝ}
+    (hlo : ∀ i < G,
+      av G A (cellLoss i ((i : ℝ) / G)) - av G R (cellLoss i ((i : ℝ) / G)) ≤ dlo i)
+    (hhi : ∀ i < G,
+      av G A (cellLoss i (((i : ℝ) + 1) / G)) - av G R (cellLoss i (((i : ℝ) + 1) / G))
+        ≤ dhi i) :
+    av G A L - av G R L
+      ≤ ∑ i ∈ range G, wt L i * ((1 - sh G L i) * dlo i + sh G L i * dhi i) := by
+  rw [inherit_two_eq hG A R h hL1 hL0]
+  refine sum_le_sum fun i hi => ?_
+  have hi' := mem_range.mp hi
+  have hw := (cell_facts hG h hi').1
+  have hs := sh_facts hG h hi'
+  refine mul_le_mul_of_nonneg_left ?_ hw
+  have h1 := mul_le_mul_of_nonneg_left (hlo i hi')
+    (by linarith [hs.2.1] : (0 : ℝ) ≤ 1 - sh G L i)
+  have h2 := mul_le_mul_of_nonneg_left (hhi i hi') hs.1
+  linarith
+
+/-! ## Decision problems: the regret under a report-only selector
+
+`TRUST.md` §2, (Sel) and Corollary T1′.  A decision problem is a payoff `u a y` of an act and
+the outcome; a selector is a function of the report's index alone. -/
+
+section Decision
+
+variable {α : Type*}
+
+/-- `sel` is a best response to each grid report, chosen from the report alone. -/
+def BestResp (G : ℕ) (u : α → Bool → ℝ) (sel : ℕ → α) : Prop :=
+  ∀ k ≤ G, ∀ a, (k : ℝ) / G * u a true + (1 - (k : ℝ) / G) * u a false
+    ≤ (k : ℝ) / G * u (sel k) true + (1 - (k : ℝ) / G) * u (sel k) false
+
+/-- The regret of the selector's act at the report of index `k`, against the selector's acts
+at the certain reports. -/
+def regret (G : ℕ) (u : α → Bool → ℝ) (sel : ℕ → α) (k : ℕ) : Bool → ℝ
+  | true => u (sel G) true - u (sel k) true
+  | false => u (sel 0) false - u (sel k) false
+
+/-- The selector's acts at the certain reports are best in hindsight, so `regret` is the
+regret against the best act for the outcome. -/
+theorem best_hindsight {G : ℕ} (hG : 0 < G) {u : α → Bool → ℝ} {sel : ℕ → α}
+    (h : BestResp G u sel) (a : α) :
+    u a true ≤ u (sel G) true ∧ u a false ≤ u (sel 0) false := by
+  have hGr : (0 : ℝ) < G := by exact_mod_cast hG
+  have h1 := h G le_rfl a
+  have h0 := h 0 (Nat.zero_le G) a
+  rw [div_self hGr.ne'] at h1
+  rw [Nat.cast_zero, zero_div] at h0
+  constructor <;> linarith
+
+theorem regret_nonneg {G : ℕ} (hG : 0 < G) {u : α → Bool → ℝ} {sel : ℕ → α}
+    (h : BestResp G u sel) (k : ℕ) (y : Bool) : 0 ≤ regret G u sel k y := by
+  have hh := best_hindsight hG h (sel k)
+  cases y
+  · exact sub_nonneg.mpr hh.2
+  · exact sub_nonneg.mpr hh.1
+
+theorem regret_zero (G : ℕ) (u : α → Bool → ℝ) (sel : ℕ → α) :
+    regret G u sel G true = 0 ∧ regret G u sel 0 false = 0 := by
+  constructor
+  · show u (sel G) true - u (sel G) true = 0
+    exact sub_self _
+  · show u (sel 0) false - u (sel 0) false = 0
+    exact sub_self _
+
+/-- **Corollary T1′.**  The regret of a decision problem under a report-only best-response
+selector is proper on the grid. -/
+theorem regret_proper {G : ℕ} {u : α → Bool → ℝ} {sel : ℕ → α} (h : BestResp G u sel) :
+    ProperOn G (regret G u sel) := by
+  intro i hi k _
+  have hb := h i hi (sel k)
+  show (i : ℝ) / G * (u (sel G) true - u (sel i) true)
+      + (1 - (i : ℝ) / G) * (u (sel 0) false - u (sel i) false)
+    ≤ (i : ℝ) / G * (u (sel G) true - u (sel k) true)
+      + (1 - (i : ℝ) / G) * (u (sel 0) false - u (sel k) false)
+  have e : ((i : ℝ) / G * (u (sel G) true - u (sel k) true)
+        + (1 - (i : ℝ) / G) * (u (sel 0) false - u (sel k) false))
+      - ((i : ℝ) / G * (u (sel G) true - u (sel i) true)
+        + (1 - (i : ℝ) / G) * (u (sel 0) false - u (sel i) false))
+      = ((i : ℝ) / G * u (sel i) true + (1 - (i : ℝ) / G) * u (sel i) false)
+        - ((i : ℝ) / G * u (sel k) true + (1 - (i : ℝ) / G) * u (sel k) false) := by
+    ring
+  linarith
+
+/-- **Inheritance for decision problems.**  If each cell bet's average regret under `A`
+exceeds that under `R` by at most `dlo i` at the lower endpoint price of its cell and `dhi i`
+at the upper, then for every decision problem and every report-only best-response selector
+the average regret under `A` is at most that under `R` plus the combination of those bounds
+with the regret's weights and shares. -/
+theorem regret_inherit {G : ℕ} (hG : 0 < G) (A R : ℕ → Bool → ℝ) {u : α → Bool → ℝ}
+    {sel : ℕ → α} (h : BestResp G u sel) {dlo dhi : ℕ → ℝ}
+    (hlo : ∀ i < G,
+      av G A (cellLoss i ((i : ℝ) / G)) - av G R (cellLoss i ((i : ℝ) / G)) ≤ dlo i)
+    (hhi : ∀ i < G,
+      av G A (cellLoss i (((i : ℝ) + 1) / G)) - av G R (cellLoss i (((i : ℝ) + 1) / G))
+        ≤ dhi i) :
+    av G A (regret G u sel) - av G R (regret G u sel)
+      ≤ ∑ i ∈ range G, wt (regret G u sel) i *
+          ((1 - sh G (regret G u sel) i) * dlo i + sh G (regret G u sel) i * dhi i) :=
+  inherit_two hG A R (regret_proper h) (regret_zero G u sel).1 (regret_zero G u sel).2 hlo hhi
+
+end Decision
+
 /-! ## A witness: the hypotheses of `inherit` are inhabited -/
 
 namespace Witness
@@ -403,6 +642,26 @@ theorem brier_weight : ∑ i ∈ range 2, wt brier i = 2 := by
   rw [wt_sum]
   norm_num [brier]
 
+/-- The decision problem "guess the outcome": `1` if right, `0` if wrong. -/
+noncomputable def guess (a y : Bool) : ℝ := if a = y then 1 else 0
+
+/-- The selector on the grid `0, 1/2, 1`: guess `true` exactly at the report `1`. -/
+def gsel (k : ℕ) : Bool := decide (2 ≤ k)
+
+theorem guess_best : BestResp 2 guess gsel := by
+  intro k hk a
+  interval_cases k <;> cases a <;> norm_num [guess, gsel]
+
+/-- The hypothesis package of `regret_inherit` is inhabited: the guessing problem with its
+selector on a three-point grid, one sample against itself, both bounds `0`. -/
+theorem regret_inhabited :
+    av 2 sample (regret 2 guess gsel) - av 2 sample (regret 2 guess gsel)
+      ≤ ∑ i ∈ range 2, wt (regret 2 guess gsel) i *
+          ((1 - sh 2 (regret 2 guess gsel) i) * (0 : ℝ)
+            + sh 2 (regret 2 guess gsel) i * (0 : ℝ)) :=
+  regret_inherit (G := 2) (by norm_num) sample sample guess_best (dlo := fun _ => 0)
+    (dhi := fun _ => 0) (fun i _ => by simp) (fun i _ => by simp)
+
 end Witness
 
 end Workspace.Deference.Contrib.TrustPreservation
@@ -423,3 +682,17 @@ end Workspace.Deference.Contrib.TrustPreservation
 #print axioms Workspace.Deference.Contrib.TrustPreservation.Witness.sample_mass
 #print axioms Workspace.Deference.Contrib.TrustPreservation.Witness.inhabited
 #print axioms Workspace.Deference.Contrib.TrustPreservation.Witness.brier_weight
+#print axioms Workspace.Deference.Contrib.TrustPreservation.cellLoss_affine
+#print axioms Workspace.Deference.Contrib.TrustPreservation.sh_facts
+#print axioms Workspace.Deference.Contrib.TrustPreservation.mixture_two
+#print axioms Workspace.Deference.Contrib.TrustPreservation.av_congr
+#print axioms Workspace.Deference.Contrib.TrustPreservation.av_comb
+#print axioms Workspace.Deference.Contrib.TrustPreservation.inherit_two_eq
+#print axioms Workspace.Deference.Contrib.TrustPreservation.inherit_two
+#print axioms Workspace.Deference.Contrib.TrustPreservation.best_hindsight
+#print axioms Workspace.Deference.Contrib.TrustPreservation.regret_nonneg
+#print axioms Workspace.Deference.Contrib.TrustPreservation.regret_zero
+#print axioms Workspace.Deference.Contrib.TrustPreservation.regret_proper
+#print axioms Workspace.Deference.Contrib.TrustPreservation.regret_inherit
+#print axioms Workspace.Deference.Contrib.TrustPreservation.Witness.guess_best
+#print axioms Workspace.Deference.Contrib.TrustPreservation.Witness.regret_inhabited
