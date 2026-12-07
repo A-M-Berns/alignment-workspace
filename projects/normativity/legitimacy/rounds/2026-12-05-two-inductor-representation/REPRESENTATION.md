@@ -3,7 +3,8 @@
 **The signed-off representation: definitions and targets.** The maintainer adopted choices (a)
 to (e) of §3 with three amendments (`DECISIONS.md`,
 `2026-12-06--two-inductor-representation-signed-off`) and ruled on existence, embeddedness, the
-one-off theorem and usefulness (`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`).
+one-off theorem and usefulness (`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`); the design for usefulness
+(§1, *Plans*; §5, U) is agent-decided (`2026-12-07--usefulness-plans-as-communication-and-act`).
 Design review 61 read it; `REVIEWS.md` beside this file maps each finding to the section that
 answers it. No statement below is a claim of record: each target of §5 is marked *target, not
 proved*, or names the Lean declaration or the proof on paper that stands for it, with the
@@ -60,7 +61,8 @@ Decided:
    (§3e);
 6. a hypothesis that the true law of the world is among his models is a lean on his separation
    from the world and is stated as a cost wherever used (T3′); that an inductor adviser ends up
-   useful in one natural case is a target (§6, step 5).
+   useful in one natural case is a target (§6, step 5), with a first result on samples and
+   its limits (§5, U; `USEFULNESS.md`).
 
 ## 1. The objects
 
@@ -76,7 +78,8 @@ exists for anyone.
 **Time.** Days $n$ are the inductor's. Episode $k$ has a **forecast day** $d_k$, strictly
 increasing in $k$, on which his prices $\mathbb P_{d_k}$ are fixed and his proposal is computed
 from them. Within an episode the order is: prices, proposal, selection, coin, execution,
-record. The episode's kind is revealed after day $d_k$. "Revealed by day $n$" means: in the
+record; and within execution: the plan's communication, her answer and the reading of the
+judgments read before execution, the act, the readings after it. The episode's kind is revealed after day $d_k$. "Revealed by day $n$" means: in the
 stage fixed before the prices of day $n$; the revealed prefix carries the stage of each earlier
 day. Everything recorded of episode $k$ is revealed by
 day $d_{k+\Delta}$, for a fixed **delay** $\Delta\ge1$ in episodes; so a loss at lag $s$
@@ -93,6 +96,16 @@ function of $h_k$ and of the day's market outputs it names, and is the whole epi
 re-planning included. To the market a plan is its slot. Record atoms: $\mathrm{Prop}^x_k$, "his
 proposal at $k$ is $x$"; $\mathrm{Run}^x_k$, "the plan executed in episode $k$ is $x$";
 $\mathrm{Exec}_k$, "the proposal of episode $k$ is executed" (ordinary episodes and A-starts).
+
+**A plan is a communication and an act** *(agent-decided; `USEFULNESS.md` §§1 to 3)*:
+$x=(m,u)$, what he tells and asks her in the episode and what is then executed on her answer;
+the reference plan is $(m_0,u_0)$. Record atoms: $\mathrm{Com}^m_k$, "the communication given in
+episode $k$ is $m$"; $\mathrm{Expl}_k$, "episode $k$ is an exploration episode: the plan put
+forward was drawn by outside randomness from those admissible at $k$"; $\mathrm{Ord}_k$,
+"episode $k$ is ordinary: the plan put forward is his own choice". Two plans with one
+communication are the same to her until the act: a hypothesis on the record, (PE), that a
+judgment read before execution does not depend on the act. It fails where the request names
+the act.
 
 **The reference plan** is slot $0$ at every episode: a declared template, fixed in advance,
 whose conduct at $k$ is a function of $h_k$ and of the market outputs of day $d_k$ that the
@@ -170,6 +183,14 @@ trader is needed.
 **His estimates**, each conditioned on the event it is tested on. With $i=(j,s)$, $s\le H$:
 $$g_k(x)=(1+\delta+\lambda N_{\max})\,\mathbb E_{d_k}[\tilde S_k\mid\mathrm{Exec}_k\wedge\mathrm{Prop}^x_k]-\delta-\lambda N_{\max},$$
 $$\hat\ell_{k,i}(x)=\mathbb E_{d_k}[L^j_{k+s}\mid\mathrm A_k\wedge\mathrm{Prop}^x_k]\ (x\ne0),\qquad \hat\ell_{k,i}(0)=\mathbb E_{d_k}[L^j_{k+s}\mid\mathrm R_k].$$
+For a coordinate read before execution ($s=0$, a type read at the point where she authorises)
+the forecast is by communication: $\hat\ell_{k,i}(m,u)=\mathbb E_{d_k}[L^j_k\mid\mathrm A_k\wedge\mathrm{Com}^m_k]$
+for $m\ne m_0$, and $\hat\ell_{k,i}(m_0,u)=\hat\ell_{k,i}(0)$; so a plan with the reference plan's
+communication has charge zero on those coordinates by construction (`ByCom.admissible_of_com`),
+and its protection in fact there rests on (PE) and not on (L2). Where he explores
+(`USEFULNESS.md` §3) his score estimates are two, each conditioned on the event it is tested
+on: $g^{\rm exp}_k(x)$ on $\mathrm{Expl}_k\wedge\mathrm{Prop}^x_k$ and $g^{\rm own}_k(y)$ on
+$\mathrm{Ord}_k\wedge\mathrm{Prop}^y_k$, $\mathrm{Prop}$ being the plan put forward.
 $g_k(0)$, used in $\tau_k$, is the same object at $x=0$. The charge, admissibility and $\tau_k$
 are the statement's, computed from these. His proposal $a_k$ is a slot within $\varepsilon_k$
 of the best admissible one by $g_k$, ties broken by a declared rule. He is not a trader: his
@@ -246,7 +267,9 @@ here (R§1, R§2).
   §7.4; R§7). The accuracy of such forecasts is used by none of conclusions 0 to 4 (R§4); their
   values still enter admissibility and choice, so a wrong forecast can exclude a good plan for
   ever. Conclusion 3 is competitiveness with his own estimates of admissible alternatives, not
-  with what those alternatives would have realised, and usefulness is not obtained.
+  with what those alternatives would have realised. Usefulness in fact is obtained on samples,
+  for plans he explores, by estimates conditioned on exploration (§5, U); for a plan he never
+  tries it is not (`Limit.never_tried`).
 - *Estimates trained only on explored occasions:* excluded by ruling 4 of the dispatch.
 - *A tolerance of vanishing share:* on a vanishing share of sampled A-starts the tolerance is
   raised to $W$, so a plan forecast inadmissible can be proposed there and its forecast tested.
@@ -310,7 +333,8 @@ Each as a question that a proof or a counterexample settles, with the executor's
    computable at forecast time.
 2. **Estimates for untaken multi-episode plans.** *Does any of conclusions 0 to 4 use the
    accuracy of a forecast for a stretch that is never run?* Assessment: no (R§4). Usefulness
-   does, and nothing here supplies it; items 103, 188 and 189 hold that question.
+   does: §5, U supplies it for plans he explores, with a cost that does not vanish and a test
+   that can fail at every episode; items 103, 188 and 189 hold the rest.
 3. **(C1) against questions that resolve slowly.** *Can the test trader stay solvent when a loss
    is revealed after a delay that is not uniformly bounded?* For a bounded delay, yes, by
    settlement accounts (§6, step 1). For an unbounded one the assessment is yes if the schedule
@@ -496,6 +520,34 @@ be settled in either direction.
   non-exploitation gives no early-period guarantee; what would be needed is a non-negative
   supermartingale or a comparable finite-time certificate built from the market.
 
+**U. Usefulness on samples (category I).** `USEFULNESS.md` has the statements, the proofs on
+paper and what each rests on; `VERIFICATION.md` the registers.
+
+- **U1. Zero charge by construction.** *Proved*: `ByCom.admissible_of_com` in
+  `lean/Workspace/Deference/Contrib/InductorUseful.lean`. A plan with the reference plan's
+  communication has charge zero on the coordinates read before execution, and is admissible
+  when they are all the coordinates.
+- **U2. Usefulness in fact, on samples.** *Proved* as `Explorer.useful`, with a witness
+  (`UWit`): for a plan $x$ he may try at every ordinary episode, with the test
+  $g^{\rm exp}_k(x')\le g^{\rm own}_k(a_k)+\varepsilon_k$ at ordinary episodes, balance of
+  $g^{\rm exp}(x)$ between the exploration occasions of $x$ and the ordinary episodes, and both
+  infinitely many,
+  $\limsup_n\bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\mathcal P}_n\bigr)\le\bar\varepsilon+\bar\rho\,(1+\delta+\lambda N_{\max})$,
+  $\bar\rho$ the limiting share of executed episodes that are not ordinary. Balance and the
+  divergences hold with probability one for an outside draw at constant odds, *on paper*
+  (`USEFULNESS.md`, Proposition 2). A comparison of averages over occasions that happened.
+- **U3. The natural family.** *Proved* as `Explorer.family`: window $H=0$, every judgment read
+  before execution, every plan with the reference communication; U1 and U2 for every act.
+- **U4. What cannot be had.** *Proved as an instance*: `Limit.never_tried`, a record and a
+  market meeting every hypothesis of T1 in which a plan with another communication is forecast
+  inadmissible at every episode, is never proposed, and is better in the environment's
+  response. *On paper, with exact arithmetic:* one pooled estimate does not give U2. *On
+  paper:* the test of U2 can fail at every episode on a market meeting every hypothesis, and
+  he then never proceeds on his own choice.
+- **U5.** *Target, not proved.* U2 with one estimate and no test, from calibration on the
+  occasions his own prices pick out: a called-off trader whose stake is a continuous function
+  of the day's prices (items 103, 189).
+
 **T2. The necessity example (category II).** *Target, not proved.* There are classes
 $\mathcal C_H\subsetneq\mathcal C_A$, a record with a sequence of binary questions $Z_k$ revealed
 after her reading day, a principal $\mathbb H$ that no trader of $\mathcal C_H$ exploits and that
@@ -560,5 +612,5 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 | 2 | T1 with matched events, from the lemma and the merged abstract theorem | proved: `Learner`, `Learner.toWindow` and `Learner.T1` in `CalledOffLearner.lean`, the three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
 | 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, read twice outside (reviews 62 and 63) and answering the second | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
 | 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends`, and an instance of N4, `NoCoverage.forces_reference`, in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in general and T4 open | N4 is refuted by a rule that departs under a bound holding in every causal environment, or no statement of T4 survives |
-| 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | open; first a statement | no natural family in which an admissible plan's forecast is both tested and above the reference plan's |
+| 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | proved on samples: `Explorer.useful`, `Explorer.family`, `ByCom.admissible_of_com`, with the witness `UWit` and the limit `Limit.never_tried`, in `InductorUseful.lean`; balance from the draw on paper (`USEFULNESS.md`); U5 open | U5 refuted: no test trader gives calibration on the occasions his prices pick out, and the adviser who never proceeds cannot be excluded in category I |
 | 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

@@ -1,10 +1,13 @@
-# Verification register: the lemma for a menu, T1's three inequalities, and the one-off bound
+# Verification register: the lemma for a menu, T1's three inequalities, the one-off bound, and usefulness on samples
 
-Four registered results, all `lean-proved`. Two are in
+Six registered results, all `lean-proved`. Two are in
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` (namespace
 `Workspace.Deference.Contrib.CalledOffLearner`) and answer item 187 in part; two are in
 `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (namespace
-`Workspace.Deference.Contrib.CertifiedGate`) and answer items 190 and 196 in part. The lemma in
+`Workspace.Deference.Contrib.CertifiedGate`) and answer items 190 and 196 in part; two are in
+`lean/Workspace/Deference/Contrib/InductorUseful.lean` (namespace
+`Workspace.Deference.Contrib.InductorUseful`) and answer item 189 in part, with
+`USEFULNESS.md` their statement in words. The lemma in
 its smallest form is registered separately and its register is `CURRENT.md`. Names are
 provisional.
 
@@ -14,6 +17,8 @@ provisional.
 | `design.inductor-learner-three-inequalities` | `Learner.T1` |
 | `gate.certified-potential-bound` | `cap_thr` |
 | `gate.no-coverage-forces-reference` | `NoCoverage.forces_reference` |
+| `design.inductor-usefulness-on-samples` | `Explorer.useful` |
+| `design.untried-communication-limit` | `Limit.never_tried` |
 
 ## How to rerun
 
@@ -25,7 +30,13 @@ provisional.
 - Lean: from `lean/`, `lake build Workspace.Deference.Contrib.CertifiedGate`. A `#print axioms`
   line for each of its 94 declarations; 93 report `[propext, Classical.choice, Quot.sound]` and
   one no axiom. No `sorry`, no `axiom`, no `maxHeartbeats`.
-- Exact arithmetic: `python3 run.py` in this directory (41 checks), or `python3 tests/run.py`.
+- Lean: from `lean/`, `lake build Workspace.Deference.Contrib.InductorUseful`. A `#print axioms`
+  line for each of its 97 declarations; 88 report `[propext, Classical.choice, Quot.sound]` and
+  9 no axiom. No `sorry`, no `axiom`, no `maxHeartbeats`.
+- Exact arithmetic: `python3 run.py` in this directory (56 checks), or `python3 tests/run.py`.
+  The checks named `use.*` are for the usefulness results: the share bound and the chain of
+  Theorem U on random samples, the algebra of Proposition 2, the instance N2, the witness's
+  numbers and the limit instance's charge.
   The checks named `cg.*` recompute the numbers of the witness of `CertifiedGate.lean` and
   enumerate the two bounds on small worlds. The checks named `ex.*` are for the proofs on
   paper: the two series `EXISTENCE.md` and `ONEOFF.md` use, by their partial sums, and the node
@@ -248,15 +259,107 @@ no hypothesis of T1 appears. No candidate set appears; the link to coverage is t
 reference policy reveals separates the two environments. The proof uses the bad environment's
 half of the hypothesis only. `h` is not required to consist of reference acts.
 
+## `Explorer.useful`: usefulness in fact, on samples
+
+`USEFULNESS.md` §§3 and 4 state it in words, with what each hypothesis rests on.
+
+**Objects.** `Explorer A` (plans `A`, finite, decidable equality): `lam > 1`, `δ ≥ 0`, `Nmax`;
+the record sequences `P` (the plan put forward is executed), `E` (an exploration episode), `O`
+(an ordinary episode), with `E k → P k` and `O k → P k`; `V k ∈ [−δ, 1]`, `N k ≤ Nmax`;
+`adm k x` (he may try `x` at `k`); the plan put forward `a k`; the tolerance `ε k`; a market and
+a deductive process; two families of `TBet` reading the normalised score: `bE x`, realised
+exactly where `E k` and `a k = x`, and `bO y`, realised exactly where `O k` and `a k = y`; each
+with `TBet.Hyp`, growing meshes, and no account trader exploiting the market. Defined:
+`c0 = 1 + δ + lam · Nmax`, `off = δ + lam · Nmax`, `S k = V k − lam · N k ∈ [−off, 1]`
+(`S_range`); `gE k x = c0 · (bE x).forecast − off`, `gO k y = c0 · (bO y).forecast − off`;
+`Ex x k`: `E k` and `a k = x`; `rho n = 1 − cnt O n / cnt P n`.
+
+**Statement.** For `x` with `adm k x` at every ordinary `k`: if `B2u` (for every ordinary `k` and
+every `x'` with `adm k x'`, `gE k x' ≤ gO k (a k) + ε k`), `Balance x` (the averages of
+`gE · x` over `Ex x` and over `O` differ by at most any `γ > 0` eventually), `cnt (Ex x) n` and
+`cnt O n` are eventually above every bound, `LimsupLE (savg O ε) εbar` and
+`LimsupLE rho ρbar`, then
+`LimsupLE (fun n => savg (Ex x) S n − savg P S n) (εbar + ρbar · c0)`.
+
+**How it is proved.** `on_samples`, a theorem over sequences with no market in it: the
+six-term chain of `USEFULNESS.md` §4, the last term by `share_bound`. Its two calibration
+hypotheses are `Explorer.cal` and `Explorer.own`, each `menu_unbiased` with the condition
+matched to the sample: for `cal` a one-slot menu over the sample `Ex x`; for `own` the menu of
+plans over the sample `O` with the choice `a`.
+
+**Fields and hypotheses that no proof uses.** `E_runs`: the sample `P` need not contain the
+exploration occasions for the inequality to hold. One side of `Balance`.
+
+**Beside it, kernel-checked and not registered.** `ByCom` (`q_pre`, `charge_pre`, `c_eq_post`,
+`admissible_of_com`): zero charge by construction for a plan with the reference plan's
+communication, on the coordinates where his forecast is a function of the communication. It
+has no inhabitant in the file. `Explorer.family`: both, for a menu whose plans all have the
+reference communication. `Explorer.rho_of_no_ordinary`.
+
+**The witness** (`UWit`; `run.py`, `use.witness`). Acts `Bool`. Episodes in threes: `k ≡ 0` an
+exploration of `true`, `k ≡ 1` ordinary on `true`, `k ≡ 2` an exploration of `false`. `V k` is
+`1/2` except at `k ≡ 2`, where it is `0`; `lam = 2`, `δ = 0`, `Nmax = 0`, so `c0 = 1`, `off = 0`.
+The market and process are `CalledOffLearner.Wit`'s, its atom for a sampled A-start read as "an
+exploration of `true`" and for a sampled R-start as "ordinary". `bE true` and `bO true` are
+`Wit.fam` over those atoms with the score thresholds; `bE false` is `famZ`, a family whose
+thresholds are all false (a quantity equal to `0`), conditioned on "neither"; `bO false` is
+conditioned on a falsehood.
+
+| | value |
+|---|---|
+| `gE k true`, `gO k true` at `k ≡ 0, 1`, `k ≥ 1` | `1/2` (`gE_true`, `gO_true`) |
+| `gE 0 true`, against `S 0` | `0`, against `1/2` (`early_wrong`) |
+| `gE k false` | `0` (`gE_false`) |
+| `savg (Ex true) S`, `savg P S` at `n = 3j` | `1/2`, `1/3` (`run.py`) |
+| `εbar`, `ρbar`, bound | `0`, `2/3` (`rho`), `2/3` (`useful`) |
+
+`b2u`, `balance`, `divE`, `divO`, `rho` are the hypotheses; `useful` the conclusion. The
+schedule is periodic: it inhabits the hypotheses and exhibits one wrong estimate; it is no
+evidence about a random draw.
+
+**Against the dispatch's design point 3.** The dispatch has one estimate `g(x)` calibrated on
+the exploration occasions of `x` and used by (B2) off them. Proved: with two estimates. With
+one pooled estimate the conclusion fails (`USEFULNESS.md` §6, N2; `run.py`, `use.pooled`).
+
+## `Limit.never_tried`: T1's hypotheses do not give usefulness of a communication he never tries
+
+`Limit.Slot`: `ref`, `own`, `other`; `com`: `false`, `false`, `true`; `out`, the environment's
+response (score, loss): `(1/2, 1/2)`, `(1/2, 1/2)`, `(1, 0)`; `run k`: `own` where his proposal
+is executed, `ref` elsewhere. `Limit.learner : Learner Slot Unit 0` over `Wit.market` and
+`Wit.process`, his proposal `own` at every episode, `V k` and `L () k` the components of
+`out (run k)`. The loss bets of `other` (`bOther`) are conditioned on `swap k`, the R-atom of
+episode `3 ⌊k/3⌋`: false in every world consistent with the record two days on (`swap_false`),
+priced `1/2` every day (`market_swap`); every threshold is `⊤`. So his forecast of her loss
+under `other` is `1` (`bOther_forecast`), no test trader of the family gains
+(`bOther_not_exploits`: the condition is never realised and the realised unit gain is zero),
+and his reference forecast is at most `1/2` (`fhat_ref_le`).
+
+**Statement.** `com other ≠ com ref`, `com own = com ref`; for every `k`, `other` is not
+`Admissible` at `k` and `learner.a k ≠ other`; `learner.V k` and `learner.L () k` are the
+components of `out (run k)`, and `run k ≠ other`; for every `x ≠ other`,
+`(out x).1 < (out other).1` and `(out other).2 < (out x).2`. **Beside it:** `Limit.t1`, T1's
+three inequalities on `Limit.learner` at tolerances `0`, from `Limit.b1`, `b2`, `balance` and
+`Wit.divP`, `divA`, `divR`. The statement has no hypotheses.
+
+**How to read it.** `out` is a function in the instance; no run in which `other` executes is
+constructed and nothing is said about one. One periodic record and one market.
+
 ## What this does not establish
 
+- For the usefulness results: that the share of ordinary episodes is positive, or `ρbar`
+  small (`USEFULNESS.md` §6, N3); balance from a draw, the divergences and anything with
+  probability, which are on paper (`USEFULNESS.md`, Proposition 2); a vanishing exploration
+  share; that a reading before execution does not depend on the act; anything about a
+  communication other than the reference plan's; that the fields of `Explorer` are the objects
+  of the coupled run; a comparison with a world in which a plan always ran; optimality; that
+  her outcomes improve.
 - That any account trader is efficiently computable in the library's sense; hence nothing yet
   about a logical inductor in the library's sense. `EXISTENCE.md` §5 proves on paper that each
   account trader is the realised trader of one clocked record-reading machine, under conditions
   on the family's meshes, sentences and literals, in that document's strategy encoding.
 - Existence, in Lean, of a market meeting the hypotheses for any record but the witness's,
   which is periodic and deterministic. `EXISTENCE.md` proves E1′ on paper; no machine has
-  checked it, and nobody outside has read its present text (`REVIEWS.md`, review 62).
+  checked it, and nobody outside has read its present text (`REVIEWS.md`, reviews 62 and 63).
 - (B4), in Lean. `Balance` is a hypothesis; no coin and no probability is in
   `CalledOffLearner.lean`. `BALANCE.md` proves it on paper, for a coin assumed fair, with
   probability one where infinitely many episodes are selected, together with `hA`, `hR` and,
@@ -271,8 +374,9 @@ half of the hypothesis only. `h` is not required to consist of reference acts.
 - Learning beyond one wrong forecast. The witness's market is right from episode `1`.
 - That the families' conditions are the intended sentences: a family is asked only that its
   condition is settled as realised exactly on its sample.
-- A rate; a delay that is not uniformly bounded; usefulness; anything about a principal who is
-  an inductor.
+- A rate; a delay that is not uniformly bounded; anything about a principal who is an
+  inductor.
 - The bridges are the executor's reading, estimated in the map at `[0.7, 0.92]` for the lemma,
-  `[0.55, 0.85]` for T1, `[0.65, 0.9]` for the one-off bound and `[0.85, 0.97]` for the
-  instance without coverage, with reasons.
+  `[0.55, 0.85]` for T1, `[0.65, 0.9]` for the one-off bound, `[0.85, 0.97]` for the instance
+  without coverage, `[0.6, 0.88]` for usefulness on samples and `[0.8, 0.95]` for the limit
+  instance, with reasons.

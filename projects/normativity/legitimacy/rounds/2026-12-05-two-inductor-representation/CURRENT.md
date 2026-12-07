@@ -1,41 +1,45 @@
-# The design theorem for logical inductors: where it stands (2026-12-06)
+# The design theorem for logical inductors: where it stands (2026-12-07)
 
 **Verdict of the round.**
-T1-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-THE-ONE-OFF-BOUND-IN-FINITE-FORM —
-the three inequalities of the design theorem for one inductor are kernel-checked for a market that
-the test traders do not exploit; that such a market exists for a causally generated record, that the
-test traders are in the class it is built against, and that the coin gives balance, are proved on
-paper, checked by no machine, and repaired after one outside mathematical review whose answer nobody
-outside has read; the one-off theorem with certified potentials is kernel-checked in a finite form.
-Closed, each as a declaration registered lean-proved, reopening if the lean job fails on it after a
-change of the pin in lean/lakefile.toml: in lean/Workspace/Deference/Contrib/CertifiedGate.lean,
-cap_thr (gate.certified-potential-bound): with a certified potential of each model, a certified
-charge over the models whose posterior weight is at least a fraction delta of their prior weight,
-and a lifetime budget kept at every record, the probability of the listed event under any model is
-at most its potential at the start plus the budget plus delta, at every number of decisions, proved
-by stopping at the first exclusion, with a two-model witness in which the gate blocks an act and
-permits it after an observation that removes the pessimistic candidate; and
-NoCoverage.forces_reference (gate.no-coverage-forces-reference), an instance-level form of the
-necessity of coverage on one explicit pair of environments. Closed earlier and unchanged:
-menu_unbiased and Learner.T1 of CalledOffLearner.lean
+T1-AND-USEFULNESS-ON-SAMPLES-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER — the three
+inequalities of the design theorem for one inductor, and a usefulness comparison on samples for an
+adviser who explores his own admissible plans, are kernel-checked for a market that the test traders
+do not exploit; that such a market exists for a causally generated record, that the test traders are
+in the class it is built against, and that the coin gives balance, are proved on paper, checked by
+no machine, and repaired after two outside mathematical readings, the second of which found the
+existence proof convincing and whose answer nobody outside has read; the one-off theorem with
+certified potentials is kernel-checked in a finite form. Closed, each as a declaration registered
+lean-proved, reopening if the lean job fails on it after a change of the pin in lean/lakefile.toml:
+in lean/Workspace/Deference/Contrib/InductorUseful.lean, Explorer.useful
+(design.inductor-usefulness-on-samples): with two score estimates, one conditioned on an exploration
+episode and one on his own choice, a choice test at ordinary episodes, balance of the exploration
+estimate between a plan's exploration occasions and the ordinary episodes, and both infinitely many,
+the average score over the plan's exploration occasions exceeds the average over the episodes in
+which the plan put forward ran by at most the tolerance plus the share of executed episodes that are
+not ordinary times the width of the score's range, with a witness whose first estimate is wrong; and
+Limit.never_tried (design.untried-communication-limit), an instance meeting every hypothesis of T1
+in which a plan with another communication is forecast inadmissible at every episode, never
+proposed, and better in the environment's response. Closed earlier and unchanged: cap_thr and
+NoCoverage.forces_reference of CertifiedGate.lean (gate.certified-potential-bound,
+gate.no-coverage-forces-reference), menu_unbiased and Learner.T1 of CalledOffLearner.lean
 (called-off-bet.menu-unbiased-in-unit-interval, design.inductor-learner-three-inequalities) and
-Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living notes,
-proofs on paper: EXISTENCE.md (one computable function of the revealed stages that no clocked
-record-reading trader of a fixed enumeration exploits along any stage sequence, each step proved
-there directly; each test trader is the realised trader of one machine of the enumeration on every
-record with stable literals revealed by the settlement deadline, when forecast days, meshes and
-sentences are computable in time polynomial in the day of use and every mesh used on a day is
-polynomially bounded in that day, in the document's own strategy encoding), BALANCE.md (balance and
-the divergence of the three counts with probability one where infinitely many episodes are selected,
-for a coin assumed fair given everything generated before it) and ONEOFF.md (the bound for the event
-ever occurring; what an executable gate needs). Open: an outside reading of the repaired paper
-proofs, and the correspondence of the Lean learner's fields with the coupled run, which is a reading
-(item 91, item 187); the one-off bound on infinite records and for a countable class in Lean, and a
-computable certificate (item 190); N4 in general and T4 (item 196); an inductor usefulness result
-(item 189); and everything about a principal who is herself an inductor.
+Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living notes, on
+paper: EXISTENCE.md, BALANCE.md and ONEOFF.md as before, with the execution laws and the record
+event that the second reading asked for; USEFULNESS.md (plans as a communication and an act with
+zero charge by construction on judgments read before execution; balance from an outside draw at
+constant odds; the family with the reference communication; that one pooled estimate is not enough;
+and that the design does not exclude an adviser who never proceeds on his own choice). Open: whether
+calibration on the occasions his own prices pick out can be had, which would remove the choice test
+(item 103, item 189); usefulness of a communication other than the reference plan's, which needs
+assumptions about her (item 189); an outside reading of the paper proofs as repaired and of
+USEFULNESS.md, and the correspondence of the Lean structures' fields with the coupled run (item 91,
+item 187); the one-off bound on infinite records and for a countable class in Lean, and a computable
+certificate (item 190); N4 in general and T4 (item 196); and everything about a principal who is
+herself an inductor.
 
-`VERIFICATION.md` is the register of the four results of `CalledOffLearner.lean` and
-`CertifiedGate.lean`; `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are the proofs on paper; the
+`VERIFICATION.md` is the register of the six results of `CalledOffLearner.lean`,
+`CertifiedGate.lean` and `InductorUseful.lean`; `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are
+the proofs on paper; `USEFULNESS.md` is the usefulness result in words, with its limits; the
 section below is the register of the lemma in its smallest form.
 
 ## The lemma: verification register
@@ -146,12 +150,14 @@ marks each target as not proved or names what stands for it; the statements of E
 and T4 follow `intake/REPRESENTATION-amendments-2.md` and design review 61 (`REVIEWS.md`), and
 the repairs marked *proposed* there have been read by no reviewer. `EXISTENCE.md` §9 lists what
 of the paper and the library was read for the existence proof and what was not. Mathematical
-review 62 read the three proofs on paper without the paper's wording or the library's
-declarations; `REVIEWS.md` maps each of its findings to the section that answers it.
+reviews 62 and 63 read the three proofs on paper without the paper's wording or the library's
+declarations; `REVIEWS.md` maps each of their findings to the section that answers it.
+`USEFULNESS.md` marks each statement as Lean or paper; its Proposition 2 and its hypothesis
+(PE) are on paper and unread outside.
 
 ## What is open
 
-1. An outside reading of `EXISTENCE.md` as repaired after review 62 (`REVIEWS.md`). What it
+1. An outside reading of `EXISTENCE.md` as repaired after review 63 (`REVIEWS.md`). What it
    leaves: the correspondence of `Learner`'s fields with the coupled run is a reading of the
    Lean definitions; the test traders' membership is in the document's strategy encoding and
    not the library's; computability of the market is an explicit terminating procedure and is
@@ -164,8 +170,11 @@ declarations; `REVIEWS.md` maps each of its findings to the section that answers
    (item 190).
 4. N4 as stated, over a declared class of causal environments and for a rule that reads his
    market; T4 (item 196).
-5. An inductor usefulness result in one natural family (item 189). Forecasts for plans he does
-   not propose are held to nothing and still enter his choice (items 103, 188).
+5. Usefulness beyond `USEFULNESS.md`: its design does not exclude an adviser who never
+   proceeds on his own choice (N3), and what would is calibration on the occasions his own
+   prices pick out, a called-off trader whose stake is a function of the day's prices
+   (items 103, 189); the cost of exploration does not vanish; balance from the draw is on
+   paper. Forecasts for a communication he never tries are held to nothing (N1; item 188).
 6. Category II: P1, T2, P4; and P3, disclosure against silence (items 188 and 189).
 7. A delay that is not uniformly bounded; a rate.
 

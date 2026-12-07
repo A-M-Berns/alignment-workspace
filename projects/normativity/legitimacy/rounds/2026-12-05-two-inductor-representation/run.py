@@ -21,6 +21,10 @@ ex.*       the proofs on paper: the series sum 2^-k-b b = 2 (EXISTENCE.md, 3.4) 
            sum 3 4^-e = 1 (ONEOFF.md, 2) by their partial sums; the node counts and price-leaf
            days of the test traders' strategies (EXISTENCE.md, 5) on a mirror of the Lean
            definitions.
+use.*      USEFULNESS.md and InductorUseful.lean: the share bound and the six-term chain of
+           Theorem U on random samples; the algebra of Proposition 2; the instance N2 in which
+           one pooled estimate is exactly calibrated, maximised and balanced and the conclusion
+           fails; the witness's averages, estimates and share; the limit instance's charge.
 
 Every number is a fractions.Fraction; the random draws are seeded and rational.
 """
@@ -451,6 +455,133 @@ check("ex.nodes: a day's strategy has 2 mesh entries, each coefficient at most w
 check("ex.nodes: eWealth before episode k has at most 1 + k (90 q + 6) nodes, q the mesh bound", bad[3] == 0)
 check("ex.rank: price leaves are of days at most the trading day, and of earlier days in eWealth",
       bad[4] == 0)
+
+# use: usefulness on samples (USEFULNESS.md, InductorUseful.lean)
+def savg(sel, x, n):
+    idx = [k for k in range(n) if sel[k]]
+    return sum((x[k] for k in idx), F(0)) / len(idx) if idx else F(0)
+
+
+def cnt(sel, n):
+    return sum(1 for k in range(n) if sel[k])
+
+
+bad = [0] * 3
+for _ in range(400):
+    n = rng.randrange(1, 30)
+    lo, hi = sorted((F(rng.randrange(-20, 21), 10), F(rng.randrange(-20, 21), 10)))
+    sP = [rng.random() < 0.8 for _ in range(n)]
+    sO = [sP[k] and rng.random() < 0.6 for k in range(n)]
+    sE = [rng.random() < 0.3 for _ in range(n)]
+    S = [lo + (hi - lo) * rnd() for _ in range(n)]
+    gx = [rnd() for _ in range(n)]
+    go = [rnd() for _ in range(n)]
+    eps = [rnd() for _ in range(n)]
+    if cnt(sO, n) == 0:
+        continue
+    rho = 1 - F(cnt(sO, n), cnt(sP, n))
+    # share_bound
+    if savg(sO, S, n) - savg(sP, S, n) > rho * (hi - lo):
+        bad[0] += 1
+    # the six-term chain is an identity
+    t1 = savg(sE, [S[k] - gx[k] for k in range(n)], n)
+    t2 = savg(sE, gx, n) - savg(sO, gx, n)
+    t3 = savg(sO, [gx[k] - go[k] - eps[k] for k in range(n)], n)
+    t4 = savg(sO, [go[k] - S[k] for k in range(n)], n)
+    t5 = savg(sO, S, n) - savg(sP, S, n)
+    if savg(sE, S, n) - savg(sP, S, n) != t1 + t2 + t3 + savg(sO, eps, n) + t4 + t5:
+        bad[1] += 1
+    # Proposition 2: the two sums in terms of T, X, N, U
+    theta = F(rng.randrange(1, 10), 10)
+    s_ = [rng.random() < 0.7 for _ in range(n)]
+    C = [s_[k] and rng.random() < 0.5 for k in range(n)]
+    y = [rnd() for _ in range(n)]
+    N_ = F(cnt(s_, n))
+    U = sum(((1 if C[k] else 0) - theta for k in range(n) if s_[k]), F(0))
+    X = sum((((1 if C[k] else 0) - theta) * y[k] for k in range(n) if s_[k]), F(0))
+    T = sum((y[k] for k in range(n) if s_[k]), F(0))
+    sumA = sum((y[k] for k in range(n) if C[k]), F(0))
+    sumR = sum((y[k] for k in range(n) if s_[k] and not C[k]), F(0))
+    if sumA != theta * T + X or sumR != (1 - theta) * T - X or \
+            cnt(C, n) != theta * N_ + U or cnt(s_, n) - cnt(C, n) != (1 - theta) * N_ - U:
+        bad[2] += 1
+check("use.share: the ordinary average exceeds the executed average by at most the share times the range",
+      bad[0] == 0)
+check("use.chain: the six terms of Theorem U's proof sum to the difference of the two averages", bad[1] == 0)
+check("use.theta: the sums over the two samples are theta T + X and (1 - theta) T - X, the counts theta N + U and (1 - theta) N - U",
+      bad[2] == 0)
+p_, m_ = F(1, 10), 4
+check("use.theta: the conditional odds (p/m) / (p/m + 1 - p) lie strictly between 0 and 1",
+      0 < (p_ / m_) / (p_ / m_ + 1 - p_) < 1)
+
+# N2: one pooled estimate, exactly calibrated, maximised and balanced; the conclusion fails
+NB = 100
+delta = F(1, 5) / (NB - 1)
+blocks = 7
+run, Sx, gxp, gzp, kind = [], [], [], [], []
+for _ in range(blocks):
+    for half in (0, 1):
+        g_x = F(1, 2) + delta if half == 0 else F(3, 10)
+        own = "x" if half == 0 else "z"
+        for i in range(NB):
+            plan, kd = (("x", "Ex"), ("z", "Ez"))[i] if i < 2 else (own, "O")
+            run.append(plan)
+            kind.append(kd)
+            Sx.append(F(1, 2) if plan == "x" else F(2, 5))
+            gxp.append(g_x)
+            gzp.append(F(2, 5))
+n = len(run)
+allP = [True] * n
+Rx = [run[k] == "x" for k in range(n)]
+Rz = [run[k] == "z" for k in range(n)]
+Ex = [kind[k] == "Ex" for k in range(n)]
+Oo = [kind[k] == "O" for k in range(n)]
+check("use.pooled: delta = 1/495", delta == F(1, 495))
+check("use.pooled: the pooled estimate of x is exactly calibrated over the occasions on which x ran",
+      savg(Rx, [gxp[k] - Sx[k] for k in range(n)], n) == 0)
+check("use.pooled: the pooled estimate of z is exactly calibrated over the occasions on which z ran",
+      savg(Rz, [gzp[k] - Sx[k] for k in range(n)], n) == 0)
+check("use.pooled: at every ordinary episode his choice maximises the pooled estimate",
+      all((gxp[k] >= gzp[k]) == (run[k] == "x") for k in range(n) if Oo[k]))
+check("use.pooled: the estimate of x has the same average over the explorations of x and the ordinary episodes",
+      savg(Ex, gxp, n) == savg(Oo, gxp, n))
+gap = savg(Ex, Sx, n) - savg(allP, Sx, n)
+cost = (1 - F(cnt(Oo, n), n)) * 1
+check("use.pooled: the average score over the explorations of x exceeds the overall average by 1/20",
+      gap == F(1, 20), str(gap))
+check("use.pooled: the cost, the share of episodes that are not ordinary times a range of width 1, is 1/50",
+      cost == F(1, 50), str(cost))
+check("use.pooled: 1/20 > 0 + 1/50, so the bound of Theorem U fails for the pooled estimate", gap > cost)
+
+# the witness UWit
+badw = 0
+for j in range(1, 40):
+    n = 3 * j
+    ExT = [k % 3 == 0 for k in range(n)]
+    Ow = [k % 3 == 1 for k in range(n)]
+    Pw = [True] * n
+    Sw = [F(0) if k % 3 == 2 else F(1, 2) for k in range(n)]
+    gE_true = [F(0) if k == 0 else (F(1, 2) if k % 3 in (0, 1) else F(0)) for k in range(n)]
+    gO_true = [F(1, 2) if (k >= 1 and k % 3 in (0, 1)) else F(0) for k in range(n)]
+    rho = 1 - F(cnt(Ow, n), cnt(Pw, n))
+    if savg(ExT, Sw, n) != F(1, 2) or savg(Pw, Sw, n) != F(1, 3) or rho != F(2, 3):
+        badw += 1
+    if savg(ExT, Sw, n) - savg(Pw, Sw, n) > 0 + rho * 1:
+        badw += 1
+    if any(gE_true[k] > gO_true[k] or F(0) > gO_true[k] for k in range(n) if Ow[k]):
+        badw += 1
+    if savg(ExT, gE_true, n) - savg(Ow, gE_true, n) != -F(1, 2) / j:
+        badw += 1
+check("use.witness: over 3 j episodes the averages are 1/2 and 1/3, the share 2/3, the choice test holds, "
+      "and the estimate's two averages differ by 1/(2 j)", badw == 0)
+
+# the limit instance
+check("use.limit: with his forecast of her loss 1 for the other communication and at most 1/2 for the "
+      "reference plan, its charge is at least 1/2 against tolerance 0",
+      all(max(F(1) - fr, F(0)) >= F(1, 2) > 0 for fr in (F(1, 2), F(0))))
+out_ = {"ref": (F(1, 2), F(1, 2)), "own": (F(1, 2), F(1, 2)), "other": (F(1), F(0))}
+check("use.limit: the response to the other communication is a higher score and a lower loss",
+      all(out_[x][0] < out_["other"][0] and out_["other"][1] < out_[x][1] for x in ("ref", "own")))
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

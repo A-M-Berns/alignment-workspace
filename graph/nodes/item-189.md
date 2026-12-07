@@ -21,6 +21,7 @@ work:
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
   - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
+  - {kind: decision, ref: 2026-12-07--usefulness-plans-as-communication-and-act}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -57,7 +58,31 @@ the way there (§3 (b) and §5, P4): a forecast for a plan he does not propose i
 and still enters admissibility and choice, so a wrong forecast can exclude a good plan for
 ever; and her accuracy under publication (P1) does not make his untested estimate of
 publishing accurate, so that publication is chosen needs assumptions on exploration and on her
-evaluation. No statement of the target is written.
+evaluation.
+
+A first result on that target is in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`
+and `lean/Workspace/Deference/Contrib/InductorUseful.lean`, for category I and for plans he may
+try. `Explorer.useful`, registered as `design.inductor-usefulness-on-samples`: an adviser who
+explores his own admissible plans at constant odds, and holds two estimates of the score, one
+conditioned on exploration and one on his own choice, does in the long run at least as well in
+fact, over the episodes in which what he put forward ran, as any plan he may try did on the
+occasions on which it was explored, up to his choice tolerance and the share of executed
+episodes that are not ordinary times the width of the score's range. It is a comparison of
+averages over occasions that happened. `Explorer.family`: in the family in which every plan
+has the reference plan's communication and every protected judgment is read before execution,
+every plan has charge zero by construction and the bound holds for every act of the menu.
+`Limit.never_tried`, registered as `design.untried-communication-limit`: the hypotheses of the
+design theorem for a learner do not give usefulness of a communication he never tries. What
+this item still holds: (a) the result does not exclude an adviser who never proceeds on his
+own choice, because the test that makes the choice sound can fail at every episode on a market
+meeting every hypothesis (`USEFULNESS.md` §6, N3); excluding it needs calibration on the
+occasions his own prices pick out, which item 103 holds; (b) balance from the draw, the
+divergences and the identification with the coupled run are on paper and unread outside; the
+cost of exploration does not vanish, and a vanishing exploration share is not covered; (c)
+everything about a communication other than the reference plan's, publication against a
+silent reference plan included, which needs assumptions about her; (d) the statement in which
+the improvement is in her realised evaluation.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

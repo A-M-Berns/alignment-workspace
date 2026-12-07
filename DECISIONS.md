@@ -9833,3 +9833,44 @@ check), T3′ (the one-off theorem with coverage and certified potentials, its c
 and T4 (the targets on the version without coverage), and step 5 of its order of proof
 (usefulness). Names, provisional: E1′, T3′, N4, T4; the anchor
 `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+### 2026-12-07 — on legitimacy: for usefulness of an inductor adviser, a plan is a communication and an act, forecasts of judgments read before execution are by communication, he explores his own admissible plans at constant odds, and his score estimates are two, one conditioned on exploration and one on his own choice
+<!-- decision: 2026-12-07--usefulness-plans-as-communication-and-act; touches: item:103, item:189 -->
+
+**agent-decided, reversible.** The fifth follow-up of the round
+`2026-12-05-two-inductor-representation` (`prompts/2026-12-05-two-inductor-representation/PROMPT-followup-5.md`
+§1, the dispatching session's proposal, worked out and tested in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`).
+It serves ruling 4 of `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+1. **A plan is a communication and an act.** On a coordinate read before execution his
+   forecast is a function of the communication, and for the reference plan's communication it
+   is the reference forecast; so a plan with that communication has charge zero on those
+   coordinates by construction. Protection in fact for such a plan rests on a hypothesis on the
+   record, that a reading before execution does not depend on the act, and not on calibration.
+2. **Exploration over his own admissible plans**, at a constant probability, by an outside
+   draw, at the episodes where his rule proceeds at all. *Changed from the proposal:* the
+   probability is constant, because the balance of an estimate between the explored occasions
+   and the ordinary ones is given by the draw only at constant odds.
+3. **Two estimates of the score**, each conditioned on the event it is tested on: one on "an
+   exploration episode, and the plan put forward is `x`", one on "ordinary, and his own choice
+   is `y`"; he proceeds on his own choice only where its own-choice estimate is within the
+   tolerance of his exploration estimate of every plan he may try. *Changed from the proposal*,
+   which had one estimate serve both the calibration on the explored occasions and the choice
+   off them: with one pooled estimate the usefulness conclusion is false on an explicit
+   instance (`USEFULNESS.md` §6, N2).
+4. The usefulness statement is a comparison of averages over occasions that happened, with a
+   cost equal to the share of executed episodes that are not ordinary times the width of the
+   score's range (`Explorer.useful`, registered as `design.inductor-usefulness-on-samples`).
+
+*Rejected:* charging every coordinate per plan (a plan that differs from the reference plan
+only in its act would then be excluded by a wrong forecast of a judgment its act cannot reach);
+exploring plans forecast inadmissible under a tolerance (not adopted by
+`2026-12-06--two-inductor-representation-signed-off`, choice (b): her protected judgments would
+be put at risk on purpose); one pooled estimate (point 3).
+
+*Not settled by this entry:* the design does not exclude an adviser who never proceeds on his
+own choice (`USEFULNESS.md` §6, N3); what would is calibration on the occasions his own prices
+pick out, which items 103 and 189 hold. Names, provisional: `ByCom`, `Explorer`, `gE`, `gO`,
+`B2u`, (PE), "open episode", "exploration occasion", N1 to N3, Theorem U, Corollary F; the
+anchor `2026-12-07--usefulness-plans-as-communication-and-act`.

@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "1aa188b10fb16289186d9ec2",
-  "index.json": "717e4f742d7c0ae5235b6f49"
+  "derived.json": "b24e1118be810014c110f409",
+  "index.json": "fdff72980e10f630f96b37ca"
  },
- "generated_hash": "673b4cb691009497a4c1abbd",
+ "generated_hash": "9e5beaa72cf270cfe88074d1",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6406,6 +6406,62 @@
     "version": 1
    }
   ],
+  "design.inductor-usefulness-on-samples": [
+   {
+    "date": "2026-12-07",
+    "normalized": "usefulness in fact on samples for an adviser who explores his own plans he holds two estimates of the score of a plan both conditional prices of his market one conditioned on an exploration episode in which the plan is put forward one conditioned on an ordinary episode in which the plan is his own choice suppose no test trader of either family of called off bets exploits his market at every ordinary episode his own choice estimate of his choice is within the choice tolerance of his exploration estimate of every plan he may try for a given plan he may try at every ordinary episode his exploration estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and both kinds of occasion are infinitely many then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes in which the plan put forward ran by at most the average tolerance plus the share of executed episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.balance-from-draw": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the exploration draw of the usefulness document with probability one on the event that the episodes at which a plan may be explored are infinitely many his exploration estimate of the plan has the same long run average over its exploration occasions as over the ordinary episodes and both kinds of occasion are infinitely many",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful explorer useful formalizes the claim as the rounds usefulness document reads it usefulness in fact on samples for an adviser who explores his own plans he holds two estimates of the score of a plan both conditional prices of his market one conditioned on an exploration episode in which the plan is put forward one conditioned on an ordinary episode in which the plan is his own choice suppose no test trader of either family of called off bets exploits his market at every ordinary episode his own choice estimate of his choice is within the choice tolerance of his exploration estimate of every plan he may try for a given plan he may try at every ordinary episode his exploration estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and both kinds of occasion are infinitely many then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes in which the plan put forward ran by at most the average tolerance plus the share of executed episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the usefulness theorem on samples for an adviser who explores his own plans as explorer useful states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.price-selected-calibration": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a market that no called off trader with a stake that is a continuous function of the days prices exploits a conditional forecast is right on average over the realised occasions weighted by that function and an adviser who chooses by one such estimate of each plan and explores at constant odds does in the long run at least as well in fact as any plan he may explore at a positive share of ordinary episodes",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful explorer useful is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of explorer useful that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "design.protected-judgments-in-fact": [
    {
     "date": "2026-12-05",
@@ -6497,6 +6553,55 @@
    {
     "date": "2026-12-05",
     "normalized": "a refinement of explore conclusion4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a limit on what the hypotheses of the design theorem for a learner give as one instance there are a record and a market that meet every hypothesis of the three inequalities for a learner over a record and on which the three inequalities hold with three plans the reference plan his own plan with the reference plans communication and a third plan with another communication his forecast of her loss under the third plan is the largest possible at every episode so the third plan is admissible at no episode and he never proposes it and the environments response to the third plan the score and her loss when it runs is a strictly higher score and a strictly lower loss than its response to either plan that runs",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful limit never_tried formalizes the claim as the rounds usefulness document reads it a limit on what the hypotheses of the design theorem for a learner give as one instance there are a record and a market that meet every hypothesis of the three inequalities for a learner over a record and on which the three inequalities hold with three plans the reference plan his own plan with the reference plans communication and a third plan with another communication his forecast of her loss under the third plan is the largest possible at every episode so the third plan is admissible at no episode and he never proposes it and the environments response to the third plan the score and her loss when it runs is a strictly higher score and a strictly lower loss than its response to either plan that runs",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the limit on usefulness of a communication he never tries as limit never_tried states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful limit never_tried is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of limit never_tried that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.usefulness-of-another-communication": [
+   {
+    "date": "2026-12-07",
+    "normalized": "under stated assumptions about how the principal responds to what she is told an adviser meeting the design theorems hypotheses comes to use a communication other than the reference plans on the occasions where it is better for her and for the score",
     "version": 1
    }
   ],

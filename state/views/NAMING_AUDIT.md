@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1926 names, 952 of them Lean only
+## deference — 1958 names, 969 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@ change, and the count of those is the size of the free choice remaining.
 | `misuse_le` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.misuse_le` |
 | `mse_split` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.mse_split` |
 | `netWorth_eq_zero` | theorem | 2026-08-11-phase-ii-prediction | registry | `Workspace.Deference.Contrib.MagnitudePrediction.CoherentMixture.netWorth_eq_zero` |
+| `never_tried` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.InductorUseful.Limit.never_tried` |
 | `no_credit` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.ScoringTheorem.Audit.no_credit` |
 | `offProtocol_deviation_finite` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.AskList.offProtocol_deviation_finite` |
 | `options_of_hull` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.options_of_hull` |
@@ -144,6 +145,7 @@ change, and the count of those is the size of the free choice remaining.
 | `unbiased_of_feedback` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.AccountJoin.unbiased_of_feedback` |
 | `unitTrader_netWorth_eq` | theorem | 2026-08-11-phase-ii-prediction | registry, note | `Workspace.Deference.Contrib.MagnitudePrediction.unitTrader_netWorth_eq` |
 | `unpredictability_separates` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.SubstitutionSeparation.unpredictability_separates` |
+| `useful` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.useful` |
 | `value_eq_of_price_realization_eq` | theorem | 2026-08-11-stage-v-li-native | registry, note, prose | `Workspace.Deference.Contrib.StaticViewFactorization.value_eq_of_price_realization_eq` |
 | `value_loss_le_defects` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.ThinLegitimacy.value_loss_le_defects` |
 | `value_not_correct` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.Witness.value_not_correct` |
@@ -1181,6 +1183,36 @@ change, and the count of those is the size of the free choice remaining.
 | `trusted` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.trusted` |
 | `vAt` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.vAt` |
 | `verdictAt` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.verdictAt` |
+| `B2u` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.B2u` |
+| `Balance` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.Balance` |
+| `ByCom` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.ByCom` |
+| `Ex` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Explorer.Ex` |
+| `Explorer` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer` |
+| `S` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.S` |
+| `Slot` | inductive | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.Slot` |
+| `Stilde` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Explorer.Stilde` |
+| `V` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.InductorUseful.UWit.V` |
+| `act` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.InductorUseful.UWit.act` |
+| `bA` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.bA` |
+| `bE` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.UWit.bE` |
+| `bO` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.UWit.bO` |
+| `bOther` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.bOther` |
+| `bS` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.bS` |
+| `c0` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Explorer.c0` |
+| `com` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.InductorUseful.Limit.com` |
+| `explorer` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.UWit.explorer` |
+| `famZ` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.UWit.famZ` |
+| `gE` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.gE` |
+| `gO` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.gO` |
+| `learner` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.InductorUseful.Limit.learner` |
+| `off` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.off` |
+| `out` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.out` |
+| `rho` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Explorer.rho` |
+| `run` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.InductorUseful.Limit.run` |
+| `sE` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.UWit.sE` |
+| `sF` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.UWit.sF` |
+| `swap` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.swap` |
+| `thrTop` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.InductorUseful.Limit.thrTop` |
 | `Pr` | def | 2026-08-11-faithful-acceleration | wiki, prose | `Workspace.Deference.Contrib.InheritedAlgebra.AntiExpert.Pr` |
 | `X` | def | 2026-08-11-faithful-acceleration | wiki, note, prose | `Workspace.Deference.Contrib.InheritedAlgebra.AntiExpert.X` |
 | `AboveAsking` | def | 2026-09-27-corrigibility-kernel-phase2 | wiki, prose | `Workspace.Deference.Contrib.KernelExtension.DecisionInterface.AboveAsking` |

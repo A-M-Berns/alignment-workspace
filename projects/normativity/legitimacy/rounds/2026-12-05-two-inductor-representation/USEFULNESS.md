@@ -241,7 +241,7 @@ calibration on the occasions where a recorded *condition* is realised; a sub-sam
 the day's prices is a weighting by a function of prices, the analogue of the paper's
 price-dependent weightings, and needs a test trader whose stake is such a function. With it,
 one estimate could serve both sides and the test (B2u) would not be needed. Not attempted here;
-filed as an attention item.
+items 103 and 189 of `ATTENTION.md` hold it.
 
 ## 7. Which design points held
 
