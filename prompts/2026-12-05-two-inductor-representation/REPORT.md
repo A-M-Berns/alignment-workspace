@@ -570,3 +570,231 @@ follow-up's final message.
 1. **Merge pull request #156,** or say what blocks it: `gh pr merge 156 --squash`, carrying the
    Model attribution section into the squashed message. If another open pull request also
    files an item numbered 196, renumber one of them before merging the second.
+
+---
+
+# Third follow-up of 2026-12-06: existence and balance on paper, and the one-off theorem in Lean
+
+Dispatch: `PROMPT-followup-3.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-3.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); `EXISTENCE.md`, `BALANCE.md` and the first form of `CertifiedGate.lean` by two subagents of the executor, the same model |
+| date | 2026-12-06 |
+
+**Verdict: T1-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-THE-ONE-OFF-BOUND-IN-FINITE-FORM.**
+Closed, each a declaration of `lean/Workspace/Deference/Contrib/CertifiedGate.lean` registered
+`lean-proved`, each reopening if the `lean` job fails on it after a change of the pin in
+`lean/lakefile.toml`: `cap_thr` (`gate.certified-potential-bound`) and
+`NoCoverage.forces_reference` (`gate.no-coverage-forces-reference`). Living notes: the proofs
+on paper `EXISTENCE.md`, `BALANCE.md`, `ONEOFF.md` in the round directory, read by no outside
+reader. Open: the named gaps of those proofs; the one-off bound on infinite records in Lean;
+N4 in general and T4; usefulness; category II.
+
+## H1. What was delivered
+
+The two streams ran concurrently, each by one subagent told its files; the executor read both
+results, checked them as H2 and H3 say, committed each, and did C and D.
+
+**Stream 1.** `EXISTENCE.md` (526 lines) and `BALANCE.md` (204 lines) in the round directory.
+
+**Stream 2.** `lean/Workspace/Deference/Contrib/CertifiedGate.lean`: 94 declarations, each
+with a `#print axioms` line; 93 report `[propext, Classical.choice, Quot.sound]`, one no axiom.
+No `sorry`, `axiom` or `maxHeartbeats`. `ONEOFF.md` in the round directory. No other Lean file
+is changed.
+
+**C.** Two registry entries. `REPRESENTATION.md` (542 lines), `VERIFICATION.md`, `README.md`,
+`CURRENT.md`, `PROVENANCE.md` and `run.py` (34 checks) in the round directory; the round's
+record in `state/rounds.json`; provenance rows; item nodes 91, 187, 190, 196; map nodes for the
+two results, each with an improvement claim, routes and a residual, two bridge estimates, and
+the improvement claim for `called-off-bet.unbiased-on-realised-occasions`; `ATTENTION.md`, the
+map's three generated files and the state views as regenerated.
+
+## H2. Stream 1: what the paper proofs state, and how far they were checked
+
+**E1′ as stated** (`EXISTENCE.md` §2). A stage sequence is a nested sequence of finite sets of
+sentences, the `n`-th being what is revealed before the prices of day `n`. A causal
+record-aware trader is a clocked oracle machine that on day `n` may query membership in the
+stages up to `n` and the prices of earlier days, and whose output is decoded to an
+`n`-strategy or to the empty one. For a computable enumeration of them: there is a total
+computable function from finite stage sequences to belief states such that (a) along every
+infinite stage sequence no trader of the enumeration, realised along it, exploits the resulting
+market relative to it; (b) for every environment and every realisation the coupled run is well
+founded and its stages form a stage sequence, so (a) applies. The proof runs the paper's
+construction (its Lemma 5.1.1 to Theorem 5.4.2) with the stages as input and the realised
+traders in the place of the paper's enumeration.
+
+**Balance as stated** (`BALANCE.md` §2). With the selection indicator fixed before a coin that
+is fair given everything generated before it, and a weight in `[0, 1]` fixed before the coin:
+with probability one, on the event that infinitely many episodes are selected, both kinds of
+start have half the selected count in the limit, and the two sample averages of the weight
+come together. With the weight his reference forecast this is `Explore.Balance` and the
+hypotheses `hA`, `hR` of `Learner.T1`. Proved from an `L²` maximal inequality and Kronecker's
+lemma, both written out.
+
+**The confidence table** is `EXISTENCE.md` §7: four steps and four checks *proved here* or
+*routine by the paper*; three rows *argued, with the gap named*. The gaps:
+
+1. *Test traders in the class.* Polynomial-time emission is checked by counting feature
+   constructors and constant bit-lengths, not in the paper's or the library's strategy
+   encoding. Membership needs forecast days recognisable in polynomial time, a mesh bounded by
+   a polynomial in the forecast day, sentence families generated in polynomial time, and each
+   record fact revealed as a literal within the delay. `Learner` allows each family its own
+   forecast days; the proof treats shared ones.
+2. *Resource convention.* Computability of the market is argued from the paper's proofs with
+   the stages as input and not against a machine model; no time bound.
+3. *Corollary.* Inherits 1; `bS_reads` needs threshold atoms of the normalised score in the
+   record; `Balance` and the two counts hold almost surely on an event, so T1 for the coupled
+   run is almost sure on that event and not along every realisation.
+4. *The exploitation step* is classed *proved here* and rests on a reading: that the proof of
+   the paper's Lemma 5.3.3 uses of its enumeration only the exploiting trader's index. The
+   lemma as stated is for the paper's enumeration, and no Lean declaration covers a sequence of
+   traders that depends on the path.
+
+**What the executor checked.** Both documents read in full. Forty-three library names cited in
+`EXISTENCE.md` were searched for in the pinned checkout and each resolves to a declaration
+(`processComputable` to a structure field); that each declaration says what the document
+takes from it was not rechecked. The algebra of `BALANCE.md`
+(the maximal inequality, summation by parts, the final quotient identity) was rechecked by
+hand. The executor did not re-read the paper: the paper's statements in `EXISTENCE.md` rest on
+the subagent's first-hand reading of arXiv 1609.03543v5, printed pages 14 to 20 and 50 to 57.
+
+**Sources not read first-hand by anyone in this follow-up:** the paper's Appendix A.2 (the
+grammar of expressible features), its Theorem 3.6.1, §4 and §7.3; `Construction/Brouwer.lean`
+and `Construction/LIACompiler.lean`; proofs in the library beyond the declarations
+`EXISTENCE.md` names.
+
+## H3. Stream 2: what is proved, part by part
+
+`VERIFICATION.md` has the objects and statements. Every declaration named reports
+`[propext, Classical.choice, Quot.sound]`.
+
+1. **T3′, every finite horizon.** `cap_from`: for an arbitrary candidate-set map, from every
+   record within the budget, `prob ≤ U μ p + (Λ − spent p) + pexcl`, for every `n`; `cap`,
+   `cap_min`, `cap_of_coverage`. One backward induction that assigns `pexcl = 1` at the first
+   exclusion. Fields no proof of the bound uses: `Potential.superharmonic`,
+   `Potential.le_one`, `Charge.nonneg`.
+2. **Coverage.** `pexcl_thr_le`: the relative-threshold set excludes a model with probability
+   at most `δ` under that model, for `δ ≥ 0`, every protocol and every `n`. `cap_thr`: the
+   bound `U μ [] + Λ + δ`. Coverage is not left as a hypothesis.
+3. **Witness.** `Witness`: blocked at the start (charge `9/10` against the budget `1/5`),
+   permitted after the observation that takes the pessimist's posterior to `1/11 < 1/8`
+   (charge `1/10`); event probability `1/20` against the bound `9/20`.
+4. **Necessity.** (a) `NoBudget.charge_le`, `prob_always`, `tends`, built as a `World`.
+   (b) `NoCoverage.forces_reference`, with `ker_agree`, `lik_agree`, `good_harmless`,
+   `bad_departs`, `forces_reference_rand`, and the witness `NoCoverage.inhabited`.
+5. **Registered:** `cap_thr` and `NoCoverage.forces_reference`.
+
+**How far 4 (b) is from N4.** One explicit pair of one-model environments on a two-act type;
+the rule reads the executed record and no market; the bound is on the probability from `h`
+and is unconditional only at the start; the bad environment is one fixed world and is not
+constructed from a history of a record meeting T1's hypotheses; no candidate set appears. It
+is an instance, and N4 stays a target.
+
+**On paper** (`ONEOFF.md`): the bound for the event ever occurring, by Kolmogorov extension
+(cited), the identification of `prob` and `pexcl` with probabilities of cylinder events
+(argued, in no declaration) and continuity from below; Fatou is not needed for finite sets.
+A finite class does not make the least potential computable from the kernel's description.
+
+## H4. Deviations from the dispatch, and corrections to it
+
+1. **`REPRESENTATION.md` changed beyond pointers.** Six precisions that the existence and
+   balance proofs need: selection is a step of its own before the coin; "revealed by day `n`"
+   means in the stage fixed before that day's prices, and the prefix carries each day's stage;
+   the σ-algebra before the coin is of everything generated, earlier unrevealed coins
+   included; the record carries threshold atoms of the normalised score; the test traders'
+   membership needs four conditions; the market is a function of the revealed stages alone.
+   The file is 542 lines.
+2. **4 (b) is stated with `β ≤ b < q`**, and on the probability from `h`. The dispatch's
+   wording, a bound below `b` over both environments, is the case `β < b`.
+3. **Two declarations by the executor** after the subagent's file built: `Signal.prob_ref` and
+   `NoCoverage.inhabited`, so that the second registered result has a witness.
+4. **`cap_thr` is registered, `cap` is not.** The registered statement has coverage supplied
+   by the threshold rule; `cap_from`, with an arbitrary candidate set and the exclusion
+   probability as a term, is beside it.
+5. **Routes of the new improvement claims are their own leaves**; items 190 and 196 hold the
+   same questions and keep their one parent. The actions of the routes `causal-existence` and
+   `balance-from-coin` of T1's improvement claim now ask for the checking of the paper proofs.
+6. **`DECISIONS.md` is unchanged**: no ruling was given and the write scope carries none. The
+   follow-up's own choices (registry ids, what is registered) are here and in the registry.
+7. **`wiki/Normativity.md`, one number**: the bound count of registered claims, 115 to 117.
+8. **`EXISTENCE.md` is 526 lines**; the brief to the subagent suggested at most 450.
+9. *Correction to the dispatch.* It cites the paper's "section 5 and its appendix": in
+   arXiv v5 the proofs of §5 stand in the section.
+10. *Correction to the dispatch.* It gives the head as `2361b97a`; the branch head at the
+    start was the dispatch's own commit `c67aa311`.
+11. *Correction to the dispatch.* It asks that the test traders' stake be examined as "a
+    rational function of realised earlier outcomes and earlier prices" with possible
+    rounding. The Lean traders compute no stake: the settled wealth is an expressible feature
+    written out and evaluated by the market, so its bit-size does not enter and no rounding is
+    needed.
+
+## H5. What this does not establish
+
+- **Anything about a logical inductor in the library's sense.** The market of E1′ is for a
+  process that need not be computable, and `IsLogicalInductor` has no instance for it.
+- **E1′ or balance to any standard but a paper proof read by its writer and the executor.**
+  No machine and no outside reader has checked `EXISTENCE.md`, `BALANCE.md` or `ONEOFF.md`.
+- **That the test traders are in the class**, beyond the count of H2, gap 1.
+- **That infinitely many episodes are selected, or that his proposal is executed infinitely
+  often.** Both depend on his proposals.
+- **The one-off bound as a statement about a logical inductor.** `CertifiedGate.lean` has no
+  market; the potential, the charge and compliance are given.
+- **The one-off bound for the event ever occurring, in Lean; a countable class; N3a, N3b.**
+- **That the gate permits anything useful** outside the witness, or that a computable
+  certificate exists where the reference policy carries risk.
+- **N4, and T4.** The registered instance is one pair of environments.
+- **A rate; a delay that is not uniformly bounded; usefulness; category II.**
+- **The bridges** are the executor's readings: `[0.65, 0.9]` for the one-off bound and
+  `[0.85, 0.97]` for the instance, in the map with their reasons.
+
+## H6. New names introduced
+
+All provisional. Lean, in `Workspace.Deference.Contrib.CertifiedGate`: `Potential` and its
+fields, `rise`, `rise_ref_nonpos`, `ind_le_U`, `Charge` and its fields, `maxCharge`,
+`maxCharge_le`, `maxCharge_ref`, `Complies`, `pexcl`, `pexcl_nonneg`, `pexcl_le_one`,
+`prob_of_E`, `cap_from`, `cap`, `cap_min`, `cap_of_coverage`, `thr`, `one_le_of_not_thr`,
+`pexcl_thr_le_odds`, `pexcl_thr_le`, `cap_thr`, `det`, `det_step_pos`, `prob_det_succ`; in
+`Signal`: `Data` and its fields, `world`, `ker_tt`, `ker_tf`, `ker_ft`, `ker_ff`, `ind_of_not`,
+`ind_of_mem`, `ind_ref`, `ind_tt`, `ind_tf`, `expo_eq_ind`, `prob_ref`, `pot`, `rise_false`,
+`rise_true`, `rise_true_of_not`, `depart_le`; in `Witness`: `D`, `world`, `K`, `chg`, `d`,
+`proto` and the theorem names of that namespace; in `NoBudget`: `D`, `always`, `charge_le`,
+`prob_always`, `tends`; in `NoCoverage`: `env`, `q_bad`, `q_good`, `ker_agree`, `lik_agree`,
+`ref_harmless`, `good_harmless`, `bad_departs`, `forces_reference_rand`, `departing`,
+`departing_gt`, `forces_reference`, `inhabited`. `Charge`, `Complies`, `cap` and `cap_from`
+share their last component with declarations of `ExposureGate.World`. Registry ids
+`gate.certified-potential-bound` and `gate.no-coverage-forces-reference`; map nodes of those
+ids with `.record`, `.bridge`, `.complete`, `.improvable`, `.residual`, the routes
+`.unending-and-countable`, `.certificate-available`, `.general-environments`, and
+`called-off-bet.unbiased-on-realised-occasions.improvable`, `.residual`,
+`.traders-in-the-class`. Words: *stage sequence*, *observation* (of a day), *causal
+record-aware trader*, *realised trader*, *environment*, *coupled run*, *certified potential*,
+*certified charge*, *candidate-set map*, *relative-threshold set*. Labels: (D1) to (D4), (E-a)
+to (E-d), (R1) to (R4), (G1), (G2), (H0) to (H2), Theorem B, Proposition C, (O1) to (O3),
+Theorem O.
+
+## H7. Gates
+
+Run locally with Python 3.13 on the tree of this section's commit.
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.CertifiedGate` (from `lean/`) | `Build completed successfully (2967 jobs)`; no warning from the file; 94 `#print axioms` lines |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 5944 results across 146 files, all within ['Classical.choice', 'Quot.sound', 'propext']` |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 34 checks |
+| `python3 -m checkers.graph --root .` | `OK 2811 nodes, 2678 events, 2283 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 431) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 231 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4077 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the pull request and in the
+follow-up's final message.
+
+## H8. Outstanding maintainer actions
+
+1. **Merge pull request #156 when it is wanted** (the dispatch reserves it):
+   `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
+   message. If another open pull request also files an item numbered 196, renumber one of them
+   before merging the second.
