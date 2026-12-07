@@ -2927,28 +2927,34 @@ modification bounds the probability of ever departing by `β/q` in every member
 (`class_bound`, `forced_all`), and for a deterministic rule a bound below `q` times the
 probability of the path to `h` forces the reference act at `h` (`forces_reference`). A rule
 that reads his market is covered because the market is a function of the revealed record; on
-paper, the market of the existence proof has the same prices in both environments up to the
-departure and is unexploited in both, so no property of a market that holds in every
-environment bounds the event before it occurs. The class of environments of (a): all kernels,
-or any class closed under the modification; on paper, the causal environments of
-`EXISTENCE.md` (D3) whose event atoms are logically independent of the other record atoms,
-for which the modified record meets T1's conditions where the actual one does. A rule with
+paper, the market of the existence proof has the same prices in both environments until the
+first affected execution and is unexploited in both, so no property shared by the two
+constructions can exclude the modified one. The statement bounds the event's probability in
+the modified environment from below, not the difference between the two. The class of
+environments of (a): all kernels, or any class closed under the modification; on paper, the
+causal environments of `EXISTENCE.md` (D3) that admit the modification as a member faithful
+to the listed event (independence of the event's atoms from the other record atoms gives the
+consistency of the stages only), read as kernels under the assumption that the record and the
+executed act are his only interface with the world. A rule with
 outside draws is not forced onto the reference plan history by history; its total probability
 of departing is. (b) is thereby excluded for such classes.
 
 For (c): a bound resting on the prices of traders with standing in his market holds
 (`cap_foresight`) only under the hypothesis that a valid upper bound on the event's rise
-always has standing, which is coverage under another name and follows from no property of a
-market; no supermartingale built from the market was found, and by the paragraph above none
-exists that holds in every environment. The weaker positive statement delivered is
+always has standing, a soundness that follows from no property of a market; no
+supermartingale built from the market was found, and by the paragraph above none exists that
+holds in every environment. The weaker positive statement delivered is
 `cap_family`, registered as `gate.partial-coverage-bound`: one certified charge on
 record-and-act pairs bounding the event's one-step rise under every law of a family of any
 size, and a lifetime budget, with no prior and no inference; it assumes nothing of the
-principal or of any coordinate but the event. What this item still holds: whether an
-assumption weaker than a certified charge gives an anytime bound (the weakest found is a
-charge that under-bounds the true rise along his path with probability at most `δ`); a
-characterisation of the classes of environments that admit a bound; the causal form and T1's
-conditions in Lean; the infinite horizon.
+principal or of any coordinate but the event. Two certificates that allow certification
+error are sufficient on paper: a charge unsound somewhere along his path with probability at
+most `δ`, and a bound on the expected cumulative amount of undercharging. No weakest
+assumption is established, and necessity is shown only for classes closed under the
+modification and for classes defined by caps. What this item still holds: a question of
+minimality with the admissible certificates and their source fixed; a characterisation of the
+classes of environments that admit a bound; the causal form and T1's conditions in Lean; the
+two certificates in Lean; the infinite horizon.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

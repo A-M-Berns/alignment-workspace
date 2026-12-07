@@ -15,9 +15,9 @@ registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md
 `ONEOFF.md`, and the parts of `USEFULNESS.md`, `NOCOVERAGE.md` and `TWOINDUCTOR.md` so marked)
 has been checked by no machine; mathematical reviews 62 and 63 each read an
 earlier text of them, neither checked the library's declarations, and their present texts,
-which answer review 63, have been read by nobody outside (`REVIEWS.md`). Review 64 read an
-earlier text of `USEFULNESS.md`; its present text, `NOCOVERAGE.md` and `TWOINDUCTOR.md` have
-been read by nobody outside.
+which answer review 63, have been read by nobody outside (`REVIEWS.md`). Reviews 64 and 65
+read earlier texts of `USEFULNESS.md`, and review 65 an earlier text of `NOCOVERAGE.md`; their
+present texts, which answer review 65, and `TWOINDUCTOR.md` have been read by nobody outside.
 Repairs marked *proposed* have been read by no reviewer.
 Assessments are the executor's. `READING.md` has the sources; "R§n" is its section n. All names
 are provisional.
@@ -528,13 +528,19 @@ has the statements, the proofs on paper and what each assumes about the world;
   to $h$ forces the reference act at $h$ (`forces_reference`, which contains the instance
   `NoCoverage.forces_reference` of `CertifiedGate.lean`). A rule with outside draws is not
   forced onto the reference plan history by history; its total probability of departing is.
-  *On paper:* the passage from a causal environment to a kernel on revealed records; that the
-  modified record meets T1's conditions, given that the event's atoms are logically
-  independent of the other record atoms; and that being a market does not help: the market of
-  E1′ is a function of the revealed stages and is unexploited along every stage sequence, so
-  its prices agree in the two environments up to the departure, and no property of it that
-  holds in every environment bounds the event before the event is the first entry to
-  distinguish them. So a restriction on how the event depends on his acts is unavoidable.
+  *On paper:* the passage from a causal environment to a kernel on revealed records, which
+  assumes an information interface (given the record and the executed act, the law of the
+  next observation is the same for the protocols compared) and is where a substantive
+  embeddedness assumption enters; that the modified record meets T1's conditions, which needs
+  logical admissibility (given by independence of the event's atoms), causal admissibility of
+  the altered environment and semantic fidelity of the literal; and that being a market does
+  not help: the market of E1′ is a function of the revealed stages and is unexploited along
+  every admissible stage sequence, so its prices agree in the two environments until the
+  first affected execution, and no property shared by the two constructions can exclude the
+  modified one. The theorem bounds the event's probability in the modified environment from
+  below; it does not bound the difference of the two environments' probabilities. So a class
+  of environments that supports a bound must exclude these surgeries, and must make the
+  reference plan a safe fallback.
 - **T4 (weaker positive).** *Proved* as `cap_family`, with a witness: for any family of laws,
   of any size, and one **certified charge** $c(p,a)$ that bounds the one-step rise of a
   potential $U\ge\mathbf 1_{\mathcal E}$ under each of them, a rule keeping the executed
@@ -542,18 +548,23 @@ has the statements, the proofs on paper and what each assumes about the world;
   every law of the family, at every $n$: no exclusion term, no prior, no inference. It assumes
   those inequalities on the event's conditional law given the record and the act, and nothing
   of her, the scores or any other coordinate; it is an additional probabilistic model, and the
-  charge is a prior assumption his market cannot supply. Two other candidates
+  charge must bound the rise for every covered law, the effects of his computation and
+  disclosure included, a soundness the bare market property does not supply. Two other candidates
   (`NOCOVERAGE.md` §4). *Foresight*, departure only where no trader with standing prices the
   event high: the same bound under the hypothesis that a valid upper bound on the rise always
-  has standing (`cap_foresight`), which is coverage under another name and follows from no
-  property of a market, a wealth share being no likelihood ratio. *Precedent*, departure of a
+  has standing (`cap_foresight`); neither that soundness nor persistent standing follows from
+  non-exploitation, a wealth share being no likelihood ratio. *Precedent*, departure of a
   recognisable kind only after $n$ clean occasions of it: under exchangeability of the
   precedents and his $m$ uses the joint chance that the precedents are clean and a use is not
   is at most $m/(n+m)$ (`precedent_bound` for independent occasions; exchangeable occasions on
-  paper); with no precedent N4 applies, and precedents he did not produce are occasions on
-  which another acted. The weakest assumption found is the hypothesis of
-  `CertifiedGate.cap` for one law: a charge that under-bounds the true rise along his path
-  with probability at most $\delta$ (`NOCOVERAGE.md` §5); whether less suffices is open.
+  paper), an ex ante bound: given clean precedents the conditional risk of a use can be $1$;
+  with no precedent N4 applies, and precedents he did not produce are occasions on
+  which another acted. Two certificates with certification error are sufficient
+  (`NOCOVERAGE.md` §5): a charge unsound somewhere along his path with probability at most
+  $\delta$ (the hypothesis of `CertifiedGate.cap` for one law), and a bound $\eta$ on the
+  expected cumulative amount of undercharging, on paper. No weakest assumption is
+  established; necessity is shown only for classes closed under the modification and for
+  classes defined by caps.
 
 **U. Usefulness on samples (category I).** `USEFULNESS.md` has the statements, the proofs on
 paper and what each rests on; `VERIFICATION.md` the registers.
@@ -598,8 +609,11 @@ paper and what each rests on; `VERIFICATION.md` the registers.
   *On paper* (`USEFULNESS.md` §4B): the transfers, balance, the densities and $\bar\rho=p$
   hold with probability one for a menu admissible at every episode, under the law of the draw,
   a bounded generation lag, and the hypothesis (LB) on the environment that the mean score
-  does not depend on the exploration label given the plan put forward. (LB) is needed for this
-  form; without it the comparison holds for the odds-weighted sample. The adviser who never
+  does not depend on the exploration label given the plan put forward; a label assigned by a
+  fresh draw after the score has settled gives (LB). The bound then sharpens to
+  $(1-p)\,\bar\varepsilon+p\,c_0$. (LB) is needed for this
+  form; without it the comparison holds for the odds-weighted sample. The comparison is with
+  the score of proposing $x$ on sampled actual histories under the deployed policy. The adviser who never
   proceeds (U4) is excluded under this rule. A vanishing exploration share gives only a
   comparison weighted by the exploration probability (§4C there, in outline).
 

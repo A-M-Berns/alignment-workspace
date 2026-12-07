@@ -37,7 +37,7 @@ vanishing exploration share. Its designs are `DECISIONS.md`,
 
 `NOCOVERAGE.md` is the one-off event with no coverage assumption: N4 in general form, why his
 being a market does not help, three candidates for a weaker positive statement each with its
-verdict, and the weakest assumption found.
+verdict, and two sufficient certificates that allow certification error.
 
 `TWOINDUCTOR.md` is the statements that assume the principal is a market reading his published
 prices (category II), kept apart from everything above: the coupled pair and its existence on

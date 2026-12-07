@@ -6,6 +6,7 @@
 | 62 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `caccb491`, identifiers replaced by `[ref]` | `intake/reviews/REPLY-62.md` | `intake/reviews/BRIEF-62.md` |
 | 63 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `f87ed325`, the texts repaired after review 62, identifiers replaced by `[ref]` | `intake/reviews/REPLY-63.md` | `intake/reviews/BRIEF-63.md` |
 | 64 | 2026-12-07 | `USEFULNESS.md` as the fifth follow-up left it (two estimates and a test; §§4A to 4C not yet written), the repaired passages of `EXISTENCE.md` §§5 and 6, and the proposal for one estimate with a price-weighted lemma, identifiers replaced by `[ref]` | `intake/reviews/REPLY-64.md` | `intake/reviews/BRIEF-64.md` |
+| 65 | 2026-12-07 | `USEFULNESS.md` §§4A to 4C and `NOCOVERAGE.md` as the sixth follow-up left them, with a statement of the setting and of the kind of result wanted, identifiers replaced by `[ref]` | `intake/reviews/REPLY-65.md` | `intake/reviews/BRIEF-65.md` |
 
 Review 61 is an outside design review. It read the brief only and certifies no theorem number
 and no library interface. It keeps the record-based representation. "R" below is
@@ -41,6 +42,52 @@ without it for one plan with exact forecasts; a design that assigns the label af
 settles meets that condition. The sixth follow-up, which did not have the reply, reached the
 label condition and that design independently (U §4B, (LB)). "U" below is `USEFULNESS.md`. The
 texts that answer review 64 have been read by nobody outside.
+
+Review 65 is an outside mathematical check and design review of the usefulness statements with
+one estimate and of the one-off event with no coverage assumption, under the same restriction:
+the brief only, machine-checked statements taken as reported premises. It found no hole in a
+statement registered from Lean. Its judgment: the weighted lemma, Lemma T, the label assigned
+after the score, Theorem U1, Proposition V in outline, the kernel surgery theorem with the
+class bound and the forcing of the reference act, the argument that being a market does not
+help, Theorem P, Proposition R and Proposition C stand; a claim about the difference of two
+probabilities was wrong; Proposition U1′ needs the calibration and record hypotheses in its
+statement; the deterministic examples do not satisfy the law of the draw; nothing shows (W) to
+be the weakest sufficient assumption; the passage to a kernel needs an explicit assumption on
+the information interface. `intake/REVIEW65-corrections.md` lists the corrections as the
+dispatching session took them from the reply. "N" below is `NOCOVERAGE.md`. The texts that
+answer review 65 have been read by nobody outside.
+
+## Review 65: each finding and where it is answered
+
+| document | finding | answered in |
+|---|---|---|
+| U | Lemma W's conclusions by side: one side gives a one-sided bound of order $o(n)$, both sides give $o(n)$ | U §4A, Lemma W, *The conclusions, by side* |
+| U | the trader-class inclusion is unproved on paper: uniform bounds on building the feature, its encoding and the tolerance schedule are needed | U §4A, end of the paragraph *What is asked of the weight*; §4B, *On $G_{\rm market}$*; §8. **Not closed** (item 189) |
+| U | the odds as one expression for any finite menu, with the reciprocal's floor | U §4A, after the exploration odds |
+| U | Lemma T: an increasing filtration and a fixed lag; (T3) with $\mathcal G_k=\mathcal H_k$ and the tower property, no assumption on when the act is recorded | U §4B, Lemma T and (T3) |
+| U | $c_0>0$ and the bounds on $S_k$ and $g_k(y)$ in the statement of Theorem U1 | U §4B, Theorem U1, first sentence |
+| U | the label construction stated exactly; the lag covers settlement and the label draw; equality of conditional means suffices; the label is retrospective | U §4B, (G), (LB), *The label assigned after the score* |
+| U | the sharper bound $(1-p)\bar\varepsilon+p\,c_0$ from a decomposition over ordinary and exploration episodes | U §4B, *The sharper bound*: proved on paper; in no Lean declaration |
+| U | probability qualifiers: a deterministic theorem on runs meeting the hypotheses; one null set for the finite menu; "surely" only for what the construction or the assumed market theorem supplies | U §4B, Theorem U1, *For the run*, and the paragraph after its proof; §4, the table's first row |
+| U | the comparison is with proposing $x$ on sampled actual histories under the deployed policy, not with always proposing $x$ | U §4B, Theorem U1, *In words*; §8, first item |
+| U | the example for the need of (LB) is a fixed period and does not satisfy (D) | U §4B, *(LB) is needed for this form*: a random construction, and the fixed period kept as an arithmetic illustration (`run.py`, `wb.label`) |
+| U | Proposition U1′ is not under (D) and (G) alone | U §4B, Proposition U1′, first sentence; the value of $\tilde\varepsilon$ for deterministic tolerances |
+| U | Proposition V's full statement; it compares limits superior | U §4C, Proposition V, *Hypotheses* and *Conclusion* |
+| U | the block example is no instance of the draw, and tolerance $0$ leaves the choice distribution undefined | U §4C, *The difference of running averages fails*: a random construction with $p_k=2^{1-j}$ on block $D_j$ and a tolerance in $(0,\tfrac1{10})$; the fixed schedule kept as an illustration (`run.py`, `wb.vanish`) |
+| N | **incorrect:** the surgery bound is no lower bound on the difference of the two environments' event probabilities | N §3, first paragraph and *What the argument does not bound* |
+| N | "closed under no surgery" is too broad; no pointwise cap is forced | N §2, *The restriction shown necessary* |
+| N | an absolute bound over all kernels fails even for the reference policy | N §2, *The reference plan must be made a safe fallback* |
+| N | the quantifier order of non-exploitation; do not say what a market can only provide | N §3, first paragraph and *What is not claimed of markets* |
+| N | the causal realisation needs logical admissibility, causal admissibility and semantic fidelity; the timing of the event and its literal; the factor $2^{-c}$ | N §2, *What the causal reading needs: three things*; *"Agrees on everything revealed"*; N4 (as proved) |
+| N | the passage to a policy-independent kernel assumes an information interface; this is where an embeddedness assumption enters | N §1, *Between them: the information interface*; §7 |
+| N | randomised protocols: hazards conditional on survival and the public history; a deterministic proposal rule need not give a deterministic executed act; a guarantee from a start forces later behaviour through reach probability | N §2, *Randomised rules*, *Deterministic rules* |
+| N | Proposition C: a start that has not completed the event; the second-order claim as two inequalities | N §2, Proposition C and *Up to second order, exactly* (`run.py`, `nc.caps`) |
+| N | foresight: sound upper bounds and a budget; a threshold alone is insufficient | N §4 (a), *Verdict* |
+| N | Theorem P: finite integrable potentials, non-negative charges, an expected budget suffices; the prose on computation, fixed charges and the certificate's source was too strong | N §4 (b), after the proof, and *Still assumed* (3) to (5) |
+| N | precedent: exchangeability is a model assumption; the positions and any selection must be covered; the bound is ex ante; "Theorem P does not apply" is too broad | N §4 (c), (X), *The bound is ex ante*, *Is it coverage?* |
+| N | (W) is not shown weakest; a fixed potential, soundness at executed pairs, proof by stopping; a second certificate by expected undercharging; unrestricted potentials encode the conclusion | N §5, retitled: (W), (EU), their proofs, *No weakest assumption is established* (`run.py`, `r65.undercharge`) |
+| N | embeddedness is reduced, not eliminated | N §5, *Embeddedness: reduced, not removed* |
+| U, N | the notes do not establish the design theorem: that the protected judgments capture what she has reserved, that admissible plans preserve her ability to exercise it, that the menu contains useful plans | no change to U or N; stated in `RESULT.md` §7 |
 
 ## Review 64: each finding and where it is answered
 

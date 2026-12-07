@@ -406,7 +406,9 @@ the feature `W k`, where `hW : ∀ k, (W k).rank ≤ Q.d k`. `wmass T P W k = (W
 `z k ^ 2 ≤ μ k`, a stake fraction's error sum is at most a constant plus `4 ε` times the mass
 `μ`; here `μ = wmass`, since `(w z)² ≤ w · ι r` (`run.py`, `wb.mass`). `wsum_le` sums the
 accounts over the lag. `subLin_up`, `subLin_down`: for every `γ > 0` a bound `B + γ · mass` at
-every `n`, with no hypothesis on the mass; `weighted_per_episode`: both sums are `o(n)`.
+every `n`, with no hypothesis on the mass; `weighted_per_episode`: each of the two sums,
+divided by `n`, has limsup at most `0` (its own side's traders give its bound; with both
+sides the sum is `o(n)`).
 
 **What is asked of the weight.** Rank at most the forecast day: it may be a function of that
 day's prices, the forecast under test included. Value in `[0, 1]` on the market at hand. No
@@ -456,9 +458,12 @@ transfer, both normalised by `n`, give calibration over a sub-sample of positive
 
 **What is a hypothesis here and proved on paper.** `Sup`: by construction of the mixed rule.
 `Transfer`, `Balance`, the densities and `ρbar = p`: with probability one under (D), (G) and
-(LB) of `USEFULNESS.md` §4B, by its Lemma T. (LB) is a hypothesis on the environment; without
-it the conclusion fails on a sequence-level instance (`run.py`, `wb.label`: a difference of
-`9/10` against a cost of `1/10`).
+(LB) of `USEFULNESS.md` §4B, by its Lemma T; a label assigned by a fresh draw after the score
+has settled gives (D) and (LB). (LB) is a hypothesis on the environment; without it the
+conclusion fails for a random construction on paper there (the score of one plan is its
+label), of which `run.py`, `wb.label` is an arithmetic illustration on a fixed schedule: a
+difference of `9/10` against a cost of `1/10`. The fixed schedule does not satisfy (D). Under
+(D) the bound sharpens on paper to `(1 − p) εbar + p c0`, in no declaration.
 
 **The witness** (`WWit`; `run.py`, `wb.witness`). Plans `Bool`. Episodes in threes: `k ≡ 0` an
 exploration of `true`, `k ≡ 1` an exploration of `false`, `k ≡ 2` ordinary on `true`; so the
@@ -520,8 +525,12 @@ at the record "reference act, observation `true`".
 `forced_inhabited` and `inhabited`: the hypotheses of `forced_all` and `forces_reference` hold
 of the always-reference rule with `q = 1`, `β = 0`.
 
-**On paper only** (`NOCOVERAGE.md`). The causal form; T1's conditions on the modified record;
-that his market has the same prices in both environments up to the departure.
+**On paper only** (`NOCOVERAGE.md`). The causal form, which assumes an information interface
+(given the record and the executed act, the next observation's law is the same for the
+protocols compared) and needs the surgery to be logically admissible, causally admissible and
+faithful to the listed event; T1's conditions on the modified record; that his market has the
+same prices in both environments until the first affected execution. The statement bounds
+the modified environment's probability from below, not the difference between the two.
 
 ## `cap_family`: a bound from a certified charge
 
@@ -670,8 +679,9 @@ samples, and their mirrors: `savg sA (ℓ̂s − ℓ̂0)` tends to `1/4`); `Samp
 - For the one-off event with no coverage: the causal form of N4, T1's conditions on the
   modified record and the market argument, which are on paper (`NOCOVERAGE.md`); that `hit`
   and `fwd` are the probabilities of the sets of paths they are read as; that a charge holds
-  of a real situation, is computable, or can be had from his market; whether an assumption
-  weaker than a certified charge suffices.
+  of a real situation, is computable, or can be had from his market; the two certificates
+  with certification error of `NOCOVERAGE.md` §5 beyond the finite form of the first
+  (`CertifiedGate.cap`); any weakest sufficient assumption.
 - Learning beyond one wrong forecast. The witness's market is right from episode `1`.
 - That the families' conditions are the intended sentences: a family is asked only that its
   condition is settled as realised exactly on its sample.

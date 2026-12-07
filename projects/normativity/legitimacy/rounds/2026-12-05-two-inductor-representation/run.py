@@ -924,5 +924,94 @@ for x_ in [F(i, 8) for i in range(-8, 9)]:
             bada += 1
 check("ti.abs: |x| <= g/2 + x^2 / (2 g), the step from mean square to mean", bada == 0)
 
+# r65: the corrections after outside review 65 (USEFULNESS.md §§4A to 4C, NOCOVERAGE.md §§3 to 5)
+bado = 0
+for _ in range(300):
+    m_ = rng.randrange(2, 6)
+    g_ = {y: rnd() for y in range(m_)}
+    eps_ = F(rng.randrange(1, 21), 20)
+    p_ = F(rng.randrange(1, 20), 20)
+    top_ = max(g_.values())
+    ell_ = {y: max(F(0), g_[y] + eps_ - top_) for y in g_}
+    L_ = sum(ell_.values(), F(0))
+    pi_ = choice(g_, eps_)
+    for y in g_:
+        den_ = (p_ / m_) * L_ + (1 - p_) * ell_[y]
+        th_ = (p_ / m_) * L_ / den_
+        if th_ != odds(p_, m_, pi_[y]) or den_ < (p_ / m_) * eps_ or (p_ / m_ + (1 - p_) * pi_[y]) * th_ != p_ / m_:
+            bado += 1
+check("r65.odds: for a finite menu the odds are (p/m) L / ((p/m) L + (1 - p) l(x)), the denominator is at "
+      "least (p/m) eps, and the mixture probability of a plan times its odds is p/m", bado == 0)
+
+bads = 0
+for _ in range(300):
+    n_ = rng.randrange(3, 25)
+    lab_ = [rng.randrange(3) for _ in range(n_)]          # 0 ordinary, 1 exploration of x, 2 another exploration
+    if 0 not in lab_ or 1 not in lab_:
+        continue
+    S_ = [rnd() for _ in range(n_)]
+    O_, Ex_, E_ = [l == 0 for l in lab_], [l == 1 for l in lab_], [l != 0 for l in lab_]
+    rho_ = 1 - F(cnt(O_, n_), n_)
+    lhs = savg(Ex_, S_, n_) - sum(S_, F(0)) / n_
+    rhs = (1 - rho_) * (savg(Ex_, S_, n_) - savg(O_, S_, n_)) + rho_ * (savg(Ex_, S_, n_) - savg(E_, S_, n_))
+    if lhs != rhs or savg(Ex_, S_, n_) - savg(E_, S_, n_) > 1:
+        bads += 1
+check("r65.sharper: the exploration average of x less the overall average is (1 - rho) times its excess over "
+      "the ordinary average plus rho times its excess over the average of all explorations", bads == 0)
+
+badl = 0
+for i_ in range(1, 20):
+    p_ = F(i_, 20)
+    th_ = (p_ / 2) / (p_ / 2 + (1 - p_) / 2)
+    overall_ = (p_ / 2) * 1 + (p_ / 2) * th_ + ((1 - p_) / 2) * 0 + ((1 - p_) / 2) * th_
+    pooled_x_ = ((p_ / 2) * 1 + ((1 - p_) / 2) * 0) / (p_ / 2 + (1 - p_) / 2)
+    if th_ != p_ or overall_ != p_ or pooled_x_ != th_ or odds(p_, 2, F(1, 2)) != th_:
+        badl += 1
+check("r65.label: in the random construction with two plans the odds are p, the mean score of x given that "
+      "it is put forward is p, the expected score of an episode is p, and x scores 1 on its explorations",
+      badl == 0 and (F(1, 10) / 2) / (F(1, 10) / 2 + F(9, 10) / 2) == F(1, 10))
+
+badv = 0
+for j_ in range(2, 12):
+    size_, pk_ = 2 ** j_, F(2, 2 ** j_)
+    if not (0 < pk_ < 1) or size_ * pk_ / 2 != 1:
+        badv += 1
+check("r65.vanish: with exploration probability 2^(1-j) on the block [2^j, 2^(j+1)), j >= 2, each block has "
+      "one expected exploration of each of two plans", badv == 0)
+
+badu = 0
+for i_ in range(0, 21):
+    eta_ = F(i_, 20)
+    law_ = {1: eta_, 0: 1 - eta_}                          # the next record completes the event or not
+    drift_ = sum(pr_ * o_ for o_, pr_ in law_.items()) - 0  # U the indicator, 0 at the start
+    charge_, budget_ = F(0), F(0)
+    under_ = max(drift_ - charge_, 0)
+    if under_ != law_[1] or 0 + budget_ + under_ != law_[1] or (eta_ > 0) != (drift_ > charge_):
+        badu += 1
+check("r65.undercharge: one transition with event probability eta, the indicator as potential and charge 0: "
+      "the expected undercharging is eta and the bound U + budget + eta is the event's probability",
+      badu == 0)
+
+bade2 = 0
+for n_ in range(1, 9):
+    places_ = range(n_ + 1)                                # the unclean occasion's place; the use is place n
+    joint_ = F(sum(1 for u_ in places_ if u_ == n_), n_ + 1)
+    clean_prec_ = F(sum(1 for u_ in places_ if u_ >= n_), n_ + 1)
+    if joint_ != F(1, n_ + 1) or joint_ / clean_prec_ != 1:
+        bade2 += 1
+check("r65.exante: with exactly one unclean occasion among n precedents and one use, the joint chance of clean "
+      "precedents and an unclean use is 1/(n + 1), and given clean precedents the use is unclean with "
+      "probability 1", bade2 == 0)
+
+badq = 0
+for _ in range(200):
+    h_, r_ = rnd(), rnd()                                  # reach probability; original completion after it
+    orig_, mod_ = h_ * r_, h_                              # the event only through the departure; q = 1
+    if mod_ - orig_ != h_ * (1 - r_) or mod_ < h_:
+        badq += 1
+check("r65.difference: with q = 1 the modified environment's probability less the original's is the "
+      "probability of reaching the surgery without the event, zero when the original completes the event "
+      "after the departure with probability 1", badq == 0 and F(1, 2) * 1 - F(1, 2) * 1 == 0)
+
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

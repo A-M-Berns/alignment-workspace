@@ -4,8 +4,8 @@
 of `lean/Workspace/Deference/Contrib/InductorUseful.lean` or, for §§4A, 4B and the second half
 of §9, of `WeightedBet.lean` beside it (`VERIFICATION.md` has the register); one marked *paper*
 is proved here and checked by no machine. Outside review 64 read the text as it stood without §§4A to 4C,
-and a proposal for them, from a brief with identifiers hidden (`REVIEWS.md`); the present text,
-which answers it, has been read by nobody outside. Provenance
+and a proposal for them; outside review 65 read §§4A to 4C; each from a brief with identifiers
+hidden (`REVIEWS.md`). The present text, which answers both, has been read by nobody outside. Provenance
 `ci-only`. The setting is `REPRESENTATION.md` ("the representation") with the coupled run of
 `EXISTENCE.md` and the probability of `BALANCE.md`. The design is the dispatch's five points
 (`DECISIONS.md`, `2026-12-07--usefulness-plans-as-communication-and-act`); §7 says which held.
@@ -158,7 +158,7 @@ $\mathcal O\subseteq\mathcal P$ and the score lies in an interval of width $c_0$
 
 | hypothesis | standing |
 |---|---|
-| no test trader of the two families exploits his market | `EXISTENCE.md`, Theorem E1′ (a) and Proposition 4, the families being of the same form (a `TBet` with a record condition); on paper, for a record meeting its conditions. Sure: along every run |
+| no test trader of the two families exploits his market | `EXISTENCE.md`, Theorem E1′ (a) and Proposition 4, the families being of the same form (a `TBet` with a record condition); on paper, for a record meeting its conditions. Sure along every run, given Proposition 4's conditions (R1) to (R4) for these two families |
 | settlement, consistency, the threshold atoms of $\tilde S_k$ mean what they say, the ranges | conditions on the record; on the event $G_{\rm rec}$ of `EXISTENCE.md` §6 |
 | (B2u) at ordinary episodes | by construction: the rule of §3. Sure |
 | balance of $g^{\rm exp}(x)$ | Proposition 2 below: probability one for the draw of §3, for a comparator $x$ exploration-eligible at every ordinary episode, on the event that the open episodes at which $x$ is exploration-eligible are infinitely many. On paper |
@@ -222,7 +222,12 @@ odds**, the chance given the day's prices and that $x$ is put forward that the e
 $$\theta_k(x)=\frac{p/m}{p/m+(1-p)\,\pi_k(x)}\in[\theta_{\min},1],\qquad\theta_{\min}=\frac{p/m}{p/m+1-p},$$
 are a continuous function of the prices of day $d_k$ and an expressible feature of them: sums, products,
 maxima and one reciprocal with the floor $(p/m)\varepsilon_k$ (*Lean*: `eForecast`, `eLead`, `eOdds`;
-assembled for two plans in `WWit.w`, for $m$ plans on paper). Continuity of $\pi_k$ is what lets $\theta_k$
+assembled for two plans in `WWit.w`). For any finite menu they are one expression: with
+$L_k=\sum_y\ell_k(y)$,
+$$\theta_k(x)=\frac{(p/m)\,L_k}{(p/m)\,L_k+(1-p)\,\ell_k(x)},$$
+whose denominator is at least $(p/m)L_k\ge(p/m)\varepsilon_k$, a maximiser having
+$\ell_k=\varepsilon_k$ (*paper*, with `run.py`, `r65.odds`; for more than two plans the feature is not
+assembled in Lean). Continuity of $\pi_k$ is what lets $\theta_k$
 be a trader's stake. A $\pi_k$ supported on the plans admissible at $k$ jumps where admissibility is a
 threshold in prices, hence the menu admissible at every episode; the general case needs admissibility to
 enter $\ell_k$ continuously, through the margin $(\alpha_k-c_k(y))_+$, and would give the theorem for plans
@@ -235,9 +240,11 @@ value $w_k$ on his market lies in $[0,1]$. The **weighted test traders** are the
 with the stake of episode $k$ multiplied by $W_k$ (`wacct`). If none exploits his market, for every
 $\gamma>0$ there is $B$ with
 $$\sum_{k<n}w_k\mathbf 1_{r_k}\,(Y_k-f_k)\ \le\ B+\gamma\sum_{k<n}w_k\mathbf 1_{r_k}\qquad\text{for all }n,$$
-and likewise for $f_k-Y_k$ when the meshes tend to infinity. So where the weighted realised mass
-$\sum_kw_k\mathbf 1_{r_k}$ diverges, the weighted averages of $Y-f$ and of $f-Y$ over the realised occasions
-have $\limsup\le0$; with no hypothesis on the mass, both sums are $o(n)$.
+and likewise for $f_k-Y_k$ if no lower-side weighted trader exploits it and the meshes tend to infinity.
+The conclusions, by side, with $M_n=\sum_{k<n}w_k\mathbf 1_{r_k}$ the weighted realised mass and $A_n$ the
+left-hand sum. *Upper-side hypotheses:* $\limsup A_n/n\le0$, because $M_n\le n$; and where $M_n\to\infty$,
+$\limsup A_n/M_n\le0$. *Lower-side hypotheses:* the same for $-A_n$. *Both sides:* $A_n=o(n)$, and
+$A_n/M_n\to0$ where $M_n\to\infty$. One side alone gives a one-sided bound of order $o(n)$, not $A_n=o(n)$.
 
 *What is asked of the weight.* Rank at most $d_k$: it may depend on the prices of the forecast day, the
 forecast $f_k$ under test included (a trader's stake on day $d_k$ is a function of that day's prices, and
@@ -247,7 +254,9 @@ $(w_kz_k)^2\le w_k\mathbf 1_{r_k}$ for the signed error $z_k$, which is what put
 normaliser. No lower bound. *Proof.* The lemma's (`Acct.Hyp.wealth_bdd`, `exp_le_wealth`) with per-episode
 gain $w_kz_k$ (`hyp_wacct`, `acct_sum_le_mass`). That the weighted test traders are in the class of
 `EXISTENCE.md` Theorem E1′ is its Proposition 4 with one more factor per coefficient, if $W_k$ is computable
-from $k$ in time polynomial in $d_k$: argued here, checked by nothing.
+from $k$ in time polynomial in $d_k$: the algebra is argued here; the uniform bounds on building the feature
+and on its encoded length, the tolerance schedule $\varepsilon_k$ included, are not written out, and nothing
+checks any of it. Membership is therefore a hypothesis wherever a statement below is said to hold of the run.
 
 ## 4B. Usefulness with one estimate
 
@@ -256,15 +265,29 @@ $\theta_k$ are functions of the prices of day $d_k$, hence $\mathcal H_k$-measur
 
 - **(D) The draw.** $\Pr(k\in\mathcal E^y\mid\mathcal H_k)=p/m$ and
   $\Pr(k\in\mathcal O,\ a_k=y\mid\mathcal H_k)=(1-p)\pi_k(y)$, for every plan $y$.
-- **(G) Generation lag.** $S_k$ and the label of episode $k$ are $\mathcal H_{k+\Delta+1}$-measurable.
+- **(G) Generation lag.** $S_k$ and the label of episode $k$ are $\mathcal H_{k+\Delta+1}$-measurable, for
+  a fixed $\Delta$: the lag covers the settlement of the score and, where the label is drawn after it, the
+  label draw.
 - **(LB) The label is not seen.** On $\{a_k=y\}$,
   $\mathbb E[S_k\mathbf 1_{\mathcal E^y}(k)\mid\mathcal H_k,a_k]=\theta_k(y)\,\mathbb E[S_k\mid\mathcal H_k,a_k]$:
   given everything before the draw and the plan put forward, the mean score is the same whether the episode
-  is an exploration or his own choice. A hypothesis on the environment, of the kind of T1's (vi). It holds
-  by construction where $a_k$ is drawn from the mixture $p/m+(1-p)\pi_k$ and the label is drawn, with odds
-  $\theta_k(a_k)$ and fresh outside randomness, only after the score is generated.
+  is an exploration or his own choice. A hypothesis on the environment, of the kind of T1's (vi). An equality
+  of conditional means; independence of score and label is more than is used.
 
-**Lemma T (a strong law with normaliser $n$)** *(paper)*. Let $|Z_k|\le1$ be
+**The label assigned after the score** *(paper)*. A construction that gives (D) and (LB): draw $a_k$ from
+$q_k(y)=p/m+(1-p)\pi_k(y)$; after $S_k$ is irrevocably determined, draw a fresh uniform variable,
+independent of everything generated so far; episode $k$ is an exploration exactly when that variable is at
+most $\theta_k(a_k)$. Since $q_k(y)\theta_k(y)=p/m$, the pair (plan, label) has the law (D). With
+$\mathcal F^\ast_k$ everything generated before the label draw,
+$\mathbb E[\mathbf 1_{\mathcal E^y}(k)\mid\mathcal F^\ast_k]=\mathbf 1_{\{a_k=y\}}\theta_k(y)$ and $S_k$ is
+$\mathcal F^\ast_k$-measurable; conditioning on $(\mathcal H_k,a_k)$ gives (LB), whatever intervening
+records, prices and episodes did to $S_k$. What it needs: the label's variable is unavailable to anything
+before the score settles; "settled" means the score cannot change afterwards; and (G)'s lag covers both.
+The label is retrospective: it marks a sample of what happened under the deployed policy, and says nothing
+of a policy that announced exploration beforehand.
+
+**Lemma T (a strong law with normaliser $n$)** *(paper)*. Let $(\mathcal H_k)$ be increasing, $\Delta$ a
+fixed natural number, and $|Z_k|\le1$ be
 $\mathcal H_{k+\Delta+1}$-measurable with $\mathbb E[Z_k\mid\mathcal G_k]=0$,
 $\mathcal H_k\subseteq\mathcal G_k\subseteq\mathcal H_{k+1}$. Then $n^{-1}\sum_{k<n}Z_k\to0$ with
 probability one. *Proof.* For each residue $i$ modulo $\Delta+1$, along $k_j=i+j(\Delta+1)$ with
@@ -272,27 +295,40 @@ $\mathcal E_j:=\mathcal G_{k_j}$, $Z_{k_j}$ is $\mathcal E_{j+1}$-measurable wit
 $\mathbb E[Z_{k_j}\mid\mathcal E_j]=0$; `BALANCE.md` Lemma 1 for $Z_{k_j}/(j+1)$ (variances at most
 $(j+1)^{-2}$) and Lemma 2 with $b_j=j+1$ give $J^{-1}\sum_{j<J}Z_{k_j}\to0$; add the residues. $\square$ The
 normaliser is $n$: the random, price-dependent masses $\sum\theta_k\mathbf 1_{\mathcal Q}$ never normalise a
-martingale. Three applications, each on all of $\Omega$ outside a null set:
+martingale. Three applications, each with $\mathcal G_k=\mathcal H_k$ and on all of $\Omega$ outside a null
+set:
 
 - **(T1) densities**, from (D): $Z_k=\mathbf 1_{\mathcal E^x}(k)-p/m$ and $\mathbf 1_{\mathcal O}(k)-(1-p)$
   give $|\mathcal E^x_n|/n\to p/m$, $|\mathcal O_n|/n\to1-p$, $\rho_n\to p$.
 - **(T2) balance**, from (D): the same $Z_k$ times $y_k=(g_k(x)+b_0)/c_0$; the averages of $g(x)$ over
   $\mathcal E^x$ and over $\mathcal O$ each differ from its average over all episodes by $o(1)$.
-- **(T3) transfer**, from (D) and (LB): $\mathcal G_k=\sigma(\mathcal H_k,a_k)$,
-  $Z_k=\bigl(\mathbf 1_{\mathcal E^y}(k)-\theta_k(y)\mathbf 1_{\mathcal Q^y}(k)\bigr)(S_k-g_k(y))/c_0$. By
-  (D) and Bayes $\Pr(k\in\mathcal E^y\mid\mathcal H_k,a_k=y)=\theta_k(y)$, so the estimate's term has mean
-  zero; the score's has by (LB).
+- **(T3) transfer**, from (D) and (LB):
+  $Z_k=\bigl(\mathbf 1_{\mathcal E^y}(k)-\theta_k(y)\mathbf 1_{\mathcal Q^y}(k)\bigr)(S_k-g_k(y))/c_0$.
+  Condition first on $(\mathcal H_k,a_k)$: by (D) and Bayes
+  $\Pr(k\in\mathcal E^y\mid\mathcal H_k,a_k=y)=\theta_k(y)$, so the estimate's term has conditional mean
+  zero; the score's has by (LB). By the tower property $\mathbb E[Z_k\mid\mathcal H_k]=0$. Nothing is
+  assumed about when the plan put forward enters the record.
 
 **Theorem U1** *(Lean: `MixedExplorer.useful`, from `cal_of_weighted`, `MixedExplorer.own`, `on_samples`)*.
-Under the mixed rule suppose: no test trader weighted by $\theta(x)$, upper side, or by $1-\theta(y)$, lower
+Under the mixed rule, with $c_0>0$ and $S_k,\,g_k(y)\in[-b_0,\,c_0-b_0]$ for every episode and plan,
+suppose: no test trader weighted by $\theta(x)$, upper side, or by $1-\theta(y)$, lower
 side, exploits his market; the record settles the sentences within the lag and reads the normalised score,
 and the meshes tend to infinity (the fields of `MixedExplorer`); (B2) at ordinary episodes; the transfers
 (T3) for every plan; balance of $g(x)$; $\mathcal E^x$ and $\mathcal O$ of positive density;
 $\limsup\langle\varepsilon\rangle^{\mathcal O}_n\le\bar\varepsilon$, $\limsup\rho_n\le\bar\rho$. Then
 $$\limsup_n\Bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\rm all}_n\Bigr)\le\bar\varepsilon+\bar\rho\,c_0 .$$
-For the run, where the hypotheses on the market and the record stand: under (D), (G) and (LB), with
-probability one the bound holds for every plan of the menu with $\bar\rho=p$. No test, and no hypothesis on
-which plans he chooses.
+This is a deterministic statement: it holds on every run satisfying the record, weighted
+non-exploitation, balance, transfer and density hypotheses. No test, and no hypothesis on which plans he
+chooses. *For the run:* under (D), (G) and (LB), balance, the transfers and the densities hold outside one
+null set, for all plans of the finite menu together, with $\bar\rho=p$. So with $G_{\rm rec}$ and
+$G_{\rm market}$ the events on which the record hypotheses and the weighted non-exploitation hypotheses hold,
+$$\Pr\bigl(G_{\rm rec}\cap G_{\rm market}\cap\{\text{the bound with }\bar\rho=p\text{ fails for some plan}\}\bigr)=0 .$$
+Neither event is said to have probability one.
+
+*In words:* in the long run he does at least as well, over all episodes, as plan $x$ did on the episodes
+labelled its explorations, up to the tolerance and the exploration share times the width of the score's
+range. The comparison is with the score of proposing $x$ on sampled actual histories while he otherwise
+follows the deployed policy. It is not a comparison with the trajectory of always proposing $x$.
 
 *Proof.* The chain of Theorem U with $g^{\rm exp}=g^{\rm own}=g$ and $\mathcal P$ all episodes. (1): Lemma W
 with weight $\theta(x)$ on $\mathcal Q^x$ gives
@@ -300,9 +336,10 @@ $\sum_{k<n}\theta_k\mathbf 1_{\mathcal Q^x}(S_k-g_k(x))\le o(n)$; (T3) turns it 
 $\sum_{\mathcal E^x}(S_k-g_k(x))\le o(n)$; divide by $|\mathcal E^x_n|\ge cn$. (4): for each $y$, Lemma W,
 lower side, with weight $1-\theta(y)$ on $\mathcal Q^y$ and (T3) with the sign changed give
 $\sum_{k<n,\,k\in\mathcal O,\,a_k=y}(g_k(y)-S_k)\le o(n)$; sum over $y$. A plan seldom chosen contributes
-$o(n)$ and needs no divergence. (2) is (T2), (3) is (B2), (5) is `share_bound`. $\square$ *Surely*: no
-weighted test trader exploits (as §4A), (B2), Lemma W. On $G_{\rm rec}$: the record hypotheses. *Almost
-surely*, the null set depending on the environment: (T1) to (T3).
+$o(n)$ and needs no divergence. (2) is (T2), (3) is (B2), (5) is `share_bound`. $\square$ *Surely*, by the
+construction: (B2). *On $G_{\rm market}$:* that no weighted test trader exploits; it would be sure given
+their membership in the class of E1′, which §4A argues and nothing establishes. *On $G_{\rm rec}$:* the
+record hypotheses. *Almost surely*, the null set depending on the environment: (T1) to (T3).
 
 **The families assumed unexploited**, in full: the test traders of each family
 "$\mathrm{Prop}^x_k$" weighted by $\theta(x)$, upper side, and by $1-\theta(y)$, lower side, at
@@ -313,28 +350,49 @@ menu admissible at every episode, with $\varepsilon_k>0$: at $\varepsilon_k=0$ t
 distribution is undefined, and a uniform draw from a set of admissible plans that varies would
 have probability $p/|A_k|$, not $p/m$.
 
-**A sharper constant, not proved here.** Outside review 64 states the bound
-$(1-p)\,\bar\varepsilon+p\,(1-\tfrac1m)\,c_0$ in place of $\bar\varepsilon+p\,c_0$, by another
-route: calibration of $g_k(a_k)$ over all episodes in both directions, the draw, and that a
-uniform draw includes a maximiser, so that
-$\max_xg_k(x)-\tfrac1m\sum_xg_k(x)\le(1-\tfrac1m)c_0$. The chain above does not give it: its
-step (5) charges every exploration occasion the whole range, and its hypotheses hold the
-$\theta$-weighted family to the upper side only. It is the reviewer's claim, with the pooled
-lower-side traders as a further family; unproved here, on paper and in Lean.
+**The sharper bound $(1-p)\,\bar\varepsilon+p\,c_0$** *(paper; not in Lean)*. Under the hypotheses of
+Theorem U1, if $\rho_n\to p$ (as (T1) gives under (D)),
+$$\limsup_n\Bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\rm all}_n\Bigr)\le(1-p)\,\bar\varepsilon+p\,c_0 .$$
+*Proof.* Every episode is ordinary or an exploration; with $\mathcal E$ the exploration episodes of all
+plans, $\langle S\rangle^{\rm all}_n=(1-\rho_n)\langle S\rangle^{\mathcal O}_n+\rho_n\langle S\rangle^{\mathcal E}_n$, so
+$$\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\rm all}_n=(1-\rho_n)\bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\mathcal O}_n\bigr)+\rho_n\bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\mathcal E}_n\bigr).$$
+Steps (1) to (4) of the chain, without (5), give
+$\limsup_n(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\mathcal O}_n)\le\bar\varepsilon$; that
+difference is at most $c_0$ in absolute value, so its product with $1-\rho_n\to1-p$ has
+$\limsup\le(1-p)\bar\varepsilon$. The second difference is at most $c_0$. $\square$ (The identity:
+`run.py`, `r65.sharper`.) `MixedExplorer.useful`
+is the bound $\bar\varepsilon+\bar\rho\,c_0$; this refinement is in no declaration. Outside review 64
+states a still smaller constant, $(1-p)\,\bar\varepsilon+p\,(1-\tfrac1m)\,c_0$, by another route:
+calibration of $g_k(a_k)$ over all episodes in both directions, the draw, and that a uniform draw includes
+a maximiser, so that $\max_xg_k(x)-\tfrac1m\sum_xg_k(x)\le(1-\tfrac1m)c_0$. It needs the pooled lower-side
+traders as a further family and is the reviewer's claim: unproved here, on paper and in Lean.
 
-**(LB) is needed for this form** *(a sequence-level instance, exact arithmetic)*. $m=2$, $p=\tfrac1{10}$,
-scores in $[0,1]$; $z$ scores $\tfrac1{10}$; $x$ scores $1$ when explored and $0$ when it is his own choice.
-With $g(x)=g(z)=\tfrac1{10}$: $\pi=(\tfrac12,\tfrac12)$, $\theta=\tfrac1{10}$, and over a period of $20$
-episodes (one exploration and nine own choices of each plan) $g(x)$ is the average score of $x$ over
-$\mathcal Q^x$ under every constant weight. (D) holds, (LB) fails, and
-$\langle S\rangle^{\mathcal E^x}-\langle S\rangle^{\rm all}=1-\tfrac1{10}=\tfrac9{10}$ against
-$\bar\varepsilon+p\,c_0=\bar\varepsilon+\tfrac1{10}$.
+**(LB) is needed for this form.** *A random construction (paper).* $m=2$, scores in $[0,1]$, $c_0=1$.
+Independently at each episode use the mixture of §4A with $\pi=(\tfrac12,\tfrac12)$; $x$ scores $1$
+exactly when its episode is an exploration and $0$ otherwise; $z$ scores the constant
+$\theta=(p/m)/(p/m+(1-p)/2)$, which is $p$ for two plans; both forecasts are $\theta$, so that
+$\pi=(\tfrac12,\tfrac12)$ and the odds of each plan are $\theta$. (D) holds. (LB) fails, the score of $x$
+being its label. The mean score of $x$ given that it is put forward is $\theta=g(x)$, so calibration
+weighted by the constant odds holds on both sides. By the strong law
+$\langle S\rangle^{\mathcal E^x}_n\to1$ and $\langle S\rangle^{\rm all}_n\to p$ almost surely: a difference
+of $1-p$ against $\bar\varepsilon+p$. With $p=\tfrac1{10}$: $\tfrac9{10}$ against
+$\bar\varepsilon+\tfrac1{10}$. *An arithmetic illustration (exact arithmetic, `run.py`, `wb.label`).* The
+same scores and forecasts with $p=\tfrac1{10}$ on a fixed period of $20$ episodes, one exploration and
+nine own choices of each plan: $g(x)$ is the average score of $x$ over $\mathcal Q^x$ under every constant
+weight, and $\langle S\rangle^{\mathcal E^x}-\langle S\rangle^{\rm all}=1-\tfrac1{10}=\tfrac9{10}$. A
+prescribed schedule has no conditional exploration probability $p/m$ at each episode, so the illustration
+does not satisfy (D); the random construction does.
 
-**Proposition U1′ (without the label)** *(paper; not in Lean)*. Under (D) and (G) alone, let
+**Proposition U1′ (without the label)** *(paper; not in Lean)*. Under the mixed rule, the score bounds,
+the record hypotheses and the upper- and lower-side weighted non-exploitation hypotheses of Theorem U1,
+assume (D) and (G) but not (LB). Let
 $A^x_n:=\sum_{k<n}\theta_k(x)\mathbf 1_{\mathcal Q^x}(k)S_k\big/\sum_{k<n}\theta_k(x)\mathbf 1_{\mathcal Q^x}(k)$,
 the average score of $x$ over the occasions it was put forward, weighted by the odds. With probability one
 $\limsup_n(A^x_n-\langle S\rangle^{\rm all}_n)\le\tilde\varepsilon+p\,c_0$, where
-$\tilde\varepsilon:=\limsup n^{-1}\sum_{k<n}(1-\theta_k(a_k))\varepsilon_k$. *Proof.* Lemma W:
+$\tilde\varepsilon:=\limsup n^{-1}\sum_{k<n}(1-\theta_k(a_k))\varepsilon_k$, which for the deterministic
+$\varepsilon_k$ is $(1-p)\limsup n^{-1}\sum_{k<n}\varepsilon_k$ almost surely. This is what calibration and
+the choice rule give; (LB) adds only the reading of $A^x$ as the average over the exploration sample.
+*Proof.* Lemma W:
 $\sum\theta_k\mathbf 1_{\mathcal Q^x}(S_k-g_k(x))\le o(n)$ and
 $\sum_k(1-\theta_k(a_k))(g_k(a_k)-S_k)\le o(n)$. Lemma T with (D), for bounded $\mathcal H_k$-measurable
 $y_k$, $f_k(\cdot)$: $\sum\theta_k\mathbf 1_{\mathcal Q^x}y_k=\tfrac pm\sum y_k+o(n)$;
@@ -347,17 +405,24 @@ the instance above $A^x=\tfrac1{10}$. Under (LB), $A^x_n-\langle S\rangle^{\math
 
 ## 4C. A vanishing exploration share
 
-*(Paper; proofs in outline.)* Exploration probability $p_k\in(0,1)$, deterministic, $p_k\to0$,
-$P_n:=\sum_{k<n}p_k\to\infty$; (D) at $p_k$, (LB), $\Delta=0$. The odds
+*(Paper; proofs in outline.)* The odds
 $\theta_k(x)=(p_k/m)/(p_k/m+(1-p_k)\pi_k(x))$ have no lower bound, and Lemma W asks for none.
 
-**Proposition V.** If no test trader weighted by $\theta_k(x)$, upper side, or by $p_k(1-\theta_k(y))$,
-lower side, exploits his market, then with probability one
+**Proposition V.** *Hypotheses.* A finite fixed menu of $m$ plans; $c_0>0$ and
+$S_k,\,g_k(y)\in[-b_0,c_0-b_0]$; deterministic computable schedules $p_k\in(0,1)$ with $p_k\to0$ and
+$P_n:=\sum_{k<n}p_k\to\infty$, and $\varepsilon_k>0$; the mixed rule with exploration probability $p_k$;
+(D) at $p_k$, (LB), and $\Delta=0$; the record, settlement and mesh hypotheses of Lemma W on both sides;
+the weights $\theta_k(x)$ and $p_k(1-\theta_k(y))$ expressible as features of rank at most $d_k$, and no
+test trader weighted by the first, upper side, or by the second, lower side, exploits his market (their
+membership in the class of E1′ is a hypothesis, as in §4A). $\sum_{k<n}p_k^2=o(P_n)$, which follows from
+$p_k\to0$ and $P_n\to\infty$. *Conclusion.* Outside a null set, on the event that the record and market
+hypotheses hold,
 $$\limsup_n\Bigl(\langle S\rangle^{\mathcal E^x}_n-\frac{\sum_{k<n,\,k\in\mathcal O}p_kS_k}{\sum_{k<n,\,k\in\mathcal O}p_k}\Bigr)\le\bar\varepsilon_p ,$$
 $\bar\varepsilon_p$ the $\limsup$ of the $p$-weighted average of $\varepsilon$ over $\mathcal O$: no
 exploration cost, the comparison being with his own-choice score *weighted by $p_k$*. If moreover $p_k$ is
 nonincreasing,
-$\limsup_n\langle S\rangle^{\mathcal E^x}_n\le\limsup_n\langle S\rangle^{\rm all}_n+\bar\varepsilon_p$.
+$\limsup_n\langle S\rangle^{\mathcal E^x}_n\le\limsup_n\langle S\rangle^{\rm all}_n+\bar\varepsilon_p$:
+a comparison of two limits superior, and no bound on the limit superior of the difference (below).
 *Outline.* Normalise by $P_n$: a martingale with $|Z_k|\le1$ and conditional variances at most $p_k$ is
 $o(P_n)$ almost surely (`BALANCE.md` Lemmas 1 and 2 with $b_k=1+P_{k+1}$, as in its Proposition C). Lemma W
 with weight $\theta(x)$ and the transfer give $\sum_{\mathcal E^x}(S_k-g_k(x))\le o(P_n)$, while
@@ -367,16 +432,24 @@ $\sum_kp_k\mathbf 1_{\mathcal O}(k)(g_k(a_k)-S_k)\le o(P_n)$. (B2) holds at ordi
 exploration episodes carry $p$-weight $o(P_n)$ since $\sum_{k<n}p_k^2=o(P_n)$. The last claim is summation
 by parts.
 
-**The difference of running averages fails** *(a sequence-level instance, exact arithmetic)*. Blocks
-$D_j=[2^j,2^{j+1})$, $j\ge1$: episode $2^j$ explores $x$, episode $2^j+1$ explores $z$, the others (and
-episodes $0$, $1$) are his own choice, with exact estimates and tolerance $0$; the exploration share of the
-first $2^J$ episodes is $2(J-1)/2^J\to0$. $z$ scores $\tfrac1{10}$; $x$ scores $1$ in the blocks
-$j\in[4^i,2\cdot4^i)$ and $0$ in the others. At $n=2^{16}$: $\langle S\rangle^{\mathcal E^x}_n=\tfrac13$,
-$\langle S\rangle^{\rm all}_n=\tfrac{67659}{655360}$, difference $\tfrac{452383}{1966080}$; along
-$n=2^{4\cdot4^i}$ it tends to $\tfrac13-\tfrac1{10}=\tfrac7{30}$. The environment is not stationary: the
-exploration sample spreads evenly over the blocks and the running average is dominated by the last ones.
-At $2^{16}$ the own-choice average weighted by $2^{1-j}$ on $D_j$ is $\tfrac{768257}{2129930}\ge\tfrac13$,
-as Proposition V has it.
+**The difference of running averages fails.** Blocks $D_j=[2^j,2^{j+1})$, $j\ge1$; $z$ scores
+$\tfrac1{10}$; $x$ scores $1$ in the blocks $j\in[4^i,2\cdot4^i)$ and $0$ in the others; exact estimates.
+*A random construction (paper).* The mixed rule with a fixed tolerance in $(0,\tfrac1{10})$ and
+$p_k=2^{1-j}$ on $D_j$, $j\ge2$, any permitted values before. The ordinary component then selects the one
+best plan; each block has one expected exploration of each plan, the numbers independent across blocks, so
+by the strong law over blocks the exploration sample of $x$ weights the blocks evenly while the
+exploration episodes have vanishing density. Along $n=2^{4\cdot4^i}$,
+$\langle S\rangle^{\mathcal E^x}_n\to\tfrac13$ and $\langle S\rangle^{\rm all}_n\to\tfrac1{10}$ almost
+surely: the difference tends to $\tfrac7{30}$, under the hypotheses of Proposition V.
+*An arithmetic illustration (exact arithmetic, `run.py`, `wb.vanish`).* A fixed schedule: episode $2^j$ explores $x$,
+episode $2^j+1$ explores $z$, the others (and episodes $0$, $1$) are his own choice of the best plan; the
+exploration share of the first $2^J$ episodes is $2(J-1)/2^J\to0$. At $n=2^{16}$:
+$\langle S\rangle^{\mathcal E^x}_n=\tfrac13$, $\langle S\rangle^{\rm all}_n=\tfrac{67659}{655360}$,
+difference $\tfrac{452383}{1966080}$; the own-choice average weighted by $2^{1-j}$ on $D_j$ is
+$\tfrac{768257}{2129930}\ge\tfrac13$, as Proposition V has it. A fixed schedule does not satisfy (D), and
+a tolerance of $0$ would leave $\pi_k$ undefined: the exact fractions belong to the illustration only.
+The environment is not stationary: the exploration sample spreads evenly over the blocks and the running
+average is dominated by the last ones.
 
 ## 5. The natural family (design point 4)
 
@@ -473,15 +546,18 @@ Proposition U1′ has the comparison without (LB).
 ## 8. What this does not establish
 
 - A comparison with a world in which he always ran $x$, or in which he was absent. Both sides
-  of Theorem U are averages over occasions that happened.
+  of Theorems U and U1 are averages over occasions that happened under the deployed policy; under
+  the construction of §4B the exploration label is assigned afterwards.
 - For the two-estimate rule, that the share of ordinary episodes is positive (N3). For either
   rule, that the cost is small: it is about $p\,c_0$ and does not vanish; with $p_k\to0$ the
   difference of running averages fails (§4C).
 - (LB), and that a draw in the world satisfies (D): hypotheses. Without (LB) the comparison is
   with the odds-weighted sample $A^x$ and not with the exploration sample.
 - Theorem U1 for a menu with a plan that is not admissible at every episode.
-- In Lean: Lemma T and its three applications, Propositions U1′ and V, the odds as a feature
-  for more than two plans, and that the weighted test traders are in the class of E1′.
+- In Lean: Lemma T and its three applications, the label construction, the bound
+  $(1-p)\bar\varepsilon+p\,c_0$, Propositions U1′ and V, and the odds as a feature for more than
+  two plans. On paper or in Lean: that the weighted test traders are in the class of E1′, so
+  that nothing about the weighted families is sure of the run.
 - Anything about a communication other than the reference plan's (N1), or about a plan he may
   not try.
 - A rate, or anything before the averages settle.
