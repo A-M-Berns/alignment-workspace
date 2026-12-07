@@ -54,6 +54,17 @@ Item 190 holds the form with certificates and a declared class of environments; 
 holds the form in which nothing is declared of the environment. No maintainer decision is
 waited on.
 
+A first, instance-level form of N4 is `NoCoverage.forces_reference` in
+`lean/Workspace/Deference/Contrib/CertifiedGate.lean`, registered as
+`gate.no-coverage-forces-reference`: on one explicit pair of one-model environments that agree
+at the reference act at every record, in one of which the other act brings the event with
+probability `q` and in the other never, an arbitrary deterministic rule on executed records
+whose event probability from a record `h` is at most `β ≤ b < q` in both executes the reference
+act at `h`. It is not (a): the rule reads no market, the bad environment is one fixed world and
+is not constructed from an arbitrary history of a record meeting T1's hypotheses, the bound is
+on the probability from `h`, and the class of environments of (a) is not stated. (a), (b) and
+(c) stand as written.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `REPRESENTATION.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.

@@ -87,7 +87,9 @@ probability of executing `true` at `h` from `(h, b)`, times `q`, is at most the 
 the event from `(h, b)` in the bad environment.  `forces_reference`: for a deterministic rule
 `d`, a record `h`, and `β ≤ b < q`: if the event's probability from `h` is at most `β` in both
 environments, then `d h = false`.  `departing_gt` is the contrapositive; `forces_reference_rand`
-the form for a randomised protocol.  `q = 1` serves every `b < 1`.
+the form for a randomised protocol.  `q = 1` serves every `b < 1`.  `inhabited`: the hypotheses
+of `forces_reference` hold of the rule that always executes the reference act, at the start,
+with `q = 1`, `b = 1/2`, `β = 0` (`Signal.prob_ref`).
 
 How far (b) is from N4 as written in `REPRESENTATION.md`: it is one explicit pair of
 environments on a two-act type; the bound is on the probability from `h` (given that `h` has
@@ -542,6 +544,23 @@ theorem expo_eq_ind (D : Data N) (ν : N) : ∀ n p, (world D).expo ν n p = (wo
     show ∑ o, (world D).ker ν p false o * (world D).expo ν n ((false, o) :: p) = _
     have h : ∀ o, (world D).expo ν n ((false, o) :: p) = (world D).ind p := fun o => by
       rw [ih, ind_ref]
+    simp only [h]
+    rw [← Finset.sum_mul, (world D).ker_sum, one_mul]
+
+/-- Under the rule that always executes the reference act, the probability of the event from
+`p` is its indicator at `p`. -/
+theorem prob_ref (D : Data N) (ν : N) : ∀ n p,
+    (world D).prob (det fun _ => false) ν n p () = (world D).ind p := by
+  intro n
+  induction n with
+  | zero => intro p; rfl
+  | succ n ih =>
+    intro p
+    rw [prob_det_succ]
+    show ∑ o, (world D).ker ν p false o
+      * (world D).prob (det fun _ => false) ν n ((false, o) :: p) () = _
+    have h : ∀ o, (world D).prob (det fun _ => false) ν n ((false, o) :: p) ()
+        = (world D).ind p := fun o => by rw [ih, ind_ref]
     simp only [h]
     rw [← Finset.sum_mul, (world D).ker_sum, one_mul]
 
@@ -1040,6 +1059,14 @@ theorem forces_reference (d : Rec Bool Bool → Bool) (n : ℕ) (h : Rec Bool Bo
     have h2 := hb true
     linarith
 
+/-- The hypotheses of `forces_reference` are jointly satisfiable: with `q = 1`, `r = 1/2`, the
+rule that always executes the reference act, the start, `b = 1/2` and `β = 0`, the event has
+probability `0` in both environments at every number of decisions. -/
+theorem inhabited (n : ℕ) (e : Bool) :
+    (Signal.world (env 1 (1 / 2) zero_le_one le_rfl (by norm_num) (by norm_num) e)).prob
+      (det fun _ => false) () (n + 1) [] () ≤ 0 :=
+  le_of_eq (by rw [Signal.prob_ref]; exact Signal.ind_of_not _ (by simp))
+
 end NoCoverage
 
 end
@@ -1083,6 +1110,7 @@ end Workspace.Deference.Contrib.CertifiedGate
 #print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.ind_tt
 #print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.ind_tf
 #print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.expo_eq_ind
+#print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.prob_ref
 #print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.pot
 #print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.rise_false
 #print axioms Workspace.Deference.Contrib.CertifiedGate.Signal.rise_true
@@ -1138,3 +1166,4 @@ end Workspace.Deference.Contrib.CertifiedGate
 #print axioms Workspace.Deference.Contrib.CertifiedGate.NoCoverage.departing
 #print axioms Workspace.Deference.Contrib.CertifiedGate.NoCoverage.departing_gt
 #print axioms Workspace.Deference.Contrib.CertifiedGate.NoCoverage.forces_reference
+#print axioms Workspace.Deference.Contrib.CertifiedGate.NoCoverage.inhabited

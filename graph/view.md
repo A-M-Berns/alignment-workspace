@@ -469,7 +469,7 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 28 node(s)
+- frame owner @A-M-Berns; holds 33 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 28 node(s)
+Owner @A-M-Berns; holds 33 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1212,10 +1212,15 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - design.protected-judgments-on-sampled-stretches (and)
 - design.protected-judgments-on-sampled-stretches.improvable (or)
 - called-off-bet.unbiased-on-realised-occasions (and)
+- called-off-bet.unbiased-on-realised-occasions.improvable (or)
 - called-off-bet.menu-unbiased-in-unit-interval (and)
 - called-off-bet.menu-unbiased-in-unit-interval.improvable (or)
 - design.inductor-learner-three-inequalities (and)
 - design.inductor-learner-three-inequalities.improvable (or)
+- gate.certified-potential-bound (and)
+- gate.certified-potential-bound.improvable (or)
+- gate.no-coverage-forces-reference (and)
+- gate.no-coverage-forces-reference.improvable (or)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4129,6 +4134,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - called-off-bet.menu-unbiased-in-unit-interval: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #187; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness
 - called-off-bet.menu-unbiased-in-unit-interval.unbounded-delay: State and prove the lemma for a patient schedule in place of a fixed lag, or give the record on which a test trader cannot stay solvent. (who: agent); files: lean/Workspace/Deference/Contrib/CalledOffLearner.lean, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
 - called-off-bet.unbiased-on-realised-occasions: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #187; decision: 2026-12-06--two-inductor-representation-signed-off
+- called-off-bet.unbiased-on-realised-occasions.traders-in-the-class: Check in the pinned library's strategy encoding that the called-off traders are emitted in polynomial time by a clocked machine that reads the revealed stages, or name what fails; EXISTENCE.md, section 5, gap (G1); this is part of work order 187. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md, lean/Workspace/Deference/Contrib/CalledOffBet.lean
 - causal-instantiation-defined: Write a note with the causal-instantiation definition and two worked examples, one static and one with a moving object. (who: agent)
 - caution-outpaces-capability: State J4 as a trajectory inequality using corr-caution-power's floored quantilizer bound per step and prove a cumulative harm bound under it. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-caution-power
 - certificate.advantage-estimate: round: prompts/2026-08-11-phase-ii-promotion; work order: ATTENTION #23
@@ -4219,8 +4225,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - dependent-type-of-procedure: Check whether the v2 definition of a decision procedure fixes the dependent typing flagged in the May 2026 plan, and file the repair as a proposed edit if it does not. (who: agent); files: projects/decision-theory/decision-problems-note-dump-2026-10-01/decision-problems-v2.md
 - desiderata-2-4-general: Draft, as a proposal beside the note, a replacement for the three-sources bullet of position statement v3 section 2 that derives each desideratum for general modifications or says which does not follow. (who: agent); files: projects/deference/corrigibility-note-dump-2026-10-01/position-statement-v3.md
 - design.bounded-authority-violations: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-conventions
-- design.inductor-learner-three-inequalities.balance-from-coin: Prove the strong law for the coin of the representation, §1, on paper, with the measurability it needs of the market and the policy; this is part (b) of work order 187. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
-- design.inductor-learner-three-inequalities.causal-existence: Write the paper proof of E1′ of the representation, checking its seven steps, or name the step that fails; this is work order 91. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
+- design.inductor-learner-three-inequalities.balance-from-coin: Check the proof on paper of BALANCE.md of the round (the strong law over selected episodes and the measurability it takes from EXISTENCE.md, Lemma 3), and state the three inequalities for the coupled run as holding with probability one where infinitely many episodes are selected; this is part (b) of work order 187. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md
+- design.inductor-learner-three-inequalities.causal-existence: Check the proof on paper of E1′ in EXISTENCE.md of the round, step by step against the paper, and close the gaps its confidence table names (polynomial-time emission of the test traders in the exact encoding; computability of the market against a machine model), or name the step that fails; this is work order 91. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
 - design.inductor-learner-three-inequalities: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #187; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness
 - design.protected-judgments-in-fact: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-conventions
 - design.protected-judgments-on-sampled-stretches: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-exploration-rulings; decision: 2026-12-05--design-theorem-exploration-recorded
@@ -4269,7 +4275,12 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - front-running-finite-time: Prove a finite-time front-running statement with a positive witness, replacing the asymptotic theorem's negative witness. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-exo-trader
 - future-self-maximal-expert: State Blackwell dominance among observable experts in logical induction precisely and try the counterexample first: an expert reading a channel the future self does not. (who: agent)
 - gap1-condensation-to-dd: State the minimality premise under which the agency correspondence theorem is true and prove it, taking the perfectly-condenses conditional as its form. (who: agent); files: Cleanroom/Udt/UdtCondenseDd/Correspond.lean
+- gate.certified-potential-bound.certificate-available: Exhibit, for one natural family of worlds in which the reference policy can itself bring the event about, a computable potential and charge meeting the fields of Potential and Charge and leaving some non-reference act within a budget below one, or show that none exists; ONEOFF.md, section 2; this is part of work order 190. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/ONEOFF.md, lean/Workspace/Deference/Contrib/CertifiedGate.lean
+- gate.certified-potential-bound: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #190; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness
+- gate.certified-potential-bound.unending-and-countable: State and prove in Lean the bound for the event ever occurring, under a measure on infinite records and for a countable class of models; ONEOFF.md, section 1, has the passage for finite sets on paper; this is part of work order 190. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/ONEOFF.md, lean/Workspace/Deference/Contrib/CertifiedGate.lean
 - gate.listed-event-cap: round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; work order: ATTENTION #180; decision: 2026-12-04--cap-on-listed-event-next; decision: 2026-12-04--cap-on-listed-event-recorded
+- gate.no-coverage-forces-reference.general-environments: Prove or refute N4 of the representation for an adviser rule that reads the revealed record and his own market, over a stated class of causal environments meeting the hypotheses of T1; this is work order 196, part (a) or (b). (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md, lean/Workspace/Deference/Contrib/CertifiedGate.lean
+- gate.no-coverage-forces-reference: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #196; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness
 - generalization-from-corrections: Restate the nearest-unblocked residue as a learning-theory statement (sample complexity of the overseers' intended concept from k corrections, with natural latents as the hypothesis class) and attach the stochastic natural-latents theorem of info-voi-latents where it applies. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/packages/info-voi-latents
 - generalized-lic-for-abstraction: List the generalizations of the criterion already in the repository (the normativity line, the clean room's BLI) and the market over arbitrary goods of the market logic sequence on LessWrong, with what each changes, against the needs of the abstraction problem statement. (who: agent)
 - geometric-udt-deference-theorem: Write the theorem statement, deference to a Geometric UDT construction given honest hypotheses, as a target note with its further assumptions listed, then build a finite model beside udt-endorse-policy. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/Cleanroom/Udt/UdtEndorsePolicy/
@@ -5244,10 +5255,13 @@ The outside option and the undescribed failure, each a cases node over the outco
 | called-off-bet.menu-unbiased-in-unit-interval.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | called-off-bet.menu-unbiased-in-unit-interval.residual | leaf/route | 2 (both) | given called-off-bet.menu-unbiased-in-unit-interval@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | called-off-bet.menu-unbiased-in-unit-interval.unbounded-delay | leaf/route | 2 (both) | given called-off-bet.menu-unbiased-in-unit-interval@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| called-off-bet.unbiased-on-realised-occasions.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 0 (informs no goal) |
-| called-off-bet.unbiased-on-realised-occasions.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
-| called-off-bet.unbiased-on-realised-occasions | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
-| called-off-bet.unbiased-on-realised-occasions.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| called-off-bet.unbiased-on-realised-occasions.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
+| called-off-bet.unbiased-on-realised-occasions.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
+| called-off-bet.unbiased-on-realised-occasions.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on called-off-bet.unbiased-on-realised-occasions (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| called-off-bet.unbiased-on-realised-occasions | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 3 |
+| called-off-bet.unbiased-on-realised-occasions.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 3 |
+| called-off-bet.unbiased-on-realised-occasions.residual | leaf/route | 2 (both) | given called-off-bet.unbiased-on-realised-occasions@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| called-off-bet.unbiased-on-realised-occasions.traders-in-the-class | leaf/route | 2 (both) | given called-off-bet.unbiased-on-realised-occasions@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | capability-beyond-oversight.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 1 |
 | capability-beyond-oversight.complete | leaf/completeness | 2 (both) | AI number | open | 1 | 1 |
 | capability-beyond-oversight | and | 2 (both) |  | open | 1 | 1 |
@@ -5845,12 +5859,27 @@ The outside option and the undescribed failure, each a cases node over the outco
 | gandhi-argument-assumes-flat-utility | leaf/step | 2 (both) | AI number | open | 1 | 0 (informs no goal) |
 | gap1-condensation-to-dd | leaf/question | 2 (both) | AI number, given policy-grouping-argument | open | 0 | 7 |
 | gate-is-legitimacy | leaf/step | 2 (both) | AI number, held by legitimacy | open | 0 | 0 (informs no goal) |
+| gate.certified-potential-bound.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 4 |
+| gate.certified-potential-bound.certificate-available | leaf/route | 2 (both) | given gate.certified-potential-bound@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| gate.certified-potential-bound.complete | leaf/completeness | 2 (both) |  | open | 0 | 4 |
+| gate.certified-potential-bound.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on gate.certified-potential-bound (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| gate.certified-potential-bound | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 4 |
+| gate.certified-potential-bound.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
+| gate.certified-potential-bound.residual | leaf/route | 2 (both) | given gate.certified-potential-bound@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| gate.certified-potential-bound.unending-and-countable | leaf/route | 2 (both) | given gate.certified-potential-bound@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | gate.listed-event-cap.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | gate.listed-event-cap.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
 | gate.listed-event-cap.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on gate.listed-event-cap (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
 | gate.listed-event-cap | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 6 |
 | gate.listed-event-cap.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 6 |
 | gate.listed-event-cap.residual | leaf/route | 2 (both) | AI number, given gate.listed-event-cap@valid, given: conditionals not judged | open | 0 | 2 |
+| gate.no-coverage-forces-reference.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
+| gate.no-coverage-forces-reference.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
+| gate.no-coverage-forces-reference.general-environments | leaf/route | 2 (both) | given gate.no-coverage-forces-reference@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| gate.no-coverage-forces-reference.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on gate.no-coverage-forces-reference (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
+| gate.no-coverage-forces-reference | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 3 |
+| gate.no-coverage-forces-reference.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 3 |
+| gate.no-coverage-forces-reference.residual | leaf/route | 2 (both) | given gate.no-coverage-forces-reference@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | gated-average-translation-reading | leaf/step | 2 (both) | AI number | open | 1 | 0 (informs no goal) |
 | general-modification-object.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 1 | 1 |
 | general-modification-object.complete | leaf/completeness | 2 (both) | AI number | open | 1 | 1 |
@@ -7795,4 +7824,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 68af6ab489d0ff73d0cba2fd -->
+<!-- generated_hash: ab62dab21bac47bcec11a461 -->

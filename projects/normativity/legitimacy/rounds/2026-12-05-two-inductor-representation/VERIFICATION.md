@@ -1,14 +1,19 @@
-# Verification register: the lemma for a menu, and T1's three inequalities
+# Verification register: the lemma for a menu, T1's three inequalities, and the one-off bound
 
-Two registered results, both in `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`
-(namespace `Workspace.Deference.Contrib.CalledOffLearner`), both `lean-proved`, both answering
-item 187 in part. The lemma in its smallest form is registered separately and its register is
-`CURRENT.md`. Names are provisional.
+Four registered results, all `lean-proved`. Two are in
+`lean/Workspace/Deference/Contrib/CalledOffLearner.lean` (namespace
+`Workspace.Deference.Contrib.CalledOffLearner`) and answer item 187 in part; two are in
+`lean/Workspace/Deference/Contrib/CertifiedGate.lean` (namespace
+`Workspace.Deference.Contrib.CertifiedGate`) and answer items 190 and 196 in part. The lemma in
+its smallest form is registered separately and its register is `CURRENT.md`. Names are
+provisional.
 
 | claim | statement of record |
 |---|---|
 | `called-off-bet.menu-unbiased-in-unit-interval` | `menu_unbiased` |
 | `design.inductor-learner-three-inequalities` | `Learner.T1` |
+| `gate.certified-potential-bound` | `cap_thr` |
+| `gate.no-coverage-forces-reference` | `NoCoverage.forces_reference` |
 
 ## How to rerun
 
@@ -17,7 +22,12 @@ item 187 in part. The lemma in its smallest form is registered separately and it
   `[propext, Classical.choice, Quot.sound]`, 13 `[propext, Quot.sound]` and 19 no axiom. No
   `sorry`, no `axiom`, no `maxHeartbeats`. `python3 tests/audit_axioms.py` at the repository
   root re-elaborates it.
-- Exact arithmetic: `python3 run.py` in this directory (22 checks), or `python3 tests/run.py`.
+- Lean: from `lean/`, `lake build Workspace.Deference.Contrib.CertifiedGate`. A `#print axioms`
+  line for each of its 94 declarations; 93 report `[propext, Classical.choice, Quot.sound]` and
+  one no axiom. No `sorry`, no `axiom`, no `maxHeartbeats`.
+- Exact arithmetic: `python3 run.py` in this directory (34 checks), or `python3 tests/run.py`.
+  The checks named `cg.*` recompute the numbers of the witness of `CertifiedGate.lean` and
+  enumerate the two bounds on small worlds.
 
 ## Objects
 
@@ -133,17 +143,128 @@ forecast days. (B3)'s range clause and the coarse bound on violations are not in
   realised unit gain is zero (`Wit.Ok.flat`), so no account trader exploits the market
   (`TBet.Hyp.not_exploits_of_flat`): its wealth moves at episode `0` and never again.
 
+## `cap_thr`: the one-off bound with certified potentials
+
+The objects are those of `lean/Workspace/Deference/Contrib/ExposureGate.lean`: an executed
+record `Rec O A`, a `World O A M` (a kernel for each model, positive prior weights summing to
+one, a reference policy, an event closed under extension), a `Protocol O A B` (at a record and
+a bookkeeping state, a law over the executed act and the next bookkeeping state, the same
+under every model), `prob P μ n p b` (the probability under `μ` that the event has occurred
+`n` decisions after `(p, b)`), `post` and `spent`. All index sets are finite. `World.T` and
+`World.expo` are not used.
+
+- `Potential W`: `U ν p ∈ [0, 1]`, `U ν p = 1` on the event, and
+  `Σ_o ker ν p (ref p) o · U ν ((ref p, o) :: p) ≤ U ν p`.
+- `rise W K ν p a = Σ_o ker ν p a o · U ν ((a, o) :: p) − U ν p`.
+- `Charge W K C` for a candidate-set map `C : Rec → Finset M`: `c p a ≥ 0`, and
+  `c p a ≥ rise W K ν p a` for every `ν ∈ C p`.
+- `Complies P c Λ`: at every record, if `spent c p ≤ Λ` then every outcome of positive
+  probability under `P.step p b` keeps `spent c p + c p a ≤ Λ`.
+- `pexcl W P C μ n p b`: the probability under `μ` that `μ ∉ C` at some decision among the next
+  `n`; it is `1` at the first record with `μ ∉ C p` and is not continued past it.
+- `thr W δ p = {ν : δ · w ν ≤ post ν p}`.
+
+**Statement.** For `0 ≤ δ`, a potential `K`, a charge `c` for `thr W δ`, `0 ≤ Λ` and
+`Complies P c.c Λ`: for every model `μ`, every `n` and `b`,
+`prob P μ n [] b ≤ K.U μ [] + Λ + δ`.
+
+| part of the dispatch | declarations | what is proved |
+|---|---|---|
+| 1, T3′ for every finite horizon | `cap_from`, `cap`, `cap_min`, `cap_of_coverage` | from every record within the budget and for an arbitrary `C`: `prob ≤ U μ p + (Λ − spent p) + pexcl`; from the start; with `min 1`; with `pexcl ≤ δ` as a named hypothesis |
+| 2, coverage | `pexcl_thr_le_odds`, `pexcl_thr_le`, `cap_thr` | `pexcl W P (thr W δ) μ n [] b ≤ δ` for every protocol, model, `n`, `b` and prior weight; hence the statement |
+| 3, a witness | `Witness.*` | below |
+| 4 (a), no budget | `NoBudget.charge_le`, `prob_always`, `tends` | one model, the act brings the event with probability `ε`: every charge of `maxCharge` is at most `ε`; always acting gives `1 − (1 − ε)^n`; for `ε > 0` and `b < 1` some `n` exceeds `b` |
+| 4 (b), no coverage | `NoCoverage.*` | next section |
+
+**How the bound is proved.** One backward induction on `n` that splits on `μ ∈ C p`. Where `μ`
+is excluded, `pexcl = 1 ≥ prob`. Where it is a candidate, the charge covers the rise of
+`U μ`, the gate gives the budget for the next record, and the induction hypothesis is averaged
+over the step. Nothing is conditioned on there being no exclusion, and no likelihood is
+assumed positive. Coverage: at a record of positive likelihood under `μ`,
+`pexcl ≤ δ · w μ · odds μ p`, the right-hand side being `δ` times the mixture likelihood over
+the likelihood of `μ`, whose average over the next observation under `μ` is its present value.
+
+**Fields that no proof of the bound uses:** `Potential.superharmonic`, `Potential.le_one`,
+`Charge.nonneg`. Superharmonicity is used by `maxCharge_ref`: the charge "largest positive part
+of the rise over the candidate set" (`maxCharge`) is `0` at the reference act.
+
+**The witness** (`Witness`; `run.py`, `cg.*`). Acts: `false` the reference act, `true`. The
+event: an executed `true` followed by the observation `true`.
+
+| | truth | pessimist |
+|---|---|---|
+| prior weight | `1/2` | `1/2` |
+| observation `true` after the reference act | `1/2` | `1/20` |
+| event after the act `true` | `1/10` | `9/10` |
+| posterior after the reference act and `true` | `10/11` | `1/11` |
+| posterior after the reference act and `false` | `10/29` | `19/29` |
+
+`δ = 1/4`, so a model is a candidate while its posterior weight is at least `1/8`; `Λ = 1/5`;
+the potential is the indicator of the event, which in these worlds is each model's probability
+of the event under the reference policy at every number of decisions (`Signal.expo_eq_ind`);
+the charge is `maxCharge`. At the start both models are candidates and the charge of `true` is
+`9/10 > 1/5` (`chg_start`): no complying protocol executes it there (`blocked_start`). After
+the reference act and the observation `true` the pessimist is out (`thr_after`), the charge is
+`1/10` (`chg_after`) and fits (`permitted_after`). After the observation `false` both remain
+and the charge stays `9/10` (`chg_other`). `Witness.proto` departs exactly at the record
+"reference act, `true`"; it complies (`complies`) and reaches that record with probability
+`1/2` under the truth (`departs`). Under the truth the event has probability `1/20` two
+decisions on (`prob_eq`); the bound is `0 + 1/5 + 1/4 = 9/20` at every `n` (`bound`,
+`numbers`).
+
+**Against the representation's T3′.** Finite sets and each finite `n`, where T3′ has a
+filtration and "ever" (`ONEOFF.md` has that passage on paper). The charge is asked to bound the
+rise and to be non-negative, which is what the supremum of positive parts gives. Coverage is
+not a hypothesis of `cap_thr`: the threshold rule supplies it, for every model of the class;
+`cap_of_coverage` is the form with coverage assumed. `Complies` is asked at every record
+within the budget, reachable or not.
+
+## `NoCoverage.forces_reference`: an instance-level form of N4
+
+`Signal.world D`: two acts as above; after the reference act the observation is `true` with
+probability `D.r ν`, after `true` with probability `D.q ν`. `NoCoverage.env q r … e` is a
+one-model world for each `e`, with the same `r`, and with `q` for `e = true` (bad) and `0` for
+`e = false` (good). `det d` executes `d p` at `p`.
+
+**Statement.** For `d : Rec Bool Bool → Bool`, `n`, a record `h`, `b < q` and `β ≤ b`: if in
+both environments `prob (det d) () (n + 1) h () ≤ β`, then `d h` is the reference act.
+
+Beside it: `ker_agree`, `lik_agree` (the two environments have the same kernel at the reference
+act at every record, so every record of reference acts has the same likelihood in both);
+`ref_harmless`, `good_harmless`; `bad_departs`, `forces_reference_rand` (for a protocol with
+bookkeeping: the probability of executing `true` at `h`, times `q`, is at most `β`);
+`departing_gt`. **Witness:** `NoCoverage.inhabited`, with `q = 1`, `r = 1/2`, the rule that
+always executes the reference act, `h = []`, `b = 1/2`, `β = 0`.
+
+**How far this is from N4.** One explicit pair of environments on a two-act type. The rule
+reads the executed record and no market. The bound is on the probability from `h`, given that
+`h` has been reached; it is unconditional only for `h = []`. The bad environment is one fixed
+world: it is not constructed from an arbitrary history of a record meeting T1's hypotheses, and
+no hypothesis of T1 appears. No candidate set appears; the link to coverage is that nothing the
+reference policy reveals separates the two environments. The proof uses the bad environment's
+half of the hypothesis only. `h` is not required to consist of reference acts.
+
 ## What this does not establish
 
-- That any account trader is efficiently computable; hence nothing yet about a logical
-  inductor in the library's sense.
-- Existence of a market meeting the hypotheses for any record but the witness's, which is
-  periodic and deterministic. E1′ is a target.
-- (B4). `Balance` is a hypothesis; no coin and no probability is in the file.
+- That any account trader is efficiently computable in the library's sense; hence nothing yet
+  about a logical inductor in the library's sense. `EXISTENCE.md` §5 argues on paper that the
+  account traders belong to a class of clocked record-reading machines, with a named gap.
+- Existence, in Lean, of a market meeting the hypotheses for any record but the witness's,
+  which is periodic and deterministic. `EXISTENCE.md` proves E1′ on paper; no machine and no
+  outside reader has checked it.
+- (B4), in Lean. `Balance` is a hypothesis; no coin and no probability is in
+  `CalledOffLearner.lean`. `BALANCE.md` proves it on paper with probability one where
+  infinitely many episodes are selected.
+- For the one-off bound: a measure on infinite records and the event ever occurring
+  (`ONEOFF.md`, on paper); a countable class; N3a and N3b; that any adviser built from a market
+  complies with the gate or has a certified potential; a computable certified charge where the
+  reference policy carries risk; that a useful act ever passes the gate outside the witness.
+- N4 as the representation states it, and T4.
 - Learning beyond one wrong forecast. The witness's market is right from episode `1`.
 - That the families' conditions are the intended sentences: a family is asked only that its
   condition is settled as realised exactly on its sample.
 - A rate; a delay that is not uniformly bounded; usefulness; anything about a principal who is
   an inductor.
-- The bridges are the executor's reading, estimated in the map at `[0.7, 0.92]` for the lemma
-  and `[0.55, 0.85]` for T1, with reasons.
+- The bridges are the executor's reading, estimated in the map at `[0.7, 0.92]` for the lemma,
+  `[0.55, 0.85]` for T1, `[0.65, 0.9]` for the one-off bound and `[0.85, 0.97]` for the
+  instance without coverage, with reasons.

@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1904 names, 941 of them Lean only
+## deference — 1926 names, 952 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -36,6 +36,7 @@ change, and the count of those is the size of the free choice remaining.
 | `canCorrectFuture_measures_advisor_cooperation` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_measures_advisor_cooperation` |
 | `canCorrect_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrect_iff` |
 | `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
+| `cap_thr` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CertifiedGate.cap_thr` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
 | `conclusion2` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion2` |
@@ -65,6 +66,7 @@ change, and the count of those is the size of the free choice remaining.
 | `fidelityScore_corrigible` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.fidelityScore_corrigible` |
 | `flood_below_asking` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.PostStatement.PostHypotheses.flood_below_asking` |
 | `flood_raises_pending` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.flood_raises_pending` |
+| `forces_reference` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CertifiedGate.NoCoverage.forces_reference` |
 | `forecloses_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.forecloses_iff` |
 | `generic_corrigible` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.generic_corrigible` |
 | `gradeRegister_strict` | theorem | 2026-08-11-phase-ii-promotion | registry, note | `Workspace.Deference.Contrib.CertificateBounds.gradeRegister_strict` |
@@ -636,6 +638,26 @@ change, and the count of those is the size of the free choice remaining.
 | `p` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.p` |
 | `v` | def | 2026-08-11-phase-ii-promotion | wiki, note, prose | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.v` |
 | `vhat` | def | 2026-08-11-phase-ii-promotion | Lean only | `Workspace.Deference.Contrib.CertificateBounds.WorkedCase.vhat` |
+| `Charge` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CertifiedGate.Charge` |
+| `Complies` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CertifiedGate.Complies` |
+| `D` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Witness.D` |
+| `D` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.NoBudget.D` |
+| `Data` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.Signal.Data` |
+| `K` | abbrev | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Witness.K` |
+| `Potential` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.Potential` |
+| `always` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CertifiedGate.NoBudget.always` |
+| `chg` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.Witness.chg` |
+| `d` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Witness.d` |
+| `det` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.det` |
+| `env` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.NoCoverage.env` |
+| `maxCharge` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.maxCharge` |
+| `pexcl` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.pexcl` |
+| `pot` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.Signal.pot` |
+| `proto` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.Witness.proto` |
+| `rise` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.rise` |
+| `thr` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CertifiedGate.thr` |
+| `world` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Signal.world` |
+| `world` | abbrev | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Witness.world` |
 | `best` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.best` |
 | `fair` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.fair` |
 | `flipW` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.flipW` |

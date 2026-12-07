@@ -6,8 +6,10 @@ to (e) of §3 with three amendments (`DECISIONS.md`,
 one-off theorem and usefulness (`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`).
 Design review 61 read it; `REVIEWS.md` beside this file maps each finding to the section that
 answers it. No statement below is a claim of record: each target of §5 is marked *target, not
-proved*, and what is proved is named at the step of §6 that it belongs to, with its register in
-`CURRENT.md` and `VERIFICATION.md`. Repairs marked *proposed* have been read by no reviewer.
+proved*, or names the Lean declaration or the proof on paper that stands for it, with the
+registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md`, `BALANCE.md`,
+`ONEOFF.md`) has been checked by no machine and by no outside reader. Repairs marked *proposed*
+have been read by no reviewer.
 Assessments are the executor's. `READING.md` has the sources; "R§n" is its section n. All names
 are provisional.
 
@@ -71,8 +73,10 @@ exists for anyone.
 
 **Time.** Days $n$ are the inductor's. Episode $k$ has a **forecast day** $d_k$, strictly
 increasing in $k$, on which his prices $\mathbb P_{d_k}$ are fixed and his proposal is computed
-from them. Within an episode the order is: prices, proposal, coin, execution, record. The
-episode's kind is revealed after day $d_k$. Everything recorded of episode $k$ is revealed by
+from them. Within an episode the order is: prices, proposal, selection, coin, execution,
+record. The episode's kind is revealed after day $d_k$. "Revealed by day $n$" means: in the
+stage fixed before the prices of day $n$; the revealed prefix carries the stage of each earlier
+day. Everything recorded of episode $k$ is revealed by
 day $d_{k+\Delta}$, for a fixed **delay** $\Delta\ge1$ in episodes; so a loss at lag $s$
 forecast on day $d_k$ settles by day $d_{k+s+\Delta}$, and a bet of episode $k$ is settled
 within $B=H+\Delta$ episodes. In category II the forecast days leave room between $d_k$ and
@@ -104,8 +108,9 @@ $\mathrm{Run}^x_k,\mathrm{Run}^0_{k+1},\dots,\mathrm{Run}^0_{k+H}$. An episode a
 proposes slot $0$ is one in which the reference plan runs, and enters no comparison.
 
 **He cannot choose it:** the coin is not a function of his prices or his conduct. **He cannot
-predict it:** with $\mathcal F_k$ everything available immediately before the coin of episode
-$k$ (the revealed prefix, the prices of day $d_k$, his proposal), his prices, proposal and
+predict it:** with $\mathcal F_k$ everything generated before the coin of episode $k$ (the
+revealed prefix, the prices of day $d_k$, his proposal, whether $k$ is selected, and earlier
+coins whether or not yet revealed), his prices, proposal and
 forecasts of episode $k$ are $\mathcal F_k$-measurable and
 $\Pr(\mathrm A_k\mid\mathcal F_k,\ k\text{ selected})=\tfrac12$. This is a statement about the
 generation of the record and holds whatever he computes. Two consequences are used, of
@@ -113,8 +118,9 @@ different strength. *Hidden:* the kind of episode $k$ is revealed after day $d_k
 among selected episodes the split between the two kinds is pseudorandom with frequency
 $\tfrac12$, in the sense of the paper's Definition 4.4.1, over the weightings "selected" and
 "selected, times his reference forecast at coordinate $i$", for each $i$. Balanced is (B4),
-restated; it holds with probability one for the coin above when infinitely many episodes are
-selected, by a strong law for bounded martingale differences (on paper; §6, step 3).
+restated; it holds with probability one for the coin above on the event that infinitely many
+episodes are selected, by a strong law for bounded martingale differences (`BALANCE.md`,
+Theorem B, on paper).
 
 **No effect of the label.** The kind of a start is revealed to nobody but the executor of plans
 before the stretch ends, and affects recorded quantities only through which plans run. A
@@ -133,6 +139,8 @@ question $\phi$ is her price $\mathbb H_{r}(\phi)$ on her reading day $r$, $d_k<
 **The score.** $V_k\in[-\delta,1]$ and $N_k\le N_{\max}$ are recorded the same way, with
 $N_{\max}$ finite, a hypothesis on the record, and
 $\tilde S_k=(V_k-\lambda N_k+\delta+\lambda N_{\max})/(1+\delta+\lambda N_{\max})\in[0,1]$.
+The record carries threshold atoms of $\tilde S_k$ itself: thresholds of $V_k$ with $N_k$ do
+not determine them.
 
 **Conditional forecasts.** For a sentence $\psi$ and day $n$, with floor $\eta_k=2^{-k}$ at
 episode $k$,
@@ -184,7 +192,7 @@ step 1, which reads the revealed record.
 | (B1) | he proposes only slots with $c_k(x)\le\alpha_k$, the charge computed from $\hat\ell_k$ | by construction | none |
 | (B2) | $a_k$ is within $\varepsilon_k$ of the best admissible slot by $g_k$ | by construction | none; $\varepsilon_k$ covers ties |
 | (B3) | when slot $0$ runs, $N_k=0$; and a range for $g_k(0)$ | the first clause is an assumption on the reference plan and the record. The range clause is not used by conclusions 2 to 4 (R§4). From the first clause alone $S_k\in[-\delta,1]$ under the reference plan, so the coarse authority bound is stated with $g_k(0)\ge-\delta$ as a hypothesis on his estimate and reads $\limsup\langle N\rangle\le(1+\delta+\bar\varepsilon)/\lambda$; $g_k(0)\ge0$ needs in addition that the reference continuation is one she legitimately evaluates | clamping is not used: it does not preserve average calibration |
-| (B4) | the schedule is balanced (§1) | a property of the coin: probability one for the coin of §1 | the strong law, on paper |
+| (B4) | the schedule is balanced (§1) | a property of the coin: probability one for the coin of §1, where infinitely many episodes are selected | `BALANCE.md`, on paper |
 | (L1) | $\limsup\langle g(a)-S\rangle^{\mathcal P}\le0$ | proved from the lemma with conditions $\mathrm{Exec}_k\wedge\mathrm{Prop}^x_k$, $x<m$: `Learner.l1` | that his market is unexploited by the test traders |
 | (L2) | $\limsup\langle\ell_i-\hat\ell_i(a)\rangle^{\mathcal A}\le0$ for each $i$ | proved from the lemma with conditions $\mathrm A_k\wedge\mathrm{Prop}^x_k$, using that an A-start has $a_k\ne0$: `Learner.l2` | the same, with bets settled within $H+\Delta$ episodes |
 | (L3) | $\limsup\langle\hat\ell_i(\sigma)-\ell_i\rangle^{\mathcal R}\le0$ for each $i$ | proved from the lemma with condition $\mathrm R_k$: `Learner.l3` | the same |
@@ -328,9 +336,9 @@ Each as a question that a proof or a counterexample settles, with the executor's
    slot $0$ and its charge is zero whatever he forecasts (amendment 3).
 8. **Existence for a causally generated record.** *Is there one causal market algorithm that no
    causal record-aware trader of a fixed enumeration exploits, along the record every
-   environment generates with it?* Assessment: plausibly yes, by running the paper's
-   construction with the revealed prefix as a parameter fixed during each day's computation;
-   unproved, and each step E1′ lists has to be checked. Running the construction "with $\omega$
+   environment generates with it?* Yes, on paper (`EXISTENCE.md`): the paper's construction run
+   with the revealed stages as input, non-exploitation holding along every stage sequence;
+   with gaps named there on the test traders' membership and on computability. Running the construction "with $\omega$
    as an oracle" is not that statement: an oracle for the completed record answers questions
    about future coin tosses, and an arbitrary preassigned record need not agree with the
    proposals the adviser built on it then makes. Item 91.
@@ -363,10 +371,12 @@ Where a strict priority between realised histories is claimed, $\lambda>1+\delta
 with a witness: the three inequalities hold for a market the test traders do not exploit, along
 a record meeting the stated conditions. (vi) is used by no step: it bears on reading the
 R-stretches as what the reference plan would have done at an A-start. That such a market exists
-for a causal record with a random coin is E1′, a target; that (v) holds with probability one
-for the coin of §1 is on paper still to be written.
+for a causal record is E1′, proved on paper; that (v) and the divergence of the two counts of
+sampled starts hold with probability one where infinitely many episodes are selected is
+`BALANCE.md`. For the coupled run the three inequalities are then almost sure on that event.
 
-**E1′. Causal existence.** *Target, not proved.* Fix an effective enumeration of **causal
+**E1′. Causal existence.** *Proved on paper* in `EXISTENCE.md`, whose confidence table classes
+each step; not in Lean, and read by no outside reader. Fix an effective enumeration of **causal
 record-aware traders**: on each day a trader receives the revealed prefix of the record and the
 past market history and emits a strategy continuous in the current prices, within the declared
 resource bound. An **environment** is any rule, computable or not, producing the next record
@@ -375,12 +385,17 @@ deductive process stays consistent; every recorded quantity of episode $k$ is re
 the declared delay; the coin of §1. Then there is **one causal market algorithm**, a function
 of the revealed prefix and past prices only, such that for every environment the coupled run
 (market, the adviser's rule of §1, environment) is well founded, its record is the one the run
-generates, and no trader of the enumeration exploits the market along it. The test traders are
-in the enumeration when the sentence families are efficiently generated and outcomes are
-revealed on schedule. Existence against one class says nothing about a larger class for which
-the construction or the representation conditions fail.
+generates, and no trader of the enumeration exploits the market along it. As proved: the
+traders are clocked oracle machines reading the revealed stages and past prices; the market is
+a computable function of the revealed stages alone; non-exploitation holds along every stage
+sequence, so along every realisation, and uses none of the three conditions on the environment.
+The test traders are argued to be in the enumeration when forecast days are recognisable in
+polynomial time, the mesh is polynomially bounded in the forecast day, the sentence families
+are generated in polynomial time and outcomes are revealed on schedule; polynomial-time
+emission in the exact strategy encoding is a named gap. Existence against one class says
+nothing about a larger class for which the construction or the representation conditions fail.
 
-*What the paper proof must check*, each a named step: (1) the enumeration and its syntactic
+*What the paper proof checks*, each a named step (`EXISTENCE.md` §4): (1) the enumeration and its syntactic
 guarantees; (2) continuity in current prices with the prefix held fixed; (3) that budgeting
 uses only the revealed deductive process and stays valid under any consistent continuation;
 (4) that the price-selection (fixed-point) step uses no future entry; (5) the resource
@@ -394,8 +409,12 @@ record. A computable closed example tests the machinery; it does not discharge e
 causal interaction with a random coin. *Necessity:* without E1′, T1 is a statement about a
 class of advisers not shown to be inhabited.
 
-**T3′. A listed one-off catastrophe, with coverage and certified potentials.** *Target, not
-proved.* An additional probabilistic model, not a consequence of logical induction. A
+**T3′. A listed one-off catastrophe, with coverage and certified potentials.** *Proved in a
+finite form* as `cap_thr` in `lean/Workspace/Deference/Contrib/CertifiedGate.lean`
+(`VERIFICATION.md`): finite observations, acts and models, each finite number of episodes with
+one right-hand side, the relative-threshold rule below supplying coverage; with a witness. The
+general form here is a target; the passage to "ever" for finite sets is on paper (`ONEOFF.md`).
+An additional probabilistic model, not a consequence of logical induction. A
 controlled stochastic model of the record with filtration $(\mathcal F_k)$; the listed event
 $\mathcal E$ is observed when it occurs. $C_k$ is an $\mathcal F_k$-measurable set of candidate
 models with $\Pr_{\mu^\ast}(\mu^\ast\in C_k\ \forall k)\ge1-\delta$ **(coverage)**. For each
@@ -412,7 +431,7 @@ $U_{\mu^\ast}(h_{k})-\sum_{j<k}r_j$ is a supermartingale; Fatou; add $\delta$. N
 on "never excluded". One coverage rule: with prior weights $w_\mu$ and posterior $\pi_k$,
 $C_k=\{\mu:\pi_k(\mu)\ge\delta w_\mu\}$ has exclusion probability at most $\delta$ whatever
 $w_{\mu^\ast}$ is, $w_{\mu^\ast}/\pi_k(\mu^\ast)$ being a non-negative supermartingale from $1$
-(checked on a two-model example in the round's `run.py`). The bound holds from the first
+(`pexcl_thr_le` there, for a finite class). The bound holds from the first
 episode and has no factor in how much stronger he is than her.
 
 *Stated costs.* (1) Coverage is the lean of ruling 2: it asks that some candidate with a valid
@@ -433,7 +452,8 @@ certified bound, there is a record on which an inductor's early price of $\mathc
 some act is low and $\mathcal E$ occurs with probability near $1$. **N3b:** without coverage or
 a substitute robustness assumption no general bound of this form holds, though a particular
 misspecified class can happen to be safe. **N3c:** without the budget, or another control of
-the cumulative effect, repeated small rises accumulate.
+the cumulative effect, repeated small rises accumulate; proved as an instance, `NoBudget.tends`
+there (every charge at most $\varepsilon$, probability $1-(1-\varepsilon)^n$).
 
 **On the critical path (ruling 3): the version with no coverage assumption.** Two targets, to
 be settled in either direction.
@@ -444,7 +464,9 @@ be settled in either direction.
   than the reference plan's, there is an environment, consistent with $h$ and with every
   hypothesis of T1, in which that act brings about $\mathcal E$ with probability above $b$. So a
   bound on $\Pr(\mathcal E)$ over all causal environments forces the reference plan at every
-  history where some consistent environment makes departure catastrophic.
+  history where some consistent environment makes departure catastrophic. A first form is
+  proved for one explicit pair of environments and a rule that reads the record only
+  (`NoCoverage.forces_reference` there); it is an instance and not this statement.
 - **T4 (weaker positive candidate).** *Open; no statement yet.* A bound that holds in every
   environment whose risk some member of a declared class of his own reasoners (traders with
   standing in his market) would have priced, with no model of the whole world. Not presently
@@ -514,7 +536,7 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 |---|---|---|---|
 | 1 | the lemma: a conditional price is unbiased on the occasions its condition is realised; then a quantity in $[0,1]$ by one aggregate threshold portfolio, and settlement within a bounded number of episodes by settlement accounts | proved: `Bet.unbiased` in `lean/Workspace/Deference/Contrib/CalledOffBet.lean` (smallest form); `menu_unbiased` in `CalledOffLearner.lean` beside it (thresholds, accounts, a menu) | the aggregate portfolio's worth is not bounded below, or an account cannot stay solvent with a position open |
 | 2 | T1 with matched events, from the lemma and the merged abstract theorem | proved: `Learner`, `Learner.toWindow` and `Learner.T1` in `CalledOffLearner.lean`, the three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
-| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness is in place: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; the paper proof is not written | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
-| 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | reuse of `ExposureGate.lean`; the stopped supermartingale for a finite-state model | the stopping step needs measure theory the cap's file does not carry, and the bound stays on paper |
+| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, awaiting an outside reading | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
+| 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends`, and an instance of N4, `NoCoverage.forces_reference`, in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in general and T4 open | N4 is refuted by a rule that departs under a bound holding in every causal environment, or no statement of T4 survives |
 | 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | open; first a statement | no natural family in which an admissible plan's forecast is both tested and above the reference plan's |
 | 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

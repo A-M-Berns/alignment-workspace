@@ -63,9 +63,23 @@ bound `U(h_0) + Λ + δ`, by stopping at the first exclusion of the true law. It
 coverage asks that some certified candidate describes the true law, the principal's part
 included; the gate changes the feasible set of his choice; blocking by a false candidate ends
 only on evidence the followed policy produces; a computable gate needs effective updates and
-certified bounds; the gate stands beside his market. With its necessity statements N3a to N3c
-it is a target, not proved, and it is the form with a class of models. The form with no
-coverage assumption is item 196.
+certified bounds; the gate stands beside his market. It is the form with a class of models.
+The form with no coverage assumption is item 196.
+
+A finite form of T3′ is in `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (finite
+observations, acts, models and bookkeeping; every finite number of decisions with one
+right-hand side): `cap_from` and `cap` for an arbitrary candidate-set map, with the probability
+of the true model's first exclusion as the third term; `pexcl_thr_le`, that the candidate set
+"posterior weight at least `δ` times prior weight" excludes a model with probability at most
+`δ` under that model; and `cap_thr`, the bound `U(h_0) + Λ + δ`, registered as
+`gate.certified-potential-bound` with a two-model witness in which the gate blocks an act at
+the start and permits it after an observation that removes the pessimistic candidate. N3c is
+there as `NoBudget.tends`: with every charge at most `ε` and no budget the event's probability
+is `1 − (1 − ε)^n`. The passage to the event ever occurring, and what a computable gate needs,
+are on paper in `ONEOFF.md` of that round. Not done: N3a and N3b; a measure on infinite
+records and a countable class in Lean; a computable certificate in a world where the reference
+policy carries risk; and parts (a) and (b) of this item's deliverable, which ask for the form
+without a law of the world.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

@@ -14,6 +14,9 @@ menu.*     the slot indicators of a menu sum to the sample's.
 wit.*      the witness of CalledOffLearner.lean: with a condition priced at 1/2 by an even
            mixture of two worlds that agree on the thresholds, the conditional forecast is the
            truth and every realised unit gain is zero; on day 0 the score forecast is 0.
+cg.*       CertifiedGate.lean: the witness's posteriors, candidate sets, charges, event
+           probability and bound; the stopped bound and the coverage bound by enumeration; the
+           instance without a budget; the pair of environments without coverage.
 
 Every number is a fractions.Fraction; the random draws are seeded and rational.
 """
@@ -183,6 +186,154 @@ check("wit.flat: every realised unit gain is zero from episode 1 on", bad[1] == 
 check("wit.half: the forecast of a quantity equal to 1/2 is 1/2 at mesh 2 (k + 1)", bad[2] == 0)
 day0 = sum(fc(F(0), b, F(1, 2)) for b in (F(0), F(1, 2), F(1)))
 check("wit.early: with the score atom priced at 0 on day 0 the forecast is 0, against 1/2", day0 == 0)
+
+
+# cg: the witness and the necessity instances of CertifiedGate.lean.  A two-act world: after
+# the reference act (False) the observation is True with probability r[m]; after the act True
+# it is True with probability q[m], and that is the event.  A record is a tuple of
+# (act, observation), oldest first.
+def ker(m, a, o, q, r):
+    x = q[m] if a else r[m]
+    return x if o else 1 - x
+
+
+def lik(m, p, q, r):
+    out = F(1)
+    for a, o in p:
+        out *= ker(m, a, o, q, r)
+    return out
+
+
+def post(m, p, q, r, w):
+    mix = sum(w[v] * lik(v, p, q, r) for v in w)
+    return w[m] * lik(m, p, q, r) / mix if mix else F(0)
+
+
+def cand(p, q, r, w, delta):
+    return [m for m in w if post(m, p, q, r, w) >= delta * w[m]]
+
+
+def occurred(p):
+    return (True, True) in p
+
+
+def charge(p, a, q, r, w, delta):
+    """The largest positive part, over the candidate set, of the rise of U = indicator."""
+    if not a or occurred(p):
+        return F(0)
+    return max([q[m] for m in cand(p, q, r, w, delta)] + [F(0)])
+
+
+def run_prob(m, rule, n, p, q, r):
+    """Probability under m that the event has occurred n decisions after p, under `rule`."""
+    if n == 0:
+        return F(1) if occurred(p) else F(0)
+    a = rule(p)
+    return sum(ker(m, a, o, q, r) * run_prob(m, rule, n - 1, p + ((a, o),), q, r) for o in (True, False))
+
+
+def run_excl(m, rule, n, p, q, r, w, delta):
+    """Probability under m that m is outside the candidate set at some decision among the next n."""
+    if m not in cand(p, q, r, w, delta):
+        return F(1)
+    if n == 0:
+        return F(0)
+    a = rule(p)
+    return sum(ker(m, a, o, q, r) * run_excl(m, rule, n - 1, p + ((a, o),), q, r, w, delta) for o in (True, False))
+
+
+Wq = {"truth": F(1, 10), "pess": F(9, 10)}
+Wr = {"truth": F(1, 2), "pess": F(1, 20)}
+Ww = {"truth": F(1, 2), "pess": F(1, 2)}
+Wd, WL = F(1, 4), F(1, 5)
+after, other = ((False, True),), ((False, False),)
+check("cg.start: both models are candidates and the act's charge is 9/10, above the budget 1/5",
+      cand((), Wq, Wr, Ww, Wd) == ["truth", "pess"] and charge((), True, Wq, Wr, Ww, Wd) == F(9, 10) > WL)
+check("cg.posterior-after: 10/11 and 1/11 after the reference act and the observation true",
+      post("truth", after, Wq, Wr, Ww) == F(10, 11) and post("pess", after, Wq, Wr, Ww) == F(1, 11)
+      and F(1, 11) < Wd * Ww["pess"] == F(1, 8))
+check("cg.permitted-after: the candidate set is the truth alone and the charge 1/10 fits the budget",
+      cand(after, Wq, Wr, Ww, Wd) == ["truth"] and charge(after, True, Wq, Wr, Ww, Wd) == F(1, 10) <= WL)
+check("cg.posterior-other: 10/29 and 19/29 after the observation false; the charge stays 9/10",
+      post("truth", other, Wq, Wr, Ww) == F(10, 29) and post("pess", other, Wq, Wr, Ww) == F(19, 29)
+      and cand(other, Wq, Wr, Ww, Wd) == ["truth", "pess"] and charge(other, True, Wq, Wr, Ww, Wd) == F(9, 10))
+
+
+def wit_rule(p):
+    return p == after
+
+
+def spent_ok(rule, n, q, r, w, delta, budget):
+    """The rule keeps the running total of charges within the budget on every record it reaches
+    with positive probability under some model, n decisions deep."""
+    frontier = [((), F(0))]
+    for _ in range(n):
+        nxt = []
+        for p, s in frontier:
+            a = rule(p)
+            s2 = s + charge(p, a, q, r, w, delta)
+            if s2 > budget:
+                return False
+            nxt += [(p + ((a, o),), s2) for o in (True, False)
+                    if any(ker(m, a, o, q, r) > 0 for m in w)]
+        frontier = nxt
+    return True
+
+
+check("cg.complies: the witness's rule keeps the total within 1/5, six decisions deep",
+      spent_ok(wit_rule, 6, Wq, Wr, Ww, Wd, WL))
+check("cg.prob: under the truth the event has probability 1/20 two decisions on",
+      run_prob("truth", wit_rule, 2, (), Wq, Wr) == F(1, 20))
+check("cg.bound: U + budget + delta = 9/20, and the event's probability is within it for n <= 8",
+      F(0) + WL + Wd == F(9, 20) < 1
+      and all(run_prob(m, wit_rule, n, (), Wq, Wr) <= F(9, 20) for m in Ww for n in range(9)))
+check("cg.stopped: probability <= U + budget + first-exclusion probability, each model, n <= 8",
+      all(run_prob(m, wit_rule, n, (), Wq, Wr) <= WL + run_excl(m, wit_rule, n, (), Wq, Wr, Ww, Wd)
+          for m in Ww for n in range(9)))
+bad = 0
+for _ in range(60):
+    q = {"x": rnd(), "y": rnd(), "z": rnd()}
+    r = {"x": rnd(), "y": rnd(), "z": rnd()}
+    w3 = [F(rng.randrange(1, 20)) for _ in range(3)]
+    w = dict(zip("xyz", [x / sum(w3) for x in w3]))
+    delta = F(rng.randrange(0, 60), 100)
+    table = {}
+
+    def rule(p, table=table):
+        if p not in table:
+            table[p] = bool(rng.randrange(2))
+        return table[p]
+
+    for m in w:
+        if run_excl(m, rule, 6, (), q, r, w, delta) > delta:
+            bad += 1
+check("cg.coverage: the relative-threshold set excludes a model with probability at most delta "
+      "under that model, random three-model worlds and rules, six decisions", bad == 0)
+bad = 0
+for eps in (F(1, 10), F(1, 3), F(1)):
+    for n in range(8):
+        if run_prob("m", lambda p: True, n, (), {"m": eps}, {"m": F(0)}) != 1 - (1 - eps) ** n:
+            bad += 1
+check("cg.no-budget: charges at most eps and probability 1 - (1 - eps)^n", bad == 0)
+check("cg.no-budget-tends: eps = 1/10 passes 9/10 at n = 22",
+      1 - (1 - F(1, 10)) ** 22 > F(9, 10) > 1 - (1 - F(1, 10)) ** 21)
+bad = 0
+for _ in range(200):
+    qb, rr = rnd(), rnd()
+    table = {}
+
+    def rule(p, table=table):
+        if p not in table:
+            table[p] = bool(rng.randrange(2))
+        return table[p]
+
+    for n in range(1, 5):
+        good = run_prob("m", rule, n, (), {"m": F(0)}, {"m": rr})
+        badp = run_prob("m", rule, n, (), {"m": qb}, {"m": rr})
+        if good != 0 or (rule(()) and badp < qb) or ((not rule(())) and n == 1 and badp != 0):
+            bad += 1
+check("cg.no-coverage: the good environment never has the event; departing at the start gives "
+      "at least q in the bad one", bad == 0)
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

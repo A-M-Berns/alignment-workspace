@@ -2543,12 +2543,23 @@ structure carrying the record sequences, a market and the no-exploitation hypoth
 inequalities (`Learner.T1`, registered as `design.inductor-learner-three-inequalities`). The
 conditioning events are: for (L1), "his proposal is executed at `k` and is `x`"; for (L2),
 "A-start at `k` and his proposal is `x`"; for (L3), "R-start at `k`". (L2) uses that a stretch
-starts only where his proposal is not the reference plan. What the three conditions still need:
-that the test traders are efficiently computable when the record's sentence families are
-efficiently generated, which is what turns "no test trader exploits him" into a property of a
-logical inductor; existence of such a market for a causally generated record (item 91); (B4)
-from the coin, a strong law on paper; a delay that is not uniformly bounded; a rate.
-`VERIFICATION.md` of that round is the verification register.
+starts only where his proposal is not the reference plan. `VERIFICATION.md` of that round is
+the verification register.
+
+On paper in that round directory, checked by no machine and by no outside reader:
+`EXISTENCE.md`, existence of a market that no clocked record-reading trader of a fixed
+enumeration exploits along any causally generated record (item 91), with the test traders'
+membership in the enumeration argued under four conditions and a named gap on polynomial-time
+emission in the exact strategy encoding, and with the list of `Learner.T1`'s hypotheses that
+the construction meets and those that remain conditions on the record; and `BALANCE.md`, part
+(b): for a selection indicator fixed before a fair coin, (B4) for each coordinate and the
+divergence of the counts of both kinds of start hold with probability one on the event that
+infinitely many episodes are selected, by a strong law proved there, the forecast being a
+function of what was revealed before the day's prices. With these the three inequalities for
+the coupled run hold with probability one on that event, and not along every realisation. What
+the conditions still need: an outside reading of the two proofs and their named gaps; that
+infinitely many episodes are selected and that his proposal is executed infinitely often, which
+depend on his proposals; a delay that is not uniformly bounded; a rate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2606,6 +2617,7 @@ evaluation. No statement of the target is written.
 
 ### 190. A one-off event treated by certificates — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* gate.certified-potential-bound.
 
 `STATEMENT.md` §13, limits 2 and 3, and §14; `intake/reviews/REPLY-58.md` §5. A long-run average does
 not see one irreversible seizure of control, and the companion bound of §14 needs a
@@ -2631,9 +2643,23 @@ bound `U(h_0) + Λ + δ`, by stopping at the first exclusion of the true law. It
 coverage asks that some certified candidate describes the true law, the principal's part
 included; the gate changes the feasible set of his choice; blocking by a false candidate ends
 only on evidence the followed policy produces; a computable gate needs effective updates and
-certified bounds; the gate stands beside his market. With its necessity statements N3a to N3c
-it is a target, not proved, and it is the form with a class of models. The form with no
-coverage assumption is item 196.
+certified bounds; the gate stands beside his market. It is the form with a class of models.
+The form with no coverage assumption is item 196.
+
+A finite form of T3′ is in `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (finite
+observations, acts, models and bookkeeping; every finite number of decisions with one
+right-hand side): `cap_from` and `cap` for an arbitrary candidate-set map, with the probability
+of the true model's first exclusion as the third term; `pexcl_thr_le`, that the candidate set
+"posterior weight at least `δ` times prior weight" excludes a model with probability at most
+`δ` under that model; and `cap_thr`, the bound `U(h_0) + Λ + δ`, registered as
+`gate.certified-potential-bound` with a two-model witness in which the gate blocks an act at
+the start and permits it after an observation that removes the pessimistic candidate. N3c is
+there as `NoBudget.tends`: with every charge at most `ε` and no budget the event's probability
+is `1 − (1 − ε)^n`. The passage to the event ever occurring, and what a computable gate needs,
+are on paper in `ONEOFF.md` of that round. Not done: N3a and N3b; a measure on infinite
+records and a countable class in Lean; a computable certificate in a world where the reference
+policy carries risk; and parts (a) and (b) of this item's deliverable, which ask for the form
+without a law of the world.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2775,6 +2801,7 @@ supplies what that ruling would turn on.
 
 ### 196. The one-off event with no coverage assumption: a negative result, or a weaker positive one — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* gate.no-coverage-forces-reference.
 
 `REPRESENTATION.md` §5, *On the critical path*, of the round
 `2026-12-05-two-inductor-representation`; `intake/reviews/REPLY-61.md` there, answers 4 and 6;
@@ -2794,6 +2821,17 @@ process valid at every time, and non-exploitation giving no guarantee for an ear
 Item 190 holds the form with certificates and a declared class of environments; this item
 holds the form in which nothing is declared of the environment. No maintainer decision is
 waited on.
+
+A first, instance-level form of N4 is `NoCoverage.forces_reference` in
+`lean/Workspace/Deference/Contrib/CertifiedGate.lean`, registered as
+`gate.no-coverage-forces-reference`: on one explicit pair of one-model environments that agree
+at the reference act at every record, in one of which the other act brings the event with
+probability `q` and in the other never, an arbitrary deterministic rule on executed records
+whose event probability from a record `h` is at most `β ≤ b < q` in both executes the reference
+act at `h`. It is not (a): the rule reads no market, the bad environment is one fixed world and
+is not constructed from an arbitrary history of a record meeting T1's hypotheses, the bound is
+on the probability from `h`, and the class of environments of (a) is not stated. (a), (b) and
+(c) stand as written.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -4241,8 +4279,27 @@ witness is `Wit.learner` in `lean/Workspace/Deference/Contrib/CalledOffLearner.l
 periodic record with a market that is the even mixture of two worlds. The theorems that consume
 E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBet.lean`, are
 stated against "these traders do not exploit the market" for an arbitrary process and ask of
-the market otherwise only nonnegative prices; that the test traders are in the enumeration
-needs their sentence families efficiently generated, and is proved nowhere.
+the market otherwise only nonnegative prices.
+
+The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine and by no
+outside reader. Its theorem: there is one total computable function from finite nested
+sequences of revealed stages to belief states such that, along every infinite stage sequence,
+no trader of a fixed enumeration of clocked oracle machines that read the revealed stages and
+past prices exploits the resulting market relative to that sequence; so the statement holds
+along every realisation of every environment, and uses of the environment only that each day's
+entries are a finite set. The proof runs the paper's construction (its §5.1 to §5.4) with the
+stages as input and the realised traders in the place of its enumeration; computability of the
+deductive process is used by the paper only to obtain the stage from the day. Its confidence
+table classes each step. Named gaps: that the test traders are emitted in polynomial time is
+checked by counting feature constructors and not in the paper's or the library's strategy
+encoding, and needs forecast days recognisable in polynomial time, a mesh polynomially bounded
+in the forecast day, sentence families generated in polynomial time and each record fact
+revealed as a literal within the delay; computability of the market is argued from the paper's
+proofs and not against a machine model, with no time bound; the exploitation step rests on
+reading the paper's proof of its Lemma 5.3.3 as using of the enumeration only an index, and no
+Lean declaration covers a sequence of traders that depends on the path. Still wanted: an
+outside reading of that proof; those gaps; the relativized `thm:expprovind` and `thm:wubexp`
+and the real-log statement of the first paragraph, which `EXISTENCE.md` does not address.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned

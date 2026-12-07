@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "de5f3f872ee3a57eb61c3a56",
-  "index.json": "405155b608682592a80a63c2"
+  "derived.json": "e2e82b2d0bb20467ce3b8fdc",
+  "index.json": "8c0f85a18d5eaaa9e619965e"
  },
- "generated_hash": "87b6427c352042974142fd3f",
+ "generated_hash": "238a4128945c4eb70d15fe72",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -2184,10 +2184,31 @@
     "version": 1
    }
   ],
+  "called-off-bet.unbiased-on-realised-occasions.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma as bet unbiased states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
   "called-off-bet.unbiased-on-realised-occasions.record": [
    {
     "date": "2026-12-06",
     "normalized": "the declaration workspace deference contrib calledoffbet bet unbiased is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of bet unbiased that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.traders-in-the-class": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off traders of the lemma belong to the class of causal record aware traders against which a market exists for every causally generated record so that the lemmas no exploitation hypothesis holds of that market",
     "version": 1
    }
   ],
@@ -8111,6 +8132,62 @@
     "version": 1
    }
   ],
+  "gate.certified-potential-bound": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the bound on a listed event with certified potentials and the relative threshold candidate set in finite form given finite sets of observations acts models and bookkeeping states a world that gives each model a kernel for the next observation positive prior weights summing to one a reference policy and an event on executed records closed under extension a protocol that at each record and bookkeeping state draws the executed act and the next bookkeeping state a number delta at least zero for each model a potential on executed records with values in 0 1 equal to one on the event and superharmonic under the reference act a non negative charge that at each record and act is at least the expected rise of the potential of every model whose posterior weight at that record is at least delta times its prior weight and a budget at least zero such that from every record whose running total of charges is within the budget every act the protocol executes with positive probability keeps the total within the budget under every model from the start and for every number of decisions the probability that the event has occurred is at most that models potential at the start plus the budget plus delta",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate cap_thr formalizes the claim as the representation reads it the bound on a listed event with certified potentials and the relative threshold candidate set in finite form given finite sets of observations acts models and bookkeeping states a world that gives each model a kernel for the next observation positive prior weights summing to one a reference policy and an event on executed records closed under extension a protocol that at each record and bookkeeping state draws the executed act and the next bookkeeping state a number delta at least zero for each model a potential on executed records with values in 0 1 equal to one on the event and superharmonic under the reference act a non negative charge that at each record and act is at least the expected rise of the potential of every model whose posterior weight at that record is at least delta times its prior weight and a budget at least zero such that from every record whose running total of charges is within the budget every act the protocol executes with positive probability keeps the total within the budget under every model from the start and for every number of decisions the probability that the event has occurred is at most that models potential at the start plus the budget plus delta",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.certificate-available": [
+   {
+    "date": "2026-12-06",
+    "normalized": "for a natural family of models in which the reference policy carries risk there are a computable certified potential and a computable certified charge under which the gate permits some act other than the reference act",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the bound on a listed event with certified potentials and a relative threshold candidate set as cap_thr states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate cap_thr is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of cap_thr that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.unending-and-countable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the bound holds for the probability that the event ever occurs under a measure on infinite executed records and for a countable class of models with potentials and charges measurable",
+    "version": 1
+   }
+  ],
   "gate.listed-event-cap": [
    {
     "date": "2026-12-04",
@@ -8150,6 +8227,55 @@
    {
     "date": "2026-12-04",
     "normalized": "a refinement of world cap_from that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a first instance level form of the necessity of coverage for a bound on a listed event take two environments on the acts reference and other each with one model in both of which the reference act is followed by a signal with the same probability and never brings the event about and in which the other act brings the event about with probability q in the first environment and never in the second for an arbitrary deterministic rule from executed records to acts an executed record h and numbers beta at most b and b below q if under the rule the probability that the event has occurred a given positive number of decisions after h starting from h is at most beta in both environments then the rule executes the reference act at h",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate nocoverage forces_reference formalizes the claim as the representation reads it a first instance level form of the necessity of coverage for a bound on a listed event take two environments on the acts reference and other each with one model in both of which the reference act is followed by a signal with the same probability and never brings the event about and in which the other act brings the event about with probability q in the first environment and never in the second for an arbitrary deterministic rule from executed records to acts an executed record h and numbers beta at most b and b below q if under the rule the probability that the event has occurred a given positive number of decisions after h starting from h is at most beta in both environments then the rule executes the reference act at h",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.general-environments": [
+   {
+    "date": "2026-12-06",
+    "normalized": "for any adviser rule that reads the revealed record and his own market and departs from the reference plan at a reachable history and any b below one there is a causal environment consistent with that history and with the hypotheses of the design theorem for a learner in which the departure brings the listed event about with probability above b",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the instance level form of the necessity of coverage as nocoverage forces_reference states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate nocoverage forces_reference is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of nocoverage forces_reference that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
     "version": 1
    }
   ],

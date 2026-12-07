@@ -1,6 +1,6 @@
 # The design theorem for logical inductors: reading, representation, and the learner conditions
 
-Round `2026-12-05-two-inductor-representation` and its two follow-ups of 2026-12-06.
+Round `2026-12-05-two-inductor-representation` and its three follow-ups of 2026-12-06.
 
 `READING.md` records, source by source, what the derivation of the learner conditions (L1) to
 (L3) and the balance condition (B4) of `../2026-12-05-design-theorem/STATEMENT.md` would rest on
@@ -17,10 +17,21 @@ and the order of proof. Its rulings are `DECISIONS.md`,
 review 61 and where each of its findings is answered. `intake/` holds the amendments as
 received, the review's brief and reply, and the review's checks.
 
+`EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are proofs on paper, checked by no machine and by
+no outside reader: that a market exists which no clocked record-reading trader of a fixed
+enumeration exploits along any causally generated record (E1′), with the test traders'
+membership and a confidence table naming the gaps; that the coin gives the balance condition
+with probability one where infinitely many episodes are selected; and the one-off bound for the
+event ever occurring, with what a computable gate needs.
+
 `VERIFICATION.md` is the register of the two results of
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`: the called-off-bet lemma for a menu
 and a quantity in `[0, 1]` (`called-off-bet.menu-unbiased-in-unit-interval`) and the three
-inequalities of T1 for a learner over a record (`design.inductor-learner-three-inequalities`).
+inequalities of T1 for a learner over a record (`design.inductor-learner-three-inequalities`);
+and of the two results of `lean/Workspace/Deference/Contrib/CertifiedGate.lean`: the bound on a
+listed one-off event with certified potentials, a lifetime budget and a relative-threshold
+candidate set (`gate.certified-potential-bound`), and an instance-level form of the necessity
+of coverage (`gate.no-coverage-forces-reference`).
 `CURRENT.md` says where the round stands and is the register of the lemma in its smallest form,
 `lean/Workspace/Deference/Contrib/CalledOffBet.lean`
 (`called-off-bet.unbiased-on-realised-occasions`).

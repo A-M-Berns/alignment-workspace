@@ -3,9 +3,9 @@ id: design.inductor-learner-three-inequalities.balance-from-coin
 kind: leaf
 leaf_kind: route
 given: design.inductor-learner-three-inequalities@valid
-action: "Prove the strong law for the coin of the representation, §1, on paper, with the measurability it needs of the market and the policy; this is part (b) of work order 187."
+action: "Check the proof on paper of BALANCE.md of the round (the strong law over selected episodes and the measurability it takes from EXISTENCE.md, Lemma 3), and state the three inequalities for the coupled run as holding with probability one where infinitely many episodes are selected; this is part (b) of work order 187."
 who: agent
-files: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md"]
+files: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md"]
 author: "@claude-fable-5-2"
 size: M
 size_reason: "one statement to prove or refute"

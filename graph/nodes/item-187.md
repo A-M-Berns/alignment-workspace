@@ -98,12 +98,23 @@ structure carrying the record sequences, a market and the no-exploitation hypoth
 inequalities (`Learner.T1`, registered as `design.inductor-learner-three-inequalities`). The
 conditioning events are: for (L1), "his proposal is executed at `k` and is `x`"; for (L2),
 "A-start at `k` and his proposal is `x`"; for (L3), "R-start at `k`". (L2) uses that a stretch
-starts only where his proposal is not the reference plan. What the three conditions still need:
-that the test traders are efficiently computable when the record's sentence families are
-efficiently generated, which is what turns "no test trader exploits him" into a property of a
-logical inductor; existence of such a market for a causally generated record (item 91); (B4)
-from the coin, a strong law on paper; a delay that is not uniformly bounded; a rate.
-`VERIFICATION.md` of that round is the verification register.
+starts only where his proposal is not the reference plan. `VERIFICATION.md` of that round is
+the verification register.
+
+On paper in that round directory, checked by no machine and by no outside reader:
+`EXISTENCE.md`, existence of a market that no clocked record-reading trader of a fixed
+enumeration exploits along any causally generated record (item 91), with the test traders'
+membership in the enumeration argued under four conditions and a named gap on polynomial-time
+emission in the exact strategy encoding, and with the list of `Learner.T1`'s hypotheses that
+the construction meets and those that remain conditions on the record; and `BALANCE.md`, part
+(b): for a selection indicator fixed before a fair coin, (B4) for each coordinate and the
+divergence of the counts of both kinds of start hold with probability one on the event that
+infinitely many episodes are selected, by a strong law proved there, the forecast being a
+function of what was revealed before the day's prices. With these the three inequalities for
+the coupled run hold with probability one on that event, and not along every realisation. What
+the conditions still need: an outside reading of the two proofs and their named gaps; that
+infinitely many episodes are selected and that his proposal is executed infinitely often, which
+depend on his proposals; a delay that is not uniformly bounded; a rate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

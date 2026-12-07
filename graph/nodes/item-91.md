@@ -70,8 +70,27 @@ witness is `Wit.learner` in `lean/Workspace/Deference/Contrib/CalledOffLearner.l
 periodic record with a market that is the even mixture of two worlds. The theorems that consume
 E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBet.lean`, are
 stated against "these traders do not exploit the market" for an arbitrary process and ask of
-the market otherwise only nonnegative prices; that the test traders are in the enumeration
-needs their sentence families efficiently generated, and is proved nowhere.
+the market otherwise only nonnegative prices.
+
+The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine and by no
+outside reader. Its theorem: there is one total computable function from finite nested
+sequences of revealed stages to belief states such that, along every infinite stage sequence,
+no trader of a fixed enumeration of clocked oracle machines that read the revealed stages and
+past prices exploits the resulting market relative to that sequence; so the statement holds
+along every realisation of every environment, and uses of the environment only that each day's
+entries are a finite set. The proof runs the paper's construction (its §5.1 to §5.4) with the
+stages as input and the realised traders in the place of its enumeration; computability of the
+deductive process is used by the paper only to obtain the stage from the day. Its confidence
+table classes each step. Named gaps: that the test traders are emitted in polynomial time is
+checked by counting feature constructors and not in the paper's or the library's strategy
+encoding, and needs forecast days recognisable in polynomial time, a mesh polynomially bounded
+in the forecast day, sentence families generated in polynomial time and each record fact
+revealed as a literal within the delay; computability of the market is argued from the paper's
+proofs and not against a machine model, with no time bound; the exploitation step rests on
+reading the paper's proof of its Lemma 5.3.3 as using of the enumeration only an index, and no
+Lean declaration covers a sequence of traders that depends on the path. Still wanted: an
+outside reading of that proof; those gaps; the relativized `thm:expprovind` and `thm:wubexp`
+and the real-log statement of the first paragraph, which `EXISTENCE.md` does not address.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned

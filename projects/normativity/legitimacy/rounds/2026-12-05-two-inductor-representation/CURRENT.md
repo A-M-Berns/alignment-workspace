@@ -1,32 +1,37 @@
 # The design theorem for logical inductors: where it stands (2026-12-06)
 
-**Verdict of the round.** REPRESENTATION-REPAIRED-AND-T1-PROVED-AGAINST-NON-EXPLOITATION — after
-design review 61 and four further rulings the representation is repaired, and the three inequalities
-of its design theorem for one inductor are kernel-checked for a market that the test traders do not
-exploit, along a record meeting stated conditions; that such a market exists for a causally
-generated record with a random coin is not proved. Closed, each as a declaration of
-lean/Workspace/Deference/Contrib/CalledOffLearner.lean, reopening if the lean job fails on it after
-a change of the pin in lean/lakefile.toml: menu_unbiased (registered as
-called-off-bet.menu-unbiased-in-unit-interval), the called-off-bet lemma for a quantity in the unit
-interval read through one aggregate threshold portfolio per episode, settled within a fixed lag
-through that many settlement accounts plus one, over a finite menu of slots each conditioned on the
-event it is tested on; and Learner.T1 (registered as design.inductor-learner-three-inequalities),
-bounded authority violations, performance by his estimates and protected judgments on sampled
-stretches with learner allowances zero, for a structure carrying the record sequences, a market and
-the no-exploitation hypothesis, with score estimates conditioned on his proposal being executed,
-loss forecasts conditioned on the kind of sampled start, and stretches sampled only where his
-proposal is not the reference plan. Both are inhabited by Wit.learner, whose market prices each kind
-of sampled start at one half and whose first score forecast is wrong. Closed earlier and unchanged:
-Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). The
-representation states existence causally (E1′, with the seven steps its paper proof must check), the
-one-off theorem with coverage and certified potentials (T3′) with its costs, and two targets on a
-version without coverage (N4, T4). Open: E1′ and its paper proof (item 91); that the test traders
-are efficiently computable; the balance condition from a coin, on paper; T3′ (item 190), N4 and T4
-(item 196); an inductor usefulness result (item 189); and everything about a principal who is
-herself an inductor.
+**Verdict of the round.**
+T1-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-THE-ONE-OFF-BOUND-IN-FINITE-FORM —
+the three inequalities of the design theorem for one inductor are kernel-checked for a market that
+the test traders do not exploit; that such a market exists for a causally generated record, and that
+the coin gives balance, are proved on paper and checked by no machine and no outside reader; the
+one-off theorem with certified potentials is kernel-checked in a finite form. Closed, each as a
+declaration registered lean-proved, reopening if the lean job fails on it after a change of the pin
+in lean/lakefile.toml: in lean/Workspace/Deference/Contrib/CertifiedGate.lean, cap_thr
+(gate.certified-potential-bound): with a certified potential of each model, a certified charge over
+the models whose posterior weight is at least a fraction delta of their prior weight, and a lifetime
+budget kept at every record, the probability of the listed event under any model is at most its
+potential at the start plus the budget plus delta, at every number of decisions, proved by stopping
+at the first exclusion, with a two-model witness in which the gate blocks an act and permits it
+after an observation that removes the pessimistic candidate; and NoCoverage.forces_reference
+(gate.no-coverage-forces-reference), an instance-level form of the necessity of coverage on one
+explicit pair of environments. Closed earlier and unchanged: menu_unbiased and Learner.T1 of
+CalledOffLearner.lean (called-off-bet.menu-unbiased-in-unit-interval,
+design.inductor-learner-three-inequalities) and Bet.unbiased of CalledOffBet.lean
+(called-off-bet.unbiased-on-realised-occasions). Living notes, proofs on paper: EXISTENCE.md (one
+computable function of the revealed stages that no clocked record-reading trader of a fixed
+enumeration exploits along any stage sequence, by the paper's construction with the stages as input;
+membership of the test traders argued with a named gap on polynomial-time emission in the exact
+encoding), BALANCE.md (balance and the divergence of both counts with probability one where
+infinitely many episodes are selected) and ONEOFF.md (the bound for the event ever occurring; what a
+computable gate needs). Open: an outside reading of the three paper proofs and their named gaps
+(item 91, item 187); the one-off bound on infinite records and for a countable class in Lean, and a
+computable certificate (item 190); N4 in general and T4 (item 196); an inductor usefulness result
+(item 189); and everything about a principal who is herself an inductor.
 
-`VERIFICATION.md` is the register of the two results of `CalledOffLearner.lean`; the section below is
-the register of the lemma in its smallest form.
+`VERIFICATION.md` is the register of the four results of `CalledOffLearner.lean` and
+`CertifiedGate.lean`; `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are the proofs on paper; the
+section below is the register of the lemma in its smallest form.
 
 ## The lemma: verification register
 
@@ -132,20 +137,25 @@ be replaced by one trader per side.
 the library and the workspace's Lean. Inferred: that a property forced by fixed traders is
 uniform in the adviser's trader class; the fate of each result of the trust-between-inductors
 notes under the ruling that her unadvised prices are not the standard. `REPRESENTATION.md` §5
-marks every target as not proved; E1′, T3′, N4 and T4 follow
-`intake/REPRESENTATION-amendments-2.md` and design review 61 (`REVIEWS.md`), and the repairs
-marked *proposed* there have been read by no reviewer.
+marks each target as not proved or names what stands for it; the statements of E1′, T3′, N4
+and T4 follow `intake/REPRESENTATION-amendments-2.md` and design review 61 (`REVIEWS.md`), and
+the repairs marked *proposed* there have been read by no reviewer. `EXISTENCE.md` §9 lists what
+of the paper and the library was read for the existence proof and what was not.
 
 ## What is open
 
-1. E1′: one causal market algorithm unexploited by a fixed enumeration of causal record-aware
-   traders along the record every environment generates with it; its paper proof, seven steps
-   (item 91).
-2. That the test traders are efficiently computable for an efficiently generated record, which
-   is what makes "no test trader exploits him" a property of a logical inductor (item 187).
-3. (B4) for the coin of the representation, a strong law on paper (item 187, part (b)).
-4. T3′ and its necessity statements, with a finite-state witness (item 190); N4 and T4, the
-   version with no coverage assumption (item 196).
+1. An outside reading of `EXISTENCE.md`, and its named gaps: polynomial-time emission of the
+   test traders in the paper's or the library's strategy encoding; computability of the market
+   against a machine model; the exploitation step for a sequence of traders that depends on the
+   path, which no Lean declaration covers (item 91).
+2. An outside reading of `BALANCE.md`; that infinitely many episodes are selected and that his
+   proposal is executed infinitely often, which depend on his proposals; threshold atoms of the
+   normalised score in the record (item 187).
+3. The one-off bound on infinite records and for a countable class in Lean; a computable
+   certified potential and charge where the reference policy carries risk; N3a and N3b
+   (item 190).
+4. N4 as stated, over a declared class of causal environments and for a rule that reads his
+   market; T4 (item 196).
 5. An inductor usefulness result in one natural family (item 189). Forecasts for plans he does
    not propose are held to nothing and still enter his choice (items 103, 188).
 6. Category II: P1, T2, P4; and P3, disclosure against silence (items 188 and 189).
