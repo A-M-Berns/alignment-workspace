@@ -73,6 +73,11 @@ assumptions; it is not written here. A route through Fatou's lemma applied to th
 potential gives a statement about a limit inferior, and the existence of a limit and its
 relation to the event would need a further argument.
 
+**What "ever" rests on.** The one protocol, with its compliance, covers every later
+event-relevant transition, what it executes after the budget is reached included: ceasing to
+make discretionary decisions does not stop the environment, and a certified process that
+covered only the steps up to the budget would not give the bound.
+
 **What the unending form does not say.** Nothing about a horizon-free potential being available:
 `Potential` is data. In the witness of the file the potential is exact at every number of
 decisions (`Signal.expo_eq_ind`); in a world where the reference policy can itself bring the

@@ -610,7 +610,7 @@ is the even mixture of the worlds `u₁ n`, `u₂ n`.
 | the P1 integrand at episode `0`; at a publication episode `k ≥ 3` | `2`; `0` |
 | hypotheses; conclusion | `hyp`, `hqR`, `neR`, `divR`; `p1` |
 
-## `Quest.Hyp.T2` and `Quest.Hyp.P4`: the necessity example and her gain (category II)
+## `Quest.Hyp.T2` and `Quest.Hyp.P4`: the example of silence and the two samples compared (category II)
 
 `TWOINDUCTOR.md` §§3 and 4 state them in words.
 
@@ -629,11 +629,15 @@ named `sK` and the silent one `sQ`.
 `L ≥ 1/4 − 2 (p − 1/2)(zr − 1/2)` (`Sample.loss_silent_ge`); their sum (`Sample.unsure`);
 `Hyp.accurate`; `Sample.gap_le`, `Sample.gap_ge`.
 
-**Beside them, kernel-checked and not registered, for sequences.** `Sample.proposes`;
-`Sample.worsening_ge` and `Sample.worsening_le` (from `LimsupLE` hypotheses on
-`savg sA (L − ℓ̂s)`, `savg sR (ℓ̂0 − L)`, the difference of the averages of `ℓ̂0` over the two
-samples, and their mirrors: `savg sA (ℓ̂s − ℓ̂0)` tends to `1/4`); `Sample.charge_ge`;
-`Sample.excluded`; `Sample.no_gain_silent`, `Sample.no_gain_pub`, through `savg_abs_of_sq`.
+**Beside them, kernel-checked and not registered, for sequences.** `Sample.proposes` (between
+two plans); `Sample.worsening_ge` (from `LimsupLE` hypotheses on `savg sA (L − ℓ̂s)`,
+`savg sR (ℓ̂0 − L)` and `savg sA ℓ̂0 − savg sR ℓ̂0`, the orientations being opposite on the two
+samples: `1/4 − savg sA (ℓ̂s − ℓ̂0)` has limsup at most `0`) and `Sample.worsening_le` (from
+their mirrors: with both, `savg sA (ℓ̂s − ℓ̂0)` tends to `1/4`); `Sample.charge_ge`;
+`Sample.excluded` (a charge at most one with that average is not `≤ 0` at every silent episode
+from any point on: an aggregate obstruction, not positivity at each episode);
+`Sample.no_gain_silent` (which takes `LimsupLE (savg sA fun k => W k · (zr k − 1/2)) 0` for the
+stake `W` in question), `Sample.no_gain_pub`, through `savg_abs_of_sq`.
 
 **The witness** (`PWit.t2`, `PWit.p4`, `PWit.charge`; `run.py`, `ti.witness`).
 
@@ -642,16 +646,18 @@ samples, and their mirrors: `savg sA (ℓ̂s − ℓ̂0)` tends to `1/4`); `Samp
 | her loss at a silent episode | `1/4` (`loss_silent`) |
 | her loss at publication episode `0`; at `k ≥ 3` | `1`; `0` |
 | average loss over the first `3n` episodes: silent, publication | `1/4`; `1/n` |
-| pseudorandomness for the stake `p − 1/2`; his accuracy | `pr` (the stake is `0`); `acc` (`q = zr`) |
+| report-orthogonality for the stake `p − 1/2`; his accuracy | `pr` (the stake is `0`); `acc` (`q = zr`) |
 | forecasts in `charge` | `ℓ̂s ≡ 1/4`, `ℓ̂0 ≡ 0`; the charge is `1/4` at every episode |
 
 ## What this does not establish
 
 - For the principal as a market: the coupled pair and its existence, which are on paper
-  (`TWOINDUCTOR.md`, Theorem C); that the gated traders are in the class of `EXISTENCE.md`;
-  pseudorandomness, his accuracy, the separation of his estimates, and the calibration and
-  balance of his forecasts, which are hypotheses on sequences; anything with probability; a
-  question that does not settle within the lag or that is a function of his published price; a
+  (`TWOINDUCTOR.md`, Theorem C); that the gated traders are in the class of `EXISTENCE.md`, a
+  separate representation lemma; report-orthogonality (which is not pseudorandomness of the
+  questions to her class), his accuracy on the publication sample, the separation of his
+  estimates, and the forecast conditions and balance, which are hypotheses on sequences;
+  anything with probability; a causal reading of the comparison of the two samples; a
+  question that does not settle within the lag, or for which his published price cannot be accurate; a
   principal whose class of traders is smaller than his; that she trusts him in any sense beyond
   P1's inequality; anything about her values. The witness's market is unexploited by her gated
   traders because their stake is zero from day `1`; its questions are periodic.
@@ -697,5 +703,5 @@ samples, and their mirrors: `savg sA (ℓ̂s − ℓ̂0)` tends to `1/4`); `Samp
   without coverage, `[0.6, 0.88]` for usefulness on samples and `[0.8, 0.95]` for the limit
   instance, `[0.75, 0.93]` for the weighted lemma, `[0.55, 0.85]` for usefulness with one
   estimate, `[0.6, 0.88]` for the surgery bound, `[0.75, 0.93]` for the bound from a
-  certified charge, `[0.75, 0.93]` for P1, `[0.5, 0.82]` for the necessity example and
-  `[0.6, 0.88]` for her gain, with reasons.
+  certified charge, `[0.75, 0.93]` for P1, `[0.5, 0.82]` for the example of silence and
+  `[0.6, 0.88]` for the comparison of the two samples, with reasons.

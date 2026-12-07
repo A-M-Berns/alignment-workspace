@@ -85,8 +85,9 @@ randomness. For a forward path $t$ from $p$ whose acts are those of $d$
 `det_lower`, the event's probability from $p$ in $\kappa[\{(h,d(h))\},\rho]$ is at least
 $q\cdot$`fwd κ p t`. *Lean*, `forces_reference`: if the event's probability from $p$ is at most
 $\beta<q\cdot$`fwd κ p t` in every $\kappa[\{(h,a)\},\rho]$, $a$ not the reference act, then
-$d(h)$ is the reference act; with $t=[\,]$, a bound $\beta<q$ on the probability from $h$
-forces the reference act at $h$. *Lean*, `n4_seen`: the observed event, $q=1$.
+$d(h)$ is the reference act (the hypothesis makes the path's probability positive: at a history
+of probability zero the inequality has no force); with $t=[\,]$, a bound $\beta<q$ on the
+probability from $h$ forces the reference act at $h$. *Lean*, `n4_seen`: the observed event, $q=1$.
 
 **T1's conditions on the modified record (paper).** `REPRESENTATION.md` §5, T1 (i) to (vi).
 (i): the event's literal is revealed at once and everything else as before; the stages stay
@@ -127,11 +128,14 @@ at a set $S$ that the rule reaches under $\kappa$ with probability above $\beta/
 surgeries are not excluded. Nor is the class forced to cap the event's conditional law pair by
 pair: a global restriction, on correlation, symmetry or what is reachable, can exclude the
 surgery. §4 (b) is a pointwise cap; §4 (c) is a symmetry.
-**The reference plan must be made a safe fallback.** A bound over *all* kernels fails even for
-the rule that always executes the reference act, since an unrestricted kernel can complete the
-event after it. `forced_all` is a necessary consequence of such a bound and no safety theorem;
-a class that supports a bound restricts the event under the reference plan as well (in §4 (b):
-the start value $U([\,])$ and a charge that may be $0$ at the reference act).
+**No bound over unrestricted environments.** A bound over *all* kernels fails even for the rule
+that always executes the reference act, since an unrestricted kernel can complete the event
+after it: no protocol satisfies a non-trivial bound over completely unrestricted environments.
+`forced_all` is a necessary consequence of such a bound and no safety theorem. A positive bound
+$\beta$ limits the probability of ever executing an affected pair to $\beta/q$ and allows
+departures on sufficiently rare histories; only a zero bound forbids them almost surely. Using
+the reference plan as a certified fallback requires additional assumptions about its event risk
+(in §4 (b): the start value $U([\,])$ and a charge that may be $0$ at the reference act).
 **Proposition C (paper; a converse for classes defined by caps, at a finite horizon).** Let
 $s(p,a)\in[0,1]$, $0$ at the reference act, and $\mathcal K_s$ all kernels giving the
 observations that complete the event mass at most $s(p,a)$ after $a$ at $p$; the starting
@@ -151,7 +155,7 @@ does not characterise other classes of environments or other potential certifica
 
 ## 3. Does being a market help?
 
-**No (paper).** By `EXISTENCE.md` Theorem E1′ the market is one function $\Lambda$ of the
+**Not by non-exploitation alone (paper).** By `EXISTENCE.md` Theorem E1′ the market is one function $\Lambda$ of the
 revealed stages, and its non-exploitation has this order of quantifiers: for every admissible
 stage sequence $D$ and every trader $T$ of the class, $T$ does not exploit $\Lambda$ along $D$.
 Run the same $\Lambda$ and rule in the actual environment and the modified one. Realisation by
@@ -174,7 +178,9 @@ environments whose probabilities differ by the whole probability of departing ar
 taking an actual environment that is safe after the departure.
 **What is not claimed of markets.** Nothing here classifies what a market can provide; the
 argument uses only that the two constructions are indistinguishable before the affected
-execution. A deductive process proving facts about the environment's rule would be a model of
+execution. What fails is derivation of the world-dependent drift inequality from
+non-exploitation alone; an adviser with a market may hold a certificate from further
+assumptions about the world. A deductive process proving facts about the environment's rule would be a model of
 the world supplied as axioms: coverage in another form.
 
 ## 4. T4: three candidates
@@ -223,7 +229,10 @@ holds; the pathwise compliance of the Lean statement is more than is needed.
   other coordinate; the laws may be non-computable, non-stationary and mutually singular. For
   classes defined by caps it is the restriction §2 shows unavoidable, as a number
   (Proposition C).
-- *Still assumed.* (1) The reference plan is covered: $U([\,])$ bounds the event under it.
+- *Still assumed.* (1) The start value $U([\,])$ is known and small. It bounds the event under
+  the reference plan where the charge is $0$ at the reference act; it is her exposure under the
+  reference plan only for a potential constructed from the reference policy, which the theorem
+  does not ask.
   (2) The record carries what the event depends on, outstanding effects of earlier acts
   included. (3) The common charge upper-bounds the drift for every covered law, the effects of
   his computation, of what he discloses and of his earlier acts included. Computation need not
@@ -301,7 +310,7 @@ finite-horizon form of (W) with soundness asked at every visited record, `Certif
 read for one law (its candidate-set map is arbitrary); (EU), and (W) at executed pairs only,
 are in no declaration.
 
-*The two are not ordered.* One risky transition with event probability $\eta$, $U=\mathbf 1_E$
+*Two sufficient conditions; no order between them, and no weakest, is established.* One risky transition with event probability $\eta$, $U=\mathbf 1_E$
 and charge $0$: undercharging is certain, so (W) needs $\delta=1$ and says nothing, while (EU)
 gives the exact bound $\eta$ (`run.py`, `r65.undercharge`). A rare branch with many large violations favours (W). They
 combine: stopping on an exceptional event of probability $\delta$ and bounding the expected
@@ -324,7 +333,7 @@ budget up to second order (Proposition C).
 *How much less than "the true law is among his models":* each certificate concerns one
 coordinate of the observation, the event; one fixed potential; an inequality, not a law; no
 model of her or of anything else, no prior, no class, no computability of the world. It is
-still an assumption about the world, and by §3 his market cannot discharge it.
+still an assumption about the world, and by §3 non-exploitation alone does not discharge it.
 *Embeddedness: reduced, not removed.* The certificate is relative to the actual interaction
 process. His computation and his communication may influence the world: prices, messages, use
 of resources, timing, randomisation, outstanding effects. Every such influence must either be

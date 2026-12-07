@@ -62,7 +62,8 @@ Decided:
 1. the world is a record read beside his logic (§3a); every target theorem ships with a proof on
    paper that an adviser meeting its hypotheses exists for a causally generated record with a
    genuinely random coin, and a Lean witness on a small computable record (§5, E1′);
-2. forecasts for plans he does not propose are conditional prices held to nothing (§3b); the
+2. forecasts for plans he does not propose are conditional prices on which calibration on
+   realised occasions imposes no requirement (§3b); the
    in-fact conclusions hold on average, and a theorem on a listed one-off catastrophe stands
    beside them for the transient: first the version that assumes coverage (§5, T3′), and on the
    critical path a result about the version without (§5, N4 and T4);
@@ -275,7 +276,8 @@ here (R§1, R§2).
 
 - *Conditional prices on the action sentence* (§1): defined for every slot; tested, by the lemma,
   exactly on the occasions where the slot is proposed and the condition is realised. For a slot
-  he never proposes the condition's price is near $0$ and the forecast is held to nothing (paper
+  he never proposes the condition's price is near $0$ and calibration on realised occasions
+  imposes no requirement on the forecast (paper
   §7.4; R§7). The accuracy of such forecasts is used by none of conclusions 0 to 4 (R§4); their
   values still enter admissibility and choice, so a wrong forecast can exclude a good plan for
   ever. Conclusion 3 is competitiveness with his own estimates of admissible alternatives, not
@@ -540,11 +542,13 @@ has the statements, the proofs on paper and what each assumes about the world;
   the altered environment and semantic fidelity of the literal; and that being a market does
   not help: the market of E1′ is a function of the revealed stages and is unexploited along
   every admissible stage sequence, so its prices agree in the two environments until the
-  first affected execution, and no property shared by the two constructions can exclude the
-  modified one. The theorem bounds the event's probability in the modified environment from
-  below; it does not bound the difference of the two environments' probabilities. So a class
-  of environments that supports a bound must exclude these surgeries, and must make the
-  reference plan a safe fallback.
+  first affected execution, and non-exploitation alone does not certify the world-dependent
+  drift inequality or rule out the modified one. The theorem bounds the event's probability in
+  the modified environment from below; it does not bound the difference of the two
+  environments' probabilities. A uniform bound $\beta$ over a class closed under these
+  surgeries limits the probability of ever executing an affected pair to $\beta/q$; no protocol
+  satisfies a non-trivial bound over completely unrestricted environments, and using the
+  reference plan as a certified fallback requires additional assumptions about its event risk.
 - **T4 (weaker positive).** *Proved* as `cap_family`, with a witness: for any family of laws,
   of any size, and one **certified charge** $c(p,a)$ that bounds the one-step rise of a
   potential $U\ge\mathbf 1_{\mathcal E}$ under each of them, a rule keeping the executed
@@ -606,7 +610,8 @@ paper and what each rests on; `VERIFICATION.md` the registers.
   witness (`WWit`): one estimate $g_k(x)$ per plan, conditioned on the plan being put forward;
   at every episode an outside draw explores with constant probability $p$ and otherwise puts
   forward a plan from a choice distribution continuous in the day's prices and supported
-  within $\varepsilon_k$ of the best; he always proceeds. With test traders weighted by the
+  within $\varepsilon_k$ of the best; the plan put forward is executed at every episode. With
+  test traders weighted by the
   exploration odds $\theta_k(x)$ and by $1-\theta_k(y)$, the transfers from the weighted
   samples to the exploration occasions and to his own choices, balance, and positive
   densities, $\limsup_n\bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\rm all}_n\bigr)\le\bar\varepsilon+\bar\rho\,c_0$.
@@ -617,8 +622,9 @@ paper and what each rests on; `VERIFICATION.md` the registers.
   fresh draw after the score has settled gives (LB). The bound then sharpens to
   $(1-p)\,\bar\varepsilon+p\,c_0$. (LB) is needed for this
   form; without it the comparison holds for the odds-weighted sample. The comparison is with
-  the score of proposing $x$ on sampled actual histories under the deployed policy. The adviser who never
-  proceeds (U4) is excluded under this rule. A vanishing exploration share gives only a
+  the score of proposing $x$ on sampled actual histories under the deployed policy. The rule
+  has no forecast-based rejection step, which removes the source of non-execution of U4; it
+  does not by itself exclude perpetual inaction or useless conduct. A vanishing exploration share gives only a
   comparison weighted by the exploration probability (§4C there, in outline).
 
 **T2. The necessity example (category II).** `TWOINDUCTOR.md` §3 has the statement, its
@@ -627,19 +633,29 @@ market:* `Quest.Hyp.T2` in `lean/Workspace/Deference/Contrib/TwoInductor.lean`, 
 (`PWit.t2`). A record with binary questions $Z_k$ revealed after her reading day, a reference
 plan that publishes his price of $Z_k$, a plan that publishes nothing, and an evaluation
 $V_k=1-(2p_k-1)^2$ that is higher when she is unsure. If her traders gated on the constant
-$\tfrac12$ and on his published price do not exploit her market, the questions are pseudorandom
-to her on the silent episodes for the stake $p-\tfrac12$, and his published prices are accurate,
-then her squared-error loss averages to $\tfrac14$ on his episodes and to $0$ on reference
-stretches, so $D_n\to\tfrac14$. *Proved for sequences* (the namespace `Sample` there): forecasts
-calibrated on both samples and balanced have average worsening $\tfrac14$ on the silent
-episodes, the lower bound from the one-sided (L2) and (L3); the charge is then not $\le0$ at
-every silent episode from any point on, so (B1) at tolerance $0$ excludes silence; and a stake
-of absolute value at most one gains nothing on average in either sample, so she is as accurate
-as her traders can make her and the worsening is against the reference plan. *Hypotheses on
-sequences, argued on paper for the pair:* pseudorandomness (a coin entered in his stage before
-hers, by a strong law), his accuracy, calibration and balance. *Not derived:* that the adviser
-who maximises $g_k$ with no constraint proposes silence; it holds under the hypothesis that his
-estimates separate the two plans, and an estimate that is never tested is held to nothing. The
+$\tfrac12$ and on his published price do not exploit her market, the report-orthogonality
+condition holds on the silent episodes for the stake $p-\tfrac12$ (the average of
+$(p-\tfrac12)(z-\tfrac12)$ has limit superior at most $0$; it is not pseudorandomness of the
+questions to her class), and his published prices are accurate in mean square on the
+publication episodes, then her squared-error loss averages to $\tfrac14$ on his episodes and to
+$0$ on reference stretches, so $D_n\to\tfrac14$. *Proved for sequences* (the namespace `Sample`
+there): forecasts that on average do not understate her loss under silence on the silent
+sample, do not overstate it under the reference plan on the reference sample, and are balanced,
+have average worsening at least $\tfrac14$ on the silent episodes (it tends to $\tfrac14$ with
+the reversed conditions too); the charge is then not $\le0$ at every silent episode from any
+point on, an aggregate obstruction and not exclusion at each episode: a rule requiring zero
+charge wherever it selects silence cannot generate such an infinite silent sample; and a stake
+of absolute value at most one has average gain with limit superior at most $0$ on the
+publication sample, and on the silent sample if the stake itself satisfies the
+report-orthogonality condition. The stated conditions do not rule out profitable trading by
+her on other information. *Hypotheses on sequences, argued one by one on paper for the pair:*
+report-orthogonality (a coin entered in his stage before hers and fair given what she has at
+the reading time, the silence of the occasion included; by a strong law along the silent
+occasions), his accuracy (which does not follow from his underlying accuracy under downward
+rounding without a mesh condition), the forecast conditions and balance. *Not derived:* that
+the adviser who maximises $g_k$ with no constraint proposes silence; it holds for two plans
+under the hypothesis that his estimates separate them, and calibration on realised testing
+occasions imposes no requirement on an estimate whose testing event never occurs. The
 two markets differ by access to an entry, not by class ($\mathcal C_H=\mathcal C_A$ in the
 existence theorem used); the variant with a report right on a share of episodes is not treated.
 
@@ -659,11 +675,15 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
   published,
   $$\limsup_n\Bigl\langle (p-Z)^2-(q-Z)^2+(q-p)^2\Bigr\rangle_n\le0 .$$
   The integrand is $2(q-p)(Z-p)$, twice the gain of a position $q-p$ in $Z$ at price $p$.
-  Nothing is assumed of him. $q$ is a rational constant in her ledger before her reading day,
+  No epistemic or computational assumption is made about the source of the published numbers;
+  they are bounded rational benchmarks available to her traders before her report. $q$ is a
+  rational constant in her ledger before her reading day,
   and so is membership of the publishing episodes, so the stake is a direct purchase and no
   conditional contract is needed. If his published prices have average squared error tending to
-  zero, so have hers (`Quest.Hyp.accurate`). *On paper:* the coupled pair and its existence
-  (`TWOINDUCTOR.md`, Theorem C), and that the gated traders are in the class.
+  zero on the publication episodes, so have hers on those episodes (`Quest.Hyp.accurate`); no
+  single episode is concerned. *On paper:* the coupled pair and its existence under admissible
+  causal generation rules (`TWOINDUCTOR.md`, Theorem C). *Not proved:* that the gated traders
+  are in her class, a separate representation lemma.
 - **P2. Publication against a reference plan that does not disclose.** *Target, not proved;
   open.* Over the episodes of $\mathcal K$,
   $\limsup_n\bigl(\langle\ell\rangle^{\mathcal A\cap\mathcal K}_n-\langle\ell\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
@@ -678,10 +698,11 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
   of admissibility. $\limsup_n\bigl(\langle(q-Z)^2\rangle^{\mathcal A\cap\mathcal K}_n-\langle(p-Z)^2\rangle^{\mathcal R\cap\mathcal K}_n\bigr)\le0$
   when $\mathcal C_H\subseteq\mathcal C_A$, the second average taken under the silent plan.
   Not forced by the inclusion of classes by any argument found.
-- **P4. She gains.** *Proved* as `Quest.Hyp.P4`, with a witness (`PWit.p4`): under T2's
-  hypotheses for the episodes at which he published and a set of episodes at which nothing was
-  published, her average loss tends to $0$ on the first, and the average on the second less the
-  average on the first tends to $\tfrac14$. Both are samples of one history; nothing is
+- **P4. The two samples compared.** *Proved* as `Quest.Hyp.P4`, with a witness (`PWit.p4`):
+  under T2's hypotheses for the episodes at which he published and a set of episodes at which
+  nothing was published, her average loss tends to $0$ on the first, and the average on the
+  second less the average on the first tends to $\tfrac14$. Both are samples of one history: an
+  observed comparison, descriptive and not causal without assumptions on assignment; nothing is
   compared with a history in which he never spoke. That his estimate of publishing exceeds his
   estimate of a silent reference plan, so that publication is chosen, is not part of it and
   needs assumptions on exploration and on $V$: outcome accuracy does not make an untested
@@ -697,4 +718,4 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 | 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, read twice outside (reviews 62 and 63) and answering the second | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
 | 4 | T3′ with a finite-state witness; then N4 and T4 | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends` in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in kernel form, `surg_lower`, `forced_all`, `forces_reference`, and T4 as a certified charge, `cap_family`, in `NoCoverageGeneral.lean`; the causal form, T1's conditions and the market question on paper (`NOCOVERAGE.md`) | the paper passage from a causal environment to a kernel fails, or an assumption weaker than a certified charge is found to give an anytime bound |
 | 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | proved on samples: `Explorer.useful`, `Explorer.family`, `ByCom.admissible_of_com`, with the witness `UWit` and the limit `Limit.never_tried`, in `InductorUseful.lean`; with one estimate and no test, `weighted_unbiased` and `MixedExplorer.useful` with the witness `WWit`, in `WeightedBet.lean`; the transfers, balance and densities from the draw on paper (`USEFULNESS.md`) | the weighted test traders are not in the class of E1′, or the hypothesis that the label is not seen cannot be met by a design |
-| 6 | category II: P1, T2, P4 | proved on her market: `Quest.Hyp.P1`, `Quest.Hyp.T2`, `Quest.Hyp.P4` with the witness `PWit`, in `TwoInductor.lean`, the lemma's settlement account with a direct stake; T2's hypotheses on sequences (pseudorandomness, his accuracy, calibration, the separation of his estimates) and the coupled pair with its existence on paper (`TWOINDUCTOR.md`) | a hypothesis on sequences cannot be met by the pair, or P3 false: against a silent reference plan, disclosure is not shown to help |
+| 6 | category II: P1, T2, P4 | proved on her market: `Quest.Hyp.P1`, `Quest.Hyp.T2`, `Quest.Hyp.P4` with the witness `PWit`, in `TwoInductor.lean`, the lemma's settlement account with a direct stake; T2's hypotheses on sequences (report-orthogonality, his accuracy, the forecast conditions, the separation of his estimates) and the coupled pair with its existence on paper (`TWOINDUCTOR.md`) | a hypothesis on sequences cannot be met by the pair, or P3 false: against a silent reference plan, disclosure is not shown to help |

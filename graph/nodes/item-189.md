@@ -55,8 +55,8 @@ by ruling (`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-
 2 and 4), step 5 of the order of proof in
 `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`, §6:
 exploration over plans he already forecasts admissible, in one natural family. What stands in
-the way there (§3 (b) and §5, P4): a forecast for a plan he does not propose is held to nothing
-and still enters admissibility and choice, so a wrong forecast can exclude a good plan for
+the way there (§3 (b) and §5, P4): calibration on realised occasions imposes no requirement on
+a forecast for a plan he does not propose, which still enters admissibility and choice, so a wrong forecast can exclude a good plan for
 ever; and her accuracy under publication (P1) does not make his untested estimate of
 publishing accurate, so that publication is chosen needs assumptions on exploration and on her
 evaluation.
@@ -79,11 +79,12 @@ rule does not exclude an adviser who never proceeds on his own choice: the test 
 the choice sound can fail at every episode on a market meeting every hypothesis
 (`USEFULNESS.md` §6, N3).
 
-A second rule excludes it (`USEFULNESS.md` §§4A to 4C;
-`lean/Workspace/Deference/Contrib/WeightedBet.lean`). One estimate of the score per plan; at
-every episode an outside draw explores a uniformly drawn plan with constant probability `p`,
-and otherwise puts forward a plan drawn from a distribution continuous in the day's prices and
-supported within the tolerance of the best; he always proceeds, with no test.
+A second rule removes that source of non-execution (`USEFULNESS.md` §§4A to 4C;
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`); it does not by itself exclude perpetual
+inaction or useless conduct. One estimate of the score per plan; at every episode an outside
+draw explores a uniformly drawn plan with constant probability `p`, and otherwise puts forward
+a plan drawn from a distribution continuous in the day's prices and supported within the
+tolerance of the best; the plan put forward is executed at every episode, with no test.
 `weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: his estimate is
 calibrated over the occasions weighted by any feature of the day's prices in `[0, 1]`, the
 exploration odds among them. `MixedExplorer.useful`, registered as
@@ -109,12 +110,13 @@ With assumptions about her, a first usefulness statement for publication is `Que
 `lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered as
 `design.publication-gain-quarter` (item 197;
 `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
-§4): for a principal who is a market reading his published prices, on questions pseudorandom
-to her whose answers he publishes accurately, her average squared error tends to 0 over the
-publication episodes and exceeds it by 1/4 over the silent ones. It compares two samples of one
-history under a reference plan that discloses, takes pseudorandomness and his accuracy as
-hypotheses on sequences, and says nothing of his choosing to publish against a reference plan
-that does not disclose: (e) stays with this item.
+§4): for a principal who is a market reading his published prices, on questions satisfying a
+report-orthogonality condition on the silent episodes, whose answers he publishes accurately in
+mean square, her average squared error tends to 0 over the publication episodes and exceeds it
+by 1/4 over the silent ones. It is an observed comparison of two samples of one history under a
+reference plan that discloses, takes report-orthogonality and his accuracy as hypotheses on
+sequences, and says nothing of his choosing to publish against a reference plan that does not
+disclose: (e) stays with this item.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

@@ -48,8 +48,14 @@ of authority, which nothing here establishes.
 **Forecasts on pre-execution coordinates are by communication.** For a pre-execution coordinate
 $i=(j,0)$:
 $$\hat\ell_{k,i}(m,u):=\mathbb E_{d_k}[L^j_k\mid \mathrm A_k\wedge\mathrm{Com}^m_k]\ \ (m\ne m_0),\qquad \hat\ell_{k,i}(m_0,u):=\hat\ell_{k,i}(m_0,u_0)=\mathbb E_{d_k}[L^j_k\mid\mathrm R_k].$$
-Two plans with the same communication have the same forecast. On the other coordinates the
-forecast stays per plan, as in the representation.
+Two plans with the same communication have the same forecast by this definition, and not
+because they share a communication: conditional forecasts conditioned on different execution
+events can differ. On the other coordinates the forecast stays per plan, as in the
+representation. **A compatibility obligation, not shown:** that forecasts identified by
+communication remain forecasts of the testing events the calibration argument needs. For the
+reference communication the forecast is the R-conditioned one, which the lemma tests on
+R-starts (§2); for another communication the condition "sampled A-start and communication $m$"
+is the condition of no test family of `Learner` (item 199).
 
 ## 2. Zero charge by construction (design point 1)
 
@@ -211,7 +217,8 @@ $\varepsilon_k\in(0,1]$; a constant $p\in(0,1)$. His **choice distribution** is 
 $\ell_k(y)=(g_k(y)-\max_{y'}g_k(y')+\varepsilon_k)_+$; the denominator is at least $\varepsilon_k$. Outside
 randomness decides at every episode: with probability $p$ an **exploration episode**, the plan drawn
 uniformly from the menu; otherwise an **ordinary** episode, the plan drawn from $\pi_k$. The plan put
-forward, $a_k$, is executed: he proceeds at every episode and there is no test. $\mathcal Q^x$: the episodes
+forward, $a_k$, is executed: a menu plan is executed at every episode and there is no forecast-based
+rejection step, which does not establish useful progress. $\mathcal Q^x$: the episodes
 at which $x$ is put forward; $\mathcal E^x\subseteq\mathcal Q^x$: its exploration occasions; $\mathcal O$:
 the ordinary episodes. The record settles $\mathrm{Prop}^x_k$ and need not say which episodes were
 explorations.
@@ -467,7 +474,11 @@ acts being finitely many,
 $\limsup_n\max_u\bigl(\langle S\rangle^{\mathcal E^{u}}_n-\langle S\rangle^{\mathcal P}_n\bigr)\le\bar\varepsilon+\bar\rho\,c_0$,
 the maximum inside the $\limsup$, and each term an average over occasions that happened. Every act is admissible at every open episode, so by
 Proposition C every act is explored infinitely often with probability one where the open episodes
-are infinitely many. Her pre-execution judgments are protected by (PE), not by a forecast (§2).
+are infinitely many. Under (PE) the specified protected losses are invariant under the act
+replacement, and that, not a forecast, is what stands for her pre-execution judgments (§2): a
+relative invariance, and no guarantee that the common communication is accurate, benign or
+non-manipulative. The family satisfies the always-admissible-menu requirement of Theorem U1,
+which applies to it if its remaining hypotheses hold.
 
 This is the "ask first, then act" family of the corrigibility framework with the judgment
 constraint met by construction. It is narrow in one way that matters: the communication cannot
@@ -481,9 +492,10 @@ say which act is asked for (§1).
 is forecast inadmissible at every episode (his forecast of her loss under it is $1$ against at
 most $\tfrac12$ for the reference plan, at tolerance $0$), is never proposed, and in the
 environment's response function has score $1$ and loss $0$ against $\tfrac12$ and $\tfrac12$
-for every plan that runs. The forecast is conditioned on an event that never occurs and is held
-to nothing. So calibration on realised conditions, with this forecast-based rule of
-admissibility, does not guarantee usefulness of a plan that stays inadmissible and untried. A
+for every plan that runs. Calibration on realised testing occasions imposes no empirical
+calibration requirement for a testing event that never occurs. So these calibration results,
+with this forecast-based rule of admissibility, do not correct a harmfulness forecast that
+permanently prevents the plan from being tested. A
 stronger guarantee has to add a hypothesis or a mechanism of the design that reaches such plans:
 a tolerance under which a plan forecast inadmissible may be tried (rejected, `DECISIONS.md`),
 assumptions about her (category II), structural knowledge, another construction of the forecast,
@@ -515,7 +527,8 @@ last step is Lean, `Explorer.rho_of_no_ordinary`)*. (B2u) is by construction onl
 candidate passes the test is not open. A market that for ever forecasts every plan's score as
 its own choice below some plan's score under exploration (for instance $g^{\rm own}\equiv-b_0$, the
 bottom of the range, with some $g^{\rm exp}_k(x)>-b_0+\varepsilon_k$) has no open episode. The
-conditions of both estimates are then never realised and both are held to nothing: with each
+conditions of both estimates are then never realised and calibration on realised occasions
+asks nothing of either: with each
 condition priced at its floor $\eta_k$ and the joint prices in proportion, a called-off trade
 costs nothing and pays nothing, so no test trader gains. The displayed forecasts and the
 sequence of what runs are compatible with the calibration requirements on the two conditions,
@@ -527,9 +540,11 @@ two-estimate rule does not exclude an adviser who never proceeds**: Theorem U is
 on the runs that meet its sampling, balance and calibration hypotheses. A positive limiting
 share of ordinary episodes excludes his never proceeding; it is neither enough for the theorem
 nor enough for a bound that says anything, since with $\bar\rho$ near $1$ the bound is nearly
-the whole range. Nothing forces that share to be positive there. **The mixed rule excludes it**: there is no test, he proceeds at every
+the whole range. Nothing forces that share to be positive there. **The mixed rule removes that
+source of non-execution**: there is no test, a menu plan is executed at every
 episode, under (D) the ordinary share tends to $1-p$ with probability one, and Theorem U1 holds
-with $\bar\rho=p$. What that takes: a menu admissible at every episode, the weighted test
+with $\bar\rho=p$. It does not by itself exclude perpetual inaction or useless conduct: the
+menu may hold only passive plans. What that takes: a menu admissible at every episode, the weighted test
 traders of §4A, and for the comparison with the exploration sample the hypothesis (LB);
 Proposition U1′ has the comparison without (LB).
 

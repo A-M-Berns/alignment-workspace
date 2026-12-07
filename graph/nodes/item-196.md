@@ -72,7 +72,8 @@ completing the event have mass at least `q`, the event's probability is at least
 probability, in the unmodified environment, of the protocol executing at one of the pairs.
 The two environments agree at every other pair. So a bound `β` over a class closed under the
 modification bounds the probability of ever departing by `β/q` in every member
-(`class_bound`, `forced_all`), and for a deterministic rule a bound below `q` times the
+(`class_bound`, `forced_all`), a positive bound allowing departures on sufficiently rare
+histories, and for a deterministic rule a bound below `q` times the
 probability of the path to `h` forces the reference act at `h` (`forces_reference`). A rule
 that reads his market is covered because the market is a function of the revealed record; on
 paper, the market of the existence proof has the same prices in both environments until the

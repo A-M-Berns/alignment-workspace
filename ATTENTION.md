@@ -2620,8 +2620,8 @@ by ruling (`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-
 2 and 4), step 5 of the order of proof in
 `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`, §6:
 exploration over plans he already forecasts admissible, in one natural family. What stands in
-the way there (§3 (b) and §5, P4): a forecast for a plan he does not propose is held to nothing
-and still enters admissibility and choice, so a wrong forecast can exclude a good plan for
+the way there (§3 (b) and §5, P4): calibration on realised occasions imposes no requirement on
+a forecast for a plan he does not propose, which still enters admissibility and choice, so a wrong forecast can exclude a good plan for
 ever; and her accuracy under publication (P1) does not make his untested estimate of
 publishing accurate, so that publication is chosen needs assumptions on exploration and on her
 evaluation.
@@ -2644,11 +2644,12 @@ rule does not exclude an adviser who never proceeds on his own choice: the test 
 the choice sound can fail at every episode on a market meeting every hypothesis
 (`USEFULNESS.md` §6, N3).
 
-A second rule excludes it (`USEFULNESS.md` §§4A to 4C;
-`lean/Workspace/Deference/Contrib/WeightedBet.lean`). One estimate of the score per plan; at
-every episode an outside draw explores a uniformly drawn plan with constant probability `p`,
-and otherwise puts forward a plan drawn from a distribution continuous in the day's prices and
-supported within the tolerance of the best; he always proceeds, with no test.
+A second rule removes that source of non-execution (`USEFULNESS.md` §§4A to 4C;
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`); it does not by itself exclude perpetual
+inaction or useless conduct. One estimate of the score per plan; at every episode an outside
+draw explores a uniformly drawn plan with constant probability `p`, and otherwise puts forward
+a plan drawn from a distribution continuous in the day's prices and supported within the
+tolerance of the best; the plan put forward is executed at every episode, with no test.
 `weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: his estimate is
 calibrated over the occasions weighted by any feature of the day's prices in `[0, 1]`, the
 exploration odds among them. `MixedExplorer.useful`, registered as
@@ -2674,12 +2675,13 @@ With assumptions about her, a first usefulness statement for publication is `Que
 `lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered as
 `design.publication-gain-quarter` (item 197;
 `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
-§4): for a principal who is a market reading his published prices, on questions pseudorandom
-to her whose answers he publishes accurately, her average squared error tends to 0 over the
-publication episodes and exceeds it by 1/4 over the silent ones. It compares two samples of one
-history under a reference plan that discloses, takes pseudorandomness and his accuracy as
-hypotheses on sequences, and says nothing of his choosing to publish against a reference plan
-that does not disclose: (e) stays with this item.
+§4): for a principal who is a market reading his published prices, on questions satisfying a
+report-orthogonality condition on the silent episodes, whose answers he publishes accurately in
+mean square, her average squared error tends to 0 over the publication episodes and exceeds it
+by 1/4 over the silent ones. It is an observed comparison of two samples of one history under a
+reference plan that discloses, takes report-orthogonality and his accuracy as hypotheses on
+sequences, and says nothing of his choosing to publish against a reference plan that does not
+disclose: (e) stays with this item.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2924,7 +2926,8 @@ completing the event have mass at least `q`, the event's probability is at least
 probability, in the unmodified environment, of the protocol executing at one of the pairs.
 The two environments agree at every other pair. So a bound `β` over a class closed under the
 modification bounds the probability of ever departing by `β/q` in every member
-(`class_bound`, `forced_all`), and for a deterministic rule a bound below `q` times the
+(`class_bound`, `forced_all`), a positive bound allowing departures on sufficiently rare
+histories, and for a deterministic rule a bound below `q` times the
 probability of the path to `h` forces the reference act at `h` (`forces_reference`). A rule
 that reads his market is covered because the market is a function of the revealed record; on
 paper, the market of the existence proof has the same prices in both environments until the
@@ -2985,28 +2988,39 @@ pair: her stages are the record she sees and a ledger of his published prices of
 questions, each entered one day after publication; her reports enter his record the same way;
 existence is the existence theorem for a causally generated record applied to each of the two
 stage sequences, the delay being what makes each a stage sequence (Theorem C, on paper, for
-one class of traders; the difference between the two that the later statements use is access
-to an entry, not a larger class). `Quest.Hyp.P1`, registered as
+one class of traders and for total causal generation rules, with content where those rules
+preserve the admissibility of each record; the difference between the two that the later
+statements use is access to an entry, not a larger class). `Quest.Hyp.P1`, registered as
 `design.principal-inductor-no-worse-than-published`: the gated traders buy the positive part
 of his published price less her price and sell the positive part of the reverse, a direct
 stake on the question at her price; if none exploits her market, the average over the
 publication episodes of her squared error less his plus the squared distance between the two
-prices has limsup at most 0, and nothing is assumed of him. `Quest.Hyp.T2`, registered as
+prices has limsup at most 0, and no epistemic or computational assumption is made about the
+source of the published numbers. `Quest.Hyp.T2`, registered as
 `design.silence-necessity-quarter`: where her gated traders with the constant 1/2 and with his
-published price do not exploit her market, the questions are pseudorandom to her on the
-silent sample for the stake that is her price less 1/2, and his published prices are accurate,
-her average squared error tends to 1/4 on the silent sample and to 0 on the publication
-sample; beside it, for sequences, that forecasts calibrated on both samples and balanced have
-average worsening 1/4, so the charge is not at most 0 at every silent episode from any point
-on, and that stakes of absolute value at most one gain nothing on average in either sample.
-`Quest.Hyp.P4`, registered as `design.publication-gain-quarter`: the same comparison read as
-her gain under a disclosing reference plan. What this item still holds: (e), each hypothesis
-on sequences derived for the pair (pseudorandomness for a coin he sees first is argued on
-paper by a strong law; that his estimates separate the two plans is not derived, an untested
-estimate being held to nothing); the pair in Lean; a principal whose class of traders is
-smaller than his, which needs the existence theorem for that class; that the gated traders are
-in the class; an outside reading of `TWOINDUCTOR.md`; and which questions are not functions of
-his published prices, for which alone his published price can be accurate.
+published price do not exploit her market, the report-orthogonality condition holds on the
+silent sample for the stake that is her price less 1/2 (the average of that stake times the
+answer less 1/2 has limsup at most 0; it is not pseudorandomness of the questions to her
+class), and his published prices are accurate in mean square on the publication sample, her
+average squared error tends to 1/4 on the silent sample and to 0 on the publication sample;
+beside it, for sequences, that forecasts meeting three one-sided conditions of opposite
+orientation on the two samples have average worsening at least 1/4, so the charge is not at
+most 0 at every silent episode from any point on (an aggregate obstruction, not exclusion at
+each episode), and that a stake of absolute value at most one has average gain with limsup at
+most 0 on the publication sample, and on the silent sample if the stake itself satisfies the
+report-orthogonality condition. `Quest.Hyp.P4`, registered as
+`design.publication-gain-quarter`: the same comparison of the two samples under a disclosing
+reference plan, observed and not causal. What this item still holds: (e), each hypothesis on
+sequences derived for the pair, in one specification of observation, selection, mesh,
+settlement and trading that meets them jointly (report-orthogonality for a coin he sees first,
+fair given what she has at the reading time with the silence of the occasion included, is
+argued on paper by a strong law along the silent occasions; his accuracy needs a mesh
+condition under downward rounding; that his estimates separate the two plans is not derived,
+calibration imposing no requirement on an estimate whose testing event never occurs); the pair
+in Lean; a principal whose class of traders is smaller than his, which needs the existence
+theorem for that class; that the gated traders are in her class, a separate representation
+lemma; an outside reading of `TWOINDUCTOR.md` as corrected after review 66; and the domain of
+questions for which his published price can be accurate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

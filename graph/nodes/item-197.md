@@ -56,28 +56,39 @@ pair: her stages are the record she sees and a ledger of his published prices of
 questions, each entered one day after publication; her reports enter his record the same way;
 existence is the existence theorem for a causally generated record applied to each of the two
 stage sequences, the delay being what makes each a stage sequence (Theorem C, on paper, for
-one class of traders; the difference between the two that the later statements use is access
-to an entry, not a larger class). `Quest.Hyp.P1`, registered as
+one class of traders and for total causal generation rules, with content where those rules
+preserve the admissibility of each record; the difference between the two that the later
+statements use is access to an entry, not a larger class). `Quest.Hyp.P1`, registered as
 `design.principal-inductor-no-worse-than-published`: the gated traders buy the positive part
 of his published price less her price and sell the positive part of the reverse, a direct
 stake on the question at her price; if none exploits her market, the average over the
 publication episodes of her squared error less his plus the squared distance between the two
-prices has limsup at most 0, and nothing is assumed of him. `Quest.Hyp.T2`, registered as
+prices has limsup at most 0, and no epistemic or computational assumption is made about the
+source of the published numbers. `Quest.Hyp.T2`, registered as
 `design.silence-necessity-quarter`: where her gated traders with the constant 1/2 and with his
-published price do not exploit her market, the questions are pseudorandom to her on the
-silent sample for the stake that is her price less 1/2, and his published prices are accurate,
-her average squared error tends to 1/4 on the silent sample and to 0 on the publication
-sample; beside it, for sequences, that forecasts calibrated on both samples and balanced have
-average worsening 1/4, so the charge is not at most 0 at every silent episode from any point
-on, and that stakes of absolute value at most one gain nothing on average in either sample.
-`Quest.Hyp.P4`, registered as `design.publication-gain-quarter`: the same comparison read as
-her gain under a disclosing reference plan. What this item still holds: (e), each hypothesis
-on sequences derived for the pair (pseudorandomness for a coin he sees first is argued on
-paper by a strong law; that his estimates separate the two plans is not derived, an untested
-estimate being held to nothing); the pair in Lean; a principal whose class of traders is
-smaller than his, which needs the existence theorem for that class; that the gated traders are
-in the class; an outside reading of `TWOINDUCTOR.md`; and which questions are not functions of
-his published prices, for which alone his published price can be accurate.
+published price do not exploit her market, the report-orthogonality condition holds on the
+silent sample for the stake that is her price less 1/2 (the average of that stake times the
+answer less 1/2 has limsup at most 0; it is not pseudorandomness of the questions to her
+class), and his published prices are accurate in mean square on the publication sample, her
+average squared error tends to 1/4 on the silent sample and to 0 on the publication sample;
+beside it, for sequences, that forecasts meeting three one-sided conditions of opposite
+orientation on the two samples have average worsening at least 1/4, so the charge is not at
+most 0 at every silent episode from any point on (an aggregate obstruction, not exclusion at
+each episode), and that a stake of absolute value at most one has average gain with limsup at
+most 0 on the publication sample, and on the silent sample if the stake itself satisfies the
+report-orthogonality condition. `Quest.Hyp.P4`, registered as
+`design.publication-gain-quarter`: the same comparison of the two samples under a disclosing
+reference plan, observed and not causal. What this item still holds: (e), each hypothesis on
+sequences derived for the pair, in one specification of observation, selection, mesh,
+settlement and trading that meets them jointly (report-orthogonality for a coin he sees first,
+fair given what she has at the reading time with the silence of the occasion included, is
+argued on paper by a strong law along the silent occasions; his accuracy needs a mesh
+condition under downward rounding; that his estimates separate the two plans is not derived,
+calibration imposing no requirement on an estimate whose testing event never occurs); the pair
+in Lean; a principal whose class of traders is smaller than his, which needs the existence
+theorem for that class; that the gated traders are in her class, a separate representation
+lemma; an outside reading of `TWOINDUCTOR.md` as corrected after review 66; and the domain of
+questions for which his published price can be accurate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
