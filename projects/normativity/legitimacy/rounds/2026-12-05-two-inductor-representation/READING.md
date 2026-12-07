@@ -602,7 +602,10 @@ Theorem 4.3.8, and it is what the published theorems do not cover.
 
 ## 9. The gap, and the lemma that would close it
 
-*Assessment throughout; a sketch, not a proof, and checked by nothing.*
+*Assessment throughout; a sketch. Its smallest form (one condition family, a binary target,
+settled before the next forecast day) is proved in
+`lean/Workspace/Deference/Contrib/CalledOffBet.lean`; `CURRENT.md` reads the four points below
+against that proof.*
 
 The published theorems and the library test a forecast on days selected by a weighting his
 traders compute when the forecast is made. The design theorem needs a forecast tested on
@@ -634,9 +637,10 @@ it can emit and the positions unsettled at any time are boundedly many (stake
 $\varepsilon/(B+1)$ of settled wealth for at most $B$ open positions); (b) the deductive process
 contains those facts by then, so that the wealth it counts is its worth in every plausible
 world; (c) the trade size is a continuous function of prices where $\mathbb P_{d_k}(\psi_k)$ is
-near $0$, by clamping the denominator at a summable sequence, a market that prices $\psi_k$
-below it on infinitely many realised occasions being exploited by buying $\psi_k$; in the capped
-case each direction of the trade has cost of the favourable sign; (d) a $[0,1]$-valued quantity
+near $0$, by clamping the denominator at a summable sequence, which costs the buying side at most
+the clamp at each episode; in the capped case the selling side's cost has the favourable sign
+and the buying side's does not, so the buying side is scaled by a continuous gate that is $1$
+where the ratio is uncapped and bounds its cost by twice the clamp; (d) a $[0,1]$-valued quantity
 through its thresholds on a mesh $1/m_k\to0$.
 
 In the library's terms the statement is about one explicit `Trader` built from the recorded

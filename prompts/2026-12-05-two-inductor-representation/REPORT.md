@@ -175,3 +175,202 @@ final message.
    `open--two-inductor-representation-sign-off` leaves with it.
 2. **Merge pull request #156,** or say what blocks it: `gh pr merge 156 --squash`, carrying the
    Model attribution section into the squashed message.
+
+---
+
+# Follow-up of 2026-12-06: the sign-off recorded, the representation amended, the lemma in Lean
+
+Dispatch: `PROMPT-followup.md` in this directory, verbatim as sent. The sections above are the
+round as it stood on 2026-12-05; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Opus 5.5 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-06 |
+
+**Verdict: REPRESENTATION-SIGNED-OFF-AND-LEMMA-PROVED.** Closed: step 1 of the order of proof,
+as the declaration `Workspace.Deference.Contrib.CalledOffBet.Bet.unbiased`, registered
+`lean-proved` as `called-off-bet.unbiased-on-realised-occasions`; it reopens if the `lean` job
+fails on it after a change of the pin in `lean/lakefile.toml`. Open: every other step, and the
+design theorem for an inductor.
+
+## F1. What was delivered
+
+**A.** `DECISIONS.md`: the entry `2026-12-06--two-inductor-representation-signed-off`, the
+maintainer's ruling as rules; the queue entry `open--two-inductor-representation-sign-off` is
+removed. `REPRESENTATION.md`, 425 lines, amended in place: the opening and the list of what is
+decided; §3 (a) to (e) as adopted, with amendment 1 in (a), amendments 2 and 3 in (b); §4
+obstacle 7 restricted to a reference plan that does not disclose, and an obstacle 8 on existence;
+§5 with E1 and T3 (and N3a to N3c), each marked as a target and not proved, and P2 and P3
+restated; §6 as the amended order.
+
+**B.** `lean/Workspace/Deference/Contrib/CalledOffBet.lean`: 125 declarations, each with a
+`#print axioms` line, each within `propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no
+`axiom`, no `maxHeartbeats`. The registry entry.
+
+**C.** The round directory's `README.md`, `CURRENT.md` (now the lemma's verification register)
+and `PROVENANCE.md`; the Lean file's row in `lean/Workspace/Deference/Contrib/PROVENANCE.md`;
+the rows in `PROVENANCE.md`; the round's record in `state/rounds.json`; the nodes of items 187,
+91 and 190; the formal result in the map (four nodes and one estimate on its bridge, held by the
+frame `not-degrading-her-estimates`); `ATTENTION.md`, the map's three generated files and the
+state views as regenerated. No item is filed.
+
+## F2. The lemma: what is proved
+
+**Statement** (`Bet.unbiased`). Given forecast days `d k`, strictly increasing; sentences `φ k`
+and `ψ k`; rational floors `0 < η k ≤ 1`; Boolean sequences `r k` and `y k`; a market `P` and a
+deductive process `DP`; with `forecast k = min 1 (P(φ k ⋏ ψ k) / max (P(ψ k)) (η k))` at day
+`d k`. Hypotheses (`Bet.Hyp`): the floor has bounded partial sums; the two prices are
+nonnegative at forecast days; every world consistent with `DP.D (d (k + 1))` has `ψ k` true
+exactly when `r k` and `φ k ⋏ ψ k` true exactly when `y k` and `r k`; every stage has a
+consistent world; the realised count diverges. If for both sides and every rational
+`0 < ε ≤ 1/6` the trader `Bet.calledOff B up ε` does not exploit `P` relative to `DP`, then over
+the realised occasions the average of `1_{φ k} − forecast k` has limsup at most `0` and the
+average of `forecast k − 1_{φ k}` has limsup at most `0`, each normalised by the realised count.
+
+**The trader** is a `LogicalInduction.Trader` defined from `d`, `φ`, `ψ`, `η`, `r`, `y` and from
+no market. Its stake is `ε` times its settled wealth, the product over earlier episodes of
+`1 + ε ·` (realised unit gain), which is an expressible feature of earlier prices with the
+realised indicators as rational constants; the forecast ratio is an expressible feature through
+the safe reciprocal, as the dispatch says.
+
+**Each point of `READING.md` §9.** (a) holds for one open position, the realised values entering
+as constants. (b) is the settlement hypothesis. (c) holds, with a correction: the sketch's
+sentence that in the capped case each direction of the trade has cost of the favourable sign is
+false for the buying side, which pays `P(φ ⋏ ψ) − P(ψ) > 0` for a payoff that is at most zero.
+A continuous gate on the buying side, equal to `1` wherever the forecast is below `1`, bounds
+its cost by `2 η k` at every price (`gate_cost`, `gain_ge`); the sketch's auxiliary trader
+buying `ψ k` is not needed. (d), a `[0, 1]`-valued quantity, is not treated.
+
+**Added hypotheses, and whether an inductor meets them.** Nonnegative prices at forecast days:
+yes, `ComputableMarket` puts every price in `[0, 1]`. A consistent world at every stage: a
+property of the process, true of any record whose revealed sentences hold in one world, and
+taken by the library's feedback theorems as `hworld`. `η k ≤ 1`: the designer's choice.
+Incoherent prices, `P(φ ⋏ ψ) > P(ψ)`, need no hypothesis. Non-exploitation by the family: yes
+once the traders are efficiently computable, which `Bet.unbiased_of_inductor` assumes and
+nothing proves; the executor's assessment is that for an efficiently computable record it holds,
+the wealth feature having size linear in the episode.
+
+**The witness** (`Witness.hyp`, `Witness.not_exploits`, `Witness.unbiased`): the condition is
+atom `k`, realised exactly at the powers of two, so the realised count before `n` is at most
+`Nat.log 2 n + 1` (`Witness.count_le_log`) and at least `j` before `2 ^ j`
+(`Witness.le_count`); the market prices every sentence at its truth value in the realised
+world.
+
+**Axioms.** Of the 125 declarations, 101 report `[propext, Classical.choice, Quot.sound]`, 15
+`[propext, Quot.sound]`, 6 `[propext]` and 3 no axiom. Those a reader will cite, each at
+`[propext, Classical.choice, Quot.sound]`: `payoff_identity`, `gain_ge`, `gate_cost`,
+`Bet.value_at`, `Bet.netWorth_eq`, `Bet.Hyp.netWorth_decomp`, `Bet.Hyp.bddBelow`,
+`Bet.Hyp.wealth_bdd`, `Bet.Hyp.sum_le`, `Bet.bias_le_eps`, `Bet.bias_le`, `Bet.unbiased`,
+`Bet.unbiased_of_inductor`, `Witness.count_le_log`, `Witness.le_count`, `Witness.hyp`,
+`Witness.not_exploits`, `Witness.unbiased`. The file's last 125 lines are the full list.
+
+## F3. Deviations from the dispatch, and corrections to it
+
+1. **The theorem's hypothesis is on a family of traders, not on two.** The dispatch asks for the
+   conclusion from `¬ Tr.Exploits P DP` "for the two traders (one per sign)". Proved: from one
+   trader per side and per rational `ε` in `(0, 1/6]`. One trader gives `limsup ≤ 4 ε`
+   (`Bet.bias_le_eps`); a trader that stakes a fixed fraction of its wealth cannot give `0`, its
+   second-order loss being of order `ε` per realised occasion. A single trader per side that
+   mixes the fractions is not constructed. **Why the registered form is equivalent for the
+   representation's use:** `REPRESENTATION.md` §1 defines the test traders as one "for each
+   coordinate, threshold, sign and rational ε", and T1's hypothesis is that none of them
+   exploits him; `Bet.unbiased`'s hypothesis is that statement for one coordinate and threshold.
+   For a logical inductor the two forms have the same standing, both following from
+   non-exploitation by every efficiently computable trader.
+2. **Settlement is stated semantically.** The dispatch has `ψ k` and `φ k ∧ ψ k` "decided in
+   `DP.D (d (k+1))`"; the hypothesis is that every world consistent with that stage gives them
+   their realised values, which membership of the literals implies and which is all the proof
+   uses.
+3. **Three hypotheses the dispatch does not list**, stated in F2: nonnegative prices, a
+   consistent world at every stage, `η k ≤ 1`. "The floor summable" is taken as bounded partial
+   sums, the same thing for a positive sequence.
+4. **The menu version is not done.** The dispatch asks for it "if within reach". It is step 2.
+5. **`Bet.unbiased_of_inductor` is not asked for.** It states what is left for a logical
+   inductor. It has no inhabitation witness and is not registered.
+6. **`READING.md` §9 is edited**, which the dispatch does not list: its opening line points at
+   the proof, and the false clause of point (c) is replaced by the true one.
+7. **`REPRESENTATION.md` beyond the listed sections:** §3 (a), (c), (d) and (e) read "Adopted";
+   amendment 1 is placed in §3(a) and in T1; §4 gains obstacle 8.
+8. **No improvement claim is filed beside the formal result.** The map's convention files one
+   beside a result that models something; this is a lemma about markets whose extensions are
+   item 187's own deliverable, and a second parent for item 187 has no precedent in the map. The
+   formal result is held by the frame `not-degrading-her-estimates` and points at item 187.
+9. **The registered claim's verification document is the round's `CURRENT.md`**; no separate
+   `VERIFICATION.md` is written.
+10. **`DECISIONS.md` carries the ruling only.** The follow-up's own choices (the registry id,
+    the family form, the gate) are in this report and the registry note; the dispatch's write
+    scope is one entry.
+11. **Work pointers.** Items 187, 91 and 190 gain a `decision` pointer to the ruling's anchor,
+    and item 187's `context` gains three paths. No Statement is changed and no version is
+    bumped.
+12. *Correction to the dispatch.* It describes the trader as selling `β k · c k` shares of
+    `ψ k` with `c k` the floored, capped price. On the buying side the trader here trades
+    `gate · β k` and `gate · β k · c k`: without the gate the buying side pays
+    `β k · (P(φ ⋏ ψ) − P(ψ))` at every episode where the ratio is capped, realised or not, so at
+    a market where that excess is not summable its wealth can stay bounded while the forecast is
+    biased on the realised occasions, and the hypothesis would give no bound.
+13. **`wiki/Normativity.md`, one number.** The page binds the count of registered claims of the
+    normativity project to the machine state, and the gate `checkers.wiki_state_bindings` fails
+    when they differ; the bound value goes from 112 to 113. No wiki prose is written. The
+    dispatch's write scope does not name the wiki.
+14. *Correction to the first report, §2 finding 2:* "its second-order loss is paid only on
+    realised occasions" holds up to the floor: off the realised occasions the buying side pays
+    at most `2 η k`, which is why the floor's partial sums must be bounded.
+
+## F4. What this does not establish
+
+- **(L1), (L2) or (L3).** The lemma is for one fixed family of conditions, a binary target, and
+  settlement before the next forecast day. The forecast of the plan he proposes needs the menu;
+  a lag and a delay need several open positions; a loss needs thresholds.
+- **That any called-off trader is efficiently computable**, hence that any logical inductor
+  satisfies the theorem's hypothesis. `Bet.unbiased_of_inductor` assumes it.
+- **Existence** of a market meeting the hypothesis for a record that is not computable (E1,
+  item 91), or for any record other than the witness's.
+- **Learning on the witness.** The witness's market knows every outcome; its forecast errors are
+  zero. It shows the hypotheses are jointly satisfiable with realised occasions of density
+  zero, and nothing about a market that has to learn.
+- **A rate.** The constant in `Hyp.sum_le` comes from a bound on the trader's wealth that
+  non-exploitation supplies.
+- **That two traders suffice.**
+- **E1, T3, N3a to N3c, and every other target of `REPRESENTATION.md` §5.** The text of E1 and T3
+  follows the intake, which says of itself that it is checked by nothing; the executor checked
+  neither sketch.
+- **The bridge.** That `Bet.unbiased` is the lemma the representation means is the executor's
+  reading, estimated at `[0.7, 0.92]` in the map with its reasons.
+- The outside design review of the amended setting is not part of this follow-up.
+
+## F5. New names introduced
+
+All provisional. Lean, in `Workspace.Deference.Contrib.CalledOffBet`: `fc`, `gt`, `sg`, `gain`,
+`eNeg`, `eSub`, `eMin`, `qi`, `Bet` and its fields, `Bet.eA`, `eB`, `eFc`, `eGt`, `eGain`,
+`eWealth`, `trades`, `calledOff`, `a`, `b`, `forecast`, `rgain`, `wealth`, `epi`, `z`, `Bet.Hyp`
+and its fields, the theorems listed in F2, and `Witness.pow2`, `bet`, `world`, `market`,
+`revealed`, `process`. Registry id `called-off-bet.unbiased-on-realised-occasions`; map nodes of
+that id with `.record`, `.bridge`, `.complete`. Labels E1, T3, N3a, N3b, N3c. Words: *gate* (of
+the buying side), *stake fraction*, *settled wealth*, *full model*, *pessimistic charge*.
+Decision anchor `2026-12-06--two-inductor-representation-signed-off`.
+
+## F6. Gates
+
+Run locally with Python 3.13 on the tree of this section's commit.
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.CalledOffBet` (from `lean/`) | `Build completed successfully (3778 jobs)`; no warning from the file; 125 `#print axioms` lines |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 5655 results across 144 files, all within ['Classical.choice', 'Quot.sound', 'propext']` |
+| `python3 tests/run.py` | `ALL GREEN (85 project(s))`, on the second run; the first failed at `checkers.wiki_state_bindings` on the count of F3, item 13 |
+| `python3 -m checkers.graph --root .` | `OK 2776 nodes, 2674 events, 2219 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 430) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 227 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4036 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the pull request and in the
+follow-up's final message.
+
+## F7. Outstanding maintainer actions
+
+Item 1 of §7 above is answered by the ruling of 2026-12-06.
+
+1. **Merge pull request #156,** or say what blocks it: `gh pr merge 156 --squash`, carrying the
+   Model attribution section into the squashed message.
