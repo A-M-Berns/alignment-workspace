@@ -1917,3 +1917,260 @@ For the whole pull request.
 
 No other agent-decided entry of this pull request exists; the two entries of 2026-12-06 state
 the maintainer's rulings. Nothing is queued in `DECISIONS.md`, *Awaiting the author*.
+
+---
+
+# Ninth follow-up of 2026-12-07: the two-inductor note and the assembled statement corrected after outside reviews 66 and 67
+
+Dispatch: `PROMPT-followup-9.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), under the maintainer's standing authorisation; `PROMPT-followup-9.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic), one session, no subagent |
+| date | 2026-12-07 |
+
+**Verdict: T1-USEFULNESS-AND-P1-FOR-A-PRINCIPAL-WHO-IS-A-MARKET-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-NO-ONE-OFF-BOUND-WITHOUT-A-RESTRICTION**
+(`CURRENT.md`), unchanged in what is closed: the fourteen registered declarations, each
+reopening if the `lean` job fails on it after a change of the pin in `lean/lakefile.toml`. The
+verdict's prose now says what the ceiling is: conditional guarantees of different forms for
+three protocols whose composition is not claimed, and conditional results for a principal who
+is a market; not one instantiated design theorem. Living notes: `RESULT.md`, rewritten;
+`TWOINDUCTOR.md`, corrected. Open, new: one adviser running the three protocols together
+(item 198); that forecasts by communication remain forecasts of the testing events the
+calibration argument needs (item 199). No statement of record and no Lean statement or proof
+is changed.
+
+## O1. What was delivered
+
+**A** (`9642aa6a`). `TWOINDUCTOR.md` corrected by the eleven items of
+`intake/REVIEW66-corrections.md`; docstring wording in `TwoInductor.lean` (O4, item 4).
+**B** (`7582abce`). `RESULT.md` rewritten: 638 lines; three protocols stated as three; the gap
+to the corrigibility framework in §1 and §7; every hypothesis stated in §3; forty-four
+individual claims each with one status (§4.6); fifteen dependency rows (§5); the reply's nine
+obligations (§6) and its additions (§7). **C** (`b9555425`). The corrected sentences carried
+into `REPRESENTATION.md` §§2, 4 and 5, `USEFULNESS.md`, `NOCOVERAGE.md`, `ONEOFF.md` and
+`VERIFICATION.md`; the notes of four registry entries; the Item text of items 189, 196 and 197.
+**D** (`fdfc12c5`). `REVIEWS.md` with rows, summaries and finding tables for reviews 66 and 67;
+items 198 and 199 filed through their nodes under `design.protected-judgments-in-fact`; one
+entry in `DECISIONS.md`, *Awaiting the author*; `CURRENT.md`, `README.md`, `VERIFICATION.md`,
+the three `PROVENANCE.md` files, `state/rounds.json`; seven exact checks in `run.py` (103);
+the pull request's title and body rewritten from `RESULT.md` §§1, 2 and 4.6 with the
+template's sections kept. **E.** This section.
+
+## O2. Review 66, item by item
+
+Numbers are those of `intake/REVIEW66-corrections.md`. "T" is `TWOINDUCTOR.md`.
+
+| | correction | verdict | where |
+|---|---|---|---|
+| 1 | Theorem C with admissibility of the generated stages as a hypothesis; what it does not show; two kinds of self-reference; independence of ledger atoms | applied, with one difference (O4, item 2) | T §1 *Admissible generation*, Theorem C, the two paragraphs after its proof, *Consistency of the ledger and report atoms* |
+| 2 | what her class must contain; membership a separate lemma; "nothing is assumed of him" narrowed; reception; the weighted extension noted as unproved | applied | T §2 |
+| 3 | (K) does not follow under downward rounding; the mesh condition; selection after his price; the known-answer argument | applied | T §3 (K); `r66.rounding` |
+| 4 | (G) gives silence only for two plans; item 5 an aggregate obstruction; how execution inherits the constraint | applied | T §3 items 4, 5; *How a constraint on proposals reaches what is executed*; `r66.aggregate` |
+| 5 | the forecast conditions displayed with their orientations; charge control of sampled worsening as category I | applied | T §3 (L); `RESULT.md` §4.1; `r66.orientation`, `r66.charge-control` |
+| 6 | (PR) as report-orthogonality; the information condition on silent occasions; leakage through silence; recognisability of the silent sample | applied; the label (PR) is kept with the new name | T §3 (PR), (H½), *What the two sides of the example are* |
+| 7 | item 6 an average-gain statement | applied | T §3 item 6 |
+| 8 | P4 an observed comparison; the evaluation gap tends to 1 | applied | T §3 item 2, §4 |
+| 9 | self-reference | applied | T §5; §3 *The domain* |
+| 10 | scope | applied; the single market-level specification is stated as owed, not written (item 197) | T §3, §1, §6 |
+| 11 | the central claim | applied | T head |
+
+## O3. Review 67, item by item
+
+Numbers are those of `intake/REVIEW67-corrections.md`. Sections are `RESULT.md`'s.
+
+| | correction | verdict | where |
+|---|---|---|---|
+| A1 | the built-in rule and T1 | applied | §2, §3, §4.1; `r67.authority` |
+| A2 | the lemma's hypotheses and "In words" | applied; the conditions are those of the Lean structures `Bet.Hyp` and `TBet.Hyp`, read at their declarations | §3, §4.1 |
+| A3 | E1′: admissible sequences, causal rules, the prefix, the heading | applied, with one difference (O4, item 2) | §3, §4.2 |
+| A4 | Theorem B's quantifiers | applied | §4.2 |
+| A5 | "Together" | applied | §4.2 |
+| A6 | Theorem P | applied | §3, §4.3 |
+| A7 | certification error | applied | §4.3 |
+| A8 | Theorem N | applied | §4.3 |
+| A9 | being a market | applied | §2, §4.3 |
+| A10 | Lemma W's normalisation | applied | §4.4 |
+| A11 | U1 | applied | §3, §4.4 |
+| A12 | the ask-first family | applied; the compatibility obligation is stated as open and filed (item 199) | §3, §4.4 |
+| A13 | the untried communication | applied | §4.4 |
+| A14 | P1 | applied | §4.5 |
+| A15 | T2 and P4 | applied | §4.5; `r67.stake` |
+| B1 | three protocols; the general condition; an item | applied; item 198 | §2, §7 |
+| B2 | the gap to the framework | applied; queued | §1, §7; `DECISIONS.md` |
+| B3 | headline and ceiling | applied, in the reply's words | §1 |
+| B4 | the §2 table | applied, every replacement | §2 |
+| B5 | one status per claim; the dependency rows; "the reader-facing statement" | applied | §4.6, §5, *Standing* |
+| B6 | §6 and §7 | applied; §6's items are shortened by a few words each and keep their content | §6, §7 |
+| B7 | notation | applied | §2, §3 |
+| — | the reply's editorial advice (less provenance in the body, one compact overview) | taken in part: review history moved from the status lines to §4.6; no overview section added | §4 |
+
+## O4. Deviations from the dispatch, and corrections to it
+
+1. **`RESULT.md` meets the cap of 640 lines at a wider wrap.** Its prose is wrapped at 104
+   columns, where the text it replaces was wrapped at 96; at 96 the same text is 665 lines. To
+   come under the cap as far as content allowed: the review history is in §4.6 and no longer in
+   each status line; §8 is a paragraph that points at `README.md` where the eighth follow-up had
+   a table; Proposition U1′ is a row of §4.6 and not a sentence of §4.4. Nothing a correction
+   asks for was cut.
+2. **One correction is not taken as worded** (review 67, A3; review 66, item 1). The reply asks
+   that E1′ be stated along every *admissible* stage sequence and that Theorem C take
+   admissibility as a hypothesis. E1′ (a) is proved along every nested stage sequence
+   (`EXISTENCE.md` §2) and holds emptily where a stage is inconsistent, and (b) and Theorem C
+   inherit that. Both statements keep the quantifier that is proved, define admissibility, say
+   that the conclusions have content and are used only along admissible records, and name
+   preservation of admissibility by the generation rules as a hypothesis on the environment.
+   `REVIEWS.md` records it.
+3. **New sentences of mathematics, each from a reply and on paper.** The dispatch says no new
+   theorem and no new claim; the corrections require these, and each is marked as the review's
+   and as in no declaration: charge control of sampled worsening (`RESULT.md` §4.1; three lines
+   from an identity; `r66.charge-control`); the known-answer argument for (K), two sentences
+   (`TWOINDUCTOR.md` §3); that a lower density of at least a quarter of silent episodes have
+   positive charge, and that her evaluation's average tends to 0 on the publication sample
+   (arithmetic); the fixed tolerance `(1 + δ + ε̄)/λ` under a lower bound on his reference
+   estimate, stated as an example of what is *not* assumed. The weighted extension of P1 is
+   recorded as the review's remark and not written out.
+4. **Docstrings edited in `TwoInductor.lean`**, wording only, each because it said more than
+   its statement: the module header (the summary of the `Sample` statements; "pseudorandomness
+   hypothesis"); `Sample.loss_silent_ge` ("pseudorandomness"); `Sample.proposes` ("the
+   unconstrained maximiser" for a two-plan implication); `Sample.worsening_ge` and
+   `Sample.worsening_le` ("the upper sides", "the lower sides"); `Sample.excluded` ("the
+   constraint at tolerance zero excludes silence"); `Sample.no_gain_silent` and
+   `Sample.no_gain_pub` ("her traders gain nothing"); `Quest.Hyp.T2` ("pseudorandom",
+   "accurate"); `Quest.Hyp.P4` ("she gains"); `PWit.pr` ("pseudorandom"). The dispatch names
+   `Sample.excluded` only. The file was rebuilt: `Build completed successfully`.
+5. **The label (PR) is kept**, with the name "the report-orthogonality condition used here":
+   the settled entry `2026-12-07--principal-inductor-direct-stake-and-access` and the Lean
+   hypothesis names refer to it.
+6. **Two items are filed, not one.** Item 189 holds usefulness of a communication other than
+   the reference plan's and says nothing of whether forecasts by communication are forecasts of
+   the events the test traders test; item 199 holds that.
+7. **An entry is added to `DECISIONS.md`, *Awaiting the author***, for the gap to the framework,
+   which the dispatch lists among the outstanding actions: one of its candidates reverses a
+   maintainer's ruling.
+8. **Seven checks were added to `run.py`**, unasked: the reviewers' counterexamples and the
+   identity behind charge control.
+9. **Not every document was read in full.** Read in full: both replies, both corrections
+   files, `TWOINDUCTOR.md`, `RESULT.md`, `NOCOVERAGE.md`, `CURRENT.md`, `README.md`, the round's
+   `PROVENANCE.md`, `PROMPT-followup-8.md`, the eighth follow-up's section of this report.
+   Read in part: `USEFULNESS.md` (§§1 to 3, 4A to 9; not Theorem U's proof and Proposition 2),
+   `EXISTENCE.md` (§§1, 2, 5 to its Proposition 4, 6 to 9), `BALANCE.md` (its head, §§1, 2),
+   `ONEOFF.md` (§1), `REPRESENTATION.md` (§5 from N4 on, and the lines that repeat a corrected
+   phrase), `VERIFICATION.md` (its head and the sections on `TwoInductor.lean`), `REVIEWS.md`
+   (its head and review 61's table), the two briefs (their heads). Not reread: the dispatches
+   before the eighth and the earlier sections of this report. Lean declarations read at their
+   declarations: all of `Sample`, `Quest`, `Quest.Hyp` and its theorems; `Bet.Hyp`,
+   `Bet.unbiased`; `TBet.Hyp`, `menu_unbiased`, `Learner`, `Learner.T1`; `Explore.B1A`, `B2`,
+   `Balance`; `surg_lower`, `class_bound`, `forced_all`, `forces_reference`,
+   `cap_partial_from`, `cap_family`; `cap`, `cap_thr`; `weighted_unbiased`,
+   `weighted_per_episode`, `MixedExplorer` and its `useful`; `Explorer.useful`,
+   `Explorer.family`, `ByCom.admissible_of_com`, `Limit.never_tried`. The statements only; no
+   proof was reread.
+10. **Where the dispatch limits a correction to notes, older wording stays in what is not a
+    note.** The `short_name` fields of `design.silence-necessity-quarter` ("pseudorandom"),
+    `design.publication-gain-quarter` ("her gain") and
+    `design.inductor-usefulness-one-estimate` ("always proceeds"), the Statements of their map
+    nodes, the node id `design.silence-necessity-quarter.pseudorandom-for-the-pair`, the title
+    of item 197 ("the necessity of the constraint") and its deliverable field are unchanged.
+11. *Corrections to the dispatch and to the corrections files.* (a) The reply to review 67
+    reads T1 (c) as needing `w_i ≥ 0`; the Lean structure has `w_i > 0`, and `RESULT.md` says
+    so. (b) The reply lists "the reference plan respects her authority" with T1's hypotheses;
+    `Learner` has no such field and T1 (a) does not use it; `RESULT.md` §3 says where it is
+    used. (c) The reply's objection to Theorem B was to the assembled statement's paraphrase;
+    `BALANCE.md` already stated it for each fixed sequence. (d) The repeated "the the proof
+    assistant" the reply mentions is in the brief's substitution of identifiers, not in any
+    document. (e) T1's balance hypothesis is two-sided in Lean (`Explore.Balance`); the
+    one-sided form is what charge control and `Sample.worsening_ge` take. (f) The dispatch
+    commit carries the six intake files with no rows in the round's `PROVENANCE.md`; added.
+    (g) In commit A, `TWOINDUCTOR.md` names `RESULT.md` §4.1, which commit B adds; in commits B
+    and C, documents name items 198 and 199, which commit D files.
+
+## O5. What this does not establish
+
+- **That anyone outside has read** `RESULT.md` as rewritten or `TWOINDUCTOR.md` as corrected.
+  The corrections were applied by the executor and checked by nobody.
+- **That the corrected statements are now right.** Each "In words" line was read against its
+  formal statement by the writer of both. The hypotheses of §3 are the executor's transcription
+  of Lean structures and of the paper documents.
+- **The compatibility of forecasts by communication with the testing events** (item 199), and
+  **any composition of the three protocols** (item 198): both are open, and `RESULT.md` claims
+  neither.
+- **A map to the framework's legitimacy predicate**, a fixed authority tolerance, or the
+  framework's strict priority.
+- **Charge control of sampled worsening, the known-answer argument and the arithmetic of O4,
+  item 3:** on paper, a few lines each. `run.py` checks the identities and the counterexamples,
+  not the proofs.
+- **One market-level specification for the example of silence** that meets its hypotheses
+  jointly: stated as owed.
+- **That E1′'s proof or `BALANCE.md`'s was reread.** Neither was; their statements were.
+- Everything listed in N5, M5 and `RESULT.md` §7.
+
+## O6. New names introduced
+
+All provisional. Items 198 and 199, with their nodes `item-198` and `item-199`. Queue anchor:
+`open--inductor-results-gap-to-corrigibility-framework`. Labels: (L-s), (L-0), (L-b), the three
+one-sided forecast conditions (`TWOINDUCTOR.md` §3). Words: *report-orthogonality* (the name
+of (PR)); *admissible generation*; *restrained rule*; *charge control of sampled worsening*;
+*manipulation charge* and *event charge*; *reference-stretch protocol*, *mixed-rule protocol*,
+*the certified event gate* as protocols (i), (ii), (iii); *the example of silence* for T2 and
+*the two samples compared* for P4. Symbols of `RESULT.md`: `b(p, a)`, the event charge; `𝒯`,
+Theorem N's set of pairs; `Π`, the price function of E1′; `Mass_n`. Checks: `r66.rounding`,
+`r66.orientation`, `r66.charge-control`, `r66.aggregate`,
+`r66.evaluation-known-answer-selfref`, `r67.stake`, `r67.authority`. The title of `RESULT.md`.
+No Lean name, no registry id, no settled decision anchor.
+
+## O7. Gates
+
+Run locally with Python 3.13.
+
+| gate | result |
+|---|---|
+| `lake build Workspace.Deference.Contrib.TwoInductor` | `Build completed successfully (3782 jobs)`, after the docstring edits |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 6350 results across 150 files, all within ['Classical.choice', 'Quot.sound', 'propext']`, on the tree of commit D |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree of commit D with this section staged except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 103 checks |
+| `python3 -m checkers.graph --root .` | `OK 2885 nodes, 2687 events, 2405 ranked units`; one standing warning, on decision anchors with no node pointing at them (321 of 435) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 240 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4167 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the follow-up's final message.
+
+## O8. Outstanding maintainer actions
+
+For the whole pull request.
+
+1. **Merge pull request #156 when it is wanted** (every dispatch reserves it; this one says
+   not yet): `gh pr merge 156 --squash`, carrying the Model attribution section into the
+   squashed message. If another open pull request also files an item numbered 196, 197, 198 or
+   199, renumber one of them before merging the second.
+2. **Rule on the gap to the corrigibility framework** (`DECISIONS.md`, *Awaiting the author*,
+   `open--inductor-results-gap-to-corrigibility-framework`): leave it stated and present the
+   results as conditional; or state a map from the forecast constraint to the framework's
+   legitimacy predicate, which reverses rule 8 of
+   `2026-12-05--design-theorem-exploration-rulings`; or strengthen the hypotheses (the penalty,
+   a lower bound on his reference estimate) with the predicate still undefined. Land the ruling
+   as a dated entry in `DECISIONS.md` naming the anchor.
+3. **Dispatch item 198 when the composition theorem is wanted** (`ATTENTION.md`, item 198;
+   `graph/nodes/item-198.md`): one adviser running the three protocols together. No decision is
+   waited on; it is listed because every claim of a single design theorem waits on it.
+4. **Review `2026-12-07--usefulness-plans-as-communication-and-act`** (agent-decided,
+   reversible): a plan is a communication and an act, his forecast of a judgment read before
+   the act is by communication, and he explores his own admissible plans with two estimates and
+   a test. Review 67 found that the forecasts by communication carry an obligation not yet
+   shown (item 199). Let it stand, or re-rule in `DECISIONS.md` naming the anchor.
+5. **Review `2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`**
+   (agent-decided, reversible), points 1 and 2: one estimate per plan under the mixed rule,
+   with the label assigned after the score; points 3 and 4: a certified charge on his acts, and
+   precedent under exchangeability, as the forms of the positive one-off result. Let it stand,
+   or re-rule naming the anchor.
+6. **Review `2026-12-07--principal-inductor-direct-stake-and-access`** (agent-decided,
+   reversible): her traders stake directly on the question, the two markets differ by access
+   and not by class, and both directions of the coupling are delayed a day. Its point 5 calls
+   the condition on the silent episodes pseudorandomness; after review 66 the documents call it
+   report-orthogonality and say it is not pseudorandomness to her class; the entry's wording is
+   as written on its date. Let it stand, or re-rule naming the anchor.
+
+No other agent-decided entry of this pull request exists; the two entries of 2026-12-06 state
+the maintainer's rulings.
