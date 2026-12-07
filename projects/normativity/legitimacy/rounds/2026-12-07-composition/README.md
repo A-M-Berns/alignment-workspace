@@ -20,4 +20,5 @@ The maintainer's rulings it serves are `DECISIONS.md`,
 `2026-12-07--one-adviser-composition-design`; one question is queued there under
 `open--evaluation-range-on-legitimate-histories`.
 
-`CURRENT.md` says where the round stands. All names are provisional.
+`CURRENT.md` says where the round stands. The report is
+`prompts/2026-12-07-composition/REPORT.md`. All names are provisional.
