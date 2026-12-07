@@ -636,28 +636,25 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
-- **How is the gap between the inductor results and the corrigibility framework to be closed, if at all? (2026-12-07).**
-  The results for an adviser whose forecasts come from a market
-  (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md` §1, *The gap to the framework*, and §7)
-  keep the statement's own terms, by rule 8 of `2026-12-05--design-theorem-exploration-rulings`:
-  no predicate of legitimacy is defined, and nothing shows that an approval obtained under the
-  forecast constraint is legitimate in the framework's sense. Three further differences: her
-  evaluation is a bounded recorded quantity with no legitimacy-dependent separation of its
-  range; a penalty above one gives the stated bounds and not the framework's strict priority,
-  which needs the penalty above one plus the lower range of the evaluation; and the authority
-  inequality is in terms of his own estimates of the reference plan's score, so that a fixed
-  numerical tolerance needs a lower bound on those estimates that is no hypothesis. Outside
-  review 67 holds that the document cannot stand as the corrigibility and non-manipulation
-  design theorem while this is unresolved, and can stand as a collection of conditional
-  results. Candidates: leave the gap stated and present the results as conditional; state a
-  map from the forecast constraint to the framework's predicate, which reverses rule 8; or
-  strengthen the hypotheses (the penalty, a lower bound on the reference estimate) so that the
-  framework's tolerance is recovered with the predicate still undefined.
-  Decision required: which.
-  *Turns on:* what the write-up of the account is to claim and what a reader of the framework
-  will accept as filling its legitimacy predicate — where the program is going, which the round
-  does not have; the ruling it would reverse is the maintainer's.
-  <!-- decision: open--inductor-results-gap-to-corrigibility-framework; touches: node:design.bounded-authority-violations, node:design.protected-judgments-in-fact, item:198; status: open -->
+- **Which range does her evaluation take on legitimate histories? (2026-12-07).**
+  The bridge to legitimacy (`2026-12-07--one-adviser-composition-rulings`, rule 1;
+  `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §4 c) makes
+  the framework's predicate the admissibility of the plan that ran. The framework's scoring
+  (`Scoring.V_legit`, `V_illegit` of `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`)
+  then asks an evaluation in `[0, 1]` on legitimate histories and in `[−δ, 0)` on the others,
+  while the recorded evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran.
+  Candidates: (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]`
+  when its plan was admissible and assigns a value in `[−δ, 0)` when it was not; the
+  framework's three-ranges theorem then applies as stated, on the adviser's own histories the
+  authority tolerance is `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her
+  recorded evaluation keeps the range `[−δ, 1]` on legitimate histories; the framework's
+  condition on them is then not met, and what holds is the fixed tolerance `(1 + δ + ε̄)/λ`
+  with strict priority by his estimates. The design states both and builds on neither.
+  Decision required: (a) or (b).
+  *Turns on:* what the framework's evaluation is meant to record, her rating or the output of
+  a declared rule that discounts by legitimacy, and what a reader of the framework will accept
+  as filling its scoring: the intent behind the framework, which the round does not have.
+  <!-- decision: open--evaluation-range-on-legitimate-histories; touches: node:design.inductor-learner-three-inequalities, item:198; status: open -->
 
 ## Settled
 
@@ -9997,3 +9994,86 @@ that does not disclose (items 188 and 189). Names, provisional: `Quest`, `sacct`
 `NoExploit`, `Sample`, `PWit`, "ledger", "published price", "reading day", "gated trader",
 "silent sample", "publication sample", Theorem C, Theorems P1, T2 and P4, (K), (H½), (Hq),
 (PR), (G), (L); the anchor `2026-12-07--principal-inductor-direct-stake-and-access`.
+
+### 2026-12-07 — on legitimacy: the bridge to legitimacy is added, the one-off guarantee's certificates tighten with evidence, a vanishing cost of exploration is a target, and the three protocols are composed as one adviser
+<!-- decision: 2026-12-07--one-adviser-composition-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.inductor-usefulness-one-estimate, node:gate.certified-potential-bound, item:198, item:199 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, after pull request #156 merged; given in
+`prompts/2026-12-07-composition/PROMPT.md` §1, which the round `2026-12-07-composition`
+records; stated as rules and not quoted).
+
+1. The bridge to legitimacy is added. An approval or an evaluation of hers is legitimate when
+   it was formed under a plan he was allowed to propose, admissible by his recorded forecasts:
+   a property of the history up to the judgment. Rule 8 of
+   `2026-12-05--design-theorem-exploration-rulings` is lifted to that extent; the statement
+   otherwise keeps its own terms.
+2. The final version's guarantee for a listed one-off event uses certificates that tighten
+   with evidence: charges may fall along a history as candidates are refuted, so that a plan
+   which is in truth safe can come to be used without limit.
+3. A vanishing cost of exploration is a target for the final version.
+4. The fixes and the composition of the three protocols go ahead on the branch
+   `round/2026-12-07-composition`.
+
+With this entry the question queued on 2026-12-07 under the anchor
+`open--inductor-results-gap-to-corrigibility-framework` leaves *Awaiting the author*: ruling 1
+takes its second candidate (a map from the forecast constraint to the framework's predicate),
+and the dispatch asks for its third as well (a fixed authority tolerance and strict priority).
+
+### 2026-12-07 — one adviser on paper: a margin at the boundary of admissibility, a declared exploration set, the clamp in his rule only, a selection probability that vanishes, legitimacy by the plan of the judgment's episode, and forecasts by communication tested by their own families
+<!-- decision: 2026-12-07--one-adviser-composition-design; touches: node:design.inductor-learner-three-inequalities, node:design.inductor-usefulness-one-estimate, node:gate.certified-potential-bound, item:198, item:199 -->
+
+**agent-decided, reversible.** The round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT.md`; worked out in
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`). A design on
+paper under the rulings of `2026-12-07--one-adviser-composition-rulings`: it registers nothing
+and adds no Lean. The mixed rule as the base, the stretches on top and the gate as a
+restriction of the menu by the record are the dispatch's; the choices below are the round's.
+
+1. **The boundary of admissibility is met with a margin.** A plan's weight falls linearly from
+   one to zero over a band below the tolerance, and enters his choice as a penalty on his
+   estimate of the weight's shortfall times the width of the score's range plus two. Every
+   plan drawn is then admissible, and his choice is within his slack of every eligible plan
+   outside the band. *Rejected:* a menu admissible at every episode, which excludes every plan
+   admissible by forecast. *Rejected:* multiplying the choice weight by the margin weight; the
+   normalising sum can then vanish.
+2. **The exploration component draws from a declared set**, each member with probability the
+   exploration probability over the set's size times its weight (the gate, the margin, the
+   cap), and the mass a member loses goes to the choice component. *Rejected:* a void draw
+   that runs the reference plan. *Rejected:* a uniform draw from the day's admissible set,
+   whose probabilities jump with the set.
+3. **The cap on an exploration plan outside the authority-respecting set is on his estimate of
+   its score.** *Rejected:* an estimated violation count with linearity of expectation, which a
+   clipped conditional forecast does not have.
+4. **The clamp enters his rule only.** In his choice the reference plan is valued at the
+   larger of his estimate and the lower end of her evaluation's range; the test families keep
+   the unclamped forecast; the gap is an allowance in two conclusions, which one further
+   weighted family removes on average. *Rejected:* testing a clamped forecast, clamping not
+   preserving signed mean error. *Rejected:* a lower bound on his estimate as a hypothesis.
+5. **The probability of selecting an episode for a stretch is deterministic and tends to zero**
+   with a divergent sum. *Rejected:* a constant probability, which tilts the law of the draws
+   that run and costs the sampled-score comparison an allowance the round did not derive.
+6. **Legitimacy is defined on the plan that ran in the judgment's episode**, as the ruling
+   words it; that every plan of the window before it was admissible is a proposition beside
+   it. *Rejected:* the windowed form as the definition.
+7. **For a judgment read before the act, a forecast by communication is tested by a family
+   conditioned on its own communication**, and the reference forecast in the charge of a plan
+   with another communication is conditioned on the reference stretches whose replaced draw
+   has a communication other than the reference plan's. *Rejected:* one reference forecast
+   pooled over all reference stretches, which asks for calibration on a sub-sample.
+8. **The event charge is a function of what is revealed at the draw, is zero for the reference
+   plan at every record, and the gate's fallback is the reference plan.** *Rejected:* a charge
+   computed from the whole executed record, which a delayed record does not give him.
+9. **In the sampled-score comparison, his own performance is calibrated on the sample weighted
+   by the comparator's exploration weight**, in place of the families weighted by the
+   complement of the odds. *Rejected:* keeping those families, which would need their own
+   transfer on the episodes at which the comparator is within the gate.
+
+*Not settled by this entry:* which range her evaluation takes on legitimate histories, queued
+under `open--evaluation-range-on-legitimate-histories`; every probabilistic hypothesis of the
+design; whether the weights are features the price-weighted lemma can take. Names,
+provisional: "composed rule", "draw episode", "forced episode", "margin weight", "clamped
+estimate", "clamp gap", "penalised estimate", "exploration weight", "off-support draw"; the
+labels (B2μ), (D′), (H2⁺), (Sep), (u1) to (u5); Propositions M0, M, A, S, Lg, L and F, Lemma
+K, the conclusions C1 to C6 and the target V-c; `Legit_k`; the anchors
+`2026-12-07--one-adviser-composition-rulings`, `2026-12-07--one-adviser-composition-design`
+and `open--evaluation-range-on-legitimate-histories`.

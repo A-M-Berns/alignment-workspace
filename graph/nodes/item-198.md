@@ -20,6 +20,10 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation}
   - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
   - {kind: decision, ref: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-composition}
+  - {kind: decision, ref: 2026-12-07--one-adviser-composition-rulings}
+  - {kind: decision, ref: 2026-12-07--one-adviser-composition-design}
+  - {kind: decision, ref: open--evaluation-range-on-legitimate-histories}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/NOCOVERAGE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -83,8 +87,25 @@ comparators a gate removes; for the third, the episodes a draw or a gate takes f
 stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
 inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
 acts a stretch or a draw would force when the budget is spent. The statement keeps its own
-terms: no predicate of legitimacy is defined, and no comparison is made with the principal
+terms: the predicate of legitimacy is that of `DECISIONS.md`,
+`2026-12-07--one-adviser-composition-rulings`, rule 1, and no comparison is made with the principal
 unadvised or with a world without the adviser. No maintainer decision is waited on.
+
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`). On paper, with no
+Lean statement and no exact model, so the acceptance check is not met. For (a): the combined
+protocol is specified (its §1): draw episodes and forced episodes, the eligible menu under the
+gate, the execution law at each kind of episode with the reference plan as the gate's fallback,
+the testing event of each forecast, and the sample of each average. For (b): each conclusion is
+stated for that protocol with its allowance (its §5): authority with a fixed tolerance and
+performance by his estimates, proved there at sequence level from the menu form of the
+called-off-bet lemma; recorded losses at the sampled starts, from the existing declarations
+with the draw as his proposal; the sampled-score comparison over the episodes at which the
+comparator is within the gate, from five hypotheses on sequences that are themselves targets;
+the event bound in its existing form. For (c): what each existing result gives up is stated
+with it. Left: each of these in Lean or in an exact model; the five hypotheses for a generated
+run; membership of the weighted traders in the class of the existence proof; a vanishing cost
+of exploration, a target (its §7); which range her evaluation takes on legitimate histories
+(`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

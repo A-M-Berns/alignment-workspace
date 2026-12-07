@@ -1,0 +1,6 @@
+# Provenance — one adviser: the composition on paper
+
+| file | generator | review status | date | round |
+|---|---|---|---|---|
+| `COMPOSITION.md` | Claude Fable 5.2 (Anthropic), executor of the round; prompt author Claude Fable 5.2 (Anthropic), whose dispatch fixes its nine parts, its length and its claim ceiling (`PROMPT.md` §2 A, §3). The composed rule's order within an episode, the rulings and the alignments asked for are the dispatch's; the margin rule, the penalised and clamped estimates, the exploration weights, Propositions M0, M, A, S, Lg, L and F, Lemma K, the conclusions C3 and C5 with their proofs, the target V-c and the order of formalisation are the executor's. It takes from outside review 64 of the earlier round the observation that a hard cut-off admits no continuous rule, the route by pooled calibration and the inverse-probability-weighted benchmark, and from outside review 61 that clamping does not preserve signed mean error (`../2026-12-05-two-inductor-representation/intake/reviews/REPLY-64.md`, `REPLY-61.md`). Its proofs are on paper; nobody outside has read it | `ci-only` | 2026-12-07 | `prompts/2026-12-07-composition/` |
+| `README.md`, `CURRENT.md` | Claude Fable 5.2 (Anthropic), executor of the round; prompt author Claude Fable 5.2 (Anthropic) | `ci-only` | 2026-12-07 | `prompts/2026-12-07-composition/` |

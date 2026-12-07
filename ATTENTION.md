@@ -3077,8 +3077,25 @@ comparators a gate removes; for the third, the episodes a draw or a gate takes f
 stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
 inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
 acts a stretch or a draw would force when the budget is spent. The statement keeps its own
-terms: no predicate of legitimacy is defined, and no comparison is made with the principal
+terms: the predicate of legitimacy is that of `DECISIONS.md`,
+`2026-12-07--one-adviser-composition-rulings`, rule 1, and no comparison is made with the principal
 unadvised or with a world without the adviser. No maintainer decision is waited on.
+
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`). On paper, with no
+Lean statement and no exact model, so the acceptance check is not met. For (a): the combined
+protocol is specified (its §1): draw episodes and forced episodes, the eligible menu under the
+gate, the execution law at each kind of episode with the reference plan as the gate's fallback,
+the testing event of each forecast, and the sample of each average. For (b): each conclusion is
+stated for that protocol with its allowance (its §5): authority with a fixed tolerance and
+performance by his estimates, proved there at sequence level from the menu form of the
+called-off-bet lemma; recorded losses at the sampled starts, from the existing declarations
+with the draw as his proposal; the sampled-score comparison over the episodes at which the
+comparator is within the gate, from five hypotheses on sequences that are themselves targets;
+the event bound in its existing form. For (c): what each existing result gives up is stated
+with it. Left: each of these in Lean or in an exact model; the five hypotheses for a generated
+run; membership of the weighted traders in the class of the existence proof; a vanishing cost
+of exploration, a target (its §7); which range her evaluation takes on legitimate histories
+(`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3113,9 +3130,27 @@ the forecast in the charge is the R-conditioned one, tested on R-starts, and tha
 fact then rests on the invariance of the loss under replacement of the act, a hypothesis on the
 record, and not on calibration at A-starts. For another communication nothing is written.
 
-What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: no predicate
-of legitimacy is defined, and no comparison is made with the principal unadvised or with a
+What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: the predicate
+of legitimacy is that of `DECISIONS.md`, `2026-12-07--one-adviser-composition-rulings`,
+rule 1, and no comparison is made with the principal unadvised or with a
 world without the adviser. No maintainer decision is waited on.
+
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §8). On paper, with
+no Lean statement and no exact model, so the acceptance check is not met. For (a): the
+families conditioned on "sampled A-start and the communication given is `c`" are defined, and
+the menu form of the called-off-bet lemma, with the communications as slots, gives calibration
+of the forecast by communication over the A-starts whose plan has a communication other than
+the reference plan's; that their test traders do not exploit his market is a further
+hypothesis. For (b): the third inequality is restated over the pair of samples of starts whose
+draw has such a communication, with the reference forecast conditioned on the reference
+stretches of that pair; the instance in which the two kinds of forecast differ and the
+inequality fails for one is not built. For (c): for the reference plan's communication the
+forecast in the charge is the R-conditioned one, tested on no occasion at which the plan runs;
+in place of the learner condition on A-starts stands the statement that, under the invariance
+of the loss under replacement of the act and a coin fair given the other outside inputs, the
+mean losses of the two samples of starts with the reference communication agree in the limit.
+Left: all of it in Lean or in an exact model; part (b)'s instance; the invariance, which is a
+hypothesis on the record.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

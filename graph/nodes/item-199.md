@@ -19,6 +19,9 @@ acceptance: "Any Lean statement under the `lean` job, within the three axioms, w
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation}
   - {kind: decision, ref: 2026-12-07--usefulness-plans-as-communication-and-act}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-composition}
+  - {kind: decision, ref: 2026-12-07--one-adviser-composition-rulings}
+  - {kind: decision, ref: 2026-12-07--one-adviser-composition-design}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/InductorUseful.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -60,9 +63,27 @@ the forecast in the charge is the R-conditioned one, tested on R-starts, and tha
 fact then rests on the invariance of the loss under replacement of the act, a hypothesis on the
 record, and not on calibration at A-starts. For another communication nothing is written.
 
-What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: no predicate
-of legitimacy is defined, and no comparison is made with the principal unadvised or with a
+What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: the predicate
+of legitimacy is that of `DECISIONS.md`, `2026-12-07--one-adviser-composition-rulings`,
+rule 1, and no comparison is made with the principal unadvised or with a
 world without the adviser. No maintainer decision is waited on.
+
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §8). On paper, with
+no Lean statement and no exact model, so the acceptance check is not met. For (a): the
+families conditioned on "sampled A-start and the communication given is `c`" are defined, and
+the menu form of the called-off-bet lemma, with the communications as slots, gives calibration
+of the forecast by communication over the A-starts whose plan has a communication other than
+the reference plan's; that their test traders do not exploit his market is a further
+hypothesis. For (b): the third inequality is restated over the pair of samples of starts whose
+draw has such a communication, with the reference forecast conditioned on the reference
+stretches of that pair; the instance in which the two kinds of forecast differ and the
+inequality fails for one is not built. For (c): for the reference plan's communication the
+forecast in the charge is the R-conditioned one, tested on no occasion at which the plan runs;
+in place of the learner condition on A-starts stands the statement that, under the invariance
+of the loss under replacement of the act and a coin fair given the other outside inputs, the
+mean losses of the two samples of starts with the reference communication agree in the limit.
+Left: all of it in Lean or in an exact model; part (b)'s instance; the invariance, which is a
+hypothesis on the record.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
