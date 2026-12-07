@@ -1194,3 +1194,297 @@ The CI checks on the pull request's head are reported in the follow-up's final m
    `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
    message. If another open pull request also files an item numbered 196, renumber one of them
    before merging the second.
+
+---
+
+# Sixth follow-up of 2026-12-07: usefulness with one estimate, and the one-off event with no coverage assumption
+
+Dispatch: `PROMPT-followup-6.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), under the maintainer's standing authorisation; `PROMPT-followup-6.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic). The two streams ran concurrently, each by one subagent of the executor, the same model, confined to its two files and making no commit; the executor wrote each brief with a sketch of the route, rebuilt both Lean files, recomputed the numbers in `run.py`, and wrote the shared record |
+| date | 2026-12-07 |
+
+**Verdict: T1-AND-USEFULNESS-WITH-ONE-ESTIMATE-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-NO-ONE-OFF-BOUND-WITHOUT-A-RESTRICTION**
+(`CURRENT.md`). Closed, each a declaration registered `lean-proved`, reopening if the `lean` job
+fails on it after a change of the pin in `lean/lakefile.toml`: in
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`, `weighted_unbiased`
+(`called-off-bet.price-weighted-unbiased`) and `MixedExplorer.useful`
+(`design.inductor-usefulness-one-estimate`); in
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`, `surg_lower`
+(`gate.no-coverage-surgery-bound`) and `cap_family` (`gate.partial-coverage-bound`). Living
+notes: `USEFULNESS.md` §§4A to 4C and `NOCOVERAGE.md`. Open: that the weighted test traders are
+in the class of the existence proof, and the mixed rule for a menu with a plan not admissible at
+every episode (items 103, 189); whether an assumption weaker than a certified charge gives an
+anytime bound, and the causal form of the negative result in Lean (item 196); who supplies a
+charge (item 190); an outside reading of both documents (items 91, 187).
+
+## L1. What was delivered
+
+**Stream 1.** `WeightedBet.lean`: 130 declarations, each within
+`[propext, Classical.choice, Quot.sound]` (2 with no axiom); no `sorry`, `axiom` or
+`maxHeartbeats`. `USEFULNESS.md` gains §§4A to 4C and its N2, N3, §§7 to 9 say what the new
+rule changes (475 lines). **Stream 2.** `NoCoverageGeneral.lean`: 91 declarations, each within
+the three axioms (10 with no axiom). `NOCOVERAGE.md` (250 lines). **The shared record.** Four
+registry entries; the entry
+`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate` of `DECISIONS.md`;
+`REPRESENTATION.md` §5 (N4, T4, U5, U6) and §6 (steps 4 and 5), `VERIFICATION.md`, `README.md`,
+`CURRENT.md`, `PROVENANCE.md` and `run.py` (78 checks, 22 new) in the round directory;
+`state/rounds.json`; the root provenance row and the rows for the two Lean files; item nodes
+103, 189, 190 and 196; thirty-three map nodes and four bridge estimates; `ATTENTION.md`, the
+map's generated files, the state views and the bound count of `wiki/Normativity.md` as
+regenerated. `REVIEWS.md` is unchanged: no review was added.
+
+## L2. Stream 1: what is proved
+
+All in `Workspace.Deference.Contrib.WeightedBet`.
+
+**The price-weighted lemma holds.** `wacct Q W hW` is an account with every unit trade of
+episode `k` multiplied by a feature `W k` of rank at most the forecast day. `weighted_unbiased`:
+for a `TBet` meeting `TBet.Hyp`, a weight with value in `[0, 1]` on the market, no weighted
+account trader exploiting it (both sides, every account, every rational stake fraction in
+`(0, 1/6]`), a quantity in `[0, 1]` read through its thresholds, meshes tending to infinity, and
+the weighted realised mass `Σ w_k 1_{r k}` diverging: the average of `Y − forecast` weighted by
+`w_k 1_{r k}` and normalised by that mass has `limsup ≤ 0`, and so has that of `forecast − Y`.
+`subLin_up`, `subLin_down`: for every `γ > 0` the weighted error sum is at most `B + γ · mass`
+at every `n`, with no hypothesis on the mass; `weighted_per_episode`: both sums are `o(n)`.
+*What is needed of the weight:* rank at most the forecast day, so it may be a function of that
+day's prices, the forecast under test included; value in `[0, 1]` on the market at hand; no
+lower bound. The proof is the lemma's with per-episode gain `w_k z_k`: the range keeps it at
+least `−3`, and `(w_k z_k)² ≤ w_k 1_{r k}` puts the weighted mass in the normaliser. No menu
+form was needed.
+
+**Usefulness with one estimate.** `MixedExplorer.useful`: one family of bets per plan,
+conditioned on the plan being put forward; weights `w x` with value `θ x k`; no trader weighted
+by `w x` (upper side) or by `1 − w y` (lower side) exploiting the market. For a plan `x`, under
+`Sup` (at ordinary episodes his estimate of his choice is within `ε k` of his estimate of every
+plan), `Transfer y` for every plan
+(`limsup` of `n⁻¹ Σ (1_{E^y} − θ_k(y) 1_{Q^y})(S_k − g_k(y))` at most `0`), `Balance x`, and
+`cnt (Ex x) n ≥ c n`, `cnt O n ≥ c n` eventually for some `c > 0`:
+`LimsupLE (fun n => savg (Ex x) S n − savg all S n) (εbar + ρbar · c0)`. No test, and no
+hypothesis on which plans he chooses. It is `InductorUseful.on_samples` with both calibrations
+derived: `wcal`, `wown` (the weighted calibrations, from the fields alone) and the transfers,
+through `cal_of_weighted`.
+
+**Each hypothesis left on paper** (`USEFULNESS.md` §4B). `Sup`: by construction of the mixed
+rule, surely. `Transfer`, `Balance`, the two densities and `ρbar = p`: with probability one, by
+Lemma T (a strong law with normaliser `n`, a bounded score settled within a lag split into
+`Δ + 1` martingale-difference sequences), under (D) the law of the draw, (G) a bounded
+generation lag, and (LB): given everything before the draw and the plan put forward, the mean
+score is the same whether the episode is an exploration or his own choice. That the weighted
+traders are in the class of E1′ is argued in §4A under a computability condition on the weight
+and checked by nothing.
+
+**(LB) is a hypothesis on the environment and the form needs it.** An instance with exact
+arithmetic (`run.py`, `wb.label`): explored `x` scores `1`, chosen `x` scores `0`; the pooled
+and odds-weighted calibrations hold; the difference is `9/10` against a cost of `1/10`. Without
+(LB), Proposition U1′ (paper) gives the same bound for the odds-weighted sample of the plan.
+The design meets (LB) by drawing the plan from the mixture and the label after the score is
+generated.
+
+**N3's danger is excluded under the mixed rule**, for a menu whose plans are admissible at
+every episode: there is no test, he proceeds at every episode, and the ordinary share tends to
+`1 − p`. The rule with two estimates still does not exclude it.
+
+**N2 does not apply to the mixed rule.** On its sequences with `p = 1/50` the odds are `1/99`
+and `1`, the pooled error of a block is `0`, and the odds-weighted error is `98/495` over a
+mass of `2`: `wsum_le` fails block after block for every stake fraction below `49/1980`, so a
+market producing those sequences is exploited by a weighted test trader (`run.py`, `wb.pooled`).
+
+**A vanishing share: only in a weighted form** (§4C, paper, in outline). With `p_k → 0`,
+`Σ p_k = ∞`: the exploration average of `x` is at most the own-choice average weighted by `p_k`,
+plus the weighted tolerance, with no exploration cost (Proposition V); for nonincreasing `p_k`,
+`limsup` against `limsup` of the plain averages. The difference of running averages fails: a
+sequence-level instance on dyadic blocks has exploration average `1/3` against an overall
+average `67659/655360` at `n = 2^16`, the difference tending to `7/30` along a subsequence
+(`run.py`, `wb.vanish`).
+
+**Witnesses.** `WWit`: plans `Bool`, episodes in threes (an exploration of `true`, an
+exploration of `false`, an ordinary episode on `true`), score `1/2` when `true` runs and `0`
+otherwise, tolerance `1/4`, the market of `CalledOffLearner.Wit`. The weight is the odds
+feature built from the two forecasts (`eOdds`): `2/3` on day `0`, then `1/2` for `true` and `1`
+for `false`; on day `0` his estimate of `true` is `0` against a realised `1/2`
+(`early_wrong`). `WWit.lemma_holds` is the lemma on it; `WWit.useful` the theorem's conclusion
+with `εbar = 1/4`, `ρbar = 2/3`. `ComWit.byCom` inhabits `InductorUseful.ByCom`.
+
+## L3. Stream 2: what is proved
+
+All in `Workspace.Deference.Contrib.NoCoverageGeneral`; `NOCOVERAGE.md` has the paper parts.
+
+**N4, in kernel form.** Environments are kernels on executed records over finite observation
+and act alphabets; the event is a predicate closed under extension. `surg_lower`: for any
+protocol and any set `S` of record-and-act pairs, if `ρ` gives the observations completing the
+event mass at least `q` on `S`, then `q · hit P κ S n p b ≤ pr P (surg κ ρ S) E n p b`: the
+event's probability in the modified environment is at least `q` times the probability, in the
+actual one, of executing at a pair of `S`. `hit_surg`, `lik_surg`: the two agree off `S`.
+`class_bound`, `forced_all`: a bound `β` over a class closed under the modification gives
+`q · hit ≤ β` in every member; over all kernels the probability of ever departing is at most
+`β/q`. `forces_reference`: for a deterministic rule, a bound below `q` times the probability of
+the path to `h` over the one-pair modifications forces the reference act at `h`; the empty
+path contains `NoCoverage.forces_reference`. *On paper:* the passage from a causal environment
+of `EXISTENCE.md` (D3) to a kernel on revealed records, and T1's conditions (i) to (vi) on the
+modified record.
+
+**The minimal restriction.** A class over which a departing rule has a bound below `1` is
+closed under no modification at pairs the rule reaches with probability above `β/q`: it must
+tie the event's conditional law after his departures to something fixed in advance. For
+classes defined by caps `s(p, a)` on the completing mass the worst case of a deterministic
+rule is exactly `max` over paths of `1 − ∏(1 − s_i)` (Proposition C, paper), so a budget on the
+caps is necessary and sufficient up to second order.
+
+**Being a market does not help** (paper). The market of E1′ is one function of the revealed
+stages, unexploited along every stage sequence. In the actual and the modified environment the
+stages, prices, traders' wealth and his proposals coincide up to the departure, and E1′ (a)
+holds in both, while the event's probabilities differ by at least `q` times the probability of
+reaching the departure. In Lean this is the quantification over an arbitrary protocol. A market
+gives statements about averages over recurring occasions, and a one-off event supplies one.
+
+**T4, three candidates.**
+
+- *(a) Foresight: coverage under another name, with a gap.* Refuted unconditionally by N4.
+  `cap_foresight` is the bound `U([]) + Λ` under the named hypothesis that at every record and
+  act some trader with standing prices at least the true one-step rise. Nothing about a market
+  gives that hypothesis: a wealth share is no likelihood ratio.
+- *(b) Partial coverage: proved, with a witness.* `cap_family`: for any index type, kernels
+  `κ i`, functions `U i ≥ 1_E` and one charge `c` with `stepRise (κ i) (U i) p a ≤ c p a`,
+  compliance with `Λ` gives `pr P (κ i) E n [] b ≤ U i [] + Λ` for every `i`, `n`. No exclusion
+  term, no prior, no inference. Assumed about the world: those inequalities on the event's
+  one-step conditional law given record and act, and nothing else.
+- *(c) Precedent: proved under exchangeability.* With `n` clean precedents exchangeable with
+  his `m` uses, the joint chance that the precedents are clean and a use is not is at most
+  `m/(n + m)` (paper); `precedent_bound` is the independent case, `(n + m) tⁿ (1 − tᵐ) ≤ m`.
+  A restriction on environments and no cap. His own earlier uses were unprotected; precedents
+  he did not produce are occasions on which another acted.
+
+**The weakest assumption found** (`NOCOVERAGE.md` §5, (W)): a charge on record-and-act pairs
+that is less than the true one-step rise of some `U ≥ 1_E` somewhere along his path with
+probability at most `δ`; then the bound is `U([]) + Λ + δ`, which is `CertifiedGate.cap` read
+for one law. It concerns one coordinate, one step, an inequality; no model, prior or class. It
+remains a prior assumption about the world. Of the embeddedness worry there remain: the split
+between his acts and his computation; that his outside draws reach the world only through
+what is executed; that a reference plan of known risk exists; and in (c) that the world treats
+his acts as it treats the precedents'.
+
+**Witnesses** (`Wit`). The `Signal` world with `r = 1/2`, `q = 1/10`: event probability `1/20`
+two decisions on; after the modification at the record of the rule's departure, at least `1/2`
+at every later number of decisions. `Wit.Partial.bound`: every `Signal.Data` with `q ≤ 1/10`,
+charge `1/10`, budget `1/10`: at most `1/10`, attained at `r = 1`.
+
+## L4. Deviations from the dispatch, and corrections to it
+
+1. **A hypothesis the dispatch's target does not have: (LB).** The dispatch's route passes
+   from the weighted sample to the exploration sub-sample "by a martingale argument for the
+   outside draw". The score is not determined before the draw, and the argument needs that
+   its mean does not depend on the label (L2).
+2. **The transfers are normalised by `n`**, not by the random weighted mass, and the Lean
+   theorem asks positive density of the two samples where the dispatch's form of balance asks
+   divergence. Balance is by Lemma T and not by Proposition 2, which needs the selection
+   indicator known before the coin.
+3. **The theorem is stated for a menu admissible at every episode.** A choice distribution
+   supported on the plans admissible at `k` is discontinuous where admissibility is a
+   threshold in prices.
+4. **Proposition V is in outline**, and Proposition U1′ was not asked for.
+5. **The odds as a feature are assembled in Lean for two plans**; for a general menu on paper.
+6. **N4: "probability above `b`" is conditional on the departure.** Unconditionally the
+   event's probability is at least `q` times that of reaching the departure. In the causal
+   form an environment cannot fix the coin draws in `h`.
+7. **A rule with outside draws is not forced onto the reference plan** history by history;
+   its total probability of departing is bounded.
+8. **T1's condition (i) on the modified record** needs the event's atoms to be logically
+   independent of the other record atoms; this is a condition on how the event is listed.
+9. **"An arbitrary act alphabet" is finite in Lean**, as `Protocol` requires.
+10. **T4 (b) needs less than the dispatch states:** the potentials may differ and only the
+    charge is shared; superharmonicity is unused.
+11. **`USEFULNESS.md` is 475 lines**; the fifth follow-up's dispatch capped it at 300 and this
+    one sets no cap. `NOCOVERAGE.md` is at its cap of 250.
+12. **Commits are by stream** (A, B), then the record (C) and this report (D): the dispatch
+    names no lettered deliverables.
+13. **Item 103 is of the deference line** and its claim is filed in the normativity registry,
+    with the round's other results. **`cap_family` also delivers part (a) of item 190** in a
+    finite form; the entry answers item 196 and item 190's text says so.
+14. **No new item is filed.** The residual blockers are in items 103, 189, 190 and 196.
+15. **`wiki/Normativity.md`**: one bound count, 119 to 123.
+16. *Corrections to the dispatch.* (a) "(B2) holds with `ε k` at every episode": at every
+    ordinary episode. (b) It describes (b) of T4 as "candidates that are sets of full laws
+    sharing one potential"; what is shared is the charge. (c) Its sketch for (c) has
+    `m/(n + 1)` from independence and `m/(n + m)` from exchangeability; `m/(n + m)` holds for
+    independent occasions.
+
+## L5. What this does not establish
+
+- **Anything with probability, in Lean.** The transfers, balance and densities are hypotheses
+  of `MixedExplorer.useful`; Lemma T and its applications are on paper and unread outside.
+- **That (LB) holds of an environment,** or that a draw in the world has the law (D).
+- **That the weighted test traders are in the class of E1′.** Argued; checked by nothing.
+- **The mixed rule for a menu with a plan not admissible at every episode;** usefulness of a
+  communication other than the reference plan's; a vanishing cost of exploration in the
+  difference of running averages; a rate; optimality; an improvement in her outcomes.
+- **The causal form of N4 in Lean,** and the passage from a causal environment to a kernel,
+  which fails for a rule whose outside draws the environment reads.
+- **That `hit` and `fwd` are the probabilities of the sets of paths they are read as:** by
+  their recursions, in no declaration. The infinite horizon.
+- **That a certified charge holds of any real situation,** is computable, or has a source.
+  The one-off bound does not follow from logical induction, and `NOCOVERAGE.md` §3 argues it
+  cannot.
+- **A characterisation of the classes of environments that admit a bound;** whether an
+  assumption weaker than (W) suffices.
+- **Proposition R for exchangeable occasions, and Proposition C, in Lean.**
+- **That anyone outside has read `USEFULNESS.md` or `NOCOVERAGE.md`.**
+- **The bridges.** Estimated in the map at `[0.75, 0.93]` for the weighted lemma,
+  `[0.55, 0.85]` for usefulness with one estimate, `[0.6, 0.88]` for the surgery bound and
+  `[0.75, 0.93]` for the bound from a charge, with reasons.
+
+## L6. New names introduced
+
+All provisional. Lean, in `WeightedBet.lean`: `wlist`, `wacct`, `hyp_wacct`,
+`acct_sum_le_mass`, `ravg`, `SubLin`, `wmass`, `WNoExploit`, `wsum_le`, `subLin_up`,
+`subLin_down`, `weighted_unbiased`, `weighted_per_episode`, `cal_of_weighted`, `cw`, `eFcSum`,
+`eForecast`, `eLead`, `eOdds`, `wacct_not_exploits_of_flat`, `density_period`, and the lemmas
+beside them; `MixedExplorer` with `c0`, `off`, `S`, `Stilde`, `g`, `Q`, `Ex`, `O`, `Oy`, `all`,
+`Sup`, `Transfer`, `Balance`, `rho`, `wcal`, `wown`, `cal`, `own`, `useful`; the namespaces
+`WWit` and `ComWit`. In `NoCoverageGeneral.lean`: `indE`, `surg`, `pt`, `dep`, `lik`, `Avoids`,
+`ext`, `fwd`, `Follows`, `seen`, `sigK`, `stepRise`, `IsKer`, `pr`, `hit`, `surg_lower`,
+`lik_surg`, `hit_surg`, `class_bound`, `forced_all`, `depart_from`, `det_lower`,
+`forces_reference`, `n4_seen`, `cap_partial_from`, `cap_partial`, `cap_family`, `cap_world`,
+`cap_foresight`, `precedent_bound`, `precedent_bound_div`, and the namespace `Wit` with
+`Wit.Partial`. Registry ids: `called-off-bet.price-weighted-unbiased`,
+`design.inductor-usefulness-one-estimate`, `gate.no-coverage-surgery-bound`,
+`gate.partial-coverage-bound`. Map nodes: those four with `.record`, `.bridge`, `.complete`,
+`.improvable`, `.residual`, and the routes `.weighted-traders-in-class`, `.rate`,
+`.transfers-from-draw`, `.menu-with-inadmissible-plans`, `.vanishing-exploration`,
+`.causal-form`, `.classes-admitting-a-bound`, `.source-of-the-charge`,
+`.precedent-under-exchangeability`. The decision anchor
+`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`. Words: *the mixed
+rule*, *choice distribution*, *exploration odds*, *weighted test traders*, *weighted realised
+mass*, *surgery*, *completing observation*, *certified charge*, *cap*, *kind*, *precedent*,
+*use*, *clean*. Labels: in `USEFULNESS.md`, §§4A to 4C, Lemma W, Lemma T, Theorem U1,
+Propositions U1′ and V, (D), (G), (LB), (B2), (T1) to (T3); in `NOCOVERAGE.md`, Theorem N,
+Proposition C, Theorem P, Proposition R, (X), (W); in `REPRESENTATION.md`, U6. Checks: `wb.mass`,
+`wb.witness`, `wb.pooled`, `wb.label`, `wb.vanish`, `nc.surgery`, `nc.partial`, `nc.witness`,
+`nc.precedent`, `nc.caps`.
+
+## L7. Gates
+
+Run locally with Python 3.13.
+
+| gate | result |
+|---|---|
+| Lean build of `Workspace.Deference.Contrib.WeightedBet` and `Workspace.Deference.Contrib.NoCoverageGeneral` | built, no warning in either file; 130 and 91 axiom reports, all within the three |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 6262 results across 149 files, all within ['Classical.choice', 'Quot.sound', 'propext']` |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 78 checks |
+| `python3 -m checkers.graph --root .` | `OK 2859 nodes, 2684 events, 2361 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 433) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 237 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4133 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the follow-up's final message.
+
+## L8. Outstanding maintainer actions
+
+1. **Merge pull request #156 when it is wanted** (the dispatch reserves it):
+   `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
+   message. If another open pull request also files an item numbered 196, renumber one of them
+   before merging the second.
