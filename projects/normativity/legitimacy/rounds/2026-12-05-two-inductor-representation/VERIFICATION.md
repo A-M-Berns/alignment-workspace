@@ -1,13 +1,19 @@
-# Verification register: the lemma for a menu, T1's three inequalities, the one-off bound, and usefulness on samples
+# Verification register: the lemma for a menu and with weights, T1's three inequalities, the one-off bound with and without coverage, and usefulness on samples
 
-Six registered results, all `lean-proved`. Two are in
+Ten registered results, all `lean-proved`. Two are in
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` (namespace
 `Workspace.Deference.Contrib.CalledOffLearner`) and answer item 187 in part; two are in
 `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (namespace
 `Workspace.Deference.Contrib.CertifiedGate`) and answer items 190 and 196 in part; two are in
 `lean/Workspace/Deference/Contrib/InductorUseful.lean` (namespace
 `Workspace.Deference.Contrib.InductorUseful`) and answer item 189 in part, with
-`USEFULNESS.md` their statement in words. The lemma in
+`USEFULNESS.md` their statement in words; two are in
+`lean/Workspace/Deference/Contrib/WeightedBet.lean` (namespace
+`Workspace.Deference.Contrib.WeightedBet`) and answer items 103 and 189 in part, with
+`USEFULNESS.md` §§4A and 4B; two are in
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean` (namespace
+`Workspace.Deference.Contrib.NoCoverageGeneral`) and answer item 196, with `NOCOVERAGE.md`.
+The lemma in
 its smallest form is registered separately and its register is `CURRENT.md`. Names are
 provisional.
 
@@ -19,6 +25,10 @@ provisional.
 | `gate.no-coverage-forces-reference` | `NoCoverage.forces_reference` |
 | `design.inductor-usefulness-on-samples` | `Explorer.useful` |
 | `design.untried-communication-limit` | `Limit.never_tried` |
+| `called-off-bet.price-weighted-unbiased` | `weighted_unbiased` |
+| `design.inductor-usefulness-one-estimate` | `MixedExplorer.useful` |
+| `gate.no-coverage-surgery-bound` | `surg_lower` |
+| `gate.partial-coverage-bound` | `cap_family` |
 
 ## How to rerun
 
@@ -33,7 +43,23 @@ provisional.
 - Lean: from `lean/`, `lake build Workspace.Deference.Contrib.InductorUseful`. A `#print axioms`
   line for each of its 97 declarations; 88 report `[propext, Classical.choice, Quot.sound]` and
   9 no axiom. No `sorry`, no `axiom`, no `maxHeartbeats`.
-- Exact arithmetic: `python3 run.py` in this directory (56 checks), or `python3 tests/run.py`.
+- Lean: from `lean/`, `lake build Workspace.Deference.Contrib.WeightedBet`. A `#print axioms`
+  line for each of its 130 declarations; 128 report a subset of
+  `[propext, Classical.choice, Quot.sound]` and 2 no axiom. No `sorry`, no `axiom`, no
+  `maxHeartbeats`.
+- Lean: from `lean/`, `lake build Workspace.Deference.Contrib.NoCoverageGeneral`. A
+  `#print axioms` line for each of its 91 declarations; 81 report a subset of
+  `[propext, Classical.choice, Quot.sound]` and 10 no axiom. No `sorry`, no `axiom`, no
+  `maxHeartbeats`.
+- Exact arithmetic: `python3 run.py` in this directory (78 checks), or `python3 tests/run.py`.
+  The checks named `wb.*` are for the weighted lemma and usefulness with one estimate: the
+  inequality that puts the weighted mass in the normaliser, the witness's choice distributions,
+  odds, averages and weighted mass, the instance N2 under the mixed rule, the instance without
+  the label hypothesis, and the instance with a vanishing exploration share. The checks named
+  `nc.*` are for the one-off event with no coverage: the surgery bound and the bound from one
+  charge by enumeration on small random worlds, the witnesses' numbers, the precedent
+  inequality on a grid and for exchangeable occasions, and the two-sided estimate along a path
+  of caps.
   The checks named `use.*` are for the usefulness results: the share bound and the chain of
   Theorem U on random samples, the algebra of Proposition 2, the instance N2, the witness's
   numbers and the limit instance's charge.
@@ -344,12 +370,179 @@ three inequalities on `Limit.learner` at tolerances `0`, from `Limit.b1`, `b2`, 
 **How to read it.** `out` is a function in the instance; no run in which `other` executes is
 constructed and nothing is said about one. One periodic record and one market.
 
+## `weighted_unbiased`: the price-weighted called-off lemma
+
+`USEFULNESS.md` §4A states it in words (Lemma W).
+
+**Objects.** `wacct Q W hW`: the account `Q` with every unit trade of episode `k` multiplied by
+the feature `W k`, where `hW : ∀ k, (W k).rank ≤ Q.d k`. `wmass T P W k = (W k).denote P · ι (T.r k)`.
+`WNoExploit T W hW P DP up`: for every `j < T.lag + 1` and rational `ε ∈ (0, 1/6]`, the trader of
+`wacct (T.acct up j) W hW` does not exploit `P` relative to `DP`.
+
+**Statement.** For a `TBet` `T` with `T.Hyp P DP`, a weight with the rank condition and
+`0 ≤ (W k).denote P ≤ 1`, `WNoExploit` for both sides, `Y k ∈ [0, 1]` on realised occasions,
+`T.Reads Y`, meshes tending to infinity, and `M (wmass T P W) n` eventually above every bound:
+`LimsupLE (avg (wmass T P W) (fun k => Y k − T.forecast P k)) 0` and the same for
+`T.forecast P k − Y k`. `avg` is `DesignTheorem.avg`, normalised by the weighted mass.
+
+**How it is proved.** `hyp_wacct`: the weighted account meets `Acct.Hyp` with per-episode gain
+`w k · z k`, the range `[0, 1]` of the weight keeping it at least `−3`. `acct_sum_le_mass`: with
+`z k ^ 2 ≤ μ k`, a stake fraction's error sum is at most a constant plus `4 ε` times the mass
+`μ`; here `μ = wmass`, since `(w z)² ≤ w · ι r` (`run.py`, `wb.mass`). `wsum_le` sums the
+accounts over the lag. `subLin_up`, `subLin_down`: for every `γ > 0` a bound `B + γ · mass` at
+every `n`, with no hypothesis on the mass; `weighted_per_episode`: both sums are `o(n)`.
+
+**What is asked of the weight.** Rank at most the forecast day: it may be a function of that
+day's prices, the forecast under test included. Value in `[0, 1]` on the market at hand. No
+lower bound. `eForecast`, `eLead`, `eOdds` build the exploration odds of `USEFULNESS.md` §4A as
+such a feature, through one reciprocal with a floor (`den_eOdds`).
+
+**The witness** (`WWit.lemma_holds`, with `WWit.mass_div`, `WWit.ne_w`; `run.py`,
+`wb.witness`). The family of plan `true` of `WWit`, below, and the weight `WWit.w true`:
+
+| | value |
+|---|---|
+| forecasts of `true`, `false` on day `0`; from day `1` | `0`, `0`; `1/2`, `0` |
+| choice distribution on day `0`; from day `1` (tolerance `1/4`) | `(1/2, 1/2)`; `(1, 0)` |
+| `θ true 0`, `θ true k` for `k ≥ 1`, `θ false k` for `k ≥ 1` | `2/3`, `1/2`, `1` (`weight_values`) |
+| weighted mass of `true` over `3 j` episodes | `2/3 + (2 j − 1)/2` |
+
+The weight is not constant and is computed from the forecast under test.
+
+## `MixedExplorer.useful`: usefulness with one estimate and no test
+
+`USEFULNESS.md` §4B states it in words (Theorem U1), with what each hypothesis rests on.
+
+**Objects.** `MixedExplorer A`: `lam > 1`, `δ ≥ 0`, `Nmax`; `E k` (an exploration episode);
+`V k ∈ [−δ, 1]`, `N k ≤ Nmax`; the plan put forward `a k`, executed at every episode; the
+tolerance `ε k`; a market and a deductive process; one family `b x` per plan, realised exactly
+where `a k = x`, reading the normalised score, with `TBet.Hyp` and growing meshes; a weight
+`w x k` of rank at most the forecast day with value `θ x k ∈ [0, 1]`; `neE`: `WNoExploit` for
+`b x` with weight `w x`, upper side; `neO`: for `b y` with weight `1 − w y` (`cw`), lower side.
+Defined: `c0`, `off`, `S` as for `Explorer`; `g k x = c0 · (b x).forecast − off`;
+`Q x k`: `a k = x`; `Ex x k`: `E k` and `a k = x`; `O k`: not `E k`; `all`: every episode;
+`rho n = 1 − cnt O n / n`; `ravg u n = (Σ_{k<n} u k) / n`.
+
+**Statement.** For a plan `x`: if `Sup` (at every ordinary `k`, `g k x' ≤ g k (a k) + ε k` for
+every `x'`), `Transfer y` for every `y`
+(`LimsupLE (ravg fun k => (ι (Ex y) k − θ y k · ι (Q y) k) · (S k − g k y)) 0`), `Balance x`,
+`c · n ≤ cnt (Ex x) n` and `c · n ≤ cnt O n` eventually for some `c > 0`,
+`LimsupLE (savg O ε) εbar` and `LimsupLE rho ρbar`, then
+`LimsupLE (fun n => savg (Ex x) S n − savg all S n) (εbar + ρbar · c0)`.
+
+**How it is proved.** `wcal x` and `wown y`: the weighted calibrations
+`LimsupLE (ravg fun k => θ x k · ι (Q x) k · (S k − g k x)) 0` and
+`LimsupLE (ravg fun k => (1 − θ y k) · ι (Q y) k · (g k y − S k)) 0`, from
+`weighted_per_episode` and the fields alone. `cal_of_weighted`: a weighted calibration and a
+transfer, both normalised by `n`, give calibration over a sub-sample of positive density.
+`MixedExplorer.cal` and `MixedExplorer.own` (summing over plans) are the two calibrations
+`InductorUseful.on_samples` asks; `Sup` is its choice hypothesis with `go k = g k (a k)`.
+
+**What is a hypothesis here and proved on paper.** `Sup`: by construction of the mixed rule.
+`Transfer`, `Balance`, the densities and `ρbar = p`: with probability one under (D), (G) and
+(LB) of `USEFULNESS.md` §4B, by its Lemma T. (LB) is a hypothesis on the environment; without
+it the conclusion fails on a sequence-level instance (`run.py`, `wb.label`: a difference of
+`9/10` against a cost of `1/10`).
+
+**The witness** (`WWit`; `run.py`, `wb.witness`). Plans `Bool`. Episodes in threes: `k ≡ 0` an
+exploration of `true`, `k ≡ 1` an exploration of `false`, `k ≡ 2` ordinary on `true`; so the
+exploration probability it mirrors is `2/3` over two plans. `V k` is `1/2` except at `k ≡ 1`,
+where it is `0`; `lam = 2`, `δ = 0`, `Nmax = 0`, `ε = 1/4`. The market and process are
+`CalledOffLearner.Wit`'s. `WWit.w x k` is `eOdds (1/3) (1/3) (1/12)` of the lead of `x` and the
+sum of the two leads (`w_den`).
+
+| | value |
+|---|---|
+| `g 0 true` against `S 0` | `0` against `1/2` (`early_wrong`) |
+| `savg (Ex true) S`, `savg all S` at `n = 3j` | `1/2`, `1/3` (`run.py`) |
+| densities of `Ex true` and `O` | `1/3` each; the hypothesis is met with `c = 1/4` |
+| `εbar`, `ρbar`, bound | `1/4`, `2/3` (`rho`), `1/4 + 2/3` (`useful`) |
+
+`sup`, `transfer`, `balance`, `rho` and the two densities are the hypotheses; `useful` the
+conclusion. From day `1` the score equals his estimate wherever a plan is put forward, so the
+transfers hold with nothing to transfer: joint satisfiability, and no evidence about a draw.
+
+**Beside it, kernel-checked and not registered.** `ComWit.byCom`, an inhabitant of
+`InductorUseful.ByCom` (two communications, two acts, one coordinate read before execution,
+forecast `1/2` under the reference communication and `1` under the other), with
+`ComWit.zero_charge` and `ComWit.other_worse`.
+
+**N2 under this rule** (`run.py`, `wb.pooled`). On the sequences of `USEFULNESS.md` §6, N2, with
+`p = 1/50`: odds `1/99` and `1`; pooled error of a block `0`; odds-weighted error `98/495` over
+a mass of `2`. `wsum_le` fails per block for every stake fraction below `49/1980`, so a market
+producing those sequences is exploited by a weighted test trader.
+
+## `surg_lower`: N4 in kernel form
+
+`NOCOVERAGE.md` §§1 and 2 state it in words (Theorem N).
+
+**Objects.** `Rec`, `Protocol`, `ev` of `ExposureGate.lean`. `IsKer κ`: `κ p a o ≥ 0` and
+`Σ_o κ p a o = 1`. `indE E`, the indicator of an event on records; `pr P κ E n p b`, its
+expectation `n` decisions on. `surg κ ρ S`: `ρ` at the pairs with `S p a`, `κ` elsewhere.
+`hit P κ S n p b`: `0` at `n = 0`; at `n + 1`, the sum over the protocol's steps of `1` where
+the act is at a pair of `S` and of the continuation's value otherwise.
+
+**Statement.** For a protocol `P`, kernels `κ`, `ρ`, an event closed under extension, a set
+`S` and `q` with `q ≤ Σ_o ρ p a o · indE E ((a, o) :: p)` on `S`:
+`q · hit P κ S n p b ≤ pr P (surg κ ρ S) E n p b` for all `n`, `p`, `b`.
+
+**Beside it, kernel-checked and not registered.** `hit_surg`, `lik_surg` (the two environments
+agree off the surgery); `class_bound`, `forced_all` (a bound over a class closed under the
+surgery bounds the probability of ever departing); `depart_from`; `det_lower`,
+`forces_reference`, `n4_seen` (a deterministic rule along a path that follows it).
+
+**The witness** (`Wit`; `run.py`, `nc.witness`, `nc.surgery`). The `Signal` world of
+`CertifiedGate.lean` with `r = 1/2`, `q = 1/10` and the rule `Witness.d`, which executes `true`
+at the record "reference act, observation `true`".
+
+| | value |
+|---|---|
+| the event two decisions on, actual environment | `1/20` (`actual`) |
+| the path to the record of the departure | `1/2` (`path`) |
+| the event after surgery there with `sigK true` | `1/2` two decisions on (`modified`), at least `1/2` later (`modified_ge`) |
+
+`forced_inhabited` and `inhabited`: the hypotheses of `forced_all` and `forces_reference` hold
+of the always-reference rule with `q = 1`, `β = 0`.
+
+**On paper only** (`NOCOVERAGE.md`). The causal form; T1's conditions on the modified record;
+that his market has the same prices in both environments up to the departure.
+
+## `cap_family`: a bound from a certified charge
+
+`NOCOVERAGE.md` §4 (b) states it in words (Theorem P).
+
+**Statement.** For an index `ι` of any sort, kernels `κ i`, functions `U i` with
+`indE E p ≤ U i p`, one `c` with `stepRise (κ i) (U i) p a ≤ c p a` for all `i`, `p`, `a`
+(`stepRise κ U p a = Σ_o κ p a o · U ((a, o) :: p) − U p`), `0 ≤ Λ` and `Complies P c Λ`:
+`pr P (κ i) E n [] b ≤ U i [] + Λ` for every `i`, `n`, `b`.
+
+**How it is proved.** The induction of `CertifiedGate.cap_from` without a candidate set
+(`cap_partial_from`). Superharmonicity, `U ≤ 1` and `0 ≤ c` are not used.
+
+**Beside it, kernel-checked and not registered.** `cap_world` (for a `World` and a `Potential`);
+`cap_foresight` (the charge dominating the prices of traders with standing, under the named
+hypothesis that some such price is at least the true rise at every record and act);
+`precedent_bound`, `precedent_bound_div` (`(n + m) · tⁿ · (1 − tᵐ) ≤ m`).
+
+**The witness** (`Wit.Partial`; `run.py`, `nc.witness`, `nc.partial`, `nc.precedent`). The
+family of every `Signal.Data Unit` with `q ≤ 1/10`; the indicator as potential; charge `1/10`
+on `true`, `0` on the reference act; budget `1/10`; the rule `Witness.d`.
+
+| | value |
+|---|---|
+| bound at every number of decisions | `1/10` (`bound`) |
+| the member `r = 1`; the member `r = 1/2` | `1/10` (`attained`); `1/20` (`typical`) |
+| `precedent`: `t = 9/10`, `n = 9`, `m = 1` | `387420489/10^10 ≤ 1/10` |
+
 ## What this does not establish
 
-- For the usefulness results: that the share of ordinary episodes is positive, or `ρbar`
-  small (`USEFULNESS.md` §6, N3); balance from a draw, the divergences and anything with
-  probability, which are on paper (`USEFULNESS.md`, Proposition 2); a vanishing exploration
-  share; that a reading before execution does not depend on the act; anything about a
+- For the usefulness results: for the rule with a test, that the share of ordinary episodes is
+  positive (`USEFULNESS.md` §6, N3); that `ρbar` is small; the transfers, balance from a draw,
+  the densities and anything with probability, which are on paper (`USEFULNESS.md`,
+  Proposition 2 and §4B); the hypothesis that the label is not seen; the mixed rule for a menu
+  with a plan not admissible at every episode; that the weighted test traders are in the class
+  of `EXISTENCE.md`; a vanishing exploration share in the form of a difference of running
+  averages; that a reading before execution does not depend on the act; anything about a
   communication other than the reference plan's; that the fields of `Explorer` are the objects
   of the coupled run; a comparison with a world in which a plan always ran; optimality; that
   her outcomes improve.
@@ -370,7 +563,11 @@ constructed and nothing is said about one. One periodic record and one market.
   (`ONEOFF.md`, on paper); a countable class; N3a and N3b; that any adviser built from a market
   complies with the gate or has a certified potential; a computable certified charge where the
   reference policy carries risk; that a useful act ever passes the gate outside the witness.
-- N4 as the representation states it, and T4.
+- For the one-off event with no coverage: the causal form of N4, T1's conditions on the
+  modified record and the market argument, which are on paper (`NOCOVERAGE.md`); that `hit`
+  and `fwd` are the probabilities of the sets of paths they are read as; that a charge holds
+  of a real situation, is computable, or can be had from his market; whether an assumption
+  weaker than a certified charge suffices.
 - Learning beyond one wrong forecast. The witness's market is right from episode `1`.
 - That the families' conditions are the intended sentences: a family is asked only that its
   condition is settled as realised exactly on its sample.
@@ -379,4 +576,6 @@ constructed and nothing is said about one. One periodic record and one market.
 - The bridges are the executor's reading, estimated in the map at `[0.7, 0.92]` for the lemma,
   `[0.55, 0.85]` for T1, `[0.65, 0.9]` for the one-off bound, `[0.85, 0.97]` for the instance
   without coverage, `[0.6, 0.88]` for usefulness on samples and `[0.8, 0.95]` for the limit
-  instance, with reasons.
+  instance, `[0.75, 0.93]` for the weighted lemma, `[0.55, 0.85]` for usefulness with one
+  estimate, `[0.6, 0.88]` for the surgery bound and `[0.75, 0.93]` for the bound from a
+  certified charge, with reasons.

@@ -23,6 +23,7 @@ work:
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
   - {kind: decision, ref: 2026-12-06--two-inductor-representation-signed-off}
   - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
+  - {kind: decision, ref: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -78,8 +79,22 @@ there as `NoBudget.tends`: with every charge at most `ε` and no budget the even
 is `1 − (1 − ε)^n`. The passage to the event ever occurring, and what a computable gate needs,
 are on paper in `ONEOFF.md` of that round. Not done: N3a and N3b; a measure on infinite
 records and a countable class in Lean; a computable certificate in a world where the reference
-policy carries risk; and parts (a) and (b) of this item's deliverable, which ask for the form
-without a law of the world.
+policy carries risk; and part (b) of this item's deliverable, the bound on the single path.
+
+Part (a) in a finite form is `cap_family` in
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`, registered as
+`gate.partial-coverage-bound` (`NOCOVERAGE.md` §4 (b) of that round): for any family of
+environments, of any size and with no prior, potentials at least the event's indicator, and
+one charge bounding every member's one-step rise, a rule keeping the executed charges within
+`Λ` has event probability at most `U(h_0) + Λ` under every member at every number of
+decisions; the probability is over the environment's kernel and the rule's own draws, and no
+term for certificate failure appears because nothing is inferred. On the transfer condition
+under which experience of a recognisable kind enters: `precedent_bound` there, and
+Proposition R of `NOCOVERAGE.md` on paper: with `n` clean precedents exchangeable with his
+`m` uses, the joint chance that the precedents are clean and a use is not is at most
+`m/(n + m)`; precedents he produced were themselves unprotected uses. Not done for (a): the
+term `κ` for certificate failure other than through `CertifiedGate.cap`'s exclusion
+probability; infinite records.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

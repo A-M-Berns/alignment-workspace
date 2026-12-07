@@ -2591,7 +2591,7 @@ is waited on.
 
 ### 189. Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
-*Registered results bearing on this item:* design.inductor-usefulness-on-samples, design.untried-communication-limit.
+*Registered results bearing on this item:* design.inductor-usefulness-on-samples, design.inductor-usefulness-one-estimate, design.untried-communication-limit.
 
 `STATEMENT.md` §12, *Floor*, and §13, limits 4 and 7; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
 Nothing in the design theorem shows that a useful plan is admissible or that an admissible
@@ -2628,16 +2628,36 @@ averages over occasions that happened. `Explorer.family`: in the family in which
 has the reference plan's communication and every protected judgment is read before execution,
 every plan has charge zero by construction and the bound holds for every act of the menu.
 `Limit.never_tried`, registered as `design.untried-communication-limit`: the hypotheses of the
-design theorem for a learner do not give usefulness of a communication he never tries. What
-this item still holds: (a) the result does not exclude an adviser who never proceeds on his
-own choice, because the test that makes the choice sound can fail at every episode on a market
-meeting every hypothesis (`USEFULNESS.md` §6, N3); excluding it needs calibration on the
-occasions his own prices pick out, which item 103 holds; (b) balance from the draw, the
-divergences and the identification with the coupled run are on paper and unread outside; the
-cost of exploration does not vanish, and a vanishing exploration share is not covered; (c)
-everything about a communication other than the reference plan's, publication against a
-silent reference plan included, which needs assumptions about her; (d) the statement in which
-the improvement is in her realised evaluation.
+design theorem for a learner do not give usefulness of a communication he never tries. That
+rule does not exclude an adviser who never proceeds on his own choice: the test that makes
+the choice sound can fail at every episode on a market meeting every hypothesis
+(`USEFULNESS.md` §6, N3).
+
+A second rule excludes it (`USEFULNESS.md` §§4A to 4C;
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`). One estimate of the score per plan; at
+every episode an outside draw explores a uniformly drawn plan with constant probability `p`,
+and otherwise puts forward a plan drawn from a distribution continuous in the day's prices and
+supported within the tolerance of the best; he always proceeds, with no test.
+`weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: his estimate is
+calibrated over the occasions weighted by any feature of the day's prices in `[0, 1]`, the
+exploration odds among them. `MixedExplorer.useful`, registered as
+`design.inductor-usefulness-one-estimate`: the average score over a plan's exploration
+occasions exceeds the average over all episodes by at most the tolerance plus the share of
+episodes that are not ordinary times the width of the score's range; on paper, with
+probability one and that share equal to `p`, for a menu admissible at every episode. What
+this item still holds: (a) the comparison takes as a hypothesis on the environment that the
+mean score does not depend on the exploration label given the plan put forward, which the
+design meets by drawing the label after the score is generated, and fails without it on an
+explicit instance; (b) the transfers, balance, the densities and the identification with the
+coupled run are on paper and unread outside, and that the weighted test traders are in the
+class of the existence proof is argued and checked by nothing; (c) the rule for a menu with a
+plan that is not admissible at every episode, which needs admissibility to enter the choice
+distribution continuously; (d) the cost of exploration does not vanish: with a vanishing
+exploration probability the difference of running averages fails on an explicit instance, and
+what holds is a comparison weighted by that probability; (e) everything about a communication
+other than the reference plan's, publication against a silent reference plan included, which
+needs assumptions about her; (f) the statement in which the improvement is in her realised
+evaluation.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2687,8 +2707,22 @@ there as `NoBudget.tends`: with every charge at most `ε` and no budget the even
 is `1 − (1 − ε)^n`. The passage to the event ever occurring, and what a computable gate needs,
 are on paper in `ONEOFF.md` of that round. Not done: N3a and N3b; a measure on infinite
 records and a countable class in Lean; a computable certificate in a world where the reference
-policy carries risk; and parts (a) and (b) of this item's deliverable, which ask for the form
-without a law of the world.
+policy carries risk; and part (b) of this item's deliverable, the bound on the single path.
+
+Part (a) in a finite form is `cap_family` in
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`, registered as
+`gate.partial-coverage-bound` (`NOCOVERAGE.md` §4 (b) of that round): for any family of
+environments, of any size and with no prior, potentials at least the event's indicator, and
+one charge bounding every member's one-step rise, a rule keeping the executed charges within
+`Λ` has event probability at most `U(h_0) + Λ` under every member at every number of
+decisions; the probability is over the environment's kernel and the rule's own draws, and no
+term for certificate failure appears because nothing is inferred. On the transfer condition
+under which experience of a recognisable kind enters: `precedent_bound` there, and
+Proposition R of `NOCOVERAGE.md` on paper: with `n` clean precedents exchangeable with his
+`m` uses, the joint chance that the precedents are clean and a use is not is at most
+`m/(n + m)`; precedents he produced were themselves unprotected uses. Not done for (a): the
+term `κ` for certificate failure other than through `CertifiedGate.cap`'s exclusion
+probability; infinite records.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2830,7 +2864,7 @@ supplies what that ruling would turn on.
 
 ### 196. The one-off event with no coverage assumption: a negative result, or a weaker positive one — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
-*Registered results bearing on this item:* gate.no-coverage-forces-reference.
+*Registered results bearing on this item:* gate.no-coverage-forces-reference, gate.no-coverage-surgery-bound, gate.partial-coverage-bound.
 
 `REPRESENTATION.md` §5, *On the critical path*, of the round
 `2026-12-05-two-inductor-representation`; `intake/reviews/REPLY-61.md` there, answers 4 and 6;
@@ -2857,14 +2891,46 @@ A first, instance-level form of N4 is `NoCoverage.forces_reference` in
 at the reference act at every record, in one of which the other act brings the event with
 probability `q` and in the other never, an arbitrary deterministic rule on executed records
 whose event probability from a record `h` is at most `β ≤ b < q` in both executes the reference
-act at `h`. It is not (a): the rule reads no market, the bad environment is one fixed world and
-is not constructed from an arbitrary history of a record meeting T1's hypotheses, the bound is
-on the probability from `h`, and the class of environments of (a) is not stated. (a), (b) and
-(c) stand as written.
+act at `h`.
+
+(a) is delivered in a kernel form, and (c) with a different certificate
+(`NOCOVERAGE.md` of that round; `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`).
+`surg_lower`, registered as `gate.no-coverage-surgery-bound`: environments are kernels on
+executed records over finite observation and act alphabets; for any protocol and any set of
+record-and-act pairs, in the environment modified at those pairs so that the observations
+completing the event have mass at least `q`, the event's probability is at least `q` times the
+probability, in the unmodified environment, of the protocol executing at one of the pairs.
+The two environments agree at every other pair. So a bound `β` over a class closed under the
+modification bounds the probability of ever departing by `β/q` in every member
+(`class_bound`, `forced_all`), and for a deterministic rule a bound below `q` times the
+probability of the path to `h` forces the reference act at `h` (`forces_reference`). A rule
+that reads his market is covered because the market is a function of the revealed record; on
+paper, the market of the existence proof has the same prices in both environments up to the
+departure and is unexploited in both, so no property of a market that holds in every
+environment bounds the event before it occurs. The class of environments of (a): all kernels,
+or any class closed under the modification; on paper, the causal environments of
+`EXISTENCE.md` (D3) whose event atoms are logically independent of the other record atoms,
+for which the modified record meets T1's conditions where the actual one does. A rule with
+outside draws is not forced onto the reference plan history by history; its total probability
+of departing is. (b) is thereby excluded for such classes.
+
+For (c): a bound resting on the prices of traders with standing in his market holds
+(`cap_foresight`) only under the hypothesis that a valid upper bound on the event's rise
+always has standing, which is coverage under another name and follows from no property of a
+market; no supermartingale built from the market was found, and by the paragraph above none
+exists that holds in every environment. The weaker positive statement delivered is
+`cap_family`, registered as `gate.partial-coverage-bound`: one certified charge on
+record-and-act pairs bounding the event's one-step rise under every law of a family of any
+size, and a lifetime budget, with no prior and no inference; it assumes nothing of the
+principal or of any coordinate but the event. What this item still holds: whether an
+assumption weaker than a certified charge gives an anytime bound (the weakest found is a
+charge that under-bounds the true rise along his path with probability at most `δ`); a
+characterisation of the classes of environments that admit a bound; the causal form and T1's
+conditions in Lean; the infinite horizon.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `REPRESENTATION.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Context:* `REPRESENTATION.md`, `NOCOVERAGE.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
 *Consumed by:* step 4 of the order of proof of that representation, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
@@ -4857,6 +4923,7 @@ on it.  The learner-level question it was standing in for is item 103.
 
 ### 103. A decision theory for logical inductors without the split between a belief market and a choice learner — **[open]**
 <!-- workspace-priority: project=deference; dispatchable=yes -->
+*Registered results bearing on this item:* called-off-bet.price-weighted-unbiased.
 
 The kernel's extension (`projects/deference/rounds/2026-09-27-corrigibility-kernel-phase2/SPEC.md`
 §6) realizes the decision interface twice — Continuation BRIA beside the inductor, and a
@@ -4883,13 +4950,28 @@ explicit instance has exact pooled calibration, a maximising choice and balanced
 and a shortfall above the cost of exploration. Two forecasts per option, one conditioned on
 exploration and one on being chosen, give the comparison (`Explorer.useful`) under a test
 that the chooser applies before proceeding, and a market can fail that test at every decision
-while meeting every hypothesis. **What is missing, stated as a lemma to prove or refute:** for
-a market that no called-off trader exploits whose stake is a continuous function of the day's
-prices, a conditional forecast is right on average over the realised occasions weighted by
-that function; in particular over the occasions on which the option is, and on which it is
-not, the chooser's current best. With it one forecast per option serves both sides. A
-solution of this item for the record-reading market of that round ships that lemma with the
-choice rule, or the obstruction.
+while meeting every hypothesis.
+
+The lemma that removes the test is proved
+(`lean/Workspace/Deference/Contrib/WeightedBet.lean`; `USEFULNESS.md` §§4A and 4B of that
+round). `weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: for a
+market that no called-off trader exploits whose stake is multiplied by a feature of the day's
+prices valued in `[0, 1]`, a conditional forecast is right on average over the realised
+occasions weighted by that feature; the feature may be a function of the forecast itself.
+With it one forecast per option serves both sides: `MixedExplorer.useful`, registered as
+`design.inductor-usefulness-one-estimate`, for a chooser who at every decision either explores
+a drawn option or draws his choice from a distribution that is continuous in the day's prices
+and supported on the options within a tolerance of the best, with the traders weighted by the
+odds that a decision is an exploration given the prices and the option. The choice rule is
+randomised and continuous because a rule that puts all weight on the best option makes those
+odds no continuous function of prices. What a solution of this item still has to supply for
+that market: (a) the overestimation accounting `B(K)` of the deliverable, of which the
+weighted calibration is the long-run form with no rate; (b) that the weighted traders are in
+the class the market is built against, argued on paper there under a computability condition
+on the weight; (c) the comparison with the explored occasions takes as a hypothesis that the
+outcome's mean does not depend on whether a decision was an exploration, given the option,
+and fails without it on an explicit instance; (d) a vanishing exploration rate, under which
+only a comparison weighted by the exploration probability holds.
 
 *Deliverable shape:* a single learner over the inductor that satisfies the extension's
 decision interface (evaluations of the stated form; a maximizer off exploration;

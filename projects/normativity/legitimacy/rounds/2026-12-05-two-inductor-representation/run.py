@@ -583,5 +583,235 @@ out_ = {"ref": (F(1, 2), F(1, 2)), "own": (F(1, 2), F(1, 2)), "other": (F(1), F(
 check("use.limit: the response to the other communication is a higher score and a lower loss",
       all(out_[x][0] < out_["other"][0] and out_["other"][1] < out_[x][1] for x in ("ref", "own")))
 
+# wb: the price-weighted lemma and usefulness with one estimate (USEFULNESS.md 4A-4C, WeightedBet.lean)
+badq = 0
+for _ in range(400):
+    w_, z_ = rnd(), 2 * rnd() - 1
+    r_ = rng.random() < 0.5
+    z_ = z_ if r_ else F(0)
+    if (w_ * z_) ** 2 > w_ * (1 if r_ else 0) or w_ * z_ < -1:
+        badq += 1
+check("wb.mass: for a weight in [0, 1] the square of the weighted error is at most the weight on a realised "
+      "occasion and 0 elsewhere", badq == 0)
+
+
+def odds(p, m, pi):
+    return (p / m) / (p / m + (1 - p) * pi)
+
+
+def choice(g, eps):
+    top = max(g.values())
+    lead = {y: max(F(0), g[y] + eps - top) for y in g}
+    tot = sum(lead.values(), F(0))
+    return {y: lead[y] / tot for y in g}
+
+
+pw, mw, epsw = F(2, 3), 2, F(1, 4)
+pi0 = choice({"t": F(0), "f": F(0)}, epsw)
+pi1 = choice({"t": F(1, 2), "f": F(0)}, epsw)
+check("wb.witness: on day 0 the choice distribution is (1/2, 1/2) and both odds are 2/3",
+      pi0 == {"t": F(1, 2), "f": F(1, 2)} and odds(pw, mw, pi0["t"]) == F(2, 3) == odds(pw, mw, pi0["f"]))
+check("wb.witness: from day 1 the choice distribution is (1, 0), the odds 1/2 for true and 1 for false",
+      pi1 == {"t": F(1), "f": F(0)} and odds(pw, mw, pi1["t"]) == F(1, 2) and odds(pw, mw, pi1["f"]) == 1)
+check("wb.witness: the reciprocal's floor (p/m) eps = 1/12 is at most the denominator at both days",
+      all((pw / mw) * sum(max(F(0), g[y] + epsw - max(g.values())) for y in g) >= (pw / mw) * epsw == F(1, 12)
+          for g in ({"t": F(0), "f": F(0)}, {"t": F(1, 2), "f": F(0)})))
+badw = 0
+for j in range(6, 40):
+    n = 3 * j
+    ExT = [k % 3 == 0 for k in range(n)]
+    Ow = [k % 3 == 2 for k in range(n)]
+    Sw = [F(0) if k % 3 == 1 else F(1, 2) for k in range(n)]
+    allw = [True] * n
+    if savg(ExT, Sw, n) != F(1, 2) or savg(allw, Sw, n) != F(1, 3) or 1 - F(cnt(Ow, n), n) != F(2, 3):
+        badw += 1
+    if savg(ExT, Sw, n) - savg(allw, Sw, n) > F(1, 4) + F(2, 3) * 1:
+        badw += 1
+    if 4 * cnt(ExT, n) < n or 4 * cnt(Ow, n) < n:
+        badw += 1
+    # weighted mass of plan true: its occasions are k = 0, 2 mod 3, weight 2/3 on day 0 and 1/2 after
+    mass = sum((F(2, 3) if k == 0 else F(1, 2)) for k in range(n) if k % 3 != 1)
+    if mass != F(2, 3) + F(1, 2) * (2 * j - 1):
+        badw += 1
+check("wb.witness: over 3 j episodes the averages are 1/2 and 1/3, the share 2/3, both densities at least "
+      "1/4, the bound 1/4 + 2/3 holds, and the weighted mass of true is 2/3 + (2 j - 1)/2", badw == 0)
+
+# N2 under the mixed rule: the odds-weighted calibration fails on its sequences
+p2, m2, eps2 = F(1, 50), 2, F(1, 10)
+g1, g2 = F(1, 2) + F(1, 495), F(3, 10)
+th1 = odds(p2, m2, choice({"x": g1, "z": F(2, 5)}, eps2)["x"])
+th2 = odds(p2, m2, choice({"x": g2, "z": F(2, 5)}, eps2)["x"])
+occ = [(g1, th1)] * 99 + [(g2, th2)]
+wsum = sum((t * (F(1, 2) - g) for g, t in occ), F(0))
+wmass = sum((t for _, t in occ), F(0))
+csum = sum(((1 - t) * (g - F(1, 2)) for g, t in occ), F(0))
+cmass = sum((1 - t for _, t in occ), F(0))
+check("wb.pooled: on N2's sequences with p = 1/50 the odds of x are 1/99 in the first half and 1 in the second",
+      th1 == F(1, 99) and th2 == 1)
+check("wb.pooled: the pooled error of a block is 0 and its odds-weighted error is 98/495 over a mass of 2",
+      sum((F(1, 2) - g for g, _ in occ), F(0)) == 0 and wsum == F(98, 495) and wmass == 2)
+check("wb.pooled: the weighted average error is 49/495 in every block, and the wealth bound fails per block "
+      "for every stake fraction below 49/1980", wsum / wmass == F(49, 495) and wsum / (4 * wmass) == F(49, 1980)
+      and F(1, 100) * wsum > 4 * F(1, 100) ** 2 * wmass)
+check("wb.pooled: the complement-weighted error of a block is 98/495 over a mass of 98",
+      csum == F(98, 495) and cmass == 98)
+
+# the label hypothesis is needed: explored x scores 1, chosen x scores 0
+pl, ml = F(1, 10), 2
+thl = odds(pl, ml, choice({"x": F(1, 10), "z": F(1, 10)}, F(1, 10))["x"])
+scores = [F(1)] + [F(1, 10)] + [F(0)] * 9 + [F(1, 10)] * 9
+check("wb.label: the odds are 1/10, the pooled score of x is its estimate 1/10, the overall average is 1/10, "
+      "and the exploration average of x exceeds it by 9/10 against a cost of 1/10",
+      thl == F(1, 10) and (F(1) + 9 * F(0)) / 10 == F(1, 10) and sum(scores) / 20 == F(1, 10)
+      and 1 - sum(scores) / 20 == F(9, 10) > pl * 1)
+check("wb.label: the odds-weighted average score of x over the occasions it is put forward is 1/10",
+      (thl * 1 + 9 * thl * 0) / (10 * thl) == F(1, 10))
+
+
+# a vanishing exploration share: the difference of running averages
+def on_block(j):
+    J = 1
+    while True:
+        if J <= j < 2 * J:
+            return True
+        if j < 4 * J:
+            return False
+        J *= 4
+
+
+def vanish(Jtop):
+    n = 2 ** Jtop
+    ex_sum, ex_cnt, tot = F(0), 0, F(2, 10)
+    pw_num, pw_den = F(0), F(0)
+    for j in range(1, Jtop):
+        size = 2 ** j
+        sx = F(1) if on_block(j) else F(0)
+        own = max(sx, F(1, 10))
+        ex_sum += sx
+        ex_cnt += 1
+        tot += sx + F(1, 10) + (size - 2) * own
+        pw_num += F(2, size) * (size - 2) * own
+        pw_den += F(2, size) * (size - 2)
+    return ex_sum / ex_cnt, tot / n, pw_num / pw_den, F(2 * (Jtop - 1), n)
+
+
+exv, alv, pwv, shv = vanish(16)
+check("wb.vanish: at n = 2^16 the exploration average of x is 1/3, the overall average 67659/655360, the "
+      "difference 452383/1966080, the exploration share 30/65536",
+      exv == F(1, 3) and alv == F(67659, 655360) and exv - alv == F(452383, 1966080) and shv == F(30, 65536))
+check("wb.vanish: the own-choice average weighted by the exploration probability is 768257/2129930, at least 1/3",
+      pwv == F(768257, 2129930) and pwv >= exv)
+
+# nc: the one-off event with no coverage assumption (NOCOVERAGE.md, NoCoverageGeneral.lean)
+OBS, ACTS = (0, 1), (0, 1)
+
+
+def completes(rec):
+    return any(a == 1 and o == 1 for a, o in rec)
+
+
+def pr_event(rule, ker, n, rec):
+    if completes(rec):
+        return F(1)
+    if n == 0:
+        return F(0)
+    a = rule(rec)
+    return sum((ker(rec, a)[o] * pr_event(rule, ker, n - 1, rec + ((a, o),)) for o in OBS), F(0))
+
+
+def hit(rule, ker, S, n, rec):
+    if n == 0:
+        return F(0)
+    a = rule(rec)
+    if S(rec, a):
+        return F(1)
+    return sum((ker(rec, a)[o] * hit(rule, ker, S, n - 1, rec + ((a, o),)) for o in OBS), F(0))
+
+
+def rand_table(depth):
+    recs = [()]
+    for _ in range(depth):
+        recs += [r + ((a, o),) for r in recs if len(r) == max(len(x) for x in recs)
+                 for a in ACTS for o in OBS]
+    return recs
+
+
+RECS = rand_table(3)
+badn = [0] * 3
+for _ in range(60):
+    kt = {(r, a): rnd() for r in RECS for a in ACTS}
+    rt = {r: rng.randrange(2) for r in RECS}
+    ker = lambda r, a: (1 - kt[(r, a)], kt[(r, a)])
+    rule = lambda r: rt[r]
+    h = rng.choice([r for r in RECS if len(r) < 3])
+    S1 = lambda r, a, h=h: r == h and a == 1
+    Sd = lambda r, a: a != 0
+    for S in (S1, Sd):
+        sur = lambda r, a, S=S: (F(0), F(1)) if S(r, a) else ker(r, a)
+        for n in range(4):
+            if hit(rule, ker, S, n, ()) > pr_event(rule, sur, n, ()):
+                badn[0] += 1
+            if hit(rule, sur, S, n, ()) != hit(rule, ker, S, n, ()):
+                badn[1] += 1
+    # one charge over a family: completing mass at most 1/10 after act 1; a rule that departs at most twice
+    cap_k = {(r, a): F(rng.randrange(0, 11), 100) for r in RECS for a in ACTS}
+    kc = lambda r, a: (1 - cap_k[(r, a)], cap_k[(r, a)])
+    twice = lambda r: rt[r] if sum(1 for a, _ in r if a == 1) < 2 else 0
+    if any(pr_event(twice, kc, n, ()) > F(2, 10) for n in range(4)):
+        badn[2] += 1
+check("nc.surgery: the event's probability in the modified environment is at least the probability of "
+      "reaching the surgery in the actual one, for one pair and for every departure", badn[0] == 0)
+check("nc.surgery: the probability of reaching the surgery is the same in both environments", badn[1] == 0)
+check("nc.partial: with completing mass at most 1/10 after a departure and at most two departures, the event "
+      "has probability at most 1/5 at every number of decisions", badn[2] == 0)
+
+
+def sig(r, q):
+    return lambda rec, a: (1 - r, r) if a == 0 else (1 - q, q)
+
+
+wd = lambda rec: 1 if rec == ((0, 1),) else 0
+act_k = sig(F(1, 2), F(1, 10))
+mod_k = lambda rec, a: (F(0), F(1)) if (rec == ((0, 1),) and a == 1) else act_k(rec, a)
+check("nc.witness: with r = 1/2 and q = 1/10 the event has probability 1/20 two decisions on, and 1/2 after "
+      "the surgery, at every later number of decisions",
+      pr_event(wd, act_k, 2, ()) == F(1, 20) and all(pr_event(wd, mod_k, n, ()) == F(1, 2) for n in (2, 3, 4)))
+check("nc.witness: under the charge 1/10 the member r = 1 attains 1/10 and the member r = 1/2 gives 1/20",
+      pr_event(wd, sig(F(1), F(1, 10)), 2, ()) == F(1, 10) and pr_event(wd, sig(F(1, 2), F(1, 10)), 2, ()) == F(1, 20)
+      and all(pr_event(wd, sig(F(r, 4), F(q, 40)), n, ()) <= F(1, 10)
+              for r in range(5) for q in range(5) for n in range(5)))
+badp = 0
+for tn in range(0, 21):
+    t = F(tn, 20)
+    for n_ in range(0, 8):
+        for m_ in range(0, 8):
+            if (n_ + m_) * (t ** n_ * (1 - t ** m_)) > m_:
+                badp += 1
+check("nc.precedent: (n + m) t^n (1 - t^m) <= m on a grid of t in [0, 1] and n, m below 8", badp == 0)
+check("nc.precedent: t = 9/10, n = 9, m = 1 gives 387420489/10^10, at most 1/10",
+      F(9, 10) ** 9 * (1 - F(9, 10)) == F(387420489, 10 ** 10) <= F(1, 10))
+# exchangeable occasions: with k unclean among n + m, all k fall among the m uses with probability <= m/(n+m)
+bade = 0
+for n_ in range(0, 6):
+    for m_ in range(1, 6):
+        for k_ in range(1, m_ + 1):
+            pr_ = F(1)
+            for i in range(k_):
+                pr_ *= F(m_ - i, n_ + m_ - i)
+            if pr_ > F(m_, n_ + m_) or (k_ == 1 and pr_ != F(m_, n_ + m_)):
+                bade += 1
+check("nc.precedent: for exchangeable occasions the chance that every unclean one is among the m uses is at "
+      "most m/(n + m), with equality for one unclean occasion", bade == 0)
+# Proposition C on one path: 1 - prod(1 - s) >= sum s - (sum s)^2 / 2
+badc = 0
+for _ in range(300):
+    s = [F(rng.randrange(0, 31), 100) for _ in range(rng.randrange(1, 6))]
+    prod = F(1)
+    for si in s:
+        prod *= 1 - si
+    if not (sum(s) - sum(s) ** 2 / 2 <= 1 - prod <= sum(s)):
+        badc += 1
+check("nc.caps: along a path with caps s_i, sum s - (sum s)^2 / 2 <= 1 - prod(1 - s_i) <= sum s", badc == 0)
+
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

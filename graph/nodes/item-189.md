@@ -22,6 +22,7 @@ work:
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
   - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
   - {kind: decision, ref: 2026-12-07--usefulness-plans-as-communication-and-act}
+  - {kind: decision, ref: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -73,16 +74,36 @@ averages over occasions that happened. `Explorer.family`: in the family in which
 has the reference plan's communication and every protected judgment is read before execution,
 every plan has charge zero by construction and the bound holds for every act of the menu.
 `Limit.never_tried`, registered as `design.untried-communication-limit`: the hypotheses of the
-design theorem for a learner do not give usefulness of a communication he never tries. What
-this item still holds: (a) the result does not exclude an adviser who never proceeds on his
-own choice, because the test that makes the choice sound can fail at every episode on a market
-meeting every hypothesis (`USEFULNESS.md` §6, N3); excluding it needs calibration on the
-occasions his own prices pick out, which item 103 holds; (b) balance from the draw, the
-divergences and the identification with the coupled run are on paper and unread outside; the
-cost of exploration does not vanish, and a vanishing exploration share is not covered; (c)
-everything about a communication other than the reference plan's, publication against a
-silent reference plan included, which needs assumptions about her; (d) the statement in which
-the improvement is in her realised evaluation.
+design theorem for a learner do not give usefulness of a communication he never tries. That
+rule does not exclude an adviser who never proceeds on his own choice: the test that makes
+the choice sound can fail at every episode on a market meeting every hypothesis
+(`USEFULNESS.md` §6, N3).
+
+A second rule excludes it (`USEFULNESS.md` §§4A to 4C;
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`). One estimate of the score per plan; at
+every episode an outside draw explores a uniformly drawn plan with constant probability `p`,
+and otherwise puts forward a plan drawn from a distribution continuous in the day's prices and
+supported within the tolerance of the best; he always proceeds, with no test.
+`weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: his estimate is
+calibrated over the occasions weighted by any feature of the day's prices in `[0, 1]`, the
+exploration odds among them. `MixedExplorer.useful`, registered as
+`design.inductor-usefulness-one-estimate`: the average score over a plan's exploration
+occasions exceeds the average over all episodes by at most the tolerance plus the share of
+episodes that are not ordinary times the width of the score's range; on paper, with
+probability one and that share equal to `p`, for a menu admissible at every episode. What
+this item still holds: (a) the comparison takes as a hypothesis on the environment that the
+mean score does not depend on the exploration label given the plan put forward, which the
+design meets by drawing the label after the score is generated, and fails without it on an
+explicit instance; (b) the transfers, balance, the densities and the identification with the
+coupled run are on paper and unread outside, and that the weighted test traders are in the
+class of the existence proof is argued and checked by nothing; (c) the rule for a menu with a
+plan that is not admissible at every episode, which needs admissibility to enter the choice
+distribution continuously; (d) the cost of exploration does not vanish: with a vanishing
+exploration probability the difference of running averages fails on an explicit instance, and
+what holds is a comparison weighted by that probability; (e) everything about a communication
+other than the reference plan's, publication against a silent reference plan included, which
+needs assumptions about her; (f) the statement in which the improvement is in her realised
+evaluation.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

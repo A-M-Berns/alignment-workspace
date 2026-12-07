@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 1958 names, 969 of them Lean only
+## deference — 2015 names, 998 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -35,6 +35,7 @@ change, and the count of those is the size of the free choice remaining.
 | `canCorrectFuture_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_iff` |
 | `canCorrectFuture_measures_advisor_cooperation` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrectFuture_measures_advisor_cooperation` |
 | `canCorrect_iff` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.canCorrect_iff` |
+| `cap_family` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.NoCoverageGeneral.cap_family` |
 | `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
 | `cap_thr` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CertifiedGate.cap_thr` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
@@ -129,6 +130,7 @@ change, and the count of those is the size of the free choice remaining.
 | `strong_split` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.strong_split` |
 | `subjective_exchange_rate` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.subjective_exchange_rate` |
 | `sufficient_of_integrity_openness` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.sufficient_of_integrity_openness` |
+| `surg_lower` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.NoCoverageGeneral.surg_lower` |
 | `theorem1` | theorem | 2026-10-17-post-companion-formalization | registry, wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Scoring.theorem1` |
 | `theorem1` | theorem | 2026-12-02-degrading-her-estimates | registry, wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.theorem1` |
 | `theorem2` | theorem | 2026-12-02-degrading-her-estimates | registry, wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.theorem2` |
@@ -146,12 +148,14 @@ change, and the count of those is the size of the free choice remaining.
 | `unitTrader_netWorth_eq` | theorem | 2026-08-11-phase-ii-prediction | registry, note | `Workspace.Deference.Contrib.MagnitudePrediction.unitTrader_netWorth_eq` |
 | `unpredictability_separates` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.SubstitutionSeparation.unpredictability_separates` |
 | `useful` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.useful` |
+| `useful` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.useful` |
 | `value_eq_of_price_realization_eq` | theorem | 2026-08-11-stage-v-li-native | registry, note, prose | `Workspace.Deference.Contrib.StaticViewFactorization.value_eq_of_price_realization_eq` |
 | `value_loss_le_defects` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.ThinLegitimacy.value_loss_le_defects` |
 | `value_not_correct` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.Witness.value_not_correct` |
 | `value_of_correct_sufficient` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.value_of_correct_sufficient` |
 | `value_of_thick` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.value_of_thick` |
 | `volume_by_want_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.AskList.Rows3.volume_by_want_tainted` |
+| `weighted_unbiased` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.WeightedBet.weighted_unbiased` |
 | `welfare_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.welfare_bound` |
 | `namespaceIsLive` | def | unrecorded | Lean only | `Workspace.Deference.namespaceIsLive` |
 | `Gate` | structure | 2026-11-10-legitimacy-definition-prosecution | prose | `Workspace.Deference.Contrib.AccountJoin.Gate` |
@@ -368,7 +372,7 @@ change, and the count of those is the size of the free choice remaining.
 | `debited` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.debited` |
 | `decl2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.Rows2.decl2` |
 | `declAt2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.declAt2` |
-| `deterministic` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.deterministic` |
+| `deterministic` | def | 2026-09-26-bria-corrigibility | prose | `Workspace.Deference.Contrib.BRIACorrigibility.deterministic` |
 | `discloseAt2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.discloseAt2` |
 | `disclosedIn` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.disclosedIn` |
 | `entriesAt2` | def | 2026-09-26-bria-corrigibility | Lean only | `Workspace.Deference.Contrib.BRIACorrigibility.Consult2.entriesAt2` |
@@ -1595,6 +1599,25 @@ change, and the count of those is the size of the free choice remaining.
 | `ind` | abbrev | 2026-09-09-mediated-repair-dominance | wiki, prose | `Workspace.Deference.Contrib.MediatedRepairDominance.ind` |
 | `liftVal` | def | 2026-09-09-mediated-repair-dominance | Lean only | `Workspace.Deference.Contrib.MediatedRepairDominance.liftVal` |
 | `rawVal` | def | 2026-09-09-mediated-repair-dominance | Lean only | `Workspace.Deference.Contrib.MediatedRepairDominance.rawVal` |
+| `Avoids` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.Avoids` |
+| `E0` | abbrev | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.Wit.E0` |
+| `Fam` | abbrev | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.Wit.Partial.Fam` |
+| `Follows` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.Follows` |
+| `IsKer` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.IsKer` |
+| `chg` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.Wit.Partial.chg` |
+| `dep` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.dep` |
+| `ext` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.ext` |
+| `fwd` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.fwd` |
+| `hit` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.hit` |
+| `indE` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.indE` |
+| `lik` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.lik` |
+| `mem` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.Wit.Partial.mem` |
+| `pr` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.pr` |
+| `pt` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.pt` |
+| `seen` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.seen` |
+| `sigK` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.sigK` |
+| `stepRise` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.stepRise` |
+| `surg` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.surg` |
 | `Completion` | def | 2026-09-07-reason-mediated-authorship | Lean only | `Workspace.Deference.Contrib.ActivatedValue.Completion` |
 | `V` | def | 2026-09-07-reason-mediated-authorship | wiki, note, prose | `Workspace.Deference.Contrib.ActivatedValue.SharpLower.V` |
 | `c` | def | 2026-09-07-reason-mediated-authorship | wiki, note, prose | `Workspace.Deference.Contrib.ActivatedValue.SharpLower.c` |
@@ -1945,6 +1968,40 @@ change, and the count of those is the size of the free choice remaining.
 | `wRawSeq` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.Witness.wRawSeq` |
 | `xR` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.xR` |
 | `xSpec` | def | 2026-09-24-transparent-channel | Lean only | `Workspace.Deference.Contrib.TransparentEcosystem.xSpec` |
+| `Balance` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Balance` |
+| `Ex` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Ex` |
+| `MixedExplorer` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer` |
+| `O` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.O` |
+| `Oy` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Oy` |
+| `Q` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Q` |
+| `S` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.S` |
+| `Stilde` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Stilde` |
+| `SubLin` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.SubLin` |
+| `Sup` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Sup` |
+| `Transfer` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Transfer` |
+| `V` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.WWit.V` |
+| `WNoExploit` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.WNoExploit` |
+| `all` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.all` |
+| `b` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.WeightedBet.WWit.b` |
+| `byCom` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.ComWit.byCom` |
+| `c0` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.c0` |
+| `cw` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.cw` |
+| `eFcSum` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.eFcSum` |
+| `eForecast` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.eForecast` |
+| `eLead` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.eLead` |
+| `eOdds` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.eOdds` |
+| `g` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.g` |
+| `lead` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.WWit.lead` |
+| `mixed` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.WWit.mixed` |
+| `off` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.off` |
+| `ravg` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.ravg` |
+| `rho` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.rho` |
+| `sE` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.WWit.sE` |
+| `top` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.WWit.top` |
+| `w` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.WeightedBet.WWit.w` |
+| `wacct` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.wacct` |
+| `wlist` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.wlist` |
+| `wmass` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.wmass` |
 | `AllocationOfAuthority` | abbrev | unrecorded | wiki, prose | `Workspace.Deference.Headline.AllocationOfAuthority` |
 | `ControlSurface` | abbrev | unrecorded | wiki | `Workspace.Deference.Headline.ControlSurface` |
 | `Corrigible` | structure | unrecorded | wiki, prose | `Workspace.Deference.Headline.Corrigible` |

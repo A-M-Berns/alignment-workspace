@@ -9874,3 +9874,56 @@ own choice (`USEFULNESS.md` §6, N3); what would is calibration on the occasions
 pick out, which items 103 and 189 hold. Names, provisional: `ByCom`, `Explorer`, `gE`, `gO`,
 `B2u`, (PE), "open episode", "exploration occasion", N1 to N3, Theorem U, Corollary F; the
 anchor `2026-12-07--usefulness-plans-as-communication-and-act`.
+
+### 2026-12-07 — on legitimacy: usefulness of an inductor adviser by one score estimate per plan, with exploration mixed into his choice and test traders weighted by the exploration odds; and for the one-off event with no coverage assumption, a certified charge on his acts as the form of the weaker positive result
+<!-- decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate; touches: item:103, item:189, item:190, item:196 -->
+
+**agent-decided, reversible.** The sixth follow-up of the round
+`2026-12-05-two-inductor-representation` (`prompts/2026-12-05-two-inductor-representation/PROMPT-followup-6.md`;
+(1) is the dispatching session's proposal, worked out in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`
+§§4A to 4C; (3) and (4) are worked out in `NOCOVERAGE.md` there). It serves rulings 3 and 4 of
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+1. **The mixed rule.** One estimate of the score per plan, conditioned on the plan being put
+   forward. At every episode an outside draw: with a constant probability an exploration
+   episode, the plan drawn uniformly from the menu; otherwise the plan is drawn from a choice
+   distribution that is a continuous function of the day's prices and is supported on the plans
+   within the tolerance of the best by his estimates. He proceeds at every episode; there is no
+   test. The test traders are the called-off traders with their stake multiplied by the
+   exploration odds, a feature of the day's prices, and by its complement
+   (`called-off-bet.price-weighted-unbiased`, `design.inductor-usefulness-one-estimate`). The
+   rule is stated for a menu whose plans are admissible at every episode. It stands beside the
+   rule of `2026-12-07--usefulness-plans-as-communication-and-act`, which keeps its theorem.
+2. **The label is not seen.** The comparison with a plan's exploration occasions takes as a
+   hypothesis on the environment that, given everything before the draw and the plan put
+   forward, the mean score is the same whether the episode is an exploration or his own
+   choice; the design meets it by drawing the plan from the mixture and the label afterwards,
+   once the score is generated. The conclusion fails without it on an explicit instance.
+3. **The one-off event with nothing assumed of the environment has no bound** short of the
+   reference plan (`gate.no-coverage-surgery-bound`), whatever his market is. The form adopted
+   for the weaker positive result is a **certified charge**: a function of the revealed record
+   and the act that bounds the event's one-step rise under the true law, with a lifetime
+   budget (`gate.partial-coverage-bound`). It assumes nothing of the principal, the scores or
+   any other coordinate, and it is a prior assumption about the world that his market cannot
+   supply.
+4. Departure licensed by clean precedents of a recognisable kind is kept as a second form,
+   under exchangeability of the precedents and his own uses, proved in Lean for independent
+   occasions and on paper for exchangeable ones.
+
+*Rejected:* keeping the two-estimate rule alone (a market can fail its test at every episode,
+`USEFULNESS.md` §6, N3); a choice distribution that puts all weight on the best plan (the odds
+are then no continuous function of prices and no trader can stake by them); a vanishing
+exploration probability for the headline (the difference of running averages fails on an
+explicit instance; only a comparison weighted by the exploration probability holds); for the
+one-off event, departure licensed by the prices of traders with standing in his market (it
+needs a valid upper bound on the event's rise always to have standing, which is coverage under
+another name and follows from no property of a market).
+
+*Not settled by this entry:* the mixed rule for a menu with a plan that is not admissible at
+every episode; whether an assumption weaker than a certified charge suffices; who supplies the
+charge. Names, provisional: `MixedExplorer`, `wacct`, `WNoExploit`, `wmass`, `eOdds`, "the mixed
+rule", "choice distribution", "exploration odds", Lemma W, Lemma T, Theorem U1, Propositions
+U1′ and V, (D), (G), (LB); `surg`, `hit`, `stepRise`, `cap_family`, "surgery", "certified
+charge", Theorem N, Theorem P, Propositions C and R, (X), (W); the anchor
+`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`.

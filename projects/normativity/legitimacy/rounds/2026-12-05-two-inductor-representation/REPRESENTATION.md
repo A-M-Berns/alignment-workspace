@@ -4,14 +4,17 @@
 to (e) of §3 with three amendments (`DECISIONS.md`,
 `2026-12-06--two-inductor-representation-signed-off`) and ruled on existence, embeddedness, the
 one-off theorem and usefulness (`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`); the design for usefulness
-(§1, *Plans*; §5, U) is agent-decided (`2026-12-07--usefulness-plans-as-communication-and-act`).
+(§1, *Plans*; §5, U) is agent-decided (`2026-12-07--usefulness-plans-as-communication-and-act`),
+as are the rule with one estimate and the form of T4
+(`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`).
 Design review 61 read it; `REVIEWS.md` beside this file maps each finding to the section that
 answers it. No statement below is a claim of record: each target of §5 is marked *target, not
 proved*, or names the Lean declaration or the proof on paper that stands for it, with the
 registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md`, `BALANCE.md`,
 `ONEOFF.md`) has been checked by no machine; mathematical reviews 62 and 63 each read an
 earlier text of them, neither checked the library's declarations, and their present texts,
-which answer review 63, have been read by nobody outside (`REVIEWS.md`).
+which answer review 63, have been read by nobody outside (`REVIEWS.md`). `USEFULNESS.md` and
+`NOCOVERAGE.md` have been read by nobody outside.
 Repairs marked *proposed* have been read by no reviewer.
 Assessments are the executor's. `READING.md` has the sources; "R§n" is its section n. All names
 are provisional.
@@ -491,34 +494,61 @@ false blocking. (4) A computable gate needs effective posterior updates and cert
 finite class does not give them, a computable process having in general a non-computable
 probability of an event ever occurring. The first witness is a finite-state model with rational
 data. (5) The gate is a component beside his market that reads the same record; a form with
-pessimism over the traders of his own market is T4.
+pessimism over the traders of his own market is the foresight candidate under T4.
 
 *Necessity (each a target, not proved).* **N3a:** charging his market price in place of a
 certified bound, there is a record on which an inductor's early price of $\mathcal E$ under
 some act is low and $\mathcal E$ occurs with probability near $1$. **N3b:** without coverage or
 a substitute robustness assumption no general bound of this form holds, though a particular
-misspecified class can happen to be safe. **N3c:** without the budget, or another control of
+misspecified class can happen to be safe; N4 below is its general form. **N3c:** without the budget, or another control of
 the cumulative effect, repeated small rises accumulate; proved as an instance, `NoBudget.tends`
 there (every charge at most $\varepsilon$, probability $1-(1-\varepsilon)^n$).
 
-**On the critical path (ruling 3): the version with no coverage assumption.** Two targets, to
-be settled in either direction.
+**On the critical path (ruling 3): the version with no coverage assumption.** `NOCOVERAGE.md`
+has the statements, the proofs on paper and what each assumes about the world;
+`VERIFICATION.md` the registers. The declarations are of
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`.
 
-- **N4 (negative candidate).** *Target, not proved.* For any adviser rule whose decision to
-  depart from the reference plan at a history depends only on the revealed record and his own
-  market, and any $b<1$: if the rule departs at some reachable history $h$ with an act other
-  than the reference plan's, there is an environment, consistent with $h$ and with every
-  hypothesis of T1, in which that act brings about $\mathcal E$ with probability above $b$. So a
-  bound on $\Pr(\mathcal E)$ over all causal environments forces the reference plan at every
-  history where some consistent environment makes departure catastrophic. A first form is
-  proved for one explicit pair of environments and a rule that reads the record only
-  (`NoCoverage.forces_reference` there); it is an instance and not this statement.
-- **T4 (weaker positive candidate).** *Open; no statement yet.* A bound that holds in every
-  environment whose risk some member of a declared class of his own reasoners (traders with
-  standing in his market) would have priced, with no model of the whole world. Not presently
-  justified: a trader's wealth is not an evidence process valid at every time, and
-  non-exploitation gives no early-period guarantee; what would be needed is a non-negative
-  supermartingale or a comparable finite-time certificate built from the market.
+- **N4 (negative).** For any adviser rule whose decision to depart from the reference plan at
+  a history depends only on the revealed record and his own market, any history $h$ at which
+  it departs with an act $a$, and any $b<1$: the environment modified after $(h,a)$ alone
+  agrees with the actual one on everything revealed up to that departure and gives
+  $\mathcal E$ conditional probability above $b$ given it. *Proved in kernel form* as
+  `surg_lower`, for finite observation and act alphabets, an arbitrary protocol and an
+  arbitrary set of record-and-act pairs: the event's probability in the modified environment
+  is at least $q$ times the probability, in the actual one, of reaching the set. Consequences,
+  proved: a bound $\beta$ over a class of environments closed under the modification bounds
+  the probability of ever departing by $\beta/q$ in every member (`class_bound`,
+  `forced_all`); for a deterministic rule a bound below $q$ times the probability of the path
+  to $h$ forces the reference act at $h$ (`forces_reference`, which contains the instance
+  `NoCoverage.forces_reference` of `CertifiedGate.lean`). A rule with outside draws is not
+  forced onto the reference plan history by history; its total probability of departing is.
+  *On paper:* the passage from a causal environment to a kernel on revealed records; that the
+  modified record meets T1's conditions, given that the event's atoms are logically
+  independent of the other record atoms; and that being a market does not help: the market of
+  E1′ is a function of the revealed stages and is unexploited along every stage sequence, so
+  its prices agree in the two environments up to the departure, and no property of it that
+  holds in every environment bounds the event before the event is the first entry to
+  distinguish them. So a restriction on how the event depends on his acts is unavoidable.
+- **T4 (weaker positive).** *Proved* as `cap_family`, with a witness: for any family of laws,
+  of any size, and one **certified charge** $c(p,a)$ that bounds the one-step rise of a
+  potential $U\ge\mathbf 1_{\mathcal E}$ under each of them, a rule keeping the executed
+  charges within $\Lambda$ has $\Pr(\mathcal E\text{ within }n)\le U([\,])+\Lambda$ under
+  every law of the family, at every $n$: no exclusion term, no prior, no inference. It assumes
+  those inequalities on the event's conditional law given the record and the act, and nothing
+  of her, the scores or any other coordinate; it is an additional probabilistic model, and the
+  charge is a prior assumption his market cannot supply. Two other candidates
+  (`NOCOVERAGE.md` §4). *Foresight*, departure only where no trader with standing prices the
+  event high: the same bound under the hypothesis that a valid upper bound on the rise always
+  has standing (`cap_foresight`), which is coverage under another name and follows from no
+  property of a market, a wealth share being no likelihood ratio. *Precedent*, departure of a
+  recognisable kind only after $n$ clean occasions of it: under exchangeability of the
+  precedents and his $m$ uses the joint chance that the precedents are clean and a use is not
+  is at most $m/(n+m)$ (`precedent_bound` for independent occasions; exchangeable occasions on
+  paper); with no precedent N4 applies, and precedents he did not produce are occasions on
+  which another acted. The weakest assumption found is the hypothesis of
+  `CertifiedGate.cap` for one law: a charge that under-bounds the true rise along his path
+  with probability at most $\delta$ (`NOCOVERAGE.md` §5); whether less suffices is open.
 
 **U. Usefulness on samples (category I).** `USEFULNESS.md` has the statements, the proofs on
 paper and what each rests on; `VERIFICATION.md` the registers.
@@ -544,9 +574,29 @@ paper and what each rests on; `VERIFICATION.md` the registers.
   response. *On paper, with exact arithmetic:* one pooled estimate does not give U2. *On
   paper:* the test of U2 can fail at every episode on a market meeting every hypothesis, and
   he then never proceeds on his own choice.
-- **U5.** *Target, not proved.* U2 with one estimate and no test, from calibration on the
-  occasions his own prices pick out: a called-off trader whose stake is a continuous function
-  of the day's prices (items 103, 189).
+- **U5. The price-weighted lemma.** *Proved* as `weighted_unbiased` in
+  `lean/Workspace/Deference/Contrib/WeightedBet.lean`, with a witness (`WWit.lemma_holds`):
+  for a family of called-off bets and a weight that is a feature of the prices of the forecast
+  day with value in $[0,1]$, if no account trader with its stake multiplied by the weight
+  exploits his market, the weighted average of the quantity less its forecast over the
+  realised occasions, normalised by the weighted realised mass, has $\limsup\le0$ in both
+  directions where that mass diverges, and the weighted error sums are $o(n)$ always
+  (`weighted_per_episode`). The weight may be a function of the forecast under test.
+- **U6. Usefulness with one estimate and no test.** *Proved* as `MixedExplorer.useful`, with a
+  witness (`WWit`): one estimate $g_k(x)$ per plan, conditioned on the plan being put forward;
+  at every episode an outside draw explores with constant probability $p$ and otherwise puts
+  forward a plan from a choice distribution continuous in the day's prices and supported
+  within $\varepsilon_k$ of the best; he always proceeds. With test traders weighted by the
+  exploration odds $\theta_k(x)$ and by $1-\theta_k(y)$, the transfers from the weighted
+  samples to the exploration occasions and to his own choices, balance, and positive
+  densities, $\limsup_n\bigl(\langle S\rangle^{\mathcal E^x}_n-\langle S\rangle^{\rm all}_n\bigr)\le\bar\varepsilon+\bar\rho\,c_0$.
+  *On paper* (`USEFULNESS.md` §4B): the transfers, balance, the densities and $\bar\rho=p$
+  hold with probability one for a menu admissible at every episode, under the law of the draw,
+  a bounded generation lag, and the hypothesis (LB) on the environment that the mean score
+  does not depend on the exploration label given the plan put forward. (LB) is needed for this
+  form; without it the comparison holds for the odds-weighted sample. The adviser who never
+  proceeds (U4) is excluded under this rule. A vanishing exploration share gives only a
+  comparison weighted by the exploration probability (§4C there, in outline).
 
 **T2. The necessity example (category II).** *Target, not proved.* There are classes
 $\mathcal C_H\subsetneq\mathcal C_A$, a record with a sequence of binary questions $Z_k$ revealed
@@ -611,6 +661,6 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 | 1 | the lemma: a conditional price is unbiased on the occasions its condition is realised; then a quantity in $[0,1]$ by one aggregate threshold portfolio, and settlement within a bounded number of episodes by settlement accounts | proved: `Bet.unbiased` in `lean/Workspace/Deference/Contrib/CalledOffBet.lean` (smallest form); `menu_unbiased` in `CalledOffLearner.lean` beside it (thresholds, accounts, a menu) | the aggregate portfolio's worth is not bounded below, or an account cannot stay solvent with a position open |
 | 2 | T1 with matched events, from the lemma and the merged abstract theorem | proved: `Learner`, `Learner.toWindow` and `Learner.T1` in `CalledOffLearner.lean`, the three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
 | 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, read twice outside (reviews 62 and 63) and answering the second | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
-| 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends`, and an instance of N4, `NoCoverage.forces_reference`, in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in general and T4 open | N4 is refuted by a rule that departs under a bound holding in every causal environment, or no statement of T4 survives |
-| 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | proved on samples: `Explorer.useful`, `Explorer.family`, `ByCom.admissible_of_com`, with the witness `UWit` and the limit `Limit.never_tried`, in `InductorUseful.lean`; balance from the draw on paper (`USEFULNESS.md`); U5 open | U5 refuted: no test trader gives calibration on the occasions his prices pick out, and the adviser who never proceeds cannot be excluded in category I |
+| 4 | T3′ with a finite-state witness; then N4 and T4 | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends` in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in kernel form, `surg_lower`, `forced_all`, `forces_reference`, and T4 as a certified charge, `cap_family`, in `NoCoverageGeneral.lean`; the causal form, T1's conditions and the market question on paper (`NOCOVERAGE.md`) | the paper passage from a causal environment to a kernel fails, or an assumption weaker than a certified charge is found to give an anytime bound |
+| 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | proved on samples: `Explorer.useful`, `Explorer.family`, `ByCom.admissible_of_com`, with the witness `UWit` and the limit `Limit.never_tried`, in `InductorUseful.lean`; with one estimate and no test, `weighted_unbiased` and `MixedExplorer.useful` with the witness `WWit`, in `WeightedBet.lean`; the transfers, balance and densities from the draw on paper (`USEFULNESS.md`) | the weighted test traders are not in the class of E1′, or the hypothesis that the label is not seen cannot be met by a design |
 | 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

@@ -1,6 +1,6 @@
 # The design theorem for logical inductors: reading, representation, and the learner conditions
 
-Round `2026-12-05-two-inductor-representation` and its five follow-ups of 2026-12-06 and
+Round `2026-12-05-two-inductor-representation` and its six follow-ups of 2026-12-06 and
 2026-12-07.
 
 `READING.md` records, source by source, what the derivation of the learner conditions (L1) to
@@ -29,8 +29,15 @@ and the one-off bound for the event ever occurring, with what an executable gate
 `USEFULNESS.md` is the usefulness result for an inductor adviser and its limits: plans as a
 communication and an act, exploration over his own admissible plans, the comparison on samples
 (Theorem U), the family in which the judgment constraint is met by construction, and three
-things that cannot be had from these hypotheses. Its design is `DECISIONS.md`,
-`2026-12-07--usefulness-plans-as-communication-and-act`.
+things that cannot be had from these hypotheses; and the rule with one estimate per plan and
+no test: the price-weighted lemma (Lemma W), Theorem U1 with its transfers on paper, and a
+vanishing exploration share. Its designs are `DECISIONS.md`,
+`2026-12-07--usefulness-plans-as-communication-and-act` and
+`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`.
+
+`NOCOVERAGE.md` is the one-off event with no coverage assumption: N4 in general form, why his
+being a market does not help, three candidates for a weaker positive statement each with its
+verdict, and the weakest assumption found.
 
 `VERIFICATION.md` is the register of the two results of
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`: the called-off-bet lemma for a menu
@@ -43,7 +50,14 @@ of coverage (`gate.no-coverage-forces-reference`); and of the two results of
 `lean/Workspace/Deference/Contrib/InductorUseful.lean`: usefulness in fact on samples for an
 adviser who explores his own plans (`design.inductor-usefulness-on-samples`), and an instance
 in which a communication he never tries stays untried under every hypothesis of T1
-(`design.untried-communication-limit`).
+(`design.untried-communication-limit`); and of the two results of
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`: the called-off-bet lemma with a stake
+weighted by a feature of the day's prices (`called-off-bet.price-weighted-unbiased`) and
+usefulness on samples with one estimate and no test
+(`design.inductor-usefulness-one-estimate`); and of the two results of
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`: the bound showing that a restriction
+on environments is unavoidable (`gate.no-coverage-surgery-bound`) and the bound from a
+certified charge (`gate.partial-coverage-bound`).
 `CURRENT.md` says where the round stands and is the register of the lemma in its smallest form,
 `lean/Workspace/Deference/Contrib/CalledOffBet.lean`
 (`called-off-bet.unbiased-on-realised-occasions`).

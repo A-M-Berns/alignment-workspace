@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "b24e1118be810014c110f409",
-  "index.json": "fdff72980e10f630f96b37ca"
+  "derived.json": "634a90905494d2f150018ac7",
+  "index.json": "98ad073e3d5f4fbf0942cde2"
  },
- "generated_hash": "9e5beaa72cf270cfe88074d1",
+ "generated_hash": "b2e4a13aaf47eaec6f41a926",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -2160,6 +2160,62 @@
    {
     "date": "2026-12-06",
     "normalized": "the called off bet lemma holds when the delay before settlement is not uniformly bounded for a schedule that starts no bet while more than a fixed number are unsettled",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the called off bet lemma with a stake weighted by a feature of the days prices take a family of called off bets on a quantity in the unit interval settled within a bounded lag and a weight that is an expressible feature of the prices of the forecast day with value between zero and one on the market suppose no account trader of the family with its stake of each episode multiplied by the weight exploits the market on either side at any rational stake fraction up to one sixth and the weighted realised mass the sum of the weight over the occasions on which the condition is realised diverges then the average of the quantity less its conditional forecast over the realised occasions weighted by the weight and normalised by the weighted realised mass has limit superior at most zero and so has the average with the sign reversed",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet weighted_unbiased formalizes the claim as the rounds document reads it the called off bet lemma with a stake weighted by a feature of the days prices take a family of called off bets on a quantity in the unit interval settled within a bounded lag and a weight that is an expressible feature of the prices of the forecast day with value between zero and one on the market suppose no account trader of the family with its stake of each episode multiplied by the weight exploits the market on either side at any rational stake fraction up to one sixth and the weighted realised mass the sum of the weight over the occasions on which the condition is realised diverges then the average of the quantity less its conditional forecast over the realised occasions weighted by the weight and normalised by the weighted realised mass has limit superior at most zero and so has the average with the sign reversed",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the called off bet lemma with a stake weighted by a feature of the days prices as weighted_unbiased states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.rate": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a market built against an enumeration containing the weighted account traders the weighted error sum of a conditional forecast over the first n episodes is bounded by an explicit function of the weighted realised mass and of the traders index in the enumeration",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet weighted_unbiased is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of weighted_unbiased that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.weighted-traders-in-class": [
+   {
+    "date": "2026-12-07",
+    "normalized": "each account trader of a family of called off bets with its stake multiplied by a weight that is computable from the episode in time polynomial in the forecast day is the realised trader of one clocked record reading machine of the enumeration against which the market of the rounds existence proof is built",
     "version": 1
    }
   ],
@@ -6462,6 +6518,69 @@
     "version": 1
    }
   ],
+  "design.inductor-usefulness-one-estimate": [
+   {
+    "date": "2026-12-07",
+    "normalized": "usefulness in fact on samples with one score estimate per plan and no test he holds one estimate of the score of each plan a conditional price of his market conditioned on the plan being put forward at every episode the plan put forward is executed at an exploration episode it was drawn at an ordinary episode it is his own choice suppose no account trader of a plans family of called off bets with its stake multiplied by the exploration odds a feature of the days prices exploits his market on the upper side and none with its stake multiplied by the complement of the odds on the lower side at every ordinary episode his estimate of his choice is within the choice tolerance of his estimate of every plan for every plan the sample of its occasions weighted by the odds transfers to its exploration occasions in that the difference of the two error sums is small against the number of episodes for a given plan his estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and its exploration occasions and the ordinary episodes each have positive density then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes by at most the average tolerance plus the share of episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet mixedexplorer useful formalizes the claim as the rounds document reads it usefulness in fact on samples with one score estimate per plan and no test he holds one estimate of the score of each plan a conditional price of his market conditioned on the plan being put forward at every episode the plan put forward is executed at an exploration episode it was drawn at an ordinary episode it is his own choice suppose no account trader of a plans family of called off bets with its stake multiplied by the exploration odds a feature of the days prices exploits his market on the upper side and none with its stake multiplied by the complement of the odds on the lower side at every ordinary episode his estimate of his choice is within the choice tolerance of his estimate of every plan for every plan the sample of its occasions weighted by the odds transfers to its exploration occasions in that the difference of the two error sums is small against the number of episodes for a given plan his estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and its exploration occasions and the ordinary episodes each have positive density then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes by at most the average tolerance plus the share of episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the usefulness theorem on samples with one estimate per plan and no test as mixedexplorer useful states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.menu-with-inadmissible-plans": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a choice distribution that is continuous in the days prices and vanishes continuously as a plans forecast charge reaches the tolerance the usefulness bound with one estimate holds for every plan whose margin of admissibility is bounded away from zero at every episode",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet mixedexplorer useful is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of mixedexplorer useful that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.transfers-from-draw": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the mixed rule of the usefulness document under the law of the draw a bounded generation lag and the hypothesis that the mean score given everything before the draw and the plan put forward does not depend on whether the episode is an exploration with probability one the transfers hold for every plan his estimate of a plan is balanced between its exploration occasions and the ordinary episodes and both have the densities the draw gives them",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.vanishing-exploration": [
+   {
+    "date": "2026-12-07",
+    "normalized": "with an exploration probability that tends to zero and has divergent sum the average score over a plans exploration occasions exceeds the average of his own choice score weighted by the exploration probability by at most the weighted tolerance with no exploration cost",
+    "version": 1
+   }
+  ],
   "design.protected-judgments-in-fact": [
    {
     "date": "2026-12-05",
@@ -8381,6 +8500,118 @@
    {
     "date": "2026-12-06",
     "normalized": "a refinement of nocoverage forces_reference that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound": [
+   {
+    "date": "2026-12-07",
+    "normalized": "with nothing assumed of the environment any departure can be made catastrophic without changing anything revealed before it environments are kernels giving the law of the next observation from the executed record and the executed act over finite alphabets the listed event is a property of records that persists once it holds take any rule for choosing acts from the record with bookkeeping and outside draws of its own any environment and any set of record and act pairs modify the environment at those pairs only so that the observations that complete the event have total probability at least q there then in the modified environment the events probability within any number of decisions is at least q times the probability computed in the unmodified environment that the rule executes at one of those pairs within that number of decisions",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral surg_lower formalizes the claim as the rounds document reads it with nothing assumed of the environment any departure can be made catastrophic without changing anything revealed before it environments are kernels giving the law of the next observation from the executed record and the executed act over finite alphabets the listed event is a property of records that persists once it holds take any rule for choosing acts from the record with bookkeeping and outside draws of its own any environment and any set of record and act pairs modify the environment at those pairs only so that the observations that complete the event have total probability at least q there then in the modified environment the events probability within any number of decisions is at least q times the probability computed in the unmodified environment that the rule executes at one of those pairs within that number of decisions",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.causal-form": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the causal environments of the rounds existence document whose event atoms are logically independent of the other record atoms and any adviser rule that reads the revealed record and his market the environment modified after one departure agrees with the actual one realisation by realisation up to that departure meets the design theorems conditions on the record where the actual one does and gives the event conditional probability one given the departure",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.classes-admitting-a-bound": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a class of environments admits a rule that departs with positive probability and bounds the events probability below one over the class only if the class bounds at the pairs the rule reaches the probability with which the observations completing the event follow in the sense the rounds document makes exact for classes defined by caps",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the bound for an environment modified at a set of record and act pairs as surg_lower states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral surg_lower is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of surg_lower that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a bound on a listed one off event from a certificate of the events dependence on his acts alone take any family of environments of any size each a kernel giving the law of the next observation from the executed record and the executed act for each member a function on records that is at least one wherever the event has occurred and one charge a function of the record and the act that bounds for every member the one step expected rise of its function after that act at that record suppose the rule for choosing acts executes with positive probability only acts whose charge keeps the total charge of the executed acts within a lifetime budget then under every member of the family at every number of decisions the events probability is at most the value of that members function at the start plus the budget no prior over the family no candidate set and no inference enters and nothing is assumed of the principal the scores or any coordinate of the observation other than the event",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral cap_family formalizes the claim as the rounds document reads it a bound on a listed one off event from a certificate of the events dependence on his acts alone take any family of environments of any size each a kernel giving the law of the next observation from the executed record and the executed act for each member a function on records that is at least one wherever the event has occurred and one charge a function of the record and the act that bounds for every member the one step expected rise of its function after that act at that record suppose the rule for choosing acts executes with positive probability only acts whose charge keeps the total charge of the executed acts within a lifetime budget then under every member of the family at every number of decisions the events probability is at most the value of that members function at the start plus the budget no prior over the family no candidate set and no inference enters and nothing is assumed of the principal the scores or any coordinate of the observation other than the event",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the bound from one certified charge over a family of environments as cap_family states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.precedent-under-exchangeability": [
+   {
+    "date": "2026-12-07",
+    "normalized": "if the outcomes of the precedents of a kind and of his potential uses of it are exchangeable the probability that the precedents are clean and some use is not is at most the number of uses divided by the number of precedents and uses together and over kinds whose ratios sum to at most a budget the event occurs on some use with probability at most that budget",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral cap_family is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of cap_family that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.source-of-the-charge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a declared class of environments with effectively given kernels there is an algorithm returning for each record and act a rational charge that bounds the events one step rise under every member of the class and under which some act other than the reference act is permitted at a reachable record",
     "version": 1
    }
   ],
