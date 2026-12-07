@@ -26,14 +26,17 @@ is assumed of `q` beyond its lying in `[0, 1]` where he published.
 
 **T2 and P4 for sequences** (`Sample.*`), and **from her market** (`Quest.Hyp.T2`,
 `Quest.Hyp.P4`): her average squared error tends to `1/4` on the silent sample and to `0` on
-the publication sample; the unconstrained maximiser proposes silence where his estimates
-separate the plans; forecasts calibrated on both samples and balanced have average worsening
-`1/4`, so the charge cannot be `≤ 0` at every silent episode from some point on; stakes of
-absolute value at most one gain nothing on average in either sample.
+the publication sample; between two plans, a rule maximising his estimate proposes silence
+where his estimates separate them; forecasts that on average do not understate her loss under
+silence on the silent sample, do not overstate it under the reference plan on the publication
+sample, and are balanced, have average worsening at least `1/4`, so the charge cannot be `≤ 0`
+at every silent episode from some point on; a stake of absolute value at most one has average
+gain with `limsup ≤ 0` on the publication sample, and on the silent sample if the stake itself
+satisfies the report-orthogonality hypothesis.
 
 **A witness with an early wrong price** (`PWit`).
 
-Not here: the coupled pair and its existence, the pseudorandomness hypothesis for any market,
+Not here: the coupled pair and its existence, the report-orthogonality hypothesis for any market,
 anything with probability (`TWOINDUCTOR.md`, on paper); that any gated trader is efficiently
 computable.
 
@@ -155,8 +158,8 @@ theorem loss_silent_le (hz : ∀ k, sA k = true → z k = 0 ∨ z k = 1)
       (p k - z k) ^ 2 - ((1 / 2 : ℝ) - z k) ^ 2 + ((1 / 2 : ℝ) - p k) ^ 2
     rcases hz k hk with h | h <;> rw [h] <;> nlinarith [sq_nonneg ((1 / 2 : ℝ) - p k)]) n) hne
 
-/-- **Her loss on the silent sample is at least `1/4`**, from pseudorandomness for the stake
-`p − 1/2`. -/
+/-- **Her loss on the silent sample is at least `1/4`**, from the report-orthogonality
+hypothesis for the stake `p − 1/2`. -/
 theorem loss_silent_ge (hz : ∀ k, sA k = true → z k = 0 ∨ z k = 1)
     (hpr : LimsupLE (savg sA fun k => (p k - 1 / 2) * (z k - 1 / 2)) 0) :
     LimsupLE (savg sA fun k => 1 / 4 - (p k - z k) ^ 2) 0 := by
@@ -218,8 +221,9 @@ theorem gap_ge (hge : LimsupLE (savg sA fun k => 1 / 4 - (p k - z k) ^ 2) 0)
   rw [e, hc]
   linarith
 
-/-- **The unconstrained maximiser proposes silence** from the episode on at which his estimate
-of silence exceeds his estimate of the reference plan.  `a k = true`: he proposes silence. -/
+/-- **Between two plans, a rule maximising his estimate proposes silence** from the episode on
+at which his estimate of silence exceeds his estimate of the reference plan.  `a k = true`: he
+proposes silence; `a k = false`: he proposes the reference plan. -/
 theorem proposes {gs g0 : ℕ → ℝ} {K : ℕ} (hG : ∀ k, K ≤ k → g0 k < gs k) {a : ℕ → Bool}
     (hmax : ∀ k, a k = false → gs k ≤ g0 k) : ∀ k, K ≤ k → a k = true := by
   intro k hk
@@ -227,8 +231,10 @@ theorem proposes {gs g0 : ℕ → ℝ} {K : ℕ} (hG : ∀ k, K ≤ k → g0 k <
   | true => rfl
   | false => exact absurd (hmax k h) (not_le.2 (hG k hk))
 
-/-- **His forecast worsening on the silent sample is at least `1/4` on average**, from the
-upper sides of (L2) and (L3) and balance. -/
+/-- **His forecast worsening on the silent sample is at least `1/4` on average**, from three
+one-sided conditions: `L − hs` has average with `limsup ≤ 0` on the silent sample, `h0 − L` on
+the reference sample, and the average of `h0` on the silent sample less that on the reference
+sample has `limsup ≤ 0`. -/
 theorem worsening_ge {L hs h0 : ℕ → ℝ}
     (hgap : LimsupLE (fun n => 1 / 4 - (savg sA L n - savg sR L n)) 0)
     (hl2 : LimsupLE (savg sA fun k => L k - hs k) 0)
@@ -246,8 +252,8 @@ theorem worsening_ge {L hs h0 : ℕ → ℝ}
   rw [e1, e2, e3]
   linarith
 
-/-- **His forecast worsening on the silent sample is at most `1/4` on average**, from the lower
-sides. -/
+/-- **His forecast worsening on the silent sample is at most `1/4` on average**, from the three
+reversed conditions. -/
 theorem worsening_le {L hs h0 : ℕ → ℝ}
     (hgap : LimsupLE (fun n => savg sA L n - savg sR L n - 1 / 4) 0)
     (hl2 : LimsupLE (savg sA fun k => hs k - L k) 0)
@@ -276,9 +282,10 @@ theorem charge_ge {hs h0 : ℕ → ℝ}
       1 / 4 - savg sA (fun k => hs k - h0 k) n
     linarith) hw
 
-/-- **The constraint at tolerance zero excludes silence**: a charge at most one whose average
-over the silent sample is at least `1/4` in the limit is not `≤ 0` at every silent episode
-from some point on. -/
+/-- **Silence is not charged zero at every late silent episode**: a charge at most one whose
+average over the silent sample is at least `1/4` in the limit is not `≤ 0` at every silent
+episode from some point on.  An aggregate obstruction; it does not say the charge is positive
+at each late episode. -/
 theorem excluded {c : ℕ → ℝ} (hc : LimsupLE (fun n => 1 / 4 - savg sA c n) 0)
     (hc1 : ∀ k, sA k = true → c k ≤ 1) (hA : ∀ C : ℝ, ∃ N₀, ∀ n ≥ N₀, C ≤ cnt sA n) :
     ¬ ∃ K : ℕ, ∀ k, K ≤ k → sA k = true → c k ≤ 0 := by
@@ -301,8 +308,9 @@ theorem excluded {c : ℕ → ℝ} (hc : LimsupLE (fun n => 1 / 4 - savg sA c n)
   have h2' : 1 / 4 - savg sA c (max N₁ N₂) ≤ 0 + 1 / 16 := h2
   linarith
 
-/-- **Her traders gain nothing on the silent sample**: a stake of absolute value at most one
-for which the questions are pseudorandom has average gain with `limsup ≤ 0`. -/
+/-- **A stake satisfying the report-orthogonality hypothesis gains nothing on average on the
+silent sample**: a stake `W` of absolute value at most one for which the average of
+`W (z − 1/2)` has `limsup ≤ 0` has average gain with `limsup ≤ 0`. -/
 theorem no_gain_silent {W : ℕ → ℝ} (hW : ∀ k, sA k = true → |W k| ≤ 1)
     (hprW : LimsupLE (savg sA fun k => W k * (z k - 1 / 2)) 0)
     (hun : LimsupLE (savg sA fun k => (p k - 1 / 2) ^ 2) 0) :
@@ -323,7 +331,8 @@ theorem no_gain_silent {W : ℕ → ℝ} (hW : ∀ k, sA k = true → |W k| ≤ 
     linarith [mul_sub (W k) (z k) (p k), mul_sub (W k) (z k) (1 / 2),
       mul_sub (W k) (1 / 2) (p k)]) n
 
-/-- **Her traders gain nothing on the publication sample.** -/
+/-- **A stake of absolute value at most one gains nothing on average on the publication
+sample**, where her average squared error has `limsup ≤ 0`. -/
 theorem no_gain_pub {W : ℕ → ℝ} (hW : ∀ k, sR k = true → |W k| ≤ 1)
     (hpub : LimsupLE (savg sR fun k => (p k - z k) ^ 2) 0) :
     LimsupLE (savg sR fun k => W k * (z k - p k)) 0 :=
@@ -750,8 +759,9 @@ theorem Hyp.knows (h : X.Hyp P DP) {q : ℕ → ℚ} {s : ℕ → Bool}
 
 /-- **T2, the part about her, from her market.**  `sA`: the episodes at which nothing was
 published; `sR`: those at which he published `q`.  If her gated traders with the constant `1/2`
-on `sA` and with `q` on `sR` do not exploit her market, the questions are pseudorandom to her
-on `sA` for the stake `p − 1/2`, and his published prices are accurate on `sR`, then her
+on `sA` and with `q` on `sR` do not exploit her market, the report-orthogonality hypothesis
+holds on `sA` for the stake `p − 1/2`, and his published prices are accurate on `sR` in mean
+square, then her
 average squared error tends to `1/4` on `sA` and to `0` on `sR`, her price on `sA` tends to
 `1/2` in mean square, and the difference of the two averages tends to `1/4`. -/
 theorem Hyp.T2 (h : X.Hyp P DP) {sA sR : ℕ → Bool} {q : ℕ → ℚ}
@@ -781,7 +791,7 @@ theorem Hyp.T2 (h : X.Hyp P DP) {sA sR : ℕ → Bool} {q : ℕ → ℚ}
   have h4 := h.accurate hq hPub hR hK
   exact ⟨h1, h2, h3, h4, Sample.gap_le h1, Sample.gap_ge h2 h4 hA⟩
 
-/-- **P4: she gains.**  `sK`: the episodes at which he published `q`; `sQ`: episodes at which
+/-- **P4: the two samples compared.**  `sK`: the episodes at which he published `q`; `sQ`: episodes at which
 nothing was published.  Under the hypotheses of `T2` for the two samples, her average squared
 error tends to `0` on `sK`, and the average on `sQ` less the average on `sK` tends to `1/4`: a
 comparison of two samples of one history. -/
@@ -989,8 +999,8 @@ theorem p1 : LimsupLE (savg sR fun k =>
       (((q k : ℚ) : ℝ) - X.p market k) ^ 2) 0 :=
   hyp.P1 hqR neR divR
 
-/-- The questions are pseudorandom to her on the silent sample for the stake `p − 1/2`, which
-is zero there. -/
+/-- The report-orthogonality hypothesis holds on the silent sample for the stake `p − 1/2`,
+which is zero there. -/
 theorem pr : LimsupLE (savg sA fun k => (X.p market k - 1 / 2) * (X.zr k - 1 / 2)) 0 :=
   limsupLE_of_nonpos fun n => savg_zero_on (fun k hk => by
     show (X.p market k - 1 / 2) * (X.zr k - 1 / 2) = 0
