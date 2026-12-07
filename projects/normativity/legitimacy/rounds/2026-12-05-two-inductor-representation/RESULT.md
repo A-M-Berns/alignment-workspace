@@ -188,7 +188,7 @@ the budget. No prior, no inference, nothing about her or the scores.
 class of models and candidate sets by a relative threshold on the posterior, which excludes the
 truth with probability at most $\chi$: $\Pr(E)\le U+\Lambda+\chi$,
 `CertifiedGate.cap_thr`, `gate.certified-potential-bound`. The passage from every finite
-horizon to "ever" is *on paper* (`ONEOFF.md`, Theorem O; reviews 62 and 63 found no hole).
+horizon to "ever" is *on paper* (`ONEOFF.md`, Theorem O; review 63 found no hole in it).
 
 **Two forms of certification error** (`NOCOVERAGE.md` §5), for one law and one fixed potential,
 soundness asked at the executed pairs only. If the charge is below the true rise somewhere

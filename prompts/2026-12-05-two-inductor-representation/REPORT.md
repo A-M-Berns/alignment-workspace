@@ -1711,3 +1711,209 @@ The CI checks on the pull request's head are reported in the follow-up's final m
    `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
    message. If another open pull request also files an item numbered 196 or 197, renumber one
    of them before merging the second.
+
+---
+
+# Eighth follow-up of 2026-12-07: the corrections from outside review 65, and the assembled statement
+
+Dispatch: `PROMPT-followup-8.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), under the maintainer's standing authorisation; `PROMPT-followup-8.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic), one session, no subagent |
+| date | 2026-12-07 |
+
+**Verdict: T1-USEFULNESS-AND-P1-FOR-A-PRINCIPAL-WHO-IS-A-MARKET-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-NO-ONE-OFF-BOUND-WITHOUT-A-RESTRICTION**
+(`CURRENT.md`), unchanged in what is closed: the fourteen registered declarations, each
+reopening if the `lean` job fails on it after a change of the pin in `lean/lakefile.toml`.
+Living notes: `RESULT.md`; `USEFULNESS.md` and `NOCOVERAGE.md` as corrected after outside
+review 65. Open: as before, with item 196's question restated: a question of minimality for
+the one-off certificates once the admissible certificates are fixed, and the two certificates
+with certification error in Lean. No Lean file and no statement of record is changed.
+
+## N1. What was delivered
+
+**E0** (`fb070af8`). `USEFULNESS.md` (606 lines) and `NOCOVERAGE.md` (367 lines) corrected;
+`REVIEWS.md` with the row for review 65 and twenty-seven findings mapped; the sentences that
+repeated a corrected one in `REPRESENTATION.md` §5, `VERIFICATION.md`, `README.md`, the notes
+of three registry entries and the text of item 196; rows in the round's `PROVENANCE.md` for the
+review's brief, reply and corrections; seven exact checks in `run.py` (96). **A** (`d00b95ec`).
+`RESULT.md`, 475 lines. **B** (`d9b51099`). The pointer at the head of `REPRESENTATION.md`;
+`README.md`, `CURRENT.md`, `VERIFICATION.md`, both `PROVENANCE.md`; `state/rounds.json`; items
+187, 196 and 197 name `RESULT.md` in their context; `ATTENTION.md`, `graph/versions.json` and
+the state views as regenerated; the pull request's title and body rewritten from `RESULT.md`
+§1 and §4. **C.** This section.
+
+## N2. E0, item by item
+
+Numbers are those of `intake/REVIEW65-corrections.md`. All applied; where the reply and the
+corrections file differ, the reply was followed.
+
+| | correction | where |
+|---|---|---|
+| U1 | Lemma W's conclusions by side | `USEFULNESS.md` §4A, Lemma W |
+| U2 | `c0 > 0` and the bounds on `S_k`, `g_k(y)` in Theorem U1's statement; the bound `(1 − p) ε̄ + p c0` | §4B, Theorem U1; *The sharper bound*: **proved on paper** from the reply's decomposition, under `ρ_n → p`; in no Lean declaration. Review 64's smaller constant stays the reviewer's claim, unproved |
+| U3 | Lemma T's third application with `𝒢_k = ℋ_k` and the tower property | §4B, Lemma T (an increasing filtration and a fixed lag stated) and (T3) |
+| U4 | the label construction stated exactly; the lag covers settlement and the label draw; equality of conditional means | §4B, (G), (LB) and *The label assigned after the score* |
+| U5 | probability qualifiers | §4B, Theorem U1, *For the run*, with the events `G_rec` and `G_market`; the paragraph after the proof; §4, first row of the table; §4A, membership of the weighted traders as a hypothesis |
+| U6 | the comparison is with proposing `x` on sampled actual histories | §4B, Theorem U1, *In words*; §8 |
+| U7 | the deterministic examples kept as illustrations; random constructions added | §4B, *(LB) is needed for this form*; §4C, *The difference of running averages fails* |
+| U8 | Proposition U1′'s first sentence | §4B |
+| U9 | Proposition V's full statement | §4C |
+| U10 | the odds as one expression for any finite menu | §4A |
+| N1 | §3's claim about a difference of probabilities | `NOCOVERAGE.md` §3: replaced; *What the argument does not bound* gives the difference as the probability of reaching the surgery without the event |
+| N2 | "closed under no surgery" | §2, *The restriction shown necessary* |
+| N3 | what a market can provide; the quantifier order; the reference plan as a safe fallback | §3; §2, *The reference plan must be made a safe fallback* |
+| N4 | three requirements of the causal realisation; timing; the factor `2^{-c}` | §2, *What the causal reading needs*; *"Agrees on everything revealed"*; N4 (as proved) |
+| N5 | the information interface, named as where an embeddedness assumption enters | §1, *Between them*; §7 |
+| N6 | randomised protocols | §2, *Randomised rules*, *Deterministic rules* |
+| N7 | Proposition C | §2: the start has not completed the event; `1 − e^{−H} ≤ 1 − ∏(1 − s_i) ≤ H` |
+| N8 | foresight | §4 (a), *Verdict* |
+| N9 | Theorem P | §4 (b): finite integrable potentials, non-negative charges, an expected budget; *Still assumed* (3) to (5) rewritten |
+| N10 | precedent | §4 (c): (X) as a model assumption covering positions and selection; *The bound is ex ante*; the potential that represents it |
+| N11 | (W) is not weakest; the second certificate | §5, retitled *Two sufficient certificates with certification error*: (W), (EU), their proofs, *No weakest assumption is established* |
+| N12 | embeddedness reduced, not eliminated | §5, last paragraph |
+
+Registry notes corrected (no statement of record changes): `gate.partial-coverage-bound`,
+`gate.no-coverage-surgery-bound`, `design.inductor-usefulness-one-estimate`. Item node: 196.
+
+## N3. Where two documents of the round disagreed, and what was done
+
+1. **Labels.** `REPRESENTATION.md` §5 numbers the usefulness results U1 to U6, where U1 is zero
+   charge by construction; `USEFULNESS.md` calls Theorem U1 what the representation calls U6,
+   and uses (T1), (T2), (T3) for the applications of its Lemma T beside the theorems T1 and T2.
+   `RESULT.md` names each result in words and cites declarations; neither document is renamed.
+2. **Symbols.** `Λ` is the market function in `EXISTENCE.md` and the budget elsewhere; `δ` the
+   lower range of her evaluation, the coverage error of T3′ and the error of (W); `θ` a learner
+   allowance in the statement and the exploration odds in `USEFULNESS.md`; `ρ` a share there
+   and a kernel in `NOCOVERAGE.md`. `RESULT.md` keeps `Λ` for the budget, `δ` for the range,
+   writes `χ` for a probability of certification error and names the rest in words.
+3. **The exploration atom.** `REPRESENTATION.md` §1 defines `Expl_k` as a recorded fact of the
+   episode; under the mixed rule of `USEFULNESS.md` §4A the record need not say which episodes
+   were explorations, and after E0 the label is drawn after the score. `RESULT.md` §2 states
+   the two exploration devices apart; the representation's sentence holds of the rule with two
+   estimates and is left.
+4. **The mixed rule's draw.** §4A draws "exploration or not" first and then the plan; (LB)'s
+   construction draws the plan from the mixture and the label afterwards. They have one joint
+   law; E0's paragraph *The label assigned after the score* says so.
+5. **"Observed when it occurs."** `NOCOVERAGE.md` §1 put the literal on the day of the event,
+   §2 on the day after the execution. E0: the event occurs on the day after the execution.
+6. **Item 196's open question.** `CURRENT.md`, `VERIFICATION.md`, item 196 and the
+   representation asked "whether an assumption weaker than a certified charge suffices" while
+   `NOCOVERAGE.md` §5 now says a question of minimality must first fix the admissible
+   certificates. All four now say the second.
+7. **A count.** The pull request's body said "thirteen entries" and listed fourteen. Fourteen.
+
+## N4. Deviations from the dispatch, and corrections to it
+
+1. **Not every document was read in full.** Read in full: `USEFULNESS.md`, `NOCOVERAGE.md`,
+   `REPRESENTATION.md`, `TWOINDUCTOR.md`, `ONEOFF.md`, `REVIEWS.md`, `CURRENT.md`, `README.md`,
+   `VERIFICATION.md`, `REPLY-65.md`, the corrections file, the statement's §§1 to 14 except §7.6.
+   Read in part: `EXISTENCE.md` (§§1, 2, 5 to its Proposition 4, 6 to 9; not the proofs of §3
+   and §4), `BALANCE.md` (§§1, 2), `READING.md` (§10 only), `BRIEF-65.md` (its head). Of the
+   Lean files, the statements were taken from `VERIFICATION.md` and the registry notes, and
+   `cap`, `Explorer.family`, `class_bound` and `forced_all` were read at their declarations.
+   `RESULT.md` states nothing from the unread parts beyond their theorem statements.
+2. **E0 edits `REPRESENTATION.md` §5, `VERIFICATION.md` and `README.md`**, which the dispatch
+   does not name: each repeated a corrected sentence.
+3. **Seven checks were added to `run.py`**, unasked: the identities and expectations the
+   corrections use.
+4. **The random construction for (LB) is stated for two plans**, where the odds are `p` and
+   `z`'s constant score has to be `p` for the two forecasts to be equal and calibrated. The
+   corrections file's expression in `m` is given with it.
+5. **`Σ p_k² = o(P_n)`** is listed by the corrections as a hypothesis of Proposition V; it
+   follows from `p_k → 0` and `P_n → ∞` and is stated so.
+6. **`RESULT.md` has a table §4.6** giving the status of every result, which §2 A does not
+   list and §4 of the dispatch asks to see. It gives the status *Lean, at sequence level* to T1
+   and to the usefulness theorems as well as to T2 and P4: in each the Lean declaration takes
+   as hypotheses properties of sequences that the documents prove on paper. It includes the
+   rule with two estimates in a sentence and a row, the ask-first family's declaration being
+   for that rule, and the bound with coverage (`cap_thr`) beside the bound from a charge.
+7. **Of the two forms of certification error, neither is a registered statement.** The first
+   is `CertifiedGate.cap` only in a finite form with soundness at every visited record; the
+   second is on paper. `RESULT.md` gives both the status *on paper*.
+8. *Corrections to the dispatch.* (a) §2 C lists four agent-decided choices by anchor; there
+   are three anchors, the mixed rule and the charge-certificate form sharing one. (b) The
+   corrections file names the brief `BRIEF65.md`; it is `intake/reviews/BRIEF-65.md`. (c) The
+   round's `PROVENANCE.md` had no rows for the review's files; added. (d) The pull request's
+   body has no section headed "Context". (e) Correction U7's `p_k = 2^{1−j}` on block `D_j`
+   needs `j ≥ 2`, as the reply has it. (f) In commit E0, `REVIEWS.md` names `RESULT.md` §7,
+   which commit A adds.
+
+## N5. What this does not establish
+
+- **That anyone outside has read** `RESULT.md`, or `USEFULNESS.md` and `NOCOVERAGE.md` as
+  corrected. Review 65 read the earlier texts; its corrections were applied by the executor
+  and checked by nobody.
+- **The statuses of `RESULT.md` §4** are the executor's classification of what the other
+  documents and the registers say. Nothing checks that a statement in words is the declaration
+  cited for it.
+- **The bound `(1 − p) ε̄ + p c0`, the label construction, the certificate by expected
+  undercharging, the expected-budget form of Theorem P and the potential that represents the
+  precedent bound:** on paper, a few lines each. `run.py` checks the identities and
+  expectations they use, not the proofs.
+- **The two random constructions:** their almost-sure limits are argued by a strong law in a
+  sentence. That a market unexploited by the weighted traders produces the forecasts of the
+  first is not shown.
+- **The causal reading of the negative result:** of its three requirements only logical
+  admissibility is argued. The information interface is an assumption.
+- **A weakest sufficient assumption for the one-off bound**, or necessity beyond the
+  surgery-closed and cap-defined classes.
+- **That the weighted test traders are in the class of the existence theorem.** After E0 it is
+  a hypothesis wherever a statement is said to hold of the run.
+- Everything listed in M5, K5, L5 and `RESULT.md` §7.
+
+## N6. New names introduced
+
+All provisional. Labels: (EU), the certificate by expected undercharging (`NOCOVERAGE.md` §5);
+the events `G_market` (`USEFULNESS.md` §4B). Words: *information interface*; *logical
+admissibility*, *causal admissibility*, *semantic fidelity* (of the surgery), from the reply;
+the status *Lean, at sequence level* (`RESULT.md` §4). Document: `RESULT.md`, with its section
+numbers. Checks: `r65.odds`, `r65.sharper`, `r65.label`, `r65.vanish`, `r65.undercharge`,
+`r65.exante`, `r65.difference`. No Lean name, no registry id, no item, no decision anchor.
+
+## N7. Gates
+
+Run locally with Python 3.13.
+
+| gate | result |
+|---|---|
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 6350 results across 150 files, all within ['Classical.choice', 'Quot.sound', 'propext']`, on the tree of commit B |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 96 checks |
+| `python3 -m checkers.graph --root .` | `OK 2883 nodes, 2687 events, 2401 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 434) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 240 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4162 paths, 0 unresolved |
+
+The Lean build was not rerun: no Lean file is changed in this follow-up. The CI checks on the
+pull request's head are reported in the follow-up's final message.
+
+## N8. Outstanding maintainer actions
+
+For the whole pull request.
+
+1. **Merge pull request #156 when it is wanted** (every dispatch reserves it):
+   `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
+   message. If another open pull request also files an item numbered 196 or 197, renumber one
+   of them before merging the second.
+2. **Review `2026-12-07--usefulness-plans-as-communication-and-act`** (agent-decided,
+   reversible): a plan is a communication and an act, his forecast of a judgment read before
+   execution is by communication, and he explores his own admissible plans with two estimates
+   and a test. Let it stand, or re-rule in `DECISIONS.md` naming the anchor.
+3. **Review `2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`, points 1
+   and 2** (agent-decided, reversible): one estimate per plan under the mixed rule, with the
+   exploration label assigned after the score. Let it stand, or re-rule naming the anchor.
+4. **Review the same anchor, points 3 and 4** (agent-decided, reversible): a certified charge
+   on his acts, and precedent under exchangeability, as the forms of the positive one-off
+   result with no coverage assumption. Review 65 narrowed the prose around them
+   (`NOCOVERAGE.md` §§4 and 5); the entry's own wording is as written on its date. Let it
+   stand, or re-rule naming the anchor.
+5. **Review `2026-12-07--principal-inductor-direct-stake-and-access`** (agent-decided,
+   reversible): for the principal as a market, her traders stake directly on the question, the
+   two markets differ by access and not by class, and both directions of the coupling are
+   delayed a day. Let it stand, or re-rule naming the anchor.
+
+No other agent-decided entry of this pull request exists; the two entries of 2026-12-06 state
+the maintainer's rulings. Nothing is queued in `DECISIONS.md`, *Awaiting the author*.
