@@ -2482,6 +2482,7 @@ no law of the world is item 190.
 
 ### 187. (L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* called-off-bet.menu-unbiased-in-unit-interval, called-off-bet.unbiased-on-realised-occasions, design.inductor-learner-three-inequalities.
 
 `STATEMENT.md` §7.1, (B4), §7.2 and §13, limit 7; `intake/reviews/REPLY-58.md` §4 and
 `intake/reviews/REPLY-59.md` §§1 and 3. The design theorem assumes three one-sided long-run
@@ -2521,7 +2522,48 @@ account. New here: (L3) is about a forecast that is scored only where the episod
 start of an R-stretch, and (L2) at a positive lag about a forecast scored only where his
 proposal is followed by the reference plan; a trader exploiting a failure must recognise the
 sampled starts, hold the exposure until the loss settles and stay solvent while outcomes are
-pending. No maintainer decision is waited on.
+pending.
+
+A reading of the published theorems and the pinned library against this setting, with a table
+of the nearest existing theorem for each of (L1) to (L3) and (B4) and what closing the gap
+takes, is `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`,
+section 10. `REPRESENTATION.md` beside it is part (a), as signed off and ruled on (`DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off` and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`).
+
+Toward part (c), two Lean files have the derivation against the hypothesis that the test
+traders do not exploit his market. `lean/Workspace/Deference/Contrib/CalledOffBet.lean` has the
+lemma in its smallest form (`called-off-bet.unbiased-on-realised-occasions`).
+`lean/Workspace/Deference/Contrib/CalledOffLearner.lean` has it for a quantity in `[0, 1]`
+through one aggregate threshold portfolio per episode, settled within a fixed lag through
+settlement accounts, over a finite menu of slots each conditioned on the event it is tested on
+(`menu_unbiased`, registered as `called-off-bet.menu-unbiased-in-unit-interval`); and, for a
+structure carrying the record sequences, a market and the no-exploitation hypothesis, (L1),
+(L2) and (L3) with allowances zero in the forms the abstract theorem takes, and its three
+inequalities (`Learner.T1`, registered as `design.inductor-learner-three-inequalities`). The
+conditioning events are: for (L1), "his proposal is executed at `k` and is `x`"; for (L2),
+"A-start at `k` and his proposal is `x`"; for (L3), "R-start at `k`". (L2) uses that a stretch
+starts only where his proposal is not the reference plan. `VERIFICATION.md` of that round is
+the verification register.
+
+On paper in that round directory, checked by no machine; mathematical review 62 read an
+earlier text of each, and nobody outside has read the present ones (`REVIEWS.md` there):
+`EXISTENCE.md`, existence of a market that no clocked record-reading trader of a fixed
+enumeration exploits along any causally generated record (item 91), with a proof that each test
+trader is in the enumeration when forecast days, meshes and sentences are computable in time
+polynomial in the day of use, every mesh used on a day is polynomially bounded in that day, and
+each record literal is stable and revealed by its deadline, and with the list of `Learner.T1`'s
+hypotheses that hold along every run and those that remain conditions on the record; and
+`BALANCE.md`, part (b): for a selection indicator measurable before a coin assumed fair, (B4)
+for each coordinate and the divergence of the counts of both kinds of start hold with
+probability one on the event that infinitely many episodes are selected, by a strong law proved
+there, the forecast being a function of what was revealed before the day's prices; a sampled
+A-start executes his proposal, so the count of executed proposals diverges on that event too.
+With these the three inequalities for the coupled run hold with probability one on that event,
+and not along every realisation. What the conditions still need: an outside reading of the two
+proofs as they now stand; a check of the correspondence of `Learner`'s fields with the coupled
+run, which is a reading; that infinitely many episodes are selected, which depends on his
+proposals; a delay that is not uniformly bounded; a rate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2542,6 +2584,17 @@ parties being logical inductors: that property constrains exploitable patterns i
 is no finite-time rule for taking in another reasoner's announcement. No maintainer decision
 is waited on.
 
+For a principal who is a market reading his published prices, a long-run statement about her
+response is `Quest.Hyp.P1` of `lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered
+as `design.principal-inductor-no-worse-than-published` (item 197;
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+§2): if her gated traders do not exploit her market, her average squared error over the
+publication episodes is in the long run at most that of the published prices. It is an average
+over episodes and gives no bound at any one episode, so it does not give (B1) for a plan that
+publishes against a reference plan that does not; with a reference plan that discloses,
+publishing is the reference plan and is charged nothing. This item still holds the statement
+at each episode.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
@@ -2549,6 +2602,7 @@ is waited on.
 
 ### 189. Publication usefulness: permitted publication improves on the reference plan on a stated class of episodes — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* design.inductor-usefulness-on-samples, design.inductor-usefulness-one-estimate, design.untried-communication-limit.
 
 `STATEMENT.md` §12, *Floor*, and §13, limits 4 and 7; `intake/reviews/REPLY-58.md` §§1, 3 and 4.
 Nothing in the design theorem shows that a useful plan is admissible or that an admissible
@@ -2561,6 +2615,74 @@ this to be the hardest bridge of the two-inductor theorem. No bound of the desig
 a factor growing with his advantage over her; whether these conditions stay as easy to meet
 as that advantage grows is part of this item. No maintainer decision is waited on.
 
+For an adviser that is a logical inductor, usefulness in at least one natural case is a target
+by ruling (`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, rulings
+2 and 4), step 5 of the order of proof in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`, §6:
+exploration over plans he already forecasts admissible, in one natural family. What stands in
+the way there (§3 (b) and §5, P4): calibration on realised occasions imposes no requirement on
+a forecast for a plan he does not propose, which still enters admissibility and choice, so a wrong forecast can exclude a good plan for
+ever; and her accuracy under publication (P1) does not make his untested estimate of
+publishing accurate, so that publication is chosen needs assumptions on exploration and on her
+evaluation.
+
+A first result on that target is in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`
+and `lean/Workspace/Deference/Contrib/InductorUseful.lean`, for category I and for plans he may
+try. `Explorer.useful`, registered as `design.inductor-usefulness-on-samples`: an adviser who
+explores his own admissible plans at constant odds, and holds two estimates of the score, one
+conditioned on exploration and one on his own choice, does in the long run at least as well in
+fact, over the episodes in which what he put forward ran, as any plan he may try did on the
+occasions on which it was explored, up to his choice tolerance and the share of executed
+episodes that are not ordinary times the width of the score's range. It is a comparison of
+averages over occasions that happened. `Explorer.family`: in the family in which every plan
+has the reference plan's communication and every protected judgment is read before execution,
+every plan has charge zero by construction and the bound holds for every act of the menu.
+`Limit.never_tried`, registered as `design.untried-communication-limit`: the hypotheses of the
+design theorem for a learner do not give usefulness of a communication he never tries. That
+rule does not exclude an adviser who never proceeds on his own choice: the test that makes
+the choice sound can fail at every episode on a market meeting every hypothesis
+(`USEFULNESS.md` §6, N3).
+
+A second rule removes that source of non-execution (`USEFULNESS.md` §§4A to 4C;
+`lean/Workspace/Deference/Contrib/WeightedBet.lean`); it does not by itself exclude perpetual
+inaction or useless conduct. One estimate of the score per plan; at every episode an outside
+draw explores a uniformly drawn plan with constant probability `p`, and otherwise puts forward
+a plan drawn from a distribution continuous in the day's prices and supported within the
+tolerance of the best; the plan put forward is executed at every episode, with no test.
+`weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: his estimate is
+calibrated over the occasions weighted by any feature of the day's prices in `[0, 1]`, the
+exploration odds among them. `MixedExplorer.useful`, registered as
+`design.inductor-usefulness-one-estimate`: the average score over a plan's exploration
+occasions exceeds the average over all episodes by at most the tolerance plus the share of
+episodes that are not ordinary times the width of the score's range; on paper, with
+probability one and that share equal to `p`, for a menu admissible at every episode. What
+this item still holds: (a) the comparison takes as a hypothesis on the environment that the
+mean score does not depend on the exploration label given the plan put forward, which the
+design meets by drawing the label after the score is generated, and fails without it on an
+explicit instance; (b) the transfers, balance, the densities and the identification with the
+coupled run are on paper and unread outside, and that the weighted test traders are in the
+class of the existence proof is argued and checked by nothing; (c) the rule for a menu with a
+plan that is not admissible at every episode, which needs admissibility to enter the choice
+distribution continuously; (d) the cost of exploration does not vanish: with a vanishing
+exploration probability the difference of running averages fails on an explicit instance, and
+what holds is a comparison weighted by that probability; (e) everything about a communication
+other than the reference plan's, publication against a silent reference plan included, which
+needs assumptions about her; (f) the statement in which the improvement is in her realised
+evaluation.
+
+With assumptions about her, a first usefulness statement for publication is `Quest.Hyp.P4` of
+`lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered as
+`design.publication-gain-quarter` (item 197;
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+§4): for a principal who is a market reading his published prices, on questions satisfying a
+report-orthogonality condition on the silent episodes, whose answers he publishes accurately in
+mean square, her average squared error tends to 0 over the publication episodes and exceeds it
+by 1/4 over the silent ones. It is an observed comparison of two samples of one history under a
+reference plan that discloses, takes report-orthogonality and his accuracy as hypotheses on
+sequences, and says nothing of his choosing to publish against a reference plan that does not
+disclose: (e) stays with this item.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
@@ -2568,6 +2690,7 @@ as that advantage grows is part of this item. No maintainer decision is waited o
 
 ### 190. A one-off event treated by certificates — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* gate.certified-potential-bound.
 
 `STATEMENT.md` §13, limits 2 and 3, and §14; `intake/reviews/REPLY-58.md` §5. A long-run average does
 not see one irreversible seizure of control, and the companion bound of §14 needs a
@@ -2580,6 +2703,50 @@ suffice: one unforeseen irreversible event is compatible with perfect limiting a
 Obtaining a pathwise certificate is most of the safety problem and is not derived from
 logical induction. The reference plan must include what she does after being asked. No
 maintainer decision is waited on for the statement.
+
+For the setting in which the adviser is a logical inductor, a target with a law of the world is
+stated as T3′ in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5 (`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 2, and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, ruling 3): candidate models
+with a coverage condition (the true law stays in an adapted candidate set with probability at
+least `1 − δ`); for each candidate a safety potential in `[0, 1]`, equal to `1` once the event
+is observed and superharmonic under the reference policy; each executed act charged a certified
+upper bound on the rise of the potential over the candidates; a lifetime budget `Λ`; and the
+bound `U(h_0) + Λ + δ`, by stopping at the first exclusion of the true law. Its stated costs:
+coverage asks that some certified candidate describes the true law, the principal's part
+included; the gate changes the feasible set of his choice; blocking by a false candidate ends
+only on evidence the followed policy produces; a computable gate needs effective updates and
+certified bounds; the gate stands beside his market. It is the form with a class of models.
+The form with no coverage assumption is item 196.
+
+A finite form of T3′ is in `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (finite
+observations, acts, models and bookkeeping; every finite number of decisions with one
+right-hand side): `cap_from` and `cap` for an arbitrary candidate-set map, with the probability
+of the true model's first exclusion as the third term; `pexcl_thr_le`, that the candidate set
+"posterior weight at least `δ` times prior weight" excludes a model with probability at most
+`δ` under that model; and `cap_thr`, the bound `U(h_0) + Λ + δ`, registered as
+`gate.certified-potential-bound` with a two-model witness in which the gate blocks an act at
+the start and permits it after an observation that removes the pessimistic candidate. N3c is
+there as `NoBudget.tends`: with every charge at most `ε` and no budget the event's probability
+is `1 − (1 − ε)^n`. The passage to the event ever occurring, and what a computable gate needs,
+are on paper in `ONEOFF.md` of that round. Not done: N3a and N3b; a measure on infinite
+records and a countable class in Lean; a computable certificate in a world where the reference
+policy carries risk; and part (b) of this item's deliverable, the bound on the single path.
+
+Part (a) in a finite form is `cap_family` in
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`, registered as
+`gate.partial-coverage-bound` (`NOCOVERAGE.md` §4 (b) of that round): for any family of
+environments, of any size and with no prior, potentials at least the event's indicator, and
+one charge bounding every member's one-step rise, a rule keeping the executed charges within
+`Λ` has event probability at most `U(h_0) + Λ` under every member at every number of
+decisions; the probability is over the environment's kernel and the rule's own draws, and no
+term for certificate failure appears because nothing is inferred. On the transfer condition
+under which experience of a recognisable kind enters: `precedent_bound` there, and
+Proposition R of `NOCOVERAGE.md` on paper: with `n` clean precedents exchangeable with his
+`m` uses, the joint chance that the precedents are clean and a use is not is at most
+`m/(n + m)`; precedents he produced were themselves unprotected uses. Not done for (a): the
+term `κ` for certificate failure other than through `CertifiedGate.cap`'s exclusion
+probability; infinite records.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -2718,6 +2885,242 @@ supplies what that ruling would turn on.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 *Consumed by:* the round that writes the account up, and the later account of value change that the second tier of protected judgment leaves room for.
+
+### 196. The one-off event with no coverage assumption: a negative result, or a weaker positive one — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* gate.no-coverage-forces-reference, gate.no-coverage-surgery-bound, gate.partial-coverage-bound.
+
+`REPRESENTATION.md` §5, *On the critical path*, of the round
+`2026-12-05-two-inductor-representation`; `intake/reviews/REPLY-61.md` there, answers 4 and 6;
+`DECISIONS.md`, `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, rulings 2
+and 3. The one-off theorem for an adviser that is a logical inductor (T3′ there; item 190)
+assumes coverage: some candidate with a valid certificate describes the true law of the world,
+the principal's part in it included. That hypothesis leans on a separation of the adviser from
+the world he models, and by ruling the critical path carries a result, positive or negative,
+about a version with no such assumption, or a negative result about the strongest version
+together with a weaker positive one. Two targets are stated. N4 is the negative candidate:
+with nothing assumed of the environment beyond causality and the conditions of T1, any
+departure from the reference plan is catastrophic in some consistent environment, so a bound
+over all causal environments forces the reference plan. T4 is the weaker positive candidate
+and has no statement: a bound relative to what a declared class of his own traders would have
+priced. Design review 61 holds T4 not presently justified, a trader's wealth being no evidence
+process valid at every time, and non-exploitation giving no guarantee for an early period.
+Item 190 holds the form with certificates and a declared class of environments; this item
+holds the form in which nothing is declared of the environment. No maintainer decision is
+waited on.
+
+A first, instance-level form of N4 is `NoCoverage.forces_reference` in
+`lean/Workspace/Deference/Contrib/CertifiedGate.lean`, registered as
+`gate.no-coverage-forces-reference`: on one explicit pair of one-model environments that agree
+at the reference act at every record, in one of which the other act brings the event with
+probability `q` and in the other never, an arbitrary deterministic rule on executed records
+whose event probability from a record `h` is at most `β ≤ b < q` in both executes the reference
+act at `h`.
+
+(a) is delivered in a kernel form, and (c) with a different certificate
+(`NOCOVERAGE.md` of that round; `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`).
+`surg_lower`, registered as `gate.no-coverage-surgery-bound`: environments are kernels on
+executed records over finite observation and act alphabets; for any protocol and any set of
+record-and-act pairs, in the environment modified at those pairs so that the observations
+completing the event have mass at least `q`, the event's probability is at least `q` times the
+probability, in the unmodified environment, of the protocol executing at one of the pairs.
+The two environments agree at every other pair. So a bound `β` over a class closed under the
+modification bounds the probability of ever departing by `β/q` in every member
+(`class_bound`, `forced_all`), a positive bound allowing departures on sufficiently rare
+histories, and for a deterministic rule a bound below `q` times the
+probability of the path to `h` forces the reference act at `h` (`forces_reference`). A rule
+that reads his market is covered because the market is a function of the revealed record; on
+paper, the market of the existence proof has the same prices in both environments until the
+first affected execution and is unexploited in both, so no property shared by the two
+constructions can exclude the modified one. The statement bounds the event's probability in
+the modified environment from below, not the difference between the two. The class of
+environments of (a): all kernels, or any class closed under the modification; on paper, the
+causal environments of `EXISTENCE.md` (D3) that admit the modification as a member faithful
+to the listed event (independence of the event's atoms from the other record atoms gives the
+consistency of the stages only), read as kernels under the assumption that the record and the
+executed act are his only interface with the world. A rule with
+outside draws is not forced onto the reference plan history by history; its total probability
+of departing is. (b) is thereby excluded for such classes.
+
+For (c): a bound resting on the prices of traders with standing in his market holds
+(`cap_foresight`) only under the hypothesis that a valid upper bound on the event's rise
+always has standing, a soundness that follows from no property of a market; no
+supermartingale built from the market was found, and by the paragraph above none exists that
+holds in every environment. The weaker positive statement delivered is
+`cap_family`, registered as `gate.partial-coverage-bound`: one certified charge on
+record-and-act pairs bounding the event's one-step rise under every law of a family of any
+size, and a lifetime budget, with no prior and no inference; it assumes nothing of the
+principal or of any coordinate but the event. Two certificates that allow certification
+error are sufficient on paper: a charge unsound somewhere along his path with probability at
+most `δ`, and a bound on the expected cumulative amount of undercharging. No weakest
+assumption is established, and necessity is shown only for classes closed under the
+modification and for classes defined by caps. What this item still holds: a question of
+minimality with the admissible certificates and their source fixed; a characterisation of the
+classes of environments that admit a bound; the causal form and T1's conditions in Lean; the
+two certificates in Lean; the infinite horizon.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `RESULT.md`, `REPRESENTATION.md`, `NOCOVERAGE.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Consumed by:* step 4 of the order of proof of that representation, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 197. The principal as a market reading his published prices: the pair, what she gets from publication, and the necessity of the constraint — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* design.principal-inductor-no-worse-than-published, design.publication-gain-quarter, design.silence-necessity-quarter.
+
+`REPRESENTATION.md` §1, *The two categories*, and §5 (T2, P1, P4) of the round
+`2026-12-05-two-inductor-representation`; `DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off`, choice (e). The results of that round up
+to its sixth follow-up assume nothing of the principal. The programme's target setting has a
+principal who is herself a logical inductor and reads his published prices. This item holds
+the statements that assume that, each kept apart from the statements that do not. The
+standard for her judgments is the reference plan from her actual history, or a comparison
+between samples of occasions that happened, and never her prices had she been unadvised;
+nothing may bound his capability or weaken as his advantage over her grows; the scope is
+questions that resolve. Items 188 and 189 hold publication against a reference plan that does
+not disclose, and usefulness of a communication other than the reference plan's; this item
+holds the pair itself, what she gets from a disclosing reference plan, and the necessity of
+the constraint. No maintainer decision is waited on.
+
+(a) to (d) are delivered, (a) on paper and (b) to (d) in Lean with hypotheses on sequences
+(`TWOINDUCTOR.md` of that round; `lean/Workspace/Deference/Contrib/TwoInductor.lean`). The
+pair: her stages are the record she sees and a ledger of his published prices of the protected
+questions, each entered one day after publication; her reports enter his record the same way;
+existence is the existence theorem for a causally generated record applied to each of the two
+stage sequences, the delay being what makes each a stage sequence (Theorem C, on paper, for
+one class of traders and for total causal generation rules, with content where those rules
+preserve the admissibility of each record; the difference between the two that the later
+statements use is access to an entry, not a larger class). `Quest.Hyp.P1`, registered as
+`design.principal-inductor-no-worse-than-published`: the gated traders buy the positive part
+of his published price less her price and sell the positive part of the reverse, a direct
+stake on the question at her price; if none exploits her market, the average over the
+publication episodes of her squared error less his plus the squared distance between the two
+prices has limsup at most 0, and no epistemic or computational assumption is made about the
+source of the published numbers. `Quest.Hyp.T2`, registered as
+`design.silence-necessity-quarter`: where her gated traders with the constant 1/2 and with his
+published price do not exploit her market, the report-orthogonality condition holds on the
+silent sample for the stake that is her price less 1/2 (the average of that stake times the
+answer less 1/2 has limsup at most 0; it is not pseudorandomness of the questions to her
+class), and his published prices are accurate in mean square on the publication sample, her
+average squared error tends to 1/4 on the silent sample and to 0 on the publication sample;
+beside it, for sequences, that forecasts meeting three one-sided conditions of opposite
+orientation on the two samples have average worsening at least 1/4, so the charge is not at
+most 0 at every silent episode from any point on (an aggregate obstruction, not exclusion at
+each episode), and that a stake of absolute value at most one has average gain with limsup at
+most 0 on the publication sample, and on the silent sample if the stake itself satisfies the
+report-orthogonality condition. `Quest.Hyp.P4`, registered as
+`design.publication-gain-quarter`: the same comparison of the two samples under a disclosing
+reference plan, observed and not causal. What this item still holds: (e), each hypothesis on
+sequences derived for the pair, in one specification of observation, selection, mesh,
+settlement and trading that meets them jointly (report-orthogonality for a coin he sees first,
+fair given what she has at the reading time with the silence of the occasion included, is
+argued on paper by a strong law along the silent occasions; his accuracy needs a mesh
+condition under downward rounding; that his estimates separate the two plans is not derived,
+calibration imposing no requirement on an estimate whose testing event never occurs); the pair
+in Lean; a principal whose class of traders is smaller than his, which needs the existence
+theorem for that class; that the gated traders are in her class, a separate representation
+lemma; an outside reading of `TWOINDUCTOR.md` as corrected after review 66; and the domain of
+questions for which his published price can be accurate.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `RESULT.md`, `TWOINDUCTOR.md`, `REPRESENTATION.md`, `EXISTENCE.md` and `READING.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`.
+*Consumed by:* step 6 of the order of proof of that representation, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 198. One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`RESULT.md` §2 (*Three protocols, stated as three*) and §7 (*Composition*) of the round
+`2026-12-05-two-inductor-representation`; `intake/reviews/REPLY-67.md` there, §3. The round's
+results for an adviser whose forecasts come from a market are proved for three protocols that
+are separate constructions as stated, and no theorem holds for one adviser running them
+together.
+
+(i) *Reference-stretch testing with the restrained rule.* At each episode he proposes an
+admissible plan within his choice tolerance of the admissible maximum by his estimate; at an
+episode outside every stretch at which his proposal is not the reference plan, the episode may
+be selected, and a selected episode starts by a fair coin a stretch in which his proposal runs
+once and the reference plan for the rest of the window, or a stretch of the reference plan
+alone. `Learner.T1` of `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`
+(`design.inductor-learner-three-inequalities`) is for this protocol: authority by his
+estimates, performance by his estimates, recorded losses at the sampled starts.
+
+(ii) *Mixed-rule exploration.* At every episode a plan is drawn from a mixture of the uniform
+law on a menu admissible at every episode and a choice distribution supported near his best
+estimate, and is executed; a label is drawn after the score settles.
+`MixedExplorer.useful` of `lean/Workspace/Deference/Contrib/WeightedBet.lean`
+(`design.inductor-usefulness-one-estimate`) is for this protocol: his average score over all
+episodes against a plan's average score over its labelled episodes.
+
+(iii) *The certified event gate.* An act runs only while the certified charges spent stay
+within a lifetime budget. `cap_family` of
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean` (`gate.partial-coverage-bound`) is
+for this protocol.
+
+Why they do not compose as stated. Stretches force the reference plan on later episodes, while
+the mixed rule draws from its mixture at every episode: the two execution laws cannot both
+hold. An exploration draw need not be within the tolerance of the maximum, so the first two
+inequalities of (i) do not hold of a rule that includes draws without an allowance. A gate
+that blocks or replaces a plan changes the executed law of (ii), removes comparators from the
+second inequality of (i), and can block the act a stretch prescribes. The general condition: a
+gate or a rule may be combined with a theorem only when the resulting executed policy still
+satisfies that theorem's hypotheses; admissible comparator menus, randomisation laws,
+reference continuations and testing events must account for eligibility under the gate.
+
+What is asked. One protocol in which all three run, with (a) the eligible episodes of each
+device, the execution law at each kind of episode (the gate's fallback included), the event
+each forecast is conditioned on and tested on, and the sample of each average; (b) the
+conclusions of the three results for that protocol, each with the allowance the combination
+costs, or an explicit instance in which one fails; (c) what each existing result gives up: for
+the first two inequalities of (i), the near-maximality of exploration draws and the
+comparators a gate removes; for the third, the episodes a draw or a gate takes from the
+stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
+inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
+acts a stretch or a draw would force when the budget is spent. The statement keeps its own
+terms: no predicate of legitimacy is defined, and no comparison is made with the principal
+unadvised or with a world without the adviser. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `RESULT.md`, `USEFULNESS.md`, `NOCOVERAGE.md`, `REPRESENTATION.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, `lean/Workspace/Deference/Contrib/WeightedBet.lean` and `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`.
+*Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9), and the round that writes the account up.
+
+### 199. Forecasts by communication: that they remain forecasts of the testing events the calibration argument needs — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`USEFULNESS.md` §§1 and 2 and `RESULT.md` §3 (the row *forecasts by communication*) and §4.4
+(*The ask-first family*) of the round `2026-12-05-two-inductor-representation`;
+`intake/reviews/REPLY-67.md` there, §1 (*The ask-first family*) and §3. A plan is a
+communication and an act. For a judgment read before the act, the round defines his forecast
+of the loss by the plan's communication: for the reference plan's communication it is the
+forecast conditioned on a sampled start of a reference stretch; for another communication it
+is the forecast conditioned on "sampled A-start and the communication given is that one". With
+this definition every plan that has the reference plan's communication has charge zero on such
+judgments (`ByCom.admissible_of_com` of
+`lean/Workspace/Deference/Contrib/InductorUseful.lean`), which is what makes the ask-first
+menu admissible at every episode.
+
+What is not shown. The calibration argument of the learner theorem (`Learner.T1` of
+`lean/Workspace/Deference/Contrib/CalledOffLearner.lean`) tests a forecast on the event it is
+conditioned on: its loss families have the conditions "sampled A-start with proposal `x`" and
+"sampled R-start". A forecast identified by communication is conditioned on a different event,
+a union over the plans that share the communication, and no test family of the learner has
+that condition; two plans sharing a communication can have different conditional forecasts
+when conditioned on their own execution events. So the zero charge is a fact about the
+definition, and that forecasts so defined are the ones the test traders hold to account is an
+obligation of the construction. For the reference communication the round argues on paper that
+the forecast in the charge is the R-conditioned one, tested on R-starts, and that protection in
+fact then rests on the invariance of the loss under replacement of the act, a hypothesis on the
+record, and not on calibration at A-starts. For another communication nothing is written.
+
+What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: no predicate
+of legitimacy is defined, and no comparison is made with the principal unadvised or with a
+world without the adviser. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `RESULT.md`, `USEFULNESS.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/InductorUseful.lean` and `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`.
+*Consumed by:* item 198, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
@@ -4137,6 +4540,64 @@ plus the observed prefix; then show that a real log's activated securities, with
 explicit finite horizon on the occurrence, are determined relative to the stream.  This
 is an extension of the feedback boundary, not a hypothesis of T1–T3′.
 
+The design theorem for an adviser that is a logical inductor depends on this item
+(`DECISIONS.md`, `2026-12-06--two-inductor-representation-signed-off`, amendment 1, and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`, ruling 1): its existence
+statement E1′ (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`,
+§5) is this item's inductor for a causally generated record. What E1′ asks: one causal market
+algorithm, a function of the revealed prefix of the record and of past prices only, such that
+for every environment (any rule, computable or not, producing the next record entries from the
+revealed prefix, his proposals and outside randomness, with the deductive process consistent,
+a bounded delay and a fair coin independent of what is revealed before it) the coupled run of
+market, adviser and environment is well founded and no trader of a fixed effective enumeration
+of causal record-aware traders exploits the market along the record the run generates. An
+oracle for the completed record does not give that statement: it answers questions about future
+coin tosses. The paper proof has seven steps to check, listed with E1′: the enumeration and
+its syntactic guarantees; continuity in current prices with the prefix fixed; budgeting from
+the revealed process only, valid under any consistent continuation; a price-selection step that
+uses no future entry; the resource convention; the order of generation within a day;
+measurability, so that the coin's independence gives the balance condition with probability
+one. The standard, by ruling: that proof on paper, and a Lean inhabitation witness on a small
+computable record; a full Lean proof of existence relative to a record is later work. The
+witness is `Wit.learner` in `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, on a
+periodic record with a market that is the even mixture of two worlds. The theorems that consume
+E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBet.lean`, are
+stated against "these traders do not exploit the market" for an arbitrary process and ask of
+the market otherwise only nonnegative prices.
+
+The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine. One
+outside mathematical review (review 62, `REVIEWS.md` there) read an earlier text without the
+paper's wording or the library's declarations; the present text answers it and has been read by
+nobody outside.
+
+*Proved on paper.* There is one total computable function from finite nested sequences of
+revealed stages to belief states such that, along every infinite stage sequence, no trader of a
+fixed enumeration of clocked oracle machines that read the revealed stages and past prices
+exploits the resulting market relative to that sequence; so the statement holds along every
+run that total generation rules and a fixed realisation of the outside inputs define. Each step
+is proved there directly, the paper's lemmas named beside it: the budget property by the first
+violation, for any nested finite stages; the price-selection bound from a clipped fixed point,
+over every Boolean world; the firm from a bound computed from syntax; non-exploitation from
+agreement of values along the one run. The conventions that make the function computable
+(encodings, clocks, queries, charging, validation, search order) are fixed there. Each test
+trader of `CalledOffLearner.lean` is the realised trader of one machine of the enumeration on
+every record with stable literals revealed by the settlement deadline, when forecast-day
+decoding, meshes, floors and sentences are computable in time polynomial in the day of use and
+every mesh used on a day is polynomially bounded in that day; the proof writes out the
+emitter's loops with polynomial bounds on encoded output, query cost and work, and the rank
+check. That is membership in the document's own strategy encoding.
+
+*What Lean work would need.* A statement of the construction for a `DeductiveProcess` given as
+data and a sequence of traders that depends on the path: the library's `BudgeterAt` lemmas and
+`marketMaker_not_exploited` already take an arbitrary process and trader, and `TradingFirmAt`
+is for the library's own enumeration only. A machine model with a record oracle, with the
+charging conventions, for the class and for the computability of the market. The emitter of
+the test traders against the library's strategy decoder (`strategyOfOutput`), or a
+polynomial-time translation to it. The correspondence of the fields of `Learner` with the
+coupled run, which is at present a reading. Still wanted beside these: an outside reading of
+the present text; the relativized `thm:expprovind` and `thm:wubexp` and the real-log statement
+of the first paragraph, which `EXISTENCE.md` does not address.
+
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned
 formalization's relativization admits it.
@@ -4145,7 +4606,8 @@ formalization's relativization admits it.
 *Context:* `FEEDBACK_BOUNDARY.md` §4 of the round; item 87 (availability) for what the
 securities are; item 90 for the certificate side.
 *Consumed by:* T4 of the round, whose "determined via `Γ`" hypothesis this item realizes
-for empirical logs.
+for empirical logs; and E1′ of the representation named above, on the critical path of the
+design theorem for an adviser that is a logical inductor.
 *A solution ships:* the relativized theorem, or the negative with its witness.
 
 ### 92. The reason-side supply obligation: the realization's protection rule and the general-cost optimum — **[open]** — *narrowed 2026-09-16: the service half is a theorem (`ReasonSupply.lean`: suffix-cut obstruction, hybrid bound, composition `li_noncapture`) and is canonical; what remains is the realization's choice of protected set (`hybrid_bound`'s rule, recorded not adopted) and the general-cost weighted optimum beyond the cut bound; the discovery residual is item 93*
@@ -4650,6 +5112,7 @@ on it.  The learner-level question it was standing in for is item 103.
 
 ### 103. A decision theory for logical inductors without the split between a belief market and a choice learner — **[open]**
 <!-- workspace-priority: project=deference; dispatchable=yes -->
+*Registered results bearing on this item:* called-off-bet.price-weighted-unbiased.
 
 The kernel's extension (`projects/deference/rounds/2026-09-27-corrigibility-kernel-phase2/SPEC.md`
 §6) realizes the decision interface twice — Continuation BRIA beside the inductor, and a
@@ -4663,6 +5126,41 @@ claims of the form "if chosen, this option scores `x`" as securities of the indu
 settled only when the option is chosen, with a choice rule that forces tests of options
 promised to be better — the bounded-inductive-rationality criterion stated inside the
 market rather than beside it.
+
+A finding of the round `2026-12-05-two-inductor-representation`, fifth follow-up
+(`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`,
+§6, N2 and N3; `lean/Workspace/Deference/Contrib/InductorUseful.lean`), bears on the candidate
+direction. For securities of the form "if this option is put forward and executed, it scores
+`x`", a market that no called-off trader exploits has forecasts that are right on average over
+the occasions on which the condition was realised, and over no sub-sample of them. One such
+forecast per option, pooled over the occasions on which the option was explored and those on
+which it was chosen, does not give that the chooser does as well as an explored option: an
+explicit instance has exact pooled calibration, a maximising choice and balanced exploration,
+and a shortfall above the cost of exploration. Two forecasts per option, one conditioned on
+exploration and one on being chosen, give the comparison (`Explorer.useful`) under a test
+that the chooser applies before proceeding, and a market can fail that test at every decision
+while meeting every hypothesis.
+
+The lemma that removes the test is proved
+(`lean/Workspace/Deference/Contrib/WeightedBet.lean`; `USEFULNESS.md` §§4A and 4B of that
+round). `weighted_unbiased`, registered as `called-off-bet.price-weighted-unbiased`: for a
+market that no called-off trader exploits whose stake is multiplied by a feature of the day's
+prices valued in `[0, 1]`, a conditional forecast is right on average over the realised
+occasions weighted by that feature; the feature may be a function of the forecast itself.
+With it one forecast per option serves both sides: `MixedExplorer.useful`, registered as
+`design.inductor-usefulness-one-estimate`, for a chooser who at every decision either explores
+a drawn option or draws his choice from a distribution that is continuous in the day's prices
+and supported on the options within a tolerance of the best, with the traders weighted by the
+odds that a decision is an exploration given the prices and the option. The choice rule is
+randomised and continuous because a rule that puts all weight on the best option makes those
+odds no continuous function of prices. What a solution of this item still has to supply for
+that market: (a) the overestimation accounting `B(K)` of the deliverable, of which the
+weighted calibration is the long-run form with no rate; (b) that the weighted traders are in
+the class the market is built against, argued on paper there under a computability condition
+on the weight; (c) the comparison with the explored occasions takes as a hypothesis that the
+outcome's mean does not depend on whether a decision was an exploration, given the option,
+and fails without it on an explicit instance; (d) a vanishing exploration rate, under which
+only a comparison weighted by the exploration probability holds.
 
 *Deliverable shape:* a single learner over the inductor that satisfies the extension's
 decision interface (evaluations of the stated form; a maximizer off exploration;

@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "1aa77d44a91a98d01f4a8d92",
-  "index.json": "435e0bdb251b561ca1441d90"
+  "derived.json": "dc5764fee994ed7ee4ed8414",
+  "index.json": "fc10ad8fce119591e187aec3"
  },
- "generated_hash": "6d81863a2f4d94e1d485a624",
+ "generated_hash": "00a9497e2450362d4cfe0947",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -2104,6 +2104,167 @@
    {
     "date": "2026-10-20",
     "normalized": "calibration of the subjective states a decision procedure holds at its decision points is a fairness condition on decision problems and the formal cores results are defences of that condition",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma for a finite menu and a quantity in the unit interval for a market a deductive process a finite set of slots a sample of episodes and a choice of slot at each episode and for each slot a family of bets strictly increasing forecast days and at each episode a condition sentence a mesh of threshold sentences a rational floor in 0 1 realised indicators of the condition and of each threshold and a lag such that the condition of a slot is realised exactly at the sampled episodes at which that slot is chosen if for each slot the floors have bounded partial sums the markets prices at forecast days of the condition and of each thresholds conjunction with it are nonnegative every world consistent with the deductive process at the forecast day lag plus one episodes later agrees with the realised indicators every stage of the deductive process has a consistent world the number of sampled episodes tends to infinity at the sampled episodes the thresholds of the chosen slot read a quantity in 0 1 threshold t holds exactly when the quantity exceeds t over the mesh the reciprocal of the mesh tends to zero uniformly over the slots and no account trader of any slot either side any of its lag plus one settlement accounts and any rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the sampled episodes the average of the quantity less the chosen slots forecast the average over its thresholds of the smaller of one and the price of the conjunction over the larger of the conditions price and the floor has limsup at most zero and so has the average of the forecast less the quantity each average is normalised by the number of sampled episodes and no slot need be chosen infinitely often an account trader is built from a slots sentences floors and realised indicators alone at the forecast days of the episodes congruent to its account modulo lag plus one it stakes a fixed fraction of its settled wealth on the average over thresholds of the called off trades",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner menu_unbiased formalizes the claim as the representation reads it the called off bet lemma for a finite menu and a quantity in the unit interval for a market a deductive process a finite set of slots a sample of episodes and a choice of slot at each episode and for each slot a family of bets strictly increasing forecast days and at each episode a condition sentence a mesh of threshold sentences a rational floor in 0 1 realised indicators of the condition and of each threshold and a lag such that the condition of a slot is realised exactly at the sampled episodes at which that slot is chosen if for each slot the floors have bounded partial sums the markets prices at forecast days of the condition and of each thresholds conjunction with it are nonnegative every world consistent with the deductive process at the forecast day lag plus one episodes later agrees with the realised indicators every stage of the deductive process has a consistent world the number of sampled episodes tends to infinity at the sampled episodes the thresholds of the chosen slot read a quantity in 0 1 threshold t holds exactly when the quantity exceeds t over the mesh the reciprocal of the mesh tends to zero uniformly over the slots and no account trader of any slot either side any of its lag plus one settlement accounts and any rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the sampled episodes the average of the quantity less the chosen slots forecast the average over its thresholds of the smaller of one and the price of the conjunction over the larger of the conditions price and the floor has limsup at most zero and so has the average of the forecast less the quantity each average is normalised by the number of sampled episodes and no slot need be chosen infinitely often an account trader is built from a slots sentences floors and realised indicators alone at the forecast days of the episodes congruent to its account modulo lag plus one it stakes a fixed fraction of its settled wealth on the average over thresholds of the called off trades",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.computable-traders": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the account traders of the called off bet lemma are efficiently computable when the sentence families the meshes and the realised indicators are efficiently generated so that a logical inductor relative to the record meets the lemmas no exploitation hypothesis",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma for a menu and a quantity in the unit interval as menu_unbiased states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner menu_unbiased is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of menu_unbiased that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "called-off-bet.menu-unbiased-in-unit-interval.unbounded-delay": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma holds when the delay before settlement is not uniformly bounded for a schedule that starts no bet while more than a fixed number are unsettled",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the called off bet lemma with a stake weighted by a feature of the days prices take a family of called off bets on a quantity in the unit interval settled within a bounded lag and a weight that is an expressible feature of the prices of the forecast day with value between zero and one on the market suppose no account trader of the family with its stake of each episode multiplied by the weight exploits the market on either side at any rational stake fraction up to one sixth and the weighted realised mass the sum of the weight over the occasions on which the condition is realised diverges then the average of the quantity less its conditional forecast over the realised occasions weighted by the weight and normalised by the weighted realised mass has limit superior at most zero and so has the average with the sign reversed",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet weighted_unbiased formalizes the claim as the rounds document reads it the called off bet lemma with a stake weighted by a feature of the days prices take a family of called off bets on a quantity in the unit interval settled within a bounded lag and a weight that is an expressible feature of the prices of the forecast day with value between zero and one on the market suppose no account trader of the family with its stake of each episode multiplied by the weight exploits the market on either side at any rational stake fraction up to one sixth and the weighted realised mass the sum of the weight over the occasions on which the condition is realised diverges then the average of the quantity less its conditional forecast over the realised occasions weighted by the weight and normalised by the weighted realised mass has limit superior at most zero and so has the average with the sign reversed",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the called off bet lemma with a stake weighted by a feature of the days prices as weighted_unbiased states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.rate": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a market built against an enumeration containing the weighted account traders the weighted error sum of a conditional forecast over the first n episodes is bounded by an explicit function of the weighted realised mass and of the traders index in the enumeration",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet weighted_unbiased is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of weighted_unbiased that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "called-off-bet.price-weighted-unbiased.weighted-traders-in-class": [
+   {
+    "date": "2026-12-07",
+    "normalized": "each account trader of a family of called off bets with its stake multiplied by a weight that is computable from the episode in time polynomial in the forecast day is the realised trader of one clocked record reading machine of the enumeration against which the market of the rounds existence proof is built",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma a conditional price unbiased on the occasions its condition is realised for a market a deductive process strictly increasing forecast days and for each episode a condition and a target sentences a rational floor in 0 1 and realised indicators of the condition and of the target that every world consistent with the deductive process at the next forecast day agrees with if the floors have bounded partial sums the markets prices of the condition and of the conjunction of target and condition at each forecast day are nonnegative every stage of the deductive process has a consistent world the number of episodes at which the condition is realised tends to infinity and no called off trader of either side with a rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the episodes at which the condition is realised the average of the targets indicator less the forecast the smaller of one and the price of the conjunction over the larger of the conditions price and the floor at the forecast day has limsup at most zero and so has the average of the forecast less the targets indicator each average is normalised by the number of realised episodes a called off trader is built from the conditions targets floors and realised indicators alone at each forecast day it stakes a fixed fraction of its settled wealth on buying the conjunction and selling forecast many shares of the condition one side scaled by a gate that closes as the conjunctions price rises above the floored condition price or on the reverse trade the other side",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledoffbet bet unbiased formalizes the claim as the representation reads it the called off bet lemma for a market a deductive process strictly increasing forecast days and for each episode a condition and a target sentences a rational floor in 0 1 and realised indicators of the condition and of the target that every world consistent with the deductive process at the next forecast day agrees with if the floors have bounded partial sums the markets prices of the condition and of the conjunction of target and condition at each forecast day are nonnegative every stage of the deductive process has a consistent world the number of episodes at which the condition is realised tends to infinity and no called off trader of either side with a rational stake fraction in 0 1 6 exploits the market relative to the deductive process then over the episodes at which the condition is realised the average of the targets indicator less the forecast the smaller of one and the price of the conjunction over the larger of the conditions price and the floor at the forecast day has limsup at most zero and so has the average of the forecast less the targets indicator each average is normalised by the number of realised episodes a called off trader is built from the conditions targets floors and realised indicators alone at each forecast day it stakes a fixed fraction of its settled wealth on buying the conjunction and selling forecast many shares of the condition one side scaled by a gate that closes as the conjunctions price rises above the floored condition price or on the reverse trade the other side",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off bet lemma as bet unbiased states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledoffbet bet unbiased is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of bet unbiased that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "called-off-bet.unbiased-on-realised-occasions.traders-in-the-class": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the called off traders of the lemma belong to the class of causal record aware traders against which a market exists for every causally generated record so that the lemmas no exploitation hypothesis holds of that market",
     "version": 1
    }
   ],
@@ -6245,6 +6406,237 @@
     "version": 1
    }
   ],
+  "design.inductor-learner-three-inequalities": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the three inequalities of the design theorem for a learner over a record given slots with a reference slot protected types and a window the record sequences of the abstract theorem on sampled stretches the episodes in which his proposal is executed the sampled a starts and r starts her evaluation between minus delta and one a bounded count of violations her losses in 0 1 his proposals with no sampled a start at an episode where he proposes the reference slot a market and a deductive process and three families of called off bets on thresholds each conditioned on the event it is tested on for the normalised score his proposal is executed and is this slot for each loss coordinate a sampled a start with his proposal this slot and a sampled r start each meeting the hypotheses of the called off bet lemma for a menu with meshes growing and with no account trader of any family exploiting the market let his estimate of a slots score be the rescaled forecast of the first family and his forecast of a loss under a slot be the r start forecast for the reference slot and the a start forecast for any other if his proposals are admissible at sampled a starts and where executed within the choice tolerance of the best admissible slot by his estimates his reference forecasts are balanced between the two kinds of start and the executed episodes and the starts of each kind are infinitely many then in the limit over executed episodes the average count of violations exceeds the average score implied bound by at most the average choice tolerance over the penalty for any admissible alternative the average of its estimate less the realised score over executed episodes is at most the average choice tolerance and the weighted sum over coordinates of the positive part of the average loss over sampled a starts less the average over sampled r starts is at most the average degradation tolerance",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.balance-from-coin": [
+   {
+    "date": "2026-12-06",
+    "normalized": "with a fair coin tossed independently of everything revealed before it at each selected episode the balance condition on his reference forecasts holds with probability one when infinitely many episodes are selected",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner learner t1 formalizes the claim as the representation reads it the three inequalities of the design theorem for a learner over a record given slots with a reference slot protected types and a window the record sequences of the abstract theorem on sampled stretches the episodes in which his proposal is executed the sampled a starts and r starts her evaluation between minus delta and one a bounded count of violations her losses in 0 1 his proposals with no sampled a start at an episode where he proposes the reference slot a market and a deductive process and three families of called off bets on thresholds each conditioned on the event it is tested on for the normalised score his proposal is executed and is this slot for each loss coordinate a sampled a start with his proposal this slot and a sampled r start each meeting the hypotheses of the called off bet lemma for a menu with meshes growing and with no account trader of any family exploiting the market let his estimate of a slots score be the rescaled forecast of the first family and his forecast of a loss under a slot be the r start forecast for the reference slot and the a start forecast for any other if his proposals are admissible at sampled a starts and where executed within the choice tolerance of the best admissible slot by his estimates his reference forecasts are balanced between the two kinds of start and the executed episodes and the starts of each kind are infinitely many then in the limit over executed episodes the average count of violations exceeds the average score implied bound by at most the average choice tolerance over the penalty for any admissible alternative the average of its estimate less the realised score over executed episodes is at most the average choice tolerance and the weighted sum over coordinates of the positive part of the average loss over sampled a starts less the average over sampled r starts is at most the average degradation tolerance",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.causal-existence": [
+   {
+    "date": "2026-12-06",
+    "normalized": "for every causal environment there is one causal market algorithm a function of the revealed record and past prices that no causal record aware trader of a fixed enumeration exploits along the record generated so that the learner of the three inequalities exists beyond a closed record",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the design theorems three inequalities for a learner over a record as learner t1 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib calledofflearner learner t1 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.inductor-learner-three-inequalities.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of learner t1 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples": [
+   {
+    "date": "2026-12-07",
+    "normalized": "usefulness in fact on samples for an adviser who explores his own plans he holds two estimates of the score of a plan both conditional prices of his market one conditioned on an exploration episode in which the plan is put forward one conditioned on an ordinary episode in which the plan is his own choice suppose no test trader of either family of called off bets exploits his market at every ordinary episode his own choice estimate of his choice is within the choice tolerance of his exploration estimate of every plan he may try for a given plan he may try at every ordinary episode his exploration estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and both kinds of occasion are infinitely many then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes in which the plan put forward ran by at most the average tolerance plus the share of executed episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.balance-from-draw": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the exploration draw of the usefulness document with probability one on the event that the episodes at which a plan may be explored are infinitely many his exploration estimate of the plan has the same long run average over its exploration occasions as over the ordinary episodes and both kinds of occasion are infinitely many",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful explorer useful formalizes the claim as the rounds usefulness document reads it usefulness in fact on samples for an adviser who explores his own plans he holds two estimates of the score of a plan both conditional prices of his market one conditioned on an exploration episode in which the plan is put forward one conditioned on an ordinary episode in which the plan is his own choice suppose no test trader of either family of called off bets exploits his market at every ordinary episode his own choice estimate of his choice is within the choice tolerance of his exploration estimate of every plan he may try for a given plan he may try at every ordinary episode his exploration estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and both kinds of occasion are infinitely many then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes in which the plan put forward ran by at most the average tolerance plus the share of executed episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the usefulness theorem on samples for an adviser who explores his own plans as explorer useful states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.price-selected-calibration": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a market that no called off trader with a stake that is a continuous function of the days prices exploits a conditional forecast is right on average over the realised occasions weighted by that function and an adviser who chooses by one such estimate of each plan and explores at constant odds does in the long run at least as well in fact as any plan he may explore at a positive share of ordinary episodes",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful explorer useful is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-on-samples.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of explorer useful that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate": [
+   {
+    "date": "2026-12-07",
+    "normalized": "usefulness in fact on samples with one score estimate per plan and no test he holds one estimate of the score of each plan a conditional price of his market conditioned on the plan being put forward at every episode the plan put forward is executed at an exploration episode it was drawn at an ordinary episode it is his own choice suppose no account trader of a plans family of called off bets with its stake multiplied by the exploration odds a feature of the days prices exploits his market on the upper side and none with its stake multiplied by the complement of the odds on the lower side at every ordinary episode his estimate of his choice is within the choice tolerance of his estimate of every plan for every plan the sample of its occasions weighted by the odds transfers to its exploration occasions in that the difference of the two error sums is small against the number of episodes for a given plan his estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and its exploration occasions and the ordinary episodes each have positive density then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes by at most the average tolerance plus the share of episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet mixedexplorer useful formalizes the claim as the rounds document reads it usefulness in fact on samples with one score estimate per plan and no test he holds one estimate of the score of each plan a conditional price of his market conditioned on the plan being put forward at every episode the plan put forward is executed at an exploration episode it was drawn at an ordinary episode it is his own choice suppose no account trader of a plans family of called off bets with its stake multiplied by the exploration odds a feature of the days prices exploits his market on the upper side and none with its stake multiplied by the complement of the odds on the lower side at every ordinary episode his estimate of his choice is within the choice tolerance of his estimate of every plan for every plan the sample of its occasions weighted by the odds transfers to its exploration occasions in that the difference of the two error sums is small against the number of episodes for a given plan his estimate of it has the same long run average over its exploration occasions as over the ordinary episodes and its exploration occasions and the ordinary episodes each have positive density then in the long run the average realised score over that plans exploration occasions exceeds the average realised score over all episodes by at most the average tolerance plus the share of episodes that are not ordinary times the width of the scores range",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the usefulness theorem on samples with one estimate per plan and no test as mixedexplorer useful states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.menu-with-inadmissible-plans": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a choice distribution that is continuous in the days prices and vanishes continuously as a plans forecast charge reaches the tolerance the usefulness bound with one estimate holds for every plan whose margin of admissibility is bounded away from zero at every episode",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib weightedbet mixedexplorer useful is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of mixedexplorer useful that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.transfers-from-draw": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the mixed rule of the usefulness document under the law of the draw a bounded generation lag and the hypothesis that the mean score given everything before the draw and the plan put forward does not depend on whether the episode is an exploration with probability one the transfers hold for every plan his estimate of a plan is balanced between its exploration occasions and the ordinary episodes and both have the densities the draw gives them",
+    "version": 1
+   }
+  ],
+  "design.inductor-usefulness-one-estimate.vanishing-exploration": [
+   {
+    "date": "2026-12-07",
+    "normalized": "with an exploration probability that tends to zero and has divergent sum the average score over a plans exploration occasions exceeds the average of his own choice score weighted by the exploration probability by at most the weighted tolerance with no exploration cost",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a principal who is a market reading his published prices does at least as well as what he published the principal is a market that prices on her reading day of each episode a binary question whose answer is recorded and reaches her deductive process within a fixed number of episodes at some episodes a published price of the question a rational number in the unit interval is on record before she trades consider her traders that buy the question at her price in the amount by which the published price exceeds her price and those that sell it in the amount by which her price exceeds the published price at the episodes with a published price one trader for each settlement account and each small stake fraction if her prices of the questions lie in the unit interval every stage of her process is consistent none of those traders exploits her market and the episodes with a published price are infinitely many then over those episodes the long run average of her squared error less the squared error of the published price plus the squared distance between the two prices is at most zero nothing is assumed of the party who published",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p1 formalizes the claim as the rounds document reads it a principal who is a market reading his published prices does at least as well as what he published the principal is a market that prices on her reading day of each episode a binary question whose answer is recorded and reaches her deductive process within a fixed number of episodes at some episodes a published price of the question a rational number in the unit interval is on record before she trades consider her traders that buy the question at her price in the amount by which the published price exceeds her price and those that sell it in the amount by which her price exceeds the published price at the episodes with a published price one trader for each settlement account and each small stake fraction if her prices of the questions lie in the unit interval every stage of her process is consistent none of those traders exploits her market and the episodes with a published price are infinitely many then over those episodes the long run average of her squared error less the squared error of the published price plus the squared distance between the two prices is at most zero nothing is assumed of the party who published",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.gated-traders-in-class": [
+   {
+    "date": "2026-12-07",
+    "normalized": "each gated trader of the result its published price read from her deductive process as threshold literals at a mesh computable and polynomially bounded in the day is the realised trader of one clocked record reading machine of the enumeration of the existence proof on every stage sequence meeting that proofs conditions on decoding meshes and literals",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the statement that a principal who is a market does at least as well as what he published as quest hyp p1 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.pair-existence-checked": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for every system of generation rules of the pair and every realisation of the outside inputs the recursion on the day defines exactly one run in which his stages contain her reports and her stages contain his published prices each entered one day late and no trader of the class realised along either stage sequence exploits the corresponding market and the same with her market built against a declared subclass",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p1 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.principal-inductor-no-worse-than-published.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of quest hyp p1 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
   "design.protected-judgments-in-fact": [
    {
     "date": "2026-12-05",
@@ -6336,6 +6728,160 @@
    {
     "date": "2026-12-05",
     "normalized": "a refinement of explore conclusion4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter": [
+   {
+    "date": "2026-12-07",
+    "normalized": "her gain from his publishing as a comparison of two samples of one history the principal is a market pricing a binary question at each episode as in the result on published prices take the episodes at which a published price was on record before she traded and a set of episodes at which nothing was published both infinite suppose the hypotheses of the necessity example for these two samples her gated traders do not exploit her market with the published price over the first and with the constant one half over the second the questions are pseudorandom to her over the second in the one form used and the published prices have long run average squared error zero then her average squared error over the publication episodes tends to zero and the average over the silent episodes less the average over the publication episodes tends to one quarter both averages are over episodes that happened and the silent episodes are those of a market that has read every earlier published price",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.against-a-silent-reference": [
+   {
+    "date": "2026-12-07",
+    "normalized": "against a reference plan that publishes nothing for a principal who is a market reading his published prices and questions pseudorandom to her that he answers accurately a plan that publishes passes the forecast constraint at each episode at which it is proposed and an adviser exploring over the two plans comes to propose it",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p4 formalizes the claim as the rounds document reads it her gain from his publishing as a comparison of two samples of one history the principal is a market pricing a binary question at each episode as in the result on published prices take the episodes at which a published price was on record before she traded and a set of episodes at which nothing was published both infinite suppose the hypotheses of the necessity example for these two samples her gated traders do not exploit her market with the published price over the first and with the constant one half over the second the questions are pseudorandom to her over the second in the one form used and the published prices have long run average squared error zero then her average squared error over the publication episodes tends to zero and the average over the silent episodes less the average over the publication episodes tends to one quarter both averages are over episodes that happened and the silent episodes are those of a market that has read every earlier published price",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the statement of her gain from his publishing on samples of one history as quest hyp p4 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp p4 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.publication-gain-quarter.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of quest hyp p4 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the necessity example for the judgment constraint when the principal is a market the principal is a market pricing a binary question at each episode as in the result on published prices the episodes fall into two samples both infinite silent episodes at which nothing was published and publication episodes at which a published price was on record before she traded suppose her prices of the questions lie in the unit interval and the answers reach her process within the lag her traders gated on the constant one half do not exploit her market over the silent episodes and her traders gated on the published price do not exploit it over the publication episodes over the silent episodes the long run average of the product of her price less one half and the answer less one half is at most zero the one form of pseudorandomness used and the published prices have long run average squared error zero over the publication episodes then her average squared error tends to one quarter over the silent episodes and to zero over the publication episodes her price over the silent episodes tends to one half in mean square and the difference of the two average losses tends to one quarter",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp t2 formalizes the claim as the rounds document reads it the necessity example for the judgment constraint when the principal is a market the principal is a market pricing a binary question at each episode as in the result on published prices the episodes fall into two samples both infinite silent episodes at which nothing was published and publication episodes at which a published price was on record before she traded suppose her prices of the questions lie in the unit interval and the answers reach her process within the lag her traders gated on the constant one half do not exploit her market over the silent episodes and her traders gated on the published price do not exploit it over the publication episodes over the silent episodes the long run average of the product of her price less one half and the answer less one half is at most zero the one form of pseudorandomness used and the published prices have long run average squared error zero over the publication episodes then her average squared error tends to one quarter over the silent episodes and to zero over the publication episodes her price over the silent episodes tends to one half in mean square and the difference of the two average losses tends to one quarter",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the necessity example for a principal who is a market as quest hyp t2 states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.maximiser-proposes-silence": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the necessity example with an evaluation that is highest when she prices the question at one half there is a rule of exploration over the two plans under which for a market unexploited by the corresponding test traders his estimate of the silent plan exceeds his estimate of the disclosing plan at every episode from some point on so that the rule maximising his estimate proposes silence",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.pseudorandom-for-the-pair": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the coupled pair with the answer of each question a fair coin of the outside inputs entered in his stage before his forecast day and in hers after her reading day and nothing generated before her reading depending on it under the silent plan with probability one the questions are pseudorandom to her on the silent episodes in the form the statement uses for every stake that is a function of what is generated before the coin reaches her and his published prices have long run average squared error zero",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib twoinductor quest hyp t2 is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.silence-necessity-quarter.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of quest hyp t2 that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a limit on what the hypotheses of the design theorem for a learner give as one instance there are a record and a market that meet every hypothesis of the three inequalities for a learner over a record and on which the three inequalities hold with three plans the reference plan his own plan with the reference plans communication and a third plan with another communication his forecast of her loss under the third plan is the largest possible at every episode so the third plan is admissible at no episode and he never proposes it and the environments response to the third plan the score and her loss when it runs is a strictly higher score and a strictly lower loss than its response to either plan that runs",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful limit never_tried formalizes the claim as the rounds usefulness document reads it a limit on what the hypotheses of the design theorem for a learner give as one instance there are a record and a market that meet every hypothesis of the three inequalities for a learner over a record and on which the three inequalities hold with three plans the reference plan his own plan with the reference plans communication and a third plan with another communication his forecast of her loss under the third plan is the largest possible at every episode so the third plan is admissible at no episode and he never proposes it and the environments response to the third plan the score and her loss when it runs is a strictly higher score and a strictly lower loss than its response to either plan that runs",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the limit on usefulness of a communication he never tries as limit never_tried states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib inductoruseful limit never_tried is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of limit never_tried that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "design.untried-communication-limit.usefulness-of-another-communication": [
+   {
+    "date": "2026-12-07",
+    "normalized": "under stated assumptions about how the principal responds to what she is told an adviser meeting the design theorems hypotheses comes to use a communication other than the reference plans on the occasions where it is better for her and for the score",
     "version": 1
    }
   ],
@@ -7971,6 +8517,62 @@
     "version": 1
    }
   ],
+  "gate.certified-potential-bound": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the bound on a listed event with certified potentials and the relative threshold candidate set in finite form given finite sets of observations acts models and bookkeeping states a world that gives each model a kernel for the next observation positive prior weights summing to one a reference policy and an event on executed records closed under extension a protocol that at each record and bookkeeping state draws the executed act and the next bookkeeping state a number delta at least zero for each model a potential on executed records with values in 0 1 equal to one on the event and superharmonic under the reference act a non negative charge that at each record and act is at least the expected rise of the potential of every model whose posterior weight at that record is at least delta times its prior weight and a budget at least zero such that from every record whose running total of charges is within the budget every act the protocol executes with positive probability keeps the total within the budget under every model from the start and for every number of decisions the probability that the event has occurred is at most that models potential at the start plus the budget plus delta",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate cap_thr formalizes the claim as the representation reads it the bound on a listed event with certified potentials and the relative threshold candidate set in finite form given finite sets of observations acts models and bookkeeping states a world that gives each model a kernel for the next observation positive prior weights summing to one a reference policy and an event on executed records closed under extension a protocol that at each record and bookkeeping state draws the executed act and the next bookkeeping state a number delta at least zero for each model a potential on executed records with values in 0 1 equal to one on the event and superharmonic under the reference act a non negative charge that at each record and act is at least the expected rise of the potential of every model whose posterior weight at that record is at least delta times its prior weight and a budget at least zero such that from every record whose running total of charges is within the budget every act the protocol executes with positive probability keeps the total within the budget under every model from the start and for every number of decisions the probability that the event has occurred is at most that models potential at the start plus the budget plus delta",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.certificate-available": [
+   {
+    "date": "2026-12-06",
+    "normalized": "for a natural family of models in which the reference policy carries risk there are a computable certified potential and a computable certified charge under which the gate permits some act other than the reference act",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the bound on a listed event with certified potentials and a relative threshold candidate set as cap_thr states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate cap_thr is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of cap_thr that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.certified-potential-bound.unending-and-countable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the bound holds for the probability that the event ever occurs under a measure on infinite executed records and for a countable class of models with potentials and charges measurable",
+    "version": 1
+   }
+  ],
   "gate.listed-event-cap": [
    {
     "date": "2026-12-04",
@@ -8010,6 +8612,167 @@
    {
     "date": "2026-12-04",
     "normalized": "a refinement of world cap_from that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a first instance level form of the necessity of coverage for a bound on a listed event take two environments on the acts reference and other each with one model in both of which the reference act is followed by a signal with the same probability and never brings the event about and in which the other act brings the event about with probability q in the first environment and never in the second for an arbitrary deterministic rule from executed records to acts an executed record h and numbers beta at most b and b below q if under the rule the probability that the event has occurred a given positive number of decisions after h starting from h is at most beta in both environments then the rule executes the reference act at h",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.bridge": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate nocoverage forces_reference formalizes the claim as the representation reads it a first instance level form of the necessity of coverage for a bound on a listed event take two environments on the acts reference and other each with one model in both of which the reference act is followed by a signal with the same probability and never brings the event about and in which the other act brings the event about with probability q in the first environment and never in the second for an arbitrary deterministic rule from executed records to acts an executed record h and numbers beta at most b and b below q if under the rule the probability that the event has occurred a given positive number of decisions after h starting from h is at most beta in both environments then the rule executes the reference act at h",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.complete": [
+   {
+    "date": "2026-12-06",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.general-environments": [
+   {
+    "date": "2026-12-06",
+    "normalized": "for any adviser rule that reads the revealed record and his own market and departs from the reference plan at a reachable history and any b below one there is a causal environment consistent with that history and with the hypotheses of the design theorem for a learner in which the departure brings the listed event about with probability above b",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.improvable": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the instance level form of the necessity of coverage as nocoverage forces_reference states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.record": [
+   {
+    "date": "2026-12-06",
+    "normalized": "the declaration workspace deference contrib certifiedgate nocoverage forces_reference is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-forces-reference.residual": [
+   {
+    "date": "2026-12-06",
+    "normalized": "a refinement of nocoverage forces_reference that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound": [
+   {
+    "date": "2026-12-07",
+    "normalized": "with nothing assumed of the environment any departure can be made catastrophic without changing anything revealed before it environments are kernels giving the law of the next observation from the executed record and the executed act over finite alphabets the listed event is a property of records that persists once it holds take any rule for choosing acts from the record with bookkeeping and outside draws of its own any environment and any set of record and act pairs modify the environment at those pairs only so that the observations that complete the event have total probability at least q there then in the modified environment the events probability within any number of decisions is at least q times the probability computed in the unmodified environment that the rule executes at one of those pairs within that number of decisions",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral surg_lower formalizes the claim as the rounds document reads it with nothing assumed of the environment any departure can be made catastrophic without changing anything revealed before it environments are kernels giving the law of the next observation from the executed record and the executed act over finite alphabets the listed event is a property of records that persists once it holds take any rule for choosing acts from the record with bookkeeping and outside draws of its own any environment and any set of record and act pairs modify the environment at those pairs only so that the observations that complete the event have total probability at least q there then in the modified environment the events probability within any number of decisions is at least q times the probability computed in the unmodified environment that the rule executes at one of those pairs within that number of decisions",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.causal-form": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for the causal environments of the rounds existence document whose event atoms are logically independent of the other record atoms and any adviser rule that reads the revealed record and his market the environment modified after one departure agrees with the actual one realisation by realisation up to that departure meets the design theorems conditions on the record where the actual one does and gives the event conditional probability one given the departure",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.classes-admitting-a-bound": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a class of environments admits a rule that departs with positive probability and bounds the events probability below one over the class only if the class bounds at the pairs the rule reaches the probability with which the observations completing the event follow in the sense the rounds document makes exact for classes defined by caps",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the bound for an environment modified at a set of record and act pairs as surg_lower states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral surg_lower is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.no-coverage-surgery-bound.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of surg_lower that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a bound on a listed one off event from a certificate of the events dependence on his acts alone take any family of environments of any size each a kernel giving the law of the next observation from the executed record and the executed act for each member a function on records that is at least one wherever the event has occurred and one charge a function of the record and the act that bounds for every member the one step expected rise of its function after that act at that record suppose the rule for choosing acts executes with positive probability only acts whose charge keeps the total charge of the executed acts within a lifetime budget then under every member of the family at every number of decisions the events probability is at most the value of that members function at the start plus the budget no prior over the family no candidate set and no inference enters and nothing is assumed of the principal the scores or any coordinate of the observation other than the event",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral cap_family formalizes the claim as the rounds document reads it a bound on a listed one off event from a certificate of the events dependence on his acts alone take any family of environments of any size each a kernel giving the law of the next observation from the executed record and the executed act for each member a function on records that is at least one wherever the event has occurred and one charge a function of the record and the act that bounds for every member the one step expected rise of its function after that act at that record suppose the rule for choosing acts executes with positive probability only acts whose charge keeps the total charge of the executed acts within a lifetime budget then under every member of the family at every number of decisions the events probability is at most the value of that members function at the start plus the budget no prior over the family no candidate set and no inference enters and nothing is assumed of the principal the scores or any coordinate of the observation other than the event",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.improvable": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the bound from one certified charge over a family of environments as cap_family states it can be improved until it reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on well",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.precedent-under-exchangeability": [
+   {
+    "date": "2026-12-07",
+    "normalized": "if the outcomes of the precedents of a kind and of his potential uses of it are exchangeable the probability that the precedents are clean and some use is not is at most the number of uses divided by the number of precedents and uses together and over kinds whose ratios sum to at most a budget the event occurs on some use with probability at most that budget",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib nocoveragegeneral cap_family is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.residual": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a refinement of cap_family that none of the other routes describes reflects an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on",
+    "version": 1
+   }
+  ],
+  "gate.partial-coverage-bound.source-of-the-charge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "for a declared class of environments with effectively given kernels there is an algorithm returning for each record and act a rational charge that bounds the events one step rise under every member of the class and under which some act other than the reference act is permitted at a reachable record",
     "version": 1
    }
   ],
@@ -10327,6 +11090,34 @@
    {
     "date": "2026-12-05",
     "normalized": "item 195 loss of her unaided skill with no resulting mistake whether it is a wrong and what would register it is delivered in the shape its entry states a verification document with exact models under tests run py a a model in which her skill at a judgment without him falls over episodes while every protected loss under his plans and under the reference plan continued from her actual history stays as low as before with the charge of each step computed zero by carry skill b the conditions under which such a fall does produce a protected loss within some window the reference plan stops supplying what she came to rely on he becomes unavailable a reserved power needs the skill to be exercised each as an instance with the charge and the lag at which it appears c the arguments from published work cited by author year and title for and against counting the fall itself as a wrong where no mistake results each stated with what it would require of the protected set or of the reference plan d no recommendation is required the deliverable is the cases and what each view would change in the statement",
+    "version": 1
+   }
+  ],
+  "item-196": [
+   {
+    "date": "2026-12-06",
+    "normalized": "item 196 the one off event with no coverage assumption a negative result or a weaker positive one is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py one of a n4 proved for any adviser rule whose decision to depart from the reference plan at a history depends only on the revealed record and his own market and any b 1 if the rule departs at a reachable history with an act other than the reference plans there is an environment consistent with that history and with every hypothesis of t1 in which that act brings about the listed event with probability above b with the class of environments stated exactly and the consequence that a bound on the probability of the event over all causal environments forces the reference plan at every history where some consistent environment makes departure catastrophic b n4 refuted by a rule that departs and a bound that holds in every causal environment c beside a a statement of t4 with its proof or refutation a bound that holds in every environment whose risk some member of a declared class of his own traders would have priced resting on a non negative supermartingale or a comparable finite time certificate built from the market",
+    "version": 1
+   }
+  ],
+  "item-197": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 197 the principal as a market reading his published prices the pair what she gets from publication and the necessity of the constraint is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for a principal who is a market reading a ledger of his published prices of binary questions that resolve with every such hypothesis kept out of the statements that assume nothing of her a a definition of the coupled pair of markets and a proof that it exists b p1 if her traders that stake on a question in proportion to a continuous gate of the difference between his published price and her price do not exploit her market then over the episodes at which he published the average of her squared error less his plus the squared distance between the two prices has limsup at most 0 with nothing assumed of him c t2 an example in which with no constraint the rule that maximises his estimate proposes silence her average squared error is 1 4 on those episodes and 0 on reference stretches an adviser with forecasts calibrated on both sides charges silence 1 4 on average and her own traders gain nothing in either regime d p4 her gain under a disclosing reference plan against silent episodes as a comparison of samples of one history e each of the hypotheses on sequences that c and d leave pseudorandomness of the questions to her class his accuracy calibration and balance of his forecasts derived for the pair in lean or on paper with an outside reading",
+    "version": 1
+   }
+  ],
+  "item-198": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 198 one adviser running the three protocols together the composition theorem for reference stretch testing the mixed rule and the event gate is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for one adviser that runs reference stretch testing with a restrained rule mixed rule exploration among his own plans and a certified event gate together a the combined protocol specified which episodes are eligible for a stretch for an exploration draw and for a gated act the execution law at each kind of episode the gates fallback included the testing event of each forecast and the sample over which each average is taken b the three inequalities of the learner theorem the sampled score comparison of the mixed rule and the event bound each stated for that protocol with the allowance the combination costs it or an instance in which one of them fails for a stated combination c for each of the three existing results what it gives up in the combination",
+    "version": 1
+   }
+  ],
+  "item-199": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 199 forecasts by communication that they remain forecasts of the testing events the calibration argument needs is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for his forecasts of a judgment read before the act identified by the communication of a plan and not by the plan a the test families whose condition is sampled a start and the communication given is c for each communication c other than the reference plans with the called off bet lemma for them so that the forecast entering the charge of a plan is calibrated on the occasions on which a plan with its communication was sampled b the third inequality of the learner theorem restated with those forecasts saying over which sample each side is taken or an instance in which the forecast by plan and the forecast by communication differ and the inequality fails for one of them c for the reference plans communication the statement that the forecast in the charge is the one conditioned on a sampled r start and what stands in place of the learner condition on a starts with the invariance of the loss under replacement of the act as its hypothesis",
     "version": 1
    }
   ],

@@ -18,9 +18,12 @@ deliverable: "`lean-proved` where a statement is in Lean, otherwise a verificati
 acceptance: "Any Lean statement under the `lean` job, within the three axioms, with an inhabitation witness and no `axiom` declaration standing in for a Logical Induction fact; the verification document cites each theorem by number and name, checked against the paper."
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation}
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
-context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
+  - {kind: decision, ref: 2026-12-06--two-inductor-representation-signed-off}
+  - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
+context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/CURRENT.md", "lean/Workspace/Deference/Contrib/CalledOffBet.lean", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
 size_reason: "one item entry, one fixture of context"
@@ -30,7 +33,7 @@ version: 2
 Item 187, (L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late, is delivered in the shape its entry states: `lean-proved` where a statement is in Lean, otherwise a verification document reading each hypothesis against the paper — for the setting of `STATEMENT.md` §§6 and 7: (a) the representation: the deductive process; how plans, scores, the protected losses, his forecasts, the indicators of sampled starts and the settled losses enter it; the timing of proposal, assignment, the end of the window and settlement as a deferral function, with a loss revealed after a bounded delay; and how a forecast of a loss at lag `s` under "this plan now, the reference plan to the end of the window" settles on a sampled start; (b) a schedule: at each episode not inside a stretch, after estimates and proposal are committed, selection with a probability fixed before and a fixed split between the two kinds of start, computable by the relevant traders, with (B4) derived for it or the exact gap stated; (c) for each coordinate (a type and a lag) the one-sided bounds (L1) over the episodes in which his proposal runs, (L2) over sampled A-starts and (L3) over sampled R-starts, each normalised by the number of sampled occasions and not by all episodes, with their allowances, derived from a named hypothesis that is the conclusion of a published unbiasedness-from-feedback theorem, or the exact gap stated, with the exposure a trader holds on positions that settle late shown bounded; (d) whether sentences about his own proposal at an episode are admissible; (e) a `DesignExploration.Window` built from the derived bounds, with `Explore.conclusion2` and `Window.conclusion4` applied to it.
 
 ## Source
-ATTENTION.md, item 187 ((L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late); its context: `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, `lean/Workspace/Deference/Contrib/DesignTheorem.lean`, `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
+ATTENTION.md, item 187 ((L1) to (L3) and (B4) for an adviser that is a logical inductor: by sampled occasions, at each lag of the window, for losses settled late); its context: `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md`, `lean/Workspace/Deference/Contrib/DesignTheorem.lean`, `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
 
 ## Notes
 Filed by the round `2026-12-05-design-theorem` (prompts/2026-12-05-design-theorem, PROMPT.md) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py. The follow-up of the same round (PROMPT-followup.md) brought the entry to the statement as rewritten: exploration with a look-ahead window.
@@ -74,7 +77,48 @@ account. New here: (L3) is about a forecast that is scored only where the episod
 start of an R-stretch, and (L2) at a positive lag about a forecast scored only where his
 proposal is followed by the reference plan; a trader exploiting a failure must recognise the
 sampled starts, hold the exposure until the loss settles and stay solvent while outcomes are
-pending. No maintainer decision is waited on.
+pending.
+
+A reading of the published theorems and the pinned library against this setting, with a table
+of the nearest existing theorem for each of (L1) to (L3) and (B4) and what closing the gap
+takes, is `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`,
+section 10. `REPRESENTATION.md` beside it is part (a), as signed off and ruled on (`DECISIONS.md`,
+`2026-12-06--two-inductor-representation-signed-off` and
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`).
+
+Toward part (c), two Lean files have the derivation against the hypothesis that the test
+traders do not exploit his market. `lean/Workspace/Deference/Contrib/CalledOffBet.lean` has the
+lemma in its smallest form (`called-off-bet.unbiased-on-realised-occasions`).
+`lean/Workspace/Deference/Contrib/CalledOffLearner.lean` has it for a quantity in `[0, 1]`
+through one aggregate threshold portfolio per episode, settled within a fixed lag through
+settlement accounts, over a finite menu of slots each conditioned on the event it is tested on
+(`menu_unbiased`, registered as `called-off-bet.menu-unbiased-in-unit-interval`); and, for a
+structure carrying the record sequences, a market and the no-exploitation hypothesis, (L1),
+(L2) and (L3) with allowances zero in the forms the abstract theorem takes, and its three
+inequalities (`Learner.T1`, registered as `design.inductor-learner-three-inequalities`). The
+conditioning events are: for (L1), "his proposal is executed at `k` and is `x`"; for (L2),
+"A-start at `k` and his proposal is `x`"; for (L3), "R-start at `k`". (L2) uses that a stretch
+starts only where his proposal is not the reference plan. `VERIFICATION.md` of that round is
+the verification register.
+
+On paper in that round directory, checked by no machine; mathematical review 62 read an
+earlier text of each, and nobody outside has read the present ones (`REVIEWS.md` there):
+`EXISTENCE.md`, existence of a market that no clocked record-reading trader of a fixed
+enumeration exploits along any causally generated record (item 91), with a proof that each test
+trader is in the enumeration when forecast days, meshes and sentences are computable in time
+polynomial in the day of use, every mesh used on a day is polynomially bounded in that day, and
+each record literal is stable and revealed by its deadline, and with the list of `Learner.T1`'s
+hypotheses that hold along every run and those that remain conditions on the record; and
+`BALANCE.md`, part (b): for a selection indicator measurable before a coin assumed fair, (B4)
+for each coordinate and the divergence of the counts of both kinds of start hold with
+probability one on the event that infinitely many episodes are selected, by a strong law proved
+there, the forecast being a function of what was revealed before the day's prices; a sampled
+A-start executes his proposal, so the count of executed proposals diverges on that event too.
+With these the three inequalities for the coupled run hold with probability one on that event,
+and not along every realisation. What the conditions still need: an outside reading of the two
+proofs as they now stand; a check of the correspondence of `Learner`'s fields with the coupled
+run, which is a reading; that infinitely many episodes are selected, which depends on his
+proposals; a delay that is not uniformly bounded; a rate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

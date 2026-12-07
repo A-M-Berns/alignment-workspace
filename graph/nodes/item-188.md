@@ -47,6 +47,17 @@ parties being logical inductors: that property constrains exploitable patterns i
 is no finite-time rule for taking in another reasoner's announcement. No maintainer decision
 is waited on.
 
+For a principal who is a market reading his published prices, a long-run statement about her
+response is `Quest.Hyp.P1` of `lean/Workspace/Deference/Contrib/TwoInductor.lean`, registered
+as `design.principal-inductor-no-worse-than-published` (item 197;
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+§2): if her gated traders do not exploit her market, her average squared error over the
+publication episodes is in the long run at most that of the published prices. It is an average
+over episodes and gives no bound at any one episode, so it does not give (B1) for a plan that
+publishes against a reference plan that does not; with a reference plan that discloses,
+publishing is the reference plan and is charged nothing. This item still holds the statement
+at each episode.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.

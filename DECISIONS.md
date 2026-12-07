@@ -636,6 +636,29 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
+- **How is the gap between the inductor results and the corrigibility framework to be closed, if at all? (2026-12-07).**
+  The results for an adviser whose forecasts come from a market
+  (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md` §1, *The gap to the framework*, and §7)
+  keep the statement's own terms, by rule 8 of `2026-12-05--design-theorem-exploration-rulings`:
+  no predicate of legitimacy is defined, and nothing shows that an approval obtained under the
+  forecast constraint is legitimate in the framework's sense. Three further differences: her
+  evaluation is a bounded recorded quantity with no legitimacy-dependent separation of its
+  range; a penalty above one gives the stated bounds and not the framework's strict priority,
+  which needs the penalty above one plus the lower range of the evaluation; and the authority
+  inequality is in terms of his own estimates of the reference plan's score, so that a fixed
+  numerical tolerance needs a lower bound on those estimates that is no hypothesis. Outside
+  review 67 holds that the document cannot stand as the corrigibility and non-manipulation
+  design theorem while this is unresolved, and can stand as a collection of conditional
+  results. Candidates: leave the gap stated and present the results as conditional; state a
+  map from the forecast constraint to the framework's predicate, which reverses rule 8; or
+  strengthen the hypotheses (the penalty, a lower bound on the reference estimate) so that the
+  framework's tolerance is recovered with the predicate still undefined.
+  Decision required: which.
+  *Turns on:* what the write-up of the account is to claim and what a reader of the framework
+  will accept as filling its legitimacy predicate — where the program is going, which the round
+  does not have; the ruling it would reverse is the maintainer's.
+  <!-- decision: open--inductor-results-gap-to-corrigibility-framework; touches: node:design.bounded-authority-violations, node:design.protected-judgments-in-fact, item:198; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -9763,3 +9786,214 @@ side is used.
 `removed.sequences`, `removed.B4-sequence`, `explore.kappa-bound`, `useful.w3-grid`,
 `useful.zero-tolerance-gap`, `r60.w1-channel`, `r60.random-joint`; the anchor
 `2026-12-05--design-theorem-conventions`.
+
+### 2026-12-06 — on legitimacy: the representation for the design theorem over logical inductors is signed off, with three amendments: existence of the adviser is required, the transient is supplemented by a theorem on a listed one-off catastrophe, and publication is the disclosing reference plan's own communication
+<!-- decision: 2026-12-06--two-inductor-representation-signed-off; touches: item:91, item:187, item:188, item:190 -->
+
+**Maintainer's ruling** (Anson Berns, 6 December 2026, on reading
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`;
+given in `prompts/2026-12-05-two-inductor-representation/PROMPT-followup.md` §1 and
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/REPRESENTATION-amendments.md`,
+which the round's follow-up records; stated as rules and not quoted). It answers the queue entry
+`open--two-inductor-representation-sign-off`.
+
+Choices (a) to (e) of the representation's §3 are adopted as recommended there: (a) the world
+is a record read beside his deductive process, and theorems are stated against "the test
+traders do not exploit him"; (b) forecasts for plans he does not propose are conditional prices
+held to nothing, and the tolerance on a vanishing share of sampled starts is not adopted; (c)
+any schedule with divergent counts, the density a declared parameter; (d) a stretch's kind and
+length are fixed by the schedule at its start; (e) category I is stated first and alone, and
+for a principal who is an inductor his prices on the protected questions are published into her
+ledger one day late, his loss forecasts not published. Three amendments:
+
+1. **Existence is required.** Every target theorem ships with a proof that an adviser meeting
+   all of its hypotheses exists, including an exploration coin that is genuinely random. Under
+   choice (a) this is the existence of a market that the relevant traders do not exploit
+   relative to a record that need not be computable (item 91). It is on the critical path.
+2. **The transient.** Under choice (b) forecast restraint holds at every episode by
+   construction and the in-fact conclusions hold on average. This is supplemented by a strong
+   theorem on a listed one-off catastrophe in the same setting, alongside the learning results.
+3. **Publication.** The leading reference plan discloses what he believes bears on the matter
+   under decision. Publishing his prices on the protected questions is then the reference plan's
+   own communication and has charge zero by construction. The admissibility of publication on
+   average and the obstacle that his forecast for publishing is unconstrained before he has
+   published arise only for a reference plan that does not disclose; the comparison of his
+   published price with her price becomes a usefulness statement of category II, comparing
+   disclosure with silence.
+
+The representation's §§3 to 6 carry the amendments, with the targets E1 (existence) and T3 (the
+listed one-off catastrophe) and the amended order of proof. Names, provisional: E1, T3, N3a to
+N3c; the anchor `2026-12-06--two-inductor-representation-signed-off`.
+
+### 2026-12-06 — on legitimacy: for the design theorem over logical inductors, the standard for existence is a paper proof for a causal record with a random coin and a Lean witness on a small record; a true-law-in-class hypothesis is a stated cost; the one-off theorem starts from the version with coverage and owes a result about the version without; usefulness for an inductor is a target
+<!-- decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; touches: item:91, item:187, item:189, item:190, item:196 -->
+
+**Maintainer's rulings** (Anson Berns, 6 December 2026, after design review 61 of the signed-off
+representation; given in `prompts/2026-12-05-two-inductor-representation/PROMPT-followup-2.md` §1
+and
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/REPRESENTATION-amendments-2.md`
+§1, which the round's second follow-up records; stated as rules and not quoted). They refine
+amendments 1 and 2 of `2026-12-06--two-inductor-representation-signed-off`.
+
+1. **The standard for existence.** For each target theorem: a confident proof on paper that an
+   adviser meeting all of its hypotheses exists, for a causally generated record with a
+   genuinely random exploration coin; and a Lean inhabitation witness on a small computable
+   record. A full Lean proof of existence relative to a record is finishing work, a later
+   project, and is not on the critical path.
+2. **Embeddedness.** The line does not lean on a separation of the adviser from the world he
+   models. A hypothesis that the true law of the world, the principal included, is among his
+   models is such a lean, and is stated as a cost wherever it is used. Results on what an
+   inductor adviser is useful for are wanted beside the safety results.
+3. **The one-off theorem's path.** Work starts with the version that assumes coverage, in the
+   form with certified safety potentials. On the eventual critical path is a result, positive
+   or negative, about a version with no coverage assumption; or a negative result about the
+   strongest version together with a weaker positive one.
+4. **Usefulness for inductors is a target:** an inductor adviser shown to end up useful in at
+   least one natural case.
+
+The representation carries them as E1′ (causal existence, with the steps its paper proof must
+check), T3′ (the one-off theorem with coverage and certified potentials, its costs stated), N4
+and T4 (the targets on the version without coverage), and step 5 of its order of proof
+(usefulness). Names, provisional: E1′, T3′, N4, T4; the anchor
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+### 2026-12-07 — on legitimacy: for usefulness of an inductor adviser, a plan is a communication and an act, forecasts of judgments read before execution are by communication, he explores his own admissible plans at constant odds, and his score estimates are two, one conditioned on exploration and one on his own choice
+<!-- decision: 2026-12-07--usefulness-plans-as-communication-and-act; touches: item:103, item:189 -->
+
+**agent-decided, reversible.** The fifth follow-up of the round
+`2026-12-05-two-inductor-representation` (`prompts/2026-12-05-two-inductor-representation/PROMPT-followup-5.md`
+§1, the dispatching session's proposal, worked out and tested in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`).
+It serves ruling 4 of `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+1. **A plan is a communication and an act.** On a coordinate read before execution his
+   forecast is a function of the communication, and for the reference plan's communication it
+   is the reference forecast; so a plan with that communication has charge zero on those
+   coordinates by construction. Protection in fact for such a plan rests on a hypothesis on the
+   record, that a reading before execution does not depend on the act, and not on calibration.
+2. **Exploration over his own admissible plans**, at a constant probability, by an outside
+   draw, at the episodes where his rule proceeds at all. *Changed from the proposal:* the
+   probability is constant, because the balance of an estimate between the explored occasions
+   and the ordinary ones is given by the draw only at constant odds.
+3. **Two estimates of the score**, each conditioned on the event it is tested on: one on "an
+   exploration episode, and the plan put forward is `x`", one on "ordinary, and his own choice
+   is `y`"; he proceeds on his own choice only where its own-choice estimate is within the
+   tolerance of his exploration estimate of every plan he may try. *Changed from the proposal*,
+   which had one estimate serve both the calibration on the explored occasions and the choice
+   off them: with one pooled estimate the usefulness conclusion is false on an explicit
+   instance (`USEFULNESS.md` §6, N2).
+4. The usefulness statement is a comparison of averages over occasions that happened, with a
+   cost equal to the share of executed episodes that are not ordinary times the width of the
+   score's range (`Explorer.useful`, registered as `design.inductor-usefulness-on-samples`).
+
+*Rejected:* charging every coordinate per plan (a plan that differs from the reference plan
+only in its act would then be excluded by a wrong forecast of a judgment its act cannot reach);
+exploring plans forecast inadmissible under a tolerance (not adopted by
+`2026-12-06--two-inductor-representation-signed-off`, choice (b): her protected judgments would
+be put at risk on purpose); one pooled estimate (point 3).
+
+*Not settled by this entry:* the design does not exclude an adviser who never proceeds on his
+own choice (`USEFULNESS.md` §6, N3); what would is calibration on the occasions his own prices
+pick out, which items 103 and 189 hold. Names, provisional: `ByCom`, `Explorer`, `gE`, `gO`,
+`B2u`, (PE), "open episode", "exploration occasion", N1 to N3, Theorem U, Corollary F; the
+anchor `2026-12-07--usefulness-plans-as-communication-and-act`.
+
+### 2026-12-07 — on legitimacy: usefulness of an inductor adviser by one score estimate per plan, with exploration mixed into his choice and test traders weighted by the exploration odds; and for the one-off event with no coverage assumption, a certified charge on his acts as the form of the weaker positive result
+<!-- decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate; touches: item:103, item:189, item:190, item:196 -->
+
+**agent-decided, reversible.** The sixth follow-up of the round
+`2026-12-05-two-inductor-representation` (`prompts/2026-12-05-two-inductor-representation/PROMPT-followup-6.md`;
+(1) is the dispatching session's proposal, worked out in
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`
+§§4A to 4C; (3) and (4) are worked out in `NOCOVERAGE.md` there). It serves rulings 3 and 4 of
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
+
+1. **The mixed rule.** One estimate of the score per plan, conditioned on the plan being put
+   forward. At every episode an outside draw: with a constant probability an exploration
+   episode, the plan drawn uniformly from the menu; otherwise the plan is drawn from a choice
+   distribution that is a continuous function of the day's prices and is supported on the plans
+   within the tolerance of the best by his estimates. He proceeds at every episode; there is no
+   test. The test traders are the called-off traders with their stake multiplied by the
+   exploration odds, a feature of the day's prices, and by its complement
+   (`called-off-bet.price-weighted-unbiased`, `design.inductor-usefulness-one-estimate`). The
+   rule is stated for a menu whose plans are admissible at every episode. It stands beside the
+   rule of `2026-12-07--usefulness-plans-as-communication-and-act`, which keeps its theorem.
+2. **The label is not seen.** The comparison with a plan's exploration occasions takes as a
+   hypothesis on the environment that, given everything before the draw and the plan put
+   forward, the mean score is the same whether the episode is an exploration or his own
+   choice; the design meets it by drawing the plan from the mixture and the label afterwards,
+   once the score is generated. The conclusion fails without it on an explicit instance.
+3. **The one-off event with nothing assumed of the environment has no bound** short of the
+   reference plan (`gate.no-coverage-surgery-bound`), whatever his market is. The form adopted
+   for the weaker positive result is a **certified charge**: a function of the revealed record
+   and the act that bounds the event's one-step rise under the true law, with a lifetime
+   budget (`gate.partial-coverage-bound`). It assumes nothing of the principal, the scores or
+   any other coordinate, and it is a prior assumption about the world that his market cannot
+   supply.
+4. Departure licensed by clean precedents of a recognisable kind is kept as a second form,
+   under exchangeability of the precedents and his own uses, proved in Lean for independent
+   occasions and on paper for exchangeable ones.
+
+*Rejected:* keeping the two-estimate rule alone (a market can fail its test at every episode,
+`USEFULNESS.md` §6, N3); a choice distribution that puts all weight on the best plan (the odds
+are then no continuous function of prices and no trader can stake by them); a vanishing
+exploration probability for the headline (the difference of running averages fails on an
+explicit instance; only a comparison weighted by the exploration probability holds); for the
+one-off event, departure licensed by the prices of traders with standing in his market (it
+needs a valid upper bound on the event's rise always to have standing, which is coverage under
+another name and follows from no property of a market).
+
+*Not settled by this entry:* the mixed rule for a menu with a plan that is not admissible at
+every episode; whether an assumption weaker than a certified charge suffices; who supplies the
+charge. Names, provisional: `MixedExplorer`, `wacct`, `WNoExploit`, `wmass`, `eOdds`, "the mixed
+rule", "choice distribution", "exploration odds", Lemma W, Lemma T, Theorem U1, Propositions
+U1′ and V, (D), (G), (LB); `surg`, `hit`, `stepRise`, `cap_family`, "surgery", "certified
+charge", Theorem N, Theorem P, Propositions C and R, (X), (W); the anchor
+`2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate`.
+
+### 2026-12-07 — on legitimacy: for a principal who is a market reading his published prices, her test traders stake directly on the question through two positive-part gates, the difference between the two markets is access to an entry, and both directions of the coupling are delayed by a day
+<!-- decision: 2026-12-07--principal-inductor-direct-stake-and-access; touches: item:188, item:189, item:197 -->
+
+**agent-decided, reversible.** The seventh follow-up of the round
+`2026-12-05-two-inductor-representation` (`prompts/2026-12-05-two-inductor-representation/PROMPT-followup-7.md`;
+worked out in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md`
+and `lean/Workspace/Deference/Contrib/TwoInductor.lean`). It serves choice (e) of
+`2026-12-06--two-inductor-representation-signed-off`, and every statement it governs is
+category II.
+
+1. **The gated trader is a direct stake.** Her test trader buys the question at her price in
+   the amount of the positive part of his published price less her price, and a second trader
+   sells the positive part of the reverse; the published price is a rational constant read from
+   her ledger, and membership of the publication episodes is a ledger entry
+   (`design.principal-inductor-no-worse-than-published`). *Rejected:* a called-off contract on
+   "he published at `k`" with the weighted lemma of
+   `called-off-bet.price-weighted-unbiased`: its forecast is a clipped conditional ratio, which
+   is her price of the question only on a market that prices the condition at one, and the
+   condition needs no pricing when the ledger records it before she trades. *Rejected:* one
+   trader holding the signed position: it gives the same inequality, and two gates in `[0, 1]`
+   keep the stake of the form the dispatch names.
+2. **The two markets differ by access, not by class.** The pair is built from one existence
+   theorem for one class of traders, applied to each of the two stage sequences. Where a
+   statement wants him to know what she does not, the answer is in his stage before it is in
+   hers. *Rejected for now:* a principal whose market is unexploited by a smaller class only;
+   it needs the existence theorem for that class, which has not been read for the purpose, and
+   pseudorandomness relative to a class of bounded computation, which nothing here builds.
+3. **Both directions are delayed by one day**, and what is published is his price of the
+   protected question rounded down to a declared mesh, entered as threshold literals. His
+   forecasts of her losses, his estimates and his charges are not published. *Rejected:* a
+   delay in one direction only; it is enough for the recursion and makes the order of the two
+   price steps within a day matter.
+4. **The necessity example's evaluation** is one less the square of twice her price less one:
+   highest when she prices the question at one half. *Rejected:* an evaluation built from her
+   loss, under which silence would not be preferred by any estimate.
+5. **Pseudorandomness enters as the one inequality used**: a stake that is a feature of her own
+   price, placed at the even price, gains nothing on average over the silent episodes; for the
+   example on paper it holds with probability one for a coin entered in his stage first.
+
+*Not settled by this entry:* whether a rule that maximises his estimate proposes silence
+without a hypothesis on his estimates, which an untested estimate does not give; which
+questions are not functions of his published prices; publication against a reference plan
+that does not disclose (items 188 and 189). Names, provisional: `Quest`, `sacct`, `coef`,
+`NoExploit`, `Sample`, `PWit`, "ledger", "published price", "reading day", "gated trader",
+"silent sample", "publication sample", Theorem C, Theorems P1, T2 and P4, (K), (H½), (Hq),
+(PR), (G), (L); the anchor `2026-12-07--principal-inductor-direct-stake-and-access`.
