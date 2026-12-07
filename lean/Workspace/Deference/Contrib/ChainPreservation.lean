@@ -161,6 +161,110 @@ theorem attained (n : ℕ) : ∑ k ∈ range (n + 1), w n k * uA k - 1 = -(7 / 1
 
 end Witness
 
+/-! ## The chain with the opportunity allowance
+
+`CHAIN.md` §2 of the round directory, as restated under
+`prompts/2026-12-07-composition/PROMPT-followup-3.md`, §2 A 3.  Beside the three payoffs of an
+occasion there is `uB`, the payoff of the best act for the occasion's outcome; `uB - uS` is the
+regret of the selector's act.  `refB n` is the average best payoff on the reference sample and
+`ref n` the comparison rule's average payoff there.  The first hypothesis is the regret
+conclusion of the round's Proposition T4, which asks no balance of the outcome between the two
+samples; the second bounds how far the best available payoff under his plans falls below that
+on the reference sample.  `chain` is the case in which the two samples' best payoffs agree. -/
+
+/-- **The chain in the limit, with the opportunity term.**  `Rg n`: the regret of acting on her
+judgment in his sample less the comparison rule's regret on the reference sample.  `O n`: the
+best available payoff on the reference sample less that in his sample. -/
+theorem chain_opp_limit {Rg O C F P : ℕ → ℝ} {εT εO εC εF : ℝ}
+    (hpt : ∀ n, -Rg n - O n - C n - F n ≤ P n)
+    (hR : ∀ η > 0, ∀ᶠ n in atTop, Rg n ≤ εT + η)
+    (hO : ∀ η > 0, ∀ᶠ n in atTop, O n ≤ εO + η)
+    (hC : ∀ η > 0, ∀ᶠ n in atTop, C n ≤ εC + η)
+    (hF : ∀ η > 0, ∀ᶠ n in atTop, F n ≤ εF + η) :
+    ∀ η > 0, ∀ᶠ n in atTop, -εT - εO - εC - εF - η ≤ P n := by
+  intro η hη
+  have h4 : 0 < η / 4 := by positivity
+  filter_upwards [hR _ h4, hO _ h4, hC _ h4, hF _ h4] with n h1 h2 h3 h5
+  linarith [hpt n]
+
+/-- **The chain theorem with the opportunity allowance, for weighted samples.**  If the regret
+of the selector's act in his sample exceeds the comparison rule's regret on the reference
+sample by at most `εT` in the limit, the best available payoff in his sample falls below that
+on the reference sample by at most `εO`, and the two shortfall averages are at most `εC` and
+`εF`, then the average payoff of what is done less the comparison rule's is in the limit at
+least `-εT - εO - εC - εF`.  No balance of the outcome between the samples is assumed. -/
+theorem chain_opp {ι : Type*} (s : ℕ → Finset ι) (w : ℕ → ι → ℝ)
+    (hw : ∀ n, ∀ k ∈ s n, 0 ≤ w n k) (uB uS uC uA : ι → ℝ) (refB ref : ℕ → ℝ)
+    {εT εO εC εF : ℝ}
+    (hR : ∀ η > 0, ∀ᶠ n in atTop,
+      ∑ k ∈ s n, w n k * (uB k - uS k) - (refB n - ref n) ≤ εT + η)
+    (hO : ∀ η > 0, ∀ᶠ n in atTop, refB n - ∑ k ∈ s n, w n k * uB k ≤ εO + η)
+    (hC : ∀ η > 0, ∀ᶠ n in atTop, ∑ k ∈ s n, w n k * short (uS k) (uC k) ≤ εC + η)
+    (hF : ∀ η > 0, ∀ᶠ n in atTop, ∑ k ∈ s n, w n k * short (uC k) (uA k) ≤ εF + η) :
+    ∀ η > 0, ∀ᶠ n in atTop,
+      -εT - εO - εC - εF - η ≤ ∑ k ∈ s n, w n k * uA k - ref n :=
+  chain_opp_limit (Rg := fun n => ∑ k ∈ s n, w n k * (uB k - uS k) - (refB n - ref n))
+    (O := fun n => refB n - ∑ k ∈ s n, w n k * uB k)
+    (C := fun n => ∑ k ∈ s n, w n k * short (uS k) (uC k))
+    (F := fun n => ∑ k ∈ s n, w n k * short (uC k) (uA k))
+    (P := fun n => ∑ k ∈ s n, w n k * uA k - ref n)
+    (fun n => by
+      have h := chain_avg (s n) (w n) (hw n) uS uC uA
+      have e : ∑ k ∈ s n, w n k * (uB k - uS k)
+          = ∑ k ∈ s n, w n k * uB k - ∑ k ∈ s n, w n k * uS k := by
+        rw [← sum_sub_distrib]
+        exact sum_congr rfl fun k _ => by ring
+      show -(∑ k ∈ s n, w n k * (uB k - uS k) - (refB n - ref n))
+          - (refB n - ∑ k ∈ s n, w n k * uB k)
+          - ∑ k ∈ s n, w n k * short (uS k) (uC k)
+          - ∑ k ∈ s n, w n k * short (uC k) (uA k) ≤ ∑ k ∈ s n, w n k * uA k - ref n
+      rw [e]
+      linarith)
+    hR hO hC hF
+
+/-! ## A witness in which the opportunity term is attained -/
+
+namespace OppWitness
+
+/-- In his sample the one act pays `0` at every occasion: it is the best act, the selector's,
+the one she authorises and the one done. -/
+def u0 (_ : ℕ) : ℝ := 0
+
+theorem short_zero (k : ℕ) : short (u0 k) (u0 k) = 0 := by
+  unfold short u0
+  simp
+
+/-- The hypothesis package of `chain_opp` is inhabited by the moved outcome: one act, paying
+`1` at every occasion of the reference sample and `0` at every occasion of his.  Every regret
+and both shortfalls are `0`; the opportunity allowance is `1`. -/
+theorem inhabited :
+    ∀ η > 0, ∀ᶠ n in atTop,
+      -(0 : ℝ) - 1 - 0 - 0 - η ≤ ∑ k ∈ range (n + 1), Witness.w n k * u0 k - 1 :=
+  chain_opp (fun n => range (n + 1)) Witness.w (fun n k _ => by unfold Witness.w; positivity)
+    u0 u0 u0 u0 (fun _ => 1) (fun _ => 1)
+    (fun η hη => Eventually.of_forall fun n => by
+      have h : ∑ k ∈ range (n + 1), Witness.w n k * (u0 k - u0 k) = 0 := by simp [u0]
+      linarith)
+    (fun η hη => Eventually.of_forall fun n => by
+      have h : ∑ k ∈ range (n + 1), Witness.w n k * u0 k = 0 := by simp [u0]
+      linarith)
+    (fun η hη => Eventually.of_forall fun n => by
+      have h : ∑ k ∈ range (n + 1), Witness.w n k * short (u0 k) (u0 k) = 0 := by
+        simp [short_zero]
+      linarith)
+    (fun η hη => Eventually.of_forall fun n => by
+      have h : ∑ k ∈ range (n + 1), Witness.w n k * short (u0 k) (u0 k) = 0 := by
+        simp [short_zero]
+      linarith)
+
+/-- The bound is attained: what is done pays `0` against a comparison of `1`. -/
+theorem attained (n : ℕ) : ∑ k ∈ range (n + 1), Witness.w n k * u0 k - 1 = -(1 : ℝ) := by
+  have h : ∑ k ∈ range (n + 1), Witness.w n k * u0 k = 0 := by simp [u0]
+  rw [h]
+  norm_num
+
+end OppWitness
+
 end Workspace.Deference.Contrib.ChainPreservation
 
 #print axioms Workspace.Deference.Contrib.ChainPreservation.short_nonneg
@@ -173,3 +277,8 @@ end Workspace.Deference.Contrib.ChainPreservation
 #print axioms Workspace.Deference.Contrib.ChainPreservation.Witness.short_F
 #print axioms Workspace.Deference.Contrib.ChainPreservation.Witness.inhabited
 #print axioms Workspace.Deference.Contrib.ChainPreservation.Witness.attained
+#print axioms Workspace.Deference.Contrib.ChainPreservation.chain_opp_limit
+#print axioms Workspace.Deference.Contrib.ChainPreservation.chain_opp
+#print axioms Workspace.Deference.Contrib.ChainPreservation.OppWitness.short_zero
+#print axioms Workspace.Deference.Contrib.ChainPreservation.OppWitness.inhabited
+#print axioms Workspace.Deference.Contrib.ChainPreservation.OppWitness.attained
