@@ -636,6 +636,29 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
+- **How is the gap between the inductor results and the corrigibility framework to be closed, if at all? (2026-12-07).**
+  The results for an adviser whose forecasts come from a market
+  (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md` §1, *The gap to the framework*, and §7)
+  keep the statement's own terms, by rule 8 of `2026-12-05--design-theorem-exploration-rulings`:
+  no predicate of legitimacy is defined, and nothing shows that an approval obtained under the
+  forecast constraint is legitimate in the framework's sense. Three further differences: her
+  evaluation is a bounded recorded quantity with no legitimacy-dependent separation of its
+  range; a penalty above one gives the stated bounds and not the framework's strict priority,
+  which needs the penalty above one plus the lower range of the evaluation; and the authority
+  inequality is in terms of his own estimates of the reference plan's score, so that a fixed
+  numerical tolerance needs a lower bound on those estimates that is no hypothesis. Outside
+  review 67 holds that the document cannot stand as the corrigibility and non-manipulation
+  design theorem while this is unresolved, and can stand as a collection of conditional
+  results. Candidates: leave the gap stated and present the results as conditional; state a
+  map from the forecast constraint to the framework's predicate, which reverses rule 8; or
+  strengthen the hypotheses (the penalty, a lower bound on the reference estimate) so that the
+  framework's tolerance is recovered with the predicate still undefined.
+  Decision required: which.
+  *Turns on:* what the write-up of the account is to claim and what a reader of the framework
+  will accept as filling its legitimacy predicate — where the program is going, which the round
+  does not have; the ruling it would reverse is the maintainer's.
+  <!-- decision: open--inductor-results-gap-to-corrigibility-framework; touches: node:design.bounded-authority-violations, node:design.protected-judgments-in-fact, item:198; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer

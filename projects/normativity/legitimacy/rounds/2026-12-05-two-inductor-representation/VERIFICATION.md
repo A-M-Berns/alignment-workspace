@@ -19,7 +19,8 @@ category II, statements about the principal's market, and no hypothesis of their
 the other ten.
 The lemma in
 its smallest form is registered separately and its register is `CURRENT.md`. `RESULT.md` states
-the fourteen results together in words, each with its status. Names are provisional.
+the fourteen results together in words, each under the protocol it is proved for and with one
+status per individual claim (its §4.6). Names are provisional.
 
 | claim | statement of record |
 |---|---|
@@ -62,7 +63,13 @@ the fourteen results together in words, each with its status. Names are provisio
   line for each of its 88 declarations; 78 report a subset of
   `[propext, Classical.choice, Quot.sound]` and 10 no axiom. No `sorry`, no `axiom`, no
   `maxHeartbeats`.
-- Exact arithmetic: `python3 run.py` in this directory (96 checks), or `python3 tests/run.py`.
+- Exact arithmetic: `python3 run.py` in this directory (103 checks), or `python3 tests/run.py`.
+  The checks named `r66.*` and `r67.*` are for the corrections after outside reviews 66 and 67:
+  downward rounding and the mesh bound, the orientation of the one-sided forecast conditions,
+  charge control of sampled worsening, the aggregate obstruction, the evaluation bound with the
+  known-answer gains and the self-referential question, a stake that gains on the silent sample
+  where the displayed conditions hold, and the authority inequality with the tolerance it gives
+  under a lower bound on the reference estimate.
   The checks named `r65.*` are for the corrections after outside review 65: the exploration odds
   as one expression for a finite menu, the decomposition behind the bound `(1 − p) εbar + p c0`,
   the random construction in which the label hypothesis fails, the block schedule of a vanishing

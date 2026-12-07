@@ -31,6 +31,14 @@ ti.*       TWOINDUCTOR.md and TwoInductor.lean, the principal as a market: the i
            sample; a block on which the questions are balanced against her prices; the chain
            from calibration and balance to the charge; the step from mean square to mean.
 
+r66.*      the corrections after outside review 66 (TWOINDUCTOR.md): downward rounding and the mesh
+           bound; the orientation of the one-sided forecast conditions; charge control of sampled
+           worsening; the aggregate obstruction; the evaluation bound; the known-answer gains; the
+           self-referential question.
+r67.*      the corrections after outside review 67 (RESULT.md): a stake that gains on the silent
+           sample where the displayed conditions hold; the authority inequality and the fixed
+           tolerance it gives under a lower bound on the reference estimate.
+
 Every number is a fractions.Fraction; the random draws are seeded and rational.
 """
 import itertools
@@ -1012,6 +1020,105 @@ for _ in range(200):
 check("r65.difference: with q = 1 the modified environment's probability less the original's is the "
       "probability of reaching the surgery without the event, zero when the original completes the event "
       "after the departure with probability 1", badq == 0 and F(1, 2) * 1 - F(1, 2) * 1 == 0)
+
+
+# ---- r66: the corrections after outside review 66 ----
+
+badr = 0
+for k_ in range(200):
+    P_ = 1 - F(1, k_ + 2)                                   # his underlying price; the truth is 1
+    if (1 * P_).__floor__() != 0:                           # mesh 1, rounded down: the published number
+        badr += 1
+for _ in range(300):
+    P_, z_, M_ = rnd(), F(rng.randrange(2)), rng.randrange(1, 40)
+    q_ = F((M_ * P_).__floor__(), M_)
+    if abs(q_ - P_) > F(1, M_) or (q_ - z_) ** 2 > 2 * (P_ - z_) ** 2 + 2 * F(1, M_ * M_):
+        badr += 1
+check("r66.rounding: with truth 1, underlying price 1 - 1/(k + 2) and mesh 1 every published number is 0; "
+      "and (q - z)^2 <= 2 (P - z)^2 + 2 / M^2 for q = floor(M P) / M", badr == 0)
+
+LA_, LR_, hs_, h0_ = F(1, 4), F(0), F(1, 4), F(1)           # losses on the two samples; constant forecasts
+check("r66.orientation: with losses 1/4 and 0 on the two samples and forecasts 1/4 of silence and 1 of the "
+      "reference plan, both residuals L - forecast are at most 0, balance holds, the forecast difference is "
+      "-3/4 and the charge is 0",
+      LA_ - hs_ <= 0 and LR_ - h0_ <= 0 and h0_ - h0_ == 0 and hs_ - h0_ == F(-3, 4)
+      and max(hs_ - h0_, 0) == 0 and not (h0_ - LR_ <= 0))
+
+
+def mean(xs):
+    return sum(xs, F(0)) / len(xs)
+
+
+badc = 0
+for _ in range(200):
+    nA_, nR_ = rng.randrange(1, 9), rng.randrange(1, 9)
+    LA = [rnd() for _ in range(nA_)]
+    HS = [rnd() for _ in range(nA_)]
+    H0A = [rnd() for _ in range(nA_)]
+    LR = [rnd() for _ in range(nR_)]
+    H0R = [rnd() for _ in range(nR_)]
+    D_ = mean(LA) - mean(LR)
+    e_s = mean([l - h for l, h in zip(LA, HS)])             # L - forecast of the executed plan, on A
+    e_0 = mean([h - l for l, h in zip(LR, H0R)])            # reference forecast - L, on R
+    b_ = mean(H0A) - mean(H0R)
+    diff_ = mean([h - g for h, g in zip(HS, H0A)])
+    c_ = mean([max(h - g, 0) for h, g in zip(HS, H0A)])
+    if D_ != diff_ + e_s + e_0 + b_ or D_ - c_ > e_s + e_0 + b_:
+        badc += 1
+check("r66.charge-control: sampled worsening is the average forecast difference on the first sample plus the "
+      "three residuals, and less the average charge it is at most their sum", badc == 0)
+
+alt_ = [F(0) if k_ % 2 == 0 else F(1, 2) for k_ in range(400)]  # forecasts of silence; the reference forecast is 0
+bada = 0 if (mean(alt_) == F(1, 4) and sum(1 for c in alt_ if c <= 0) * 2 == len(alt_)) else 1
+for _ in range(200):
+    cs_ = [rnd() for _ in range(rng.randrange(1, 12))]
+    if F(sum(1 for c in cs_ if c > 0), len(cs_)) < mean(cs_):
+        bada += 1
+check("r66.aggregate: forecasts of silence alternating 0 and 1/2 against a reference forecast 0 have average "
+      "charge 1/4 and charge 0 on half the occasions; and for charges at most 1 the share of positive "
+      "charges is at least the average charge", bada == 0)
+
+badv = 0
+for i_ in range(0, 101):
+    p_ = F(i_, 100)
+    for z_ in (F(0), F(1)):
+        V_ = 1 - (2 * p_ - 1) ** 2
+        up_, dn_ = max(z_ - p_, 0) * (z_ - p_), -max(p_ - z_, 0) * (z_ - p_)
+        if V_ != 4 * p_ * (1 - p_) or not (0 <= V_ <= 4 * abs(p_ - z_)):
+            badv += 1
+        if up_ < 0 or dn_ < 0 or up_ + dn_ != (z_ - p_) ** 2:
+            badv += 1
+    zq_ = F(1) if p_ <= F(1, 2) else F(0)                   # the question "his published number is at most 1/2"
+    if abs(p_ - zq_) < F(1, 2):
+        badv += 1
+check("r66.evaluation-known-answer-selfref: 0 <= 4 p (1 - p) <= 4 |p - z| for a binary z; the two gated gains "
+      "against the answer itself are non-negative and sum to (z - p)^2; and a number q is at distance at "
+      "least 1/2 from the truth value of 'q is at most 1/2'", badv == 0)
+
+# ---- r67: the corrections after outside review 67 ----
+
+zs_ = [F(k_ % 2) for k_ in range(400)]                      # outcomes alternate; her price is 1/2 throughout
+gain_ = mean([(2 * z - 1) * (z - F(1, 2)) for z in zs_])
+orth_ = mean([(F(1, 2) - F(1, 2)) * (z - F(1, 2)) for z in zs_])
+gates_ = max(F(1, 2) - F(1, 2), 0)
+check("r67.stake: with her price 1/2 and outcomes alternating, the stake 2 z - 1 gains 1/2 per silent episode "
+      "while the stake p - 1/2 and the gates towards 1/2 are zero",
+      gain_ == F(1, 2) and orth_ == 0 and gates_ == 0)
+
+badt = 0
+for _ in range(400):
+    lam_ = 1 + rnd() + F(1, 100)
+    delta_, eps_ = rnd(), rnd()
+    N_ = rng.randrange(0, 4)
+    V_ = 1 - rnd() * (1 + delta_)                           # in [-delta, 1]
+    S_ = V_ - lam_ * N_
+    g0_ = -delta_ + rnd() * (1 + delta_)                    # his estimate of the reference plan, at least -delta
+    ga_ = g0_ - eps_ + rnd()                                # within the tolerance of it or above
+    tau_ = (1 - g0_) / lam_
+    if N_ - tau_ > (eps_ + ga_ - S_) / lam_ or tau_ > (1 + delta_) / lam_:
+        badt += 1
+check("r67.authority: N - tau <= (eps + g(a) - S) / lambda when lambda N = V - S, V <= 1 and "
+      "g(a) >= g(0) - eps; and tau <= (1 + delta) / lambda when g(0) >= -delta", badt == 0)
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

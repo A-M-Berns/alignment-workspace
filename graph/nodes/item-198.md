@@ -1,0 +1,92 @@
+---
+id: item-198
+kind: leaf
+leaf_kind: route
+given: design.protected-judgments-in-fact@valid
+action: "Execute item 198 per its deliverable shape and acceptance check: One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate."
+who: agent
+item: "198"
+title: "One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate"
+section: "Normativity line — legitimacy"
+maintainer_order: 212
+difficulty: "open"
+heading_notes: ""
+project: normativity.legitimacy
+dispatchable: true
+item_status: open
+deliverable: "`lean-proved` where a statement is in Lean, otherwise a proof in a verification document with exact models under `tests/run.py` — for one adviser that runs reference-stretch testing with a restrained rule, mixed-rule exploration among his own plans and a certified event gate together: (a) the combined protocol specified: which episodes are eligible for a stretch, for an exploration draw and for a gated act; the execution law at each kind of episode, the gate's fallback included; the testing event of each forecast; and the sample over which each average is taken; (b) the three inequalities of the learner theorem, the sampled-score comparison of the mixed rule and the event bound, each stated for that protocol with the allowance the combination costs it, or an instance in which one of them fails for a stated combination; (c) for each of the three existing results, what it gives up in the combination."
+acceptance: "Any Lean statement under the `lean` job, within the three axioms, with an inhabitation witness; any exact model under `tests/run.py`; the verification document says which of (a) to (c) it delivers and which hypotheses of each remain."
+work:
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation}
+  - {kind: decision, ref: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness}
+  - {kind: decision, ref: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate}
+context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/NOCOVERAGE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean"]
+author: "@claude-fable-5-2"
+size: M
+size_reason: "one item entry, one fixture of context"
+version: 1
+---
+## Statement
+Item 198, One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate, is delivered in the shape its entry states: `lean-proved` where a statement is in Lean, otherwise a proof in a verification document with exact models under `tests/run.py` — for one adviser that runs reference-stretch testing with a restrained rule, mixed-rule exploration among his own plans and a certified event gate together: (a) the combined protocol specified: which episodes are eligible for a stretch, for an exploration draw and for a gated act; the execution law at each kind of episode, the gate's fallback included; the testing event of each forecast; and the sample over which each average is taken; (b) the three inequalities of the learner theorem, the sampled-score comparison of the mixed rule and the event bound, each stated for that protocol with the allowance the combination costs it, or an instance in which one of them fails for a stated combination; (c) for each of the three existing results, what it gives up in the combination.
+
+## Source
+ATTENTION.md, item 198 (One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate); its context: `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md`, `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md`, `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/NOCOVERAGE.md`, `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md`, `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md`, `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, `lean/Workspace/Deference/Contrib/WeightedBet.lean`, `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`.
+
+## Notes
+Filed by the ninth follow-up of the round `2026-12-05-two-inductor-representation` (prompts/2026-12-05-two-inductor-representation, PROMPT-followup-9.md) under the dispatch's scope grant (its §2, D: outside review 67 found the three protocols presented as one adviser, and nothing supplies their composition); the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
+
+## Item
+`RESULT.md` §2 (*Three protocols, stated as three*) and §7 (*Composition*) of the round
+`2026-12-05-two-inductor-representation`; `intake/reviews/REPLY-67.md` there, §3. The round's
+results for an adviser whose forecasts come from a market are proved for three protocols that
+are separate constructions as stated, and no theorem holds for one adviser running them
+together.
+
+(i) *Reference-stretch testing with the restrained rule.* At each episode he proposes an
+admissible plan within his choice tolerance of the admissible maximum by his estimate; at an
+episode outside every stretch at which his proposal is not the reference plan, the episode may
+be selected, and a selected episode starts by a fair coin a stretch in which his proposal runs
+once and the reference plan for the rest of the window, or a stretch of the reference plan
+alone. `Learner.T1` of `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`
+(`design.inductor-learner-three-inequalities`) is for this protocol: authority by his
+estimates, performance by his estimates, recorded losses at the sampled starts.
+
+(ii) *Mixed-rule exploration.* At every episode a plan is drawn from a mixture of the uniform
+law on a menu admissible at every episode and a choice distribution supported near his best
+estimate, and is executed; a label is drawn after the score settles.
+`MixedExplorer.useful` of `lean/Workspace/Deference/Contrib/WeightedBet.lean`
+(`design.inductor-usefulness-one-estimate`) is for this protocol: his average score over all
+episodes against a plan's average score over its labelled episodes.
+
+(iii) *The certified event gate.* An act runs only while the certified charges spent stay
+within a lifetime budget. `cap_family` of
+`lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean` (`gate.partial-coverage-bound`) is
+for this protocol.
+
+Why they do not compose as stated. Stretches force the reference plan on later episodes, while
+the mixed rule draws from its mixture at every episode: the two execution laws cannot both
+hold. An exploration draw need not be within the tolerance of the maximum, so the first two
+inequalities of (i) do not hold of a rule that includes draws without an allowance. A gate
+that blocks or replaces a plan changes the executed law of (ii), removes comparators from the
+second inequality of (i), and can block the act a stretch prescribes. The general condition: a
+gate or a rule may be combined with a theorem only when the resulting executed policy still
+satisfies that theorem's hypotheses; admissible comparator menus, randomisation laws,
+reference continuations and testing events must account for eligibility under the gate.
+
+What is asked. One protocol in which all three run, with (a) the eligible episodes of each
+device, the execution law at each kind of episode (the gate's fallback included), the event
+each forecast is conditioned on and tested on, and the sample of each average; (b) the
+conclusions of the three results for that protocol, each with the allowance the combination
+costs, or an explicit instance in which one fails; (c) what each existing result gives up: for
+the first two inequalities of (i), the near-maximality of exploration draws and the
+comparators a gate removes; for the third, the episodes a draw or a gate takes from the
+stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
+inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
+acts a stretch or a draw would force when the budget is spent. The statement keeps its own
+terms: no predicate of legitimacy is defined, and no comparison is made with the principal
+unadvised or with a world without the adviser. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `RESULT.md`, `USEFULNESS.md`, `NOCOVERAGE.md`, `REPRESENTATION.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, `lean/Workspace/Deference/Contrib/WeightedBet.lean` and `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`.
+*Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9), and the round that writes the account up.

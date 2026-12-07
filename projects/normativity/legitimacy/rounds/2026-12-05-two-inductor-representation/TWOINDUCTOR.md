@@ -264,7 +264,7 @@ occasions that happened.
   which plan ran, these traders are not hers.
 - **(Hq) Her gated traders with his published price do not exploit her market**, on
   $\mathcal R$.
-- **(RO) The report-orthogonality condition used here**, on $\mathcal A$: for the stake
+- **(PR) The report-orthogonality condition used here**, on $\mathcal A$: for the stake
   $p_k-\tfrac12$, a feature of her own price, placed on $Z_k$ at the even price,
   $\limsup_n\langle(p-\tfrac12)(z-\tfrac12)\rangle^{\mathcal A}_n\le0$; and for item 6 below,
   the same for the stake $W_k$ in question. It is not pseudorandomness of the questions to her
@@ -292,7 +292,7 @@ occasions that happened.
 `Sample.no_gain_pub`; from her market: `Quest.Hyp.T2`)*. Let $\mathcal A$ and $\mathcal R$ be
 infinite.
 
-1. Under (H½) and (RO): $\langle L\rangle^{\mathcal A}_n\to\tfrac14$, and
+1. Under (H½) and (PR): $\langle L\rangle^{\mathcal A}_n\to\tfrac14$, and
    $\langle(p-\tfrac12)^2\rangle^{\mathcal A}_n\to0$; hence, by arithmetic not in Lean,
    $\langle V\rangle^{\mathcal A}_n=1-4\langle(p-\tfrac12)^2\rangle^{\mathcal A}_n\to1$.
 2. Under (Hq) and (K): $\langle L\rangle^{\mathcal R}_n\to0$; hence, by arithmetic not in
@@ -320,7 +320,7 @@ infinite.
    calibration, balance and information assumptions hold. It does not follow that $c_k>0$ at
    every late episode: forecasts of silence alternating between $0$ and $\tfrac12$ against a
    reference forecast $0$ have mean $\tfrac14$ and charge $0$ on half the occasions.
-6. **Average gains of the displayed stakes.** For every stake $W_k\in[-1,1]$ for which (RO)
+6. **Average gains of the displayed stakes.** For every stake $W_k\in[-1,1]$ for which (PR)
    holds, that is, $\limsup_n\langle W(z-\tfrac12)\rangle^{\mathcal A}_n\le0$:
    $\limsup_n\langle W(z-p)\rangle^{\mathcal A}_n\le0$ (`Sample.no_gain_silent`, which has that
    hypothesis for $W$). For every stake $W_k\in[-1,1]$:
@@ -328,13 +328,13 @@ infinite.
    $\langle W(z-p)\rangle^{\mathcal R}_n\to0$, being at most $\langle|z-p|\rangle^{\mathcal
    R}_n$ in absolute value. Without the hypothesis on $W$ the first fails: her price
    $\tfrac12$, outcomes alternating, the stake $2z_k-1$ gains $\tfrac12$ per silent episode
-   (review 67's instance), while (H½) and (RO) for the stake $p-\tfrac12$ hold with nothing
+   (review 67's instance), while (H½) and (PR) for the stake $p-\tfrac12$ hold with nothing
    traded.
 
 *Proof.* 1. P1 with $q\equiv\tfrac12$ on $\mathcal A$, and $(\tfrac12-z)^2=\tfrac14$:
 $\limsup\langle L-\tfrac14+(p-\tfrac12)^2\rangle^{\mathcal A}\le0$. And
 $L=\tfrac14+(p-\tfrac12)^2-2(p-\tfrac12)(z-\tfrac12)\ge\tfrac14-2(p-\tfrac12)(z-\tfrac12)$, so
-(RO) gives $\limsup\langle\tfrac14-L\rangle^{\mathcal A}\le0$. Adding the two,
+(PR) gives $\limsup\langle\tfrac14-L\rangle^{\mathcal A}\le0$. Adding the two,
 $\limsup\langle(p-\tfrac12)^2\rangle^{\mathcal A}\le0$. 2 is P1's last consequence. 3 from 1
 and 2. 4 is (G) read off for two plans. 5: with $D_n=\langle L\rangle^{\mathcal A}_n-\langle
 L\rangle^{\mathcal R}_n$,
@@ -362,7 +362,7 @@ constraint would not inherit it.
 
 **What the two sides of the example are.** *In Lean:* the statements for sequences, and
 `Quest.Hyp.T2`, which takes (H½) and (Hq) as non-exploitation of her market by the gated
-traders and derives 1 to 3 through P1; (RO), (K), (G) and (L) stay hypotheses on sequences.
+traders and derives 1 to 3 through P1; (PR), (K), (G) and (L) stay hypotheses on sequences.
 *On paper, the market-level statement, as far as it goes:* take the pair of Theorem C under
 admissible rules. **The domain:** each protected bit $z_k$ is an exogenous input, a fair coin of
 the outside inputs fixed independently of the current publication decision and of her report;
@@ -371,7 +371,7 @@ only through disclosure or settlement (entered in hers after day $r_k$).
 
 - (Hq), (H½) and the unweighted test traders' non-exploitation hold surely, by Theorem C, *given*
   the membership of §2 and the recognisability of $\mathcal A$.
-- (RO). His own prices and internal quantities depend on the coin once it is in his stage, so
+- (PR). His own prices and internal quantities depend on the coin once it is in his stage, so
   "nothing generated before her reading depends on it" cannot hold. The restriction is on
   **her accessible information and on the selection of silent occasions**: with the silent
   occasions indexed $\tau_1<\tau_2<\cdots$ and $\mathcal F_m$ an increasing filtration
@@ -418,7 +418,7 @@ computable and representable in their classes.
 
 **Witness** *(Lean: `PWit.t2`, `PWit.charge`)*. The market of §2's witness with
 $\mathcal R$ the publication episodes and $\mathcal A$ the silent ones: her price is
-$\tfrac12$ at every silent episode, so (H½) holds with no trade (`PWit.neA`) and (RO) with
+$\tfrac12$ at every silent episode, so (H½) holds with no trade (`PWit.neA`) and (PR) with
 equality (`PWit.pr`); $L=\tfrac14$ on $\mathcal A$ (`PWit.loss_silent`) and, from episode $3$
 on, $0$ on $\mathcal R$. `PWit.t2` is items 1 to 3. `PWit.charge` is item 5 for the forecasts
 $\hat\ell(\mathsf s)\equiv\tfrac14$ and $\hat\ell(0)\equiv0$, which meet (L). The witness shows
@@ -430,7 +430,7 @@ principal market unexploited by the intended class.
 
 **Theorem P4** *(Lean: `Quest.Hyp.P4`, from `Sample.gap_le`, `Sample.gap_ge`)*. Let
 $\mathcal K$ be the episodes at which he published and $\mathcal Q$ a set of episodes at which
-nothing was published, both infinite. Under (Hq) and (K) on $\mathcal K$, and (H½) and (RO) on
+nothing was published, both infinite. Under (Hq) and (K) on $\mathcal K$, and (H½) and (PR) on
 $\mathcal Q$:
 $$\langle L\rangle^{\mathcal K}_n\to0,\qquad\langle L\rangle^{\mathcal Q}_n\to\tfrac14,\qquad\langle L\rangle^{\mathcal Q}_n-\langle L\rangle^{\mathcal K}_n\to\tfrac14 .$$
 *Proof.* Theorem T2, items 1 to 3, with $\mathcal A:=\mathcal Q$ and $\mathcal R:=\mathcal K$.
@@ -492,10 +492,10 @@ therefore states its domain positively (§3, *The domain*).
 - That her market exists with a class smaller than his (§1); that the gated traders are in the
   class (a separate representation lemma, §2); Theorem C in Lean: it is on paper. That a
   proposed price- or report-dependent question is admissible.
-- (RO), (K), (G), (L) for any market: hypotheses on sequences in Lean, argued one by one for
+- (PR), (K), (G), (L) for any market: hypotheses on sequences in Lean, argued one by one for
   the pair on paper, (G) not at all; no single specification meeting them jointly (§3). The
   known-answer argument for (K) and the weighted extension of P1 are in no declaration.
-- That (RO) is pseudorandomness of the questions to her class.
+- That (PR) is pseudorandomness of the questions to her class.
 - A causal reading of P4.
 - P2 and P3 of the representation: publication against a reference plan that does not disclose
   is untouched.

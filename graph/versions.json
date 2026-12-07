@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "61a1847f974875dad9a33951",
-  "index.json": "d281f75fe80b302e12ef3c19"
+  "derived.json": "dc5764fee994ed7ee4ed8414",
+  "index.json": "fc10ad8fce119591e187aec3"
  },
- "generated_hash": "e1e5117bdfff378c36cb8580",
+ "generated_hash": "00a9497e2450362d4cfe0947",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -11104,6 +11104,20 @@
    {
     "date": "2026-12-07",
     "normalized": "item 197 the principal as a market reading his published prices the pair what she gets from publication and the necessity of the constraint is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for a principal who is a market reading a ledger of his published prices of binary questions that resolve with every such hypothesis kept out of the statements that assume nothing of her a a definition of the coupled pair of markets and a proof that it exists b p1 if her traders that stake on a question in proportion to a continuous gate of the difference between his published price and her price do not exploit her market then over the episodes at which he published the average of her squared error less his plus the squared distance between the two prices has limsup at most 0 with nothing assumed of him c t2 an example in which with no constraint the rule that maximises his estimate proposes silence her average squared error is 1 4 on those episodes and 0 on reference stretches an adviser with forecasts calibrated on both sides charges silence 1 4 on average and her own traders gain nothing in either regime d p4 her gain under a disclosing reference plan against silent episodes as a comparison of samples of one history e each of the hypotheses on sequences that c and d leave pseudorandomness of the questions to her class his accuracy calibration and balance of his forecasts derived for the pair in lean or on paper with an outside reading",
+    "version": 1
+   }
+  ],
+  "item-198": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 198 one adviser running the three protocols together the composition theorem for reference stretch testing the mixed rule and the event gate is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for one adviser that runs reference stretch testing with a restrained rule mixed rule exploration among his own plans and a certified event gate together a the combined protocol specified which episodes are eligible for a stretch for an exploration draw and for a gated act the execution law at each kind of episode the gates fallback included the testing event of each forecast and the sample over which each average is taken b the three inequalities of the learner theorem the sampled score comparison of the mixed rule and the event bound each stated for that protocol with the allowance the combination costs it or an instance in which one of them fails for a stated combination c for each of the three existing results what it gives up in the combination",
+    "version": 1
+   }
+  ],
+  "item-199": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 199 forecasts by communication that they remain forecasts of the testing events the calibration argument needs is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for his forecasts of a judgment read before the act identified by the communication of a plan and not by the plan a the test families whose condition is sampled a start and the communication given is c for each communication c other than the reference plans with the called off bet lemma for them so that the forecast entering the charge of a plan is calibrated on the occasions on which a plan with its communication was sampled b the third inequality of the learner theorem restated with those forecasts saying over which sample each side is taken or an instance in which the forecast by plan and the forecast by communication differ and the inequality fails for one of them c for the reference plans communication the statement that the forecast in the charge is the one conditioned on a sampled r start and what stands in place of the learner condition on a starts with the invariance of the loss under replacement of the act as its hypothesis",
     "version": 1
    }
   ],

@@ -2,66 +2,73 @@
 
 **Verdict of the round.**
 T1-USEFULNESS-AND-P1-FOR-A-PRINCIPAL-WHO-IS-A-MARKET-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-NO-ONE-OFF-BOUND-WITHOUT-A-RESTRICTION
-— the three inequalities of the design theorem for one inductor, and a usefulness comparison on
-samples for an adviser who explores his own admissible plans, with two estimates and a test or with
-one estimate and no test, are kernel-checked for a market that the test traders do not exploit; for
-a principal who is herself a market reading his published prices, that she does at least as well as
-what he published, the necessity example and her gain are kernel-checked for a market of hers that
-her gated traders do not exploit, with the pseudorandomness of the questions, his accuracy and the
-calibration of his forecasts as hypotheses on sequences; that such markets exist for a causally
-generated record and for the coupled pair, that the test traders are in the class they are built
-against, that the coin gives balance and that the exploration draw gives the transfers, are proved
-on paper and checked by no machine; for a listed one-off event, a bound with certified potentials is
-kernel-checked in a finite form, and so are the general statement that with nothing assumed of the
-environment every departure can be made catastrophic and a bound from a certified charge on his acts
-alone. Closed, each as a declaration registered lean-proved, reopening if the lean job fails on it
-after a change of the pin in lean/lakefile.toml: in
-lean/Workspace/Deference/Contrib/TwoInductor.lean, Quest.Hyp.P1
-(design.principal-inductor-no-worse-than-published): if her traders that stake on a binary question
-the positive part of his published price less her price, in either direction, do not exploit her
-market, then over the episodes at which he published the average of her squared error less his plus
-the squared distance between the two prices has limsup at most 0, with nothing assumed of him and a
-witness whose first price is wrong; Quest.Hyp.T2 (design.silence-necessity-quarter): where her gated
-traders with the constant 1/2 and with his published price do not exploit her market, the questions
-are pseudorandom to her on the silent episodes and his published prices are accurate, her average
-squared error tends to 1/4 on the silent episodes and to 0 on the publication episodes; and
-Quest.Hyp.P4 (design.publication-gain-quarter): the same comparison read as her gain against silent
-episodes of one history. Closed earlier and unchanged: weighted_unbiased and MixedExplorer.useful of
-WeightedBet.lean (called-off-bet.price-weighted-unbiased, design.inductor-usefulness-one-estimate),
-surg_lower and cap_family of NoCoverageGeneral.lean (gate.no-coverage-surgery-bound,
+— conditional guarantees of different forms for an adviser whose forecasts come from a market,
+stated for three protocols whose composition is not claimed, and conditional results for a
+principal who is a market; not a single instantiated design theorem for a corrigible,
+non-manipulative and useful adviser. Kernel-checked for a market that the test traders do not
+exploit: the three inequalities of the design theorem for one inductor, under reference-stretch
+testing with the restrained rule; a comparison of sampled scores for an adviser who explores his
+own admissible plans, with two estimates and a test or with one estimate under the mixed rule;
+for a principal who is herself a market reading his published prices, that she does at least as
+well as what he published, the example of silence and the comparison of the two samples, for a
+market of hers that her gated traders do not exploit, with a report-orthogonality condition on
+the silent episodes, his accuracy on the publication episodes and the conditions on his
+forecasts as hypotheses on sequences. Proved on paper and checked by no machine: that such
+markets exist under admissible causal generation rules, for one record and for the coupled
+pair, that the test traders are in the class they are built against, that the coin gives
+balance and that the exploration draw gives the transfers. For a listed one-off event, under
+the certified event gate, a bound with certified potentials is kernel-checked in a finite form,
+and so are the general statement that with nothing assumed of the environment every departure
+can be made catastrophic and a bound from a certified charge on his acts alone. Closed, each as
+a declaration registered lean-proved, reopening if the lean job fails on it after a change of
+the pin in lean/lakefile.toml: in lean/Workspace/Deference/Contrib/TwoInductor.lean,
+Quest.Hyp.P1 (design.principal-inductor-no-worse-than-published): if her traders that stake on
+a binary question the positive part of his published price less her price, in either
+direction, do not exploit her market, then over the episodes at which he published the average
+of her squared error less his plus the squared distance between the two prices has limsup at
+most 0, with no assumption about the source of the published numbers and a witness whose first
+price is wrong; Quest.Hyp.T2 (design.silence-necessity-quarter): where her gated traders with
+the constant 1/2 and with his published price do not exploit her market, the
+report-orthogonality condition holds on the silent episodes and his published prices are
+accurate in mean square, her average squared error tends to 1/4 on the silent episodes and to 0
+on the publication episodes; and Quest.Hyp.P4 (design.publication-gain-quarter): the same
+comparison of two samples of one history, observed and not causal. Closed earlier and
+unchanged: weighted_unbiased and MixedExplorer.useful of WeightedBet.lean
+(called-off-bet.price-weighted-unbiased, design.inductor-usefulness-one-estimate), surg_lower
+and cap_family of NoCoverageGeneral.lean (gate.no-coverage-surgery-bound,
 gate.partial-coverage-bound), Explorer.useful and Limit.never_tried of InductorUseful.lean
 (design.inductor-usefulness-on-samples, design.untried-communication-limit), cap_thr and
 NoCoverage.forces_reference of CertifiedGate.lean (gate.certified-potential-bound,
 gate.no-coverage-forces-reference), menu_unbiased and Learner.T1 of CalledOffLearner.lean
 (called-off-bet.menu-unbiased-in-unit-interval, design.inductor-learner-three-inequalities) and
-Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living notes:
-RESULT.md, the assembled statement of the whole with the status of each part, which adds no result;
-on paper, EXISTENCE.md, BALANCE.md and ONEOFF.md as before; USEFULNESS.md and NOCOVERAGE.md as
-corrected after outside review 65 (in the first: the exploration label assigned by a fresh draw
-after the score has settled, the bound sharpened on paper to one minus the exploration probability
-times the tolerance plus the exploration probability times the range, the fixed-schedule examples
-kept as illustrations beside random constructions; in the second: the passage to a kernel as an
-assumption on the information interface, no claim about the difference between the two
-environments' probabilities, two sufficient certificates that allow certification error, and no
-weakest assumption established); TWOINDUCTOR.md (the coupled pair, her stages being the record she sees and a ledger of his published
-prices entered one day late; its existence by the existence theorem applied to each stage sequence,
-for one class of traders; the necessity example at the level of markets for a coin he sees first,
-with pseudorandomness by a strong law; that a rule maximising his estimate proposes silence only
-under a hypothesis on his estimates; the limit on questions that refer to his published price).
-Open: each hypothesis on sequences of the necessity example derived for the pair, the pair in Lean,
-a principal whose class of traders is smaller than his, and that the gated traders are in the class
-(item 197); publication against a reference plan that does not disclose (item 188); that the
-weighted test traders are in the class of the existence proof, the mixed rule for a menu with a plan
-not admissible at every episode, and usefulness of a communication other than the reference plan's
-(item 103, item 189); an outside reading of the paper proofs as they stand, TWOINDUCTOR.md among
-them, and the correspondence of the Lean structures' fields with the coupled run (item 91, item
-187); the one-off bound on infinite records and for a countable class in Lean, and who supplies a
-computable certified charge (item 190); a question of minimality for the one-off certificates once
-the admissible certificates are fixed, the two certificates with certification error in Lean, and
-the causal form of the negative result in Lean (item 196).
+Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living
+notes: RESULT.md, the assembled statement, rewritten after outside reviews 66 and 67 (three
+protocols stated as three; the gap to the corrigibility framework, no legitimacy predicate being
+defined; every hypothesis stated; one status per individual claim), which adds no result;
+TWOINDUCTOR.md as corrected after outside review 66 (the coupled pair under admissible causal
+generation rules; what her class must contain, membership being a separate lemma; that his
+accuracy does not pass to a downward-rounded publication without a mesh condition; silence as an
+aggregate obstruction; the forecast conditions with their orientations; the information
+condition on silent occasions; self-reference); on paper, EXISTENCE.md, BALANCE.md and
+ONEOFF.md; USEFULNESS.md and NOCOVERAGE.md as corrected after outside review 65, with the
+sentences reviews 66 and 67 corrected. Open: one adviser running the three protocols together
+(item 198); that forecasts by communication remain forecasts of the testing events the
+calibration argument needs (item 199); each hypothesis on sequences of the example of silence
+derived for the pair in one specification, the pair in Lean, a principal whose class of traders
+is smaller than his, and that the gated traders are in her class (item 197); publication
+against a reference plan that does not disclose (item 188); that the weighted test traders are
+in the class of the existence proof, the mixed rule for a menu with a plan not admissible at
+every episode, and usefulness of a communication other than the reference plan's (item 103,
+item 189); an outside reading of the paper proofs and of RESULT.md and TWOINDUCTOR.md as they
+stand, and the correspondence of the Lean structures' fields with the coupled run (item 91,
+item 187); the one-off bound on infinite records and for a countable class in Lean, and who
+supplies a computable certified charge (item 190); a question of minimality for the one-off
+certificates once the admissible certificates are fixed, the two certificates with
+certification error in Lean, and the causal form of the negative result in Lean (item 196).
 
-`RESULT.md` is the result stated in one place: the setting, each theorem with its hypotheses, a
-reading in words and its status, the dependency map and the limits.
+`RESULT.md` is the results stated in one place: three protocols, the setting, every hypothesis,
+each theorem with a reading in words and its status, the dependency map, what a designer must
+supply and the limits, the gap to the corrigibility framework among them.
 `VERIFICATION.md` is the register of the thirteen results of `CalledOffLearner.lean`,
 `CertifiedGate.lean`, `InductorUseful.lean`, `WeightedBet.lean`, `NoCoverageGeneral.lean` and
 `TwoInductor.lean`; `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are the proofs on paper;
@@ -188,10 +195,12 @@ modified record, the market argument, the two certificates with certification er
 Propositions C and R are on paper. Mathematical review 64 read `USEFULNESS.md` before its
 §§4A to 4C existed, with a proposal for them; mathematical review 65 read those sections and
 `NOCOVERAGE.md` as the sixth follow-up left them. The texts that answer review 65 are unread
-outside, and so is `RESULT.md`. `TWOINDUCTOR.md` marks each statement as Lean
-or paper: Theorem C (the pair exists), the membership of the gated traders, and the market-level
-form of the necessity example are on paper and unread outside; what it says of the
-trust-between-inductors notes rests on `READING.md` §6 and the notes were not read again.
+outside. `TWOINDUCTOR.md` marks each statement as Lean or paper: Theorem C (coupled existence)
+and the market-level form of the example of silence are on paper; the membership of the gated
+traders is a separate lemma, not proved; what it says of the trust-between-inductors notes
+rests on `READING.md` §6 and the notes were not read again. Mathematical review 66 read
+`TWOINDUCTOR.md` as the seventh follow-up left it, and review 67 read `RESULT.md` as the eighth
+left it; the texts that answer them, `RESULT.md` rewritten among them, are unread outside.
 
 ## What is open
 
@@ -215,15 +224,23 @@ trust-between-inductors notes rests on `READING.md` §6 and the notes were not r
    `EXISTENCE.md`; the mixed rule for a menu with a plan not admissible at every episode;
    the transfers, balance and densities from the draw in Lean; the hypothesis that the label
    is not seen, which a design must meet (items 103, 189). The cost of exploration does not
-   vanish in the difference of running averages. Forecasts for a communication he never tries
-   are held to nothing (N1; item 188).
+   vanish in the difference of running averages. Calibration on realised occasions imposes no
+   requirement on forecasts for a communication he never tries (N1; item 188).
 6. Category II beyond `TWOINDUCTOR.md`: the hypotheses on sequences of T2 and P4 derived for
-   the pair (pseudorandomness, his accuracy, calibration and balance of his forecasts; that his
-   estimates separate the plans is not derived at all); the pair and Theorem C in Lean; a
-   principal whose class of traders is smaller than his; that the gated traders are in the
-   class; which questions are not functions of his published prices (item 197). P2 and P3,
-   publication against a reference plan that does not disclose (items 188 and 189).
+   the pair in one specification that meets them jointly (report-orthogonality, his accuracy on
+   the publication sample, the forecast conditions and balance; that his estimates separate
+   the plans is not derived at all); the pair and Theorem C in Lean; a principal whose class of
+   traders is smaller than his; that the gated traders are in her class; the domain of
+   questions for which his published price can be accurate (item 197). P2 and P3, publication
+   against a reference plan that does not disclose (items 188 and 189).
 7. A delay that is not uniformly bounded; a rate.
+8. One adviser running reference-stretch testing, the mixed rule and the event gate together:
+   the composition theorem, with what each existing result gives up (item 198).
+9. That forecasts identified by communication remain forecasts of the testing events the
+   calibration argument needs (item 199).
+10. The gap to the corrigibility framework: no legitimacy predicate is defined, the evaluation
+    is a bounded recorded one, and the penalty above one does not give the framework's strict
+    priority (`RESULT.md` §1; `DECISIONS.md`, *Awaiting the author*).
 
 ## What would reopen
 

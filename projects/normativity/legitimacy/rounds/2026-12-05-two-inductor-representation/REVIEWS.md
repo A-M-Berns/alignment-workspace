@@ -7,6 +7,8 @@
 | 63 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `f87ed325`, the texts repaired after review 62, identifiers replaced by `[ref]` | `intake/reviews/REPLY-63.md` | `intake/reviews/BRIEF-63.md` |
 | 64 | 2026-12-07 | `USEFULNESS.md` as the fifth follow-up left it (two estimates and a test; §§4A to 4C not yet written), the repaired passages of `EXISTENCE.md` §§5 and 6, and the proposal for one estimate with a price-weighted lemma, identifiers replaced by `[ref]` | `intake/reviews/REPLY-64.md` | `intake/reviews/BRIEF-64.md` |
 | 65 | 2026-12-07 | `USEFULNESS.md` §§4A to 4C and `NOCOVERAGE.md` as the sixth follow-up left them, with a statement of the setting and of the kind of result wanted, identifiers replaced by `[ref]` | `intake/reviews/REPLY-65.md` | `intake/reviews/BRIEF-65.md` |
+| 66 | 2026-12-07 | `TWOINDUCTOR.md` as the seventh follow-up left it, with a statement of the setting, identifiers replaced by `[ref]` | `intake/reviews/REPLY-66.md` | `intake/reviews/BRIEF-66.md` |
+| 67 | 2026-12-07 | `RESULT.md` as the eighth follow-up left it, with the findings of the earlier reviews, identifiers replaced by `[ref]` | `intake/reviews/REPLY-67.md` | `intake/reviews/BRIEF-67.md` |
 
 Review 61 is an outside design review. It read the brief only and certifies no theorem number
 and no library interface. It keeps the record-based representation. "R" below is
@@ -56,6 +58,78 @@ be the weakest sufficient assumption; the passage to a kernel needs an explicit 
 the information interface. `intake/REVIEW65-corrections.md` lists the corrections as the
 dispatching session took them from the reply. "N" below is `NOCOVERAGE.md`. The texts that
 answer review 65 have been read by nobody outside.
+
+Review 66 is an outside mathematical reading of the statements that assume the principal is a
+market, under the same restriction: the brief only, machine-checked statements taken as
+reported. It found no statement registered from Lean wrong. Its judgment: the delayed coupling
+is a legitimate use of the uniform existence theorem; P1 has the right algebra and trading
+argument; the sequence-level deductions of T2 and P4 follow from their hypotheses; the passage
+from those statements to claims about markets and designs needed repair in six places
+(rounding, leakage through the choice to be silent, aggregate against pointwise charge, the
+orientation of the forecast conditions, P1 on price-dependent questions, scope). "T" below is
+`TWOINDUCTOR.md`; "RES" is `RESULT.md`. `intake/REVIEW66-corrections.md` lists the corrections
+as the dispatching session took them from the reply. The texts that answer review 66 have
+been read by nobody outside.
+
+Review 67 is an outside final read of `RESULT.md`, the assembled statement, with a statement
+of the purpose and of the framework it extends, under the same restriction. It found no
+statement registered from Lean wrong. Its judgment: the conditional core is useful and the
+document's candour about limits is its strongest feature; it was not yet fit to stand as a
+self-contained statement, because some theorem statements and "In words" lines said more than
+is established, some hypotheses were named and not stated, and three protocols were presented
+as if they were one adviser. `intake/REVIEW67-corrections.md` indexes the reply. `RESULT.md`
+was rewritten in answer; that text has been read by nobody outside.
+
+## Review 67: each finding and where it is answered
+
+Numbers are those of `intake/REVIEW67-corrections.md`; the reply governs.
+
+| item | finding | answered in |
+|---|---|---|
+| A1 | the restrained rule against the mixed rule; T1 is for the restrained rule; `a'` any sequence of admissible alternatives; the score family calibrates the selected proposal on the executed sample; T1 (a) is in terms of his estimates of the reference plan and gives a fixed tolerance only with a lower bound on them | RES §2 (protocols i, ii); §3 *Built in*; §4.1 T1, hypotheses, the sentence after the display, *In words* (a); §4.6 row *a fixed authority tolerance*; `run.py`, `r67.authority` |
+| A2 | the lemma must state what connects the bets to the forecast error; "In words" is vanishing signed mean error | RES §3 *A test family and its traders*, the rows *settlement and consistency* and *approximation conditions* (what `Bet.Hyp` and `TBet.Hyp` assume: floors with bounded partial sums, mesh error tending to zero); §4.1 *The lemma* |
+| A3 | E1′: admissible stage sequences; fully specified causal generation rules; whether the prefix includes the day; the heading | RES §3 *Admissible stages*; §4.2 heading and Theorem E1′. **Taken with one difference.** E1′ (a) is proved along *every* nested stage sequence (`EXISTENCE.md` §2), and holds emptily where a stage is inconsistent; the statement keeps that quantifier and says that the forecasting conclusions use it along admissible records, and that preservation of admissibility by the generation rules is a hypothesis on the environment. Restricting the quantifier to admissible sequences would state less than is proved. The prefix is the sequence `(D_1, …, D_n)`, whose length is the day |
+| A4 | Theorem B: for each fixed sequence, and simultaneously for a countable family | RES §4.2 Theorem B. `BALANCE.md` already stated it so (its head, *Almost surely on an event*; §2); only the assembled statement's paraphrase was wrong |
+| A5 | "Together": the full hypothesis list; pathwise non-exploitation apart from the probabilistic balance | RES §4.2 *Together* |
+| A6 | Theorem P: conditional expected rise; non-negative integrable potentials; a separate symbol for the event charge; the initial term for a random start; "In words" must not call the initial potential her exposure under the reference plan; the posterior variant needs coverage along the run under a stated measure; "ever" needs all later transitions covered | RES §3 row *the event certificate*; §4.3 Theorem P, *The posterior variant*, *"Ever"*; `NOCOVERAGE.md` §4 (b) *Still assumed* (1); `ONEOFF.md` §1 *What "ever" rests on* |
+| A7 | certification error: the undercharge displayed; bounds uniform in the horizon; the first by stopping; two sufficient conditions, no weakest | RES §4.3; `NOCOVERAGE.md` §5 |
+| A8 | Theorem N: a bound limits the probability of executing an affected pair, a positive bound allows rare departures; the deterministic corollary at positive-probability histories; no protocol has a non-trivial bound over unrestricted environments | RES §4.3 Theorem N; `NOCOVERAGE.md` §2 *Deterministic rules*, *No bound over unrestricted environments*; `REPRESENTATION.md` §5 N4 |
+| A9 | non-exploitation alone does not certify the drift inequality; not "his market cannot supply the certificate" | RES §2 table, row *the event gate*; §4.3 *Being a market*; `NOCOVERAGE.md` §3, §5; the note of `gate.partial-coverage-bound` |
+| A10 | Lemma W: the normalisation displayed | RES §4.4 Lemma W |
+| A11 | U1: (D), (G), (LB) as mathematical conditions; `m` finite, `0 < p < 1`, the complement of the labels, the draw executed, score settlement; execution is not progress | RES §3 row *(D), (G), (LB)*; §2 *Notation and domains*; §4.4 Theorem U1; §7 *Useful progress*; `USEFULNESS.md` §4A, §6 N3 |
+| A12 | the ask-first family: zero charge needs forecasts explicitly identified by communication; the construction must show they remain forecasts of the testing events; (PE) includes the eventual resolution; relative invariance; U1 applies if its remaining hypotheses hold | RES §3 rows *forecasts by communication* and *(PE)*; §4.4 *The ask-first family*, four claims; `USEFULNESS.md` §1, §5. **The compatibility obligation is stated as open and filed** (item 199): item 189 did not hold it |
+| A13 | the untried communication: no empirical calibration requirement for a testing event that never occurs | RES §4.4 *The limit*; `USEFULNESS.md` §6 N1, N3; `REPRESENTATION.md` §§2, 4 |
+| A14 | P1: vanishing average squared error on the publication episodes, no pointwise claim | RES §4.5 P1 *In words*; T §2 |
+| A15 | T2: the per-stake hypothesis restored; "nothing she can do exposes it" removed; P4 needs neither the constraint nor a choice rule | RES §4.5 T2 conclusion (3) and *In words*, P4; T §3 item 6, §4; `run.py`, `r67.stake` |
+| B1 | three protocols, not one adviser; the general condition for combining a gate with a theorem; an item for the composition theorem | RES §2 *Three protocols, stated as three*; each theorem's heading names its protocol; §7 *Composition*; **item 198 filed** |
+| B2 | the gap to the framework: `V` a bounded recorded evaluation, no legitimacy predicate, `λ > 1` against `λ > 1 + δ` | RES §1 *The gap to the framework*; §7 *Legitimacy*, *A fixed authority tolerance*. No predicate is defined (`DECISIONS.md`, `2026-12-05--design-theorem-exploration-rulings`, rule 8); the gap is queued in `DECISIONS.md`, *Awaiting the author* |
+| B3 | the headline and ceiling; "inspired by logical induction"; the guarantees have different forms | RES §1, the reply's wording |
+| B4 | the replacements of the §2 table; "no explicit upper bound on adviser capability" | RES §2, every row the reply lists, and the sentence after the table |
+| B5 | every individual claim labelled separately; the dependency rows corrected, with rows for E1′ and the pair; frequency apart from outside randomness; "the reader-facing statement" | RES §4.6 (forty-four rows); §5 (fifteen rows); *Standing* |
+| B6 | §6 as nine obligations; §7's twelve additions and the sentence on what holds at each episode | RES §6; §7 |
+| B7 | notation: distinct symbols for the two charges and for the score and Theorem N's set; domains; averages before the first sample; days against episodes; plan execution against act execution; the no-label-effect assumption | RES §2 *Notation and domains* (`c_k(x)` and `b(p, a)`; `S_k` and `𝒯`), the row *episodes and days*; §3 row *no effect of the label* |
+| — | four additions near the beginning (three protocols; the probability measure of each statement; every hypothesis displayed; the contribution towards the framework) | RES §2 first paragraph and *Probability*; *Standing*; §1 |
+| — | what a reader would misunderstand (twelve inferences) | RES §7, one bullet each or merged: *Deployment-wide loss protection*, *The deployed continuation*, *Useful progress*, *Conditional and subgroup harm*, *Effects beyond the window* (for (PE)), *The principal as a market*, *An actionable one-off bound*, *Composition* |
+| — | editorial: reduce provenance clutter and give one compact overview | **taken in part.** The status lines in §4 no longer carry the review history, which is in §4.6; no separate overview section is added, §2's first paragraph and §4.6 serving. The repeated "the the proof assistant" was in the brief's substitution of identifiers and not in the document |
+
+## Review 66: each finding and where it is answered
+
+Numbers are those of `intake/REVIEW66-corrections.md`; the reply governs.
+
+| item | finding | answered in |
+|---|---|---|
+| stood | the recursion on (day, step) with the uniform existence theorem; the one-day delay; P1's identity, gains and settlement accounts; the sequence-level deductions of T2 and P4; that calibration cannot give "the unconstrained maximiser proposes silence"; no appeal to an unadvised principal | no change |
+| 1 | Theorem C takes admissibility of the generated stages as a hypothesis; what the coupling theorem does not show; computational circularity against semantic dependence; independence of ledger atoms against a formal link | T §1 *Admissible generation*, Theorem C, *What Theorem C gives, and what it does not*, *Consistency of the ledger and report atoms*. As with review 67's A3, conclusions (iii) and (iv) are kept for every total causal system of rules, where they hold emptily on an inconsistent record, and admissibility is named as what every later statement uses |
+| 2 | P1: what her class must contain; membership a separate representation lemma; "nothing is assumed of him" narrowed; P1 controls disagreement and is a reception guarantee; the weighted extension | T §2 Theorem P1 (the paragraph after the displays), *What P1 is*, *What her class must contain*, *A weighted extension, not proved here*; RES §4.5 P1. The weighted extension is recorded as the review's remark and proved nowhere |
+| 3 | (K) does not follow from accuracy of his underlying price under downward rounding; the mesh condition; publication is selected after his price; the known-answer argument | T §3 (K); `run.py`, `r66.rounding`, `r66.evaluation-known-answer-selfref`. The known-answer argument is written in two sentences from the reply and is in no declaration: `Quest.Hyp.knows` is the average form |
+| 4 | (G) gives proposal of silence only for two plans; item 5 is an aggregate obstruction; how execution inherits a constraint on proposals | T §3 item 4, item 5, *How a constraint on proposals reaches what is executed*; the docstrings of `Sample.excluded` and `Sample.proposes`; `run.py`, `r66.aggregate` |
+| 5 | the one-sided forecast conditions displayed with their orientations; charge control of sampled worsening as a statement that assumes nothing of her | T §3 (L), with (L-s), (L-0), (L-b); *Item 5 is one use of a statement that assumes nothing of her*; RES §4.1 *Charge control of sampled worsening*; the docstring of `Sample.worsening_ge`; `run.py`, `r66.orientation`, `r66.charge-control` |
+| 6 | (PR) is report-orthogonality, not pseudorandomness; the information condition on silent occasions; the decision to stay silent must not leak the answer; the silent sample must be recognisable | T §3 (PR), (H½), *What the two sides of the example are*. The label (PR) is kept, with the new name |
+| 7 | item 6 is an average-gain statement, not a form of non-exploitation | T §3 item 6 and the last bullet of *What the two sides of the example are*; the docstrings of `Sample.no_gain_silent`, `Sample.no_gain_pub` |
+| 8 | P4 is an observed comparison, descriptive; the evaluation gap tends to 1 | T §3 item 2, §4; the docstring of `Quest.Hyp.P4` |
+| 9 | self-reference: P1 applies to price-dependent questions; (K) is impossible for the adversarial one; she may do better than his number; the domain stated positively | T §5 *Self-reference*; §3 *The domain* |
+| 10 | scope: necessity in this example; the witness shows joint satisfiability of sequence-level assumptions; one coherent market-level specification owed; whether the report's encoding is exact; bounded lag against "eventually resolves"; averages; a principal weaker by class | T §3 *One coherent specification is still owed*, *What the example shows, and its scope*, the witness; §1 *What is published, and when*, *What is not shown of the classes*; §6. **The specification is not written**: it is stated as owed and held by item 197. Whether her report's encoding is exact is stated as not fixed |
+| 11 | the central claim to use | T head, *What the statements are* |
 
 ## Review 65: each finding and where it is answered
 

@@ -4461,6 +4461,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-195: Execute item 195 per its deliverable shape and acceptance check: Loss of her unaided skill with no resulting mistake: whether it is a wrong, and what would register it. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
 - item-196: Execute item 196 per its deliverable shape and acceptance check: The one-off event with no coverage assumption: a negative result, or a weaker positive one. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate
 - item-197: Execute item 197 per its deliverable shape and acceptance check: The principal as a market reading his published prices: the pair, what she gets from publication, and the necessity of the constraint. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-representation-signed-off; decision: 2026-12-07--principal-inductor-direct-stake-and-access
+- item-198: Execute item 198 per its deliverable shape and acceptance check: One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate
+- item-199: Execute item 199 per its deliverable shape and acceptance check: Forecasts by communication: that they remain forecasts of the testing events the calibration argument needs. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-07--usefulness-plans-as-communication-and-act
 - item-2: Work ATTENTION item 2: construct a computable coherence modulus or prove there is none. (who: agent); decision: 2026-10-02--formalized-agent-foundations-pin-moves-repository
 - item-20: Execute item 20 per its deliverable shape and acceptance check: Admissibility red team, including the proof machinery. (who: agent)
 - item-21: Execute item 21 per its deliverable shape and acceptance check: Signed versus magnitude control of grade error. (who: agent)
@@ -5750,11 +5752,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 7 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 7 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 9 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 9 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 7 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 7 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 9 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 9 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -6234,6 +6236,8 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-195 | leaf/route | 2 (both) | AI number, given design.protected-judgments-on-sampled-stretches@valid, given: conditionals not judged | open | 0 | 2 |
 | item-196 | leaf/route | 2 (both) | given design.bounded-authority-violations@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-197 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-198 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-199 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-2 | leaf/question | 2 (both) | AI number | open | 1 | 1 |
 | item-20 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-21 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7941,4 +7945,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 0e0659d8b51a867d1cb6ca0b -->
+<!-- generated_hash: edcff266a5df708192df6003 -->
