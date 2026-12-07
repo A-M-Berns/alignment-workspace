@@ -962,3 +962,235 @@ pull request's head are reported in the follow-up's final message.
    `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
    message. If another open pull request also files an item numbered 196, renumber one of them
    before merging the second.
+
+---
+
+# Fifth follow-up of 2026-12-07: usefulness for an inductor adviser, and the paper proofs after their second reading
+
+Dispatch: `PROMPT-followup-5.md` in this directory, verbatim as sent. The sections above are the
+round as it stood before; where this section differs, this section governs.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-5.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); no subagent |
+| date | 2026-12-07 |
+
+**Verdict: T1-AND-USEFULNESS-ON-SAMPLES-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER**
+(`CURRENT.md`). Closed, each a declaration of
+`lean/Workspace/Deference/Contrib/InductorUseful.lean` registered `lean-proved`, reopening if
+the `lean` job fails on it after a change of the pin in `lean/lakefile.toml`: `Explorer.useful`
+(`design.inductor-usefulness-on-samples`) and `Limit.never_tried`
+(`design.untried-communication-limit`). Living notes: `USEFULNESS.md`; `EXISTENCE.md`,
+`BALANCE.md` and `ONEOFF.md` as repaired after mathematical review 63. Open: whether an adviser
+who never proceeds on his own choice can be excluded (items 103 and 189); usefulness of a
+communication other than the reference plan's (item 189); an outside reading of the four
+documents as they now stand (items 91 and 187).
+
+## K1. What was delivered
+
+**E0.** `EXISTENCE.md`, `BALANCE.md`, `ONEOFF.md` repaired; `REVIEWS.md` gains the row for
+review 63 and a table mapping its 24 findings to sections. **A.** `USEFULNESS.md` (285 lines).
+**B.** `InductorUseful.lean`: 97 declarations, 88 reporting
+`[propext, Classical.choice, Quot.sound]` and 9 no axiom; no `sorry`, `axiom` or
+`maxHeartbeats`. **C.** Two registry entries; the entry
+`2026-12-07--usefulness-plans-as-communication-and-act` of `DECISIONS.md`;
+`REPRESENTATION.md`, `VERIFICATION.md`, `README.md`, `CURRENT.md`, `PROVENANCE.md` and `run.py`
+(56 checks) in the round directory; `state/rounds.json`; the root provenance row and the row
+for the Lean file; item nodes 103 and 189; fifteen map nodes and two bridge estimates;
+`ATTENTION.md`, the map's generated files, the state views and the bound count of
+`wiki/Normativity.md` as regenerated.
+
+## K2. The repairs after review 63
+
+Each of the dispatch's seven groups is applied; `REVIEWS.md` maps each finding. Three needed
+more than the replacement text.
+
+- **The execution laws.** `Learner` asks three laws of execution, read from its fields:
+  `sA_runs` (a sampled A-start executes the proposal), `sR_ref` (at a sampled R-start the
+  proposal is not executed), `sA_ne` (no sampled A-start has the reference slot as proposal).
+  It has no field about what runs inside a stretch after its start: the stretch laws bear on
+  reading a later-lag loss as the loss of the stretch started at `k`, and are no hypothesis of
+  `Learner.T1`. `EXISTENCE.md` states the laws as a new condition (E-e) on the execution and
+  selection rules, with the sentence that accurate recording, (E-c), does not give them.
+- **The structural facts** were already part of the family data in Lean: `TBet.d_strictMono`
+  (a field), `spaced` (the inequality the reply writes out) and `Acct.eWealth` (the recursion).
+  They are now named (S1) to (S3) and cited where the proof uses them.
+- **The corollary** is restated with the record event $G_{\rm rec}$ and the conclusion on
+  $G_{\rm rec}\cap\{N_n\to\infty\}\setminus Z$. The field-by-field correspondence stays open and
+  is named a claim requiring inspection.
+
+## K3. The design points: what held, with the statements proved
+
+All in `InductorUseful.lean`, namespace `Workspace.Deference.Contrib.InductorUseful`, each
+within the three axioms. `USEFULNESS.md` §7 has the same verdicts.
+
+**Point 1 held, as a statement about the charge.** `ByCom C U I` extends
+`Explore (C × U) I` with a set `pre` of coordinates and
+`factor : ∀ i ∈ pre, ∀ k x, fhat i k x = fcom i k x.1`. `ByCom.admissible_of_com`: if every
+coordinate is in `pre`, `x` is available at `k` and `x.1 = (σ k).1`, then `c k x = 0` and
+`Admissible k x`. `q_pre`, `charge_pre`, `c_eq_post` give the form for some coordinates. What
+it does not carry: protection in fact for such a plan. `Learner.l2` tests the A-conditioned
+forecast, and for a plan with the reference communication the forecast in the charge is the
+R-conditioned one. That protection rests on a hypothesis on the record, (PE): a judgment read
+before execution does not depend on the act. It is unsound where the request names the act,
+for a reading after execution, and for a later lag.
+
+**Point 2 held with two changes.** The exploration probability is constant, and exploration is
+done only at the episodes where his rule proceeds at all (K4, 2).
+
+**Point 3 failed as dispatched and holds in a two-estimate form.** The dispatch has one
+estimate `g(x)` calibrated on the exploration occasions of `x` and used by (B2) off them. With
+one estimate conditioned on "the plan put forward is `x` and is executed", pooled over
+exploration and own choice, the conclusion is false: a sequence-level instance has exact
+pooled calibration, a maximising choice, exact balance, and a shortfall of `1/20` against a
+cost of `1/50` (`USEFULNESS.md` §6, N2; `run.py`, `use.pooled`). Proved, with two estimates
+(`gE k x` conditioned on "an exploration episode, plan put forward `x`", `gO k y` on "ordinary,
+own choice `y`"):
+
+- `on_samples`, over sequences: from `sO ⊆ sP`, `S ∈ [lo, hi]` on `sP`,
+  `LimsupLE (savg sE (S − gx)) 0`, `LimsupLE (savg sE gx − savg sO gx) 0`,
+  `gx k ≤ go k + ε k` on `sO`, `LimsupLE (savg sO (go − S)) 0`, divergence of `cnt sO`,
+  `LimsupLE (savg sO ε) εbar` and `LimsupLE (1 − cnt sO / cnt sP) ρbar`:
+  `LimsupLE (savg sE S − savg sP S) (εbar + ρbar · (hi − lo))`. The exploration cost is the
+  last term: the share of executed episodes that are not ordinary, times the score range.
+- `Explorer.useful`, the same from a market: for a plan `x` with `adm k x` at every ordinary
+  `k`, under `B2u`, `Balance x`, divergence of `cnt (Ex x)` and `cnt O`,
+  `LimsupLE (savg O ε) εbar`, `LimsupLE rho ρbar`:
+  `LimsupLE (fun n => savg (Ex x) S n − savg P S n) (εbar + ρbar · c0)`. Its two calibrations,
+  `Explorer.cal` and `Explorer.own`, are `menu_unbiased` with the condition matched to the
+  sample.
+
+What the two-estimate form does not exclude: `B2u` holds by construction only for a rule that
+proceeds on his own choice where the test passes. A market that for ever forecasts every own
+choice below some explored plan meets every hypothesis of T1 and of `Explorer`, and he then
+never proceeds; the bound is then the width of the range (`Explorer.rho_of_no_ordinary`;
+`USEFULNESS.md` §6, N3, on paper). **The danger the dispatch names is not excluded.** What
+would exclude it is calibration on the occasions his own prices pick out, by a called-off
+trader whose stake is a continuous function of the day's prices; items 103 and 189 now state
+that lemma.
+
+**Point 4 held**, under point 3's limits: `Explorer.family`, for a `ByCom` whose coordinates
+are all read before execution and whose plans all have the reference communication, gives
+charge zero and admissibility for every plan at every episode and the bound of
+`Explorer.useful` for every plan.
+
+**Point 5 shown as an instance.** `Limit.learner : Learner Slot Unit 0` over the market and
+process of `CalledOffLearner.Wit`; `Limit.t1` is T1's three inequalities on it.
+`Limit.never_tried`: the slot `other` has another communication, is admissible at no episode
+(his forecast of her loss under it is `1`, the reference forecast at most `1/2`, tolerance
+`0`), is never proposed, never runs, and the environment's response to it is score `1` and loss
+`0` against `1/2` and `1/2`.
+
+**The witness.** `UWit.explorer`: acts `Bool`, episodes in threes (an exploration of `true`,
+an ordinary episode on `true`, an exploration of `false`), score `1/2` when `true` runs and
+`0` when `false` runs. `UWit.early_wrong`: on day `0` his exploration estimate of `true` is `0`
+against a realised `1/2`. `UWit.useful`: the bound with `εbar = 0`, `ρbar = 2/3`. The averages
+are `1/2` and `1/3` (`run.py`).
+
+## K4. Deviations from the dispatch, and corrections to it
+
+1. **Two estimates, not one** (design point 3): K3. The choice test `B2u` compares his
+   own-choice estimate of his choice with his exploration estimate of each plan he may try.
+2. **Constant odds, and exploration at open episodes only** (design point 2). The balance of
+   an estimate between the explored occasions and the ordinary ones follows from the draw only
+   when the conditional odds do not depend on the episode (`USEFULNESS.md`, Proposition 2); a
+   vanishing exploration share is not covered, and the cost does not vanish. Exploration at an
+   episode where no own choice passes the test would have no ordinary counterpart.
+3. **`BALANCE.md`'s theorem does not apply as written**: it is for a fair coin between two
+   kinds. Proposition 2 is its proof with $\zeta_k=s_k(C_k-\theta)$ for a constant $\theta$; it
+   is on paper and unread outside.
+4. **`on_samples` has two hypotheses the dispatch does not list**: calibration of the
+   own-choice estimate on the ordinary episodes, and divergence of their count.
+5. **The registry entries of B.6 landed in C**, with their map nodes, so that no pushed head
+   has a registry entry without its nodes.
+6. **`ByCom` is not registered**: it has no inhabitant in the file. `Explorer.family` is
+   likewise beside the record.
+7. **"Would have been better had it run"** (B.5) is the statement about the environment's
+   response function `out`; no run in which the slot executes is constructed.
+8. **Wording.** `PROMPT.md` §3, which binds the follow-ups, asks for "exploration" and not
+   "trial". Deliverables A and B were first committed with "trial" and a structure named
+   `Trier`; the commit after B renames them (`Explorer`, "exploration episode", "exploration
+   occasion"). No statement or proof changed.
+9. **No new item is filed.** The residual blocker is in item 103, whose candidate direction it
+   is, and in item 189.
+10. **`REVIEWS.md` and `REPRESENTATION.md` took part of E0**: the mapping table, and the
+    condition on shifted meshes of §1.
+11. **`wiki/Normativity.md`**: one bound count, 117 to 119, which `checkers.wiki_state_bindings`
+    ties to the registry.
+12. *Corrections to the dispatch.* (a) It attributes to point 4 of
+    `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness` that no maximality is
+    wanted and that the constraint must be shown not to leave him doing nothing; the entry's
+    point 4 says that an inductor adviser shown to end up useful in at least one natural case
+    is a target, and no more. (b) Its item 4 of E0 lists "the reference plan runs on R-starts
+    and inside stretches" among the laws `Learner.T1` needs; `Learner` has no field about the
+    inside of a stretch (K2). (c) Its item 2 of E0 asks that the three structural facts be made
+    part of the fixed family data "if they are not already"; they are. (d) It is dated
+    2026-12-07; its commit is of 2026-12-06, 23:42 local time.
+
+## K5. What this does not establish
+
+- **That he proceeds on his own choice at a positive share of episodes.** The usefulness bound
+  is the trivial one where he does not.
+- **Anything with probability, in Lean.** Balance and the divergences are hypotheses of
+  `Explorer.useful`; Proposition 2 is on paper.
+- **(PE).** That a judgment read before execution does not depend on the act is a hypothesis
+  on the record. With it, zero charge by construction is a statement about his forecast
+  constraint, and protection in fact is assumed, not learned.
+- **Usefulness of a communication other than the reference plan's,** or of an act wrongly
+  forecast harmful at a later lag.
+- **A vanishing cost of exploration,** a rate, optimality, a comparison with a run in which a
+  plan always ran, or an improvement in her outcomes.
+- **That the fields of `Explorer` are the objects of the coupled run,** and that the test
+  traders of its two families are in the class of `EXISTENCE.md`: both are read off, the second
+  from Proposition 4's hypotheses on a family of the same form.
+- **That N2's sequences come from a market the pooled test traders do not exploit.** It is an
+  instance of sequences.
+- **That anyone outside has read `USEFULNESS.md`,** or the three paper proofs as repaired.
+  Review 63 read the texts before this follow-up, with identifiers hidden.
+- **The bridges.** Estimated in the map at `[0.6, 0.88]` for `Explorer.useful` and
+  `[0.8, 0.95]` for `Limit.never_tried`, with reasons.
+
+## K6. New names introduced
+
+All provisional. Lean, in `InductorUseful.lean`: `ByCom` (`pre`, `fcom`, `factor`, `q_pre`,
+`charge_pre`, `c_eq_post`, `admissible_of_com`); `cnt_le_of_imp`, `savg_le_of_le_on`,
+`share_bound`, `on_samples`; `Explorer` with `c0`, `off`, `S`, `Stilde`, `gE`, `gO`, `Ex`,
+`B2u`, `Balance`, `rho`, `cal`, `own`, `useful`, `family`, `rho_of_no_ordinary`; the namespace
+`UWit` (`sF`, `sE`, `act`, `V`, `ψF`, `famZ`, `bE`, `bO`, `explorer`, `b2u`, `balance`, `divE`,
+`divO`, `rho`, `useful`, `early_wrong`, and the lemmas beside them); the namespace `Limit`
+(`Slot`, `com`, `out`, `run`, `swap`, `thrTop`, `bOther`, `bS`, `bA`, `learner`, `b1`, `b2`,
+`balance`, `t1`, `never_tried`, and the lemmas beside them). Registry ids:
+`design.inductor-usefulness-on-samples`, `design.untried-communication-limit`. Map nodes: those
+two with `.record`, `.bridge`, `.complete`, `.improvable`, `.residual`, and the routes
+`.price-selected-calibration`, `.balance-from-draw`, `.usefulness-of-another-communication`.
+The decision anchor `2026-12-07--usefulness-plans-as-communication-and-act`. Words: *exploration
+episode*, *exploration occasion*, *ordinary episode*, *open episode*, *plan put forward*,
+*exploration estimate*, *own-choice estimate*, *choice test*. Labels: in `USEFULNESS.md`, (PE),
+(B2u), Proposition 1, Proposition 2, Theorem U, Corollary F, N1 to N3; in `REPRESENTATION.md`,
+U and U1 to U5, the record atoms $\mathrm{Com}^m_k$, $\mathrm{Expl}_k$, $\mathrm{Ord}_k$; in
+`EXISTENCE.md`, (E-e), (S1) to (S3), $G_{\rm rec}$. Checks: `use.share`, `use.chain`,
+`use.theta`, `use.pooled`, `use.witness`, `use.limit`.
+
+## K7. Gates
+
+Run locally with Python 3.13.
+
+| gate | result |
+|---|---|
+| Lean build of `Workspace.Deference.Contrib.InductorUseful` | built, no warning; 97 axiom reports, all within the three |
+| `python3 tests/audit_axioms.py` | `AXIOM AUDIT: 6041 results across 147 files, all within ['Classical.choice', 'Quot.sound', 'propext']` |
+| `python3 tests/run.py` | `ALL GREEN (86 project(s))`, first run, on the tree as committed except this table, which was filled afterwards; the Lean build is skipped by that runner unless `WORKSPACE_LEAN=1` |
+| `python3 run.py` in the round directory | `ALL PASS`, 56 checks |
+| `python3 -m checkers.graph --root .` | `OK 2826 nodes, 2680 events, 2307 ranked units`; one standing warning, on decision anchors with no node pointing at them (320 of 432) |
+| `python3 -m checkers.workspace_state --check` | valid: 7 projects, 233 modern claims, 141 rounds |
+| `python3 site/build.py` | built, 4095 paths, 0 unresolved |
+
+The CI checks on the pull request's head are reported in the follow-up's final message.
+
+## K8. Outstanding maintainer actions
+
+1. **Merge pull request #156 when it is wanted** (the dispatch reserves it):
+   `gh pr merge 156 --squash`, carrying the Model attribution section into the squashed
+   message. If another open pull request also files an item numbered 196, renumber one of them
+   before merging the second.
