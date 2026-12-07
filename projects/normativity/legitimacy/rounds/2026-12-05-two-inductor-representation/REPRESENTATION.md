@@ -1,5 +1,9 @@
 # The design theorem for logical inductors: a representation
 
+**The result is stated in one place in `RESULT.md`**, beside this file: the setting, each
+theorem with its hypotheses, a reading in words and its status, the dependency map and the
+limits.
+
 **The signed-off representation: definitions and targets.** The maintainer adopted choices (a)
 to (e) of §3 with three amendments (`DECISIONS.md`,
 `2026-12-06--two-inductor-representation-signed-off`) and ruled on existence, embeddedness, the

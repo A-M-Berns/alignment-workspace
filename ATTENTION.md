@@ -2958,7 +2958,7 @@ two certificates in Lean; the infinite horizon.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `REPRESENTATION.md`, `NOCOVERAGE.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
+*Context:* `RESULT.md`, `REPRESENTATION.md`, `NOCOVERAGE.md`, `REVIEWS.md` and `intake/reviews/REPLY-61.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`.
 *Consumed by:* step 4 of the order of proof of that representation, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ### 197. The principal as a market reading his published prices: the pair, what she gets from publication, and the necessity of the constraint — **[open]**
@@ -3010,7 +3010,7 @@ his published prices, for which alone his published price can be accurate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `TWOINDUCTOR.md`, `REPRESENTATION.md`, `EXISTENCE.md` and `READING.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`.
+*Context:* `RESULT.md`, `TWOINDUCTOR.md`, `REPRESENTATION.md`, `EXISTENCE.md` and `READING.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`.
 *Consumed by:* step 6 of the order of proof of that representation, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line

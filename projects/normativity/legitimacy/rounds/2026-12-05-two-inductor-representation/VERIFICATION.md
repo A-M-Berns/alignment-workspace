@@ -18,8 +18,8 @@ three are in `lean/Workspace/Deference/Contrib/TwoInductor.lean` (namespace
 category II, statements about the principal's market, and no hypothesis of theirs enters any of
 the other ten.
 The lemma in
-its smallest form is registered separately and its register is `CURRENT.md`. Names are
-provisional.
+its smallest form is registered separately and its register is `CURRENT.md`. `RESULT.md` states
+the fourteen results together in words, each with its status. Names are provisional.
 
 | claim | statement of record |
 |---|---|
@@ -62,7 +62,13 @@ provisional.
   line for each of its 88 declarations; 78 report a subset of
   `[propext, Classical.choice, Quot.sound]` and 10 no axiom. No `sorry`, no `axiom`, no
   `maxHeartbeats`.
-- Exact arithmetic: `python3 run.py` in this directory (89 checks), or `python3 tests/run.py`.
+- Exact arithmetic: `python3 run.py` in this directory (96 checks), or `python3 tests/run.py`.
+  The checks named `r65.*` are for the corrections after outside review 65: the exploration odds
+  as one expression for a finite menu, the decomposition behind the bound `(1 − p) εbar + p c0`,
+  the random construction in which the label hypothesis fails, the block schedule of a vanishing
+  exploration share, the expected undercharging of one risky transition, the precedent bound
+  given clean precedents, and the difference between the modified environment's probability and
+  the original's.
   The checks named `ti.*` are for the principal as a market: the identity of P1 and the split of
   the position into its two gated stakes on a grid, the witness's prices, losses and averages,
   the two decompositions of her loss on the silent sample, a pseudorandom instance in which the

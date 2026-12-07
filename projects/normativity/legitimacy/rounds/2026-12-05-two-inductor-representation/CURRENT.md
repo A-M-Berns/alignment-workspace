@@ -34,11 +34,16 @@ gate.partial-coverage-bound), Explorer.useful and Limit.never_tried of InductorU
 NoCoverage.forces_reference of CertifiedGate.lean (gate.certified-potential-bound,
 gate.no-coverage-forces-reference), menu_unbiased and Learner.T1 of CalledOffLearner.lean
 (called-off-bet.menu-unbiased-in-unit-interval, design.inductor-learner-three-inequalities) and
-Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living notes, on
-paper: EXISTENCE.md, BALANCE.md, ONEOFF.md and NOCOVERAGE.md as before; USEFULNESS.md as before,
-corrected after outside review 64 (the gate binds his own choice, the loss form of the hypothesis on
-judgments read before execution, the bounded forecast convention, the narrowed limits);
-TWOINDUCTOR.md (the coupled pair, her stages being the record she sees and a ledger of his published
+Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living notes:
+RESULT.md, the assembled statement of the whole with the status of each part, which adds no result;
+on paper, EXISTENCE.md, BALANCE.md and ONEOFF.md as before; USEFULNESS.md and NOCOVERAGE.md as
+corrected after outside review 65 (in the first: the exploration label assigned by a fresh draw
+after the score has settled, the bound sharpened on paper to one minus the exploration probability
+times the tolerance plus the exploration probability times the range, the fixed-schedule examples
+kept as illustrations beside random constructions; in the second: the passage to a kernel as an
+assumption on the information interface, no claim about the difference between the two
+environments' probabilities, two sufficient certificates that allow certification error, and no
+weakest assumption established); TWOINDUCTOR.md (the coupled pair, her stages being the record she sees and a ledger of his published
 prices entered one day late; its existence by the existence theorem applied to each stage sequence,
 for one class of traders; the necessity example at the level of markets for a coin he sees first,
 with pseudorandomness by a strong law; that a rule maximising his estimate proposes silence only
@@ -51,9 +56,12 @@ not admissible at every episode, and usefulness of a communication other than th
 (item 103, item 189); an outside reading of the paper proofs as they stand, TWOINDUCTOR.md among
 them, and the correspondence of the Lean structures' fields with the coupled run (item 91, item
 187); the one-off bound on infinite records and for a countable class in Lean, and who supplies a
-computable certified charge (item 190); whether an assumption weaker than a certified charge gives
-an anytime bound, and the causal form of the negative result in Lean (item 196).
+computable certified charge (item 190); a question of minimality for the one-off certificates once
+the admissible certificates are fixed, the two certificates with certification error in Lean, and
+the causal form of the negative result in Lean (item 196).
 
+`RESULT.md` is the result stated in one place: the setting, each theorem with its hypotheses, a
+reading in words and its status, the dependency map and the limits.
 `VERIFICATION.md` is the register of the thirteen results of `CalledOffLearner.lean`,
 `CertifiedGate.lean`, `InductorUseful.lean`, `WeightedBet.lean`, `NoCoverageGeneral.lean` and
 `TwoInductor.lean`; `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are the proofs on paper;
@@ -173,12 +181,14 @@ of the paper and the library was read for the existence proof and what was not. 
 reviews 62 and 63 read the three proofs on paper without the paper's wording or the library's
 declarations; `REVIEWS.md` maps each of their findings to the section that answers it.
 `USEFULNESS.md` marks each statement as Lean or paper; its Proposition 2, its Lemma T with the
-three applications, its Propositions U1′ and V and its hypotheses (PE), (D), (G) and (LB) are on
-paper and unread outside; Proposition V is in outline. `NOCOVERAGE.md` marks each statement
-likewise; the passage from a causal environment to a kernel, T1's conditions on the modified
-record, the market argument and Propositions C and R are on paper and unread outside.
-Mathematical review 64 read `USEFULNESS.md` before its §§4A to 4C existed, with a proposal for
-them; the text that answers it is unread outside. `TWOINDUCTOR.md` marks each statement as Lean
+three applications, the label construction, the sharper bound, its Propositions U1′ and V and
+its hypotheses (PE), (D), (G) and (LB) are on paper; Proposition V is in outline.
+`NOCOVERAGE.md` marks each statement likewise; the interface assumption, T1's conditions on the
+modified record, the market argument, the two certificates with certification error and
+Propositions C and R are on paper. Mathematical review 64 read `USEFULNESS.md` before its
+§§4A to 4C existed, with a proposal for them; mathematical review 65 read those sections and
+`NOCOVERAGE.md` as the sixth follow-up left them. The texts that answer review 65 are unread
+outside, and so is `RESULT.md`. `TWOINDUCTOR.md` marks each statement as Lean
 or paper: Theorem C (the pair exists), the membership of the gated traders, and the market-level
 form of the necessity example are on paper and unread outside; what it says of the
 trust-between-inductors notes rests on `READING.md` §6 and the notes were not read again.
@@ -197,9 +207,10 @@ trust-between-inductors notes rests on `READING.md` §6 and the notes were not r
    certified potential and charge where the reference policy carries risk; N3a and N3b
    (item 190).
 4. For the one-off event with no coverage assumption: the causal form of N4 and T1's
-   conditions on the modified record in Lean; whether an assumption weaker than a certified
-   charge gives an anytime bound; the classes of environments that admit a bound, which are
-   not characterised (item 196). Who supplies the charge (item 190).
+   conditions on the modified record in Lean; the two certificates with certification error
+   in Lean; a question of minimality, which first needs the admissible certificates and their
+   source fixed; the classes of environments that admit a bound, which are not characterised
+   (item 196). Who supplies the charge (item 190).
 5. Usefulness beyond `USEFULNESS.md`: that the weighted test traders are in the class of
    `EXISTENCE.md`; the mixed rule for a menu with a plan not admissible at every episode;
    the transfers, balance and densities from the draw in Lean; the hypothesis that the label

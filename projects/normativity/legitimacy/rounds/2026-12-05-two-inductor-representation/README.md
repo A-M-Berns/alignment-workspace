@@ -1,7 +1,13 @@
 # The design theorem for logical inductors: reading, representation, and the learner conditions
 
-Round `2026-12-05-two-inductor-representation` and its seven follow-ups of 2026-12-06 and
+Round `2026-12-05-two-inductor-representation` and its eight follow-ups of 2026-12-06 and
 2026-12-07.
+
+`RESULT.md` is the assembled statement, and the document to read first: what the result is and
+its ceiling, the setting with what each object is for him and for her, what is built in and
+what is assumed of the record, each theorem with its hypotheses, a reading in words and its
+status, the dependency map, what a designer would have to supply, and what it does not say.
+It adds no mathematics to the documents below.
 
 `READING.md` records, source by source, what the derivation of the learner conditions (L1) to
 (L3) and the balance condition (B4) of `../2026-12-05-design-theorem/STATEMENT.md` would rest on
@@ -15,8 +21,9 @@ abstract theorem is for an inductor, the choices adopted, the obstacles, the tar
 and the order of proof. Its rulings are `DECISIONS.md`,
 `2026-12-06--two-inductor-representation-signed-off` and
 `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`. `REVIEWS.md` lists design
-review 61 and mathematical reviews 62, 63 and 64 and where each of their findings is answered. `intake/`
-holds the amendments as received, each review's brief and reply, and review 61's checks.
+review 61 and mathematical reviews 62, 63, 64 and 65 and where each of their findings is answered. `intake/`
+holds the amendments as received, each review's brief and reply, review 61's checks, and the
+corrections taken from review 65.
 
 `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are proofs on paper, checked by no machine; reviews
 62 and 63 each read an earlier text of them, and nobody outside has read the present ones. They prove: that
