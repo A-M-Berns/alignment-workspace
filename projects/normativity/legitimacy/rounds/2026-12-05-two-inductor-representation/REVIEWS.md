@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | 61 | 2026-12-06 | `REPRESENTATION.md` as signed off, `intake/REPRESENTATION-amendments.md` and `READING.md` §9, identifiers replaced by `[ref]` | `intake/reviews/REPLY-61.md` | `intake/reviews/BRIEF-61.md` |
 | 62 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `caccb491`, identifiers replaced by `[ref]` | `intake/reviews/REPLY-62.md` | `intake/reviews/BRIEF-62.md` |
+| 63 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `f87ed325`, the texts repaired after review 62, identifiers replaced by `[ref]` | `intake/reviews/REPLY-63.md` | `intake/reviews/BRIEF-63.md` |
 
 Review 61 is an outside design review. It read the brief only and certifies no theorem number
 and no library interface. It keeps the record-based representation. "R" below is
@@ -15,8 +16,49 @@ only: it did not check the cited paper's numbering, wording or hypotheses, nor a
 declaration. Its judgment: the core of E1′ is a sound causal existence construction needing
 modest repairs; the application to the test traders was not complete; the argument of
 `BALANCE.md` is sound; the passage to the unending horizon in `ONEOFF.md` is sound, its
-computability example wrong and one remark false. The texts that answer it have been read by
-nobody outside. "E", "B", "O" below are `EXISTENCE.md`, `BALANCE.md`, `ONEOFF.md`.
+computability example wrong and one remark false. "E", "B", "O" below are `EXISTENCE.md`,
+`BALANCE.md`, `ONEOFF.md`.
+
+Review 63 is a second outside mathematical reading, of the texts that answer review 62, under
+the same restriction: the brief only, no paper wording, no library declaration. Its judgment:
+Theorem E1′ (a) has a convincing, self-contained proof; part (b) needs its schedule convention
+stated; Proposition 4's construction works under its intended structural assumptions; the
+sufficient condition under the family table was too weak and the corollary's hypotheses too
+few; no hole in the probability theorems of B, whose application stays conditional on the
+identifications and the execution law; no hole in Theorem O or the non-computability
+arguments of O, with an effectiveness qualification. The texts that answer it have been read
+by nobody outside. What neither reading checked: the paper's numbering and wording; every
+library declaration, the node counts and witness implementations among them; the
+field-by-field correspondence of E §6.
+
+## Review 63: each finding and where it is answered
+
+| document | finding | answered in |
+|---|---|---|
+| E | (D3) does not require the forecast schedule to be strictly increasing; non-forecast days; rules total and single-valued | E §1 (D3), the three sentences before *An environment* |
+| E | $\lambda_\tau\in(0,1]$ uses finite support | E §3.1, Lemma B, *Day $\tau$* |
+| E | "least integer above" must mean strictly above | E §3.0, the definition of $C_n$ |
+| E | the three structural facts must be part of the fixed family data | E §5, (S1) to (S3), each a declaration of the Lean file (`TBet.d_strictMono`, `spaced`, `Acct.eWealth`) |
+| E | (R1) gives the index from the day; recovering earlier forecast days is an omitted step | E §5, emitter step 0, and *Work* in the bounds |
+| E | intermediate expressions on work tapes | E §5, first sentence of the proof |
+| E | $\nu$ is unique on the union of the designated atoms | E §5, (R4) and the sentence after it |
+| E | the clock is independent of $D$ and $P$, inadmissible observations included | E §5, end of the proof |
+| E | the exact constants could not be verified and are unnecessary; the output bound is polynomial | E §5, *Encoded output*, and the paragraph after the proof |
+| E | **a gap in a stated application claim:** time polynomial in $d_{k+s}$ is not time polynomial in $d_k$ | E §5, the paragraph under the family table, replaced; R §1 *Her protected judgments* |
+| E | the sure part's rows on thresholds and ranges do not follow from (E-a) to (E-c) | E §1, sentence after (E-e); E §6, *The record event* $G_{\rm rec}$ |
+| E | accurate recording does not impose the execution protocol | E §1 (E-e); E §6, *The laws `Learner` asks of execution*, read from the fields `sA_runs`, `sR_ref`, `sA_ne` |
+| E | the corollary's hypothesis and conclusion structure | E §6: sure part, the part on $G_{\rm rec}$, the almost-sure part on $\{N_n\to\infty\}\setminus Z$, no common null set |
+| E | the field-by-field correspondence is not the only remaining issue | E §6, last paragraph; §7, rows *test traders* and *corollary*. **Not closed:** the correspondence itself is a claim requiring inspection |
+| E | the day translation of the error allowance as one equation | E head, second paragraph |
+| E | canonical encodings and an ordering of sentences for the rational search | E §1 (C), *Price search* |
+| B | "the third" way the proof could break is not exhaustive | B §5, first paragraph |
+| B | the count of executed proposals rests on the execution implication | B §2, corollary, last sentences of its second paragraph |
+| O | a zero-likelihood convention must be effective | O §2, item 1 |
+| O | why the reference reachability function is the *least* potential | O §2, item 2, *Why least* |
+| O | the value determines the halting bits | O §2, item 2, second example |
+| O | accumulated spending starts rational and is updated by rational charges | O §2, item 3 |
+| O | the countable-mixture bound still needs the threshold definition checked | O §2, item 5 (not treated); O head |
+| E, B, O | library correspondence claims are distinct from the arguments supplied | the *Standing* paragraph of each; E §8, last item |
 
 ## Review 62: each finding and where it is answered
 

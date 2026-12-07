@@ -1,9 +1,12 @@
 # E1′: a market for a causally generated record
 
-**Standing.** Proofs on paper. No machine has checked them. One outside mathematical review
-(review 62, `REVIEWS.md`) read an earlier text with identifiers replaced by `[ref]`; it did not
-check the cited paper's exact wording or the library's declarations, and nobody outside has read
-the present text, which answers it. Provenance `ci-only`. Nothing here is a registered claim.
+**Standing.** Proofs on paper. No machine has checked them. Two outside mathematical readings
+(reviews 62 and 63, `REVIEWS.md`), each of an earlier text with identifiers replaced by `[ref]`.
+The second found the proof of Theorem E1′ (a) convincing and self-contained and Proposition 4's
+construction sound, and asked for the changes now made in (D3), Lemma B, §5 and §6. Neither
+reading checked the cited paper's exact numbering or wording, the library's declarations, the
+node counts of §5, or the correspondence of §6 with the Lean fields; nobody outside has read the
+present text. Provenance `ci-only`. Nothing here is a registered claim.
 "The paper" is Garrabrant, Benson-Tilsen, Critch, Soares, Taylor, *Logical Induction*, arXiv
 1609.03543v5, §3 and §5. "The library" is the pinned checkout under
 `lean/.lake/packages/agentFoundations/`, paths `LogicalInduction/…` relative to it.
@@ -14,7 +17,8 @@ names are provisional.
 
 Days are indexed from $1$, as in the paper, except in §5. The library indexes from $0$: its day
 $n$ is day $n+1$ here, its stage `DP.D n` is $D_{n+1}$, and its error allowance
-`marketMakerError n` $=2^{-(n+1)}$ is $2^{-n}$ of day $n+1$ here.
+`marketMakerError n` is the allowance of day $n+1$ here:
+$\epsilon_{\rm library}(n)=\epsilon_{\rm here}(n+1)=2^{-(n+1)}$.
 
 ## 1. Definitions
 
@@ -80,8 +84,9 @@ countable. On day $n$ the order of generation is:
 - *Validation.* The output is accepted if it decodes to a list of pairs (feature, sentence)
   with every price variable of a day at most $n$; this is decidable from the string. A run that
   is interrupted, does not halt within the clock, or is not accepted has the empty strategy.
-- *Price search.* For a finite set $R$ of sentences, the rational points of $[0,1]^R$ are
-  searched in the order: common denominator $N=1,2,\dots$, and for each $N$ lexicographically.
+- *Price search.* For a finite set $R$ of sentences, listed in the length-then-lexicographic
+  order of their encodings, the rational points of $[0,1]^R$ are searched in the order: common
+  denominator $N=1,2,\dots$, and for each $N$ lexicographically in the numerators.
 - *The empty prefix.* $\Lambda$ of the empty sequence is the belief state that is $0$ everywhere.
 
 **(D2) Causal record-aware traders.** An **observation** on day $n$ is a pair
@@ -102,18 +107,31 @@ generated before step 3 and an outside input $u_k$; an execution rule, giving $x
 $s_k$, $C_k$ and the earlier starts; a record rule, giving the finite set $E_n$ from everything
 generated before step 6 of day $n$, revealed or not, and an outside input $v_n$. The **outside
 inputs** are the sequences $(u_k)$, $(v_n)$ and the coins $(c_k)$, with $C_k:=c_k$ where
-$s_k=1$ and $C_k:=0$ elsewhere. An **environment** is everything here but $\alpha$. It may be
-asked:
+$s_k=1$ and $C_k:=0$ elsewhere. The forecast schedule is a strictly increasing sequence of
+positive integers. On a day that is no forecast day, steps 2 to 5 of (D1) are omitted. Every
+generation rule is a total, single-valued function of the objects available at its step and of
+its outside input. An **environment** is everything here but $\alpha$. It may be asked:
 
 - (E-a) every $D_n$ is propositionally consistent;
 - (E-b) every record atom of episode $k$, the threshold atoms of the losses and of the
   normalised score included, has a literal in $D_{d_{k+\Delta}}$;
 - (E-c) the literals of $\mathrm{Prop}$, $\mathrm A$, $\mathrm R$, $\mathrm{In}$, $\mathrm{Run}$,
   $\mathrm{Exec}$ agree with $a_k$, $s_k$, $C_k$, $x_k$ and the schedule;
-- (E-d) the selection and the coin are as in `BALANCE.md` (H1) and (H2).
+- (E-d) the selection and the coin are as in `BALANCE.md` (H1) and (H2);
+- (E-e) *execution and schedule laws*: a sampled A-start executes the proposal
+  ($s_kC_k=1\Rightarrow x_k=a_k$); the reference slot runs, and the proposal is not executed,
+  at a sampled R-start ($s_k(1-C_k)=1\Rightarrow x_k=0$) and at every later episode of a
+  stretch of either kind; only an eligible episode is selected ($s_k\le e_k$: outside every
+  stretch, with $a_k\ne0$), so no sampled A-start has the reference slot as proposal.
+
+(E-c) says the record is accurate; it does not say what is executed. (E-e) is a condition on
+the execution and selection rules, and accurate recording does not give it: a rule that
+executes another slot at a sampled A-start and records that truthfully meets (E-c).
 
 Under (E-a) and (E-b) each record atom has exactly one literal in $\bigcup_nD_n$: a stage
-containing both would be inconsistent.
+containing both would be inconsistent. Consistency does not make an atom mean what its name
+says: a consistent record may hold the literal of the atom named "$L>1/2$" while the loss is
+$0$.
 
 **(D4) The coupled run.** Given $\Lambda:\mathcal O\to\{\text{belief states}\}$, generation
 rules and a fixed realisation of the outside inputs, the **coupled run** is defined by recursion
@@ -160,8 +178,8 @@ an integer $b\ge1$ the **budget multiplier** $\lambda^{b,k}_n(v)$ is:
   the infimum of the empty set read as $1$.
 
 $B^{b,k}_n:=\lambda^{b,k}_n\cdot S^k_n$. This is the paper's Budgeter (5.2.1; library
-`BudgeterAt`, with the empty infimum as in `EF.listMin`). With $C_n$ the least integer above
-$\max_{k\le n}\sum_{i\le n}\lVert S^k_i\rVert$,
+`BudgeterAt`, with the empty infimum as in `EF.listMin`). With $C_n$ the least integer strictly
+above the maximum, $C_n:=1+\bigl\lfloor\max_{k\le n}\sum_{i\le n}\lVert S^k_i\rVert\bigr\rfloor$,
 $$F_n(D_{\le n},Q_{<n}):=\sum_{k\le n}\Bigl(\sum_{b=1}^{C_n}2^{-k-b}\lambda^{b,k}_n+2^{-k-C_n}\Bigr)S^k_n,\tag{F}$$
 the paper's trading firm (5.3.2; library `TradingFirmAt`, for its own enumeration only). Let
 $R_n$ be the finite set of sentences that some $S^k_n$, $k\le n$, trades or whose day-$n$ price
@@ -195,7 +213,9 @@ $\mathbb W(H_n)>-b$ says $-\mathbb W(S_n)<b+\mathbb W(H_{n-1})$, so the bracket 
 $\lambda_n=1$. This is 2.
 
 *Day $\tau$.* The first clause still fails and the denominators are positive as before, so
-$\lambda_\tau\in(0,1]$ is defined. Fix $\mathbb W\in\mathcal{PC}(D_\tau)$ and put
+$\lambda_\tau$ is defined, and it lies in $(0,1]$: the stage, the trade and the earlier holdings
+involve finitely many atoms, so the infimum is a minimum of finitely many positive numbers (the
+finite scan below), or $1$ when no world is consistent. Fix $\mathbb W\in\mathcal{PC}(D_\tau)$ and put
 $c:=b+\mathbb W(H_{\tau-1})>0$. If $\mathbb W(S_\tau)\ge0$ then
 $\mathbb W(H_{\tau-1})+\lambda_\tau\mathbb W(S_\tau)>-b$. Otherwise
 $\lambda_\tau\le[\max(1,-\mathbb W(S_\tau)/c)]^{-1}$ gives
@@ -425,8 +445,17 @@ entry `(c, σ, v)`, the term `mul c (const (qi v) − price σ (T.d k'))`: the r
 occur in the trades of day `T.d k`.
 
 **The data and the hypotheses.** A family's **fixed data** are `d`, `mesh`, `ψ`, `φ`, `η`,
-`lag`: everything of a `TBet` but `r` and `y`. The **designated atoms** of episode $k$ are the
-atoms occurring in `ψ k` or in `φ k t`, `t < mesh k`.
+`lag`: everything of a `TBet` but `r` and `y`. Three structural facts are part of the fixed
+data, each by a declaration of the file:
+
+- (S1) the forecast days are strictly increasing (`TBet.d_strictMono`, a field);
+- (S2) account `j` bets at the episodes $k\equiv j\pmod{L+1}$, $L=$ `lag` (`TBet.acct`), so
+  $k'<k,\ k'\equiv k\pmod{L+1}\ \Rightarrow\ k'+L+1\le k$ (`spaced`);
+- (S3) the wealth expression of episode $k+1$ contains that of episode $k$ once, multiplied by
+  one factor built from the unit list of episode $k$ (`Acct.eWealth`).
+
+The **designated atoms** of episode $k$ are the atoms occurring in `ψ k` or in `φ k t`,
+`t < mesh k`.
 
 - (R1) *Forecast-day decoding.* From $n$ in unary, whether $n=$ `d k` for some $k$, and that
   $k$, are computable in time polynomial in $n$.
@@ -438,11 +467,12 @@ atoms occurring in `ψ k` or in `φ k t`, `t < mesh k`.
   polynomial in `d k`. A sentence is a propositional formula, so its truth value under an
   assignment to its atoms is computed in time linear in its length.
 - (R4) *Stable and timely literals.* A stage sequence $D$ is **admissible** for the family if
-  there is a truth assignment $\nu$ to the designated atoms such that, for every $k$ and every
-  designated atom $\alpha$ of episode $k$, the literal of $\alpha$ that is true under $\nu$ is
-  in `DP.D (d (k + lag + 1))` and the opposite literal is in no stage.
+  there is a truth assignment $\nu$, defined on the union over $k$ of the designated atoms of
+  episode $k$, such that, for every $k$ and every designated atom $\alpha$ of episode $k$, the
+  literal of $\alpha$ that is true under $\nu$ is in `DP.D (d (k + lag + 1))` and the opposite
+  literal is in no stage.
 
-For an admissible $D$, $\nu$ is unique; `T_D` is the `TBet` with the fixed data and
+For an admissible $D$, $\nu$ is unique on that union; `T_D` is the `TBet` with the fixed data and
 `r k` $:=\nu($`ψ k`$)$, `y k t` $:=\nu($`φ k t`$)$, and $\tau_D:=$ `(T_D.acct up j).trader ε`.
 Under (E-a) and (E-b) with the lags of the table below, the run's stage sequence is admissible.
 
@@ -452,21 +482,26 @@ machine, depending on neither the stages nor the prices, such that for every sta
 admissible for the family and every sequence $P$ of belief states,
 $$T^\kappa[D,P]=\tau_D .$$
 
-*Proof.* **The emitter.** On day $n$:
+*Proof.* **The emitter.** Intermediate expressions are built on work tapes; only the final
+strategy of step 4 is written to the output tape, and "the empty list" below is the empty
+output. On day $n$:
 
-1. Decode by (R1). If $n$ is no forecast day, or $n=$ `d k` with `k % (lag + 1) ≠ j`, write the
-   empty list and halt.
+0. Run the decoder of (R1) on every day $m\le n$ and keep the table of the forecast days
+   `d k'` $\le n$ with their indices. (R1) gives the index from the day, not the day from the
+   index; by (S1) the table lists `d 0`, …, `d k` in order when $n=$ `d k`.
+1. If $n$ is no forecast day, or $n=$ `d k` with `k % (lag + 1) ≠ j`, output the empty list and
+   halt.
 2. For $k'=0,\dots,k-1$ with $k'\equiv j$: compute `mesh k'` and `η k'` (R2); for
    $t<$ `mesh k'` compute `ψ k'` and `φ k' t` (R3); for each atom $\alpha$ occurring in them ask
    "is $\alpha\in$ `DP.D n`?" and "is $\neg\alpha\in$ `DP.D n`?"; if the answers are not exactly
-   one yes, write the empty list and halt; otherwise evaluate `r k'` and `y k' t`. Write the
-   list `units up k' (mesh k')`, pair by pair, and from it the feature `eVal (d k') (·)`. For
-   $k'\not\equiv j$ the feature is `const 0`.
-3. Write `w`, starting from `const 1` and wrapping once per $k'<k$.
+   one yes, output the empty list and halt; otherwise evaluate `r k'` and `y k' t`. Build the
+   list `units up k' (mesh k')`, pair by pair, and from it the feature `eVal (d k') (·)`, the
+   day `d k'` read from the table. For $k'\not\equiv j$ the feature is `const 0`.
+3. Build `w`, starting from `const 1` and wrapping once per $k'<k$ (S3).
 4. Compute `mesh k`, `η k`, `ψ k`, `φ k t`; for each entry of `units up k (mesh k)` write the
-   pair `(mul (mul (const ε) w) c, σ)`.
+   pair `(mul (mul (const ε) w) c, σ)` to the output.
 
-**It emits $\tau_D$.** For $k'\equiv j$, $k'<k$: $k'\le k-$ `lag` $-1$, so
+**It emits $\tau_D$.** For $k'\equiv j$, $k'<k$: by (S2) $k'\le k-$ `lag` $-1$, so by (S1)
 `DP.D (d (k' + lag + 1))` $\subseteq$ `DP.D (d k)`, the stage read. By (R4) the true literal of
 each designated atom of episode $k'$ is in it and the opposite literal is not, so step 2 reads
 $\nu$, does not halt early, and computes `T_D.r k'` and `T_D.y k' t`. Steps 2 to 4 are the
@@ -493,20 +528,26 @@ nondecreasing polynomial bounding the times in (R2) and (R3), so that for every 
   $90m+1$: per entry the coefficient and $7$ more. `eWealth ε k` has at most
   $w(n):=1+n\,(90\,q(n)+6)$: per $k'$ the `eVal` and $5$ more. A trade's coefficient has at most
   $w(n)+41$. The strategy has at most $2q(n)$ entries.
-- *Encoded output.* At most $2q(n)\bigl((w(n)+41)(\ell(n)+c)+p(n)\bigr)$, a polynomial in $n$ of
-  the order $n\,q(n)^2\,p(n)$; the repeated copy of `w` in every entry is counted.
+- *Encoded output.* At most $2q(n)\bigl((w(n)+41)(\ell(n)+c)+p(n)\bigr)$, a polynomial in $n$;
+  the repeated copy of `w` in every entry is counted.
 - *Query cost.* At most $n\,(q(n)+1)$ sentences are evaluated, each with at most $p(n)$ atom
   occurrences, two queries per occurrence, each of cost at most $p(n)+\log_2(n+1)+c$: a
   polynomial.
-- *Work.* The decoding (R1); at most $n\,(q(n)+1)+q(n)+1$ computations of (R2) and (R3), each
-  within $p(n)$; formula evaluation, linear; writing the output, linear in its length up to the
-  polynomial overhead of the machine model. A polynomial.
+- *Work.* The preprocessing of step 0: $n+1$ runs of the decoder (R1), each polynomial in its
+  day $m\le n$, and a table of at most $n+1$ entries; at most $n\,(q(n)+1)+q(n)+1$ computations
+  of (R2) and (R3), each within $p(n)$; formula evaluation, linear; building the intermediate
+  expressions and writing the output, linear in their lengths up to the polynomial overhead of
+  the machine model. A polynomial.
 
-A clock of (C) lies above the sum, and the machine with that clock is the index $\kappa$.
-$\square$
+A clock of (C) lies above the sum, and the machine with that clock is the index $\kappa$. The
+clock is chosen from the fixed data alone; on an observation that is not admissible the same
+bounded loops run or the machine halts early. $\square$
 
-Every bound closes. The proposition is membership in the class $\mathcal C$ of (D2) under the
-encoding conventions of (C); the node counts are recomputed by `run.py` (`ex.nodes`). Not
+Every bound closes at the polynomial level, and that is all the proposition uses: the constants
+$38$, $90$ and the entry count are a claim about the library's definitions that requires
+inspection (`run.py` recomputes them on small cases, `ex.nodes`; neither outside reading could
+see the definitions). The proposition is membership in the class $\mathcal C$ of (D2) under the
+encoding conventions of (C). Not
 checked: that the same emitter meets a polynomial bound in the library's own strategy encoding
 (`strategyOfOutput`, through `unRpn` and `undigitize`), which the theorem here does not use; a
 polynomial-time translation from the tree encoding would give it. Each family has its own
@@ -521,11 +562,18 @@ family.
 | `bA (j,s) x` | $\mathrm A_k\wedge\mathrm{Prop}^x_k$ | $\Lambda^{j,t}_{k+s}$ | $M_{k+s}$ | $d_{k+s+\Delta}$ | $s+\Delta-1$ |
 | `bR (j,s)` | $\mathrm R_k$ | $\Lambda^{j,t}_{k+s}$ | $M_{k+s}$ | $d_{k+s+\Delta}$ | $s+\Delta-1$ |
 
-(R1) to (R3) hold for them when $n\mapsto$ "is $n$ some $d_k$, and which" and $k\mapsto M_k$ are
-computable in time polynomial in $n$ and in $d_k$, $M_{k+H}\le q(d_k)$, and the atom indices are
-computable in polynomial time; for instance $d_k=3k$ and $M_k=k+1$, with $\eta_k=2^{-k}$. A mesh
-that no program computes, or one above every polynomial in the trading day, takes the trader
-out of the proposition. The first row needs threshold atoms of the normalised score
+(R1) holds for them when $n\mapsto$ "is $n$ some $d_k$, and which" is computable in time
+polynomial in $n$. For (R2) and (R3), for each shift $s$ a family uses, the mesh $M_{k+s}$, the
+rational parameters and the formulas of the family at $k$ must be computable from the family's
+episode input in time polynomial in its trading day $d_k$, with their encoded lengths and the
+mesh bounded by polynomials in $d_k$. A bound on the size of $M_{k+s}$ together with an
+algorithm polynomial in the later day $d_{k+s}$ does not give this: where forecast days grow
+faster than every polynomial, time polynomial in $d_{k+s}$ is not time polynomial in $d_k$, and
+one output bit can be that expensive. Alternatively, algorithms with running time polynomial in
+$d_{k+s}$ suffice when, for every shift $s$ used, there is a polynomial $r_s$ with
+$d_{k+s}\le r_s(d_k)$. The example $d_k=3k$, $M_k=k+1$, $\eta_k=2^{-k}$ meets the condition
+($d_{k+s}=d_k+3s$). A mesh that no program computes, or one above every polynomial in the
+trading day, takes the trader out of the proposition. The first row needs threshold atoms of the normalised score
 $\tilde S_k$ itself in the record: thresholds of $V_k$ on the grid $t/M_k$ together with $N_k$
 do not determine them. The representation's §1 names them.
 
@@ -534,11 +582,31 @@ do not determine them. The representation's §1 names them.
 **Corollary 5.** Let the coupled run use $\Lambda$ of Theorem E1′, the adviser's rule of the
 representation's §1, floors $\eta_k=2^{-k}$, the three families of the table of §5 on the one
 forecast schedule $(d_k)$, with $M_k\to\infty$ and (R1) to (R3), and an environment satisfying
-(E-a), (E-b) and (E-c). Read `mkt` as the run's prices, `DP` as the run's stages, and the
-record sequences `P`, `sA`, `sR`, `a`, `V`, `N`, `L`, `r`, `y` off the record.
+(E-a), (E-b), (E-c) and the execution and schedule laws (E-e). Read `mkt` as the run's prices,
+`DP` as the run's stages, and the record sequences `P`, `sA`, `sR`, `a`, `V`, `N`, `L`, `r`, `y`
+off the record: `P k` is $\mathrm{Exec}_k$ (the proposal of episode $k$ is executed), `sA k` is
+$s_kC_k=1$, `sR k` is $s_k(1-C_k)=1$.
 
-*Sure part.* Along every such run, the following fields and hypotheses of `Learner` and
-`Learner.T1` hold:
+**The laws `Learner` asks of execution**, read from its fields:
+
+| field | statement | from |
+|---|---|---|
+| `sA_runs : ∀ k, sA k = true → P k = true` | every sampled A-start executes the proposal | (E-e) |
+| `sR_ref : ∀ k, sR k = true → P k = false` | at a sampled R-start the proposal is not executed: the reference slot runs | (E-e) |
+| `sA_ne : ∀ k, sA k = true → a k ≠ ref` | no sampled A-start has the reference slot as proposal | (E-e), eligibility |
+| `bS_r`, `bA_r`, `bR_r` | the conditions of the three families are realised exactly on "executed and proposal `x`", "sampled A-start and proposal `x`", "sampled R-start" | (E-c), with the three rows above |
+
+`Learner` has no field about what runs inside a stretch after its start. The stretch laws of
+(E-e) are what makes a loss read at a later lag `L j (k + s)` the loss of the stretch started
+at `k`, which is the representation's reading of T1's third inequality and no hypothesis of the
+Lean theorem.
+
+**The record event.** $G_{\rm rec}$ is the event that the numerical ranges hold (`V_le_one`,
+`V_ge`, `N_le`, `L_range`) and that every threshold atom of a loss and of the normalised score
+has the truth value its name says (`bS_reads`, `bA_reads`, `bR_reads`). It does not follow from
+(E-a), (E-b), (E-c).
+
+*Sure part.* Along every such run:
 
 | field or hypothesis | why |
 |---|---|
@@ -546,26 +614,31 @@ record sequences `P`, `sA`, `sR`, `a`, `V`, `N`, `L`, `r`, `y` off the record.
 | `settled`, `consistent` of `hS`, `hA`, `hR` | (E-b) with the lags of §5, and (E-a) |
 | `mesh_S`, `mesh_A`, `mesh_R` | $M_k\to\infty$, the same mesh for every slot |
 | `neS`, `neA`, `neR` | Theorem E1′ (a) and Proposition 4: by (E-a), (E-b) the stages are admissible, and each test trader is a realised trader of $\mathcal C$ |
-| `sA_runs`, `sR_ref`, `sA_ne`, `bS_r`, `bA_r`, `bR_r` | (E-c) and the schedule |
-| `bS_reads`, `bA_reads`, `bR_reads` | the threshold atoms of the loss and of the normalised score mean what they say: a condition on the record |
+| the execution laws of the table above | (E-e) and (E-c) |
 | `h1 : B1A`, `h2 : B2` of `T1` | his rule proposes only admissible slots and one within $\varepsilon_k$ of the best admissible by $g_k$ |
 | `hα` of `T1`; `hε` when the $\varepsilon_k$ are bounded | $\min(W,\alpha_k)\le W$; a bounded sequence has a finite $\bar\varepsilon$ |
 
-The ranges of `V`, `N`, `L` are further conditions on the record.
+On $G_{\rm rec}$, in addition: the ranges of `V`, `N`, `L` and `bS_reads`, `bA_reads`,
+`bR_reads`.
 
 *Almost-sure part.* For each environment that is measurable in the sense of `BALANCE.md` (H0)
-and satisfies (H2), outside a null set that depends on the environment, on the event that
-infinitely many episodes are selected: `h4` for every coordinate, and `hA`, `hR`, `hP`
-(`BALANCE.md`, Theorem B and its corollary).
+and satisfies the conditional fairness (H2), there is a null set $Z$, depending on the
+environment, such that on $\{N_n\to\infty\}\setminus Z$: `h4` for every coordinate, and `hA`,
+`hR`, `hP` (`BALANCE.md`, Theorem B and its corollary; `hP` uses `sA_runs`). The coordinates are
+finitely many, so one $Z$ serves them all. No null set common to all environments is claimed,
+and nothing says that $\{N_n\to\infty\}$ has positive probability.
 
-*Together.* The three inequalities of `Learner.T1` hold for the coupled run outside that null
-set, on the intersection of that event with the event that the record conditions above hold.
-The non-exploitation fields hold surely; the conclusion is almost sure on an event.
+*Together.* Assuming the correspondence below, the three inequalities of `Learner.T1` hold for
+the coupled run on
+$$G_{\rm rec}\cap\{N_n\to\infty\}\setminus Z .$$
+The non-exploitation fields hold on every run; the conclusion is almost sure on an event.
 
-The correspondence of each field with an object of the run is a reading of the Lean
-definitions; no machine checks it, and review 62 could not, the identifiers being hidden from
-it. With separate forecast schedules for the families the sure part's `neS`, `neA`, `neR` stand
-by Proposition 4; the rest of the corollary is stated for one schedule.
+**The correspondence is a claim requiring inspection.** That each field of `Learner` and each
+hypothesis of `Learner.T1` is the object of the run named beside it, and that the tables above
+list every field, is a reading of the Lean definitions. No machine checks it, and neither
+outside reading could: the identifiers were hidden from both. With separate forecast schedules
+for the families the sure part's `neS`, `neA`, `neR` stand by Proposition 4; the rest of the
+corollary is stated for one schedule.
 
 ## 7. Confidence
 
@@ -584,8 +657,8 @@ Classes: *proved here*; *routine by the paper*; *argued, with the gap named*.
 | check 5, resource convention and computability of $\Lambda$ | proved here, as an explicit terminating procedure | (C) and §3.5. Formalised against no machine model; no time bound for the market |
 | check 6, order within a day | proved here | total rules for proposal, selection, execution, history extraction and record; induction on (day, step) |
 | check 7, measurability | proved here | Lemma 3; countability of $\mathcal O$ |
-| test traders in the class | proved here, under (R1) to (R4) | Proposition 4: the emitter's loops, with polynomial bounds on output, queries and work, and the rank check. In the encoding of (C); the library's own strategy encoding is not checked. A mesh not computable in polynomial time, or not polynomially bounded in the trading day, fails (R2) |
-| corollary | argued, with the gap named | the sure part is E1′ (a) with Proposition 4 and conditions on the record; the almost-sure part is `BALANCE.md`. The gap: the field-by-field correspondence with `Learner` is a reading of the Lean definitions that nothing checks |
+| test traders in the class | proved here, under (R1) to (R4) and the structural facts (S1) to (S3) | Proposition 4: the emitter's loops, with polynomial bounds on output, queries and work, and the rank check. The exact node counts and the identity of the emitted list with `Acct.trades` are claims about the library's definitions requiring inspection. In the encoding of (C); the library's own strategy encoding is not checked. A mesh not computable in polynomial time, or not polynomially bounded in the trading day, fails (R2) |
+| corollary | argued, with the gap named | the sure part is E1′ (a) with Proposition 4, the execution laws (E-e) and, on $G_{\rm rec}$, the conditions on the record; the almost-sure part is `BALANCE.md`. The gap: the field-by-field correspondence with `Learner` is a claim requiring inspection of the Lean definitions, which nothing checks |
 
 ## 8. What this does not establish
 
@@ -594,12 +667,14 @@ Classes: *proved here*; *routine by the paper*; *argued, with the gap named*.
 - Anything in Lean. The only kernel-checked existence statement near this one is the Remark of
   §3.5, for traders that read no record, and its gluing step is on paper.
 - A time bound for $\Lambda$, or a rate.
-- That an environment meeting (E-a) to (E-c) and T1's conditions on the record exists; those are
+- That an environment meeting (E-a) to (E-c), (E-e) and T1's conditions on the record exists; those are
   hypotheses on the world.
 - Non-exploitation by traders with more than polynomial time, or with access to anything not
   yet revealed.
 - That the paper's lemmas, as worded, cover a process that is not computable. The proofs of §3
-  do not use them.
+  do not use them. The paper labels and library names beside each step, the witness
+  implementations and the field identities of §6 are correspondence claims requiring
+  inspection, apart from the arguments written out here.
 
 ## 9. Sources
 

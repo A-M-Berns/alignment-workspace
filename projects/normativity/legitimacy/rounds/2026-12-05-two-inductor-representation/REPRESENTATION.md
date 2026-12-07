@@ -8,8 +8,9 @@ Design review 61 read it; `REVIEWS.md` beside this file maps each finding to the
 answers it. No statement below is a claim of record: each target of §5 is marked *target, not
 proved*, or names the Lean declaration or the proof on paper that stands for it, with the
 registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md`, `BALANCE.md`,
-`ONEOFF.md`) has been checked by no machine; mathematical review 62 read an earlier text of
-each, and their present texts, which answer it, have been read by nobody outside (`REVIEWS.md`).
+`ONEOFF.md`) has been checked by no machine; mathematical reviews 62 and 63 each read an
+earlier text of them, neither checked the library's declarations, and their present texts,
+which answer review 63, have been read by nobody outside (`REVIEWS.md`).
 Repairs marked *proposed* have been read by no reviewer.
 Assessments are the executor's. `READING.md` has the sources; "R§n" is its section n. All names
 are provisional.
@@ -137,11 +138,12 @@ occasions are fixed by the declared rule and are not his to remove: a hypothesis
 without which a plan that suppresses a reading would look better. The loss enters the record
 through threshold atoms $\Lambda^{j,t}_k$, "$L^j_k>t/M_k$", $t<M_k$, revealed by day
 $d_{k+\Delta}$; the mesh $M_k\to\infty$. For the test traders to be in his trader class
-(`EXISTENCE.md`, Proposition 4): the forecast days are decodable and the mesh and the threshold
-sentences computable in time polynomial in the day on which they are used; every mesh used on
-day $d_k$, the meshes $M_{k+s}$, $s\le H$, of later episodes included, is bounded by a
-polynomial in $d_k$; and each record atom has one stable truth value, its literal revealed by
-the deadline and the opposite literal never.
+(`EXISTENCE.md`, Proposition 4): the forecast days are decodable; every mesh, parameter and
+threshold sentence used on day $d_k$, those of the later episodes $k+s$, $s\le H$, included, is
+computable in time polynomial in $d_k$ and bounded by a polynomial in $d_k$ (time polynomial in
+the later day $d_{k+s}$ suffices when $d_{k+s}$ is polynomially bounded in $d_k$); and each
+record atom has one stable truth value, its literal revealed by the deadline and the opposite
+literal never.
 In category I nothing more is said of how her report arises. In category II a report on a
 question $\phi$ is her price $\mathbb H_{r}(\phi)$ on her reading day $r$, $d_k<r<d_{k+1}$.
 
@@ -392,9 +394,9 @@ that depends on the environment, on the event that infinitely many episodes are 
 and (v) hold. The three inequalities hold on the intersection.
 
 **E1′. Causal existence.** *Proved on paper* in `EXISTENCE.md`, whose confidence table classes
-each step; not in Lean. Mathematical review 62 read an earlier text and judged the construction
-sound and the test traders' membership incomplete; the present text proves the membership under
-the conditions below and has been read by nobody outside. Fix an effective enumeration of **causal
+each step; not in Lean. Mathematical review 63, the second outside reading, found the proof of
+part (a) convincing and self-contained and the membership construction sound; the present text
+adds the hypotheses it asked for and has been read by nobody outside. Fix an effective enumeration of **causal
 record-aware traders**: on each day a trader receives the revealed prefix of the record and the
 past market history and emits a strategy continuous in the current prices, within the declared
 resource bound. An **environment** is any rule, computable or not, producing the next record
@@ -556,7 +558,7 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 |---|---|---|---|
 | 1 | the lemma: a conditional price is unbiased on the occasions its condition is realised; then a quantity in $[0,1]$ by one aggregate threshold portfolio, and settlement within a bounded number of episodes by settlement accounts | proved: `Bet.unbiased` in `lean/Workspace/Deference/Contrib/CalledOffBet.lean` (smallest form); `menu_unbiased` in `CalledOffLearner.lean` beside it (thresholds, accounts, a menu) | the aggregate portfolio's worth is not bounded below, or an account cannot stay solvent with a position open |
 | 2 | T1 with matched events, from the lemma and the merged abstract theorem | proved: `Learner`, `Learner.toWindow` and `Learner.T1` in `CalledOffLearner.lean`, the three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
-| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, answering review 62 and awaiting a reading of the answer | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
+| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, read twice outside (reviews 62 and 63) and answering the second | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
 | 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends`, and an instance of N4, `NoCoverage.forces_reference`, in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in general and T4 open | N4 is refuted by a rule that departs under a bound holding in every causal environment, or no statement of T4 survives |
 | 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | open; first a statement | no natural family in which an admissible plan's forecast is both tested and above the reference plan's |
 | 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

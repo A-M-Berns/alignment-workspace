@@ -1,9 +1,11 @@
 # (B4) from the coin: the schedule is balanced with probability one
 
-**Standing.** Proofs on paper. No machine has checked them. One outside mathematical review
-(review 62, `REVIEWS.md`) read an earlier text with identifiers replaced by `[ref]` and found
-the argument sound with the qualifications now made in §1, §2, §5 and §6; it did not check the
-library's declarations, and nobody outside has read the present text. Provenance `ci-only`.
+**Standing.** Proofs on paper. No machine has checked them. Two outside mathematical readings
+(reviews 62 and 63, `REVIEWS.md`), each of an earlier text with identifiers replaced by `[ref]`.
+The second found no hole in the probability theorems. Neither checked the library's
+declarations or the identification of the run's sequences with the fields of `Learner`, on
+which the application in §2 is conditional; nobody outside has read the present text.
+Provenance `ci-only`.
 Nothing here is a registered claim. The setting is the coupled run of `EXISTENCE.md` (D1) to
 (D4), and the one fact taken from that file is its Lemma 3 (measurability, §4, check 7). The
 probability used is elementary and proved here in full: no theorem is cited by a label. All
@@ -83,7 +85,9 @@ hypothesis `h4` of `Learner.T1` at $i$. Statement 1 gives the hypotheses `hA` an
 "his proposal is executed in episode `k`" and `cnt` is the number of such `k < n`
 (`DesignExploration.cnt_eq_card`). `Learner` has the field `sA_runs : ∀ k, sA k = true → P k = true`:
 a sampled A-start executes the proposal. So `cnt X.sA n ≤ cnt X.P n` for every `n`, and `hA`
-gives `hP`. That one-line step is on paper; no Lean declaration states it.
+gives `hP`. That one-line step is on paper; no Lean declaration states it. For the coupled run
+the field is the execution law of `EXISTENCE.md` (E-e), a condition on the execution rule:
+Theorem B does not give it, and an accurate record does not either.
 
 The coordinates are finitely many, so with probability one, on $\{N_n\to\infty\}$, `h4` holds
 for every $i$ together with `hA`, `hR` and `hP`. This is the representation's "balanced" over
@@ -184,11 +188,12 @@ in his later proposals and forecasts. All of that is inside $\mathcal F_k$ at ep
 (H2) is fairness *given* $\mathcal F_k$: what the environment cannot do is see the coin of
 episode $k$ before it is tossed. After the toss it may react to it freely; the later terms
 $\zeta_{k'}y_{k'}$ remain martingale differences because $y_{k'}$ and $s_{k'}$ need only be
-$\mathcal F_{k'}$-measurable. Three things would break the proof. The within-day order excludes
-two: a selection indicator fixed after the coin (then $b_k$ and $s_k$ are not
+$\mathcal F_{k'}$-measurable. The within-day order excludes two things that would break the
+proof: a selection indicator fixed after the coin (then $b_k$ and $s_k$ are not
 $\mathcal F_k$-measurable, and selecting only where the coin shows A makes every count
-one-sided), and a forecast computed after the coin. The third, a coin whose bias depends on the
-past, is excluded by (H2) and by nothing else.
+one-sided), and a forecast computed after the coin. Conditional fairness is essential; any
+violation of (H2), a constant bias different from $\tfrac12$ included, can invalidate the
+conclusion, and nothing but (H2) excludes one.
 
 What Theorem B uses is that $s_k$ and $x_k$ are $\mathcal F_k$-measurable, that $C_k$ is
 $\mathcal F_{k+1}$-measurable, and (H2). The selection probability plays no part in it: $p_k$

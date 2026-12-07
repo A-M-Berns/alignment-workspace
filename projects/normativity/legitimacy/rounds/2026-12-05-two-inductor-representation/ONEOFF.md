@@ -1,10 +1,12 @@
 # T3′ for an unending horizon, and the computability of the gate
 
-**Standing.** Proofs on paper. No machine has checked them. One outside mathematical review
-(review 62, `REVIEWS.md`) read an earlier text with identifiers replaced by `[ref]`; it found
-the passage to the unending horizon sound and its computability section wrong in the places
-§2 now replaces. It did not check the library's declarations, and nobody outside has read the
-present text. Provenance `ci-only`. Nothing here is a registered claim. The finite statements
+**Standing.** Proofs on paper. No machine has checked them. Two outside mathematical readings
+(reviews 62 and 63, `REVIEWS.md`), each of an earlier text with identifiers replaced by `[ref]`.
+The second found no hole in Theorem O or in the non-computability arguments, given the finite
+results with their stated hypotheses, and asked for the qualifications now in §2. Neither
+checked the file's declarations: that `prob`, `pexcl`, `Potential` and the threshold set have
+the recurrences and definitions (O2) and §2 attribute to them is a claim requiring inspection.
+Nobody outside has read the present text. Provenance `ci-only`. Nothing here is a registered claim. The finite statements
 used are declarations of `lean/Workspace/Deference/Contrib/CertifiedGate.lean`
 (`VERIFICATION.md` has their register); "the file" below. T3′ is an additional probabilistic
 model and no consequence of logical induction. All names are provisional.
@@ -85,8 +87,10 @@ decidable test of $\mathrm{spent}+c(p,a)\le\Lambda$.
 
 1. **The candidate set.** For a finite class it is computable when the kernels are *effectively
    given*: an algorithm returns the rational $\kappa_\nu(p,a,o)$ from $(\nu,p,a,o)$; the prior
-   weights and $\delta$ are rational; and the posterior at a record of mixture likelihood zero
-   is fixed by a declared convention. Then `lik`, `mix` and `post` are finite sums and products
+   weights and $\delta$ are rational; and at records of mixture likelihood zero the posterior
+   is given by a uniformly computable rational-valued convention, for example the prior. A
+   convention that is merely declared could encode an undecidable set on the impossible
+   records, and the claim is an algorithm at every input record. Then `lik`, `mix` and `post` are finite sums and products
    of rationals and `thr W δ p` is decidable. That each kernel value is rational is not enough:
    a rational-valued function of the record need not be computable. The witness's numbers are
    of this kind (`run.py`).
@@ -96,6 +100,13 @@ decidable test of $\mathrm{spent}+c(p,a)\le\Lambda$.
    reference policy that the event has occurred $n$ decisions after $p$, for the process
    *started at* $p$: at a record of probability zero a conditional probability given the record
    defines nothing. Each term is computable, so the limit is approximable from below.
+   *Why least.* Write $v_n(p)$ for that term and $v:=\sup_nv_n$, and let $U\ge0$ be
+   superharmonic under the reference policy and at least the indicator of the event. By
+   induction on $n$, $v_n\le U$: $v_0$ is the indicator, and $v_{n+1}(p)$ is $1$ on the event
+   and otherwise the reference-step average of $v_n$, which is at most that of $U$, at most
+   $U(p)$. So $v\le U$. The next-step sums are finite, so passing to the limit in them gives the
+   same equation for $v$: $v$ is itself such a potential, and the least. That this is the
+   file's `Potential` is a claim requiring inspection.
    - *No uniform algorithm.* Given a machine $e$, let the kernel under the reference act, at a
      record of length $n$, bring the event with probability $1$ if $e$ halts at step $n$
      exactly and with probability $0$ otherwise. It is rational and computable from $(e,p)$.
@@ -108,12 +119,16 @@ decidable test of $\mathrm{spent}+c(p,a)\le\Lambda$.
      `run.py`), then simulate machine $e$ one step per decision and bring the event if it
      halts. The kernel is rational and computable from the record, which carries the unbounded
      state. The probability of the event ever occurring is
-     $\sum_{e\ge1}3\cdot4^{-e}\,\mathbf 1[e\text{ halts}]$, whose base-$4$ digits are $3$ or $0$
-     as $e$ halts or not: a non-computable real.
+     $r=\sum_{e\ge1}3\cdot4^{-e}h_e$, $h_e=\mathbf 1[e\text{ halts}]$. The value determines the
+     bits: with $h_1,\dots,h_{e-1}$ known, the remainder
+     $r-\sum_{e'<e}3\cdot4^{-e'}h_{e'}$ is at most $\sum_{e'>e}3\cdot4^{-e'}=4^{-e}$ if $h_e=0$
+     and at least $3\cdot4^{-e}$ if $h_e=1$, so an approximation of $r$ within
+     $\tfrac12\,4^{-e}$ decides $h_e$ by the threshold $2\cdot4^{-e}$. A computable $r$ would
+     decide halting; $r$ is a non-computable real.
 3. **What an executable gate needs.** Effectively given rational kernels as in 1; an algorithm
    returning, for each record and act, a rational $c(p,a)$ certified to bound the rise over the
-   candidate set; and a rational budget, so that the acceptance test is a comparison of
-   rationals. Computable real values alone would not make the comparison decidable. The
+   candidate set; and a rational budget. Accumulated spending starts at the rational $0$ and
+   is updated by rational charges, so the acceptance test is a comparison of rationals. Computable real values alone would not make the comparison decidable. The
    certificate may be supplied with the model or constructed by an algorithm; an exact least
    potential is not needed, and any admissible potential serves, the constant $1$ included, at
    the price of a weaker bound. This is the *certificate* of T3′.
