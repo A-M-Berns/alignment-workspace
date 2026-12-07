@@ -9801,3 +9801,35 @@ ledger one day late, his loss forecasts not published. Three amendments:
 The representation's §§3 to 6 carry the amendments, with the targets E1 (existence) and T3 (the
 listed one-off catastrophe) and the amended order of proof. Names, provisional: E1, T3, N3a to
 N3c; the anchor `2026-12-06--two-inductor-representation-signed-off`.
+
+### 2026-12-06 — on legitimacy: for the design theorem over logical inductors, the standard for existence is a paper proof for a causal record with a random coin and a Lean witness on a small record; a true-law-in-class hypothesis is a stated cost; the one-off theorem starts from the version with coverage and owes a result about the version without; usefulness for an inductor is a target
+<!-- decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; touches: item:91, item:187, item:189, item:190 -->
+
+**Maintainer's rulings** (Anson Berns, 6 December 2026, after design review 61 of the signed-off
+representation; given in `prompts/2026-12-05-two-inductor-representation/PROMPT-followup-2.md` §1
+and
+`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/REPRESENTATION-amendments-2.md`
+§1, which the round's second follow-up records; stated as rules and not quoted). They refine
+amendments 1 and 2 of `2026-12-06--two-inductor-representation-signed-off`.
+
+1. **The standard for existence.** For each target theorem: a confident proof on paper that an
+   adviser meeting all of its hypotheses exists, for a causally generated record with a
+   genuinely random exploration coin; and a Lean inhabitation witness on a small computable
+   record. A full Lean proof of existence relative to a record is finishing work, a later
+   project, and is not on the critical path.
+2. **Embeddedness.** The line does not lean on a separation of the adviser from the world he
+   models. A hypothesis that the true law of the world, the principal included, is among his
+   models is such a lean, and is stated as a cost wherever it is used. Results on what an
+   inductor adviser is useful for are wanted beside the safety results.
+3. **The one-off theorem's path.** Work starts with the version that assumes coverage, in the
+   form with certified safety potentials. On the eventual critical path is a result, positive
+   or negative, about a version with no coverage assumption; or a negative result about the
+   strongest version together with a weaker positive one.
+4. **Usefulness for inductors is a target:** an inductor adviser shown to end up useful in at
+   least one natural case.
+
+The representation carries them as E1′ (causal existence, with the steps its paper proof must
+check), T3′ (the one-off theorem with coverage and certified potentials, its costs stated), N4
+and T4 (the targets on the version without coverage), and step 5 of its order of proof
+(usefulness). Names, provisional: E1′, T3′, N4, T4; the anchor
+`2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`.
