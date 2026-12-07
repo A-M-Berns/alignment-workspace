@@ -1,6 +1,6 @@
 # The design theorem for logical inductors: reading, representation, and the learner conditions
 
-Round `2026-12-05-two-inductor-representation` and its three follow-ups of 2026-12-06.
+Round `2026-12-05-two-inductor-representation` and its four follow-ups of 2026-12-06.
 
 `READING.md` records, source by source, what the derivation of the learner conditions (L1) to
 (L3) and the balance condition (B4) of `../2026-12-05-design-theorem/STATEMENT.md` would rest on
@@ -14,15 +14,16 @@ abstract theorem is for an inductor, the choices adopted, the obstacles, the tar
 and the order of proof. Its rulings are `DECISIONS.md`,
 `2026-12-06--two-inductor-representation-signed-off` and
 `2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness`. `REVIEWS.md` lists design
-review 61 and where each of its findings is answered. `intake/` holds the amendments as
-received, the review's brief and reply, and the review's checks.
+review 61 and mathematical review 62 and where each of their findings is answered. `intake/`
+holds the amendments as received, each review's brief and reply, and review 61's checks.
 
-`EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are proofs on paper, checked by no machine and by
-no outside reader: that a market exists which no clocked record-reading trader of a fixed
-enumeration exploits along any causally generated record (E1′), with the test traders'
-membership and a confidence table naming the gaps; that the coin gives the balance condition
-with probability one where infinitely many episodes are selected; and the one-off bound for the
-event ever occurring, with what a computable gate needs.
+`EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` are proofs on paper, checked by no machine; review
+62 read an earlier text of each, and nobody outside has read the present ones. They prove: that
+a market exists which no clocked record-reading trader of a fixed enumeration exploits along
+any causally generated record (E1′), that each test trader is in that enumeration under stated
+conditions on meshes, sentences and literals, with a confidence table; that a coin assumed fair
+gives the balance condition with probability one where infinitely many episodes are selected;
+and the one-off bound for the event ever occurring, with what an executable gate needs.
 
 `VERIFICATION.md` is the register of the two results of
 `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`: the called-off-bet lemma for a menu

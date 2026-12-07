@@ -17,6 +17,10 @@ wit.*      the witness of CalledOffLearner.lean: with a condition priced at 1/2 
 cg.*       CertifiedGate.lean: the witness's posteriors, candidate sets, charges, event
            probability and bound; the stopped bound and the coverage bound by enumeration; the
            instance without a budget; the pair of environments without coverage.
+ex.*       the proofs on paper: the series sum 2^-k-b b = 2 (EXISTENCE.md, 3.4) and
+           sum 3 4^-e = 1 (ONEOFF.md, 2) by their partial sums; the node counts and price-leaf
+           days of the test traders' strategies (EXISTENCE.md, 5) on a mirror of the Lean
+           definitions.
 
 Every number is a fractions.Fraction; the random draws are seeded and rational.
 """
@@ -334,6 +338,119 @@ for _ in range(200):
             bad += 1
 check("cg.no-coverage: the good environment never has the event; departing at the start gives "
       "at least q in the bad one", bad == 0)
+
+
+# ex: the numbers EXISTENCE.md and ONEOFF.md use.  The two series, by their partial sums; and the
+# node counts of the test traders' strategies (EXISTENCE.md section 5), on a mirror of the Lean
+# definitions eFc, eGt, pair, units, eVal, eWealth and trades.
+check("ex.budget-series: sum_{b<=B} b 2^-b = 2 - (B+2) 2^-B and sum_{k<=K} 2^-k = 1 - 2^-K, "
+      "so the weighted budgets sum to 2",
+      all(sum(F(b, 2 ** b) for b in range(1, B + 1)) == 2 - F(B + 2, 2 ** B)
+          and sum(F(1, 2 ** k) for k in range(1, B + 1)) == 1 - F(1, 2 ** B)
+          and (1 - F(1, 2 ** B)) * (2 - F(B + 2, 2 ** B)) < 2 for B in range(1, 80)))
+check("ex.index-series: sum_{e<=E} 3 4^-e = 1 - 4^-E, so the index weights sum to 1",
+      all(sum(F(3, 4 ** e) for e in range(1, E + 1)) == 1 - F(1, 4 ** E) for E in range(1, 80)))
+
+
+def nodes(e):
+    if e[0] in ("price", "const"):
+        return 1
+    return 1 + sum(nodes(x) for x in e[1:])
+
+
+def leaves_days(e):
+    if e[0] == "price":
+        return [e[2]]
+    return [m for x in e[1:] if isinstance(x, tuple) for m in leaves_days(x)]
+
+
+def cst(q):
+    return ("const", q)
+
+
+def e_neg(e):
+    return ("mul", cst(-1), e)
+
+
+def e_sub(e, f):
+    return ("add", e, e_neg(f))
+
+
+def e_min(e, f):
+    return e_neg(("max", e_neg(e), e_neg(f)))
+
+
+def e_fc(eA, eB, eta):
+    return e_min(cst(1), ("mul", eA, ("mul", cst(1 / eta), ("recip", ("mul", cst(1 / eta), eB)))))
+
+
+def e_gt(eA, eB, eta):
+    return ("max", cst(0), e_sub(cst(1), ("mul", cst(1 / eta),
+                                          ("max", cst(0), e_sub(eA, ("max", eB, cst(eta)))))))
+
+
+def t_pair(up, k, t, d, mesh, eta):
+    eA, eB = ("price", ("and", k, t), d(k)), ("price", ("psi", k), d(k))
+    m = cst(F(1, mesh(k)))
+    if up:
+        return [(("mul", m, e_gt(eA, eB, eta(k))), ("and", k, t), 0),
+                (e_neg(("mul", ("mul", m, e_gt(eA, eB, eta(k))), e_fc(eA, eB, eta(k)))), ("psi", k), 0)]
+    return [(e_neg(m), ("and", k, t), 0), (("mul", m, e_fc(eA, eB, eta(k))), ("psi", k), 0)]
+
+
+def t_units(up, k, n, d, mesh, eta):
+    out = []
+    for t in reversed(range(n)):
+        out += t_pair(up, k, t, d, mesh, eta)
+    return out
+
+
+def e_val(m, l):
+    out = cst(0)
+    for c, s, v in reversed(l):
+        out = ("add", ("mul", c, e_sub(cst(v), ("price", s, m))), out)
+    return out
+
+
+bad = [0] * 5
+for up in (True, False):
+    for lag in (0, 1, 2):
+        for j in range(lag + 1):
+            def d(k):
+                return 3 * k
+
+            def mesh(k):
+                return k + 1
+
+            def eta(k):
+                return F(1, 2 ** k)
+
+            def unit(k, up=up, lag=lag, j=j):
+                return t_units(up, k, mesh(k), d, mesh, eta) if k % (lag + 1) == j else []
+
+            w = cst(1)
+            for k in range(9):
+                q = mesh(k)
+                if k % (lag + 1) == j:
+                    trades = [(("mul", ("mul", cst(F(1, 6)), w), c), s) for c, s, _ in unit(k)]
+                    if any(nodes(c) > 38 for c, _, _ in unit(k)):
+                        bad[0] += 1
+                    if nodes(e_val(d(k), unit(k))) > 90 * mesh(k) + 1:
+                        bad[1] += 1
+                    if any(nodes(c) > nodes(w) + 41 for c, _ in trades) or len(trades) != 2 * mesh(k):
+                        bad[2] += 1
+                    if any(m > d(k) for c, _ in trades for m in leaves_days(c)) or \
+                            any(m >= d(k) for m in leaves_days(w)):
+                        bad[4] += 1
+                if nodes(w) > 1 + k * (90 * q + 6):
+                    bad[3] += 1
+                w = ("mul", w, ("add", cst(1), ("mul", cst(F(1, 6)), e_val(d(k), unit(k)))))
+check("ex.nodes: a unit coefficient has at most 38 nodes", bad[0] == 0)
+check("ex.nodes: eVal of 2m entries has at most 90 m + 1 nodes", bad[1] == 0)
+check("ex.nodes: a day's strategy has 2 mesh entries, each coefficient at most w + 41 nodes", bad[2] == 0)
+check("ex.nodes: eWealth before episode k has at most 1 + k (90 q + 6) nodes, q the mesh bound", bad[3] == 0)
+check("ex.rank: price leaves are of days at most the trading day, and of earlier days in eWealth",
+      bad[4] == 0)
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

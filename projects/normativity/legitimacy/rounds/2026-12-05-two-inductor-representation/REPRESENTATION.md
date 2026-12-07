@@ -8,8 +8,9 @@ Design review 61 read it; `REVIEWS.md` beside this file maps each finding to the
 answers it. No statement below is a claim of record: each target of §5 is marked *target, not
 proved*, or names the Lean declaration or the proof on paper that stands for it, with the
 registers in `CURRENT.md` and `VERIFICATION.md`. A proof on paper (`EXISTENCE.md`, `BALANCE.md`,
-`ONEOFF.md`) has been checked by no machine and by no outside reader. Repairs marked *proposed*
-have been read by no reviewer.
+`ONEOFF.md`) has been checked by no machine; mathematical review 62 read an earlier text of
+each, and their present texts, which answer it, have been read by nobody outside (`REVIEWS.md`).
+Repairs marked *proposed* have been read by no reviewer.
 Assessments are the executor's. `READING.md` has the sources; "R§n" is its section n. All names
 are provisional.
 
@@ -120,7 +121,10 @@ $\tfrac12$, in the sense of the paper's Definition 4.4.1, over the weightings "s
 "selected, times his reference forecast at coordinate $i$", for each $i$. Balanced is (B4),
 restated; it holds with probability one for the coin above on the event that infinitely many
 episodes are selected, by a strong law for bounded martingale differences (`BALANCE.md`,
-Theorem B, on paper).
+Theorem B, on paper). The proof uses the measurability and the fairness just stated; that the
+selection probability is fixed before the proposal is a requirement of the design and is not
+used by it. Fairness is assumed of the coin and does not follow from the order within the
+episode.
 
 **No effect of the label.** The kind of a start is revealed to nobody but the executor of plans
 before the stretch ends, and affects recorded quantities only through which plans run. A
@@ -132,7 +136,12 @@ time and the fact or ranking that settles it; $0$ when the type is not read (C3)
 occasions are fixed by the declared rule and are not his to remove: a hypothesis on the record,
 without which a plan that suppresses a reading would look better. The loss enters the record
 through threshold atoms $\Lambda^{j,t}_k$, "$L^j_k>t/M_k$", $t<M_k$, revealed by day
-$d_{k+\Delta}$; the mesh $M_k\to\infty$, with the threshold families efficiently generated.
+$d_{k+\Delta}$; the mesh $M_k\to\infty$. For the test traders to be in his trader class
+(`EXISTENCE.md`, Proposition 4): the forecast days are decodable and the mesh and the threshold
+sentences computable in time polynomial in the day on which they are used; every mesh used on
+day $d_k$, the meshes $M_{k+s}$, $s\le H$, of later episodes included, is bounded by a
+polynomial in $d_k$; and each record atom has one stable truth value, its literal revealed by
+the deadline and the opposite literal never.
 In category I nothing more is said of how her report arises. In category II a report on a
 question $\phi$ is her price $\mathbb H_{r}(\phi)$ on her reading day $r$, $d_k<r<d_{k+1}$.
 
@@ -337,8 +346,9 @@ Each as a question that a proof or a counterexample settles, with the executor's
 8. **Existence for a causally generated record.** *Is there one causal market algorithm that no
    causal record-aware trader of a fixed enumeration exploits, along the record every
    environment generates with it?* Yes, on paper (`EXISTENCE.md`): the paper's construction run
-   with the revealed stages as input, non-exploitation holding along every stage sequence;
-   with gaps named there on the test traders' membership and on computability. Running the construction "with $\omega$
+   with the revealed stages as input, non-exploitation holding along every stage sequence, and
+   the test traders in the class under the conditions of §1 on meshes, sentences and literals.
+   Running the construction "with $\omega$
    as an oracle" is not that statement: an oracle for the completed record answers questions
    about future coin tosses, and an arbitrary preassigned record need not agree with the
    proposals the adviser built on it then makes. Item 91.
@@ -371,12 +381,20 @@ Where a strict priority between realised histories is claimed, $\lambda>1+\delta
 with a witness: the three inequalities hold for a market the test traders do not exploit, along
 a record meeting the stated conditions. (vi) is used by no step: it bears on reading the
 R-stretches as what the reference plan would have done at an A-start. That such a market exists
-for a causal record is E1′, proved on paper; that (v) and the divergence of the two counts of
-sampled starts hold with probability one where infinitely many episodes are selected is
-`BALANCE.md`. For the coupled run the three inequalities are then almost sure on that event.
+for a causal record is E1′, proved on paper; that (v) and the divergence of the three counts of
+(iv) hold with probability one where infinitely many episodes are selected is `BALANCE.md`
+(a sampled A-start executes his proposal, so the count of executed proposals diverges with the
+count of A-starts). For the coupled run the two parts are of different strength
+(`EXISTENCE.md`, Corollary 5). *Surely*, along every run whose record meets (i) to (iii): the
+test traders do not exploit his market, and the other hypotheses that are not about the coin
+hold. *Almost surely*, for each measurable environment with a fair coin: outside a null set
+that depends on the environment, on the event that infinitely many episodes are selected, (iv)
+and (v) hold. The three inequalities hold on the intersection.
 
 **E1′. Causal existence.** *Proved on paper* in `EXISTENCE.md`, whose confidence table classes
-each step; not in Lean, and read by no outside reader. Fix an effective enumeration of **causal
+each step; not in Lean. Mathematical review 62 read an earlier text and judged the construction
+sound and the test traders' membership incomplete; the present text proves the membership under
+the conditions below and has been read by nobody outside. Fix an effective enumeration of **causal
 record-aware traders**: on each day a trader receives the revealed prefix of the record and the
 past market history and emits a strategy continuous in the current prices, within the declared
 resource bound. An **environment** is any rule, computable or not, producing the next record
@@ -388,12 +406,14 @@ of the revealed prefix and past prices only, such that for every environment the
 generates, and no trader of the enumeration exploits the market along it. As proved: the
 traders are clocked oracle machines reading the revealed stages and past prices; the market is
 a computable function of the revealed stages alone; non-exploitation holds along every stage
-sequence, so along every realisation, and uses none of the three conditions on the environment.
-The test traders are argued to be in the enumeration when forecast days are recognisable in
-polynomial time, the mesh is polynomially bounded in the forecast day, the sentence families
-are generated in polynomial time and outcomes are revealed on schedule; polynomial-time
-emission in the exact strategy encoding is a named gap. Existence against one class says
-nothing about a larger class for which the construction or the representation conditions fail.
+sequence, so along every realisation, and uses none of the three conditions on the environment;
+consistency is what keeps that conclusion from being empty. Each test trader is the realised
+trader of one clocked machine of the enumeration on every record meeting the conditions of §1
+(*Her protected judgments*): forecast-day decoding, meshes, floors and sentences computable in
+time polynomial in the day of use; every mesh used on a day polynomially bounded in that day;
+stable literals revealed by the settlement deadline. The membership is in the document's own
+strategy encoding; the library's is not checked. Existence against one class says nothing about
+a larger class for which the construction or the representation conditions fail.
 
 *What the paper proof checks*, each a named step (`EXISTENCE.md` §4): (1) the enumeration and its syntactic
 guarantees; (2) continuity in current prices with the prefix held fixed; (3) that budgeting
@@ -536,7 +556,7 @@ prices. $\mathcal K$ is the set of episodes at which he proposes to publish.
 |---|---|---|---|
 | 1 | the lemma: a conditional price is unbiased on the occasions its condition is realised; then a quantity in $[0,1]$ by one aggregate threshold portfolio, and settlement within a bounded number of episodes by settlement accounts | proved: `Bet.unbiased` in `lean/Workspace/Deference/Contrib/CalledOffBet.lean` (smallest form); `menu_unbiased` in `CalledOffLearner.lean` beside it (thresholds, accounts, a menu) | the aggregate portfolio's worth is not bounded below, or an account cannot stay solvent with a position open |
 | 2 | T1 with matched events, from the lemma and the merged abstract theorem | proved: `Learner`, `Learner.toWindow` and `Learner.T1` in `CalledOffLearner.lean`, the three inequalities from `Explore.conclusion2`, `conclusion3`, `Window.conclusion4` | the matched events do not combine into (L1) to (L3) without a condition the record cannot be asked to meet |
-| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, awaiting an outside reading | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
+| 3 | E1′ on paper, with the strong law for balance; a Lean witness on a small computable record | the witness: `Wit.learner`, `Wit.T1`, `Wit.early_wrong`; on paper: `EXISTENCE.md`, `BALANCE.md`, answering review 62 and awaiting a reading of the answer | a step of E1′'s list fails, leaving T1 conditional on a named hypothesis with a witness only for a closed record |
 | 4 | T3′ with a finite-state witness; then N4, and T4 if a statement is found | proved in finite form: `cap_thr`, `Witness`, `NoBudget.tends`, and an instance of N4, `NoCoverage.forces_reference`, in `CertifiedGate.lean`; "ever" on paper (`ONEOFF.md`); N4 in general and T4 open | N4 is refuted by a rule that departs under a bound holding in every causal environment, or no statement of T4 survives |
 | 5 | an inductor usefulness result (ruling 4): exploration over plans he already forecasts admissible, in one natural family | open; first a statement | no natural family in which an admissible plan's forecast is both tested and above the reference plan's |
 | 6 | category II: P1, T2, P4 | P1 as step 1 in her market; then T2 and P4 on a pseudorandom family | P3 false: against a silent reference plan, disclosure is not shown to help |

@@ -1,13 +1,72 @@
-# Reviews of the representation
+# Reviews of the representation and of the proofs on paper
 
 | review | date | what was read | reply | brief |
 |---|---|---|---|---|
 | 61 | 2026-12-06 | `REPRESENTATION.md` as signed off, `intake/REPRESENTATION-amendments.md` and `READING.md` §9, identifiers replaced by `[ref]` | `intake/reviews/REPLY-61.md` | `intake/reviews/BRIEF-61.md` |
+| 62 | 2026-12-06 | `EXISTENCE.md`, `BALANCE.md` and `ONEOFF.md` as of commit `caccb491`, identifiers replaced by `[ref]` | `intake/reviews/REPLY-62.md` | `intake/reviews/BRIEF-62.md` |
 
 Review 61 is an outside design review. It read the brief only and certifies no theorem number
 and no library interface. It keeps the record-based representation. "R" below is
 `REPRESENTATION.md`; "Lean" is `lean/Workspace/Deference/Contrib/CalledOffBet.lean` and
 `CalledOffLearner.lean`, registered in `VERIFICATION.md`.
+
+Review 62 is an outside mathematical review of the three proofs on paper. It read the brief
+only: it did not check the cited paper's numbering, wording or hypotheses, nor any library
+declaration. Its judgment: the core of E1′ is a sound causal existence construction needing
+modest repairs; the application to the test traders was not complete; the argument of
+`BALANCE.md` is sound; the passage to the unending horizon in `ONEOFF.md` is sound, its
+computability example wrong and one remark false. The texts that answer it have been read by
+nobody outside. "E", "B", "O" below are `EXISTENCE.md`, `BALANCE.md`, `ONEOFF.md`.
+
+## Review 62: each finding and where it is answered
+
+| document | finding | answered in |
+|---|---|---|
+| E | computability is relative to the finite input, not the completed run | E §2, last paragraph |
+| E | the output representation needs an explicit encoding | E §1 (C), *Encodings* |
+| E | the empty prefix needs a value | E §1 (C), *The empty prefix*; (D1) |
+| E | part (b) needs total causal rules for proposal, selection, execution, history extraction and record generation, and a fixed realisation of the outside inputs | E §1 (D1) step 2 and step 5, (D3), (D4); Theorem E1′ (b); §3.5 (b) |
+| E | a pathwise statement supplies no probability model | E §2, last paragraph; §4, check 7 |
+| E | consistency is unnecessary for the conclusion and necessary for its meaning | E §2, after the theorem |
+| E | Lemma 1 should claim agreement along the fixed run, not syntactic or off-run equality | E §3.4, Lemma 1 and the sentence after it |
+| E | the price-selection bound, independently of the citation | E §3.3, Lemma P |
+| E | the cumulative-budget property must be proved, by the first violation; exploitation preservation likewise | E §3.1, Lemma B, before Lemma 2 |
+| E | Lemma 2 concerns fixed holdings and continuations of the given prefix | E §3.1, after Lemma 2 |
+| E | inconsistent stages | E §3.1, after Lemma B; §2 |
+| E | the finite propositional skeleton, the support of earlier holdings included; no first-order question | E §3.1, *The finite scan* |
+| E | an effective syntactic bound $C_n$; the tail coefficient | E §1, $\beta$ and (N); §3.0; §3.2 |
+| E | the norm must bound absolute world value, cash included | E §1, (N) |
+| E | what the wealth argument uses of the sequence of traders, as against what the effective construction needs | E §3.4, closing paragraph; §3.5 |
+| E | justify the rearrangement of the weighted sums | E §3.4, Lemma 1 (c) |
+| E | the conventions for the computability of $\Lambda$: encodings, clocks, malformed and forbidden queries, charging and interrupting, validation and bounding, search order | E §1 (C); §3.5 |
+| E | "a trader performs no arithmetic on prices" is false of the class | E §4, check 5 |
+| E | Proposition 4 does not follow from (R1) to (R4): meshes must be computable, not only bounded | E §5, (R2) |
+| E | the shifted mesh needs a bound in the trading day | E §5, (R2); R §1 *Her protected judgments* |
+| E | constructor counts are not encoded lengths | E §5, proof of Proposition 4, *Bounds*; node counts in `run.py`, `ex.nodes` |
+| E | truth values must be unambiguous and efficiently recoverable; a Boolean evaluation procedure | E §5, (R3), (R4); §1, sentence after (E-d) |
+| E | an explicit rank check on the wealth factors | E §5, proof, *Rank*; `run.py`, `ex.rank` |
+| E | the replacement statement of Proposition 4, proved by the emitter's loops | E §5, Proposition 4 |
+| E | (G2): one forecast schedule, or decoding and bounds per schedule | E §5, sentence after the proof (each family has its own schedule in the proposition); Corollary 5 is for one schedule |
+| E | the normalised-score thresholds must be in the record | E §1 (E-b); §5, after the table; R §1 *The score* |
+| E | Corollary 5 stays conditional; its sure and almost-sure conclusions separate; bounded tolerances | E §6 |
+| E | the field-by-field correspondence could not be verified | **not closed.** E §6, last paragraph, and §7, last row: it is a reading of the Lean definitions |
+| E | the confidence table, row by row | E §7 |
+| B | chronological order does not imply fairness | B §1, after (H2); §5 |
+| B | "fixed before the proposal" is stronger than measurability, and is not what the proofs use | B §1 (H1); §5, second paragraph |
+| B | the smaller-filtration remark needs extra hypotheses | B §5, *Another filtration* |
+| B | the measurability argument gives a function of the prefix, not its identification with the library forecast | B §2, *The measurability the forecast needs*; §6, last item |
+| B | the null set depends on the environment and the weight sequence | B head, *Almost surely on an event*; §6 |
+| B | the meaning of "almost surely on the event" | B head, *Almost surely on an event* |
+| B | the other execution count needs its exact definition | B §2, corollary: `hP` counts the episodes in which his proposal is executed; `sA_runs` makes every sampled A-start one, so `hA` gives `hP` |
+| O | the base cases of the identification | O §1 (O2) |
+| O | uniformity: one protocol, candidate-set rule, potential, charge and budget for all horizons | O §1, *Setting* |
+| O | the supermartingale remark is false | O §1, *Beyond finite sets* |
+| O | the halting example does not show the potential uncomputable, and does not link to a zero charge | O §2, item 2, the two examples; the claim about a zero charge is not made |
+| O | rational kernels must be effectively given; zero-denominator conventions | O §2, item 1 |
+| O | lower semicomputability needs effective finite-horizon data; restart at null histories | O §2, item 2 |
+| O | an admissible potential is not yet an executable gate; a certificate may be constructed | O §2, item 3 |
+| O | the finite-state claim is too broad | O §2, item 4 |
+| O | a countable mixture gives no algorithmic extension | O §2, item 5 |
 
 ## Review 61: each finding and where it is answered
 

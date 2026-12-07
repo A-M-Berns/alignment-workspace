@@ -3,28 +3,33 @@
 **Verdict of the round.**
 T1-PROVED-AGAINST-NON-EXPLOITATION-WITH-EXISTENCE-ON-PAPER-AND-THE-ONE-OFF-BOUND-IN-FINITE-FORM —
 the three inequalities of the design theorem for one inductor are kernel-checked for a market that
-the test traders do not exploit; that such a market exists for a causally generated record, and that
-the coin gives balance, are proved on paper and checked by no machine and no outside reader; the
-one-off theorem with certified potentials is kernel-checked in a finite form. Closed, each as a
-declaration registered lean-proved, reopening if the lean job fails on it after a change of the pin
-in lean/lakefile.toml: in lean/Workspace/Deference/Contrib/CertifiedGate.lean, cap_thr
-(gate.certified-potential-bound): with a certified potential of each model, a certified charge over
-the models whose posterior weight is at least a fraction delta of their prior weight, and a lifetime
-budget kept at every record, the probability of the listed event under any model is at most its
-potential at the start plus the budget plus delta, at every number of decisions, proved by stopping
-at the first exclusion, with a two-model witness in which the gate blocks an act and permits it
-after an observation that removes the pessimistic candidate; and NoCoverage.forces_reference
-(gate.no-coverage-forces-reference), an instance-level form of the necessity of coverage on one
-explicit pair of environments. Closed earlier and unchanged: menu_unbiased and Learner.T1 of
-CalledOffLearner.lean (called-off-bet.menu-unbiased-in-unit-interval,
-design.inductor-learner-three-inequalities) and Bet.unbiased of CalledOffBet.lean
-(called-off-bet.unbiased-on-realised-occasions). Living notes, proofs on paper: EXISTENCE.md (one
-computable function of the revealed stages that no clocked record-reading trader of a fixed
-enumeration exploits along any stage sequence, by the paper's construction with the stages as input;
-membership of the test traders argued with a named gap on polynomial-time emission in the exact
-encoding), BALANCE.md (balance and the divergence of both counts with probability one where
-infinitely many episodes are selected) and ONEOFF.md (the bound for the event ever occurring; what a
-computable gate needs). Open: an outside reading of the three paper proofs and their named gaps
+the test traders do not exploit; that such a market exists for a causally generated record, that the
+test traders are in the class it is built against, and that the coin gives balance, are proved on
+paper, checked by no machine, and repaired after one outside mathematical review whose answer nobody
+outside has read; the one-off theorem with certified potentials is kernel-checked in a finite form.
+Closed, each as a declaration registered lean-proved, reopening if the lean job fails on it after a
+change of the pin in lean/lakefile.toml: in lean/Workspace/Deference/Contrib/CertifiedGate.lean,
+cap_thr (gate.certified-potential-bound): with a certified potential of each model, a certified
+charge over the models whose posterior weight is at least a fraction delta of their prior weight,
+and a lifetime budget kept at every record, the probability of the listed event under any model is
+at most its potential at the start plus the budget plus delta, at every number of decisions, proved
+by stopping at the first exclusion, with a two-model witness in which the gate blocks an act and
+permits it after an observation that removes the pessimistic candidate; and
+NoCoverage.forces_reference (gate.no-coverage-forces-reference), an instance-level form of the
+necessity of coverage on one explicit pair of environments. Closed earlier and unchanged:
+menu_unbiased and Learner.T1 of CalledOffLearner.lean
+(called-off-bet.menu-unbiased-in-unit-interval, design.inductor-learner-three-inequalities) and
+Bet.unbiased of CalledOffBet.lean (called-off-bet.unbiased-on-realised-occasions). Living notes,
+proofs on paper: EXISTENCE.md (one computable function of the revealed stages that no clocked
+record-reading trader of a fixed enumeration exploits along any stage sequence, each step proved
+there directly; each test trader is the realised trader of one machine of the enumeration on every
+record with stable literals revealed by the settlement deadline, when forecast days, meshes and
+sentences are computable in time polynomial in the day of use and every mesh used on a day is
+polynomially bounded in that day, in the document's own strategy encoding), BALANCE.md (balance and
+the divergence of the three counts with probability one where infinitely many episodes are selected,
+for a coin assumed fair given everything generated before it) and ONEOFF.md (the bound for the event
+ever occurring; what an executable gate needs). Open: an outside reading of the repaired paper
+proofs, and the correspondence of the Lean learner's fields with the coupled run, which is a reading
 (item 91, item 187); the one-off bound on infinite records and for a countable class in Lean, and a
 computable certificate (item 190); N4 in general and T4 (item 196); an inductor usefulness result
 (item 189); and everything about a principal who is herself an inductor.
@@ -140,17 +145,20 @@ notes under the ruling that her unadvised prices are not the standard. `REPRESEN
 marks each target as not proved or names what stands for it; the statements of E1′, T3′, N4
 and T4 follow `intake/REPRESENTATION-amendments-2.md` and design review 61 (`REVIEWS.md`), and
 the repairs marked *proposed* there have been read by no reviewer. `EXISTENCE.md` §9 lists what
-of the paper and the library was read for the existence proof and what was not.
+of the paper and the library was read for the existence proof and what was not. Mathematical
+review 62 read the three proofs on paper without the paper's wording or the library's
+declarations; `REVIEWS.md` maps each of its findings to the section that answers it.
 
 ## What is open
 
-1. An outside reading of `EXISTENCE.md`, and its named gaps: polynomial-time emission of the
-   test traders in the paper's or the library's strategy encoding; computability of the market
-   against a machine model; the exploitation step for a sequence of traders that depends on the
-   path, which no Lean declaration covers (item 91).
-2. An outside reading of `BALANCE.md`; that infinitely many episodes are selected and that his
-   proposal is executed infinitely often, which depend on his proposals; threshold atoms of the
-   normalised score in the record (item 187).
+1. An outside reading of `EXISTENCE.md` as repaired after review 62 (`REVIEWS.md`). What it
+   leaves: the correspondence of `Learner`'s fields with the coupled run is a reading of the
+   Lean definitions; the test traders' membership is in the document's strategy encoding and
+   not the library's; computability of the market is an explicit terminating procedure and is
+   formalised against no machine model; no Lean declaration covers the exploitation step for a
+   sequence of traders that depends on the path (item 91).
+2. An outside reading of `BALANCE.md` as repaired; that infinitely many episodes are selected,
+   which depends on his proposals (item 187).
 3. The one-off bound on infinite records and for a countable class in Lean; a computable
    certified potential and charge where the reference policy carries risk; N3a and N3b
    (item 190).

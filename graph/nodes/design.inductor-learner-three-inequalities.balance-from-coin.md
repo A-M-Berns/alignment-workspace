@@ -3,7 +3,7 @@ id: design.inductor-learner-three-inequalities.balance-from-coin
 kind: leaf
 leaf_kind: route
 given: design.inductor-learner-three-inequalities@valid
-action: "Check the proof on paper of BALANCE.md of the round (the strong law over selected episodes and the measurability it takes from EXISTENCE.md, Lemma 3), and state the three inequalities for the coupled run as holding with probability one where infinitely many episodes are selected; this is part (b) of work order 187."
+action: "Check the proof on paper of BALANCE.md of the round as it stands after mathematical review 62 (the strong law over selected episodes and the measurability it takes from EXISTENCE.md, Lemma 3), and state the three inequalities for the coupled run as holding with probability one where infinitely many episodes are selected; this is part (b) of work order 187."
 who: agent
 files: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md"]
 author: "@claude-fable-5-2"

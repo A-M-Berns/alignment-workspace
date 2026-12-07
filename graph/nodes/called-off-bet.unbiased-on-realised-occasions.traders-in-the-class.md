@@ -3,7 +3,7 @@ id: called-off-bet.unbiased-on-realised-occasions.traders-in-the-class
 kind: leaf
 leaf_kind: route
 given: called-off-bet.unbiased-on-realised-occasions@valid
-action: "Check in the pinned library's strategy encoding that the called-off traders are emitted in polynomial time by a clocked machine that reads the revealed stages, or name what fails; EXISTENCE.md, section 5, gap (G1); this is part of work order 187."
+action: "Check in the pinned library's strategy encoding that the called-off traders are emitted in polynomial time by a clocked machine that reads the revealed stages, or name what fails; EXISTENCE.md, section 5, proves it in that document's own encoding (Proposition 4) and names the library's as not checked; this is part of work order 187."
 who: agent
 files: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md", "lean/Workspace/Deference/Contrib/CalledOffBet.lean"]
 author: "@claude-fable-5-2"

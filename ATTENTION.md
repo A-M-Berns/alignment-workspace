@@ -2546,20 +2546,24 @@ conditioning events are: for (L1), "his proposal is executed at `k` and is `x`";
 starts only where his proposal is not the reference plan. `VERIFICATION.md` of that round is
 the verification register.
 
-On paper in that round directory, checked by no machine and by no outside reader:
+On paper in that round directory, checked by no machine; mathematical review 62 read an
+earlier text of each, and nobody outside has read the present ones (`REVIEWS.md` there):
 `EXISTENCE.md`, existence of a market that no clocked record-reading trader of a fixed
-enumeration exploits along any causally generated record (item 91), with the test traders'
-membership in the enumeration argued under four conditions and a named gap on polynomial-time
-emission in the exact strategy encoding, and with the list of `Learner.T1`'s hypotheses that
-the construction meets and those that remain conditions on the record; and `BALANCE.md`, part
-(b): for a selection indicator fixed before a fair coin, (B4) for each coordinate and the
-divergence of the counts of both kinds of start hold with probability one on the event that
-infinitely many episodes are selected, by a strong law proved there, the forecast being a
-function of what was revealed before the day's prices. With these the three inequalities for
-the coupled run hold with probability one on that event, and not along every realisation. What
-the conditions still need: an outside reading of the two proofs and their named gaps; that
-infinitely many episodes are selected and that his proposal is executed infinitely often, which
-depend on his proposals; a delay that is not uniformly bounded; a rate.
+enumeration exploits along any causally generated record (item 91), with a proof that each test
+trader is in the enumeration when forecast days, meshes and sentences are computable in time
+polynomial in the day of use, every mesh used on a day is polynomially bounded in that day, and
+each record literal is stable and revealed by its deadline, and with the list of `Learner.T1`'s
+hypotheses that hold along every run and those that remain conditions on the record; and
+`BALANCE.md`, part (b): for a selection indicator measurable before a coin assumed fair, (B4)
+for each coordinate and the divergence of the counts of both kinds of start hold with
+probability one on the event that infinitely many episodes are selected, by a strong law proved
+there, the forecast being a function of what was revealed before the day's prices; a sampled
+A-start executes his proposal, so the count of executed proposals diverges on that event too.
+With these the three inequalities for the coupled run hold with probability one on that event,
+and not along every realisation. What the conditions still need: an outside reading of the two
+proofs as they now stand; a check of the correspondence of `Learner`'s fields with the coupled
+run, which is a reading; that infinitely many episodes are selected, which depends on his
+proposals; a delay that is not uniformly bounded; a rate.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -4281,25 +4285,38 @@ E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBe
 stated against "these traders do not exploit the market" for an arbitrary process and ask of
 the market otherwise only nonnegative prices.
 
-The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine and by no
-outside reader. Its theorem: there is one total computable function from finite nested
-sequences of revealed stages to belief states such that, along every infinite stage sequence,
-no trader of a fixed enumeration of clocked oracle machines that read the revealed stages and
-past prices exploits the resulting market relative to that sequence; so the statement holds
-along every realisation of every environment, and uses of the environment only that each day's
-entries are a finite set. The proof runs the paper's construction (its §5.1 to §5.4) with the
-stages as input and the realised traders in the place of its enumeration; computability of the
-deductive process is used by the paper only to obtain the stage from the day. Its confidence
-table classes each step. Named gaps: that the test traders are emitted in polynomial time is
-checked by counting feature constructors and not in the paper's or the library's strategy
-encoding, and needs forecast days recognisable in polynomial time, a mesh polynomially bounded
-in the forecast day, sentence families generated in polynomial time and each record fact
-revealed as a literal within the delay; computability of the market is argued from the paper's
-proofs and not against a machine model, with no time bound; the exploitation step rests on
-reading the paper's proof of its Lemma 5.3.3 as using of the enumeration only an index, and no
-Lean declaration covers a sequence of traders that depends on the path. Still wanted: an
-outside reading of that proof; those gaps; the relativized `thm:expprovind` and `thm:wubexp`
-and the real-log statement of the first paragraph, which `EXISTENCE.md` does not address.
+The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine. One
+outside mathematical review (review 62, `REVIEWS.md` there) read an earlier text without the
+paper's wording or the library's declarations; the present text answers it and has been read by
+nobody outside.
+
+*Proved on paper.* There is one total computable function from finite nested sequences of
+revealed stages to belief states such that, along every infinite stage sequence, no trader of a
+fixed enumeration of clocked oracle machines that read the revealed stages and past prices
+exploits the resulting market relative to that sequence; so the statement holds along every
+run that total generation rules and a fixed realisation of the outside inputs define. Each step
+is proved there directly, the paper's lemmas named beside it: the budget property by the first
+violation, for any nested finite stages; the price-selection bound from a clipped fixed point,
+over every Boolean world; the firm from a bound computed from syntax; non-exploitation from
+agreement of values along the one run. The conventions that make the function computable
+(encodings, clocks, queries, charging, validation, search order) are fixed there. Each test
+trader of `CalledOffLearner.lean` is the realised trader of one machine of the enumeration on
+every record with stable literals revealed by the settlement deadline, when forecast-day
+decoding, meshes, floors and sentences are computable in time polynomial in the day of use and
+every mesh used on a day is polynomially bounded in that day; the proof writes out the
+emitter's loops with polynomial bounds on encoded output, query cost and work, and the rank
+check. That is membership in the document's own strategy encoding.
+
+*What Lean work would need.* A statement of the construction for a `DeductiveProcess` given as
+data and a sequence of traders that depends on the path: the library's `BudgeterAt` lemmas and
+`marketMaker_not_exploited` already take an arbitrary process and trader, and `TradingFirmAt`
+is for the library's own enumeration only. A machine model with a record oracle, with the
+charging conventions, for the class and for the computability of the market. The emitter of
+the test traders against the library's strategy decoder (`strategyOfOutput`), or a
+polynomial-time translation to it. The correspondence of the fields of `Learner` with the
+coupled run, which is at present a reading. Still wanted beside these: an outside reading of
+the present text; the relativized `thm:expprovind` and `thm:wubexp` and the real-log statement
+of the first paragraph, which `EXISTENCE.md` does not address.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned

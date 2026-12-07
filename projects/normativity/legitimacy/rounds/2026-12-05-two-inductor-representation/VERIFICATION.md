@@ -25,9 +25,13 @@ provisional.
 - Lean: from `lean/`, `lake build Workspace.Deference.Contrib.CertifiedGate`. A `#print axioms`
   line for each of its 94 declarations; 93 report `[propext, Classical.choice, Quot.sound]` and
   one no axiom. No `sorry`, no `axiom`, no `maxHeartbeats`.
-- Exact arithmetic: `python3 run.py` in this directory (34 checks), or `python3 tests/run.py`.
+- Exact arithmetic: `python3 run.py` in this directory (41 checks), or `python3 tests/run.py`.
   The checks named `cg.*` recompute the numbers of the witness of `CertifiedGate.lean` and
-  enumerate the two bounds on small worlds.
+  enumerate the two bounds on small worlds. The checks named `ex.*` are for the proofs on
+  paper: the two series `EXISTENCE.md` and `ONEOFF.md` use, by their partial sums, and the node
+  counts and price-leaf days of the test traders' strategies on a mirror of the Lean
+  definitions, for nine episodes, both sides and lags up to two. They check the numbers, not
+  the proofs.
 
 ## Objects
 
@@ -247,14 +251,18 @@ half of the hypothesis only. `h` is not required to consist of reference acts.
 ## What this does not establish
 
 - That any account trader is efficiently computable in the library's sense; hence nothing yet
-  about a logical inductor in the library's sense. `EXISTENCE.md` §5 argues on paper that the
-  account traders belong to a class of clocked record-reading machines, with a named gap.
+  about a logical inductor in the library's sense. `EXISTENCE.md` §5 proves on paper that each
+  account trader is the realised trader of one clocked record-reading machine, under conditions
+  on the family's meshes, sentences and literals, in that document's strategy encoding.
 - Existence, in Lean, of a market meeting the hypotheses for any record but the witness's,
-  which is periodic and deterministic. `EXISTENCE.md` proves E1′ on paper; no machine and no
-  outside reader has checked it.
+  which is periodic and deterministic. `EXISTENCE.md` proves E1′ on paper; no machine has
+  checked it, and nobody outside has read its present text (`REVIEWS.md`, review 62).
 - (B4), in Lean. `Balance` is a hypothesis; no coin and no probability is in
-  `CalledOffLearner.lean`. `BALANCE.md` proves it on paper with probability one where
-  infinitely many episodes are selected.
+  `CalledOffLearner.lean`. `BALANCE.md` proves it on paper, for a coin assumed fair, with
+  probability one where infinitely many episodes are selected, together with `hA`, `hR` and,
+  through `sA_runs`, `hP`.
+- That the fields of `Learner` are the objects of the coupled run of `EXISTENCE.md`: that
+  correspondence is a reading.
 - For the one-off bound: a measure on infinite records and the event ever occurring
   (`ONEOFF.md`, on paper); a countable class; N3a and N3b; that any adviser built from a market
   complies with the gate or has a certified potential; a computable certified charge where the

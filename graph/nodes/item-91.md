@@ -72,25 +72,38 @@ E1′, `Learner.T1` and `menu_unbiased` there and `Bet.unbiased` in `CalledOffBe
 stated against "these traders do not exploit the market" for an arbitrary process and ask of
 the market otherwise only nonnegative prices.
 
-The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine and by no
-outside reader. Its theorem: there is one total computable function from finite nested
-sequences of revealed stages to belief states such that, along every infinite stage sequence,
-no trader of a fixed enumeration of clocked oracle machines that read the revealed stages and
-past prices exploits the resulting market relative to that sequence; so the statement holds
-along every realisation of every environment, and uses of the environment only that each day's
-entries are a finite set. The proof runs the paper's construction (its §5.1 to §5.4) with the
-stages as input and the realised traders in the place of its enumeration; computability of the
-deductive process is used by the paper only to obtain the stage from the day. Its confidence
-table classes each step. Named gaps: that the test traders are emitted in polynomial time is
-checked by counting feature constructors and not in the paper's or the library's strategy
-encoding, and needs forecast days recognisable in polynomial time, a mesh polynomially bounded
-in the forecast day, sentence families generated in polynomial time and each record fact
-revealed as a literal within the delay; computability of the market is argued from the paper's
-proofs and not against a machine model, with no time bound; the exploitation step rests on
-reading the paper's proof of its Lemma 5.3.3 as using of the enumeration only an index, and no
-Lean declaration covers a sequence of traders that depends on the path. Still wanted: an
-outside reading of that proof; those gaps; the relativized `thm:expprovind` and `thm:wubexp`
-and the real-log statement of the first paragraph, which `EXISTENCE.md` does not address.
+The proof on paper is `EXISTENCE.md` in that round directory, checked by no machine. One
+outside mathematical review (review 62, `REVIEWS.md` there) read an earlier text without the
+paper's wording or the library's declarations; the present text answers it and has been read by
+nobody outside.
+
+*Proved on paper.* There is one total computable function from finite nested sequences of
+revealed stages to belief states such that, along every infinite stage sequence, no trader of a
+fixed enumeration of clocked oracle machines that read the revealed stages and past prices
+exploits the resulting market relative to that sequence; so the statement holds along every
+run that total generation rules and a fixed realisation of the outside inputs define. Each step
+is proved there directly, the paper's lemmas named beside it: the budget property by the first
+violation, for any nested finite stages; the price-selection bound from a clipped fixed point,
+over every Boolean world; the firm from a bound computed from syntax; non-exploitation from
+agreement of values along the one run. The conventions that make the function computable
+(encodings, clocks, queries, charging, validation, search order) are fixed there. Each test
+trader of `CalledOffLearner.lean` is the realised trader of one machine of the enumeration on
+every record with stable literals revealed by the settlement deadline, when forecast-day
+decoding, meshes, floors and sentences are computable in time polynomial in the day of use and
+every mesh used on a day is polynomially bounded in that day; the proof writes out the
+emitter's loops with polynomial bounds on encoded output, query cost and work, and the rank
+check. That is membership in the document's own strategy encoding.
+
+*What Lean work would need.* A statement of the construction for a `DeductiveProcess` given as
+data and a sequence of traders that depends on the path: the library's `BudgeterAt` lemmas and
+`marketMaker_not_exploited` already take an arbitrary process and trader, and `TradingFirmAt`
+is for the library's own enumeration only. A machine model with a record oracle, with the
+charging conventions, for the class and for the computability of the market. The emitter of
+the test traders against the library's strategy decoder (`strategyOfOutput`), or a
+polynomial-time translation to it. The correspondence of the fields of `Learner` with the
+coupled run, which is at present a reading. Still wanted beside these: an outside reading of
+the present text; the relativized `thm:expprovind` and `thm:wubexp` and the real-log statement
+of the first paragraph, which `EXISTENCE.md` does not address.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned
