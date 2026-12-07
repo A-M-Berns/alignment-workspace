@@ -4,7 +4,8 @@
 displayed and from statements of `../2026-12-05-two-inductor-representation/` cited by name (`TWOINDUCTOR.md` is
 "the pair document", `EXISTENCE.md` "the existence document"; their proofs are on paper unless a Lean name is
 given, and a Lean name is a declaration of `lean/Workspace/Deference/Contrib/TwoInductor.lean`). *Target, not
-proved*: a statement to be proved. Nothing here is in Lean and nobody outside has read it. **Every statement about
+proved*: a statement to be proved. Nothing here is in Lean. Outside review 69 read the first
+version (`REVIEWS.md`); nobody outside has read this one. **Every statement about
 her market is category II** (the pair document's standing): it assumes she is a market. Comparisons are between
 samples of occasions of one history, or with the reference plan. Exact numbers were recomputed in rational
 arithmetic by a script kept outside the repository. Provenance `ci-only`. All names are provisional.
@@ -72,7 +73,7 @@ question by the published number's and would not test the number's calibration, 
 
 ## 3. A separation that access does not explain
 
-**Instance S (the alternating stream)** *(proved here; exact)*. Episodes $k\ge0$, lag $0$, $z_k=1$ exactly when
+**Instance S (the alternating stream): a separation for a class declared small** *(proved here; exact)*. Episodes $k\ge0$, lag $0$, $z_k=1$ exactly when
 $k$ is even, each $z_k$ entered in both stages on the same day after her reading day: **the record is common**.
 Her class $\mathcal C_S$: the *flat traders* (for rationals $c\in[-1,1]$ and $\varepsilon\in(0,\tfrac16]$, buy
 $\varepsilon wc$ shares of $Z_k$ at every episode, $w$ the settled wealth), the gated traders of the pair
@@ -90,10 +91,15 @@ market prices $Z_k$ at $z_k$ on $\mathcal K$ and at $\tfrac12$ on $\mathcal Q$.
 3. *The losses.* $L_k=\tfrac14$ on $\mathcal Q$, $L_k=0$ on $\mathcal K$:
    $\langle L\rangle^{\mathcal Q}_n-\langle L\rangle^{\mathcal K}_n=\tfrac14$. A market of his pricing $Z_k$ at
    $z_k$ has loss $0$ at every episode.
-4. *The hypotheses of P1, T2 (1 to 3) and P4 hold*, (PR) with equality, and so do their conclusions.
+4. *The hypotheses of P1, T2 (1 to 3) and P4 hold*, (PR) with equality, and so do their conclusions. With his
+   forecasts of her loss $\hat\ell_k(\mathsf s)=\tfrac14$ under silence and $\hat\ell_k(0)=0$ under publication at
+   every episode, the forecast conditions (L-s), (L-0), (L-b) hold with equality ($\mathcal A=\mathcal Q$,
+   $\mathcal R=\mathcal K$) and the charge of silence is $\tfrac14$ at every episode: T2, item 5.
 
 The pair document's quarter of worsening under silence is reproduced with no entry in his stage that is not in
-hers. The class is small by declaration and the market is specified, not constructed as $\Lambda_H$.
+hers. The class is small by declaration and the market is specified, not constructed as $\Lambda_H$. **Inclusion
+of classes orders guarantees and not abilities**: a market built against the smaller class is promised less, and
+nothing says it prices worse; here the weakness is put in with the class.
 
 **The report-diagonal stream.** For a pair of W1, the record rule assigns $z_k:=\mathbf 1\{p_k<\tfrac12\}$ after
 her reading day $r_k$, on a fresh atom, entered in both stages on one later day within the lag. The rule is
@@ -112,7 +118,9 @@ $\mathfrak E_H$, the gated traders with the constant $\zeta_k$ are in $\mathcal 
 - (e) *(target, not proved)* (Sim): a machine computes $z_k$ from the common stages through day $d_k$ within a
   clock of $\mathfrak E_A$, and the gated traders with that constant are in $\mathcal C_A$. Then
   $\sum_k(z_k-\mathbb P_{d_k}(Z_k))^2<\infty$ by the pair document's known-answer argument, and the same traders
-  run on her market exploit it.
+  run on her market exploit it. Forecasting the silent run is not publishing accurately in the run with
+  publication: (Sim) is for episodes at which he is silent, and a published number changes her report and with
+  it $z_k$, where (c) holds.
 
 *Proof.* (a) $p<\tfrac12$ gives $z=1$ and $(1-p)^2>\tfrac14$; $p\ge\tfrac12$ gives $z=0$ and $p^2\ge\tfrac14$.
 (b) The trader of sign $+$ buys $(\tfrac12-p_k)_+$ per unit and gains $(\tfrac12-p_k)_+(1-p_k)$; that of sign $-$
@@ -157,16 +165,29 @@ his market by test traders of $\mathcal C_A$ conditioned on the start events; ba
 Available to her in arrears, where the start labels are in her stage: the two sample means of her own recorded
 losses, which are the conclusion and not the invariant.
 
-**Trust preservation** is the target theorem of `TRUST.md`: if her judgment under the reference plan has the
-value property of thin legitimacy, her judgment under his plan has it, for judgments on questions that resolve,
-on average over sampled stretches, up to the tolerance and the grid mesh. It would give her W3's conclusion for
-a reference plan under which her loss need not vanish, every finite decision problem controlled through the
-protected threshold-bet losses, with no hypothesis on her class beyond the one about the reference plan. W3 is
-the case in which one proper loss suffices, a squared loss that tends to $0$ controlling every decision problem;
-`TRUST.md`'s necessity instance is why one does not suffice in general. W3 over $\mathcal R$ is a frequency-level
-form, with the full-information comparator, of that target's hypothesis about her; that it is the form the
-target takes is not claimed. **Target W4** *(target, not proved)*: that theorem for the pair of W1 (b), its
-hypothesis on the reference plan derived from P1, (K) and Target W2 where the reference plan publishes.
+**Trust preservation** is the target theorem of `TRUST.md`: whatever her judgment under the reference plan loses
+against a rule of a declared class, her judgment under his plan loses at most the tolerance scaled by the stakes
+more, for covered decisions on questions that resolve, on average over sampled stretches. It would give her W3's
+conclusion for a reference plan under which her loss need not vanish, every covered finite decision problem
+controlled through the protected endpoint losses. W3 is the case in which one proper loss suffices, a squared
+loss that tends to $0$ controlling every decision problem; `TRUST.md`'s necessity instance is why one does not
+suffice in general. **Its hypothesis about her is not derived from her self-trust.** Non-exploitation of her
+market by her own class is a statement in her prices; the value of her judgment in frequency against a class of
+rules ((V^R), `TRUST.md` §2) does not follow from it by anything here, and that derivation is withdrawn. Two
+routes to (V^R) are targets.
+
+- **Target W4a (accurate publication)** *(target; its sequence-level step is W3)*. Where the reference plan
+  publishes, reception with accuracy gives vanishing regret: P1 with (K) gives $\langle L\rangle^{\mathcal
+  R}_n\to0$, hence regret tending to $0$ for every decision problem on the question, which is (V^R) against every
+  rule. Missing for the pair: P1's hypotheses at her clocks (Target W2).
+- **Target W4b (class-relative)** *(target, not proved)*. For a declared class $\mathcal D$ of rules: traders of
+  $\mathcal C_H$ that turn a rule's persistent decision advantage over best-responding to her price into
+  exploitation of her market; (V^R) then holds for $\mathcal C=\mathcal D$. No such family of traders is defined.
+
+**Target W4 (the principal weaker by class)** *(target, not proved)*: for the pair of W1 (b), `TRUST.md`'s Target
+TP with (V^R) by W4a or W4b, its allowance $\kappa_q(u)\,\bar\alpha+\varepsilon_R(u,\delta)$ **independent of the
+gap between the classes**: $\mathcal C_A$ enters through the calibration of his forecasts and nowhere in the
+allowance.
 
 ## 5. What cannot be had
 
@@ -176,15 +197,17 @@ trader exploits it (§3, item 1). At every episode P1's quantity is
 $(p-z)^2-(q-z)^2+(q-p)^2=\tfrac14-0+\tfrac14=\tfrac12$: P1's conclusion fails by $\tfrac12$ with the truth in her
 ledger. The gated trader, absent from her class, gains $(q-p)(z-p)=\tfrac14$ per unit per episode.
 
-**N2 (no bound on worsening from her class alone)** *(proved here; exact)*. Instance S with silence at every
-episode and her market at $\tfrac12$: no trader of $\mathcal C_S$, ledger readers included, exploits it, and
-$L_k=\tfrac14$ at every episode, against $0$ on the publication sample of Instance S. So no statement whose
-hypotheses are non-exploitation of her market by her own class bounds her sampled worsening against the reference
-plan below $\tfrac14$, the record being common; W3's bound comes from the condition on his forecasts.
+**N2 (no bound on worsening from her class alone)** *(proved here; exact)*. Instance S as it stands, its two
+samples of one history: no trader of $\mathcal C_S$, ledger readers included, exploits her market (§3, item 1),
+and her loss is $\tfrac14$ at every episode of $\mathcal Q$ against $0$ at every episode of $\mathcal K$. So no
+statement whose hypotheses are non-exploitation of her market by her own class bounds her sampled worsening
+against the reference plan below $\tfrac14$, the record being common; W3's bound comes from the condition on his
+forecasts, under which silence is charged $\tfrac14$ (§3, item 4).
 
 **N3 (questions about her own report)** *(proved here: Proposition D (a), (c))*. On a report-diagonal stream her
 loss is at least $\tfrac14$ at every episode and every publication has mean squared error at least $\tfrac14$ in
-the limit, for every class of his. He may forecast such a question (D (e)); he cannot convey it.
+the limit, for every class of his. Where he is silent he may forecast such a question (D (e)); a published number
+answers another run's question, and he cannot convey it.
 **N4 (the reference plan is the ceiling)** *(proved here)*. Where the reference plan is silent on the stream of
 Instance S, silence has charge $0$ and her loss of $\tfrac14$ is within every tolerance: neither restraint nor
 trust preservation obliges him to publish what her class cannot compute.

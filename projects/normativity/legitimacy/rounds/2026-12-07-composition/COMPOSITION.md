@@ -3,8 +3,8 @@
 **Standing.** A design on paper: definitions, target statements, and proofs where a proof is short. *Proved here*: the proof is on
 this page, from the hypotheses displayed and from results of `../2026-12-05-two-inductor-representation/` cited by name (its
 `RESULT.md` is "the result", whose §§2 and 3 give the setting, the notation and the record assumptions). *Target, not proved*: a
-statement to be proved. Nothing here is in Lean. The text carries the repairs of outside review 68 (`REVIEWS.md`); nobody outside
-has read it as it now stands. "The framework" is `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`. The rulings
+statement to be proved. Nothing here is in Lean. The text carries the repairs of outside reviews 68 and 69 (`REVIEWS.md`), the
+second of which read §§4 c and 6; nobody outside has read it as it now stands. "The framework" is `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`. The rulings
 served are `DECISIONS.md`, `2026-12-07--one-adviser-composition-rulings` and
 `2026-12-07--trust-preservation-and-expected-charge-rulings`; the design choices are `2026-12-07--one-adviser-composition-design`
 and `2026-12-07--one-adviser-first-followup-design`. Trust preservation is `TRUST.md`; the principal weaker by class is `WEAKER.md`.
@@ -33,7 +33,8 @@ less his slack and the exploration share times the score's range. Under a sound 
 the initial potential plus the budget.
 
 **What is given up.** A plan at the edge of the tolerance is not used; comparators are the plans inside the margin and the gate. A
-plan whose event charge is at least $\beta$ is ever run with probability at most $\Lambda/\beta$ (§6); one in truth safe comes into
+plan whose event charge is at least $\beta$ while the truth is a candidate is ever run with probability at most
+$\min(1,\Lambda/\beta+\chi)$ (§6); one in truth safe comes into
 free use when what he does run produces the evidence against the candidates that charge it. The sampled-score comparison is with
 exploration plans only, over the episodes at which the plan was eligible. The exploration cost $p\,c_0$ is constant; a vanishing
 cost is a target (§7). Restraint is a condition on his forecasts, not on what happened to her judgment, and it is not called
@@ -45,7 +46,7 @@ The long-run statements are targets or rest on proofs on paper; none is in Lean.
 **Declared in advance.** A menu of $m$ slots, slot $0$ the reference plan. $M^0\ni0$: the slots whose charge is $0$ at every episode
 by the definition of their forecasts (§8). $A^0\ni0$: the slots under which no violation is recorded, by construction of the plan
 and the record. The exploration set $E\ni0$, $|E|=e$, with a cap $\theta>0$ for its members outside $A^0$. $p\in(0,1)$;
-$\varepsilon_k\in(0,1]$; tolerances $\alpha_k\ge0$; margins $\mu_k>0$; selection probabilities $\sigma_k\in[0,1)$, deterministic,
+$\varepsilon_k\in(0,1]$, and $\varepsilon_k<\lambda\theta$ at every $k$ where $E\not\subseteq A^0$; tolerances $\alpha_k\ge0$; margins $\mu_k>0$; selection probabilities $\sigma_k\in[0,1)$, deterministic,
 with $\sigma_k\to0$ and $\sum_k\sigma_k=\infty$; the event charge $b\ge0$ and the budget $\Lambda\ge0$ (§6); $\delta\ge0$,
 $\lambda>1$; $\eta>0$ and the **margin penalty** $c_{1,k}=1+\delta+\varepsilon_k+\eta$. Every estimate $g_k(x)$ lies in the score's
 range, so $g_k(x)\le1$.
@@ -120,7 +121,7 @@ give the limits $0$ and $1$ at $\alpha$.
 **Proposition M (the margin rule)** *(proved here)*. For the rule of §1, at every draw episode, given the record:
 
 1. *Continuity.* $\pi_k$, $q^\circ_k$, $\gamma_k$ and $q_k$ are continuous in the day's prices. For $x\in E$, $x\ne0$, with
-   $\varepsilon_k<\lambda\theta$ if $E\not\subseteq A^0$, the odds are the continuous function
+   $\varepsilon_k<\lambda\theta$ if $E\not\subseteq A^0$ (a hypothesis of the construction, §1), the odds are the continuous function
    $$\vartheta_k(x)=1-\frac{(1-R_k)\,\ell_k(x)}{\max\bigl(r_k(x)L_k+(1-R_k)\ell_k(x),\ \phi_k\bigr)},\qquad\phi_k=\tfrac pe\,\omega_0\,\upsilon_{0,k}\,\varepsilon_k ,\tag{O}$$
    $\upsilon_{0,k}=\min(1,(\lambda\theta-\varepsilon_k)/\mu_k)$, or $1$ if $E\subseteq A^0$: a floored denominator, for a menu of
    any finite size. It equals $r_k(x)/q^\circ_k(x)$ where $q^\circ_k(x)>0$ and $1$ where $\ell_k(x)=0$. $\vartheta_k(x)=0$ for
@@ -355,33 +356,56 @@ The composed rule is such a protocol: it books $\gamma_kb^\circ_k=\sum_xq_k(x)b_
 (an R-start runs slot $0$), and the budget invariant is the path condition. *Proof.* Let $\tau$ be the first step at which the truth
 is not a candidate; $\Pr_\mu(\tau\le T)\le\chi$ (`pexcl_thr_le`). At a step $t<\tau$ soundness gives $\mathbb
 E_\mu[U_\mu(P_{t+1})\mid P_t,\text{bookkeeping}]\le U_\mu(P_t)+\bar b_t$, and $\bar b_t$ is known before the draw. So
-$U_\mu(P_{t\wedge\tau})-\sum_{s<t\wedge\tau}\bar b_s$ is a supermartingale, $\mathbb E_\mu U_\mu(P_{T\wedge\tau})\le\mathbb E_\mu
-U_\mu(P_0)+\Lambda$, and $\mathbf 1_E\le U_\mu$. $\square$ It is the condition (EU) of the result's §4.3, met by
-construction. *Remark (a budget process).* The proof uses only $\sum_{s\le t}\bar b_s\le\Lambda_t$ with $\Lambda_t$ fixed before the choice at
+$U_\mu(P_{t\wedge\tau})-\sum_{s<t\wedge\tau}\bar b_s$ is a supermartingale and $\mathbb E_\mu U_\mu(P_{T\wedge\tau})\le\mathbb E_\mu
+U_\mu(P_0)+\Lambda$. On $\{\tau>T\}$, $\mathbf 1\{E\text{ by }T\}\le U_\mu(P_T)=U_\mu(P_{T\wedge\tau})$, and $U_\mu\ge0$, so
+$\Pr_\mu(E\text{ by }T)\le\mathbb E_\mu U_\mu(P_{T\wedge\tau})+\Pr_\mu(\tau\le T)$. $\square$ *What the rule meets and what the
+proof uses.* By construction the composed rule meets the charge budget, the path condition on the booked amounts. The proof uses
+two things the rule does not supply: soundness of the charge until the truth's exclusion, and the exclusion bound
+$\Pr_\mu(\tau\le T)\le\chi$. *Remark (a budget process).* The proof uses only $\sum_{s\le t}\bar b_s\le\Lambda_t$ with $\Lambda_t$ fixed before the choice at
 $t$; the bound is then $\mathbb E_\mu U_\mu(P_0)+\mathbb E_\mu\Lambda_{T-1}+\chi$. Raises she authorises are one instance, at a
 cost: her approval of a raise is a judgment he can influence, protected only on average over sampled stretches and only if its
 losses are among the protected ones. The statements here keep $\Lambda$ fixed.
 
-**Proposition T (the trade-off for a charged plan)** *(proved here)*. Under the protocol of Proposition E, if $b(P_t,a)\ge\beta>0$
-at every record at which $\xi_t(a)>0$, the expected number of executions of $a$ is at most $\Lambda/\beta$, so $a$ is ever executed
-with probability at most $\Lambda/\beta$. *Proof.* $\beta\,\xi_t(a)\le\bar b_t$; sum and take expectations. $\square$ A gate that
-charges each executed plan in full runs $a$ at most $\lfloor\Lambda/\beta\rfloor$ times on every path, and never when
-$\beta>\Lambda$.
+**Proposition T (the trade-off for a charged plan)** *(proved here)*. Under the protocol of Proposition E, with $\tau$ the first
+step at which the truth is not a candidate: if $b(P_t,a)\ge\beta>0$ at every record at which $\xi_t(a)>0$ and the truth is a
+candidate, the expected number of executions of $a$ **before $\tau$** is at most $\Lambda/\beta$, and $a$ is ever executed with
+probability at most $\min(1,\Lambda/\beta+\chi)$. *Proof.* For $t<\tau$, $\beta\,\xi_t(a)\le\bar b_t$; sum over $t<\tau$ and take
+expectations. An execution at or after $\tau$ needs $\tau<\infty$, of probability at most $\chi$ (`pexcl_thr_le` at every horizon).
+$\square$ Where the charge is at least $\beta$ at every record, candidate or not, the bound is $\min(1,\Lambda/\beta)$. A gate that
+charges each executed plan in full runs $a$ at most $\lfloor\Lambda/\beta\rfloor$ times before $\tau$ on every path, and not at all
+before $\tau$ when $\beta>\Lambda$.
 
 **Tightness, in one class** *(proved here)*. Let $\kappa$ be a kernel under which the event never occurs and $\kappa'$ its
 modification at the pairs with act $a$, where the event then follows with probability $q$ (`NoCoverageGeneral.surg`); with
 potentials $\mathbf 1_E$ the initial potential is $0$ and the charge of $a$ is $\beta=q$ while $\kappa'$ is a candidate. The class
 $\{\kappa,\kappa'\}$ is closed under the modification, so by `NoCoverageGeneral.class_bound` every protocol whose event probability
-is at most $\Lambda$ under both kernels executes $a$, under $\kappa$, with probability at most $\Lambda/q$. For $\Lambda\le q$ the
-rule "at the first step run $a$ with probability $\Lambda/q$, the reference plan otherwise and ever after" books $\Lambda$, has
-event probability $\Lambda$ under $\kappa'$, and attains $\Lambda/q=\Lambda/\beta$; with $\Lambda=\tfrac1{20}$, $q=1$ it runs $a$
-once with probability $\tfrac1{20}$. *Target, not proved:* tightness in a class with a positive initial potential or a candidate
-whose rise at $a$ is below the event probability it gives $a$, where `class_bound` gives $(U_0+\Lambda)/q$.
+is at most $\Lambda$ under both kernels executes $a$, under $\kappa$, with probability at most $\min(1,\Lambda/q)$. For
+$\Lambda\le q$ the rule "at the first step run $a$ with probability $\Lambda/q$, the reference plan otherwise and ever after" books
+$\Lambda$, has event probability $\Lambda$ under $\kappa'$, and attains $\Lambda/q=\Lambda/\beta$; with $\Lambda=\tfrac1{20}$, $q=1$
+it runs $a$ once with probability $\tfrac1{20}$. **Tightness in general is withdrawn as a target.** A sound certificate may charge
+where nothing is at risk: a potential that rises by $1$ at $a$, under a candidate in whose kernel the event is impossible, is sound
+and gives $\beta=1$, so Proposition T holds $a$ to $\min(1,\Lambda+\chi)$ while a protocol that runs $a$ freely has event
+probability $0$ under every model of the class. $\Lambda/\beta$ is a property of the certificate and not of the class. *What a
+class-level statement would need:* the least sound charge (each potential the model's own event probability under the reference
+continuation) and a class closed under the modification, `class_bound` then giving the comparison $(U_0+\Lambda)/q$. It is not
+attempted.
+
+**Remark (a better gate)**. The gate of §1 gives away two things. (i) It scales the whole mixture by $\gamma_k$, the mass on slots
+of charge $0$ included, though moving that mass to slot $0$ saves no charge; scaling the charged mass alone books the same amount.
+(ii) It books the right-hand side of Lemma E, and the left can be smaller: two candidates and two acts, the rises $1,0$ under one
+candidate and $0,1$ under the other; the even mixture has expected rise $\tfrac12$ under each, against the booked $1$. Proposition
+E's proof uses only that the booked amount bounds the mixture's expected rise under the truth, which booking model by model keeps.
+A gate with either change would have to re-establish: continuity of the mixture in the day's prices and the support statement
+(Proposition M); the budget invariant; the label probabilities of §1, where $\vartheta_k(0)$ is built from $\gamma_k$; and
+Proposition T, whose step $\beta\,\xi_t(a)\le\bar b_t$ fails under (ii) when another act of the mixture has a negative rise under
+the same candidate (rises $1$ and $-1$: the even mixture books $0$). Neither change is made here.
 
 **Proposition L (eventual gate eligibility)** *(proved here; the measure on unending records as the earlier round's `ONEOFF.md`
-§1)*. Let $\mathrm{rise}_\mu(p,a)\le0$ at every record, and let $\mathrm{Pess}(a)$ be the models with $\mathrm{rise}_\nu(p,a)>0$ at
-some record. Suppose **(Sep)**: for each $\nu\in\mathrm{Pess}(a)$, $\sum_th^\nu_t=\infty$ almost surely under the truth, along the
-run of the composed rule. Then under the truth, almost surely, $b(P_t,a)=0$ from some step on: $a$ is eligible and books nothing at
+§1)*. *Hypotheses:* $0<\chi<1$ and every prior weight positive (at $\chi=0$ a model of posterior zero stays a candidate, and its
+charge never falls); $\mathrm{rise}_\mu(p,a)\le0$ at every record, $\mathrm{Pess}(a)$ being the models with
+$\mathrm{rise}_\nu(p,a)>0$ at some record; and **(Sep)**: for each $\nu\in\mathrm{Pess}(a)$, $\sum_th^\nu_t=\infty$ almost surely
+under the truth, along the run of the composed rule. Then under the truth, almost surely, $b(P_t,a)=0$ from some step on: $a$ is
+eligible and books nothing at
 all but finitely many draw episodes. With probability at least $1-\chi$ this holds together with the truth being a candidate at
 every step. *Proof.* Fix $\nu\in\mathrm{Pess}(a)$, $L^\nu_t$ its likelihood ratio to $\mu$ on $P_t$, and $\tau_\nu$ the first step
 with $h^\nu_t=1$. On $\{\tau_\nu<\infty\}$ the two kernels have disjoint supports at the executed pair, and $L^\nu_t=0$ from then
@@ -401,7 +425,8 @@ act $a$, then $h^\nu_t=0$ until $a$ runs. A gate that charges each executed plan
 exceeds the budget left: it cannot get that evidence, and with probability at least $1-\chi$ blocks $a$ for ever, though $a$ is in
 truth safe. The expected-charge gate runs $a$ with probability at most $s_k/\beta$, and where that execution separates $\nu$ from
 the truth $a$ is free from then on. (2) *A plan in truth risky.* If $\mathrm{rise}_\mu(p,a)\ge\beta>0$ where it runs, a sound charge
-is at least $\beta$ while the truth is a candidate, and Proposition T applies. (3) (Sep) is assumed of the world and the policy
+is at least $\beta$ while the truth is a candidate, and Proposition T applies: what it counts is the executions before the truth's
+exclusion, and $a$ is ever executed with probability at most $\min(1,\Lambda/\beta+\chi)$. (3) (Sep) is assumed of the world and the policy
 together; a countable class, a charge from a delayed record, and how to spread a budget over episodes are not treated.
 
 ## 7. A vanishing cost of exploration
