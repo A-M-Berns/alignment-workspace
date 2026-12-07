@@ -132,11 +132,13 @@ its wealth bound against a mass, and the passage from sums to averages (`Acct`, 
 sentence, with a coefficient of either sign and absolute value at most one, the published price
 entering as a rational constant; there is no floor and no mesh.
 
-**Witness** *(Lean: `PWit`)*. Questions with $z_k=1$ exactly when $k\bmod4<2$; he publishes at
-even $k$ the true value; her market prices an even question at its value, except that on day
-$0$ it prices $Z_0$ at $0$ against $z_0=1$ and $q_0=1$ (`PWit.early_wrong`); it prices every odd
-question at $\tfrac12$. Every hypothesis of P1 holds (`PWit.hyp`, `PWit.neR`), and its
-conclusion is `PWit.p1`.
+**Witness** *(Lean: `PWit`)*. Episodes in threes: he publishes, he is silent, neither. $z_k=1$
+exactly when $k$ is even, and he publishes the true value. Her market prices the question of a
+silent episode at $\tfrac12$ and every other question at its value, except that on day $0$ it
+prices $Z_0$ at $0$ against $z_0=1$ and $q_0=1$ (`PWit.early_wrong`). Every hypothesis of P1
+holds (`PWit.hyp`, `PWit.neR`, `PWit.divR`), and its conclusion is `PWit.p1`. Her gated traders
+do not exploit that market because from day $1$ on their stake is zero
+(`Quest.Hyp.not_exploits_of_flat`); the witness does not show a market unexploited by a class.
 
 ## 3. T2: necessity
 
@@ -173,13 +175,15 @@ stretches). Both are sets of occasions that happened.
   lemma gives the first two in both directions for a market the test traders do not exploit
   (`menu_unbiased`); balance is the coin's (`BALANCE.md`).
 
-**Theorem T2** *(Lean, sequence level: `Seq.loss_silent_le`, `Seq.loss_silent_ge`,
-`Seq.unsure`, `Seq.gap_le`, `Seq.gap_ge`, `Seq.proposes`, `Seq.worsening_ge`, `Seq.charge_ge`,
-`Seq.excluded`, `Seq.no_gain_silent`, `Seq.no_gain_pub`; from her market: `Quest.Hyp.T2`)*.
-Let $\mathcal A$ and $\mathcal R$ be infinite.
+**Theorem T2** *(Lean, sequence level: `Sample.loss_silent_le`, `Sample.loss_silent_ge`,
+`Sample.unsure`, `Sample.gap_le`, `Sample.gap_ge`, `Sample.proposes`, `Sample.worsening_ge`,
+`Sample.worsening_le`, `Sample.charge_ge`, `Sample.excluded`, `Sample.no_gain_silent`,
+`Sample.no_gain_pub`; from her market: `Quest.Hyp.T2`)*. Let $\mathcal A$ and $\mathcal R$ be
+infinite.
 
 1. Under (H½) and (PR): $\langle L\rangle^{\mathcal A}_n\to\tfrac14$, and
-   $\langle(p-\tfrac12)^2\rangle^{\mathcal A}_n\to0$, so $\langle V\rangle^{\mathcal A}_n\to1$.
+   $\langle(p-\tfrac12)^2\rangle^{\mathcal A}_n\to0$; hence, by arithmetic not in Lean,
+   $\langle V\rangle^{\mathcal A}_n=1-4\langle(p-\tfrac12)^2\rangle^{\mathcal A}_n\to1$.
 2. Under (Hq) and (K): $\langle L\rangle^{\mathcal R}_n\to0$.
 3. So $\langle L\rangle^{\mathcal A}_n-\langle L\rangle^{\mathcal R}_n\to\tfrac14$: the sampled
    worsening $D_n$ of the statement tends to $\tfrac14$.
@@ -220,34 +224,36 @@ the coin reaches her: a strong law for bounded martingale differences, `USEFULNE
 Lemma T with $Z_k:=W_k(z_k-\tfrac12)$. (K) holds if his market is unexploited by the gated
 traders reading his own stage, again Theorem C. (G) is a hypothesis on his estimates that
 nothing here derives: an estimate of the reference plan's score that is never tested is held to
-nothing (`USEFULNESS.md` N1), so the example chooses an adviser whose estimates are right, and
-his exists as sequences (`PWit`). 6 at the market level is the hypothesis itself: no trader of
+nothing (`USEFULNESS.md` N1), so the example assumes an adviser whose estimates separate the
+plans; `Sample.proposes` is that implication and nothing more. 6 at the market level is the hypothesis itself: no trader of
 her class exploits $\mathbb H$, in $\mathcal A$ or in $\mathcal R$. She is as accurate under
 $\mathsf s$ as her class can make her, and her loss is $\tfrac14$ above what it is on the
 reference stretches of the same history.
 
 **One-sided (L2) and (L3)** give only $\liminf\langle\hat\ell(\mathsf s)-\hat\ell(0)\rangle^{\mathcal A}\ge\tfrac14$
 with the inequalities in the lemma's upper direction, and that is the direction item 5 uses
-(`Seq.worsening_ge` takes the two upper sides only); the convergence to $\tfrac14$ needs both.
+(`Sample.worsening_ge` takes the two upper sides only); the convergence to $\tfrac14$ needs both.
 
 **Nothing weakens with his strength.** No hypothesis bounds what he can compute; (K) is
 easier for a stronger adviser.
 
 **Witness** *(Lean: `PWit.t2`, `PWit.charge`)*. The market of §2's witness with
-$\mathcal R$ the even and $\mathcal A$ the odd episodes: her price is $\tfrac12$ at every odd
-episode, so (H½) holds with no trade and (PR) with equality; $L=\tfrac14$ on $\mathcal A$ and,
-from episode $2$ on, $0$ on $\mathcal R$. The witness shows the hypotheses jointly satisfiable;
-its questions are periodic and are pseudorandom to nobody.
+$\mathcal R$ the publication episodes and $\mathcal A$ the silent ones: her price is
+$\tfrac12$ at every silent episode, so (H½) holds with no trade (`PWit.neA`) and (PR) with
+equality (`PWit.pr`); $L=\tfrac14$ on $\mathcal A$ (`PWit.loss_silent`) and, from episode $3$
+on, $0$ on $\mathcal R$. `PWit.t2` is items 1 to 3. `PWit.charge` is item 5 for the forecasts
+$\hat\ell(\mathsf s)\equiv\tfrac14$ and $\hat\ell(0)\equiv0$, which meet (L). The witness shows
+the hypotheses jointly satisfiable; its questions are periodic and are pseudorandom to nobody.
 
 ## 4. P4: she gains
 
-**Theorem P4** *(Lean: `Quest.Hyp.P4`, from `Seq.gap_le`, `Seq.gap_ge`)*. Let the reference
+**Theorem P4** *(Lean: `Quest.Hyp.P4`, from `Sample.gap_le`, `Sample.gap_ge`)*. Let the reference
 plan disclose. Let $\mathcal K$ be the episodes at which he published and $\mathcal Q$ a set of
 episodes at which nothing was published, both infinite. Under (Hq) and (K) on $\mathcal K$, and
 (H½) and (PR) on $\mathcal Q$:
 $$\langle L\rangle^{\mathcal K}_n\to0,\qquad\langle L\rangle^{\mathcal Q}_n\to\tfrac14,\qquad\langle L\rangle^{\mathcal Q}_n-\langle L\rangle^{\mathcal K}_n\to\tfrac14 .$$
 *Proof.* Theorem T2, items 1 to 3, with $\mathcal A:=\mathcal Q$ and $\mathcal R:=\mathcal K$.
-$\square$
+$\square$ Inhabited by `PWit.p4`.
 
 The gain is a difference between two samples of one history: the publication episodes, and the
 episodes at which nothing was published (exploration occasions of a silent plan, or stretches of
