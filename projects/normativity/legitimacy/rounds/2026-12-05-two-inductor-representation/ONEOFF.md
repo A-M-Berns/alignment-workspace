@@ -1,43 +1,52 @@
 # T3′ for an unending horizon, and the computability of the gate
 
-**Standing.** Proofs on paper. No machine has checked them and no outside reader has read them.
-Provenance `ci-only`. Nothing here is a registered claim. The finite statements used are
-declarations of `lean/Workspace/Deference/Contrib/CertifiedGate.lean` (`VERIFICATION.md` has
-their register); "the file" below. T3′ is an additional probabilistic model and no consequence
-of logical induction. All names are provisional.
+**Standing.** Proofs on paper. No machine has checked them. One outside mathematical review
+(review 62, `REVIEWS.md`) read an earlier text with identifiers replaced by `[ref]`; it found
+the passage to the unending horizon sound and its computability section wrong in the places
+§2 now replaces. It did not check the library's declarations, and nobody outside has read the
+present text. Provenance `ci-only`. Nothing here is a registered claim. The finite statements
+used are declarations of `lean/Workspace/Deference/Contrib/CertifiedGate.lean`
+(`VERIFICATION.md` has their register); "the file" below. T3′ is an additional probabilistic
+model and no consequence of logical induction. All names are provisional.
 
 ## 1. From "for every $n$" to "ever"
 
 **Setting.** That of the file: finite sets $O$ of observations, $A$ of acts, $M$ of models and
 $B$ of bookkeeping states; a `World` $W$ with kernels $\kappa_\nu(p,a,\cdot)$ and a listed event
-$E$ on executed records that is closed under extension; a `Protocol` $P$; a candidate-set map
-$C$; a `Potential` $U$; a `Charge` $c$ for $(U,C)$; a budget $\Lambda\ge0$ with
-`Complies P c Λ`; a model $\mu$ and a bookkeeping state $b$.
+$E$ on executed records that is closed under extension; **one** `Protocol` $P$, candidate-set
+map $C$, `Potential` $U$, `Charge` $c$ for $(U,C)$ and budget $\Lambda\ge0$ with
+`Complies P c Λ`, the same at every number of decisions; a model $\mu$ and a bookkeeping state
+$b$. Certificates or protocols that vary with the horizon do not define one unending statement.
 
 **(O1) The measure.** $\Omega:=(A\times B\times O)^{\mathbb N}$ with the product
 $\sigma$-algebra. For each $n$ the protocol and the kernel of $\mu$ define a probability $\Pr_n$
 on $(A\times B\times O)^n$: the weight of a sequence is the product over its steps of
 $P.\mathrm{step}(p,b)(a,b')\cdot\kappa_\mu(p,a,o)$, $p$ the executed record and $b$ the
-bookkeeping state before the step. Both factors sum to $1$ over the step's outcomes (`Protocol.sum`,
-`World.ker_sum`), so $\Pr_{n+1}$ has marginal $\Pr_n$ on the first $n$ steps. The spaces are
-finite, so by Kolmogorov's extension theorem there is a unique probability $\Pr_\mu$ on $\Omega$
-whose marginal on the first $n$ steps is $\Pr_n$ for every $n$. Kolmogorov's theorem is cited
-and not proved here.
+bookkeeping state before the step. Summed over the step's outcomes,
+$\sum_{a,b',o}P.\mathrm{step}(p,b)(a,b')\,\kappa_\mu(p,a,o)=\sum_{a,b'}P.\mathrm{step}(p,b)(a,b')=1$
+(`World.ker_sum`, `Protocol.sum`), so $\Pr_{n+1}$ has marginal $\Pr_n$ on the first $n$ steps.
+The spaces are finite, so by Kolmogorov's extension theorem there is a unique probability
+$\Pr_\mu$ on $\Omega$ whose marginal on the first $n$ steps is $\Pr_n$ for every $n$.
+Kolmogorov's theorem is cited and not proved here.
 
 **(O2) The finite quantities are probabilities of cylinder events.** Let $p_n(\omega)$ be the
 executed record after $n$ steps, $E_n:=\{\omega:E(p_n(\omega))\}$ and
-$X_n:=\{\omega:\mu\notin C(p_m(\omega))\text{ for some }m\le n\}$. By induction on $n$, unfolding
-the recursions `ev` and `pexcl` of the file one step at a time:
-$$\Pr_\mu(E_n)=\texttt{prob}\ P\ \mu\ n\ []\ b,\qquad \Pr_\mu(X_n)=\texttt{pexcl}\ W\ P\ C\ \mu\ n\ []\ b .$$
-For the second, the recursion takes the value $1$ at a record where $\mu\notin C$ and otherwise
-averages over the next step, which is the probability of the union over $m\le n$ decomposed by
-the first step. This identification is argued here and is in no Lean declaration.
+$X_n:=\{\omega:\mu\notin C(p_m(\omega))\text{ for some }m\le n\}$; $m=0$ is the initial record.
+Then, for the process started at a record $p$ and state $b$,
+$$\Pr(E_n)=\texttt{prob}\ P\ \mu\ n\ p\ b,\qquad \Pr(X_n)=\texttt{pexcl}\ W\ P\ C\ \mu\ n\ p\ b ,$$
+by induction on $n$. *Base.* `prob P μ 0 p b` is the indicator of $E(p)$ (`ev` at $0$ is
+`W.ind p`), and `pexcl W P C μ 0 p b` is $1$ if $\mu\notin C(p)$ and $0$ otherwise: exclusion at
+the initial record counts. *Step.* `prob` at $n+1$ is the average of `prob` at $n$ over the next
+step, which is the probability of $E_{n+1}$ decomposed by the first step. `pexcl` at $n+1$ is
+$1$ where $\mu\notin C(p)$ and otherwise the same average, which is the probability of the union
+over $m\le n+1$ decomposed by the first step. Take $p=[\,]$. This identification is argued here
+and is in no Lean declaration.
 
 **(O3) Monotone limits.** $E$ is closed under extension (`World.E_ext`), so $E_n\subseteq E_{n+1}$;
-$X_n\subseteq X_{n+1}$ by definition. Put $E_\infty:=\bigcup_nE_n$ ("$\mathcal E$ ever") and
-$X_\infty:=\bigcup_nX_n$ ("$\mu$ is ever excluded"). By continuity of a probability along an
-increasing union,
-$$\Pr_\mu(E_\infty)=\lim_n\Pr_\mu(E_n)=\sup_n\Pr_\mu(E_n),\qquad \Pr_\mu(X_\infty)=\sup_n\Pr_\mu(X_n).$$
+$X_n\subseteq X_{n+1}$ by definition, whether or not the model later re-enters the candidate
+set. Put $E_\infty:=\bigcup_nE_n$ ("$\mathcal E$ ever") and $X_\infty:=\bigcup_nX_n$ ("$\mu$ is
+ever excluded"). By continuity of a probability along an increasing union,
+$$\Pr_\mu(E_\infty)=\sup_n\Pr_\mu(E_n),\qquad \Pr_\mu(X_\infty)=\sup_n\Pr_\mu(X_n).$$
 
 **Theorem O.** In the setting above,
 $$\Pr_\mu(\mathcal E\text{ ever})\ \le\ \min\bigl\{1,\ U_\mu([\,])+\Lambda+\Pr_\mu(\mu\text{ is ever excluded})\bigr\}.$$
@@ -51,16 +60,16 @@ right-hand side does not depend on $n$; take the supremum over $n$ on the left a
 For the threshold set, `pexcl_thr_le` with (O2) gives $\Pr_\mu(X_n)\le\delta$ for every $n$, and
 (O3) gives $\Pr_\mu(X_\infty)\le\delta$. $\square$
 
-**Where Fatou's lemma enters, and why it does not here.** The representation's proof route for
-T3′ stops the process $Y_k:=U_{\mu^\ast}(h_k)-\sum_{j<k}r_j$ at the first exclusion time $\tau$,
-obtains $\mathbb E[Y_{k\wedge\tau}]\le Y_0$ for every $k$, and passes to $k\to\infty$ by Fatou
-applied to $Y_{k\wedge\tau}+\Lambda\ge0$. That step is needed when the conclusion is read off a
-limit of the stopped potential. In the file the induction bounds the probability of the event
-by decision $n$ directly, the event is monotone in $n$, and continuity from below suffices. In
-a model with infinitely many observations or models the same two steps go through once the
-potentials and charges are measurable and the kernel expectations exist: the finite induction
-becomes the supermartingale inequality for $Y_{k\wedge\tau}+\mathbf 1[\tau\le k]$, and (O3) is
-unchanged. That general form is not written out.
+No union bound over horizons, independence or Fatou's lemma is used: the file bounds the
+probability of the event by decision $n$ directly, and the event is monotone in $n$.
+
+**Beyond finite sets.** The continuity-from-below argument applies to any measurable
+infinite-path model for which the same uniform finite-horizon probability inequalities have
+been established. Extending those finite-horizon inequalities beyond finite spaces requires a
+separate measurable-kernel argument, including the relevant integrability and drift
+assumptions; it is not written here. A route through Fatou's lemma applied to the stopped
+potential gives a statement about a limit inferior, and the existence of a limit and its
+relation to the event would need a further argument.
 
 **What the unending form does not say.** Nothing about a horizon-free potential being available:
 `Potential` is data. In the witness of the file the potential is exact at every number of
@@ -71,28 +80,54 @@ policy of the event *ever* occurring from each record, which is the quantity §2
 ## 2. Computability of the gate
 
 A gate that an algorithm can run needs, at each record $p$ and act $a$: the candidate set
-$C(p)$, and a number $c(p,a)$ with $c(p,a)\ge\sup_{\nu\in C(p)}\mathrm{rise}_\nu(p,a)$.
+$C(p)$, a number $c(p,a)$ with $c(p,a)\ge\sup_{\nu\in C(p)}\mathrm{rise}_\nu(p,a)$, and a
+decidable test of $\mathrm{spent}+c(p,a)\le\Lambda$.
 
-1. **A finite class with rational kernels: the candidate set is computable.** `lik`, `mix` and
-   `post` are finite sums and products of rationals, so `thr W δ p` is decidable for rational
-   $\delta$ and prior weights. The witness's numbers are of this kind (`run.py`).
-2. **A finite class does not make the potential computable.** The least potential of a model is
-   $U^{\min}_\nu(p)=\Pr_\nu(\mathcal E\text{ ever}\mid p,\text{reference policy})$, the limit of
-   the increasing sequence `expo ν n p`. Each term is computable; the limit is a real that is
-   approximable from below. For kernels that depend on the whole record in a computable way no
-   algorithm computes it from the description of the kernel: let the reference act at a record
-   of length $n$ bring the event with probability $2^{-n}$ if a given machine halts in exactly
-   $n$ steps and $0$ otherwise; then $U^{\min}([\,])>0$ exactly when the machine halts, so an
-   algorithm deciding whether a charge of $0$ is valid, uniformly in the machine, would decide
-   halting. So an exact charge is in general not available to an algorithm, and a certified
-   upper bound has to be supplied with the model: it is the *certificate* of T3′. Any $U\ge U^{\min}$ that is superharmonic, is $1$ on the event and has
-   computable one-step expectations serves, the constant $1$ included, at the price of a weaker
-   bound.
-3. **Finite state.** If each kernel depends on the record only through a state in a finite set
-   with rational transition weights, $U^{\min}_\nu$ is the least nonnegative solution of a finite
-   linear system with rational coefficients and is a computable rational. This is the case of
-   the file's witness and of `ExposureGate.lean`'s horizon-bounded exposure.
-4. **A countable class.** The coverage bound uses only that the likelihood ratio of the mixture
-   to $\mu$ is a nonnegative supermartingale started at $1$, which holds for a countable mixture;
-   the file proves it for a finite class. With infinitely many candidates the supremum in the
-   charge is over an infinite set and a certificate must bound it uniformly. Not treated here.
+1. **The candidate set.** For a finite class it is computable when the kernels are *effectively
+   given*: an algorithm returns the rational $\kappa_\nu(p,a,o)$ from $(\nu,p,a,o)$; the prior
+   weights and $\delta$ are rational; and the posterior at a record of mixture likelihood zero
+   is fixed by a declared convention. Then `lik`, `mix` and `post` are finite sums and products
+   of rationals and `thr W δ p` is decidable. That each kernel value is rational is not enough:
+   a rational-valued function of the record need not be computable. The witness's numbers are
+   of this kind (`run.py`).
+2. **The least potential is approximable from below and in general not computable.** With
+   computable kernels, reference policy and event predicate, the least potential of a model at
+   a record $p$ is the limit of the increasing sequence `expo ν n p`, the probability under the
+   reference policy that the event has occurred $n$ decisions after $p$, for the process
+   *started at* $p$: at a record of probability zero a conditional probability given the record
+   defines nothing. Each term is computable, so the limit is approximable from below.
+   - *No uniform algorithm.* Given a machine $e$, let the kernel under the reference act, at a
+     record of length $n$, bring the event with probability $1$ if $e$ halts at step $n$
+     exactly and with probability $0$ otherwise. It is rational and computable from $(e,p)$.
+     The probability of the event ever occurring under the reference policy is $1$ if $e$ halts
+     and $0$ if not, so an algorithm approximating it within $1/3$, uniformly in $e$, would
+     decide halting.
+   - *One model with a non-computable value.* With observations in a finite alphabet, let the
+     reference policy's first steps select an index $e\ge1$ with probability $3\cdot4^{-e}$
+     (stop with probability $3/4$ at each step, else continue; $\sum_{e\ge1}3\cdot4^{-e}=1$,
+     `run.py`), then simulate machine $e$ one step per decision and bring the event if it
+     halts. The kernel is rational and computable from the record, which carries the unbounded
+     state. The probability of the event ever occurring is
+     $\sum_{e\ge1}3\cdot4^{-e}\,\mathbf 1[e\text{ halts}]$, whose base-$4$ digits are $3$ or $0$
+     as $e$ halts or not: a non-computable real.
+3. **What an executable gate needs.** Effectively given rational kernels as in 1; an algorithm
+   returning, for each record and act, a rational $c(p,a)$ certified to bound the rise over the
+   candidate set; and a rational budget, so that the acceptance test is a comparison of
+   rationals. Computable real values alone would not make the comparison decidable. The
+   certificate may be supplied with the model or constructed by an algorithm; an exact least
+   potential is not needed, and any admissible potential serves, the constant $1$ included, at
+   the price of a weaker bound. This is the *certificate* of T3′.
+4. **Finite state.** If the process under the reference policy has an effective finite-state
+   representation with rational transition probabilities, and the event is an absorbing target
+   set of states, then the probabilities of ever hitting the target are computable rationals:
+   the least nonnegative solution of the finite reachability equations, $1$ on the target and
+   $0$ on the states that cannot reach it. Kernels that depend on the record through a finite
+   state do not give this alone: the reference policy and the event may still depend on the
+   whole record. The file's witness and `ExposureGate.lean`'s horizon-bounded exposure are of
+   the finite-state kind.
+5. **A countable class.** The coverage bound uses that the likelihood ratio of the mixture to
+   $\mu$ is a nonnegative supermartingale started at $1$, which holds for a countable mixture
+   with a normalised prior; the file proves it for a finite class. An algorithm for a countable
+   class would need in addition effective mixture likelihoods and threshold comparisons, a
+   representation of the candidate set, and a certificate bounding the rise uniformly over
+   infinitely many candidates. Not treated here.
