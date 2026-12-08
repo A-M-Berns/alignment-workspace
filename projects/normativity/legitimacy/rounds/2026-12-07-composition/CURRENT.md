@@ -87,7 +87,7 @@ clocks and his side of the separation. Open: one adviser running the three proto
 as a theorem (item 198); forecasts by communication in Lean or in an exact model (item 199);
 trust preservation with limits in Lean (item 200); the chain for a generated run and an
 instance with a generated record (item 201); a bound on the worsening of her say through her
-judgment (item 202) and a bound on the opportunity allowance (items 203 and 206), open research,
+judgment (item 202) and a bound on the opportunity allowance (items 203 and 208), open research,
 with the guards proposed in the round 2026-12-07-guards. The corrigibility framework's first
 theorem is left unconnected to this line by ruling.
 
