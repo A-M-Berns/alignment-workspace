@@ -3356,6 +3356,44 @@ is delivered.
 *Context:* `CHAIN.md` (§§1, 2, 3, 5), `INPUTS.md`, `TRUST.md` and `COMPOSITION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChainPreservation.lean`.
 *Consumed by:* item 201, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
+### 204. Her reference judgment worth deferring to, from her procedure — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-07--principal-side-rulings`. Where the adviser's guarantees are
+relative to a declared reference plan, one quantity about her stands in every conclusion: the
+**reference deficiency**, how far acting on her judgment under the reference plan falls short of
+a rule that uses the same record. Her judgment under the reference plan is worth deferring to
+when that is small for every covered decision problem and every rule in a declared class within
+her resources, and the ruling asks that this be derived from her being a market and not
+assumed. Nothing here constrains him beyond what the reference plan does, demands his
+calibration, or compares her with herself unadvised.
+
+(a), (b) and (d) are delivered on paper at sequence level
+(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`), on the form the
+maintainer ruled the main one (`2026-12-07--principal-side-followup-rulings`): her price rounded
+at random to the two adjacent grid points. If no staking account of the comparison stake exploits
+her market, then for every covered decision problem and every rule computed from her record, her
+earlier prices and continuous functions of the day's prices, the reference deficiency is at most
+`H/(4G)`, for the mixture and, almost surely, for the realised acts when the rounding coin is
+independent of the answer. From her exact price a quadratic-regularised response gives an error
+equal to its smoothing. A deterministic report carries a margin term, which cannot be dropped
+where the answer may depend on her price. The step from non-exploitation to the average used rests
+on `TwoInductor.Quest.Hyp.stake_sum_le`, `WeightedBet.SubLin.of_eps` and
+`WeightedBet.SubLin.avg`. `FIT.md` in the same directory finds that the randomised report keeps
+every statement of the merged preservation result and that the bound joins it, with the reference
+deficiency replaced by `H/(4G)`, when the record enters "k is an R-start" into her stage before her
+reading day, which the merged protocol leaves undetermined. What this item still holds: (c)
+membership, stated as a compiler target with what `EXISTENCE.md` Proposition 4 already covers; the
+chain for a general stake as one declaration with a witness; her own expectation of the comparison
+gain; whether the margin term is needed for questions whose answer cannot depend on her price; the
+disclosure rule for the join and the sentences of the composition round's files listed in `FIT.md`
+§4; an outside reading of the restructured `REFVALUE.md` and of `FIT.md`.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `REFVALUE.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `TWOINDUCTOR.md` and `EXISTENCE.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`; `lean/Workspace/Deference/Contrib/WeightedBet.lean`.
+*Consumed by:* a later round on the composition round's files that adopts the disclosure rule and states the join (`FIT.md` §§3, 4), and the round that states the design theorem for two logical inductors.
+
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
 `lean-deference/AUDIT.md`, the development's own statement-level audit. Its §3 is

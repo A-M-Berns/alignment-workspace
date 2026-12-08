@@ -4477,6 +4477,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-201: Execute item 201 per its deliverable shape and acceptance check: The chain: what is done under his plans against a declared rule on her record under the reference plan, up to five measured allowances. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--legitimacy-of-the-process-rulings; decision: 2026-12-07--one-adviser-second-followup-design; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
 - item-202: Execute item 202 per its deliverable shape and acceptance check: A guard bounding the authorisation shortfall: a condition on what his plans may attach to her answer, and what it does to the shortfall of her say. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
 - item-203: Execute item 203 per its deliverable shape and acceptance check: A guard bounding the opportunity allowance: a condition on what his plans may do to the outcome and to the acts open to her, and what it does to the worsening of her best available outcome. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
+- item-204: Execute item 204 per its deliverable shape and acceptance check: Her reference judgment worth deferring to, from her procedure. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-principal-side; decision: 2026-12-07--principal-side-rulings; decision: 2026-12-07--principal-side-choices; decision: 2026-12-07--principal-side-followup-rulings; decision: 2026-12-07--principal-side-followup-choices
 - item-21: Execute item 21 per its deliverable shape and acceptance check: Signed versus magnitude control of grade error. (who: agent)
 - item-22: Execute item 22 per its deliverable shape and acceptance check: The weakest protected-authority interface. (who: agent)
 - item-23: Execute item 23 per its deliverable shape and acceptance check: Lean promotion of the finite wave-1 results. (who: agent)
@@ -5772,11 +5773,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 13 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 13 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 14 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 14 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 13 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 13 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 14 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 14 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -6272,6 +6273,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-201 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-202 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-203 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-204 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-21 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-22 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-23 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7977,4 +7979,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 3e64ed1c9099e588b29bb06c -->
+<!-- generated_hash: a6f5acfab08bf3fecf044552 -->

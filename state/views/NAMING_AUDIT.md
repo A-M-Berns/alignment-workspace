@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2062 names, 1015 of them Lean only
+## deference — 2062 names, 1014 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -2023,7 +2023,7 @@ change, and the count of those is the size of the free choice remaining.
 | `Q` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Q` |
 | `S` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.S` |
 | `Stilde` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Stilde` |
-| `SubLin` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.SubLin` |
+| `SubLin` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.SubLin` |
 | `Sup` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Sup` |
 | `Transfer` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.WeightedBet.MixedExplorer.Transfer` |
 | `V` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.WeightedBet.WWit.V` |

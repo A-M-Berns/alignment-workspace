@@ -10447,3 +10447,135 @@ the Lean names `chain_opp_limit`, `chain_opp`, `OppWitness.u0`, `OppWitness.shor
 `design.chain-with-opportunity-allowance`; items 202 and 203; the anchors
 `2026-12-07--process-level-and-slots-rulings`, `2026-12-07--one-adviser-third-followup-design`
 and `open--first-theorem-at-process-level`.
+
+### 2026-12-07 — on legitimacy: her judgment under the reference plan is worth deferring to when no rule within her resources would have done better in the long run on the decisions it bears on, derived from her being a market; nothing is demanded of his calibration
+<!-- decision: 2026-12-07--principal-side-rulings; touches: item:204 -->
+
+**Maintainer ruling**, recorded by the round `2026-12-07-principal-side`
+(`prompts/2026-12-07-principal-side/PROMPT.md` §1). Every statement it governs is category II.
+
+1. **Worth deferring to.** Her judgment under the reference plan is worth deferring to when no
+   rule she could have run herself, from everything she had at the time including what he
+   published, would have done better in the long run on the decisions it bears on: the
+   reference deficiency `ε_R(u, δ)` is small for every covered decision problem `u` and every
+   rule `δ` in a declared class within her own resources.
+2. **It is derived from how she reasons, not asked for.** The principal is idealised as a
+   logical inductor, and that is said plainly. Statements that assume something of her are kept
+   apart from statements that assume nothing of her.
+3. **The best-response rule is the instrument of whoever defers to her judgment**, as in thin
+   legitimacy's value clause, and not a claim about how she decides. How her own say relates to
+   her judgment is not treated here. The result degrades smoothly when the one deferring
+   responds only approximately.
+4. **Nothing is demanded of his calibration.** Under the reference plan he publishes his own
+   prices on the declared questions; what she gains from them is relative to what he believes.
+   What follows where his prices are accurate is stated as a consequence, not a hypothesis.
+5. **Standing rulings bind**: nothing compares her with herself unadvised or with a world
+   without him; every input carries who provides it, how one would know, what fails without it
+   and why it can be asked; a hypothesis is defensible and does work, and a necessity instance is
+   welcome and not required; existence is shown on paper; every part carries its standing.
+
+### 2026-12-07 — the reference deficiency is bounded on paper from non-exploitation by a comparison family: the stake through the existing account lemma, an interpolated stake against the continuity obstacle, a randomised report as the alternative, and the class of rules polynomial in the reading day
+<!-- decision: 2026-12-07--principal-side-choices; touches: item:204 -->
+
+**agent-decided, reversible.** The round `2026-12-07-principal-side`
+(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`), under
+`2026-12-07--principal-side-rulings`.
+
+1. **The comparison trader is a direct stake on the question** at her price, through
+   `TwoInductor.Quest.Hyp.stake_sum_le`, whose stake may be any feature of the reading day in
+   `[−1, 1]`. *Rejected:* a called-off contract with the weighted lemma
+   (`WeightedBet.weighted_unbiased`): its weight lies in `[0, 1]`, the stake here is signed, and
+   no condition needs pricing.
+2. **The continuity obstacle is met by interpolating the stake** across a margin `m` around
+   each switch of the selected act, the selector itself left as the one deferring uses it, at a
+   cost of half the switch size times the margin share. *Rejected:* a tapered stake, which costs
+   twice as much; a selector softened by her price, which the one deferring, who sees only her
+   report, cannot run.
+3. **A randomised report is stated beside it**, for the utility of the mixture selected: no margin
+   term and half the rounding term. *Rejected as the main form:* it changes the report protocol
+   and its realised form needs a coin independent of the answer and a strong law not written out.
+4. **Rules read her observation and not the prices of the reading day.** *Rejected:* rules that
+   read her current price; they bring back the discontinuity the repair removes, and acting on
+   her report is the selector itself.
+5. **The class of rules is those computable from her observation in time polynomial in the
+   reading day**, the class her market's existence theorem could cover. *Rejected:* every causal
+   rule, which no existence theorem covers.
+6. **A covered decision problem** has finitely many acts, rational utilities and consequences
+   depending on the answer alone. *Rejected:* problems whose consequences depend on other events,
+   on which her price of the question does not bear.
+7. **Notation:** her price `r_k`, her report `p_k`, her reading day `ρ_k`, as the dispatch has
+   them. *Rejected:* `TWOINDUCTOR.md`'s letters (reading day `r_k`, price `p_k`); the clash is
+   stated in `REFVALUE.md`.
+8. **The item is numbered 204** with maintainer order 218, past the numbers that pull request
+   #157's branch uses. *Rejected:* 200, the next number on `main`, which that branch has taken.
+9. **A round runner ships** (`run.py`, exact rationals) recomputing the instances and testing the
+   pointwise bounds on finite grids, beyond the dispatch's list. *Rejected:* instances recomputed
+   only outside the repository.
+
+*Not settled by this entry:* membership of the comparison traders in the existence theorem's
+class; whether the margin term can be dropped for a market unexploited by that whole class.
+Names, provisional: reference deficiency, comparison trader, switch point, margin share,
+Lemma 1, Repair A, Repair B, Theorem R, Corollary Q, Propositions 6 to 8; the anchors
+`2026-12-07--principal-side-rulings` and `2026-12-07--principal-side-choices`.
+
+### 2026-12-07 — on legitimacy: the principal's-side theorem is built on the randomised report on the grid, with a continuous response for one who can use her exact price; the deterministic report is a remark; "everything she had" is her record, earlier prices and continuous functions of the day's prices
+<!-- decision: 2026-12-07--principal-side-followup-rulings; touches: item:204 -->
+
+**Maintainer ruling**, recorded by the first follow-up of the round `2026-12-07-principal-side`
+(`prompts/2026-12-07-principal-side/PROMPT-followup.md` §1), after outside review 71. It re-rules
+choices 2, 3 and 4 of `2026-12-07--principal-side-choices`.
+
+1. **The form the whole theorem is built on is the randomised report on the grid**: her price is
+   rounded to one of the two adjacent grid points with probabilities proportional to its position
+   between them. It keeps the grid reports the merged preservation result is stated for and has no
+   margin term.
+2. **Beside it, the form for one who can use her exact price**: a continuous, slightly smoothed
+   best response to her unrounded price, whose only error is the smoothing.
+3. **The deterministic report is a remark**, kept for an interface that forces it, with the
+   counterexample beside it.
+4. **"Everything she had at the time" means**: rules computed from her record and earlier prices,
+   and continuous functions of the current prices; not arbitrary tests of the current price.
+5. **"By her own lights" stays not shown**, with the lemma it would need stated.
+6. Standing rulings bind as in `2026-12-07--principal-side-rulings`; a hypothesis is defensible
+   and does work, and a necessity instance is welcome and not required.
+
+### 2026-12-07 — the principal's side, first follow-up: the realised form by residue classes and a normalised martingale, quadratic regularisation as the continuous response, Kuhn weights for several answers, and the join made conditional on an R-start literal in her stage
+<!-- decision: 2026-12-07--principal-side-followup-choices; touches: item:204 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-07-principal-side`
+(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`, `FIT.md`), under
+`2026-12-07--principal-side-followup-rulings`.
+
+1. **The realised form is proved directly**: residue classes mod `ℓ + 1`, the martingale
+   `Σ Y_i/(1 + N_i)` with a predictable count, and Kronecker's lemma. *Rejected:* citing
+   `USEFULNESS.md`'s strong law without the split that delayed settlement needs.
+2. **The explicit continuous response is quadratic regularisation**, the Euclidean projection of
+   the payoff vector over `θ` onto the simplex, written with maxima and sums. *Rejected:* entropic
+   regularisation, whose exponential is not built from the operations a feature allows.
+3. **The (RC) instance is given at `G = 2` beside the dispatch's `G = 1`**: at `G = 1` the realised
+   gap equals `H/(4G)` and does not exceed it. *Rejected:* the `G = 1` instance alone.
+4. **Midpoints are rounded up in the deterministic remark**, so that in Proposition N the selector
+   bets exactly when the answer is `0`. *Rejected:* rounding down, under which the price `11/20`
+   itself breaks "exactly" without changing any limit.
+5. **The randomised form for several answers is given**, by Kuhn (Freudenthal) hat functions on
+   the simplex grid, with the crude constant `2 Σ_y D_y/G`. *Rejected:* leaving it marked as not
+   done.
+6. **Instance (iii) is restated with `ℓ = 0` and one account.** *Rejected:* an odd number of
+   accounts, which also works and needs a further sentence.
+7. **The join is made conditional on a literal "k is an R-start" entered into her stage at step 6
+   of the forecast day.** *Rejected:* a called-off bet conditional on an R-start revealed after the
+   reading, which would be a statement about her conditional price, not her report.
+8. **`depends_on` adds `2026-12-07-composition`**: `FIT.md`'s join takes Proposition T4 as a
+   hypothesis. *Rejected:* depending on the representation round alone.
+9. **The join's residual work (the disclosure rule and the sentences of `FIT.md` §4) is carried in
+   item 204's text**, which names the round that would consume it. *Rejected:* a new item, outside
+   the dispatch's list.
+10. **The round's verdict word becomes**
+    `REFERENCE-DEFICIENCY-AT-MOST-H-OVER-4G-UNDER-A-RANDOMISED-REPORT-ON-PAPER-WITH-MEMBERSHIP-A-TARGET`.
+    *Rejected:* keeping the earlier word, which names the deterministic form.
+
+*Not settled by this entry:* Target M (membership as a compiler); her own lights; whether the margin
+term is needed for questions whose answer cannot depend on her price; whether the composed process
+discloses reference starts to her stage. Names, provisional: Lemma 2, Theorem R′, (RC), Proposition C,
+Proposition N, Target M, the quadratic response `σ_θ`, the incoherence error, `FIT.md`; the anchors
+`2026-12-07--principal-side-followup-rulings` and `2026-12-07--principal-side-followup-choices`.
