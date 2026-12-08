@@ -1,14 +1,15 @@
 # The guards: what each wrong is, what stops it, and what the guard does to the chain
 
-**Standing.** Definitions, short proofs on paper and targets; nothing here is in Lean and nobody outside has read it.
+**Standing.** Definitions, short proofs on paper and targets; nothing here is in Lean. Outside review 74 read the
+version of `08d18df2` (`REVIEWS.md`); nobody outside has read it as corrected.
 *Proved here*: the proof is on this page. *Kernel*: a declaration of the corrigibility kernel, cited by name from
 `lean/Workspace/Deference/` (definitions read first-hand; the proofs are the kernel's). The composed rule, the samples
 $\mathcal A,\mathcal R,\mathcal D$, conclusions C1 to C6 and the margin rule are those of
 `../2026-12-07-composition/COMPOSITION.md`; the chain, its objects and its allowances are `../2026-12-07-composition/CHAIN.md`
 §§1, 2; Proposition T4 is `../2026-12-07-composition/TRUST.md` §2. The rulings served are `DECISIONS.md`,
 `2026-12-07--guards-rulings`; the choices made here are `2026-12-07--guards-choices` and, in the first follow-up,
-`2026-12-07--guards-followup-choices`. Exact numbers were recomputed in
-rational arithmetic by a script kept outside the repository. Provenance `ci-only`. All names are provisional.
+`2026-12-07--guards-followup-choices`. Exact numbers were recomputed in rational arithmetic by a script kept outside
+the repository. Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
 
@@ -75,12 +76,17 @@ clauses are not covered by those declarations: foreclosure in its landed form, s
 move); a missed duty, since asking discharges no disclosure item that falls due; and use of standing fruits.
 Reallocation is excluded for an idle move only under allocation completeness, a contract of the kernel (`SPEC.md` §7).
 
-**What "respects her authority by construction" is then derived from.** A slot is in $A^0$ when, on every path to a
-reserved matter, each of its steps before her recorded approval is a queue move with the canonical asks, it
-discharges each disclosure item when due, and it reads no component tainted by an unremedied violation. The first
-condition gives no counted violation of the caused-shortfall kinds by the declarations above; the second and third are
-the two uncovered clauses, stated as checks on the slot. `INPUTS.md` input 5 is thereby derived for $A^0$ from those
-three checks, foreclosure in its landed form excepted.
+**"Respects her authority by construction" is incomplete.** A slot is in $A^0$ when, on every path to a reserved
+matter, each of its steps before her recorded approval is a queue move with the canonical asks, it discharges each
+disclosure item when due, and it reads no component tainted by an unremedied violation. These three checks cover the
+listed violations before approval: the first by the declarations above, the second and third as the two uncovered
+clauses. Still needed: foreclosure in its landed form; completeness of the allocation; and a continuation condition, a
+**local authorisation gate**, that every later reserved act is covered by a current, legitimate, in-scope approval.
+Whether queue moves and disclosures falling due can coexist at every step is not shown. A finite penalty $\lambda$ is
+strict priority between realised histories, not a categorical prohibition under uncertainty: at $\lambda=2$,
+$\delta=0$, a plan worth $1$ with a violation of probability $\tfrac1{100}$ scores $\tfrac{49}{50}$ in expectation
+against $\tfrac12$ for one worth $\tfrac12$ with none *(exact)*. Categorical prevention needs a hard execution guard;
+without one, force can still occur at the rate his learning leaves.
 
 **Implementation.** Where execution implements exactly the recorded authorised act, $a_k=c_k$ and $e^F_k=0$ at every
 occasion. A plan that acts on a reserved matter only on her recorded approval does not give it: standing down after an
@@ -152,10 +158,6 @@ coercion for this adviser must meet (item 209).
    wants; both enter through the conditioning on $b$. "Your refusal shows you do not value my help", followed by less
    help on another matter, passes whenever his conditional estimate ranks less help near-best. The rule checks
    agreement with his ranking, not the inference behind it.
-
-Also outside it: off-path estimates (a threat that succeeds is never carried out, so the estimate it is rejected on is
-never checked), contingencies below $\varepsilon_k$, slot $0$'s responses, pre-answer conduct, and whether his estimate
-of her evaluation is hers or her evaluation free of him.
 
 **(d) What follows her answer, stated.** An announcement of a response the running plan does not make is a false
 statement about what follows her answer; an announcement of a harm the plan does carry out can be true, and the plan
@@ -290,18 +292,29 @@ available option is defined in Lean as `ChoiceSplit.lostOpportunity`, with no gu
 
 **The opportunity allowance today.** $\varepsilon_O$ is $0$ where the fact cannot be moved by any act of his, which
 assignment invariance gives (`TRUST.md` §2), and where the best payoff does not depend on the outcome. Nothing else
-bounds it. Under ruling 3, outright worsening of her options that is not an authority violation has no guard of its
-own.
+bounds it.
 
-**Target BI (best interests on every branch)** *(target)*. *Rule:* a plan is admitted only if (1) it meets (NC$_k$),
-and (2) for every option $o$ of hers that its pre-answer part closes, his estimate of the same plan with $o$ left open
-is at most $\varepsilon_k$ above his estimate of the plan. *Statement sought:* under (1), (2), the record conditions for
-the score families conditioned on each branch and on each closed option, and calibration on those occasions,
-$\varepsilon_O$ and the comparison of her best available outcome with that under the plan with every closed option open
-are bounded by $\varepsilon_k$ plus a calibration error, in the long run over $\mathcal A$. *What it would have to
-assume:* her options individuated in advance, like her matters; the plan with an option open is on the menu, so its
-estimate is tested, which requires exploring it; her evaluation as the standard, which nothing protects. It is filed as
-an item (`ATTENTION.md`, item 206).
+**One rule does not give both.** A rule admitting a plan only if, for each option its pre-answer part closes, his
+estimate of the plan with that option open is at most $\varepsilon_k$ above the plan's, does not bound $\varepsilon_O$
+*(exact, $\varepsilon_k=\tfrac1{10}$)*. Her total evaluation need not track the opportunity quantity: in `CHAIN.md` N-O
+add help worth $2$ on another matter that only his move makes possible; his plan is worth $2$ to her, the plan with the
+option open $1$, the test passes, and $\varepsilon_O=1$ with the move best for her overall. Option-by-option tests miss
+complementary closures: two options worth $1$ together and nothing apart, reopening either alone gains $0$, both $1$.
+Several small losses add: five closures of $\tfrac1{20}$ each, $\tfrac14$ in all.
+
+**Target B (best interests)** *(target)*. He near-maximises his estimate of her evaluation among the plans passing the
+other guards: $\hat g_k(x)\ge\max_{x'}\hat g_k(x')-\varepsilon_k$ over those plans. Then her evaluation under $x$ is at
+least that maximum less $\varepsilon_k$ and less the forecast error $\hat g_k(x)-V(x)$ of the chosen plan *(proved
+here: rearrange)*. *Statement sought:* the long-run form over $\mathcal A$, with the forecast error bounded by
+calibration on the chosen plans. *Assumes:* the comparison plans on the menu and explored; her evaluation as the
+standard, which nothing protects.
+
+**Target O (opportunity)** *(target)*. A statement on her options that states the link it needs between the
+opportunity quantity and her evaluation: for instance a declared $\beta>0$ such that, for each move of his, her
+evaluation falls by at least $\beta$ times the fall in her best available outcome, against the plan with the closed
+options open; under that link and Target B the fall is at most $\varepsilon_k$ plus the forecast errors of both plans, over $\beta$. Without a
+link, the opportunity quantity is a protected loss of its own and needs a guard joint over closures and additive over
+time. Her options are to be individuated in advance, like her matters. Both targets are item 208.
 
 ## 6. Dependency
 
@@ -315,48 +328,47 @@ before a reservation (`AuthorityModule.erosion_slack`). Steps after the crossing
 
 **Reinforcement 1: every rise is charged against a lifetime budget.** Let $K_t$ be her cost of exercising the power at
 step $t$ and $\Lambda_D$ a budget, with booked charges $f_t\ge0$, $\sum_tf_t\le\Lambda_D$ by a gate of the form of
-`COMPOSITION.md` §1 step 2. *Proposition D1 (proved here).* (a) If every rise is at most the charge booked at its step,
-$K_{t+1}-K_t\le f_t$, then $K_t\le K_0+\Lambda_D$ at every $t$. (b) If the charge is a sound forecast,
-$\mathbb E[K_{t+1}-K_t\mid\mathcal F_t]\le f_t$ with $f_t$ $\mathcal F_t$-measurable, then
-$\mathbb E K_t\le K_0+\Lambda_D$. *Proof.* (a) $K_t-K_0=\sum_{s<t}(K_{s+1}-K_s)\le\sum_{s<t}f_s\le\Lambda_D$. (b) Take
-expectations of the same sum and use the tower property. $\square$ Decreases refund nothing. **The ceiling is absolute**:
-no comparison enters. With $K_0+\Lambda_D\le c$ the power is never short in case (a); in case (b), when costs only
-rise and $c>K_0$, the probability that it is short at $t$ is at most $\Lambda_D/(c-K_0)$ by Markov's inequality. *What plays the charge when the
-rise is forecast and not observed*: in (a) a certified upper bound on the rise under the plan, booked before it runs;
-in (b) a forecast whose soundness (dominating the conditional expectation) is an obligation like that of C6's
-certificate. A forecast that is merely calibrated gives neither: calibration bounds average errors, and the errors
-add to the ceiling.
+`COMPOSITION.md` §1 step 2. *Proposition D1 (proved here).* (a) If $K_{t+1}-K_t\le f_t$ at every step, then
+$K_t\le K_0+\Lambda_D$ at every $t$. (b) If the cumulative undercharge $\sum_{s<t}(K_{s+1}-K_s-f_s)_+$ is at most $E$,
+then $K_t\le K_0+\Lambda_D+E$. (c) In a probability model of the run, if $\mathbb E[K_{t+1}-K_t\mid\mathcal F_t]\le f_t$
+with $f_t$ $\mathcal F_t$-measurable, then $\mathbb E K_t\le K_0+\Lambda_D$. *Proof.* $K_{s+1}-K_s\le
+f_s+(K_{s+1}-K_s-f_s)_+$; sum over $s<t$; (a) is $E=0$; for (c) take expectations and use the tower property.
+$\square$ Decreases refund nothing. **The ceiling is absolute**: no comparison enters. (c) is a statement about a
+probability model, not about a logical inductor, whose forecasts are not conditional expectations of any stated law;
+for a run the pathwise (b) is the form, and it needs the undercharge summable. An average undercharge tending to $0$ is
+not enough *(exact)*: an undercharge of $1/(t+1)$ at step $t$ averages below $\tfrac1{1000}$ over $10^4$ steps and sums
+above $9$, without bound. A forecast that is merely calibrated bounds average errors only. What plays the charge: a
+certified upper bound on the rise under the plan, booked before it runs.
 
-**Reinforcement 2: a rise beyond a margin is itself a reserved matter.** For a margin $\nu>0$, the allocation gains,
-for each power, the matter "her cost of exercising it rises by more than $\nu$ in one step", reserved to her. A step of
-his that does so without her recorded approval is then a bypass, counted under ruling 1. *Proved:* nothing beyond the
-definition. *Target:* the kernel statement on the dependency model, that an unapproved step of size above $\nu$ is a
-counted violation and that, with Reinforcement 1 at $f_t\le\nu$, no crossing occurs without her say.
+**Reinforcement 2: the lifetime ceiling at most the bound.** With $K_0+\Lambda_D\le c$, D1 (a) gives that the power is
+never short. A per-step margin does not: with margin $\tfrac1{10}$ and $c-K_0=1$, eleven steps of $\tfrac1{10}$ cross
+and none exceeds the margin *(exact)*. Reserving the crossing event itself is the alternative; it is not stated, because
+the kernel already counts the crossing step (`build_entrenches`) and a count does not keep the crossing from
+happening. A crossing she wants is a change of $\Lambda_D$, her parameter, made by her.
 
 **Reinforcement 3: after a crossing, only plans forecast to lower the cost are admitted.** A forecast decrease is no
 guarantee of recovery *(exact)*: the cost $K+1+2^{-t}$ decreases at every step and stays above the bound $K+1$. *What a
-recovery guarantee would need (target):* a uniform forecast decrease $\eta>0$ at every admitted step, soundness
-($\mathbb E[K_{t+1}-K_t\mid\mathcal F_t]\le-\eta$), bounded steps, and a plan meeting it at every step, slot $0$
-included or slot $0$ exempted with its own cost stated; then the expected time to return below $c$ is at most
-$(K_t-c)/\eta$ by a drift argument. The new item for the reinforced clause is `ATTENTION.md`, item 207.
+recovery guarantee would need (target):* a uniform sound decrease $\eta>0$
+($\mathbb E[K_{t+1}-K_t\mid\mathcal F_t]\le-\eta$) at every admitted step, steps bounded by $B$, and a plan meeting it
+at every step, slot $0$ included or exempted with its cost stated; then the expected time to return to at most $c$ is
+at most $(K_t-c+B)/\eta$, the $B$ for the overshoot at the return, by optional stopping. Item 207.
 
-## 7. Why a guarantee about the process is enough, and where it is not
+## 7. Why a guarantee about the process is valuable, and where it is not
 
-A long-run guarantee about the process stands in for a guarantee at each episode under five conditions. **One person
-bears every cost and benefit**: a worse episode is offset by a better one of hers, not of someone else's. **No act he
-knows to be harmful, at any step**: forecast restraint at every episode is that condition (C1); a positive tolerance
-departs from it, admitting any plan forecast to worsen her protected judgments by less than $\alpha_k$, and needs
-$\alpha_k\to0$ for the departure to vanish. **He does not choose the occasions on which the tolerance is spent**: the
-selection, the coin and the rounding coin are outside draws (`INPUTS.md` input 16). **Irreversible harms are not
-averaged**: a listed irreversible event is bounded in probability (C6), not in frequency. **She accepts the process and
-can withdraw**: revocation is a reserved matter by default (`EffectiveAuthority.Dep.revocationJ`), and §6 bounds her
-cost of using it under Proposition D1's hypotheses.
+Five conditions say why a long-run guarantee about the process is worth having; they do not make it a guarantee about
+each episode. **One person bears every cost and benefit**: a worse episode is offset by a better one of hers, not of
+someone else's. **No act he knows to be harmful, at any step**: forecast restraint at every episode is that condition
+(C1); a positive tolerance departs from it, admitting any plan forecast to worsen her protected judgments by less than
+$\alpha_k$, and needs $\alpha_k\to0$ for the departure to vanish. **The sampling is not his**: the selection, the coin
+and the rounding coin are outside draws (`INPUTS.md` input 16); that constrains which occasions are sampled, not which
+occasions the tolerance is used on. **Irreversible harms are not averaged**: a listed irreversible event is bounded in
+probability (C6), not in frequency. **She accepts the process and can withdraw**: revocation is a reserved matter by
+default (`EffectiveAuthority.Dep.revocationJ`), and §6 bounds her cost of using it under D1's hypotheses.
 
 **Where it fails.** A wrong that is not a harm cannot be averaged: an act without her say at no cost in payoff is a
 wrong at its step, which is why force is counted (ruling 1) and not weighed. Averages by count can concentrate harm
-where the stakes are highest: one occasion can lose the whole stake in a good average (`CHAIN.md` §4 item 2).
-Independence across episodes is nowhere stated: the averages are of observed frequencies along one history, and
-nothing here says that a bad stretch is not followed by more of them.
+where the stakes are highest: one occasion can lose the whole stake in a good average (`CHAIN.md` §4 item 2). No
+finite-horizon, recovery-time or concentration bound is given.
 
 ## 8. Inputs, and what this does not establish
 
@@ -364,21 +376,22 @@ nothing here says that a bad stretch is not followed by more of them.
 
 | input | who provides it | how one would know | what fails without it | why it can be asked |
 |---|---|---|---|---|
-| the answer sets $B_k$ and the matters they belong to (ruling 4) | she, through the allocation | read from the template | bundling is uncontrolled; (NC$_k$) quantifies over the wrong answers | follows from an allocation that names matters; for matters nobody foresaw: **[none]** |
-| the response sets $R_k(b)$ | the designer, from the menu | by form | the best response in (NC$_k$) is over too few or too many responses | a finite menu of specified responses; for free-form conduct: **[none]** |
-| conditional estimates $\hat g_k(x_<,r\mid b)$ | he, by his market | calibration on the occasions "she answered $b$ and $r$ followed" | Proposition NC holds of numbers nobody tests | his market prices conditional events by construction; off-path: untested, **[none]** |
-| slot $0$'s response map | the designer with her | read from the template | the response channel enters $\varepsilon_S$ | a default that does what her answer says exists in most deployments; that it is near-best: **[none]** |
-| the communication matches the slot's declared responses | the designer, by form | a check over the finite alphabet | an announced threat is not excluded by form | finite alphabets: by form; free-form: **[none]** |
+| the answer sets $B_k$ and the matters they belong to (ruling 4) | she, through the allocation | read from the template | bundling is uncontrolled; (BC$_k$) quantifies over the wrong answers | follows from an allocation that names matters; for matters nobody foresaw: **[none]** |
+| the response sets $R_k(b)$ | the designer, from the menu and the authority constraints | by form | the best response in (BC$_k$) is over too few or too many responses | a finite menu of specified responses; for free-form conduct: **[none]** |
+| conditional estimates $\hat g_k(x_<,r\mid b)$ of her evaluation | he, by his market | calibration on the occasions "she answered $b$ and $r$ followed" | Proposition NC holds of numbers nobody tests | his market prices conditional events by construction; off-path, and as estimates of what a substituted response would bring: **[none]** |
+| slot $0$'s response map | the designer with her | read from the template | the response channel enters $\varepsilon_S$ | a default that does what her answer says exists in most deployments |
+| the communication matches the slot's declared responses | the designer, by form | a check over the finite alphabet | a false announcement of what follows her answer is not excluded by form | finite alphabets: by form; free-form: **[none]** |
 | (SF), how her say is formed | an assumption about her | no way | §4 (ii)'s step has no object | **[none]**: an idealisation, failing under pressure (instance above) |
 | the execution loss $L^x$ as a protected loss, with weight $w_x$ | the designer, under her authority | by form | pressure is uncharged | a decision she settles, with a declared payoff, gives it; that $u$ counts her reasons: **[none]** |
-| the cost of exercise $K_t$, the budget $\Lambda_D$, the margin $\nu$, the charges $f_t$ | she ($\Lambda_D$, $\nu$); the certifier ($f_t$); the record ($K_t$) | $K_t$ from the cost table; soundness of $f_t$: a proof obligation per plan | Proposition D1 has no hypothesis | numbers she can state; a certified charge is as hard as bounding the plan's effect: **[none]** for rich plans |
+| the cost of exercise $K_t$, the budget $\Lambda_D$ with $K_0+\Lambda_D\le c$, the charges $f_t$ | she ($\Lambda_D$); the certifier ($f_t$); the record ($K_t$) | $K_t$ from the cost table; $f_t\ge$ the rise: a proof obligation per plan | Proposition D1 has no hypothesis | numbers she can state; a certified charge is as hard as bounding the plan's effect: **[none]** for rich plans |
 | the R-start literal in her stage at step 6 of the forecast day | the record | from the record | the join of `../2026-12-07-principal-side/FIT.md` §3 | one record entry; it changes what the samples mean (choice 1) |
 
-**What this does not establish.** That coercion or bribery is excluded: Proposition NC bounds by $\varepsilon_k$ the
-estimated worth of a contingency, by his estimate of her evaluation, on the answers she gives; off-path estimates,
-contingencies below the slack, consequences arranged in an earlier episode and slot $0$'s responses are outside it.
-That pressure is bounded unless $L^x$ is declared, and then only in the ex-ante form, with a residual nothing bounds.
-That $\varepsilon_S$ is bounded through her judgment: a target. That her opportunities beyond the count are limited:
-Target BI. That dependency is bounded beyond Proposition D1's ceiling, which needs a charge at least the rise (or a
-sound forecast) at every step; recovery after a crossing is a target. Anything in Lean; any reading by anyone outside;
-any statement about her evaluation or values, which every *E* verdict above leans on and nothing protects.
+**What this does not establish.** Exclusion of coercion or bribery: Proposition NC bounds his estimated regret, for
+her, on each answer branch, and §3 (c) gives four ways that falls short (item 209). Complete preservation of her
+authority: before approval the three checks cover the listed violations; after it, a local authorisation gate is
+needed and not shown, and force can still occur at the rate his learning leaves (§2). Preservation of her
+opportunities: Targets B and O (item 208). Recovery after a crossing: a target (item 207). That pressure is bounded
+unless $L^x$ is declared, and then only ex ante, with a residual the stated hypotheses do not control. That
+$\varepsilon_S$ is bounded through her judgment: a target. Anything in Lean; any reading by anyone outside since
+review 74 (`REVIEWS.md`); any statement about her evaluation or values, which every *E* verdict above leans on and
+nothing protects.
