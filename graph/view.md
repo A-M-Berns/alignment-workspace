@@ -469,7 +469,7 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 51 node(s)
+- frame owner @A-M-Berns; holds 55 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 51 node(s)
+Owner @A-M-Berns; holds 55 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1239,6 +1239,10 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - design.silence-necessity-quarter.improvable (or)
 - design.publication-gain-quarter (and)
 - design.publication-gain-quarter.improvable (or)
+- design.trust-preservation-grid-inheritance (and)
+- design.trust-preservation-decision-regret (and)
+- design.chain-from-judgment-to-act (and)
+- design.chain-with-opportunity-allowance (and)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4246,6 +4250,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - dependent-type-of-procedure: Check whether the v2 definition of a decision procedure fixes the dependent typing flagged in the May 2026 plan, and file the repair as a proposed edit if it does not. (who: agent); files: projects/decision-theory/decision-problems-note-dump-2026-10-01/decision-problems-v2.md
 - desiderata-2-4-general: Draft, as a proposal beside the note, a replacement for the three-sources bullet of position statement v3 section 2 that derives each desideratum for general modifications or says which does not follow. (who: agent); files: projects/deference/corrigibility-note-dump-2026-10-01/position-statement-v3.md
 - design.bounded-authority-violations: round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; work order: ATTENTION #150; decision: 2026-12-05--design-theorem-rulings; decision: 2026-12-05--design-theorem-recorded; decision: 2026-12-05--design-theorem-conventions
+- design.chain-from-judgment-to-act: round: projects/normativity/legitimacy/rounds/2026-12-07-composition; work order: ATTENTION #201; decision: 2026-12-07--legitimacy-of-the-process-rulings
+- design.chain-with-opportunity-allowance: round: projects/normativity/legitimacy/rounds/2026-12-07-composition; work order: ATTENTION #201; decision: 2026-12-07--process-level-and-slots-rulings
 - design.inductor-learner-three-inequalities.balance-from-coin: Check the proof on paper of BALANCE.md of the round as it stands after mathematical review 62 (the strong law over selected episodes and the measurability it takes from EXISTENCE.md, Lemma 3), and state the three inequalities for the coupled run as holding with probability one where infinitely many episodes are selected; this is part (b) of work order 187. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md
 - design.inductor-learner-three-inequalities.causal-existence: Check the proof on paper of E1′ in EXISTENCE.md of the round as it stands after mathematical review 62 (REVIEWS.md beside it), step by step, and the correspondence of Learner's fields with the coupled run that its Corollary 5 reads off the Lean definitions, or name the step that fails; this is work order 91. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
 - design.inductor-learner-three-inequalities: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #187; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness
@@ -4266,6 +4272,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - design.silence-necessity-quarter.maximiser-proposes-silence: State and prove, or refute, conditions on exploration and on his market under which the rule that maximises his estimate with no constraint proposes silence from some episode on, without assuming that his estimates separate the two plans. Part of work orders 189 and 197. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/TwoInductor.lean
 - design.silence-necessity-quarter: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #197; decision: 2026-12-07--principal-inductor-direct-stake-and-access
 - design.silence-necessity-quarter.pseudorandom-for-the-pair: Derive for the coupled pair the hypotheses on sequences that the statement takes: pseudorandomness of the questions to her on the silent episodes for every stake that is a function of what is generated before the answer reaches her, by a strong law for bounded martingale differences, and the accuracy of his published prices from non-exploitation of his market by the gated traders reading his own stage; under a machine check or an outside reading. Part of work order 197. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md, lean/Workspace/Deference/Contrib/TwoInductor.lean
+- design.trust-preservation-decision-regret: round: projects/normativity/legitimacy/rounds/2026-12-07-composition; work order: ATTENTION #200; decision: 2026-12-07--legitimacy-of-the-process-rulings
+- design.trust-preservation-grid-inheritance: round: projects/normativity/legitimacy/rounds/2026-12-07-composition; work order: ATTENTION #200; decision: 2026-12-07--trust-preservation-and-expected-charge-rulings
 - design.untried-communication-limit: round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; work order: ATTENTION #189; decision: 2026-12-07--usefulness-plans-as-communication-and-act
 - design.untried-communication-limit.usefulness-of-another-communication: State and prove, or refute, a usefulness result for a communication other than the reference plan's under stated assumptions about the principal (the representation's second category), with the assumption named as a cost; this is work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md
 - deterrence-vs-antibypass: Check the void-branch deterrence versus anti-bypass tension (D5) against the public line's violation list and read the kernel's restoration and no-laundering results against the captor-service story. (who: agent); files: wiki/Corrigibility.md, projects/deference/CLAIMS.md
@@ -4461,10 +4469,14 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-195: Execute item 195 per its deliverable shape and acceptance check: Loss of her unaided skill with no resulting mistake: whether it is a wrong, and what would register it. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-design-theorem; decision: 2026-12-05--design-theorem-exploration-rulings
 - item-196: Execute item 196 per its deliverable shape and acceptance check: The one-off event with no coverage assumption: a negative result, or a weaker positive one. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate
 - item-197: Execute item 197 per its deliverable shape and acceptance check: The principal as a market reading his published prices: the pair, what she gets from publication, and the necessity of the constraint. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-representation-signed-off; decision: 2026-12-07--principal-inductor-direct-stake-and-access
-- item-198: Execute item 198 per its deliverable shape and acceptance check: One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate
-- item-199: Execute item 199 per its deliverable shape and acceptance check: Forecasts by communication: that they remain forecasts of the testing events the calibration argument needs. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-07--usefulness-plans-as-communication-and-act
+- item-198: Execute item 198 per its deliverable shape and acceptance check: One adviser running the three protocols together: the composition theorem for reference-stretch testing, the mixed rule and the event gate. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-06--two-inductor-existence-embeddedness-one-off-usefulness; decision: 2026-12-07--usefulness-one-estimate-mixed-rule-and-charge-certificate; round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--one-adviser-composition-rulings; decision: 2026-12-07--one-adviser-composition-design; decision: open--evaluation-range-on-legitimate-histories; decision: 2026-12-07--trust-preservation-and-expected-charge-rulings; decision: 2026-12-07--one-adviser-first-followup-design; decision: 2026-12-07--legitimacy-of-the-process-rulings; decision: 2026-12-07--one-adviser-second-followup-design; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
+- item-199: Execute item 199 per its deliverable shape and acceptance check: Forecasts by communication: that they remain forecasts of the testing events the calibration argument needs. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation; decision: 2026-12-07--usefulness-plans-as-communication-and-act; round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--one-adviser-composition-rulings; decision: 2026-12-07--one-adviser-composition-design; decision: 2026-12-07--one-adviser-first-followup-design; decision: 2026-12-07--one-adviser-second-followup-design; decision: 2026-12-07--one-adviser-third-followup-design
 - item-2: Work ATTENTION item 2: construct a computable coherence modulus or prove there is none. (who: agent); decision: 2026-10-02--formalized-agent-foundations-pin-moves-repository
 - item-20: Execute item 20 per its deliverable shape and acceptance check: Admissibility red team, including the proof machinery. (who: agent)
+- item-200: Execute item 200 per its deliverable shape and acceptance check: Trust preservation: her judgment of fact under his plan keeps the value property it has under the reference plan. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--trust-preservation-and-expected-charge-rulings; decision: 2026-12-07--one-adviser-first-followup-design; decision: 2026-12-07--legitimacy-of-the-process-rulings; decision: 2026-12-07--one-adviser-second-followup-design; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design; decision: open--evaluation-range-on-legitimate-histories
+- item-201: Execute item 201 per its deliverable shape and acceptance check: The chain: what is done under his plans against a declared rule on her record under the reference plan, up to five measured allowances. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--legitimacy-of-the-process-rulings; decision: 2026-12-07--one-adviser-second-followup-design; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
+- item-202: Execute item 202 per its deliverable shape and acceptance check: A guard bounding the authorisation shortfall: a condition on what his plans may attach to her answer, and what it does to the shortfall of her say. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
+- item-203: Execute item 203 per its deliverable shape and acceptance check: A guard bounding the opportunity allowance: a condition on what his plans may do to the outcome and to the acts open to her, and what it does to the worsening of her best available outcome. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-07-composition; decision: 2026-12-07--process-level-and-slots-rulings; decision: 2026-12-07--one-adviser-third-followup-design
 - item-21: Execute item 21 per its deliverable shape and acceptance check: Signed versus magnitude control of grade error. (who: agent)
 - item-22: Execute item 22 per its deliverable shape and acceptance check: The weakest protected-authority interface. (who: agent)
 - item-23: Execute item 23 per its deliverable shape and acceptance check: Lean promotion of the finite wave-1 results. (who: agent)
@@ -5719,6 +5731,14 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.bounded-authority-violations | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 4 |
 | design.bounded-authority-violations.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.bounded-authority-violations.residual | leaf/route | 2 (both) | AI number, given design.bounded-authority-violations@valid, given: conditionals not judged | open | 0 | 2 |
+| design.chain-from-judgment-to-act.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.chain-from-judgment-to-act.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.chain-from-judgment-to-act | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.chain-from-judgment-to-act.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| design.chain-with-opportunity-allowance.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.chain-with-opportunity-allowance.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.chain-with-opportunity-allowance | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.chain-with-opportunity-allowance.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
 | design.inductor-learner-three-inequalities.balance-from-coin | leaf/route | 2 (both) | given design.inductor-learner-three-inequalities@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.inductor-learner-three-inequalities.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 4 |
 | design.inductor-learner-three-inequalities.causal-existence | leaf/route | 2 (both) | given design.inductor-learner-three-inequalities@valid, given: conditionals not judged, no belief | open | 0 | 2 |
@@ -5752,11 +5772,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 9 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 9 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 13 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 13 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 9 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 9 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 13 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 13 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -5779,6 +5799,14 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.silence-necessity-quarter.pseudorandom-for-the-pair | leaf/route | 2 (both) | given design.silence-necessity-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.silence-necessity-quarter.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.silence-necessity-quarter.residual | leaf/route | 2 (both) | given design.silence-necessity-quarter@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.trust-preservation-decision-regret.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-decision-regret.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-decision-regret | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-decision-regret.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-grid-inheritance.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-grid-inheritance.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-grid-inheritance | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.trust-preservation-grid-inheritance.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
 | design.untried-communication-limit.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 3 |
 | design.untried-communication-limit.complete | leaf/completeness | 2 (both) |  | open | 0 | 3 |
 | design.untried-communication-limit.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.untried-communication-limit (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
@@ -6240,6 +6268,10 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-199 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-2 | leaf/question | 2 (both) | AI number | open | 1 | 1 |
 | item-20 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
+| item-200 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-201 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-202 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-203 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-21 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-22 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-23 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -7945,4 +7977,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: edcff266a5df708192df6003 -->
+<!-- generated_hash: 3e64ed1c9099e588b29bb06c -->
