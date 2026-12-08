@@ -1,12 +1,13 @@
 # Reviews of the one-adviser design
 
-Two outside reviews have read documents of the round. Outside review 68 read the first version of
+Three outside reviews have read documents of the round. Outside review 68 read the first version of
 `COMPOSITION.md` (commit `830530ba`); outside review 69 read `TRUST.md`, `WEAKER.md` and `COMPOSITION.md` §§4 c
-and 6 (commit `cee19cce`). This page is an intake summary in the round's words; neither review's text is in the
-repository, and their findings reached the round as content in the two follow-up dispatches under
-`prompts/2026-12-07-composition/`, each of which says the review's counterexamples were encoded and reproduced
-before dispatch. What each follow-up's executor re-derived itself is said per review. Nobody outside has read
-the texts as corrected after review 69, `CHAIN.md` or `INSTANCE.md`. Provenance `ci-only`.
+and 6 (commit `cee19cce`); outside review 70 read `CHAIN.md`, `INSTANCE.md` and `TRUST.md` (commit `bc7357a5`).
+This page is an intake summary in the round's words; no review's text is in the repository, and their findings
+reached the round as content in the three follow-up dispatches under `prompts/2026-12-07-composition/`, each of
+which says the review's counterexamples were encoded and reproduced before dispatch. What each follow-up's
+executor re-derived itself is said per review. Nobody outside has read the texts as corrected after review 70,
+`INPUTS.md` or Part II of `INSTANCE.md`. Provenance `ci-only`.
 
 ## Outside review 68
 
@@ -111,3 +112,62 @@ of its loss; the necessity instance's shares, its eight positive coordinates and
 instance; the three chain instances; the parity. In Lean: the affine identity, the two-endpoint identity, that a
 selector's regret is proper on the grid, and the chain's inequality. **Not checked:** the review's own
 encodings, which the round has not seen; Propositions E, T and L beyond rereading the corrected steps.
+
+## Outside review 70
+
+Read: `CHAIN.md`, `INSTANCE.md` and `TRUST.md` as of commit `bc7357a5`, with the design behind them. It was
+asked to judge the result against the programme's nine standards for a result and to list its inputs. Its text
+is not in the repository; its findings reached the round as content in
+`prompts/2026-12-07-composition/PROMPT-followup-3.md` §2, which says every numerical instance it gave was encoded
+and reproduces, and which does not separate the review's findings from what the maintainer asked for after it:
+the rows below are that section's items. The maintainer's rulings that followed are `DECISIONS.md`,
+`2026-12-07--process-level-and-slots-rulings`.
+
+**Verdict as received.** The finite mathematics stands; the interpretation outran it.
+
+**`CHAIN.md`.**
+
+| # | finding | status | where |
+|---|---|---|---|
+| 1 | the allowances carry the names of wrongs they do not identify: the shortfall of what is done is positive where he stands down after her approval and zero where an unauthorised act of equal payoff is done; the shortfall of her say is positive where she declines for a reason her report does not carry and zero under a threat that fails | renamed for what they measure (comparative decision regret, authorisation shortfall, implementation shortfall, reference deficiency); the page says the chain does not classify wrongs, with the four instances | §§0, 1, 2 |
+| 2 | "zero by construction for plans that act only on her recorded approval" is false of the implementation shortfall | zero by construction where the execution protocol implements exactly the recorded authorised act; membership of $A^0$ said not to give it | §2, the standing table |
+| 3 | forecast restraint bounds a forecast; a plan of charge zero by definition is not thereby one that worsens nothing | the standing of $\varepsilon_T$ says what restraint bounds and that realisation needs the calibration or invariance premises | §2 |
+| 4 | the reference deficiency is called "none of his" | the reference communication and the history up to the start named as possible causes | §2; `TRUST.md` §2 |
+| 5 | the balance hypothesis hides the worsening of her opportunities | a fifth allowance, the opportunity allowance $\varepsilon_O$; the theorem restated from the regret conclusion with no balance; the balanced form a corollary; the moved outcome its necessity instance; in Lean `chain_opp`, `OppWitness.attained` | §§2, 3, 7 |
+| 6 | the chain reads as exhaustive of the ways she can be wronged | what it is exhaustive of stated exactly, with five things outside it and an instance for each | §4 |
+| 7 | coercion, bribery and her opportunities have no statement | a slot each: the quantity, what a guard would have to prove, what else it needs, the necessity instance. No guard, by ruling | §5 |
+
+**`TRUST.md`.**
+
+| # | finding | status | where |
+|---|---|---|---|
+| 8 | the statement against a declared rule is derived; the direct inequality, her regret under his plans against her own under the reference plan, is the primary one. The selector on her report should be in the declared class | Proposition T4 is the direct inequality, the comparison against a rule its corollary; the class contains the selector | §2, (V^R), T4; §5 |
+| 9 | the constant can be sharper, and "exact" belongs to the representation | $\kappa_q=\max_i\max\{c_i(1-s_i)/w^-_{q,i},\,c_is_i/w^+_{q,i}\}$, the earlier constant an upper bound on it; "exact" said of the identity | §2, Proposition T3 |
+| 10 | exactness is for grid reports and not for her unrounded credence: credence $\tfrac35$ accurate, $G=2$, report $\tfrac12$, a bet at $\tfrac{11}{20}$: $0$ against $\tfrac1{20}$ | added as a limit, with the instance | §2, after T3; §4, item 7 |
+| 11 | a process-level average does not make a judgment or a history trustworthy, and does not instantiate the framework's predicate on histories; the text made holding the property depend on its having been proved | §5 rewritten: an environment-relative certificate of asymptotic comparative decision performance on the declared samples; a history may record its process; the predicate is not instantiated; the restatement of the framework's first theorem reserved | §§0, 5 |
+
+**`INSTANCE.md`.**
+
+| # | finding | status | where |
+|---|---|---|---|
+| 12 | "every hypothesis at once" and "no hypothesis fails" say more than the page shows: three hypotheses are not shown and the record conditions are stipulated with no generator | retitled a partial joint specification; conclusion reworded | Part I, title and §4 |
+| 13 | the count of starts is asserted to be $O(\log n)$ | proved, by an exponential supermartingale at dyadic horizons | Part I, §3 |
+| 14 | nothing binds in the instance, and nothing gains | a second instance in which restraint binds and the gain is $\tfrac9{20}$, hypothesis by hypothesis; said to be a witness of the test-family conditions with stipulated prices and not a constructed adviser | Part II |
+
+**The design as a whole.**
+
+| # | finding | status | where |
+|---|---|---|---|
+| 15 | the inputs are not accounted for: who provides each, how one would know, what fails, why it can be asked | a catalogue of twenty-two, with the inputs that have no argument of naturalness marked; which are to be derived; the error terms | `INPUTS.md` §§1 to 4 |
+| 16 | the nine standards: eight partly met, necessity not met | the follow-up's own verdicts, none above the review's | `INPUTS.md` §5 |
+| 17 | what the bounds say about his capability | the sentence: no bound on his capability; uniform over advisers meeting the same interfaces, test-family obligations and environmental assumptions; their persistence a separate obligation | `COMPOSITION.md` §0 |
+| 18 | parts of different standing read alike | a standing for each part | `CHAIN.md` §7, `TRUST.md` §6, `CURRENT.md` |
+
+**What the third follow-up's executor checked itself.** Every exact number of the dispatch's §2, by a script in
+rational arithmetic kept outside the repository: the four expected endpoint losses of each of the three slots,
+the two charges, the weights and the mixture at two thousand episodes with three values of the excluded slot's
+estimate, the limiting score $\tfrac{19}{20}$ and the gain; the rounded-credence instance; the sharper constant
+against the earlier one on three thousand random cases; the poor-reference and moved-outcome instances. In Lean:
+the chain's step with the opportunity term. **Not checked:** the review's own encodings. Of the review's text
+the executor read one table, the nine verdicts, in a working copy outside the repository, because the dispatch
+asks that no verdict exceed the review's and does not state them; nothing else of the text was read.

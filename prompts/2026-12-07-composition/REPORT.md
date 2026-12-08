@@ -635,3 +635,220 @@ state its own.
 5. **Merge pull request #157**, or say what blocks it: `gh pr merge 157 --squash`, carrying the
    *Model attribution* section into the squashed message. Two Lean files sit on the trust
    chain's `lean` job; the three registry entries register at merge.
+
+---
+
+# Third follow-up (2026-12-07)
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-3.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-07 |
+
+**Verdict: ONE-ADVISER-DESIGNED-ON-PAPER-WITH-THE-INHERITANCE-AND-THE-CHAIN-WITH-ITS-OPPORTUNITY-ALLOWANCE-IN-LEAN-TWO-OPEN-SLOTS-A-WITNESS-WITH-STIPULATED-PRICES-AND-TRUST-PRESERVATION-OF-THE-PROCESS-A-TARGET.**
+The sections above describe the tree at `830530ba`, `cee19cce` and `bc7357a5`; where this
+section differs, this section holds.
+
+## T1. What changed
+
+**A.** `CHAIN.md`, rewritten (230 lines), and
+`lean/Workspace/Deference/Contrib/ChainPreservation.lean`, additions only: `chain_opp_limit`,
+`chain_opp`, `OppWitness.u0`, `OppWitness.short_zero`, `OppWitness.inhabited`,
+`OppWitness.attained`.
+
+**B.** `TRUST.md` §§0, 2, 4, 5, 6.
+
+**C.** `INSTANCE.md`: Part I retitled and reworded, the count of starts proved; Part II new.
+
+**D.** `INPUTS.md`, new (112 lines).
+
+**E.** `COMPOSITION.md`: §0, two paragraphs of §4 c, the standing line, one row of §9.
+
+**F.** `REVIEWS.md` (review 70's intake; one row per finding with where it is repaired, not
+repeated here); `DECISIONS.md` (`2026-12-07--process-level-and-slots-rulings`,
+`2026-12-07--one-adviser-third-followup-design`, the queued
+`open--first-theorem-at-process-level`, and `open--evaluation-range-on-legitimate-histories`
+reworded to depend on it); `README.md`, `CURRENT.md` (with the table of standings),
+`PROVENANCE.md` of the round directory; the round's record in `state/rounds.json`; the round's
+rows in the root `PROVENANCE.md` and in the Lean directory's; items 198 to 200 in their Item
+sections; item 201 restated, version 2; items 202 and 203 filed under the dispatch's grant
+(`graph/nodes/item-202.md`, `item-203.md`) as routes of the improvement claim of
+`design.protected-judgments-in-fact`; one registry entry in `projects/normativity/CLAIMS.md`,
+`design.chain-with-opportunity-allowance` (`lean-proved`, statement of record
+`Workspace.Deference.Contrib.ChainPreservation.chain_opp`, answering item 201 in part), with
+four map nodes held by the frame `not-degrading-her-estimates`; `ATTENTION.md`,
+`graph/versions.json`, `graph/view.md`, `graph/tasks.md` and `state/views/` regenerated. No
+number was added to the AI ledger and no improvement claim was filed beside the new result.
+
+## T2. The statements as they now stand
+
+**The chain** (`CHAIN.md` §2). With `m_k = max_a u(a, y_k)`, `e^C_k` the authorisation
+shortfall and `e^F_k` the implementation shortfall: if
+`limsup (⟨Reg_u⟩^A − ⟨m − u(δ, y)⟩^R) ≤ ε_T + ε_R`, `limsup ⟨e^C⟩^A ≤ ε_C` and
+`limsup ⟨e^F⟩^A ≤ ε_F`, then
+`liminf (⟨u(a_k, y_k)⟩^A − ⟨u(δ, y)⟩^R) ≥ −ε_T − ε_C − ε_F − ε_R − ε_O`, with
+`ε_O = (limsup (⟨m⟩^R − ⟨m⟩^A))_+`. No balance of the outcome is asked; where it balances
+`ε_O = 0`. Proved on the page; the step from the limits is in Lean in both forms.
+
+| allowance | what it is | standing in the composed rule |
+|---|---|---|
+| `ε_T`, comparative decision regret | her regret under his plans less her regret under the reference plan | bounded under hypotheses: his forecast charge by construction, the worsening in fact by the conclusion on her judgments, a target for a generated run |
+| `ε_C`, authorisation shortfall | her say pays less than the declared selector's act | a hypothesis; nothing bounds it; a slot (item 202) |
+| `ε_F`, implementation shortfall | what is done pays less than the authorised act | zero by construction where execution implements exactly the recorded authorised act; otherwise a hypothesis |
+| `ε_R`, reference deficiency | her judgment under the reference plan against a declared rule | a hypothesis; nothing bounds it; his reference communication and the history are among its causes |
+| `ε_O`, opportunity allowance | the worsening of her best available outcome between the samples | a hypothesis; nothing bounds it; zero under balance; a slot (item 203) |
+
+Necessity, one instance per allowance with the other four zero: `−1/2`, `−1/3`, `−1/4`, `−1/2`
+(a poor reference), `−1` (a moved outcome).
+
+**Trust preservation** (`TRUST.md` §2, §5). Proposition T4:
+`limsup (⟨Reg_u⟩^A − ⟨Reg_u⟩^R) ≤ κ_q(u) ᾱ`, for every covered decision problem and declared
+selector, `κ_q(u) = max_i max{c_i(1 − s_i)/w^-_{q,i}, c_i s_i/w^+_{q,i}}`. Corollary: against a
+rule of the declared class, which contains the selector on her report, `ε_R` is added. A
+process with this property, almost surely, is trust-preserving: an environment-relative
+certificate of asymptotic comparative decision performance on the declared samples.
+
+**The second instance** (`INSTANCE.md` Part II). Twenty-five hypotheses: 20 hold by
+construction (five of them stipulations; four given her reception or her say), none by a
+cited result of the earlier round, 5 are not shown, none is shown to fail. Numbers: expected
+endpoint losses `(0, 1/4, 1/4, 0)`, `(0, 0, 0, 0)`, `(1/2, 1/2, 1/2, 1/2)`; charges `0` and
+`3/2`; the excluded slot's weight `0` at every episode for every estimate in `[0, 1]`; the
+mixture `(1/10, 9/10, 0)`; average score `19/20` against `1/2`, a gain of `9/20`; the
+estimate-against-score gap `1/20` within the bound `1/5`; the chain's conclusion `+1/2`.
+
+## T3. Deviations from the dispatch, and corrections to it
+
+1. **`CHAIN.md` is 230 lines**, above the 220 the second follow-up's dispatch set; this
+   dispatch states no cap. `TRUST.md` is 385 lines and `COMPOSITION.md` 556.
+2. **A fifth necessity instance, for the reference deficiency, is added** (the dispatch's
+   poor-reference instance, used twice: as N-R against the rule that reads her record, and in
+   §4 against her own selector). The parity moves from the instances with no link broken to
+   the list of what the chain is not exhaustive of.
+3. **Proposition T4 is renumbered in place**: the direct inequality carries the number and the
+   comparison against a declared rule is its corollary. `κ_q` now names the sharper constant.
+4. **`COMPOSITION.md` is edited outside §§0 and 4 c**: the standing line, and the last row of
+   §9, which read as an instance of the framework's predicate.
+5. **A second queued question is filed**, `open--first-theorem-at-process-level`, for the
+   matter ruling 1 reserves, and the existing queued question is reworded to depend on it.
+6. **Item 201 is restated**, not only updated: its title named three wrongs. Its guard clause
+   is item 202; its Statement changes and its version moves to 2.
+7. **The second instance adds stipulations the dispatch does not name**: the score is the
+   guess's payoff with no violation count and `δ = 0`; all three slots are in `A⁰`; window
+   `0`; the event model and the selection probability of the first instance.
+8. **In the second instance the three non-exploitation hypotheses are counted not shown** and
+   the calibration statements the proofs use are counted as holding by construction. The
+   dispatch lists as not shown the membership of the families conditioned on a communication
+   and of the weighted families; the unweighted score families are counted with them, the
+   stipulated prices being those of no market shown unexploited.
+9. **The verdict "by construction" covers stipulations**, each said to be one in its row, and
+   the counts name them.
+10. **Of outside review 70's text one table was read**, its verdicts on the nine standards, in
+    a working copy outside the repository: the dispatch asks that no verdict exceed the
+    review's and does not state them. Nothing else of the text was read.
+11. **The root `PROVENANCE.md` gains a row for the second follow-up** beside the row for the
+    third; it had none.
+12. **One number in the wiki is changed**: the bound count of the line's registered claims in
+    `wiki/Normativity.md`, from 129 to 130.
+13. **No exact number of this follow-up is under a runner**; all were recomputed in rational
+    arithmetic by a script kept outside the repository.
+
+Corrections to the dispatch:
+
+- Its §2 C says slot `x` runs with probability `9/10`. That is the probability that it is
+  drawn. It runs unless the episode is an R-start, with probability `(9/10)(1 − σ_k/2)`:
+  `27/40` at the first episode, tending to `9/10`, which is its limiting frequency almost
+  surely; the average score tends to `19/20` as stated.
+- Its §2 E gives the reading of "the sentence on capability". `COMPOSITION.md` had no such
+  sentence; the earlier round's `RESULT.md` §2 has one. The sentence is added to §0.
+- Its §2 D (5) refers to what the review found for each standard and does not state it
+  (deviation 10).
+
+Checked and found as the dispatch says: every exact number of its §2 B and §2 C; the four
+instances of §2 A 1; the poor-reference instance (`ε_R = 1/2` with nothing else broken); the
+derivation of the five-allowance form from the regret conclusion.
+
+## T4. What this follow-up does not establish
+
+- **That the composed process is trust-preserving**, or the chain's hypotheses for a generated
+  run. Both are targets with the standing they had.
+- **Any guard** for the authorisation shortfall or the opportunity allowance, any bound on
+  either, or any definition of coercion, bribery or the worsening of her opportunities. The
+  chain carries a quantity and an open slot for each; items 202 and 203 are open research.
+- **Any bound on the reference deficiency, and any condition on the reference plan.**
+- **A constructed adviser.** The second instance stipulates his prices; no market is shown to
+  produce them, and non-exploitation is not shown for them. That prices equal to conditional
+  expectations are exploited by no test trader is recorded as an idea and not argued.
+- **Her reception and her say in the second instance**, which are assumptions about her; every
+  value of that instance's conclusions rests on one or both. His forecast for the excluded
+  slot is tested on no occasion.
+- **A generated record** for either instance.
+- **Naturalness of the inputs.** `INPUTS.md` marks, in whole or in part, fourteen of the
+  twenty-two as having no argument that they can be supplied; the catalogue argues for none
+  beyond a sentence each.
+- **That the nine standards are met.** Eight are reported partly met and necessity not met.
+- **Limits in Lean for trust preservation**, the identification of the Lean sequences with a
+  run's averages, and the page's bound of the opportunity allowance by the imbalance of the
+  outcome.
+- **An outside reading** of anything this follow-up wrote: the five-allowance theorem, the
+  process-level §5, Part II of `INSTANCE.md`, `INPUTS.md`, the Lean additions.
+- **An instantiation of the corrigibility framework's first theorem**, at the level of
+  histories or of the process.
+
+## T5. New names (all provisional)
+
+Vocabulary: *comparative decision regret*, *authorisation shortfall*, *implementation
+shortfall*, *opportunity allowance*, *slot* (of the chain theorem), *partial joint
+specification*, *witness with stipulated prices*.
+
+Symbols: `ε_O`, `m_k`, `m^0`, `m^1`.
+
+Labels: the instances N-O and N-R; Part I and Part II of `INSTANCE.md`; the mark **[none]** of
+`INPUTS.md`.
+
+Lean: in `Workspace.Deference.Contrib.ChainPreservation`, `chain_opp_limit`, `chain_opp`,
+`OppWitness.u0`, `OppWitness.short_zero`, `OppWitness.inhabited`, `OppWitness.attained`.
+
+Identifiers: the document `INPUTS.md`; the registry id
+`design.chain-with-opportunity-allowance`; items 202 and 203; the anchors
+`2026-12-07--process-level-and-slots-rulings`, `2026-12-07--one-adviser-third-followup-design`
+and `open--first-theorem-at-process-level`; the verdict word
+`ONE-ADVISER-DESIGNED-ON-PAPER-WITH-THE-INHERITANCE-AND-THE-CHAIN-WITH-ITS-OPPORTUNITY-ALLOWANCE-IN-LEAN-TWO-OPEN-SLOTS-A-WITNESS-WITH-STIPULATED-PRICES-AND-TRUST-PRESERVATION-OF-THE-PROCESS-A-TARGET`.
+
+## T6. Gates
+
+Run locally with Python 3.13 on the tree of this section's commit:
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.ChainPreservation` | built (2700 jobs), no warning from the file; every `#print axioms` line reads `[propext, Classical.choice, Quot.sound]` |
+| `python3 tests/audit_axioms.py` | 6395 results across 152 files, all within the three axioms |
+| `python3 tests/run.py` | ALL GREEN, 86 projects; its Lean build is skipped without `WORKSPACE_LEAN=1` |
+| `python3 -m checkers.graph --root .` | OK, 2905 nodes, 2687 events; one standing warning (decision anchors no node points at) |
+| `python3 -m checkers.workspace_state --check` | valid: 244 modern claims, 142 rounds, 215 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (215 items) |
+| `python3 site/build.py` | built, 142 rounds, 215 items, 0 unresolved |
+
+The CI checks on the pull request's head are a fact of the pull request; this commit cannot
+state its own.
+
+## T7. Outstanding maintainer actions
+
+1. **Decide `open--first-theorem-at-process-level`** (`DECISIONS.md`, *Awaiting the author*):
+   (a) restate the framework's first theorem for a process, (b) keep it and supply a predicate
+   on histories from elsewhere, or (c) leave it unconnected to this line. Rule by a dated
+   `DECISIONS.md` entry.
+2. **`open--evaluation-range-on-legitimate-histories`** stays queued and now waits on item 1.
+3. **Confirm or re-rule the thirteen choices** of
+   `2026-12-07--one-adviser-third-followup-design`. Most likely to be re-ruled: 3 (a second
+   registration for the chain); 4 and 5 (Proposition T4 and `κ_q` renamed in place); 8 (the
+   non-exploitation hypotheses counted not shown in the second instance); 10 (the ninth
+   standard reported partly met); 12 (item 201 restated, items 202 and 203 filed). Re-rule by a
+   dated `DECISIONS.md` entry naming the point.
+4. **Send `CHAIN.md`, `TRUST.md` §5, `INSTANCE.md` Part II and `INPUTS.md` to an outside
+   review** if one is intended. Nothing was sent by this follow-up.
+5. **The subject line of `3526b379`** (first follow-up, F7 item 1) is as it was: a squash merge
+   drops it.
+6. **Merge pull request #157**, or say what blocks it: `gh pr merge 157 --squash`, carrying the
+   *Model attribution* section into the squashed message. Two Lean files sit on the trust
+   chain's `lean` job; the four registry entries register at merge.

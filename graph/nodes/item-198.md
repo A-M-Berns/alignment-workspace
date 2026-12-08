@@ -28,6 +28,8 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-first-followup-design}
   - {kind: decision, ref: 2026-12-07--legitimacy-of-the-process-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
+  - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
+  - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/NOCOVERAGE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -91,11 +93,13 @@ comparators a gate removes; for the third, the episodes a draw or a gate takes f
 stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
 inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
 acts a stretch or a draw would force when the budget is spent. The statement keeps its own
-terms: its invariant is forecast restraint relative to the reference plan; legitimacy is a
-property of the process and a conclusion, a history being legitimate when a trust-preserving
-process produced it (`DECISIONS.md`, `2026-12-07--legitimacy-of-the-process-rulings`, rules 1
-and 2; items 200 and 201); and no comparison is made with the principal unadvised or with a
-world without the adviser. No maintainer decision is waited on.
+terms: its invariant is forecast restraint relative to the reference plan; legitimacy is
+stated at the level of the process, as trust preservation, a property of a process and its run
+that is not claimed to make any particular judgment or finite history trustworthy
+(`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rule 1; items 200 and 201);
+and no comparison is made with the principal unadvised or with a world without the adviser.
+One maintainer decision bears on its framework instance: whether the framework's first theorem
+is restated at process level (`DECISIONS.md`, `open--first-theorem-at-process-level`).
 
 Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`, which
 carries the repairs of outside review 68, `REVIEWS.md` there). On paper, with no Lean statement
@@ -120,13 +124,21 @@ exact model (the existing gate theorems are for a protocol every act of which fi
 in full, which the composed rule is not); the five hypotheses for a generated run; membership
 of the weighted traders in the class of the existence proof; a vanishing cost of exploration,
 a target (its §7); the trust statement (item 200) and the chain from her judgment to what is
-done (item 201), on which the framework instance and the range of her evaluation on legitimate
-histories wait (`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`). A joint
-instance on paper (`INSTANCE.md` there) gives every hypothesis of the six composed conclusions a
-verdict for a two-slot menu with one communication: those of five conclusions hold, by
-construction or by results on paper, with the non-reference plan running at limiting frequency
-at least `1/10`; the sampled-score comparison is not established in it, the traders weighted by
-the exploration odds not being shown to be in the class of the existence proof.
+done (item 201); the framework instance, which waits on two queued questions (`DECISIONS.md`,
+`open--first-theorem-at-process-level` and `open--evaluation-range-on-legitimate-histories`).
+`INSTANCE.md` there has two instances on paper. Part I, a partial joint specification for a
+two-slot menu with one communication: of twenty-five hypotheses eighteen hold by construction
+or stipulation and four by results on paper, three are not shown, and the record conditions
+are stipulated with no generator; the non-reference plan runs at limiting frequency at least
+`1/10`, and the sampled-score comparison is not established. Part II, a witness with
+stipulated prices in which restraint binds: three slots and a fresh fair bit per episode, a
+slot excluded at every episode by its forecast charge of `3/2`, a slot outside the plans of
+charge zero by definition drawn with probability `9/10`, and an average score tending to
+`19/20` against `1/2` where the reference plan runs; all six composed conclusions hold in it
+given her reception and her say, and the three non-exploitation hypotheses are not shown for
+the stipulated prices: it is no constructed adviser. `INPUTS.md` there lists the twenty-two
+inputs of the design with who provides each, how one would know, what fails without it and
+why it can be asked, and marks those with no argument of naturalness.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

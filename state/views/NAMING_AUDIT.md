@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2060 names, 1015 of them Lean only
+## deference — 2062 names, 1015 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@ change, and the count of those is the size of the free choice remaining.
 | `cap_from` | theorem | 2026-12-04-cap-on-listed-event | registry, prose | `Workspace.Deference.Contrib.ExposureGate.World.cap_from` |
 | `cap_thr` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.CertifiedGate.cap_thr` |
 | `chain` | theorem | 2026-12-07-composition | registry, prose | `Workspace.Deference.Contrib.ChainPreservation.chain` |
+| `chain_opp` | theorem | 2026-12-07-composition | registry, prose | `Workspace.Deference.Contrib.ChainPreservation.chain_opp` |
 | `claim3` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.CalibratedDegradation.Setting.claim3` |
 | `comprehension_short` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.comprehension_short` |
 | `conclusion2` | theorem | 2026-12-05-design-theorem | registry, prose | `Workspace.Deference.Contrib.DesignTheorem.Design.conclusion2` |
@@ -671,6 +672,7 @@ change, and the count of those is the size of the free choice remaining.
 | `world` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Signal.world` |
 | `world` | abbrev | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CertifiedGate.Witness.world` |
 | `short` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.ChainPreservation.short` |
+| `u0` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.ChainPreservation.OppWitness.u0` |
 | `uA` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.ChainPreservation.Witness.uA` |
 | `uC` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.ChainPreservation.Witness.uC` |
 | `uS` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.ChainPreservation.Witness.uS` |

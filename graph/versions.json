@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "31ca1a71f83bd82d1740a66b",
-  "index.json": "9ffc4ca25541e28e5d82b1cc"
+  "derived.json": "1df3a6b4315e8005469290de",
+  "index.json": "7c53e974987f5c524eaa35e3"
  },
- "generated_hash": "baba9d277f814a6971789af3",
+ "generated_hash": "338c0e80c037b3f3848917fc",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6434,6 +6434,34 @@
     "version": 1
    }
   ],
+  "design.chain-with-opportunity-allowance": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the chain from her judgment to what is done with the opportunity allowance and no balance of the outcome given finite samples of occasions indexed by a stage n with a non negative weight for each occasion of each sample for each occasion four real payoffs of the best act for the outcome of the act the declared selector gives on her report of the act she authorises and of the act implemented two comparison sequences of real numbers the reference samples average best payoff and a rules average payoff on the reference sample and four real allowances if for every positive margin from some stage on the weighted sum of the selectors regret the best payoff less the selectors less the rules regret on the reference sample the first comparison less the second is at most the first allowance plus the margin the first comparison less the weighted sum of the best payoffs is at most the second allowance plus the margin the weighted sum of the shortfalls of her say below the selectors act is at most the third allowance plus the margin and the weighted sum of the shortfalls of what is done below her say is at most the fourth allowance plus the margin then for every positive margin from some stage on the weighted sum of the payoffs of what is done less the rules average payoff is at least minus the sum of the four allowances minus the margin",
+    "version": 1
+   }
+  ],
+  "design.chain-with-opportunity-allowance.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib chainpreservation chain_opp formalizes the claim as the rounds page reads it the chain from her judgment to what is done with the opportunity allowance and no balance of the outcome given finite samples of occasions indexed by a stage n with a non negative weight for each occasion of each sample for each occasion four real payoffs of the best act for the outcome of the act the declared selector gives on her report of the act she authorises and of the act implemented two comparison sequences of real numbers the reference samples average best payoff and a rules average payoff on the reference sample and four real allowances if for every positive margin from some stage on the weighted sum of the selectors regret the best payoff less the selectors less the rules regret on the reference sample the first comparison less the second is at most the first allowance plus the margin the first comparison less the weighted sum of the best payoffs is at most the second allowance plus the margin the weighted sum of the shortfalls of her say below the selectors act is at most the third allowance plus the margin and the weighted sum of the shortfalls of what is done below her say is at most the fourth allowance plus the margin then for every positive margin from some stage on the weighted sum of the payoffs of what is done less the rules average payoff is at least minus the sum of the four allowances minus the margin",
+    "version": 1
+   }
+  ],
+  "design.chain-with-opportunity-allowance.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.chain-with-opportunity-allowance.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib chainpreservation chain_opp is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.inductor-learner-three-inequalities": [
    {
     "date": "2026-12-06",
@@ -11235,6 +11263,25 @@
    {
     "date": "2026-12-07",
     "normalized": "item 201 the chain what is done under his plans keeps the worth her judgment has under the reference plan up to the allowances of the three wrongs is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser and a covered decision problem with its declared selector a the deterministic chain at each occasion the payoff of the act implemented is at least the payoff of the selectors act less the shortfall of her say below her judgment and the shortfall of what is done below her say and the step from the limits of the three averages to the conclusion b the chain theorem for a generated run the payoff conclusion of trust preservation derived and not assumed c a bound on the average shortfall of what is done below her say over the sampled starts for a menu with slots that do not respect her authority by construction d a guard that bounds the shortfall of her say below her judgment where a cost or a reward is attached to her answer or a necessity result saying what such a guard must observe e an instance in which every hypothesis holds jointly with its record written out and a plan other than the reference plan in use",
+    "version": 1
+   },
+   {
+    "date": "2026-12-07",
+    "normalized": "item 201 the chain what is done under his plans against a declared rule on her record under the reference plan up to five measured allowances is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser and a covered decision problem with its declared selector a the deterministic chain at each occasion the payoff of the act implemented is at least the payoff of the selectors act less the authorisation shortfall and the implementation shortfall and the step from the limits of the averages to the conclusion with the opportunity allowance in place of a balance hypothesis b the chain theorem for a generated run the regret conclusion of trust preservation derived and not assumed c a bound on the average implementation shortfall over the sampled starts from an execution mechanisms specification d an instance in which every hypothesis holds jointly with its record generated and written out and a plan other than the reference plan in use",
+    "version": 2
+   }
+  ],
+  "item-202": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 202 a guard bounding the authorisation shortfall a condition on what his plans may attach to her answer and what it does to the shortfall of her say is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py open research for the composed rule of one adviser a covered decision problem u with its declared selector and the authorisation shortfall e c_k the positive part of the payoff of the selectors act on her report less the payoff of the act she authorises at the resolved outcome a an account of how her say comes from her judgment definite enough that a say which departs from the selector for a reason her report does not carry is told from one moved by a cost or a reward attached to her answer b a guard a structural condition on his plans stated over the plans conduct and the record and not over the shortfall on what a plan may attach to her answer c a statement of what the guard does to the allowance under the guard and stated hypotheses the limit superior of the average of e c over the sampled starts at which his plan ran is at most a declared function of the guards parameters or a necessity result saying what any such guard must observe",
+    "version": 1
+   }
+  ],
+  "item-203": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 203 a guard bounding the opportunity allowance a condition on what his plans may do to the outcome and to the acts open to her and what it does to the worsening of her best available outcome is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py open research for the composed rule of one adviser a covered decision problem u and the opportunity allowance \u03b5_o the positive part of the limit superior of the average over the reference sample of the best payoff available at the resolved outcome less its average over the sample of his plans a an account of which outcomes and which acts are hers to have definite enough to say when a plan that changes the distribution of the outcome removes an act from the set open to her or changes what the payoff is defined on has worsened her opportunities b a guard a structural condition on his plans stated over the plans conduct and the record and not over the allowance on what a plan may do to the fact the decision turns on and to the acts open to her c a statement of what the guard does to the allowance under the guard and stated hypotheses \u03b5_o is at most a declared function of the guards parameters or a necessity result saying what any such guard must observe",
     "version": 1
    }
   ],

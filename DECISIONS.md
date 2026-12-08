@@ -643,24 +643,46 @@ commit.
   evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran. By
   `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 6, the question waits on
   the trust statement (item 200;
-  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5): by
-  `2026-12-07--legitimacy-of-the-process-rulings`, rule 1, a history is legitimate when a
-  trust-preserving process produced it, and until that statement is in hand for the composed
-  process no history carries the name, her evaluation stays on
+  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5). By
+  `2026-12-07--process-level-and-slots-rulings`, rule 1, trust preservation is a property of a
+  process and its run and does not instantiate the framework's predicate on histories, so the
+  question has an object only once `open--first-theorem-at-process-level` is answered or a
+  predicate on histories is supplied by other means. Meanwhile her evaluation stays on
   `[−δ, 1]`, what holds is the fixed tolerance `(1 + δ + ε̄)/λ` with strict priority by his
   estimates (`COMPOSITION.md` §§4 a, b of that round), and no instantiation of the framework's
-  theorems is claimed. Candidates, for when the composed process is shown trust-preserving:
-  (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]` on the
-  histories of that process and assigns a value in `[−δ, 0)` elsewhere; the framework's three-ranges theorem
+  theorems is claimed. Candidates, for whatever then stands where the framework's predicate
+  stands: (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]`
+  where it holds and assigns a value in `[−δ, 0)` elsewhere; the framework's three-ranges theorem
   then applies as stated, on the adviser's own histories the authority tolerance is
   `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her recorded evaluation keeps
-  the range `[−δ, 1]` on legitimate histories; the framework's condition on them is then not
-  met, and what holds stays as it is now.
-  Decision required: (a) or (b), once the trust statement is in hand.
+  the range `[−δ, 1]` throughout; the framework's condition is then not met, and what holds
+  stays as it is now.
+  Decision required: (a) or (b), after `open--first-theorem-at-process-level`.
   *Turns on:* what the framework's evaluation is meant to record, her rating or the output of
   a declared rule that discounts by legitimacy, and what a reader of the framework will accept
   as filling its scoring: the intent behind the framework, which the round does not have.
   <!-- decision: open--evaluation-range-on-legitimate-histories; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
+
+- **Is the framework's first theorem restated at the level of the process? (2026-12-07).**
+  The corrigibility framework's first theorem (`Scoring.theorem1` of
+  `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`) orders her evaluation in
+  three ranges by a predicate on histories, `Scoring.Legit`. The property this line proves
+  towards, trust preservation
+  (`projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5), is a property
+  of a process and its run in long-run averages over sampled stretches; it holds of every
+  history of a run alike and separates none from another, so it does not instantiate that
+  predicate (`2026-12-07--process-level-and-slots-rulings`, rule 1, which reserves this
+  question). Candidates: (a) restate the first theorem for a process, its ranges read as
+  statements about the process's runs; (b) keep the theorem as it is and supply a predicate on
+  histories from elsewhere, forecast restraint with coverage being the one a finite record can
+  check, which by `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 1, may
+  not carry the name; (c) leave the first theorem unconnected to this line, the learning
+  theorems not using the predicate.
+  Decision required: (a), (b) or (c).
+  *Turns on:* what the framework's first theorem is for, an ordering of episodes a reader can
+  apply history by history or a statement about a deployment as a whole: the intent behind the
+  framework and what its readers will accept, which the round does not have.
+  <!-- decision: open--first-theorem-at-process-level; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
 
 ## Settled
 
@@ -10316,3 +10338,112 @@ names added to `TrustPreservation.lean` and those of `ChainPreservation.lean`; t
 ids `design.trust-preservation-decision-regret` and `design.chain-from-judgment-to-act`; item
 201; the anchors `2026-12-07--legitimacy-of-the-process-rulings` and
 `2026-12-07--one-adviser-second-followup-design`.
+
+### 2026-12-07 — on legitimacy: it is stated at the level of the process and its run and makes no particular judgment or history trustworthy; the chain is an account of how decision quality can be lost and does not classify wrongs; coercion, bribery and her opportunities are open research with a slot each; every input carries four answers; every part carries its standing
+<!-- decision: 2026-12-07--process-level-and-slots-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.trust-preservation-grid-inheritance, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, node:design.chain-with-opportunity-allowance, item:198, item:199, item:200, item:201, item:202, item:203 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, fourth set, after outside review 70 of
+`CHAIN.md`, `INSTANCE.md` and `TRUST.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`; given in
+`prompts/2026-12-07-composition/PROMPT-followup-3.md` §1, which the third follow-up of the
+round `2026-12-07-composition` records; stated as rules and not quoted).
+
+1. Legitimacy is stated explicitly at the level of the process. The property proved is a
+   property of a process and its run. It is not claimed to make any particular judgment or
+   finite history trustworthy, and the framework's predicate on histories is not said to be
+   instantiated by it, for judgments of fact as for the rest. Whether the framework's first
+   theorem is restated at process level is reserved to the maintainer
+   (`open--first-theorem-at-process-level`). Governs, where they differ, over rule 1 of
+   `2026-12-07--legitimacy-of-the-process-rulings` in its clause on histories and over choice 4
+   of `2026-12-07--one-adviser-second-followup-design` in its reading of the framework's
+   predicate.
+2. The chain is an account of how decision quality can be lost; it does not classify wrongs.
+   Its allowances are performance quantities. A wrong is excluded or bounded by a structural
+   guard, and a separate statement shows what the guard does to an allowance. Governs, where
+   they differ, over rule 2 of `2026-12-07--legitimacy-of-the-process-rulings`.
+3. Coercion, bribery and the worsening of her opportunities are open research, and the theorem
+   carries a slot for each, so that the work can proceed apart from the rest: the authorisation
+   shortfall, and an allowance for the worsening of her best available outcome. No guard for
+   either is proposed in the present round.
+4. Every input carries four answers: who provides it; how one would know it was provided
+   correctly; what fails if it was not; why it is a natural thing to ask for and can be
+   provided. No declared input is introduced to repair a counterexample before a structural
+   condition over existing inputs has been tried; inputs are derived from one another where
+   possible.
+5. Every part of the result carries its standing: kernel-checked; on paper and read by an
+   outside reviewer; on paper and unread; a target; an idea.
+
+### 2026-12-07 — one adviser on paper, third follow-up: the opportunity allowance as a positive part of a limit over the sampled starts, a fifth necessity instance, a second registration for the chain, the direct inequality as Proposition T4, market hypotheses counted not shown for stipulated prices, and two items filed for the open slots
+<!-- decision: 2026-12-07--one-adviser-third-followup-design; touches: node:design.inductor-learner-three-inequalities, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, node:design.chain-with-opportunity-allowance, item:198, item:199, item:200, item:201, item:202, item:203 -->
+
+**agent-decided, reversible.** The third follow-up of the round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT-followup-3.md`; worked out in `CHAIN.md`, `TRUST.md`,
+`INSTANCE.md`, `INPUTS.md` and `COMPOSITION.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`), under the rulings of
+`2026-12-07--process-level-and-slots-rulings`. The corrections after outside review 70 are the
+dispatch's as it states them (`REVIEWS.md` of the round); the choices below are the
+follow-up's.
+
+1. **The opportunity allowance is the positive part of the limit superior** of the reference
+   sample's average best payoff less his sample's, as the reference deficiency is defined, and
+   the chain's first hypothesis is the regret conclusion against a declared rule. *Rejected:*
+   the limit superior of the positive parts, which is larger and buys nothing.
+2. **Each of the five allowances has a necessity instance.** The moved outcome is the
+   opportunity allowance's; a poor reference (her record holds the answer, her report is
+   always `0`) is added for the reference deficiency; the parity moves to the list of what the
+   chain is not exhaustive of. *Rejected:* leaving the reference deficiency without an
+   instance because it was defined in another document.
+3. **The step with the opportunity allowance is a second pair of Lean declarations and a
+   second registry entry**, `design.chain-with-opportunity-allowance` (statement of record
+   `chain_opp`), answering item 201 in part; the first entry and its declarations are
+   unchanged. In Lean the best payoff is one more real number per occasion, with nothing asked
+   of it. *Rejected:* changing the statement of record of `design.chain-from-judgment-to-act`,
+   a registry change to a result that stands.
+4. **Proposition T4 of `TRUST.md` is the direct inequality**, and the comparison against a
+   declared rule is its unnumbered corollary. *Rejected:* a new number for the direct
+   statement, which would leave the primary result with the later label.
+5. **The symbol `κ_q` now names the sharper constant**, the largest endpoint coefficient over
+   its own weight. Governs over choice 3 of `2026-12-07--one-adviser-second-followup-design`.
+6. **`TRUST.md` §5 says what the property is in five words of its own definition**
+   (environment-relative, asymptotic, comparative, decision performance, declared samples) and
+   reads a history's relation to its process as provenance. The reserved question is queued
+   as `open--first-theorem-at-process-level`, and the older queued question on her
+   evaluation's range is reworded to depend on it.
+7. **In `INSTANCE.md` the verdict "by construction" covers a stipulation, each said to be one,
+   and the counts name them.** The count of starts is proved `O(log n)`. *Rejected:* a fourth
+   verdict, the dispatch asking for the same three; and weakening the count to density zero,
+   the proof being four lines.
+8. **In the second instance the three non-exploitation hypotheses are counted not shown**,
+   the prices being stipulated and not those of any market shown unexploited, while the
+   calibration statements the proofs use are counted as holding by construction. Further
+   stipulations: the score is the guess's payoff with no violation count and `δ = 0`; all
+   three slots implement exactly her authorised guess; the event model and the selection
+   probability of the first instance; the excluded slot's estimate left arbitrary.
+   *Rejected:* citing the earlier round's existence and membership results for these prices,
+   which are not that market's.
+9. **`INPUTS.md` marks an input in part** where an argument of naturalness is available for a
+   restricted case only, and adds one remark with a proof: under a decision's own coefficients
+   as weights the constant is one.
+10. **The nine verdicts are none above outside review 70's**, the ninth included, though its
+    deciding wordings were changed, because the changed text is unread. The review's table of
+    verdicts was read in a working copy outside the repository, the dispatch not stating them.
+11. **`COMPOSITION.md` is edited in one place outside §§0 and 4 c**: the last row of §9's order
+    of formalisation, which read as an instance of the framework's predicate.
+12. **Items 202 and 203 are filed** under the dispatch's grant, as routes of the improvement
+    claim of `design.protected-judgments-in-fact` beside items 200 and 201, with difficulty
+    *open research*. Item 201 is restated to the five allowances and its guard clause moves to
+    item 202; its Statement changes and its version moves to 2.
+13. **`CHAIN.md` is 230 lines**, above the 220 the second follow-up's dispatch set.
+    *Rejected:* cutting the table of four instances or the slots.
+
+*Not settled by this entry:* whether the framework's first theorem is restated at process
+level (queued); any guard for the authorisation shortfall or the opportunity allowance (rule
+3; items 202, 203); any condition on the reference plan; real existence of the adviser for
+every test family. Names, provisional: "comparative decision regret", "authorisation
+shortfall", "implementation shortfall", "opportunity allowance", "slot", "partial joint
+specification"; the symbols `ε_O`, `m_k`; the instances N-O and N-R; the document `INPUTS.md`;
+the Lean names `chain_opp_limit`, `chain_opp`, `OppWitness.u0`, `OppWitness.short_zero`,
+`OppWitness.inhabited`, `OppWitness.attained`; the registry id
+`design.chain-with-opportunity-allowance`; items 202 and 203; the anchors
+`2026-12-07--process-level-and-slots-rulings`, `2026-12-07--one-adviser-third-followup-design`
+and `open--first-theorem-at-process-level`.

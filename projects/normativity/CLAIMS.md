@@ -3700,3 +3700,29 @@ the note of each says what it does not establish.
   "note": "Lemma Ch and the chain theorem's step from its three limits, CHAIN.md §2, added by the round's second follow-up. short a b = max (a − b) 0. Statement (chain): for an index type ι; s : ℕ → Finset ι; w : ℕ → ι → ℝ with 0 ≤ w n k for k ∈ s n; uS, uC, uA : ι → ℝ; ref : ℕ → ℝ; reals εT, εC, εF; if for every η > 0, eventually in n, −εT − η ≤ Σ_{k ∈ s n} w n k · uS k − ref n; for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uS k) (uC k) ≤ εC + η; and for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uC k) (uA k) ≤ εF + η: then for every η > 0, eventually, −εT − εC − εF − η ≤ Σ_{k ∈ s n} w n k · uA k − ref n. The clauses with η are 'the limit inferior is at least' and 'the limit superior is at most' written out. No hypothesis asks the weights to sum to one. Beside it, kernel-checked and not registered: short_nonneg; chain_pt (uS − short uS uC − short uC uA ≤ uA); chain_avg (the same for weighted sums over a finite set); chain_limit (the step for four real sequences with the inequality at every n). Not in the file: the first hypothesis for any run, which on the page is the payoff conclusion of TRUST.md's Proposition T4 with the allowance εT standing for the judgment allowance plus the reference deficiency, and which rests on the conclusion on her judgments in fact, a balance of the question's resolution and hypotheses about her; any bound on either shortfall (CHAIN.md §2: the shortfall of what is done is zero by construction for plans that act only on her recorded approval, the shortfall of her say is bounded by nothing in the composed rule); that the sequences are the averages over the sampled starts of a run; the regret form of the page's remark; the necessity instances. Inhabited by Witness.inhabited: the samples range (n + 1) with equal weights 1/(n + 1), payoffs 1, 2/3 and 5/12 at every occasion, the comparison 1, allowances 0, 1/3 and 1/4; Witness.attained: there the conclusion's quantity is −7/12 at every n."
 }
 ```
+
+### design.chain-with-opportunity-allowance
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the chain from her judgment to what is done, with the opportunity allowance and no balance of the outcome: for finite samples indexed by n with non-negative weights and, per occasion, the payoff of the best act for the outcome, of the act the declared selector gives on her report, of the act she authorises and of the act implemented, and two comparison sequences, the reference sample's average best payoff and a rule's average payoff there, if the weighted sum of the selector's regret less the rule's regret on the reference sample is in the limit at most an allowance, the reference sample's best payoff less the weighted sum of the best payoffs is in the limit at most a second, and the weighted sums of the two shortfalls are in the limit at most a third and a fourth, then the weighted sum of the payoffs of what is done less the rule's average payoff is in the limit at least minus the sum of the four allowances",
+  "origin_round": "2026-12-07-composition",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ChainPreservation.chain_opp"
+  },
+  "answers_item": "201",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-07-composition",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-07-composition/CHAIN.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md"
+  },
+  "note": "The chain theorem's step from its limits as CHAIN.md §2 states it after the round's third follow-up, added beside design.chain-from-judgment-to-act, whose declarations are unchanged. short a b = max (a − b) 0. Statement (chain_opp): for an index type ι; s : ℕ → Finset ι; w : ℕ → ι → ℝ with 0 ≤ w n k for k ∈ s n; uB, uS, uC, uA : ι → ℝ; refB, ref : ℕ → ℝ; reals εT, εO, εC, εF; if for every η > 0, eventually in n, Σ_{k ∈ s n} w n k · (uB k − uS k) − (refB n − ref n) ≤ εT + η; for every η > 0, eventually, refB n − Σ_{k ∈ s n} w n k · uB k ≤ εO + η; for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uS k) (uC k) ≤ εC + η; and for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uC k) (uA k) ≤ εF + η: then for every η > 0, eventually, −εT − εO − εC − εF − η ≤ Σ_{k ∈ s n} w n k · uA k − ref n. The clauses with η are 'the limit superior is at most' and 'the limit inferior is at least' written out. No hypothesis asks uB to be the best payoff, the weights to sum to one, or the outcome to balance between the samples. Beside it, kernel-checked and not registered: chain_opp_limit (the step for five real sequences with the inequality at every n). Not in the file: the first hypothesis for any run, which on the page is the regret conclusion of TRUST.md's Proposition T4 against a declared rule, with the allowance εT standing for the comparative decision regret plus the reference deficiency; any bound on the opportunity term or on either shortfall (CHAIN.md §2: nothing in the composed rule bounds the opportunity allowance or the authorisation shortfall); that the sequences are averages over the sampled starts of a run; the page's bound of the opportunity allowance by the imbalance of the outcome; the necessity instances other than the moved outcome. Inhabited by OppWitness.inhabited: the samples range (n + 1) with equal weights 1/(n + 1), every payoff of his sample 0, both comparison sequences 1, allowances 0, 1, 0, 0 (the page's moved outcome); OppWitness.attained: there the conclusion's quantity is −1 at every n."
+}
+```

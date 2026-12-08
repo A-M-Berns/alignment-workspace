@@ -22,6 +22,8 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-first-followup-design}
   - {kind: decision, ref: 2026-12-07--legitimacy-of-the-process-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
+  - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
+  - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
   - {kind: decision, ref: open--evaluation-range-on-legitimate-histories}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "lean/Workspace/Deference/Contrib/ThinLegitimacy.lean", "lean/Workspace/Deference/Contrib/TrustPreservation.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean"]
 author: "@claude-fable-5-2"
@@ -54,40 +56,44 @@ evaluations and values are bracketed and are the missing part. The item is on th
 path ahead of the instantiation of the corrigibility framework. No maintainer decision is
 waited on.
 
-Where it stands (`TRUST.md`, as corrected after outside review 69 and rewritten under
-`DECISIONS.md`, `2026-12-07--legitimacy-of-the-process-rulings`). (a) is delivered: proved on
+Where it stands (`TRUST.md`, as corrected after outside reviews 69 and 70 and worded under
+`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`). (a) is delivered: proved on
 its page and kernel-checked in `lean/Workspace/Deference/Contrib/TrustPreservation.lean` in a
 finite form for two weighted samples of reports on a grid. With one price per cell protected:
 `inherit`, with `mixture`, `cell_facts`, `cell_sub`, `near_grid` and the inhabitant
 `Witness.inhabited`; registered as `design.trust-preservation-grid-inheritance`. With both
-endpoint prices of each cell protected, which is the form the page now takes: the identity
+endpoint prices of each cell protected, which is the form the page takes: the identity
 `inherit_two_eq` and the inequality `inherit_two`, with no term in the grid size; that the
 regret of a decision problem under a selector that reads the report alone is proper on the
 grid, `regret_proper`; and `regret_inherit`, with the inhabitant `Witness.regret_inhabited`,
 registered as `design.trust-preservation-decision-regret`. (b) is delivered at sequence level
 on the page (its Proposition T4), for decision problems that are covered (the payoff depends
 on the world through one protected binary question) and enacted by a declared selector, from
-the conclusion of the third inequality for the endpoint losses: the regret of relying on her
-judgment under his plan exceeds what a declared rule loses on her record under the reference
-plan by at most `κ ᾱ + ε_R` (`ᾱ` the tolerance, `κ` the problem's largest stake per unit of
-protected weight, `ε_R` the deficiency of her judgment against that rule under the reference
-plan, a quantity about her that nothing bounds); the payoff form needs the question's
-resolution to balance between the samples. It is not in Lean, and the derivation of the third
-inequality for a generated run of the composed rule has the standing it has in item 198. Each
-hypothesis has an exact instance on the page showing it cannot be dropped: a report off the
-grid, a tie broken by the record (`0` against `1/2`), a parity (`1` against `1/2`), a moved
-outcome (`1` against `0`). (c) is delivered on the page, exact: squared loss `3/16` under the
-reference plan and `9/50` under his plan, the regret of an even-odds bet `1/8` and `1/4`; it
-is under no runner. (d): by ruling no predicate on a finite history carries the name; the
-page defines a trust-preserving process, states the target that the composed process is one,
-and reads the framework's predicate as a property a history has through its process; the
-instance of the framework's scoring is not built, and is blocked by the range of her
-evaluation on legitimate histories (`DECISIONS.md`,
+the conclusion of the third inequality for the endpoint losses. The primary statement is
+direct: the regret of relying on her judgment under his plans exceeds the regret of relying on
+it under the reference plan by at most `κ ᾱ` (`ᾱ` the tolerance, `κ` the largest of the
+problem's endpoint coefficients over their protected weights), with nothing asked of her. Its
+corollary compares with a rule of a declared class, which contains the selector on her report,
+and adds `ε_R`, the deficiency of her judgment against that rule under the reference plan,
+which nothing bounds; in payoffs it adds the opportunity allowance of item 201 in place of a
+balance hypothesis. It is not in Lean, and the derivation of the third inequality for a
+generated run of the composed rule has the standing it has in item 198. Each hypothesis has an
+exact instance on the page showing it cannot be dropped: a report off the grid, a tie broken
+by the record (`0` against `1/2`), a parity (`1` against `1/2`), a moved outcome (`1` against
+`0`); and the exactness is for her report on the grid and not for her unrounded credence (`0`
+against `1/20`). (c) is delivered on the page, exact: squared loss `3/16` under the reference
+plan and `9/50` under his plan, the regret of an even-odds bet `1/8` and `1/4`; it is under no
+runner. (d): the page defines a trust-preserving process as an environment-relative
+certificate of asymptotic comparative decision performance on the declared samples, and states
+the target that the composed process is one. It is not claimed to make any particular judgment
+or finite history trustworthy, and it does not instantiate the framework's predicate on
+histories; what blocks the instance of the framework's scoring is that, with two queued
+questions (`DECISIONS.md`, `open--first-theorem-at-process-level` and
 `open--evaluation-range-on-legitimate-histories`). Left: (b) in Lean with limits; the third
 inequality for the endpoint families of a generated run; a bound on `ε_R`, for which the page
 of the principal weaker by class states two routes as targets; a statement in her own
-expectation; reports off the grid; decisions on a joint state; (d)'s instance. The chain from
-her judgment through her say to the act is item 201.
+expectation; reports off the grid; decisions on a joint state. The chain from her judgment
+through her say to the act is item 201; the two open slots of the chain are items 202 and 203.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
