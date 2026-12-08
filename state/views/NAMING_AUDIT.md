@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2062 names, 1013 of them Lean only
+## deference — 2087 names, 1028 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -65,6 +65,7 @@ change, and the count of those is the size of the free choice remaining.
 | `delegation_bridge_unconditional` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.DelegationBridge.delegation_bridge_unconditional` |
 | `discount_defeats_exchange_rate` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.discount_defeats_exchange_rate` |
 | `exchange_rate_queue` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.exchange_rate_queue` |
+| `exists_coupled_run` | theorem | 2026-12-07-existence | registry, prose | `Workspace.Deference.Contrib.FirmOverTraders.exists_coupled_run` |
 | `exploration_rate` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.KernelExtension.exploration_rate` |
 | `exposure_harvest_attained` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.ExposureGeometry.exposure_harvest_attained` |
 | `exposure_harvest_bound` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.ExposureGeometry.exposure_harvest_bound` |
@@ -1088,6 +1089,30 @@ change, and the count of those is the size of the free choice remaining.
 | `tradeEF` | def | 2026-08-11-faithful-acceleration | Lean only | `Workspace.Deference.Contrib.FaithfulAcceleration.tradeEF` |
 | `weight` | def | 2026-08-11-faithful-acceleration | wiki, prose | `Workspace.Deference.Contrib.FaithfulAcceleration.weight` |
 | `weightEF` | def | 2026-08-11-faithful-acceleration | Lean only | `Workspace.Deference.Contrib.FaithfulAcceleration.weightEF` |
+| `Causal` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.Causal` |
+| `a` | def | 2026-12-07-existence | wiki, note, prose | `Workspace.Deference.Contrib.FirmOverTraders.Wit.a` |
+| `budgetComponents` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.budgetComponents` |
+| `buyer` | def | 2026-12-07-existence | prose | `Workspace.Deference.Contrib.FirmOverTraders.Wit.buyer` |
+| `componentAt` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.componentAt` |
+| `componentTrader` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.componentTrader` |
+| `cutoff` | def | 2026-12-07-existence | prose | `Workspace.Deference.Contrib.FirmOverTraders.cutoff` |
+| `extend` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.extend` |
+| `fam` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.Wit.fam` |
+| `firmAt` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.firmAt` |
+| `firmTrader` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.firmTrader` |
+| `history` | def | 2026-12-07-existence | wiki, prose | `Workspace.Deference.Contrib.FirmOverTraders.history` |
+| `marketOf` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.marketOf` |
+| `process` | def | 2026-12-07-existence | wiki, note, prose | `Workspace.Deference.Contrib.FirmOverTraders.Wit.process` |
+| `quote` | def | 2026-12-07-existence | note, prose | `Workspace.Deference.Contrib.FirmOverTraders.quote` |
+| `raw` | def | 2026-12-07-existence | wiki | `Workspace.Deference.Contrib.FirmOverTraders.raw` |
+| `reader` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.Wit.reader` |
+| `rule` | def | 2026-12-07-existence | wiki, note, prose | `Workspace.Deference.Contrib.FirmOverTraders.Wit.rule` |
+| `runProc` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.runProc` |
+| `runTrader` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.runTrader` |
+| `seq` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.Wit.seq` |
+| `states` | def | 2026-12-07-existence | wiki, note, prose | `Workspace.Deference.Contrib.FirmOverTraders.states` |
+| `totalBound` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.totalBound` |
+| `zeroMarket` | def | 2026-12-07-existence | Lean only | `Workspace.Deference.Contrib.FirmOverTraders.Wit.zeroMarket` |
 | `Answer` | abbrev | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Answer` |
 | `Counted` | def | 2026-09-25-gate-is-legitimacy | wiki, prose | `Workspace.Deference.Contrib.GateIsLegitimacy.Counted` |
 | `Decl` | structure | 2026-09-25-gate-is-legitimacy | prose | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.Decl` |

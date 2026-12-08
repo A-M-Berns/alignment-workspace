@@ -30,6 +30,9 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
   - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-existence}
+  - {kind: decision, ref: 2026-12-07--real-existence-rulings}
+  - {kind: decision, ref: 2026-12-07--existence-round-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/NOCOVERAGE.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/REPRESENTATION.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -139,6 +142,37 @@ given her reception and her say, and the three non-exploitation hypotheses are n
 the stipulated prices: it is no constructed adviser. `INPUTS.md` there lists the twenty-two
 inputs of the design with who provides each, how one would know, what fails without it and
 why it can be asked, and marks those with no argument of naturalness.
+
+The round `2026-12-07-existence` (`MEMBERSHIP.md` and `LIBRARY.md` in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`; in Lean
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, registered as
+`design.market-for-causal-traders-coupled-run`) settles the membership this item held open,
+for a class other than the one named above and sufficient for every conclusion. Kernel-checked:
+for any countable family of traders that read the record causally and any causal record rule,
+there is a record generated from the market's own prices along which no trader of the family
+exploits the market; no clock, no enumeration of machines and no computability enter. On paper
+(`MEMBERSHIP.md` §2): each weight of the composed rule (the margin and cap weights, the clamp
+gap, the exploration weight, the odds of formula (O)) is written as an expression in the
+feature grammar, of rank the forecast day and of polynomial size, and each weighted test trader
+is a causal function of the record, under one record condition: one bit per slot and episode
+saying whether the gate lets the plan through, recorded before the forecast day, since the
+budget left is a function of earlier prices and no feature expresses whether it is positive.
+One family is not covered: the label's odds of the reference plan contain the gate's scaling
+factor, a quotient with no constant floor; the odds without that factor differ at one episode
+at most, are covered, and give the sampled-score comparison for the reference plan unchanged.
+The gate factor is no feature of the kind the weighted lemma asks, and nothing needs it to be.
+So the market hypotheses of C2, C3, Lemma K, C4 and C5 are discharged on paper, given the
+record conditions (`MEMBERSHIP.md` §3). The tolerance may shrink to zero with every guarantee
+kept and the long-run tolerance zero (Proposition Z there); no bound on his forecast's
+imprecision at an episode follows from the hypotheses used, which are unchanged when his
+prices are altered on finitely many days (Remark F), so what a shrinking tolerance costs is
+usefulness, at no rate. For the three-slot witness with a constructed market (§5 there): the
+three market hypotheses are shown; that the revealing plan is ever admitted is not, and cannot
+be derived from non-exploitation; the misleading plan can be admitted at early episodes and
+starts an exploration stretch only finitely often; his average score over draw episodes is in
+the limit at least one fifth, so no gain is shown. What this item still holds: everything
+above that is not membership; and the test traders and the composed rule as Lean objects,
+which is item 205.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

@@ -24,6 +24,9 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
   - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-existence}
+  - {kind: decision, ref: 2026-12-07--real-existence-rulings}
+  - {kind: decision, ref: 2026-12-07--existence-round-choices}
   - {kind: decision, ref: 2026-12-07--guards-rulings}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "lean/Workspace/Deference/Contrib/ThinLegitimacy.lean", "lean/Workspace/Deference/Contrib/TrustPreservation.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean"]
 author: "@claude-fable-5-2"
@@ -92,6 +95,17 @@ inequality for the endpoint families of a generated run; a bound on `ε_R`, for 
 of the principal weaker by class states two routes as targets; a statement in her own
 expectation; reports off the grid; decisions on a joint state. The chain from her judgment
 through her say to the act is item 201; the two open slots of the chain are items 202 and 203.
+
+The round `2026-12-07-existence` (`MEMBERSHIP.md` §§2.2, 3, 4 in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`) shows on paper that the
+endpoint-loss families of the protected questions are covered by the existence theorem, with
+no threshold atom of the loss in the record: from two record atoms per question and cell, "her
+report exceeds the cell's lower end" and "the question resolved yes", every threshold sentence
+of an endpoint loss at every mesh is one of four fixed propositional sentences. So the target's
+market hypothesis is discharged given those atoms accurate and settled, and what remains of the
+target is balance, the starts, and the record. With a tolerance that shrinks to zero the
+allowance of the preservation statement is zero in the limit (Proposition Z there). The
+reference deficiency is as before bounded by nothing.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
