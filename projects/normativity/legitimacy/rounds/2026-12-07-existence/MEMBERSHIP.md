@@ -92,11 +92,13 @@ reference plan.
   (marketOf R DP n)` at every `n`, and no trader of the family, realised on it, exploits the market along it. `E` is any function
   that depends on the stages through day `n` only; a fixed realisation of the outside inputs, his proposal, the selection, the coin
   and her answers are inside it, and so are earlier prices, which by (c) are functions of the stages.
-- **(d′) Uniqueness of the coupled run** (`coupled_run_unique`, `coupled_run_unique_prices`). For a causal family and a causal
-  rule, two processes with the same initial stage that both satisfy (d)'s equation have the same stage, and the same prices, at
-  every day. *Proof.* By induction on `n`, the statement "the two agree at every day `m ≤ n`": at `n + 1` both stages are the
-  stage of day `n`, equal by hypothesis, united with `E n` applied to stages that agree through day `n` and to prices of day `n`
-  that are equal by (c). $\square$
+- **(d′) Uniqueness of the coupled run** (`coupled_run_unique`, `coupled_run_unique_prices`). With fixed data (the family `R`,
+  the market construction `marketOf`, the initial stage, the generation rule `E`, and through `E` the realisation of the outside
+  inputs), two processes that both satisfy (d)'s equation have the same stage, and the same prices, at every day. *Proof.* By
+  induction on `n`, the statement "the two agree at every day `m ≤ n`": at `n + 1` both stages are the stage of day `n`, equal by
+  hypothesis, united with `E n` applied to stages that agree through day `n` and to prices of day `n` that are equal by (c).
+  $\square$ It does not give uniqueness among all unexploited markets, nor uniqueness of a coupled pair of markets, which needs
+  the paired generation scheme.
 - **(e) Computability** *(on paper)*. Computable means **relative to an effectively presented prefix, for a uniformly computable
   emitter**: if one program computes the day-`n` strategy of `R j DP` from `j`, `n` and a finite presentation of the stages
   through day `n` (the lists of their sentences), then one program computes the prices of day `n` from that presentation. The
@@ -456,8 +458,8 @@ consequences of the stipulated prices and of nothing the theorems give.
 to $\tfrac{19}{20}$, the gain is $\tfrac9{20}$. Constructed market: no limiting frequency of $x$ is proved; $b$ is selected
 finitely often, is drawn with limiting frequency $0$ and may run at early episodes; the score's limit inferior is at least
 $\tfrac12$, the reference plan's value, so **he does at least as well as the reference plan in the long run, and no strict gain
-is shown**. With $x$ admitted from the first episode, as a plan of sincere publication, the instance's frequencies are proved in
-`SINCERE.md` §5. The instance remains a witness that the test-family conditions are jointly satisfiable with
+is shown**. Given $x$ in the menu from the first episode (a hypothesis) and her say assumed, the frequencies follow
+(`SINCERE.md` §5, Proposition I3). The instance remains a witness that the test-family conditions are jointly satisfiable with
 restraint binding and a gain; with E2 it is also known that a market meeting the market hypotheses exists in its world, and it is
 not known that this market admits the revealing plan.
 
