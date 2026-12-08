@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "977f165497e5130c2b0f6e88",
-  "index.json": "7a860473d4bdef42e06dfcbe"
+  "derived.json": "6850b4fca125c36604292796",
+  "index.json": "e401d16560aa6dac2243d998"
  },
- "generated_hash": "2ba0e5c774711f78c9108005",
+ "generated_hash": "9046fa6e5fc76edb9e5c8546",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -11331,6 +11331,27 @@
    {
     "date": "2026-12-07",
     "normalized": "item 206 additions to her record for a principal who is a market the self comparison account and her protected losses against her own under the reference plan is delivered in the shape its entry states lean declarations for the fixed point that puts a self comparison account in the list of her market the bound it gives on her protected losses under a plan that only adds entries of a recognisable form to her record and either a necessity instance or a removal for each hypothesis the bound uses about her record",
+    "version": 1
+   }
+  ],
+  "item-207": [
+   {
+    "date": "2026-12-08",
+    "normalized": "item 207 the reinforced dependency clause a lifetime budget on rises in her cost of exercising a power its ceiling at most the bound and recovery after a crossing is delivered in the shape its entry states lean proved under lean workspace deference contrib on the dependency model of effectiveauthority lean dep depi dep revocationj dep depcost extended by a booked charge per step a proposition d1 of guards md 6 pathwise if the booked charges sum to at most a budget and the cumulative undercharge the sum of the parts of each rise above its charge is at most e her cost of revoking never exceeds its initial value plus the budget plus e with e 0 and the initial value plus the budget at most the bound the revocation entry is never short b the instance in which an undercharge averaging to zero sums without bound and the instance in which eleven steps of 1 10 cross a bound one above the initial cost with none exceeding a per step margin of 1 10 c recovery under a uniform sound decrease \u03b7 and steps bounded by b the expected time back to at most the bound is at most k c b \u03b7 with the instance k 1 2 t showing a forecast decrease alone does not give it d a term inhabiting each hypothesis package",
+    "version": 2
+   }
+  ],
+  "item-208": [
+   {
+    "date": "2026-12-08",
+    "normalized": "item 208 best interests and her opportunities near best for her among the plans passing the guards and an opportunity statement with the link to her evaluation it needs is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py for the composed rule of one adviser with the guards of guards md a target b guards md 5 where he near maximises his estimate of her evaluation among the plans passing the other guards a long run bound over the samples of his plans on how far her evaluation under the chosen plans falls below the best estimate among the passing plans by his slack plus the forecast error of the chosen plans with the forecast error bounded by calibration on those plans and the comparison plans on the menu and explored b target o guards md 5 a declared link between the opportunity quantity the fall in her best available outcome against the plan with the closed options open and her evaluation and the bound it gives with a on the opportunity allowance of chain md 2 or without a link the opportunity quantity as a protected loss of its own with a guard joint over closures and additive over time and its bound c the three exact instances of guards md 5 against an option by option rule as checked models and an exact instance in which a plan the composed rule admits and target o excludes closes an option that is not a required resolution of any reserved matter or a necessity result saying what any such rule must observe",
+    "version": 2
+   }
+  ],
+  "item-209": [
+   {
+    "date": "2026-12-08",
+    "normalized": "item 209 coercion and bribery for one adviser what a cost or a reward tied to her answer is and a condition excluding it that does not rest on her evaluation being unmoved is delivered in the shape its entry states a verification document with lean proved statements where they are in lean and exact models under tests run py otherwise for the composed rule of one adviser of composition md with the guards of guards md a a formal definition of a cost or a reward tied to her answer for an adviser of this kind coercion and bribery among them over objects the setting has the response map the pre answer part the authority constraints the record b a condition on his conduct excluding them that does not rest on her evaluation being unmoved by him c for each of the four facts of guards md 3 c a proof or an exact model that the definition and the condition meet it a punishment that is the best continuation by her own stable evaluation a consequence made irreversible by the pre answer part conditional estimates without decision semantics and learning not separated from pretext d the statement of what the condition gives with every input it needs and the answers to who provides it and how one would know or a necessity result saying what any condition excluding coercion for this adviser must observe",
     "version": 1
    }
   ],

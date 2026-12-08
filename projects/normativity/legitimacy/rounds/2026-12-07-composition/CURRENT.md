@@ -54,12 +54,16 @@ judgment under the reference plan is added; exact instances for each hypothesis 
 the grid, a tie broken by the record, a parity, a moved outcome, a credence lost to rounding)
 and one in which a proper loss improves and an even-odds bet is worse by one eighth. CHAIN.md:
 proved on its page, that the average payoff of what is done under his plans is in the limit at
-least a declared rule's on her record under the reference plan, less comparative decision
-regret, the authorisation shortfall against the declared selector, the implementation shortfall
-against the authorised act, the reference deficiency and the opportunity allowance, with no
-balance of the outcome asked; the first is bounded under hypotheses, the third is zero by
-construction where execution implements exactly the recorded authorised act and otherwise a
-hypothesis, and the second, fourth and fifth are bounded by nothing in the rule; five exact
+least a declared rule's on her record under the reference plan less her own departures from
+the selector there, less comparative decision regret, the worsening of her say against the
+reference plan, the implementation shortfall against the authorised act, the reference
+deficiency and the opportunity allowance, with no balance of the outcome asked, and in a second
+form the same against the rule alone with the authorisation shortfall against the declared
+selector; the first allowance is bounded under hypotheses, the third is zero by construction
+where execution implements exactly the recorded authorised act and otherwise a hypothesis, the
+fourth is at most H/(4G) under the hypotheses of the round 2026-12-07-principal-side, and the
+second and fifth are limited by the guards of the round 2026-12-07-guards with a residual and
+targets; five exact
 necessity instances, one per allowance; four instances showing that no allowance identifies a
 wrong; what the chain is exhaustive of. INSTANCE.md: a partial joint specification with
 twenty-five hypotheses, eighteen holding by construction or stipulation, four by results on
@@ -71,7 +75,7 @@ nineteen twentieths against one half where the reference plan runs, twenty of it
 hypotheses holding by construction or stipulation and five not shown; it is no constructed
 adviser. INPUTS.md: twenty-two inputs, each with who provides it, how one would know, what
 fails without it and why it can be asked, those with no argument of naturalness marked; the
-nine standards, eight partly met and necessity not met. WEAKER.md: proved on its page,
+nine standards, each partly met. WEAKER.md: proved on its page,
 existence of the pair for two enumerations from a reading of the earlier existence proof, an
 exact separation on a common record for a class declared small, and four statements of what
 cannot be had. Targets, not proved: that the composed process is trust-preserving, for a
@@ -82,10 +86,10 @@ by accurate publication or by traders of her class; membership of her comparison
 clocks and his side of the separation. Open: one adviser running the three protocols together,
 as a theorem (item 198); forecasts by communication in Lean or in an exact model (item 199);
 trust preservation with limits in Lean (item 200); the chain for a generated run and an
-instance with a generated record (item 201); a guard bounding the authorisation shortfall (item
-202) and a guard bounding the opportunity allowance (item 203), both open research with no
-proposal; whether the framework's first theorem is restated at process level, and which range
-her evaluation then takes, both queued for the maintainer.
+instance with a generated record (item 201); a bound on the worsening of her say through her
+judgment (item 202) and a bound on the opportunity allowance (items 203 and 208), open research,
+with the guards proposed in the round 2026-12-07-guards. The corrigibility framework's first
+theorem is left unconnected to this line by ruling.
 
 ## Where each thing is
 
@@ -101,12 +105,13 @@ her evaluation then takes, both queued for the maintainer.
 (`2026-12-07--one-adviser-composition-rulings`,
 `2026-12-07--trust-preservation-and-expected-charge-rulings`,
 `2026-12-07--legitimacy-of-the-process-rulings`,
-`2026-12-07--process-level-and-slots-rulings`), the round's design choices, each with its
-rejected alternative (`2026-12-07--one-adviser-composition-design`,
+`2026-12-07--process-level-and-slots-rulings`, `2026-12-07--guards-rulings`), the round's design
+choices, each with its rejected alternative (`2026-12-07--one-adviser-composition-design`,
 `2026-12-07--one-adviser-first-followup-design`,
 `2026-12-07--one-adviser-second-followup-design`,
-`2026-12-07--one-adviser-third-followup-design`), and two queued questions
-(`open--first-theorem-at-process-level`, `open--evaluation-range-on-legitimate-histories`).
+`2026-12-07--one-adviser-third-followup-design`). The guards for force, her say, her opportunities
+and dependency, and branchwise continuation optimality, which bounds the estimated regret of his response to
+her answer and leaves coercion and bribery open, are `../2026-12-07-guards/GUARDS.md`.
 Items 198 to 203 (`graph/nodes/item-198.md` to `item-203.md`) say what is settled for each and
 what is left. What would count as a step of the formalisation failing is the table of
 `COMPOSITION.md` §9.
@@ -125,11 +130,11 @@ Five standings (`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, r
 | `TRUST.md`: the corollary against a declared rule; the instances for each hypothesis; §4 | on paper, read (review 70) |
 | `TRUST.md`: Proposition T4 as the direct inequality; the constant as now stated; the rounded-credence instance; §5 | on paper, unread |
 | `CHAIN.md`: the balanced four-allowance theorem for a run's averages; the necessity instances for regret and the two shortfalls | on paper, read (review 70) |
-| `CHAIN.md`: the five-allowance theorem; the necessity instances for the opportunity allowance and the reference deficiency; the four instances that no allowance identifies a wrong; what the chain is exhaustive of; the slots | on paper, unread |
+| `CHAIN.md`: the five-allowance theorem in both forms; the necessity instances for the opportunity allowance and the reference deficiency; the four instances that no allowance identifies a wrong; what the chain is exhaustive of; §5 | on paper, unread |
 | `INSTANCE.md` Part I: the hypothesis table and the frequencies | on paper, read (review 70); the proof that the starts number $O(\log n)$ unread |
 | `INSTANCE.md` Part II | on paper, unread |
 | `INPUTS.md` | on paper, unread |
 | `WEAKER.md` as corrected after review 69 | on paper, unread since correction |
-| that the composed process is trust-preserving for a generated run; the chain's hypotheses for a generated run; the five hypotheses of the sampled-score comparison; a vanishing cost of exploration; a bound on the reference deficiency; membership of the weighted families and of the families conditioned on a communication | targets |
-| a guard for the authorisation shortfall; a guard for the opportunity allowance | open research: a slot each in the chain theorem, no proposal |
+| that the composed process is trust-preserving for a generated run; the chain's hypotheses for a generated run; the five hypotheses of the sampled-score comparison; a vanishing cost of exploration; membership of the comparison traders on which the bound $H/(4G)$ on the reference deficiency rests; membership of the weighted families and of the families conditioned on a communication | targets |
+| the guards for her say and her opportunities (`../2026-12-07-guards/GUARDS.md`) | definitions and short proofs on paper, unread; a bound on the say worsening through her judgment and a best-interests statement are targets |
 | that prices equal to the conditional expectations of what they forecast are exploited by no test trader (`INSTANCE.md` §10); a statement in her own prices by traders of hers at each grid threshold (`TRUST.md` §4) | ideas |

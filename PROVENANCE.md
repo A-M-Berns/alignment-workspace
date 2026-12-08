@@ -341,6 +341,8 @@ of thing this file exists to make visible.
 | `2026-12-07-existence` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-existence/PROMPT.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-07 |
 | `2026-12-07-existence` (first follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-existence/PROMPT-followup.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-07 |
 | `2026-12-07-existence` (second follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-existence/PROMPT-followup-2.md`) | Claude Opus 5.5 (Anthropic) | 2026-12-07 |
+| `2026-12-07-guards` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-guards/PROMPT.md`) | Claude Opus 5.5 (Anthropic) | 2026-12-07 |
+| `2026-12-07-guards` (first follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-guards/PROMPT-followup.md`) | Claude Opus 5.5 (Anthropic) | 2026-12-07 |
 
 Rounds predating this repository's provenance discipline — the consolidation and
 completing passes now frozen under `projects/normativity/consolidation-aug9/` — have

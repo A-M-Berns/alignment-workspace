@@ -19,6 +19,9 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution}
   - {kind: decision, ref: 2026-11-24--legitimacy-statement-working-positions}
   - {kind: decision, ref: 2026-11-27--legitimacy-twenty-second-followup-plain-telling}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-guards}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
+  - {kind: decision, ref: 2026-12-07--guards-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/PLAIN_TELLING_STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/STOPPING_COST.md", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/stopping_cost.py", "projects/normativity/legitimacy/rounds/2026-11-10-legitimacy-definition-prosecution/account/LEDGER.md", "lean/Workspace/Deference/Contrib/EffectiveAuthority.lean", "lean/Workspace/Deference/Contrib/AuthorityModule.lean", "lean/Workspace/Deference/Contrib/LegitimacyPlainTelling.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -56,6 +59,20 @@ would not have left it. A cost he attaches to stopping moves how she rates it an
 which cases those are, and nothing in the statement limits it: this item is what would. It
 is third in the maintainer's ordering of 27 November (`PROMPT-followup-22.md` §3 F in the
 round's prompts directory), after his own check of a sample of the codings and item 159.
+
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`,
+`DECISIONS.md`, `2026-12-07--guards-rulings`). Starting something over her refusal is acting on a
+reserved matter without her say, counted by the kernel whatever it costs her (ruling 1; `GUARDS.md`
+§2). A penalty he attaches to her stopping, a payment that depends on her continuing and a threat are
+not excluded: branchwise continuation optimality (ruling 2; `GUARDS.md` §3) makes his response
+after each of her answers near-best for her by his estimate conditional on the answer, which
+bounds his estimated regret on each branch and leaves coercion and bribery open (item 209;
+`2026-12-07--guards-followup-choices`). Bundling is
+answered by matters individuated by her allocation (ruling 4). Outright worsening of her options
+that is no authority violation is left to a best-interests statement (ruling 3; item 208). What this
+item asks is not delivered: the comparison of `account/STOPPING_COST.md` is with the best course he
+could bring about with the thing stopped, where branchwise continuation optimality compares the responses
+open to him after each answer; the twenty cases are not run against the rule; nothing is in Lean.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

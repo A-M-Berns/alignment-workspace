@@ -22,6 +22,9 @@ work:
   - {kind: decision, ref: 2026-12-07--principal-side-choices}
   - {kind: decision, ref: 2026-12-07--principal-side-followup-rulings}
   - {kind: decision, ref: 2026-12-07--principal-side-followup-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-guards}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
+  - {kind: decision, ref: 2026-12-07--guards-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md", "projects/normativity/legitimacy/rounds/2026-12-07-principal-side/FIT.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/TWOINDUCTOR.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/EXISTENCE.md", "lean/Workspace/Deference/Contrib/TwoInductor.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean"]
 author: "@smithy-verity-opus55"
 size: M
@@ -67,6 +70,15 @@ chain for a general stake as one declaration with a witness; her own expectation
 gain; whether the margin term is needed for questions whose answer cannot depend on her price; the
 disclosure rule for the join and the sentences of the composition round's files listed in `FIT.md`
 §4; an outside reading of the restructured `REFVALUE.md` and of `FIT.md`.
+
+Where it stands after the round `2026-12-07-guards` (`DECISIONS.md`, `2026-12-07--guards-choices`,
+choice 1): the composed process enters the literal "k is an R-start" into her stage at step 6 of the
+forecast day, before every reading of the stretch
+(`projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §1, step 5), so the
+join of `FIT.md` §3 has its disclosure hypothesis by construction; and the sentences of `FIT.md` §4
+are carried into `TRUST.md`, `CHAIN.md`, `COMPOSITION.md`, `INPUTS.md` and `CURRENT.md` of the
+composition round, except sentence 5 (`WEAKER.md` §4, Target W4b), outside the guards round's write
+scope. Membership (Target M) stays open.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

@@ -20,6 +20,9 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-composition}
   - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-guards}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
+  - {kind: decision, ref: 2026-12-07--guards-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-composition/CHAIN.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/INPUTS.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md", "lean/Workspace/Deference/Contrib/ChainPreservation.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -52,6 +55,22 @@ accurate, and on a third of the occasions she authorises the act opposite to the
 every protected loss is zero in both samples and the payoff falls by `1/3`. The selector is a
 declared input and is not thereby her decision rule (`INPUTS.md`, input 9), which is why (a)
 comes first. No maintainer decision is waited on. Nothing is delivered.
+
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md` §§3, 4,
+`DECISIONS.md`, `2026-12-07--guards-rulings`, rules 2 and 5). Her say is measured against the
+reference plan: with the signed gap `s_k = u(a*(p_k), y_k) − u(c_k, y_k)` the chain theorem carries
+the say worsening `ε_S = (limsup (⟨s⟩^A − ⟨s⟩^R))_+` in place of `ε_C`, compared with what she
+authorises under the reference plan, so her own reasons for departing from the selector, present in
+both samples, cancel (on paper; exact instances). (a): an assumption (SF), her say a fixed function
+of her protected judgments, of what in fact follows each answer, and of dispositions with the same
+law in both samples, with an exact instance in which it fails. (b): branchwise continuation optimality,
+a condition on his plans' response maps that bounds his estimated regret on each branch and
+leaves coercion and bribery open (item 209). (c): at slack zero, at a fixed prefix and answer, he has no choice
+among responses, which does not remove strategic choice of the prefix, of the available set or
+of later incentives; pressure is bounded by C4 only where an execution loss is declared protected,
+`ε_S ≤ Dᾱ/w_x` plus a residual the stated hypotheses do not control; a channel through his near-best responses, which is no
+wrong, also enters `ε_S`. Left: a bound on `ε_S` through her judgment (a target); everything in Lean
+or in an exact model under `tests/run.py`.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

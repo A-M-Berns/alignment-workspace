@@ -22,6 +22,9 @@ work:
   - {kind: decision, ref: 2026-12-05--design-theorem-rulings}
   - {kind: decision, ref: 2026-12-05--design-theorem-recorded}
   - {kind: decision, ref: 2026-12-05--design-theorem-exploration-rulings}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-guards}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
+  - {kind: decision, ref: 2026-12-07--guards-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/CURRENT.md", "projects/normativity/legitimacy/rounds/2026-12-05-design-theorem/VERIFICATION.md", "lean/Workspace/Deference/Contrib/DesignTheorem.lean", "lean/Workspace/Deference/Contrib/DesignExploration.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -61,6 +64,23 @@ offer she is free to decline both change what is available to her, so the defini
 separate them. The item consumes no other item; the standard of what she is entitled to is the
 authority side's to supply. No maintainer decision is waited on for the definition relative to
 a declared standard.
+
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`,
+`DECISIONS.md`, `2026-12-07--guards-rulings`). By ruling 2 the adviser satisfies branchwise continuation
+optimality, chosen over a fixed list of what he may conclude from her answers because it adds no
+input: a plan is admitted only if, after each of her answers, its response is within his slack of
+the best response for her by his conditional estimate (`GUARDS.md` §3, Proposition NC). That
+bounds his estimated regret on each branch and does not exclude coercion or bribery: a
+punishment can be the best continuation by her own evaluation, a consequence can be made
+irreversible before her answer, his conditional estimates have no decision semantics, and
+learning is not separated from pretext (`GUARDS.md` §3 (c); outside review 74). Coercion and
+bribery for the composed adviser are item 209. The threat when two of her options are tied is a
+contingency and is not admitted beyond the slack. Declining an optional benefit regardless of her
+answer is no contingency; by ruling 3 it is not a separate wrong and is left to a best-interests
+statement (item 208). By ruling 1 coercion is in the violation count exactly when it is an act on a
+reserved matter without her say, or makes such a matter short. Left: the item's setting with a
+declared standard of what she is entitled to, as a parameter, is not built; nothing is in Lean or in
+an exact model under `tests/run.py`.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

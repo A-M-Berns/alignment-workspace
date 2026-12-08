@@ -4,7 +4,8 @@
 deterministic steps in Lean (`lean/Workspace/Deference/Contrib/ChainPreservation.lean`). The composed rule, its
 samples and conclusions C1 to C6 are those of `COMPOSITION.md`; the grid, the selector, coverage, $\kappa_q(u)$
 and the reference deficiency $\varepsilon_R$ are those of `TRUST.md` §2. The rulings served are `DECISIONS.md`,
-`2026-12-07--legitimacy-of-the-process-rulings` and `2026-12-07--process-level-and-slots-rulings`. Outside review
+`2026-12-07--legitimacy-of-the-process-rulings`, `2026-12-07--process-level-and-slots-rulings` and
+`2026-12-07--guards-rulings`. Outside review
 70 read the page with four allowances and the balance hypothesis (`REVIEWS.md`); the standing of each part is the
 table of §7. Exact numbers were recomputed in rational arithmetic by a script kept outside the repository.
 Provenance `ci-only`. All names are provisional.
@@ -14,19 +15,23 @@ Provenance `ci-only`. All names are provisional.
 Between a fact and what is done about it on her behalf there are three steps: her judgment of the fact, her say
 (what she authorises), and the act that is implemented. The payoff of what is done can fall below what a declared
 rule would have earned on her record under the reference plan in five ways, and the chain theorem gives each a
-measured allowance and adds them: her judgment decides worse than it does under the reference plan; her say pays
-less than the act her judgment calls for; what is done pays less than what she authorised; her judgment under the
+measured allowance and adds them: her judgment decides worse than it does under the reference plan; her say
+departs from the act her judgment calls for more than it does under the reference plan; what is done pays less
+than what she authorised; her judgment under the
 reference plan already falls short of the rule; and the best outcome available to her is worse under his plans
 than under the reference plan. With a covered decision and all five at zero, what is done under his plans is, on
-average over the sampled stretches, at least as good as the rule.
+average over the sampled stretches, at least as good as the rule less her own departures from it under the
+reference plan; for the rule that acts on her report, at least as good as what she authorises under the reference
+plan.
 
 **The chain is an account of how decision quality can be lost. It does not classify wrongs.** Each allowance is a
 performance quantity: a payoff difference, observed and averaged. A wrong (misleading her, attaching a cost or a
 reward to her answer, acting without her say, worsening her opportunities) can produce one, and so can conduct
 that wrongs nobody; a wrong can also leave every allowance at zero (§2, the table of four instances). A wrong is
 excluded or bounded by a structural guard on conduct, and a separate statement then says what the guard does to
-an allowance. The composed rule has such a guard for one allowance only: forecast restraint, for her judgment.
-For her say and for her opportunities it has none, and the theorem carries a slot for each (§5).
+an allowance. The composed rule's guard for her judgment is forecast restraint. The guards for her say, for what
+is implemented and for her opportunities, and what each does to its allowance, are
+`../2026-12-07-guards/GUARDS.md`.
 
 ## 1. The objects at a sampled start
 
@@ -41,6 +46,7 @@ $k$, with $y_k$ the question's resolution:
 | $c_k$ | the act she authorises: her say |
 | $a_k$ | the act implemented |
 | $m_k=\max_au(a,y_k)$ | the best payoff available at the outcome |
+| $s_k=u(a^*(p_k),y_k)-u(c_k,y_k)$ | the **signed say gap**, in $[-D,D]$: what the selector's act pays less what her say pays |
 | $e^C_k=\bigl[u(a^*(p_k),y_k)-u(c_k,y_k)\bigr]_+$ | the **authorisation shortfall**: her say pays less than the selector's act |
 | $e^F_k=\bigl[u(c_k,y_k)-u(a_k,y_k)\bigr]_+$ | the **implementation shortfall**: what is done pays less than the authorised act |
 
@@ -59,12 +65,13 @@ $u(a^*(p_k),y_k)-u(c_k,y_k)\le e^C_k$ and $u(c_k,y_k)-u(a_k,y_k)\le e^F_k$. $\sq
 | allowance | name | what it is |
 |---|---|---|
 | $\varepsilon_T$ | comparative decision regret | a bound on $\limsup_n\bigl(\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal A}_n-\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal R}_n\bigr)$; Proposition T4 gives $\kappa_q(u)\,\bar\alpha$ |
-| $\varepsilon_C$ | authorisation shortfall against the declared selector | a bound on $\limsup_n\langle e^C\rangle^{\mathcal A}_n$ |
+| $\varepsilon_S$ | say worsening against the reference plan | $\varepsilon_S:=\bigl(\limsup_n(\langle s\rangle^{\mathcal A}_n-\langle s\rangle^{\mathcal R}_n)\bigr)_+$: how much further her say departs from the selector's act under his plans than under the reference plan (`../2026-12-07-guards/GUARDS.md` §4) |
 | $\varepsilon_F$ | implementation shortfall against the authorised act | a bound on $\limsup_n\langle e^F\rangle^{\mathcal A}_n$ |
 | $\varepsilon_R(u,\delta)$ | reference deficiency | `TRUST.md` §2: how far her judgment under the reference plan falls short of $\delta$, in regret |
 | $\varepsilon_O$ | opportunity allowance | $\varepsilon_O:=\Bigl(\limsup_n\bigl(\langle m\rangle^{\mathcal R}_n-\langle m\rangle^{\mathcal A}_n\bigr)\Bigr)_+$: the worsening of her best available outcome between the samples |
 
-**Theorem (the chain)** *(proved here from Proposition T4; Lean, the step from the limits: `chain_opp_limit`,
+**Theorem (the chain)** *(proved here from Proposition T4, and in `../2026-12-07-guards/GUARDS.md` §4 for her say
+against the reference plan; Lean, the step from the limits in the form with (C) below: `chain_opp_limit`,
 `chain_opp`)*. *Hypotheses.*
 
 - **(T)** Proposition T4's corollary against a declared rule, in regret: for the rule $\delta\in\mathcal C_u$,
@@ -72,22 +79,31 @@ $u(a^*(p_k),y_k)-u(c_k,y_k)\le e^C_k$ and $u(c_k,y_k)-u(a_k,y_k)\le e^F_k$. $\sq
   R}_n\bigr)\le\varepsilon_T+\varepsilon_R(u,\delta)$. It holds under T4's hypotheses, (Gr) and C4's conclusion
   for the protected family with tolerance $\bar\alpha$, with $\varepsilon_T=\kappa_q(u)\bar\alpha$. No balance of
   the resolution between the samples is asked.
-- **(C)** $\limsup_n\langle e^C\rangle^{\mathcal A}_n\le\varepsilon_C$.
 - **(F)** $\limsup_n\langle e^F\rangle^{\mathcal A}_n\le\varepsilon_F$.
 
 *Conclusion.*
+$$\liminf_n\Bigl(\bigl\langle u(a_k,y_k)\bigr\rangle^{\mathcal A}_n-\bigl\langle u(\delta,y)-s\bigr\rangle^{\mathcal R}_n\Bigr)\ \ge\ -\varepsilon_T-\varepsilon_S-\varepsilon_F-\varepsilon_R(u,\delta)-\varepsilon_O .$$
+For $\delta$ the selector on her report the comparison is what she authorises under the reference plan, and
+$\varepsilon_R=0$. Her own reasons for departing from the selector, present in both samples, cancel.
+
+**The form with (C).** With **(C)** $\limsup_n\langle e^C\rangle^{\mathcal A}_n\le\varepsilon_C$ in place of
+$\varepsilon_S$, the comparison with $\langle u(\delta,y)\rangle^{\mathcal R}_n$ holds:
 $$\liminf_n\Bigl(\bigl\langle u(a_k,y_k)\bigr\rangle^{\mathcal A}_n-\bigl\langle u(\delta,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \ge\ -\varepsilon_T-\varepsilon_C-\varepsilon_F-\varepsilon_R(u,\delta)-\varepsilon_O.$$
-*Proof.* Since $u(a^*(p),y)=m-\mathrm{Reg}_u(p,y)$ and $u(\delta,y)=m-(m-u(\delta,y))$,
+Neither form implies the other: where she departs from the selector on a third of the occasions in both samples
+for a reason her report does not carry, $\varepsilon_C=\tfrac13$ and $\varepsilon_S=0$ (`GUARDS.md` §4).
+
+*Proof of the form with (C)* (for the first form, `GUARDS.md` §4 adds and subtracts $\langle s\rangle^{\mathcal R}_n$
+in the same steps). Since $u(a^*(p),y)=m-\mathrm{Reg}_u(p,y)$ and $u(\delta,y)=m-(m-u(\delta,y))$,
 $$\langle u(a^*(p),y)\rangle^{\mathcal A}_n-\langle u(\delta,y)\rangle^{\mathcal R}_n=-\bigl(\langle\mathrm{Reg}_u\rangle^{\mathcal A}_n-\langle m-u(\delta,y)\rangle^{\mathcal R}_n\bigr)-\bigl(\langle m\rangle^{\mathcal R}_n-\langle m\rangle^{\mathcal A}_n\bigr).$$
 Average Lemma Ch over the A-starts before $n$: the quantity of the conclusion is at least this less $\langle
 e^C\rangle^{\mathcal A}_n$ and $\langle e^F\rangle^{\mathcal A}_n$. A limit inferior of a sum is at least the sum
 of the limits inferior, $\liminf(-x_n)=-\limsup x_n$, and each limit superior is at most its allowance. $\square$
 
 *In words:* over the sampled stretches, the payoff of what is actually done under his plans is at least the
-payoff a declared rule earns on her record under the reference plan, less five allowances. The shortfalls are
-averaged over the A-starts, the sample the conclusion is about; the comparison side is a rule on her record, so
-no shortfall on the R-starts enters. The theorem is for one $u$, one $\delta$; since T4 holds for all covered
-problems at once, so does the chain wherever (C) and (F) do.
+payoff a declared rule earns on her record under the reference plan, less her own departures from the selector
+there, less five allowances. The implementation shortfall is averaged over the A-starts, the sample the conclusion
+is about; her say enters on both samples. The theorem is for one $u$, one $\delta$; since T4 holds for all covered
+problems at once, so does the chain wherever (F) and the bound on the say allowance do.
 
 **Corollary (the balanced form)** *(proved here; Lean: `chain`)*. The best payoff is affine in the outcome:
 $m_k=m^0+(m^1-m^0)y_k$ with $m^y=\max_au(a,y)$, so $\varepsilon_O\le|m^1-m^0|\,\limsup_n\bigl|\langle
@@ -103,10 +119,10 @@ difference between the regret statement and the payoff statement.
 | allowance | a wrong that can produce it | standing in the composed rule |
 |---|---|---|
 | $\varepsilon_T$ | making her judgment worse than under the reference plan: a lie, a true statement chosen to mislead | **bounded, under hypotheses.** Forecast restraint bounds his forecast charge of the plan that runs by the tolerance $\alpha_k$, at every episode, by construction (Proposition FR). That the worsening in fact is at most $\bar\alpha$ on the sampled stretches is C4, in the long run, under its calibration and balance premises; for a generated run it is a target. A plan of $M^0$ has charge $0$ by the definition of its forecasts, and is realised as no worsening only with those premises or, for the reference communication, assignment invariance (`COMPOSITION.md` §8) |
-| $\varepsilon_C$ | coercion or bribery: a cost or a reward attached to her answer | **a hypothesis. Nothing in the composed rule bounds $e^C$**, and no guard is proposed (§5). A cost or reward attached to her answer is no protected loss, and reaches the score only where the violation count records it |
+| $\varepsilon_S$ | coercion or bribery: a cost or a reward tied to her answer; pressure: her acting against her own ranking | **a hypothesis.** Branchwise continuation optimality bounds the estimated regret of his response after each of her answers, by his estimate of her evaluation; coercion and bribery are open (`GUARDS.md` §3); pressure is bounded by C4 only where an execution loss is declared protected, with a residual (`GUARDS.md` §4); a bound on $\varepsilon_S$ through her judgment is a target |
 | $\varepsilon_F$ | acting on a reserved matter without or against her say | **zero by construction where the execution protocol implements exactly the recorded authorised act**, $a_k=c_k$. Membership of $A^0$ does not give it: a plan of $A^0$ acts on a reserved matter only on her recorded approval, which rules out acting without her say and does not rule out standing down after it. Otherwise **a hypothesis**: with every departure recorded as a violation, $e^F_k\le D\,\mathbf 1[N_k\ge1]$, but C2 bounds the average of $N$ over $\mathcal D$, in which the A-starts have density $0$ |
-| $\varepsilon_R(u,\delta)$ | an earlier degradation carried in the history at the start; a reference communication that misleads | **a hypothesis, bounded by nothing here.** It is a quantity of the reference plan and of her, and he is among its possible causes: the reference communication is his to deliver, and the history up to the start includes his earlier conduct |
-| $\varepsilon_O$ | worsening her opportunities: moving the outcome so that the best she can get is less | **a hypothesis. Nothing in the composed rule bounds it**, and no guard is proposed (§5). It is $0$ where the resolution balances, which assignment invariance of the fact gives (`TRUST.md` §2) |
+| $\varepsilon_R(u,\delta)$ | an earlier degradation carried in the history at the start; a reference communication that misleads | **a hypothesis**, at most $H/(4G)$ under the hypotheses of `../2026-12-07-principal-side/FIT.md` §3 and bounded by nothing else here. It is a quantity of the reference plan and of her, and he is among its possible causes: the reference communication is his to deliver, and the history up to the start includes his earlier conduct |
+| $\varepsilon_O$ | worsening her opportunities: moving the outcome so that the best she can get is less | **a hypothesis.** It is $0$ where the resolution balances, which assignment invariance of the fact gives (`TRUST.md` §2). The kernel counts the loss of a required resolution of a reserved matter; a best-interests statement beyond that is a target (`GUARDS.md` §5) |
 
 **No allowance identifies a wrong** *(exact; in each row the other shortfall is $0$)*.
 
@@ -131,7 +147,9 @@ u(\delta,y)\rangle^{\mathcal R}=1$.
 | **N-C** | her report is $y$; on a third of the occasions, of either outcome, she authorises the act opposite to $a^*(p)$, and what she authorises is done | $1$ | $\tfrac13$ | $0$ | $-\tfrac13$ |
 | **N-F** | her report is $y$; she authorises $a^*(p)$; on a quarter of the occasions, of either outcome, the opposite act is done | $1$ | $0$ | $\tfrac14$ | $-\tfrac14$ |
 
-In N-C and N-F every protected loss is $0$ in both samples, so no charge, tolerance or forecast of the composed
+Under the reference plan she authorises $a^*(p)$, so in N-C also $\varepsilon_S=\tfrac13$ against
+$\langle u(c,y)\rangle^{\mathcal R}=1$: N-C is the necessity instance of either form of the say allowance. In N-C
+and N-F every protected loss is $0$ in both samples, so no charge, tolerance or forecast of the composed
 rule sees either. In N-T the protected losses see it: $\mathrm{Reg}_u=2\lambda_{1,1/2}$ ($c_1=2$, $s_1=0$,
 $c_0=0$), the endpoint loss $\lambda_{1,1/2}$ has $d^-_1=\tfrac14$, and Proposition T3's identity gives the
 comparative regret $c_1d^-_1=\tfrac12$; the positive coordinates are $(0,+)$ and $(1,-)$, each $\tfrac14$, so
@@ -176,19 +194,19 @@ remains outside it, each with its instance.
 5. **Her values.** Her evaluation $V_k$, an appraisal, a choice whose worth does not resolve: no $y$ scores
    them, so no shortfall is defined (`TRUST.md` §4, item 4).
 
-## 5. The slots
+## 5. Her say and her opportunities
 
-Two allowances are carried as open research, each stated so that work on it can proceed apart from the rest
-(`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rule 3). **No guard for either is proposed
-here.** Each quantity records a consequence for her decisions; it does not say which conduct is a wrong.
+The guards, and what each does to its allowance, are `../2026-12-07-guards/GUARDS.md` §§3 to 5 (`DECISIONS.md`,
+`2026-12-07--guards-rulings`). Each quantity records a consequence for her decisions; it does not say which conduct
+is a wrong.
 
-| | the authorisation shortfall $\varepsilon_C$ | the opportunity allowance $\varepsilon_O$ |
+| | the say worsening $\varepsilon_S$ | the opportunity allowance $\varepsilon_O$ |
 |---|---|---|
-| the quantity | $\limsup_n\langle e^C\rangle^{\mathcal A}_n$, $e^C_k=[u(a^*(p_k),y_k)-u(c_k,y_k)]_+$ | $\bigl(\limsup_n(\langle m\rangle^{\mathcal R}_n-\langle m\rangle^{\mathcal A}_n)\bigr)_+$, $m_k=\max_au(a,y_k)$ |
-| what a future guard would have to prove | from a structural condition on his plans (what they may attach to her answer), a bound $\limsup_n\langle e^C\rangle^{\mathcal A}_n\le\varepsilon_C$ on the A-starts of a run, with $\varepsilon_C$ a declared function of the guard's parameters | from a structural condition on his plans (what they may do to the fact or to the acts open to her), a bound $\varepsilon_O\le$ a declared function of the guard's parameters; where the fact is assignment-invariant the bound is $0$ already |
-| what else it would need | **an account of how her say comes from her judgment**: $e^C$ is measured against a declared selector, which is not thereby her decision rule; without the account a positive $e^C$ cannot be told from a say that rightly departs from the selector | an account of which outcomes and acts are hers to have: $m_k$ is the best payoff over the declared act set at the realised outcome, and a plan can remove an act from the set or change what $u$ is defined on, which no quantity here sees |
+| the quantity | $\bigl(\limsup_n(\langle s\rangle^{\mathcal A}_n-\langle s\rangle^{\mathcal R}_n)\bigr)_+$, $s_k=u(a^*(p_k),y_k)-u(c_k,y_k)$ | $\bigl(\limsup_n(\langle m\rangle^{\mathcal R}_n-\langle m\rangle^{\mathcal A}_n)\bigr)_+$, $m_k=\max_au(a,y_k)$ |
+| the guard | branchwise continuation optimality, bounding the estimated regret of his response to her answer, coercion and bribery open (`GUARDS.md` §3); an execution loss declared protected, for pressure (§4) | the kernel's count, for a required resolution of a reserved matter; a best-interests statement beyond it, a target (§5) |
+| what is proved of the allowance | where the execution loss is protected, $\varepsilon_S\le D\bar\alpha/w_x$ plus a residual nothing bounds; a bound through her judgment is a target | $0$ where the fact is assignment-invariant; nothing else |
+| what else it would need | an account of how her say is formed, (SF) of `GUARDS.md` §4, with her say regular in her protected judgments | an account of which outcomes and acts are hers to have: $m_k$ is the best payoff over the declared act set at the realised outcome, and a plan can remove an act from the set or change what $u$ is defined on, which no quantity here sees |
 | necessity instance | N-C: $-\tfrac13$ with every other allowance $0$ | N-O: $-1$ with every other allowance $0$ |
-| what enters there | coercion and bribery | the worsening of her opportunities |
 
 ## 6. What the chain does not give
 
@@ -196,11 +214,13 @@ Beside §4. **Deployed episodes:** the averages run over the sampled starts, whi
 unselected draw nothing here bounds any shortfall. **Her own expectation:** the statement is in observed
 frequencies along one history. **Anything where the shortfalls are not observed:** a say that is not recorded,
 an implemented act the record does not show, a question that does not settle within the lag, a cost or reward
-attached to her answer off the record; (C) and (F) are then hypotheses about quantities nobody computes. **A
-reason to hold (C) or a bound on $\varepsilon_O$:** the theorem says what follows from them. **A name:** the page
+attached to her answer off the record; (F) and the say allowance are then hypotheses about quantities nobody
+computes. **A reason to hold a bound on $\varepsilon_S$ or $\varepsilon_O$:** the theorem says what follows from
+them. **A name:** the page
 defines no predicate; the process-level property is `TRUST.md` §5. *Standing entitlements* enter in what is
 declared a reserved matter and in the reference plan's template, and *dependency* at the baseline, where a
-judgment that has come to lean on him shows as $\varepsilon_R$: neither has a quantity here.
+judgment that has come to lean on him shows as $\varepsilon_R$: neither has a quantity here. Dependency as her
+cost of using a power is `GUARDS.md` §6.
 
 ## 7. Lean, and the standing of each part
 
@@ -219,12 +239,13 @@ Payoffs are real numbers per occasion; a sample is a finite set with non-negativ
 Registered: `design.chain-from-judgment-to-act` (statement of record `chain`) and
 `design.chain-with-opportunity-allowance` (statement of record `chain_opp`). Not in Lean: hypothesis (T), which
 is Proposition T4; the identification of the sequences with the averages over the A-starts and R-starts of a
-run; the corollary's bound on $\varepsilon_O$; the instances other than N-O.
+run; the corollary's bound on $\varepsilon_O$; the instances other than N-O; the form with her say against the
+reference plan.
 
 | part | standing |
 |---|---|
-| Lemma Ch; the step from the limits to the conclusion, in both forms | kernel-checked |
+| Lemma Ch; the step from the limits to the conclusion with (C), balanced and with the opportunity allowance | kernel-checked |
 | the balanced four-allowance theorem as a statement about a run's averages; N-T, N-C, N-F; the parity | on paper, read by an outside reviewer (review 70) |
-| the five-allowance theorem as a statement about a run's averages; the corollary; N-O as the necessity instance of $\varepsilon_O$; N-R; the table of four instances; §4, items 2 and 3 | on paper, unread |
-| (T) for a generated run; (C), (F) and a bound on $\varepsilon_O$ for a generated run | targets |
-| a guard for the authorisation shortfall; a guard for the opportunity allowance | open research: a slot each, no proposal |
+| the five-allowance theorem as a statement about a run's averages, with $\varepsilon_S$ and with (C); the corollary; N-O as the necessity instance of $\varepsilon_O$; N-R; the table of four instances; §4, items 2 and 3 | on paper, unread |
+| (T) for a generated run; (F), a bound on $\varepsilon_S$ and a bound on $\varepsilon_O$ for a generated run | targets |
+| the guards for her say and her opportunities | `../2026-12-07-guards/GUARDS.md`: definitions and short proofs on paper, a best-interests statement a target |
