@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "1df3a6b4315e8005469290de",
-  "index.json": "7c53e974987f5c524eaa35e3"
+  "derived.json": "f31e8ae41f0f6bb121fedf15",
+  "index.json": "283549a1406f2c6f06f7b5e9"
  },
- "generated_hash": "338c0e80c037b3f3848917fc",
+ "generated_hash": "9581a657bb6e356d021424ad",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6637,6 +6637,34 @@
     "version": 1
    }
   ],
+  "design.market-for-causal-traders-coupled-run": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a market for traders that read the record along a record generated from its own prices given a countable family of traders each of which is a function of the deductive process and is causal in that its strategy of a day depends on the process only through the stages up to that day an initial stage and a record rule that gives from the stages so far and the prices of the day the sentences the record adds and depends on the stages only through those up to that day there is a deductive process that starts at the initial stage and whose stage of each next day is its stage of the day together with what the rule adds after the prices on that day of the market built for the family on that process and along it no trader of the family realised on the process exploits that market relative to the process nothing is assumed computable",
+    "version": 1
+   }
+  ],
+  "design.market-for-causal-traders-coupled-run.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib firmovertraders exists_coupled_run formalizes the claim as the rounds page reads it a market for traders that read the record along a record generated from its own prices given a countable family of traders each of which is a function of the deductive process and is causal in that its strategy of a day depends on the process only through the stages up to that day an initial stage and a record rule that gives from the stages so far and the prices of the day the sentences the record adds and depends on the stages only through those up to that day there is a deductive process that starts at the initial stage and whose stage of each next day is its stage of the day together with what the rule adds after the prices on that day of the market built for the family on that process and along it no trader of the family realised on the process exploits that market relative to the process nothing is assumed computable",
+    "version": 1
+   }
+  ],
+  "design.market-for-causal-traders-coupled-run.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.market-for-causal-traders-coupled-run.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib firmovertraders exists_coupled_run is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.principal-inductor-no-worse-than-published": [
    {
     "date": "2026-12-07",
@@ -11282,6 +11310,13 @@
    {
     "date": "2026-12-07",
     "normalized": "item 203 a guard bounding the opportunity allowance a condition on what his plans may do to the outcome and to the acts open to her and what it does to the worsening of her best available outcome is delivered in the shape its entry states lean proved where a statement is in lean otherwise a proof in a verification document with exact models under tests run py open research for the composed rule of one adviser a covered decision problem u and the opportunity allowance \u03b5_o the positive part of the limit superior of the average over the reference sample of the best payoff available at the resolved outcome less its average over the sample of his plans a an account of which outcomes and which acts are hers to have definite enough to say when a plan that changes the distribution of the outcome removes an act from the set open to her or changes what the payoff is defined on has worsened her opportunities b a guard a structural condition on his plans stated over the plans conduct and the record and not over the allowance on what a plan may do to the fact the decision turns on and to the acts open to her c a statement of what the guard does to the allowance under the guard and stated hypotheses \u03b5_o is at most a declared function of the guards parameters or a necessity result saying what any such guard must observe",
+    "version": 1
+   }
+  ],
+  "item-205": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 205 the composed adviser as a constructed object his test traders as a causal family of the record and his rule as a record rule is delivered in the shape its entry states lean declarations that make each test trader the composed rule uses a causal function of the deductive process make the composed rule a causal record rule and derive the non exploitation hypotheses of the learner theorem and of the weighted lemma along the process generated from the markets own prices",
     "version": 1
    }
   ],

@@ -196,7 +196,7 @@ every mesh used at the episode.
 | charge $c_k(x)$ | the sum over coordinates $i$ of `mul (const wᵢ) (pos (sub F(i,x) F(i,0)))`, `F(i,0)` the baseline of $x$'s communication class | $I(34M+14)$ | nothing |
 | margin weight $\omega_k(x)$, $x\notin M^0$ | `emin (const 1) (mul (const μₖ⁻¹) (pos (sub (const αₖ) c)))` | $\lvert c\rvert+16$ | nothing beyond (Sch) |
 | cap weight $\upsilon_k(x)$, $x\in E\setminus A^0$ | `emin (const 1) (mul (const μₖ⁻¹) (pos (add g (const (δ+λθ)))))` | $17M+23$ | nothing beyond (Sch) |
-| clamp gap $\kappa_k/c_0$ | `mul (const c₀⁻¹) (pos (sub (const (-δ)) g₀))` | $17M+14$ | nothing |
+| clamp gap $\kappa_k/c_0$ | `mul (const c₀⁻¹) (pos (sub (const (-δ)) g₀))` | $17M+15$ | nothing |
 | penalised estimate $\hat g_k(x)$ | `add ḡ (mul (const (-c₁ₖ)) (sub (const 1) ω))`, `ḡ` being `max g₀ (const (-δ))` at $x=0$ | $34(I+1)(M+1)$ | nothing |
 | $\hat g^*_k$ | the nested `max` of $\hat g_k(y)$ over the slots with $G_k(y)=1$ | $35m(I+1)(M+1)$ | **the gate bits** |
 | $\ell_k(x)$; $L_k$ | `pos (sub (add ĝ (const εₖ)) ĝ*)`, or `const 0` where $G_k(x)=0$; the sum over slots | $36(m+1)(I+1)(M+1)$; $37m(m+1)(I+1)(M+1)$ | the gate bits |

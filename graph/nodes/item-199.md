@@ -25,6 +25,9 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-first-followup-design}
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-existence}
+  - {kind: decision, ref: 2026-12-07--real-existence-rulings}
+  - {kind: decision, ref: 2026-12-07--existence-round-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/intake/reviews/REPLY-67.md", "lean/Workspace/Deference/Contrib/InductorUseful.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -98,6 +101,19 @@ prices, calibrated on their realised occasions by construction, and non-exploita
 family conditioned on a communication is counted not shown there. The slot it excludes never
 runs, so the forecast that excludes it is a price of an event that never occurs and no
 occasion tests it.
+
+The round `2026-12-07-existence` (`MEMBERSHIP.md` §2.2 in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`) shows on paper that the two
+families of a communication class other than the reference plan's, the one conditioned on
+"A-start and the communication given is the class's" and its baseline conditioned on "R-start
+and the replaced draw has that communication", are covered by the existence theorem: each is
+an unweighted family whose two condition atoms are generated on the forecast day after its
+prices and recorded with them, an instance of the earlier membership proposition as it is
+stated. Their non-exploitation hypothesis is therefore discharged, given their record
+conditions with the communication atoms settled, and in the three-slot witness the row on
+these families is shown for a constructed market. Unchanged: that no family tests the forecast
+of a plan with the reference communication, the hypotheses (AI) and (PE), the instance of (b),
+and that nothing of this is in Lean (item 205 for the families as Lean objects).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

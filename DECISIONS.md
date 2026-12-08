@@ -10447,3 +10447,100 @@ the Lean names `chain_opp_limit`, `chain_opp`, `OppWitness.u0`, `OppWitness.shor
 `design.chain-with-opportunity-allowance`; items 202 and 203; the anchors
 `2026-12-07--process-level-and-slots-rulings`, `2026-12-07--one-adviser-third-followup-design`
 and `open--first-theorem-at-process-level`.
+
+### 2026-12-07 — on existence: real existence is required for every test family; the statement stays close to the pinned library; the tolerance is meant to shrink to zero; an instance produced by a constructed adviser
+<!-- decision: 2026-12-07--real-existence-rulings; touches: node:design.market-for-causal-traders-coupled-run, item:91, item:198, item:199, item:200, item:201, item:205 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026; given in
+`prompts/2026-12-07-existence/PROMPT.md` §1, which the round `2026-12-07-existence` records;
+stated as rules and not quoted).
+
+1. Real existence is required. For every family of test traders a conclusion uses, either
+   membership in the class the existence theorem covers is proved, or the conclusion is
+   restated against a family for which it is, with what was given up said exactly. A precise
+   negative result is a result.
+2. The existence statement stays close to the pinned library: it is stated in the library's
+   shape, cites the library's declarations wherever they apply as stated, and says exactly what
+   has to be proved anew. Existence stays a proof on paper with a small Lean witness; a full
+   formalisation is later work.
+3. The tolerance is meant to shrink to zero: a plan he forecasts to worsen her judgment is
+   admitted only to the extent that his forecast is still imprecise. The schedule under which
+   the tolerance and the margin tend to zero with the composed conclusions kept is stated and
+   proved, or what stops it is said.
+4. The three-slot instance is to be produced by a constructed adviser: what the constructed
+   market gives there is shown, in place of stipulated prices.
+5. The standing rulings bind: nothing bounds his capability; no comparison with her unadvised
+   or with a world without him; the line does not lean on a separation of the adviser from the
+   world he models, and where it does the cost is stated; every input carries its four
+   answers; every part carries its standing; "exploration", never "trial" or "audit".
+
+### 2026-12-07 — the existence round: existence for a countable causal family in place of a class of clocked machines, the Lean file carried to the coupled run, the gate bits as a record condition, the reference plan's label odds without the gate factor, and one item filed
+<!-- decision: 2026-12-07--existence-round-choices; touches: node:design.market-for-causal-traders-coupled-run, item:91, item:198, item:199, item:200, item:201, item:205 -->
+
+**agent-decided, reversible.** The round `2026-12-07-existence`
+(`prompts/2026-12-07-existence/PROMPT.md`; worked out in `LIBRARY.md` and `MEMBERSHIP.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/` and in
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`), under the rulings of
+`2026-12-07--real-existence-rulings`.
+
+1. **The existence theorem is stated for a countable family of traders that read the record
+   causally** (Theorem E2 of `MEMBERSHIP.md`), and membership is that a trader's strategy of a
+   day is a function of the stages up to that day. Membership in the earlier class of clocked
+   record-query machines, with its polynomial bounds, is reported beside it for each family.
+   *Rejected:* restating existence in the clocked class only, which would leave real existence
+   resting on polynomial bounds and a machine model that no conclusion uses.
+2. **The Lean file is the dispatch's option (ii) carried through**: dominance for an arbitrary
+   sequence of traders, then the market, non-exploitation, prefix determination and the
+   coupled run, about 970 lines, where the dispatch asks for a small file. Rule 2's "existence
+   stays a proof on paper" is met for the parts that are still on paper (computability, the
+   test traders as a causal family) and exceeded for the rest. *Rejected:* stopping at
+   dominance, which would leave the path-dependence on paper; option (i), a weighted trader
+   shown a member of the library's class by its toolkit, since that class reads the day alone
+   and the traders in question read the record; option (iii), the identity behind the floored
+   odds, which says less.
+3. **One registry entry**, `design.market-for-causal-traders-coupled-run`, statement of record
+   `FirmOverTraders.exists_coupled_run`, answering item 91 in part. *Rejected:* separate
+   entries for `dominance` and `no_trader_exploits`, which the registered statement uses and
+   the entry's note states; answering item 198, whose deliverable is the composed theorem.
+4. **The gate bits are a condition on the record** ((E-g) of `MEMBERSHIP.md` §2.0): one literal
+   per slot and episode, written before the forecast day by whoever keeps the budget ledger.
+   It is derived from the ledger the rule already keeps and is no new declared input.
+   *Rejected:* the budget left as a feature of earlier prices, since whether it is positive is
+   discontinuous in them and no feature expresses it; a trader that computes it from earlier
+   prices, which the theorem in Lean does not cover and which has no time bound.
+5. **For the reference plan's label, the test traders are weighted by the odds without the
+   gate's scaling factor**; his rule and the label's law are unchanged. *Rejected:* changing
+   the rule's label odds for the reference plan, or dropping the reference plan from the
+   sampled-score comparison: the two weights differ at one episode at most and the conclusion
+   is the same.
+6. **The endpoint losses of a protected question are read from two record atoms per cell**,
+   her report against the cell's lower end and the question's resolution, every threshold
+   sentence being a fixed propositional sentence in them. *Rejected:* threshold atoms of each
+   loss at each mesh, which the record would have to carry for nothing.
+7. **Schedules may be functions of the revealed record**, a schedule fixed in advance being
+   the special case; Proposition Z is proved for them. The schedule tied to the number of
+   settled sampled comparisons is stated as satisfying its hypotheses, and its reading as a
+   measure of imprecision is an idea and is not adopted into the rule. *Rejected:* declaring
+   it the rule's schedule on the strength of a lower bound that is not proved here.
+8. **The verdict on the three-slot instance is that no gain is shown for a constructed
+   market**, with two things proved (the misleading plan is selected only finitely often; his
+   average score over draw episodes is in the limit at least one fifth). *Rejected:* an
+   exploration draw exempt from the margin weight so that the revealing plan is tried, which
+   would end forecast restraint at exploration draws.
+9. **Item 205 is filed** under the dispatch's grant, for the test traders as a causal family
+   and the composed rule as a record rule in Lean, as a route of the improvement claim of
+   `design.protected-judgments-in-fact`. Its number follows 204, filed by the round
+   `2026-12-07-principal-side` on its own branch. Items 91 and 198 to 201 are updated through
+   their nodes with their Statements unchanged; items 202 and 203 are not touched, existence
+   bearing on neither guard.
+10. **`EXISTENCE.md` and `COMPOSITION.md` are not edited**; what this round settles of what
+    they left open, and the one sentence of the composition that reads the budget left as a
+    record entry, are stated in `MEMBERSHIP.md` §§2.0 and 3 and in the report.
+
+*Not settled by this entry:* computability of the market in Lean; uniqueness of the generated
+record; any rate; whether a plan forecast harmless is ever admitted. Names, provisional:
+"causal family", "Theorem E2", "Proposition 4W", "(E-g)", "(Sch)", "(L)", "(C)", "ungated odds",
+"Proposition Z", "Remark F", "Propositions I1, I2"; the documents `LIBRARY.md` and
+`MEMBERSHIP.md`; the Lean file `FirmOverTraders.lean` and its names; the registry id
+`design.market-for-causal-traders-coupled-run`; item 205; the anchors
+`2026-12-07--real-existence-rulings` and `2026-12-07--existence-round-choices`.

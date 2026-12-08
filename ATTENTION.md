@@ -3124,6 +3124,37 @@ the stipulated prices: it is no constructed adviser. `INPUTS.md` there lists the
 inputs of the design with who provides each, how one would know, what fails without it and
 why it can be asked, and marks those with no argument of naturalness.
 
+The round `2026-12-07-existence` (`MEMBERSHIP.md` and `LIBRARY.md` in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`; in Lean
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, registered as
+`design.market-for-causal-traders-coupled-run`) settles the membership this item held open,
+for a class other than the one named above and sufficient for every conclusion. Kernel-checked:
+for any countable family of traders that read the record causally and any causal record rule,
+there is a record generated from the market's own prices along which no trader of the family
+exploits the market; no clock, no enumeration of machines and no computability enter. On paper
+(`MEMBERSHIP.md` §2): each weight of the composed rule (the margin and cap weights, the clamp
+gap, the exploration weight, the odds of formula (O)) is written as an expression in the
+feature grammar, of rank the forecast day and of polynomial size, and each weighted test trader
+is a causal function of the record, under one record condition: one bit per slot and episode
+saying whether the gate lets the plan through, recorded before the forecast day, since the
+budget left is a function of earlier prices and no feature expresses whether it is positive.
+One family is not covered: the label's odds of the reference plan contain the gate's scaling
+factor, a quotient with no constant floor; the odds without that factor differ at one episode
+at most, are covered, and give the sampled-score comparison for the reference plan unchanged.
+The gate factor is no feature of the kind the weighted lemma asks, and nothing needs it to be.
+So the market hypotheses of C2, C3, Lemma K, C4 and C5 are discharged on paper, given the
+record conditions (`MEMBERSHIP.md` §3). The tolerance may shrink to zero with every guarantee
+kept and the long-run tolerance zero (Proposition Z there); no bound on his forecast's
+imprecision at an episode follows from the hypotheses used, which are unchanged when his
+prices are altered on finitely many days (Remark F), so what a shrinking tolerance costs is
+usefulness, at no rate. For the three-slot witness with a constructed market (§5 there): the
+three market hypotheses are shown; that the revealing plan is ever admitted is not, and cannot
+be derived from non-exploitation; the misleading plan can be admitted at early episodes and
+starts an exploration stretch only finitely often; his average score over draw episodes is in
+the limit at least one fifth, so no gain is shown. What this item still holds: everything
+above that is not membership; and the test traders and the composed rule as Lean objects,
+which is item 205.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `RESULT.md`, `USEFULNESS.md`, `NOCOVERAGE.md`, `REPRESENTATION.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`, `lean/Workspace/Deference/Contrib/WeightedBet.lean` and `lean/Workspace/Deference/Contrib/NoCoverageGeneral.lean`.
@@ -3190,6 +3221,19 @@ family conditioned on a communication is counted not shown there. The slot it ex
 runs, so the forecast that excludes it is a price of an event that never occurs and no
 occasion tests it.
 
+The round `2026-12-07-existence` (`MEMBERSHIP.md` §2.2 in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`) shows on paper that the two
+families of a communication class other than the reference plan's, the one conditioned on
+"A-start and the communication given is the class's" and its baseline conditioned on "R-start
+and the replaced draw has that communication", are covered by the existence theorem: each is
+an unweighted family whose two condition atoms are generated on the forecast day after its
+prices and recorded with them, an instance of the earlier membership proposition as it is
+stated. Their non-exploitation hypothesis is therefore discharged, given their record
+conditions with the communication atoms settled, and in the three-slot witness the row on
+these families is shown for a constructed market. Unchanged: that no family tests the forecast
+of a plan with the reference communication, the hypotheses (AI) and (PE), the instance of (b),
+and that nothing of this is in Lean (item 205 for the families as Lean objects).
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `RESULT.md`, `USEFULNESS.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/InductorUseful.lean` and `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`.
@@ -3253,6 +3297,17 @@ of the principal weaker by class states two routes as targets; a statement in he
 expectation; reports off the grid; decisions on a joint state. The chain from her judgment
 through her say to the act is item 201; the two open slots of the chain are items 202 and 203.
 
+The round `2026-12-07-existence` (`MEMBERSHIP.md` §§2.2, 3, 4 in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`) shows on paper that the
+endpoint-loss families of the protected questions are covered by the existence theorem, with
+no threshold atom of the loss in the record: from two record atoms per question and cell, "her
+report exceeds the cell's lower end" and "the question resolved yes", every threshold sentence
+of an endpoint loss at every mesh is one of four fixed propositional sentences. So the target's
+market hypothesis is discharged given those atoms accurate and settled, and what remains of the
+target is balance, the starts, and the record. With a tolerance that shrinks to zero the
+allowance of the preservation statement is zero in the limit (Proposition Z there). The
+reference deficiency is as before bounded by nothing.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `TRUST.md`, `COMPOSITION.md` and `WEAKER.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `RESULT.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`, `lean/Workspace/Deference/Contrib/TrustPreservation.lean`, `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` and `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`.
@@ -3298,6 +3353,21 @@ reception and her say; neither has a generated record or is under a runner. Left
 generated run; (c); (d). A guard bounding the authorisation shortfall is item 202 and a guard
 bounding the opportunity allowance is item 203, both open research. Standing entitlements and
 dependency have no quantity on the page.
+
+The round `2026-12-07-existence` (`MEMBERSHIP.md` §§3, 5 in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`; in Lean
+`FirmOverTraders.exists_coupled_run`, registered as
+`design.market-for-causal-traders-coupled-run`) bears on (c) and on the instance with a
+generated record. A record generated from the market's own prices, with non-exploitation by
+any countable causal family along it, now exists as a kernel-checked statement; the composed
+rule as the record rule of that statement and the test traders as such a family are on paper
+(item 205). For the witness with stipulated prices run with a constructed market: its three
+market rows are shown; four rows that held by stipulation of his prices (that the revealing
+plan has charge zero and the misleading one is never drawn, the exact share of off-support
+draws, infinitely many starts, the positive mass of the exploration weight) become quantities
+of the run that are not shown; the misleading plan starts an exploration stretch only finitely
+often; his average score over draw episodes is in the limit at least one fifth; no limiting
+frequency and no gain is proved. The two hypotheses about her stay as they were.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3355,6 +3425,33 @@ is delivered.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `CHAIN.md` (§§1, 2, 3, 5), `INPUTS.md`, `TRUST.md` and `COMPOSITION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChainPreservation.lean`.
 *Consumed by:* item 201, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 205. The composed adviser as a constructed object: his test traders as a causal family of the record, and his rule as a record rule — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-07--real-existence-rulings`, rule 1. The round `2026-12-07-existence`
+proves in Lean (`FirmOverTraders.exists_coupled_run`, registered as
+`design.market-for-causal-traders-coupled-run`) that for any countable family of traders that
+read the deductive process causally, and any causal record rule, there is a process generated
+by the rule from the market's own prices along which no trader of the family exploits the
+market. With it, a non-exploitation hypothesis on his market is discharged by putting the
+family's traders in the list, and what has to be checked of a trader is that its strategy of a
+day is a function of the stages up to that day. `MEMBERSHIP.md` §2 of that round checks this
+on paper for every family the composed rule uses, writing each weight as an expression in the
+feature grammar, with one record condition (the gate bits, one per slot and episode, recorded
+before the forecast day) and one family that is not covered (the label's odds of the reference
+plan, which contain the gate's scaling factor; the odds without it are covered and give the
+same conclusion). No Lean declaration yet defines a test trader as a function of the process,
+or the composed rule as a record rule: the hypotheses `neS`, `neA`, `neR` of `Learner.T1` and
+`WNoExploit` of `weighted_unbiased` are discharged on paper only. This item is that step:
+`MEMBERSHIP.md` §6.2, steps 2 to 4. It does not ask for computability of the market or for a
+class of clocked machines (steps 6 and 7 there), which no conclusion uses. No maintainer
+decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `MEMBERSHIP.md` (§§1, 2, 6) and `LIBRARY.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `COMPOSITION.md` §§1, 2 in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `EXISTENCE.md` §5 in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, `CalledOffLearner.lean`, `WeightedBet.lean`.
+*Consumed by:* items 198, 200 and 201, whose statements for a generated run take these hypotheses; and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
@@ -4761,6 +4858,7 @@ weighting.  The finite-time half needs none of this (`li_gate_finite`).
 
 ### 91. Empirical settlement of activated securities: an oracle-relativized inductor — **[open]**
 <!-- workspace-priority: project=deference; dispatchable=yes -->
+*Registered results bearing on this item:* design.market-for-causal-traders-coupled-run.
 
 The li-corrigibility round states its feedback extension by `thm:wubexp` for
 comparisons *determined via `Γ`* — the sequenced-settlement pair with a finite horizon in
@@ -4831,6 +4929,24 @@ polynomial-time translation to it. The correspondence of the fields of `Learner`
 coupled run, which is at present a reading. Still wanted beside these: an outside reading of
 the present text; the relativized `thm:expprovind` and `thm:wubexp` and the real-log statement
 of the first paragraph, which `EXISTENCE.md` does not address.
+
+*Done in Lean, in part* (round `2026-12-07-existence`;
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`; `MEMBERSHIP.md` §1 and `LIBRARY.md`
+in `projects/normativity/legitimacy/rounds/2026-12-07-existence`). The first clause of the
+Lean work named above: the trading firm and its dominance lemma over an arbitrary sequence of
+traders, the market built from it by the library's market maker, non-exploitation for every
+deductive process with no hypothesis, prefix determination, and, for a countable family of
+traders that read the process causally and any causal record rule, a process generated by the
+rule from the market's own prices along which no trader of the family exploits the market
+(`exists_coupled_run`, registered as `design.market-for-causal-traders-coupled-run`). It needs
+no machine model: the existence statement the design theorem consumes holds for any countable
+causal family, so the enumeration of clocked machines, the charging conventions and the
+polynomial bounds of the proof on paper are needed only for one market unexploited by every
+polynomial-time record-reading trader, which no conclusion of the legitimacy line uses. Not in
+Lean: computability of the market from the revealed stages; uniqueness of the generated
+process; traders that compute on earlier prices; the test traders as such a family (item 205).
+Untouched: the relativized `thm:expprovind` and `thm:wubexp` and the real-log statement of the
+first paragraph.
 
 *Deliverable shape:* a paper-level theorem with its exact hypotheses and a witness that
 a real log's securities are determined relative to the stream; Lean where the pinned
