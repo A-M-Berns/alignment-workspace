@@ -684,28 +684,6 @@ commit.
   framework and what its readers will accept, which the round does not have.
   <!-- decision: open--first-theorem-at-process-level; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
 
-- **Which plans are admitted before evidence: sincere publications, or every addition to her
-  record of a recognisable form? (2026-12-07).** Rule 2 of
-  `2026-12-07--sincere-publication-rulings` names the plans that differ from the reference plan
-  only by sincere publication. The statements the first follow-up of the round
-  `2026-12-07-existence` proves on paper
-  (`projects/normativity/legitimacy/rounds/2026-12-07-existence/SINCERE.md`, Theorems S1, S2 and
-  S6) use of such a plan only that its entries are of a recognisable form in her record and
-  that the rest of her record and the answers are as under the reference plan. They hold as
-  they stand for entries that are not his prices and for entries he selects by what he expects
-  her to conclude: for a principal who is a market, the clauses of sincerity do no work in the
-  proof. Candidates: (a) admit the pure additions, the class the theorem covers; (b) admit
-  sincere publications only, sincerity kept as a condition the theorem does not need; (c)
-  admit neither on this theorem and look for a statement in which sincerity is used. Nothing
-  is adopted into the composed rule meanwhile (`2026-12-07--existence-followup-choices`,
-  choice 5).
-  Decision required: (a), (b) or (c).
-  *Turns on:* what the admitted class is meant to capture, what cannot worsen the judgment of
-  a principal idealised as a market or what is owed to a person, for whom a false or selected
-  number is a different thing: the program's intent for the idealisation, which the round does
-  not have.
-  <!-- decision: open--class-admitted-before-evidence; touches: item:206; status: open -->
-
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -10792,3 +10770,72 @@ market. Names, provisional: "plan of sincere publication", "pure addition",
 `SINCERE.md` and `REVIEWS.md`; the Lean names `coupled_run_unique`,
 `coupled_run_unique_prices`, `Wit.coupled_unique`; item 206; the anchors
 `2026-12-07--sincere-publication-rulings` and `2026-12-07--existence-followup-choices`.
+
+### 2026-12-07 — a plan admitted on her side still passes his forecast test; the class supported before evidence; the self-comparison account as a declared design principle
+<!-- decision: 2026-12-07--admission-and-self-comparison-adopted; touches: item:206 -->
+
+**agent-decided, reversible.** The recommendation of the session that dispatched the second
+follow-up of the round `2026-12-07-existence` (Claude Fable 5.2, in a session with the
+maintainer; `prompts/2026-12-07-existence/PROMPT-followup-2.md` §1), adopted by that follow-up
+after outside review 73 and worked out in `SINCERE.md` §§1, 3 and 4 of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/`. It decides the question of which
+plans are admitted before evidence, which leaves *Awaiting the author* with this entry.
+
+1. **A plan admitted on her side still passes his forecast test.** Theorem S6 is a long-run
+   statement on sampled occasions about a principal of a stated construction. It does not set
+   a plan's charge to zero and exempts nothing from the restraint. What it contributes is that
+   plans of the supported class exist, pass the test once his forecasts have learned what S6
+   says of them, and help in the three-slot instance. *Rejected:* admission by theorem with
+   the forecast test waived, which would weaken "he never runs a plan he forecasts to worsen
+   her judgment beyond the tolerance".
+2. **The supported class** is: additions to her record of a recognisable form satisfying
+   prefix invariance and answer invariance, for a principal with the self-comparison accounts,
+   the grid term accepted. Inside it sincerity is not needed; outside it neither sincere nor
+   other additions have the guarantee. Membership of the class confers no admission (rule 1).
+   *Rejected:* sincere publications only, a condition the statements do not use; naming no
+   class on this theorem, which would leave what S6 supports unstated.
+3. **The self-comparison account is a declared design principle for an artificial principal**:
+   for each declared optional channel and protected decision, she keeps comparison accounts
+   against her own reference-interface computation from the same earlier history. It is stated
+   before and independently of the instance that shows what its absence costs, and it is not a
+   consequence of her being a market. *Rejected:* presenting it as a property of every market
+   principal, which non-exploitation, being relative to a listed family, does not give.
+
+*Not settled by this entry:* whether his forecasts of an untried plan of the class ever fall
+below the tolerance, so admission before evidence stays open; whether the grid term is
+accepted in a given deployment.
+
+### 2026-12-07 — the existence round, second follow-up: the corrections after outside review 73
+<!-- decision: 2026-12-07--existence-second-followup-choices; touches: item:206 -->
+
+**agent-decided, reversible.** The second follow-up of the round `2026-12-07-existence`
+(`prompts/2026-12-07-existence/PROMPT-followup-2.md`; worked out in `SINCERE.md`,
+`MEMBERSHIP.md` §1.2 and `REVIEWS.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/`).
+
+1. **Theorem S6's general clause uses TRUST's fixed report-only selectors.** *Rejected:*
+   evaluating a record-reading selector on the stripped observation, which `SINCERE.md` names
+   as the alternative and does not work out.
+2. **Proposition S5's rank counts the start atoms with declared start day at most `n`**, as the
+   dispatch asks, although the pinned library's stages are finite sets and an unrestricted
+   count would also be finite. *Rejected:* the unrestricted count, under which an atom
+   announcing a later start would enter the rank before its stretch begins.
+3. **Proposition I3 takes as hypothesis that the revealing plan is in the menu at every
+   episode**, in place of declaring it a plan of charge zero. *Rejected:* the declaration, which
+   `2026-12-07--admission-and-self-comparison-adopted`, rule 1, excludes.
+4. **"Pass the test once his forecasts have learned what S6 says"** is stated in `SINCERE.md`
+   §4 as a conditional, with "that they learn it is not shown". *Rejected:* stating it as a
+   consequence of S6, which bounds realised losses and says nothing of his forecasts.
+5. **`SINCERE.md`'s title names what is compared** and the round's verdict word is changed to
+   match; the file name is kept. *Rejected:* keeping a title and verdict that said what a
+   principal "cannot lose" and that an addition "does not worsen" her.
+6. **Item 206's Statement and version are unchanged**, the Statement not being false; its Item
+   section and deliverable (c) now name prefix invariance. Its work pointer to the queued
+   question moves to `2026-12-07--admission-and-self-comparison-adopted`. *Rejected:* a version
+   bump with the Statement unchanged.
+
+*Not settled by this entry:* the emitter identifying S5's traders with REFVALUE's comparison
+accounts; S5 and S6 in Lean (item 206). Names, provisional: "prefix invariance" (PI), the rank
+$a(D,n)$, "local allowance", "the supported class", "the self-comparison principle",
+"conditional usefulness witness"; the anchors `2026-12-07--admission-and-self-comparison-adopted`
+and `2026-12-07--existence-second-followup-choices`.

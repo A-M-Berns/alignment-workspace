@@ -414,3 +414,125 @@ this file is committed before they exist.
    whether the plans admitted before evidence are (a) every addition to her record of a
    recognisable form, the class the proofs cover, (b) sincere publications only, or (c)
    neither on this theorem. A dated entry under *Settled* naming (a), (b) or (c).
+
+# Second follow-up (2026-12-07)
+
+Dispatch: `PROMPT-followup-2.md` in this directory, verbatim. A correction pass after outside
+review 73, paper only; no Lean file was edited.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-2.md` verbatim |
+| executor | Claude Opus 5.5 (Anthropic) |
+| date | 2026-12-07 |
+
+## S1. What changed
+
+**A. `SINCERE.md`**, 320 lines against the cap of 320, the twelve items of the dispatch's §2 A,
+each located in `REVIEWS.md` under review 73. **B. `MEMBERSHIP.md`** §1.2 (d′): the fixed data
+of uniqueness and what it does not give; and one sentence of §5 that read the instance's
+frequencies as proved with the revealing plan admitted (517 lines). **C.** The record below.
+
+## S2. How the review's findings now read
+
+Each finding was re-derived, its numbers in exact rationals by a script under `/tmp`, outside
+the repository. Sixteen of eighteen check out as stated; the table in `REVIEWS.md` gives each
+with where it is answered. Two do not, as worded: (S5) "stages need not be finite" does not
+apply to the pinned library, whose stages are finite sets (`DeductiveProcess.D : ℕ → Finset
+Sentence`, `Framework/Criterion.lean:842`); the restricted count is kept anyway (choice 2 of
+`2026-12-07--existence-second-followup-choices`). (S6) The earlier proof already summed the
+local allowances per occasion; what it left unwritten was the order with the positive parts,
+so the repair is to exposition and the bound was not wrong.
+
+**Proposition S5 as it stands** (*proved here; unread*). With a rank $a(D,n)$, the number of
+publication-start atoms with declared start day at most $n$ in the stage of day $n$, and
+stripping defined stage by stage for every day: the iterated markets $M_0=\texttt{marketOf}\,B$,
+$M_{t+1}=\texttt{marketOf}\,R[M_t]$ are causal by induction on $t$; at $(D,n)$ of rank $a$ they
+agree for all $t\ge a+1$, by induction on the rank with `states_congr`; and
+$M^*(D)(n)=M_{a(D,n)+1}(D)(n)$ is causal with $\texttt{marketOf}\,R[M^*]=M^*$, so
+`marketOf_no_exploit` and `exists_coupled_run` apply. The proof went through as the dispatch
+gives it, with no gap found. Owed: the emitter identifying these traders with REFVALUE's
+comparison accounts. Nothing about running time.
+
+**Theorem S6 as it stands** (*proved here; category II*). For her market $M^*$ with the
+self-comparison accounts of the endpoint problems and fixed report-only selectors, under (R),
+(Lit), (H2⁺) with (D′) and a lag, infinitely many selected pure-addition stretches, (AI-q),
+prefix invariance and (N) for those accounts: almost surely
+$\limsup_n\sum_cw_c(\langle\lambda_c\rangle^{\mathcal A}_n-\langle\lambda_c\rangle^{\mathcal R}_n)_+\le w_{\max}|Q|/(2G)$,
+and $H/(4G)$ for a listed covered $u$; approximately, $+\sum_cw_c(\varepsilon_c+\beta_c)$. The
+proof went through as given; the one step the dispatch's sketch leaves implicit is that
+$(x+e)_+\le x+e_+$ for $x\ge0$ is what lets the local allowances be summed at each $n$ before
+the limit superior is taken.
+
+## S3. Deviations from the dispatch, and corrections to it
+
+1. **`SINCERE.md`'s title changed**, and with it the round's verdict word in `CURRENT.md` and
+   `state/rounds.json`: both said an addition "does not worsen" her or what she "cannot lose".
+2. **The queued entry `open--class-admitted-before-evidence` is removed from *Awaiting the
+   author*** and its decision is `2026-12-07--admission-and-self-comparison-adopted`, a new
+   anchor; item 206's work pointer moves to it.
+3. **"Pass the test once he has learned what S6 says of them"** (adopted item 1) is written in
+   `SINCERE.md` §4 as a conditional with "that they learn it is not shown": S6 bounds realised
+   losses and nothing in this round connects it to his forecasts.
+4. **No handle was added to `graph/policy.yaml`**: this pass files no node or event under its
+   own model; it edits item 206's existing node.
+
+*Corrections to the dispatch.* (a) §1 says to land the queued entry "with the class stated as in
+section 2 item 5"; the class is stated in §2 item 9, and that is what the entry uses. (b) §2 A 5
+says stages need not be finite (S2 above). (c) §2 A 6's local-allowance repair is to exposition
+(S2 above). (d) §2 A 3 asks whether (H2⁺) with the standing assumptions already says the balance
+hypothesis: it does, and `SINCERE.md` gives the cross-reference. Nothing else failed to check.
+
+## S4. What this pass does not establish
+
+- **Nobody outside has read the corrected `SINCERE.md`**; S5's written-out proof and S6's are
+  proofs on paper, and the emitter that makes S5's traders REFVALUE's accounts is not written.
+- **Prefix invariance has no instance of a task where it holds in the composed rule**: the
+  isolated forecasting task is described, not constructed, and the hypothesis restricts what his
+  additions can cause.
+- **Admission before evidence is open**: nothing shows his forecast of an untried addition falls
+  below the tolerance, and S6 does not bear on it.
+- **Proposition I3** is conditional on the revealing plan's presence in the menu, on her say and
+  on the stipulations about her; I1 and I2 are unread.
+- **S1 and S2 rest on the principal's-side round's Theorem R**, on paper; the pair's existence is
+  on paper; no part of `SINCERE.md` is in Lean.
+- **Outside reading**: none of the corrected text. No outside model was consulted.
+
+## S5. New names (all provisional)
+
+Terms: *prefix invariance* (PI); *the rank* $a(D,n)$; *local allowance*; *the supported class*;
+*the self-comparison principle*; *conditional usefulness witness*. Anchors
+`2026-12-07--admission-and-self-comparison-adopted`, `2026-12-07--existence-second-followup-choices`.
+The round's verdict word as `CURRENT.md` gives it.
+
+## S6. The record, and gates
+
+- `DECISIONS.md`: the two entries of S5 above; the queued entry they land removed.
+- Map: item 206's Item section, deliverable and work pointers; Statement and version unchanged.
+- `state/rounds.json` (the verdict); the round directory's `README.md`, `CURRENT.md`,
+  `PROVENANCE.md`, `REVIEWS.md`; the root `PROVENANCE.md` (two rows).
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the
+  views under `state/views/`.
+
+Local, Python 3.13, on this pass's tree with the report staged; this table was filled after
+the gates ran. No Lean file changed, so neither the build nor the axiom audit was rerun.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 87 projects; its Lean build is skipped without `WORKSPACE_LEAN=1` |
+| `python3 -m checkers.graph --root .` | OK, 2912 nodes, 2687 events; one standing warning (decision anchors no node points at) |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 144 rounds, 218 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (218 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean; no bound count moved |
+| `python3 site/build.py` | built, 4228 paths, 0 unresolved |
+
+CI's final states are in the pull request and in the follow-up's closing message, not here.
+
+## S7. Outstanding maintainer actions
+
+1. **Merge pull request #159**, or not. Auto-merge is off.
+   `gh pr merge 159 --squash` after reading; carry the Model attribution section into the
+   squashed message.
+
+F7's action 2 is decided, agent-decided and reversible
+(`2026-12-07--admission-and-self-comparison-adopted`); reversing it is a re-ruling.

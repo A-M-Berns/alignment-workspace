@@ -3497,31 +3497,35 @@ decision is waited on. Nothing is delivered.
 ### 206. Additions to her record for a principal who is a market: the self-comparison account and her protected losses against her own under the reference plan — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`DECISIONS.md`, `2026-12-07--sincere-publication-rulings`, rule 2: the statement sought is that
+`DECISIONS.md`, `2026-12-07--sincere-publication-rulings`, rule 2, asks for a statement that
 sincerely publishing what he believes cannot worsen her judgment in the long run, derived from
-how she reasons when she is a market. `SINCERE.md` of the round `2026-12-07-existence` works it
-out on paper. Against rules of her class on the occasions of publication, and against rules
-that ignore the ledger on the reference stretches, it follows from non-exploitation of her
-market by named traders (its Theorems S1 and S2, from the principal's-side round's Theorem R).
-Against her own judgment on the reference stretches it does not follow from those hypotheses
-(its Instance D: two protected losses rise from 0 to 1/4). It is restored by one further kind
-of trader in her market, a **self-comparison account**, which runs her market on her record
-with the plan's entries removed and bets on the difference: Proposition S5 says such a trader
-exists in the class `FirmOverTraders.exists_coupled_run` covers, by a recursion on the day
-that uses `states_congr`, and Theorem S6 that with it listed her protected losses under the
-plan exceed her own under the reference plan by at most a grid term, 1/(2G) per question.
-Both are proofs on paper that nobody outside the round has read; S5's recursion is the step
-most in need of a check. None of the statements uses that the number published is his price
-or that the list was fixed in advance: they hold for any entries of a recognisable form added
-to her record with the rest of it and the answers unchanged, and which class is admitted
-before evidence is queued for the maintainer (`open--class-admitted-before-evidence`). This
-item is S5 and S6 as declarations, the hypotheses about her record with a necessity instance
-or without, and the question of a rule within stated resources. Nothing is delivered.
+how she reasons when she is a market. `SINCERE.md` of the round `2026-12-07-existence`, as
+corrected after outside review 73, proves on paper something narrower. Against the specified
+rules with their comparison accounts on the occasions of publication, and against
+assignment-blind rules on the reference stretches, a long-run bound follows from
+non-exploitation of her market by named traders (Theorems S1 and S2). Against her own judgment
+on the reference stretches it does not follow from reception and the fixed-act accounts
+(Instance D, a stipulated market sequence). With **self-comparison accounts** in her list, a
+declared design principle for an artificial principal, Proposition S5 gives a market that
+holds them, in the class `FirmOverTraders.exists_coupled_run` covers, by an induction on the
+number of publication starts in the record that uses `states_congr`; and Theorem S6 bounds, on
+the declared randomised samples in the long run, the weighted sum of the amounts by which her
+protected endpoint losses under an addition exceed her own under the reference plan by
+`w_max |Q| / (2G)`, for additions whose removal reproduces her entire reference record through
+each reading day (prefix invariance) and leaves the protected answers unchanged. Both are
+proofs on paper that nobody outside has read since their correction; the emitter identifying
+S5's traders with the comparison accounts is owed. The statements do not use that a number is
+his price. They bound nothing at an episode, and they are not a statement that he forecasts no
+harm: such plans are admitted only through his forecast test
+(`2026-12-07--admission-and-self-comparison-adopted`), and whether his forecasts of an untried
+one ever fall below the tolerance is open. This item is S5 and S6 as declarations, the
+emitter, prefix invariance removed or weakened or its necessity sharpened, and the question of
+a rule within stated resources. Nothing is delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `SINCERE.md` (§§2 to 4) and `MEMBERSHIP.md` (§1) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `REFVALUE.md` (§§2, 3) and `FIT.md` in `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `COMPOSITION.md` §8 and `TRUST.md` §2 in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, `TwoInductor.lean`.
-*Consumed by:* the round that states the composed rule's set of plans admitted from the first episode, once the queued decision lands; items 198 and 200, whose statements for a generated run would take the bound for such plans; and the round that states the design theorem for two logical inductors.
+*Consumed by:* the round that takes up admission before evidence; items 198 and 200, whose statements for a generated run would take the bound for such plans; and the round that states the design theorem for two logical inductors.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

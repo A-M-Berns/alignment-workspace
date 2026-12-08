@@ -18,21 +18,26 @@ the three-slot instance of `../2026-12-07-composition/INSTANCE.md` with a constr
 formalisation needs, in order (§6); what is not established (§7).
 
 `SINCERE.md` opens with a third of a page in plain words and then gives: the plans of sincere
-publication and the wider kind its proofs use (§1); the statement that such a plan cannot
-worsen the judgment of a principal who is a market, in the forms that are true, with an exact
-instance for the form that needs a further trader in her market (§2); selective sincerity
-(§3); what it would do to admission (§4); the three-slot instance with the revealing plan
-admitted from the first episode (§5); what it does not give (§6); inputs and standards (§7).
+publication, the wider kind its proofs use, and the self-comparison principle for an
+artificial principal (§1); long-run comparisons on sampled occasions between her judgment
+under such a plan and rules of her class or her own judgment under the reference plan, for a
+principal who is a market, with an exact instance for the form that needs the self-comparison
+accounts, the existence of a market holding them, and where prefix invariance holds (§2);
+sincerity, selection and the supported class (§3); admission, which still goes through his
+forecast test (§4); the three-slot instance given the revealing plan in the menu from the
+first episode (§5); what it does not give (§6); inputs and standards (§7).
 
-`REVIEWS.md` is an intake summary of outside review 72, with each finding, its status and
-where it is answered.
+`REVIEWS.md` is an intake summary of outside reviews 72 and 73, with each finding, its status
+and where it is answered.
 
 In Lean: `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, registered as
 `design.market-for-causal-traders-coupled-run`.
 
 The maintainer's rulings served are `DECISIONS.md`, `2026-12-07--real-existence-rulings` and
 `2026-12-07--sincere-publication-rulings`; the round's choices are
-`2026-12-07--existence-round-choices` and `2026-12-07--existence-followup-choices`.
+`2026-12-07--existence-round-choices`, `2026-12-07--existence-followup-choices`,
+`2026-12-07--admission-and-self-comparison-adopted` and
+`2026-12-07--existence-second-followup-choices`.
 
 `CURRENT.md` says where the round stands and gives the standing of each part. The report is
 `prompts/2026-12-07-existence/REPORT.md`. All names are provisional.
