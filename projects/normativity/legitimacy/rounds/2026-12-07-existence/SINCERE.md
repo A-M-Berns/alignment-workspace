@@ -42,6 +42,10 @@ keeps comparison accounts against her own reference-interface computation from t
 market takes on her record with the channel's entries removed and the stretch's start marker replaced by the reference marker.
 It is a requirement on how she is built. It is not a consequence of her being a market: non-exploitation is relative to a
 listed family, and a simulation of her own market is in no family unless it is listed.
+**This form is provisional** (ruling of 2026-12-08, `DECISIONS.md`, `2026-12-08--self-comparison-form-provisional`). The
+account enforces the comparison only in the limit, as one more trader no listed bet may lose to, with no statement of what
+its presence costs her other prices. The form sought is the comparison imposed on her market as an exact condition, met day
+by day, with an account of the capital it takes; whether the comparison can be put so is open.
 
 ## 2. Statements
 

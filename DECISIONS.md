@@ -10839,3 +10839,18 @@ accounts; S5 and S6 in Lean (item 206). Names, provisional: "prefix invariance" 
 $a(D,n)$, "local allowance", "the supported class", "the self-comparison principle",
 "conditional usefulness witness"; the anchors `2026-12-07--admission-and-self-comparison-adopted`
 and `2026-12-07--existence-second-followup-choices`.
+
+### 2026-12-08 — the self-comparison account is a provisional form
+<!-- decision: 2026-12-08--self-comparison-form-provisional; touches: item:206 -->
+
+**Ruling of the maintainer, 2026-12-08.** The self-comparison account of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/SINCERE.md` (§1, Proposition S5,
+Theorem S6) stands as written and is not the final form of the statement. It enforces "her
+protected losses under his additions are no worse than her own under the reference plan" only
+in the limit, by a trader added to her list, with no account of what the trader's presence
+costs. The form sought states the comparison as an exact condition on her market, met day by
+day, with an account of the capital it takes. Later work does not build on the present form as
+settled; item 206's Lean target is to be read with this.
+
+*Not settled by this entry:* whether the comparison, which depends on her market's own prices
+on another record, can be stated as an exact condition at all.
