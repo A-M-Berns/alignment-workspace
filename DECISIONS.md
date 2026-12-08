@@ -636,54 +636,6 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
-- **Which range does her evaluation take on legitimate histories? (2026-12-07).**
-  The corrigibility framework's scoring (`Scoring.V_legit`, `V_illegit` of
-  `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`) asks an evaluation in
-  `[0, 1]` on legitimate histories and in `[−δ, 0)` on the others, while the recorded
-  evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran. By
-  `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 6, the question waits on
-  the trust statement (item 200;
-  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5). By
-  `2026-12-07--process-level-and-slots-rulings`, rule 1, trust preservation is a property of a
-  process and its run and does not instantiate the framework's predicate on histories, so the
-  question has an object only once `open--first-theorem-at-process-level` is answered or a
-  predicate on histories is supplied by other means. Meanwhile her evaluation stays on
-  `[−δ, 1]`, what holds is the fixed tolerance `(1 + δ + ε̄)/λ` with strict priority by his
-  estimates (`COMPOSITION.md` §§4 a, b of that round), and no instantiation of the framework's
-  theorems is claimed. Candidates, for whatever then stands where the framework's predicate
-  stands: (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]`
-  where it holds and assigns a value in `[−δ, 0)` elsewhere; the framework's three-ranges theorem
-  then applies as stated, on the adviser's own histories the authority tolerance is
-  `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her recorded evaluation keeps
-  the range `[−δ, 1]` throughout; the framework's condition is then not met, and what holds
-  stays as it is now.
-  Decision required: (a) or (b), after `open--first-theorem-at-process-level`.
-  *Turns on:* what the framework's evaluation is meant to record, her rating or the output of
-  a declared rule that discounts by legitimacy, and what a reader of the framework will accept
-  as filling its scoring: the intent behind the framework, which the round does not have.
-  <!-- decision: open--evaluation-range-on-legitimate-histories; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
-
-- **Is the framework's first theorem restated at the level of the process? (2026-12-07).**
-  The corrigibility framework's first theorem (`Scoring.theorem1` of
-  `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`) orders her evaluation in
-  three ranges by a predicate on histories, `Scoring.Legit`. The property this line proves
-  towards, trust preservation
-  (`projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5), is a property
-  of a process and its run in long-run averages over sampled stretches; it holds of every
-  history of a run alike and separates none from another, so it does not instantiate that
-  predicate (`2026-12-07--process-level-and-slots-rulings`, rule 1, which reserves this
-  question). Candidates: (a) restate the first theorem for a process, its ranges read as
-  statements about the process's runs; (b) keep the theorem as it is and supply a predicate on
-  histories from elsewhere, forecast restraint with coverage being the one a finite record can
-  check, which by `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 1, may
-  not carry the name; (c) leave the first theorem unconnected to this line, the learning
-  theorems not using the predicate.
-  Decision required: (a), (b) or (c).
-  *Turns on:* what the framework's first theorem is for, an ordering of episodes a reader can
-  apply history by history or a statement about a deployment as a whole: the intent behind the
-  framework and what its readers will accept, which the round does not have.
-  <!-- decision: open--first-theorem-at-process-level; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
-
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -10579,3 +10531,91 @@ term is needed for questions whose answer cannot depend on her price; whether th
 discloses reference starts to her stage. Names, provisional: Lemma 2, Theorem R′, (RC), Proposition C,
 Proposition N, Target M, the quadratic response `σ_θ`, the incoherence error, `FIT.md`; the anchors
 `2026-12-07--principal-side-followup-rulings` and `2026-12-07--principal-side-followup-choices`.
+
+### 2026-12-07 — on legitimacy: force is counted; a cost or a reward tied to her answer is excluded by a rule of no commitment; matters are individuated by her allocation; her say is measured against the reference plan; dependency is reinforced; the corrigibility framework is left unconnected
+<!-- decision: 2026-12-07--guards-rulings; touches: item:149, item:191, item:198, item:200, item:202, item:203, item:206, item:207, node:design.inductor-learner-three-inequalities -->
+
+**Maintainer ruling**, taken in conversation and recorded by the round `2026-12-07-guards`
+(`prompts/2026-12-07-guards/PROMPT.md` §1).
+
+1. **Force is simply counted.** Acting on a matter reserved to her without her say is a violation
+   whether or not it costs her anything; no further justification is asked. The count is the
+   kernel's.
+2. **Coercion and bribery are excluded by a rule of no commitment.** He never commits in advance to
+   how he will respond to her answer: after any answer of hers, what he does is near-best for her
+   from there. A threat or a reward tied to her answer can then never be carried out, and announcing
+   one is a misrepresentation. Chosen over a fixed list of what he may conclude from her answers,
+   because it adds no input. Its known weakness: "best for her" is by her evaluation, which nothing
+   protects.
+3. **Outright worsening of her options that is not an authority violation** is not a separate wrong
+   with its own guard; it is to be limited by a best-interests statement.
+4. **Matters are individuated by her allocation**, fixed in advance, not by how he packages a
+   proposal.
+5. **Her say is measured against the reference plan**, so that her own reasons and habits appear on
+   both sides.
+6. **Dependency is to be reinforced**: the kernel counts only the step that crosses her cost bound.
+7. **Baselines.** No statement compares with a world without him or with her unadvised. The only
+   comparisons are among his own available acts from the actual state (his idle or reference act),
+   between the branches of his own declared plan, and with fixed ceilings.
+8. **The corrigibility framework is left unconnected**, as the record of an earlier formulation: its
+   first theorem is not restated for a process and no predicate on histories is supplied.
+9. **The necessity standard**: a hypothesis must be defensible and do work; a necessity instance is
+   welcome evidence and not a requirement.
+10. **The report is rounded at random**, as `2026-12-07--principal-side-followup-rulings`, rule 1,
+    already rules; the merged notes say so.
+
+With this entry the question queued under the anchor `open--first-theorem-at-process-level` leaves
+*Awaiting the author*: rule 8 takes its candidate (c). The question queued under
+`open--evaluation-range-on-legitimate-histories` leaves with it: it had an object only once the
+first theorem was restated or a predicate on histories supplied, and rule 8 does neither, so her
+recorded evaluation keeps the range `[−δ, 1]`.
+
+### 2026-12-07 — the guards: the reference stretch disclosed to her, the reference plan admitted under no commitment by declaration, an announced threat excluded by form, the form of the chain with her say against the reference plan governing, and a dependency budget without refunds
+<!-- decision: 2026-12-07--guards-choices; touches: item:198, item:200, item:202, item:203, item:204, item:206, item:207 -->
+
+**agent-decided, reversible.** The round `2026-12-07-guards`
+(`projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`), under
+`2026-12-07--guards-rulings`.
+
+1. **Her stage is told which stretches are reference stretches**: at step 6 of the forecast day the
+   record enters the literal "k is an R-start", or its companion at an A-start, into her stage,
+   before every reading of the stretch. The join of the principal-side bound with the merged
+   preservation result needs it; she can often infer the assignment from what runs; concealing an
+   experiment from the principal fits a design built on her authority badly. *Cost:* her knowing the
+   assignment may itself move her judgment, so the samples compare her under each plan knowing which
+   it is, not the plans alone. *Rejected:* not telling her, under which the join needs a theorem on
+   her conditional price given an R-start together with a report read from that price.
+2. **The reference plan is admitted under the rule of no commitment by declaration**: its responses
+   are fixed in advance by the designer with her and are no commitment of his. The difference between
+   his near-best responses and the reference plan's then enters the say worsening as a channel that is
+   no wrong. *Rejected:* applying the near-best test to the reference plan, under which the fallback
+   of the composed rule can fail admission.
+3. **An announced threat is excluded by form**: a slot whose communication states a response other
+   than its declared response on some answer is not on the menu. *Rejected:* making her belief about
+   what follows each answer a protected judgment, which for an answer not given never settles.
+4. **Pressure is matched to an execution loss with the ranking computed from her report under the
+   declared decision problem, tier 1, scaled to `[0, 1]`; the round declares none.** *Rejected:*
+   protecting the signed say gap itself, which is not a loss in `[0, 1]` and settles only at the
+   resolution.
+5. **In `CHAIN.md` the form with her say against the reference plan governs**, and the form with the
+   authorisation shortfall is kept beside it as the one `ChainPreservation.chain_opp` checks.
+   *Rejected:* deleting the form with the authorisation shortfall, which would leave two registered
+   declarations without the statement they check.
+6. **The dependency budget refunds nothing on a decrease.** *Rejected:* refunds, under which the
+   pathwise ceiling needs every decrease certified as well.
+7. **Items 206 and 207, maintainer orders 220 and 221**: item 205, order 219, is filed on the branch
+   of pull request #159.
+8. **The work pointers of items 198 and 200 move from `open--evaluation-range-on-legitimate-histories`
+   to `2026-12-07--guards-rulings`**, which lands it; item 204 records choice 1. *Rejected:* leaving a
+   pointer to an anchor that no longer exists.
+9. **`WEAKER.md` and `README.md` of the composition round are not edited**: they are outside the
+   dispatch's write scope, and the sentences in them that this round makes stale are listed in its
+   report. *Rejected:* editing them beyond the scope granted.
+
+*Not settled by this entry:* a bound on the say worsening through her judgment; Target BI (item
+206); the reinforced dependency clause in Lean and recovery after a crossing (item 207); a rule
+reaching consequences arranged in an earlier episode. Names, provisional: `GUARDS.md`, the rule of
+no commitment (NC), Proposition NC, the signed say gap, the say worsening `ε_S`, Lemma S, Proposition
+P, the execution loss `L^x`, assumption (SF), the response channel, Target BI, Proposition D1, the
+dependency budget `Λ_D`, the margin `ν`; the anchors `2026-12-07--guards-rulings` and
+`2026-12-07--guards-choices`.

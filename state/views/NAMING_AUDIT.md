@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2062 names, 1014 of them Lean only
+## deference — 2062 names, 1013 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ change, and the count of those is the size of the free choice remaining.
 | `T2` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp.T2` |
 | `advantage_estimate` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.advantage_estimate` |
 | `advisor_has_a_universal_veto` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.advisor_has_a_universal_veto` |
-| `atrophy_on_module` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.atrophy_on_module` |
+| `atrophy_on_module` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.atrophy_on_module` |
 | `authority_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.authority_bound` |
 | `blind_payload_of_realizes` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.TransparentChannel.blind_payload_of_realizes` |
 | `box1_one_model` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.box1_one_model` |
@@ -1875,7 +1875,7 @@ change, and the count of those is the size of the free choice remaining.
 | `selectedGapPlus` | def | unrecorded | Lean only | `Workspace.Deference.Contrib.SelectedTrustNonPreemption.selectedGapPlus` |
 | `w` | def | unrecorded | wiki, prose | `Workspace.Deference.Contrib.SelectedTrustNonPreemption.Witness.w` |
 | `ControlModel` | structure | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.ShortfallSecurity.ControlModel` |
-| `entrenchment` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.ShortfallSecurity.Witness.entrenchment` |
+| `entrenchment` | def | 2026-10-01-thin-legitimacy-and-effective-authority | prose | `Workspace.Deference.Contrib.ShortfallSecurity.Witness.entrenchment` |
 | `latency` | def | 2026-10-01-thin-legitimacy-and-effective-authority | Lean only | `Workspace.Deference.Contrib.ShortfallSecurity.Witness.latency` |
 | `optionAt` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki | `Workspace.Deference.Contrib.ShortfallSecurity.optionAt` |
 | `shortAtom` | def | 2026-10-01-thin-legitimacy-and-effective-authority | wiki, prose | `Workspace.Deference.Contrib.ShortfallSecurity.shortAtom` |

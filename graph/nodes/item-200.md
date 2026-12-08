@@ -24,7 +24,7 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
   - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
-  - {kind: decision, ref: open--evaluation-range-on-legitimate-histories}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md", "lean/Workspace/Deference/Contrib/ThinLegitimacy.lean", "lean/Workspace/Deference/Contrib/TrustPreservation.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean", "lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -87,9 +87,7 @@ runner. (d): the page defines a trust-preserving process as an environment-relat
 certificate of asymptotic comparative decision performance on the declared samples, and states
 the target that the composed process is one. It is not claimed to make any particular judgment
 or finite history trustworthy, and it does not instantiate the framework's predicate on
-histories; what blocks the instance of the framework's scoring is that, with two queued
-questions (`DECISIONS.md`, `open--first-theorem-at-process-level` and
-`open--evaluation-range-on-legitimate-histories`). Left: (b) in Lean with limits; the third
+histories; the framework is left unconnected (`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8). Left: (b) in Lean with limits; the third
 inequality for the endpoint families of a generated run; a bound on `ε_R`, for which the page
 of the principal weaker by class states two routes as targets; a statement in her own
 expectation; reports off the grid; decisions on a joint state. The chain from her judgment

@@ -23,7 +23,7 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-composition}
   - {kind: decision, ref: 2026-12-07--one-adviser-composition-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-composition-design}
-  - {kind: decision, ref: open--evaluation-range-on-legitimate-histories}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
   - {kind: decision, ref: 2026-12-07--trust-preservation-and-expected-charge-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-first-followup-design}
   - {kind: decision, ref: 2026-12-07--legitimacy-of-the-process-rulings}
@@ -98,8 +98,8 @@ stated at the level of the process, as trust preservation, a property of a proce
 that is not claimed to make any particular judgment or finite history trustworthy
 (`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rule 1; items 200 and 201);
 and no comparison is made with the principal unadvised or with a world without the adviser.
-One maintainer decision bears on its framework instance: whether the framework's first theorem
-is restated at process level (`DECISIONS.md`, `open--first-theorem-at-process-level`).
+The corrigibility framework is left unconnected to it, its first theorem not restated for a
+process (`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8).
 
 Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`, which
 carries the repairs of outside review 68, `REVIEWS.md` there). On paper, with no Lean statement
@@ -124,8 +124,8 @@ exact model (the existing gate theorems are for a protocol every act of which fi
 in full, which the composed rule is not); the five hypotheses for a generated run; membership
 of the weighted traders in the class of the existence proof; a vanishing cost of exploration,
 a target (its §7); the trust statement (item 200) and the chain from her judgment to what is
-done (item 201); the framework instance, which waits on two queued questions (`DECISIONS.md`,
-`open--first-theorem-at-process-level` and `open--evaluation-range-on-legitimate-histories`).
+done (item 201); no framework instance, the framework being left unconnected
+(`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8).
 `INSTANCE.md` there has two instances on paper. Part I, a partial joint specification for a
 two-slot menu with one communication: of twenty-five hypotheses eighteen hold by construction
 or stipulation and four by results on paper, three are not shown, and the record conditions

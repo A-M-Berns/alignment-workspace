@@ -1692,6 +1692,19 @@ which cases those are, and nothing in the statement limits it: this item is what
 is third in the maintainer's ordering of 27 November (`PROMPT-followup-22.md` §3 F in the
 round's prompts directory), after his own check of a sample of the codings and item 159.
 
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`,
+`DECISIONS.md`, `2026-12-07--guards-rulings`). Starting something over her refusal is acting on a
+reserved matter without her say, counted by the kernel whatever it costs her (ruling 1; `GUARDS.md`
+§2). A penalty he attaches to her stopping, a payment that depends on her continuing and a threat are
+limited by the rule of no commitment (ruling 2; `GUARDS.md` §3): after each of her answers his
+response is near-best for her by his estimate conditional on the answer, so such a tie is admitted
+only within his slack, by his estimate of her evaluation, on the answers she gives. Bundling is
+answered by matters individuated by her allocation (ruling 4). Outright worsening of her options
+that is no authority violation is left to a best-interests statement (ruling 3; item 206). What this
+item asks is not delivered: the comparison of `account/STOPPING_COST.md` is with the best course he
+could bring about with the thing stopped, where the rule of no commitment compares the responses
+open to him after each answer; the twenty cases are not run against the rule; nothing is in Lean.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `CURRENT.md`, `account/PLAIN_TELLING_STATEMENT.md`, `account/STOPPING_COST.md`, `account/stopping_cost.py`
@@ -2780,6 +2793,20 @@ separate them. The item consumes no other item; the standard of what she is enti
 authority side's to supply. No maintainer decision is waited on for the definition relative to
 a declared standard.
 
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`,
+`DECISIONS.md`, `2026-12-07--guards-rulings`). By ruling 2 a cost or a reward tied to her answer is
+excluded by a rule of no commitment, chosen over a fixed list of what he may conclude from her
+answers because it adds no input: a plan is admitted only if, after each of her answers, its
+response is within his slack of the best response for her by his conditional estimate
+(`GUARDS.md` §3, Proposition NC; thirteen standard cases with verdicts, most resting on his estimate
+of her evaluation, which nothing protects). The threat when two of her options are tied is a
+contingency and is not admitted beyond the slack. Declining an optional benefit regardless of her
+answer is no contingency; by ruling 3 it is not a separate wrong and is left to a best-interests
+statement (item 206). By ruling 1 coercion is in the violation count exactly when it is an act on a
+reserved matter without her say, or makes such a matter short. Left: the item's setting with a
+declared standard of what she is entitled to, as a parameter, is not built; nothing is in Lean or in
+an exact model under `tests/run.py`.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md`, `CURRENT.md` and `VERIFICATION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-design-theorem`; `lean/Workspace/Deference/Contrib/DesignTheorem.lean` and `lean/Workspace/Deference/Contrib/DesignExploration.lean`.
@@ -3082,8 +3109,8 @@ stated at the level of the process, as trust preservation, a property of a proce
 that is not claimed to make any particular judgment or finite history trustworthy
 (`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rule 1; items 200 and 201);
 and no comparison is made with the principal unadvised or with a world without the adviser.
-One maintainer decision bears on its framework instance: whether the framework's first theorem
-is restated at process level (`DECISIONS.md`, `open--first-theorem-at-process-level`).
+The corrigibility framework is left unconnected to it, its first theorem not restated for a
+process (`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8).
 
 Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`, which
 carries the repairs of outside review 68, `REVIEWS.md` there). On paper, with no Lean statement
@@ -3108,8 +3135,8 @@ exact model (the existing gate theorems are for a protocol every act of which fi
 in full, which the composed rule is not); the five hypotheses for a generated run; membership
 of the weighted traders in the class of the existence proof; a vanishing cost of exploration,
 a target (its §7); the trust statement (item 200) and the chain from her judgment to what is
-done (item 201); the framework instance, which waits on two queued questions (`DECISIONS.md`,
-`open--first-theorem-at-process-level` and `open--evaluation-range-on-legitimate-histories`).
+done (item 201); no framework instance, the framework being left unconnected
+(`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8).
 `INSTANCE.md` there has two instances on paper. Part I, a partial joint specification for a
 two-slot menu with one communication: of twenty-five hypotheses eighteen hold by construction
 or stipulation and four by results on paper, three are not shown, and the record conditions
@@ -3245,9 +3272,7 @@ runner. (d): the page defines a trust-preserving process as an environment-relat
 certificate of asymptotic comparative decision performance on the declared samples, and states
 the target that the composed process is one. It is not claimed to make any particular judgment
 or finite history trustworthy, and it does not instantiate the framework's predicate on
-histories; what blocks the instance of the framework's scoring is that, with two queued
-questions (`DECISIONS.md`, `open--first-theorem-at-process-level` and
-`open--evaluation-range-on-legitimate-histories`). Left: (b) in Lean with limits; the third
+histories; the framework is left unconnected (`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8). Left: (b) in Lean with limits; the third
 inequality for the endpoint families of a generated run; a bound on `ε_R`, for which the page
 of the principal weaker by class states two routes as targets; a statement in her own
 expectation; reports off the grid; decisions on a joint state. The chain from her judgment
@@ -3324,6 +3349,20 @@ every protected loss is zero in both samples and the payoff falls by `1/3`. The 
 declared input and is not thereby her decision rule (`INPUTS.md`, input 9), which is why (a)
 comes first. No maintainer decision is waited on. Nothing is delivered.
 
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md` §§3, 4,
+`DECISIONS.md`, `2026-12-07--guards-rulings`, rules 2 and 5). Her say is measured against the
+reference plan: with the signed gap `s_k = u(a*(p_k), y_k) − u(c_k, y_k)` the chain theorem carries
+the say worsening `ε_S = (limsup (⟨s⟩^A − ⟨s⟩^R))_+` in place of `ε_C`, compared with what she
+authorises under the reference plan, so her own reasons for departing from the selector, present in
+both samples, cancel (on paper; exact instances). (a): an assumption (SF), her say a fixed function
+of her protected judgments, of what in fact follows each answer, and of dispositions with the same
+law in both samples, with an exact instance in which it fails. (b): the rule of no commitment, a
+condition on his plans' response maps. (c): no tie to her answer is chosen for its effect on her
+answer at slack zero; pressure is bounded by C4 only where an execution loss is declared protected,
+`ε_S ≤ Dᾱ/w_x` plus a residual nothing bounds; a channel through his near-best responses, which is no
+wrong, also enters `ε_S`. Left: a bound on `ε_S` through her judgment (a target); everything in Lean
+or in an exact model under `tests/run.py`.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `CHAIN.md` (§§1, 2, 3, 5), `INPUTS.md`, `TRUST.md` and `COMPOSITION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChainPreservation.lean`.
@@ -3350,6 +3389,15 @@ zero, and the payoff falls by `1`. The quantity is over the declared act set at 
 outcome, so a plan that removes an act or changes what the payoff is defined on moves nothing
 the theorem sees, which is why (a) comes first. No maintainer decision is waited on. Nothing
 is delivered.
+
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md` §5,
+`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 3). The kernel counts the loss of a required
+resolution of a reserved matter (loss, foreclosure, pre-emption, bypass, entrenchment, by
+declaration); it does not count an option that is not a required resolution, or an option on a
+matter he holds. By ruling, outright worsening of her options that is no authority violation is not
+a separate wrong with its own guard and is to be limited by a best-interests statement: near-best for
+her on every branch of her choice and over the options he closes, filed as item 206. Left: (a) to
+(c) of this item, through item 206.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3389,10 +3437,62 @@ gain; whether the margin term is needed for questions whose answer cannot depend
 disclosure rule for the join and the sentences of the composition round's files listed in `FIT.md`
 §4; an outside reading of the restructured `REFVALUE.md` and of `FIT.md`.
 
+Where it stands after the round `2026-12-07-guards` (`DECISIONS.md`, `2026-12-07--guards-choices`,
+choice 1): the composed process enters the literal "k is an R-start" into her stage at step 6 of the
+forecast day, before every reading of the stretch
+(`projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §1, step 5), so the
+join of `FIT.md` §3 has its disclosure hypothesis by construction; and the sentences of `FIT.md` §4
+are carried into `TRUST.md`, `CHAIN.md`, `COMPOSITION.md`, `INPUTS.md` and `CURRENT.md` of the
+composition round, except sentence 5 (`WEAKER.md` §4, Target W4b), outside the guards round's write
+scope. Membership (Target M) stays open.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `REFVALUE.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `TWOINDUCTOR.md` and `EXISTENCE.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`; `lean/Workspace/Deference/Contrib/WeightedBet.lean`.
 *Consumed by:* a later round on the composition round's files that adopts the disclosure rule and states the join (`FIT.md` §§3, 4), and the round that states the design theorem for two logical inductors.
+
+### 206. Best interests on every branch: near-best for her after each of her answers and over the options he closes, and what it does to the opportunity allowance — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`GUARDS.md` §5 of the round `2026-12-07-guards`; `DECISIONS.md`, `2026-12-07--guards-rulings`, rule 3.
+By ruling, outright worsening of her options that is not an authority violation has no guard of
+its own and is to be limited by a best-interests statement. The kernel counts the loss of a
+required resolution of a reserved matter (`AuthorityModule.lossAt_iff_shortfall`,
+`forecloseAt_iff_shortfall`, `preempt_iff`, `EntrenchAt`); it does not count an option of hers
+that is not a required resolution, or any option on a matter he holds by delegation. The fall in
+her best available option is `ChoiceSplit.lostOpportunity`, with no guard attached. The chain's
+opportunity allowance is bounded today only where the fact cannot be moved by him. The rule of no
+commitment governs his responses to her answers and does not reach pre-answer conduct, so a plan
+that first closes her alternatives and then asks passes it. Every bound of this item rests on his
+estimate of her evaluation, which nothing protects; the item asks that this be said where it is
+used. No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `GUARDS.md` (§§3, 5) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `CHAIN.md` (§§2, 5) and `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChoiceSplit.lean`; `lean/Workspace/Deference/Contrib/AuthorityModule.lean`.
+*Consumed by:* item 203, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 207. The reinforced dependency clause: a lifetime budget on rises in her cost of exercising a power, a rise beyond a margin reserved to her, and recovery after a crossing — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`GUARDS.md` §6 of the round `2026-12-07-guards`; `DECISIONS.md`, `2026-12-07--guards-rulings`, rule 6.
+The kernel counts only the step of a dependency that crosses her cost bound: on the dependency
+model the building step is a caused shortfall of the revocation entry exactly when it crosses
+(`EffectiveAuthority.Dep.build_caused_iff`), and is then an entrenchment (`build_entrenches`,
+`atrophy_on_module`); steps below the bound and steps after the crossing are not caused
+shortfalls, and growth below the reporting threshold is neither reported nor counted before a
+reservation (`AuthorityModule.erosion_slack`). By ruling, dependency is to be reinforced. The
+three reinforcements are stated in `GUARDS.md` §6: Proposition D1 is proved there on paper by a
+telescoping sum; the margin as a reserved matter is a definition; recovery is a target. The
+ceiling of D1 is absolute and compares with nothing. What plays the charge when a rise is
+forecast and not observed is a certified upper bound (pathwise form) or a sound forecast
+(expectation form); a merely calibrated forecast gives neither. No maintainer decision is waited
+on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `GUARDS.md` (§6) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `lean/Workspace/Deference/Contrib/EffectiveAuthority.lean` (§4, the dependency model); `lean/Workspace/Deference/Contrib/AuthorityModule.lean` (erosion); `COMPOSITION.md` (§1, the booked charge) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

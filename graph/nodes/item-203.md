@@ -20,6 +20,9 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-composition}
   - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-guards}
+  - {kind: decision, ref: 2026-12-07--guards-rulings}
+  - {kind: decision, ref: 2026-12-07--guards-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-composition/CHAIN.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/INPUTS.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md", "lean/Workspace/Deference/Contrib/ChainPreservation.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -54,6 +57,15 @@ zero, and the payoff falls by `1`. The quantity is over the declared act set at 
 outcome, so a plan that removes an act or changes what the payoff is defined on moves nothing
 the theorem sees, which is why (a) comes first. No maintainer decision is waited on. Nothing
 is delivered.
+
+Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md` §5,
+`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 3). The kernel counts the loss of a required
+resolution of a reserved matter (loss, foreclosure, pre-emption, bypass, entrenchment, by
+declaration); it does not count an option that is not a required resolution, or an option on a
+matter he holds. By ruling, outright worsening of her options that is no authority violation is not
+a separate wrong with its own guard and is to be limited by a best-interests statement: near-best for
+her on every branch of her choice and over the options he closes, filed as item 206. Left: (a) to
+(c) of this item, through item 206.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
