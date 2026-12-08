@@ -67,7 +67,7 @@ $u(a^*(p_k),y_k)-u(c_k,y_k)\le e^C_k$ and $u(c_k,y_k)-u(a_k,y_k)\le e^F_k$. $\sq
 **Theorem (the chain)** *(proved here from Proposition T4; Lean, the step from the limits: `chain_opp_limit`,
 `chain_opp`)*. *Hypotheses.*
 
-- **(T)** Proposition T4's regret conclusion: for the rule $\delta\in\mathcal C_u$,
+- **(T)** Proposition T4's corollary against a declared rule, in regret: for the rule $\delta\in\mathcal C_u$,
   $\limsup_n\bigl(\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal A}_n-\langle m-u(\delta,y)\rangle^{\mathcal
   R}_n\bigr)\le\varepsilon_T+\varepsilon_R(u,\delta)$. It holds under T4's hypotheses, (Gr) and C4's conclusion
   for the protected family with tolerance $\bar\alpha$, with $\varepsilon_T=\kappa_q(u)\bar\alpha$. No balance of

@@ -4,22 +4,26 @@
 *Lean*: a kernel-checked declaration of `lean/Workspace/Deference/Contrib/TrustPreservation.lean`. *Target, not
 proved*: a statement to be proved. The composed rule, its samples and its conclusion C4 are those of
 `COMPOSITION.md`; "the result" is `../2026-12-05-two-inductor-representation/RESULT.md`. The rulings served are
-`DECISIONS.md`, `2026-12-07--trust-preservation-and-expected-charge-rulings` and
-`2026-12-07--legitimacy-of-the-process-rulings`. Outside review 69 read the page's first version (`REVIEWS.md`);
-nobody outside has read this one. Provenance `ci-only`. All names are provisional.
+`DECISIONS.md`, `2026-12-07--trust-preservation-and-expected-charge-rulings`,
+`2026-12-07--legitimacy-of-the-process-rulings` and `2026-12-07--process-level-and-slots-rulings`. Outside
+reviews 69 and 70 each read a version of the page (`REVIEWS.md`); the standing of each part is the table of §6.
+Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
 
 The composed rule restrains his forecasts: he runs no plan he forecasts to worsen her protected judgments by more
-than a tolerance. That is not yet a reason for anyone, her included, to rely on a judgment she formed under his
-plan. The property that would be one is already specified in this repository as thin legitimacy: for every decision
-that turns on a question, acting on her later judgment does at least as well as any use of her record under the
-declared reference continuation. It says the process *preserves* the worth of her judgment; it does not say her
-judgment was worth anything to begin with.
+than a tolerance. That is a condition on his forecasts and says nothing of how well her judgments serve the
+decisions taken on them. The property this page states is modelled on the one this repository specifies as thin
+legitimacy: for every decision that turns on a question, acting on her later judgment does at least as well as any
+use of her record under the declared reference continuation. Here it is a property of a process and its run, in
+long-run averages over sampled stretches: the process *preserves* the worth of her judgment. It does not say her
+judgment was worth anything to begin with, and it does not make any one judgment of hers reliable.
 
-Preservation is therefore the statement sought. However far relying on her judgment under the reference plan falls
-short of a rule in a declared class, relying on her judgment under his plan falls short of that rule by no more,
-up to a stated allowance. What makes this provable is one fact about bets: the loss from acting on a probability
+The statement is comparative. On average over the sampled stretches, the decisions her judgment gives under his
+plans lose against hindsight at most a stated allowance more than the decisions her judgment gives under the
+reference plan; and so, however far her judgment under the reference plan falls short of a rule in a declared
+class, her judgment under his plans falls short of that rule by at most the allowance more. What makes this
+provable is one fact about bets: the loss from acting on a probability
 judgment in any finite decision problem about a yes-or-no question is a sum, with non-negative weights, of the
 losses of simple bets, one bet per threshold, each priced inside one cell of a grid. A bet's loss is linear in its
 price, so if the protected judgments include each simple bet at the two ends of its cell, the guarantee the
@@ -129,9 +133,17 @@ $\langle\lambda\rangle^{\mathcal A}_n-\langle\lambda\rangle^{\mathcal R}_n$ for 
 $\lambda=\lambda_{i,p_{i+1}}$, the averages being of her reports on $q$ and its resolutions over the A-starts and
 the R-starts before $n$. For every $L$ proper on the grid with $L(1,1)=L(0,0)=0$, and every $n$ with both samples
 non-empty,
-$$\langle L\rangle^{\mathcal A}_n-\langle L\rangle^{\mathcal R}_n=\sum_{i<G}c_i\bigl((1-s_i)\,d^-_{i,n}+s_i\,d^+_{i,n}\bigr)\ \le\ \kappa_q(L)\sum_{i<G}\bigl(w^-_{q,i}(d^-_{i,n})_++w^+_{q,i}(d^+_{i,n})_+\bigr),\qquad\kappa_q(L)=\max_{i<G}\frac{c_i}{\min(w^-_{q,i},w^+_{q,i})} .$$
-*Proof.* Average Lemma T2's representation over each sample and subtract; $c_i\ge0$ and $s_i\in[0,1]$. $\square$
-The representation is exact: no term in the mesh appears. One event serves every loss: the $d^\pm_{i,n}$ are
+$$\langle L\rangle^{\mathcal A}_n-\langle L\rangle^{\mathcal R}_n=\sum_{i<G}c_i\bigl((1-s_i)\,d^-_{i,n}+s_i\,d^+_{i,n}\bigr)\ \le\ \kappa_q(L)\sum_{i<G}\bigl(w^-_{q,i}(d^-_{i,n})_++w^+_{q,i}(d^+_{i,n})_+\bigr),\qquad\kappa_q(L)=\max_{i<G}\max\Bigl\{\frac{c_i(1-s_i)}{w^-_{q,i}},\ \frac{c_is_i}{w^+_{q,i}}\Bigr\} .$$
+*Proof.* Average Lemma T2's representation over each sample and subtract; the coefficients $c_i(1-s_i)$ and
+$c_is_i$ are non-negative, each $d$ is at most its positive part, and each coefficient is at most $\kappa_q(L)$
+times its coordinate's weight. $\square$ **Exact is said of the representation**, the identity, in which no term
+in the mesh appears, and for reports on the grid. The constant is an upper bound and is not claimed least;
+$\max_{i<G}c_i/\min(w^-_{q,i},w^+_{q,i})$ is a cruder upper bound on it. *The exactness is not for her unrounded
+credence* *(exact)*: let her credence be $\tfrac35$ and accurate ($y=1$ on three fifths of the occasions),
+$G=2$, so that her report is $\tfrac12$. For the bet that pays $1-t$ if $y=1$ and $-t$ if $y=0$ at the price
+$t=\tfrac{11}{20}$, the selector on her report abstains and earns $0$; taking the bet at every occasion earns
+$\tfrac1{20}$, and so would a best response to her credence. Every statement here is about the decisions her
+*report* gives. One event serves every loss: the $d^\pm_{i,n}$ are
 finitely many sequences, and the inequality is deterministic in them, so it holds for all decision problems on
 $q$ simultaneously, uncountably many, with the constant $\kappa_q$.
 *Remark (one endpoint protected).* With $\lambda_{i,p_i}$ alone, Lemma T2's identity gives $\langle
@@ -161,32 +173,45 @@ how far relying on her judgment under the reference plan falls short of $\delta$
 throughout: `Value` with $A=B$ the reference continuation, $\pi$ replaced by frequencies and the rules on the
 reference restricted to $\mathcal C$. The class has to be declared: against all rules on full histories (V^R) is
 of hindsight strength, since the record identifies the episode and a rule may assign each episode its best act,
-so it would say her regret vanishes. **$\varepsilon_R$ is a quantity about her**, in the category of the result's
-§4.5; nothing in the composed rule bounds it.
+so it would say her regret vanishes. **The class contains the selector on her report**: for each covered $u$ the
+rule $a^*(p)$, a function of her record at the reading occasion, is in $\mathcal C_u$, so every comparison
+includes her own judgment, and against it $\varepsilon_R=0$. **$\varepsilon_R$ is bounded by nothing in the
+composed rule.** It is a quantity of the reference plan and of her, in the category of the result's §4.5, and his
+conduct is among its possible causes: the reference communication, and the history up to the start.
 
 **Proposition T4 (preservation, at sequence level)** *(proved here)*. Assume (Gr) and C4's conclusion for the
 protected family: $\limsup_n\sum_iw_i(\langle\ell_i\rangle^{\mathcal A}_n-\langle\ell_i\rangle^{\mathcal
-R}_n)_+\le\bar\alpha$. Then for every covered finite decision problem $u$ on a question $q\in Q$, every selector
-$a^*$ and every $\delta\in\mathcal C_u$,
-$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\max_au(a,y)-u(\delta,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha+\varepsilon_R(u,\delta) .$$
-**This regret form is the conclusion.** If moreover the question's resolution balances between the samples,
-$\langle y\rangle^{\mathcal A}_n-\langle y\rangle^{\mathcal R}_n\to0$, then in payoffs
+R}_n)_+\le\bar\alpha$. Then for every covered finite decision problem $u$ on a question $q\in Q$ and every
+selector $a^*$,
+$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha .$$
+**This direct inequality is the conclusion**: her regret under his plans against her own regret under the
+reference plan, with nothing asked of her and no comparison rule. *Proof.* Proposition T3 with
+$L=\mathrm{Reg}_u$ (Corollary T1′), the sum over $i$ being at most the sum over the whole protected family.
+$\square$ *In words:* on average over sampled stretches, what relying on her judgment under his plans loses
+against perfect foresight exceeds what relying on it under the reference plan loses by at most the tolerance
+scaled by the problem's stakes. With unit weights the allowance is at most $C(u)\,\bar\alpha$.
+
+**Corollary (against a declared rule)** *(proved here)*. Under the same hypotheses, for every
+$\delta\in\mathcal C_u$,
+$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\max_au(a,y)-u(\delta,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha+\varepsilon_R(u,\delta) ,$$
+and for $\delta$ the selector on her report this is T4. In payoffs,
 $\liminf_n\bigl(\langle u(a^*(p),y)\rangle^{\mathcal A}_n-\langle u(\delta,y)\rangle^{\mathcal
-R}_n\bigr)\ge-\kappa_q(u)\bar\alpha-\varepsilon_R(u,\delta)$. *Proof.* Proposition T3 with $L=\mathrm{Reg}_u$
-(Corollary T1′), the sum over $i$ being at most the sum over the whole protected family; then the definition of
-$\varepsilon_R$. The hindsight payoff is affine in $y$, so its averages over the two samples differ by
-$(\max_au(a,1)-\max_au(a,0))(\langle y\rangle^{\mathcal A}_n-\langle y\rangle^{\mathcal R}_n)$. $\square$ *In
-words:* on average over sampled stretches, what relying on her judgment under his plan loses against perfect
-foresight exceeds what a rule of the declared class loses on her record under the reference plan by at most the
-tolerance scaled by the problem's stakes, plus her deficiency against that rule under the reference plan. With
-unit weights the first allowance is at most $C(u)\,\bar\alpha$. Resolution balances where the fact is
-assignment-invariant (`COMPOSITION.md` §8, (AI), by the argument of Proposition F applied to $y$).
+R}_n\bigr)\ge-\kappa_q(u)\bar\alpha-\varepsilon_R(u,\delta)-\varepsilon_O$, with $\varepsilon_O$ the opportunity
+allowance of `CHAIN.md` §2, the positive part of $\limsup_n\bigl(\langle\max_au(a,y)\rangle^{\mathcal
+R}_n-\langle\max_au(a,y)\rangle^{\mathcal A}_n\bigr)$; it is $0$ where the question's resolution balances between
+the samples, $\langle y\rangle^{\mathcal A}_n-\langle y\rangle^{\mathcal R}_n\to0$. *Proof.* Add and subtract
+$\langle\mathrm{Reg}_u\rangle^{\mathcal R}_n$ and use the definition of $\varepsilon_R$. A payoff is the
+hindsight payoff less the regret, and the hindsight payoff is affine in $y$, so its averages over the two samples
+differ by $(\max_au(a,1)-\max_au(a,0))(\langle y\rangle^{\mathcal A}_n-\langle y\rangle^{\mathcal R}_n)$.
+$\square$ Resolution balances where the fact is assignment-invariant (`COMPOSITION.md` §8, (AI), by the argument
+of Proposition F applied to $y$).
 *Quality of decisions, not opportunities* *(exact)*: one act, paying $y$. Under the reference plan $y=1$ at
 every occasion and she reports $1$; under his plan $y=0$ and she reports $0$. Every report is right, every
 protected loss and every regret is $0$ in both samples, $\varepsilon_R=0$, and the payoff falls from $1$ to $0$.
 The theorem preserves the quality of her decisions; a plan that moves the outcome can worsen her opportunities
-with nothing here charged. That is a separate matter, named and not guarded (`DECISIONS.md`,
-`2026-12-07--legitimacy-of-the-process-rulings`, rule 3).
+with nothing here charged. That is the opportunity allowance, here $\varepsilon_O=1$: a slot of the chain
+theorem, with no guard proposed (`CHAIN.md` §5; `DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`,
+rule 3).
 
 **Target TP (trust preservation)** *(target, not proved beyond Proposition T4)*. *Hypotheses:* the composed rule
 with (Gr) for each question her approvals rest on; reports on the grid by the declared rounding, each question
@@ -195,7 +220,8 @@ resolving within the bounded settlement lag; (Sel); (Cov); the declared class $\
 the result's §3 for their loss families, none of whose test traders exploits his market, balance (Theorem B
 under (H2⁺)), infinitely many starts of each kind, and, for a judgment read before the act, the families and
 baselines of `COMPOSITION.md` §8. *Conclusion:* almost surely, the conclusion of Proposition T4, for every
-covered finite decision problem on those questions at once, $\varepsilon_R$ being what it is.
+covered finite decision problem on those questions at once, and with it the corollary against each declared
+rule, $\varepsilon_R$ being what it is.
 
 *What is proved and what is not.* Lemmas T1, T2, Corollary T1′ and Propositions T3, T4 are proved on this page;
 §6 says what of them is in Lean. C4's inequality for sequences is the result's T1 (c), in Lean at sequence level;
@@ -252,7 +278,7 @@ Each with the nearest true statement.
    fact scores them, and nothing here is a threshold bet on them. *Nearest:* none; they are bracketed by ruling,
    and are the part a predicate named legitimacy without qualifier would still lack.
 5. **A reference plan under which her judgment is poor.** The allowance $\varepsilon_R$ is then large against a
-   good rule, and what is preserved is little. *Nearest:* Proposition T3 alone, with nothing asked of her: for
+   good rule, and what is preserved is little. *Nearest:* Proposition T4 itself, with nothing asked of her: for
    every covered decision problem, her regret under his plan exceeds her regret under the reference plan by at
    most $\kappa_q(u)\bar\alpha$, whatever the latter is.
 6. **A free enlargement of the protected family.** The charge is a sum over coordinates: a plan forecast to
@@ -261,9 +287,10 @@ Each with the nearest true statement.
    more questions (coverage of a joint state among them) or larger weights shrink the set of admissible plans at
    a given tolerance; a tolerance raised in proportion raises the allowance $\kappa\bar\alpha$. *Nearest:* the
    allowance of T4 as displayed, which is the exchange rate.
-7. **A report off the grid, a question with more than two answers, a question with no bounded settlement lag.**
-   Off the grid the cell rule is not a best response at every price of its cell (Lemma T2's instance); the others
-   are not treated.
+7. **A report off the grid, her unrounded credence, a question with more than two answers, a question with no
+   bounded settlement lag.** Off the grid the cell rule is not a best response at every price of its cell (Lemma
+   T2's instance); the decisions preserved are those her rounded report gives, which can fall short of what her
+   credence would give (Proposition T3's instance: $0$ against $\tfrac1{20}$); the others are not treated.
 8. **Her opportunities; a decision not taken by the declared selector; a decision on an uncovered state.** The
    three exact instances of §2: a moved outcome ($1$ against $0$), a tie broken by the record ($\tfrac12$ against
    $0$), a parity ($1$ against $\tfrac12$), each with every protected loss equal in the two samples. *Nearest:*
@@ -273,57 +300,57 @@ Each with the nearest true statement.
 
 **The process.** A **process** is the composed protocol of `COMPOSITION.md` §1 with its declarations: (i) the
 reference plan, slot $0$ with its continuation; (ii) the protected family, with (Gr) on a grid and the questions
-$Q$ it covers; (iii) a selector for each covered decision problem; (iv) the comparator class $\mathcal C$;
-(v) the sampling scheme: the selection probabilities, the fair coin, the window, the reading occasions and the
-settlement lag. It is run in an environment, which generates the record.
+$Q$ it covers; (iii) a selector for each covered decision problem; (iv) the comparator class $\mathcal C$, which
+contains each selector on her report; (v) the sampling scheme: the selection probabilities, the fair coin, the
+window, the reading occasions and the settlement lag. It is run in an environment, which generates the record.
 
 **Definition (trust-preserving process).** A process is **trust-preserving with tolerance $\bar\alpha$**, in an
-environment, when almost surely over its outside randomness the conclusion of Proposition T4 holds with its
-allowances: for every covered finite decision problem $u$ on a question $q\in Q$, its declared selector $a^*$ and
-every $\delta\in\mathcal C_u$,
-$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\max_au(a,y)-u(\delta,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha+\varepsilon_R(u,\delta),$$
-and in payoffs wherever the resolution of $q$ balances between the samples. In words: over the sampled
-stretches, relying on her judgment of a covered fact under his plans is as good against each declared rule as
-relying on it under the reference plan, up to the tolerance scaled by the stakes.
+environment, when almost surely over its outside randomness the conclusion of Proposition T4 holds: for every
+covered finite decision problem $u$ on a question $q\in Q$ and its declared selector $a^*$,
+$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha .$$
+The corollary against each $\delta\in\mathcal C_u$ then holds with $\varepsilon_R(u,\delta)$ added. In words:
+over the sampled stretches, relying on her judgment of a covered fact under his plans loses against hindsight
+at most the tolerance scaled by the stakes more than relying on it under the reference plan.
+
+**What the property is.** A trust-preserving process is **an environment-relative certificate of asymptotic
+comparative decision performance on the declared samples**. *Environment-relative*: it is said of a process in
+the environment that generates its record. *Asymptotic*: it bounds limits of averages. *Comparative*: against her
+judgment on the reference plan's sample, with no absolute level. *Decision performance*: the regret of covered
+decisions taken from her report by declared selectors. *On the declared samples*: the A-starts and the R-starts,
+which have density $0$. It is a property of a process and its run. **It is not claimed to make any particular
+judgment of hers, or any finite history, trustworthy** (§4, items 2 and 3), for judgments of fact as for
+everything else. A process in an environment has the property or lacks it; what is proved of the composed
+process is stated next.
 
 **Target TP, restated** *(target; proved to the extent §2 says)*: **the composed process is trust-preserving.**
-Its form is a conclusion about an adviser who refrains from a wrong: if his plans are restrained by forecast
-(excluded by construction, Proposition FR: no plan runs whose forecast charge exceeds $\alpha_k$) and the
-conditions of C4 hold for the coordinates $(q,i,\pm)$, then the process is trust-preserving with tolerance
-$\bar\alpha$. The worsening of her judgment in fact is thereby bounded in the long run and not excluded at any
-occasion. The other wrongs (acting on a reserved matter without her say; making her say costly or rewarded) are
-not in this statement; `CHAIN.md` puts them beside it.
+Its form is a structural guard with a statement of what the guard does to a performance quantity: if his plans
+are restrained by forecast (by construction, Proposition FR: no plan runs whose forecast charge exceeds
+$\alpha_k$) and the conditions of C4 hold for the coordinates $(q,i,\pm)$, then the process is trust-preserving
+with tolerance $\bar\alpha$. The comparative regret is thereby bounded in the long run and excluded at no
+occasion. The other allowances of the chain theorem are not in this statement; `CHAIN.md` puts them beside it.
 
-**Histories.** **A history is legitimate, for judgments of fact and relative to the reference plan, when a
-trust-preserving process produced it.** No predicate on a finite history is claimed to make the judgment at that
-history trustworthy: the definition is a statement about long-run averages over sampled stretches, and §4, items
-2 and 3, say what it leaves open at any one occasion. What can be checked from a finite record, that every plan
-that ran in a window was admissible at its episode and every judgment read was a grid report on a covered
-question, is forecast restraint with coverage, and keeps that name.
-
-**What `Scoring.Legit` then is.** A property a history has through its process: $\mathrm{Legit}(h)$ holds when
-$h$ is a history of a run of the declared process, that process being trust-preserving. On the process's own
-runs it holds at every history. *What this reading supports:* the use of the name, with its qualifier, for the
-histories of a process for which TP is proved; until then no history carries it. *What it cannot support:*
-(1) any discrimination among the histories of one run, an episode at which her judgment was in fact worsened
-included; (2) the ranges of `Scoring.theorem1`: `Scoring.V` must lie in $[0,1]$ where `Legit` holds and in
-$[-\delta,0)$ where it fails, her recorded evaluation ranges over $[-\delta,1]$, and trust preservation says
-nothing of $V_k$ (§4, item 4), so the ranges remain a convention on the declared evaluation rule (`DECISIONS.md`,
-`open--evaluation-range-on-legitimate-histories`); (3) her evaluations and values, which are bracketed.
-`Scoring.N` is the recorded count $N_k$.
+**Histories, and the framework's predicate.** A history may record that a trust-preserving process generated
+it. That is a statement of where the history came from; it holds of every history of the process's runs alike,
+one at which her judgment was in fact worsened included. **It does not instantiate the framework's predicate on
+histories**, `Scoring.Legit`: that predicate separates histories, `Scoring.V` lying in $[0,1]$ where it holds
+and in $[-\delta,0)$ where it fails, while her recorded evaluation ranges over $[-\delta,1]$ on every history and
+trust preservation says nothing of $V_k$ (§4, item 4). `Scoring.N` is the recorded count $N_k$. What can be
+checked from a finite record, that every plan that ran in a window was admissible at its episode and every
+judgment read was a grid report on a covered question, is forecast restraint with coverage, and keeps that name.
+Whether `Scoring.theorem1` is restated at the level of the process is reserved to the maintainer (`DECISIONS.md`,
+`open--first-theorem-at-process-level`).
 
 **What remains before the framework's theorems.**
 
 | theorem | what is still needed |
 |---|---|
-| `Scoring.theorem1` (three ranges) | the evaluation-range convention; then it applies as stated, episode by episode. The preserved property enters only through the name of the middle and upper ranges |
+| `Scoring.theorem1` (three ranges) | a predicate on histories, which this page does not supply, with the range convention on her evaluation (`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`); or a restatement at process level, which is reserved |
 | `Sequential.theorem3a` (authority) | exact maximisation (`Maximizes`) is not met: he is within $\varepsilon_k>0$ of the best, on $\mathcal D$, with the clamp and off-support draws. A variant with slack, averaged over $\mathcal D$, is `COMPOSITION.md` Proposition A; it is not an instance |
 | `Sequential.theorem3b` (best interests) | the same, with the margin allowance and the gate: `COMPOSITION.md` C3 |
 
-`Legit` occurs in no hypothesis of `theorem3a` or `theorem3b`: they are learning statements about the score, and
-do not use it. So what the preserved property licenses in the framework is the reading of `theorem1`'s ranges on
-the histories of the process; the composition of the learning theorems does not wait on it, and it does not make
-them instances.
+`Legit` occurs in no hypothesis of `theorem3a` or `theorem3b`: they are learning statements about the score. The
+composition of the learning theorems does not wait on the predicate, and trust preservation does not make them
+instances.
 
 ## 6. Lean
 
@@ -347,3 +374,12 @@ Registered: `design.trust-preservation-grid-inheritance` (statement of record `i
 `design.trust-preservation-decision-regret` (statement of record `regret_inherit`), each answering the item for
 trust preservation in part. Not in Lean: Proposition T4, the passage from finite samples to limits, the
 reference deficiency, C4, and everything of §§4 and 5.
+
+| part | standing |
+|---|---|
+| Lemmas T1, T2, Corollary T1′; Proposition T3's identity and its inequality with bounds on the differences, for two finite weightings | kernel-checked |
+| Proposition T4's corollary against a declared rule, in regret and in payoffs under balance; the instances of §§2 and 3 other than the rounded credence; §4 | on paper, read by an outside reviewer (review 70) |
+| Proposition T4 as the direct inequality; the constant $\kappa_q$ as now stated; the rounded-credence instance; the payoff form with the opportunity allowance; §5 as it stands | on paper, unread |
+| Target TP: that a generated run of the composed rule meets C4's conclusion for the endpoint losses | a target |
+| a bound on the reference deficiency (`WEAKER.md`, Targets W4a, W4b) | a target |
+| a statement in her own prices, by traders of hers that stake at each grid threshold (§4, item 1) | an idea |
