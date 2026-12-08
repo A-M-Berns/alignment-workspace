@@ -109,9 +109,9 @@ theorem is left unconnected to this line by ruling.
 choices, each with its rejected alternative (`2026-12-07--one-adviser-composition-design`,
 `2026-12-07--one-adviser-first-followup-design`,
 `2026-12-07--one-adviser-second-followup-design`,
-`2026-12-07--one-adviser-third-followup-design`). The guards for force, for a cost or a reward
-tied to her answer, for her say, her opportunities and dependency are
-`../2026-12-07-guards/GUARDS.md`.
+`2026-12-07--one-adviser-third-followup-design`). The guards for force, her say, her opportunities
+and dependency, and branchwise continuation optimality, which bounds the estimated regret of his response to
+her answer and leaves coercion and bribery open, are `../2026-12-07-guards/GUARDS.md`.
 Items 198 to 203 (`graph/nodes/item-198.md` to `item-203.md`) say what is settled for each and
 what is left. What would count as a step of the formalisation failing is the table of
 `COMPOSITION.md` §9.

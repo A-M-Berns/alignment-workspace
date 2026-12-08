@@ -265,8 +265,8 @@ under his plan, an even-odds bet worse by $\tfrac18$). The statement sought is t
 allowance more than her judgment under the reference plan. `TRUST.md` proves its deterministic core and marks the rest a target.
 **`CHAIN.md` is an account of how decision quality can be lost between her judgment and the act; it does not classify wrongs.**
 Its five allowances are performance quantities. A wrong is excluded or bounded by a structural guard: forecast restraint for her
-judgment, here; the violation count for force, the rule of no commitment for a cost or a reward tied to her answer, and the
-reinforced dependency clause, in `../2026-12-07-guards/GUARDS.md`, where her say enters the chain against the reference plan and
+judgment, here; the violation count for force, branchwise continuation optimality, which bounds the estimated regret of his
+response to her answer and leaves coercion and bribery open, and the reinforced dependency clause, in `../2026-12-07-guards/GUARDS.md`, where her say enters the chain against the reference plan and
 the worsening of her opportunities beyond what the count records is left to a best-interests statement that is a target. Her
 evaluations and values are outside every statement.
 
