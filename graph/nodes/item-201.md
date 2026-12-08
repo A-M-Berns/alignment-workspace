@@ -22,6 +22,9 @@ work:
   - {kind: decision, ref: 2026-12-07--one-adviser-second-followup-design}
   - {kind: decision, ref: 2026-12-07--process-level-and-slots-rulings}
   - {kind: decision, ref: 2026-12-07--one-adviser-third-followup-design}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-07-existence}
+  - {kind: decision, ref: 2026-12-07--real-existence-rulings}
+  - {kind: decision, ref: 2026-12-07--existence-round-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-07-composition/CHAIN.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/INSTANCE.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md", "projects/normativity/legitimacy/rounds/2026-12-07-composition/INPUTS.md", "lean/Workspace/Deference/Contrib/ChainPreservation.lean", "lean/Workspace/Deference/Contrib/TrustPreservation.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -74,6 +77,21 @@ reception and her say; neither has a generated record or is under a runner. Left
 generated run; (c); (d). A guard bounding the authorisation shortfall is item 202 and a guard
 bounding the opportunity allowance is item 203, both open research. Standing entitlements and
 dependency have no quantity on the page.
+
+The round `2026-12-07-existence` (`MEMBERSHIP.md` §§3, 5 in
+`projects/normativity/legitimacy/rounds/2026-12-07-existence`; in Lean
+`FirmOverTraders.exists_coupled_run`, registered as
+`design.market-for-causal-traders-coupled-run`) bears on (c) and on the instance with a
+generated record. A record generated from the market's own prices, with non-exploitation by
+any countable causal family along it, now exists as a kernel-checked statement; the composed
+rule as the record rule of that statement and the test traders as such a family are on paper
+(item 205). For the witness with stipulated prices run with a constructed market: its three
+market rows are shown; four rows that held by stipulation of his prices (that the revealing
+plan has charge zero and the misleading one is never drawn, the exact share of off-support
+draws, infinitely many starts, the positive mass of the exploration weight) become quantities
+of the run that are not shown; the misleading plan starts an exploration stretch only finitely
+often; his average score over draw episodes is in the limit at least one fifth; no limiting
+frequency and no gain is proved. The two hypotheses about her stay as they were.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

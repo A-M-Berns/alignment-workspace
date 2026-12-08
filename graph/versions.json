@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "f39a83deaa61d64627a06b89",
-  "index.json": "5daa1f1dcf2fc9d790c20a35"
+  "derived.json": "977f165497e5130c2b0f6e88",
+  "index.json": "7a860473d4bdef42e06dfcbe"
  },
- "generated_hash": "ba2b6b51b1e1f7fc0f3380c3",
+ "generated_hash": "2ba0e5c774711f78c9108005",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6637,6 +6637,34 @@
     "version": 1
    }
   ],
+  "design.market-for-causal-traders-coupled-run": [
+   {
+    "date": "2026-12-07",
+    "normalized": "a market for traders that read the record along a record generated from its own prices given a countable family of traders each of which is a function of the deductive process and is causal in that its strategy of a day depends on the process only through the stages up to that day an initial stage and a record rule that gives from the stages so far and the prices of the day the sentences the record adds and depends on the stages only through those up to that day there is a deductive process that starts at the initial stage and whose stage of each next day is its stage of the day together with what the rule adds after the prices on that day of the market built for the family on that process and along it no trader of the family realised on the process exploits that market relative to the process nothing is assumed computable",
+    "version": 1
+   }
+  ],
+  "design.market-for-causal-traders-coupled-run.bridge": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib firmovertraders exists_coupled_run formalizes the claim as the rounds page reads it a market for traders that read the record along a record generated from its own prices given a countable family of traders each of which is a function of the deductive process and is causal in that its strategy of a day depends on the process only through the stages up to that day an initial stage and a record rule that gives from the stages so far and the prices of the day the sentences the record adds and depends on the stages only through those up to that day there is a deductive process that starts at the initial stage and whose stage of each next day is its stage of the day together with what the rule adds after the prices on that day of the market built for the family on that process and along it no trader of the family realised on the process exploits that market relative to the process nothing is assumed computable",
+    "version": 1
+   }
+  ],
+  "design.market-for-causal-traders-coupled-run.complete": [
+   {
+    "date": "2026-12-07",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.market-for-causal-traders-coupled-run.record": [
+   {
+    "date": "2026-12-07",
+    "normalized": "the declaration workspace deference contrib firmovertraders exists_coupled_run is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.principal-inductor-no-worse-than-published": [
    {
     "date": "2026-12-07",
@@ -11289,6 +11317,20 @@
    {
     "date": "2026-12-07",
     "normalized": "item 204 her reference judgment worth deferring to from her procedure is delivered in the shape its entry states a bound on the reference deficiency for a principal who is a market from non exploitation by an explicit comparison family with the continuity obstacle repaired membership of the family in the class her markets existence theorem covers and the consequences for what he publishes approximate deference ties and more than one yes or no question",
+    "version": 1
+   }
+  ],
+  "item-205": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 205 the composed adviser as a constructed object his test traders as a causal family of the record and his rule as a record rule is delivered in the shape its entry states lean declarations that make each test trader the composed rule uses a causal function of the deductive process make the composed rule a causal record rule and derive the non exploitation hypotheses of the learner theorem and of the weighted lemma along the process generated from the markets own prices",
+    "version": 1
+   }
+  ],
+  "item-206": [
+   {
+    "date": "2026-12-07",
+    "normalized": "item 206 additions to her record for a principal who is a market the self comparison account and her protected losses against her own under the reference plan is delivered in the shape its entry states lean declarations for the fixed point that puts a self comparison account in the list of her market the bound it gives on her protected losses under a plan that only adds entries of a recognisable form to her record and either a necessity instance or a removal for each hypothesis the bound uses about her record",
     "version": 1
    }
   ],

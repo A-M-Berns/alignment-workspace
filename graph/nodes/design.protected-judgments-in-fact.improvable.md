@@ -1,7 +1,7 @@
 ---
 id: design.protected-judgments-in-fact.improvable
 kind: or
-children: [item-187, item-188, item-189, item-191, item-197, item-198, item-199, item-200, item-201, item-202, item-203, item-204, design.protected-judgments-in-fact.residual]
+children: [item-187, item-188, item-189, item-191, item-197, item-198, item-199, item-200, item-201, item-202, item-203, item-204, item-205, item-206, design.protected-judgments-in-fact.residual]
 improves: design.protected-judgments-in-fact
 reality: "an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on"
 tag: either-suffices

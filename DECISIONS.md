@@ -10579,3 +10579,278 @@ term is needed for questions whose answer cannot depend on her price; whether th
 discloses reference starts to her stage. Names, provisional: Lemma 2, Theorem R′, (RC), Proposition C,
 Proposition N, Target M, the quadratic response `σ_θ`, the incoherence error, `FIT.md`; the anchors
 `2026-12-07--principal-side-followup-rulings` and `2026-12-07--principal-side-followup-choices`.
+
+### 2026-12-07 — on existence: real existence is required for every test family; the statement stays close to the pinned library; the tolerance is meant to shrink to zero; an instance produced by a constructed adviser
+<!-- decision: 2026-12-07--real-existence-rulings; touches: node:design.market-for-causal-traders-coupled-run, item:91, item:198, item:199, item:200, item:201, item:205 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026; given in
+`prompts/2026-12-07-existence/PROMPT.md` §1, which the round `2026-12-07-existence` records;
+stated as rules and not quoted).
+
+1. Real existence is required. For every family of test traders a conclusion uses, either
+   membership in the class the existence theorem covers is proved, or the conclusion is
+   restated against a family for which it is, with what was given up said exactly. A precise
+   negative result is a result.
+2. The existence statement stays close to the pinned library: it is stated in the library's
+   shape, cites the library's declarations wherever they apply as stated, and says exactly what
+   has to be proved anew. Existence stays a proof on paper with a small Lean witness; a full
+   formalisation is later work.
+3. The tolerance is meant to shrink to zero: a plan he forecasts to worsen her judgment is
+   admitted only to the extent that his forecast is still imprecise. The schedule under which
+   the tolerance and the margin tend to zero with the composed conclusions kept is stated and
+   proved, or what stops it is said.
+4. The three-slot instance is to be produced by a constructed adviser: what the constructed
+   market gives there is shown, in place of stipulated prices.
+5. The standing rulings bind: nothing bounds his capability; no comparison with her unadvised
+   or with a world without him; the line does not lean on a separation of the adviser from the
+   world he models, and where it does the cost is stated; every input carries its four
+   answers; every part carries its standing; "exploration", never "trial" or "audit".
+
+### 2026-12-07 — the existence round: existence for a countable causal family in place of a class of clocked machines, the Lean file carried to the coupled run, the gate bits as a record condition, the reference plan's label odds without the gate factor, and one item filed
+<!-- decision: 2026-12-07--existence-round-choices; touches: node:design.market-for-causal-traders-coupled-run, item:91, item:198, item:199, item:200, item:201, item:205 -->
+
+**agent-decided, reversible.** The round `2026-12-07-existence`
+(`prompts/2026-12-07-existence/PROMPT.md`; worked out in `LIBRARY.md` and `MEMBERSHIP.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/` and in
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`), under the rulings of
+`2026-12-07--real-existence-rulings`.
+
+1. **The existence theorem is stated for a countable family of traders that read the record
+   causally** (Theorem E2 of `MEMBERSHIP.md`), and membership is that a trader's strategy of a
+   day is a function of the stages up to that day. Membership in the earlier class of clocked
+   record-query machines, with its polynomial bounds, is reported beside it for each family.
+   *Rejected:* restating existence in the clocked class only, which would leave real existence
+   resting on polynomial bounds and a machine model that no conclusion uses.
+2. **The Lean file is the dispatch's option (ii) carried through**: dominance for an arbitrary
+   sequence of traders, then the market, non-exploitation, prefix determination and the
+   coupled run, about 970 lines, where the dispatch asks for a small file. Rule 2's "existence
+   stays a proof on paper" is met for the parts that are still on paper (computability, the
+   test traders as a causal family) and exceeded for the rest. *Rejected:* stopping at
+   dominance, which would leave the path-dependence on paper; option (i), a weighted trader
+   shown a member of the library's class by its toolkit, since that class reads the day alone
+   and the traders in question read the record; option (iii), the identity behind the floored
+   odds, which says less.
+3. **One registry entry**, `design.market-for-causal-traders-coupled-run`, statement of record
+   `FirmOverTraders.exists_coupled_run`, answering item 91 in part. *Rejected:* separate
+   entries for `dominance` and `no_trader_exploits`, which the registered statement uses and
+   the entry's note states; answering item 198, whose deliverable is the composed theorem.
+4. **The gate bits are a condition on the record** ((E-g) of `MEMBERSHIP.md` §2.0): one literal
+   per slot and episode, written before the forecast day by whoever keeps the budget ledger.
+   It is derived from the ledger the rule already keeps and is no new declared input.
+   *Rejected:* the budget left as a feature of earlier prices, since whether it is positive is
+   discontinuous in them and no feature expresses it; a trader that computes it from earlier
+   prices, which the theorem in Lean does not cover and which has no time bound.
+5. **For the reference plan's label, the test traders are weighted by the odds without the
+   gate's scaling factor**; his rule and the label's law are unchanged. *Rejected:* changing
+   the rule's label odds for the reference plan, or dropping the reference plan from the
+   sampled-score comparison: the two weights differ at one episode at most and the conclusion
+   is the same.
+6. **The endpoint losses of a protected question are read from two record atoms per cell**,
+   her report against the cell's lower end and the question's resolution, every threshold
+   sentence being a fixed propositional sentence in them. *Rejected:* threshold atoms of each
+   loss at each mesh, which the record would have to carry for nothing.
+7. **Schedules may be functions of the revealed record**, a schedule fixed in advance being
+   the special case; Proposition Z is proved for them. The schedule tied to the number of
+   settled sampled comparisons is stated as satisfying its hypotheses, and its reading as a
+   measure of imprecision is an idea and is not adopted into the rule. *Rejected:* declaring
+   it the rule's schedule on the strength of a lower bound that is not proved here.
+8. **The verdict on the three-slot instance is that no gain is shown for a constructed
+   market**, with two things proved (the misleading plan is selected only finitely often; his
+   average score over draw episodes is in the limit at least one fifth). *Rejected:* an
+   exploration draw exempt from the margin weight so that the revealing plan is tried, which
+   would end forecast restraint at exploration draws.
+9. **Item 205 is filed** under the dispatch's grant, for the test traders as a causal family
+   and the composed rule as a record rule in Lean, as a route of the improvement claim of
+   `design.protected-judgments-in-fact`. Its number follows 204, filed by the round
+   `2026-12-07-principal-side` on its own branch. Items 91 and 198 to 201 are updated through
+   their nodes with their Statements unchanged; items 202 and 203 are not touched, existence
+   bearing on neither guard.
+10. **`EXISTENCE.md` and `COMPOSITION.md` are not edited**; what this round settles of what
+    they left open, and the one sentence of the composition that reads the budget left as a
+    record entry, are stated in `MEMBERSHIP.md` §§2.0 and 3 and in the report.
+
+*Not settled by this entry:* computability of the market in Lean; uniqueness of the generated
+record; any rate; whether a plan forecast harmless is ever admitted. Names, provisional:
+"causal family", "Theorem E2", "Proposition 4W", "(E-g)", "(Sch)", "(L)", "(C)", "ungated odds",
+"Proposition Z", "Remark F", "Propositions I1, I2"; the documents `LIBRARY.md` and
+`MEMBERSHIP.md`; the Lean file `FirmOverTraders.lean` and its names; the registry id
+`design.market-for-causal-traders-coupled-run`; item 205; the anchors
+`2026-12-07--real-existence-rulings` and `2026-12-07--existence-round-choices`.
+
+### 2026-12-07 — on admission before evidence: the question behind the usefulness gap; the theorem sought is that sincerely publishing what he believes cannot worsen her judgment in the long run, derived from how she reasons; no exploration exempt from restraint
+<!-- decision: 2026-12-07--sincere-publication-rulings; touches: node:design.market-for-causal-traders-coupled-run, item:205, item:206 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026; given in
+`prompts/2026-12-07-existence/PROMPT-followup.md` §1, which the first follow-up of the round
+`2026-12-07-existence` records; stated as rules and not quoted).
+
+1. The question behind the usefulness gap is what may justify admitting a plan before its own
+   occasions can teach him anything. Admission by his market's forecast alone leaves a helpful
+   plan locked out.
+2. The final theorem is not about certificates. A declared assumption about how she responds
+   is an input like any other and is not the route. The statement sought is that sincerely
+   publishing what he believes cannot worsen her judgment in the long run, derived from how
+   she reasons when she is a logical inductor; so that plans which differ from the reference
+   plan only by sincere publication, and by acts on her say, are admitted by theorem, and the
+   restraint machinery is needed only for communication that is not plain sincere publication.
+3. Deliberate exploration of plans exempt from restraint is not introduced.
+4. The standing rulings bind as in `2026-12-07--real-existence-rulings`, rule 5.
+
+### 2026-12-07 — the existence round, first follow-up: the statement about sincere publication in three forms, proved for any addition to her record of a recognisable form; the self-comparison account; uniqueness of the coupled run in Lean and not registered; one item filed
+<!-- decision: 2026-12-07--existence-followup-choices; touches: node:design.market-for-causal-traders-coupled-run, item:205, item:206 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-07-existence`
+(`prompts/2026-12-07-existence/PROMPT-followup.md`; worked out in `MEMBERSHIP.md`, `SINCERE.md`
+and `REVIEWS.md` of `projects/normativity/legitimacy/rounds/2026-12-07-existence/` and in
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`), under the rulings of
+`2026-12-07--sincere-publication-rulings`.
+
+1. **The statement sought is reported in three forms and not as one.** Against rules of her
+   class on the occasions of publication, and against rules that ignore the ledger on the
+   reference stretches, it is proved on paper from non-exploitation of her market by named
+   traders. Against her own judgment on the reference stretches it does not follow from
+   those hypotheses: an exact instance has two protected losses rising from 0 to 1/4.
+   *Rejected:* reporting the comparison with rules as the statement sought, which is the form
+   a charge of zero does not assert.
+2. **The third form is obtained from one further kind of trader in her market**, the
+   self-comparison account, which runs her market on her record with his entries removed and
+   bets on the difference. Its existence in the class of `exists_coupled_run`, by a recursion
+   on the day, and the bound that follows (a grid term, 1/(2G) per question) are proved on
+   paper and marked as the step most in need of a check. *Rejected:* leaving the third form
+   with a surplus term bounded by nothing; asking for a rule within stated resources, which
+   nothing shows a clocked class contains.
+3. **The proofs are stated for a pure addition**, any entries of a recognisable form added to
+   her record with the reference communication unaltered, and `SINCERE.md` says that the
+   clauses of sincerity (the number is his price; the list is fixed in advance) are used by no
+   statement of harmlessness. *Rejected:* stating the theorems for sincere publication only,
+   which would leave a hypothesis that does no work looking as if it did.
+4. **Selective sincerity: the statements survive, by proof**, and no condition that excludes a
+   harm is offered, there being none to exclude in these forms; what selection can remove is
+   the worth of what is published, shown by an exact instance. *Rejected:* presenting the
+   fixed list as what protects her.
+5. **Nothing is adopted into the composed rule.** `SINCERE.md` §4 says what admitting a pure
+   addition from the first episode would give and which hypotheses about her the conclusions
+   would acquire; `COMPOSITION.md` is not edited and its set of plans of charge zero is
+   unchanged. *Rejected:* enlarging that set in this round, on a proof nobody else has read.
+6. **Uniqueness of the coupled run is in Lean and is not registered.**
+   `FirmOverTraders.coupled_run_unique`, with its form for prices and its witness, stands
+   beside the registered `exists_coupled_run`. *Rejected:* a second registry entry for a lemma
+   that completes the registered statement and answers no item of its own.
+7. **The Lean file's header comment is changed in two passages** so that it names the new
+   declarations and no longer lists uniqueness as absent, where the dispatch's scope is
+   additions only. *Rejected:* leaving a false sentence in the file.
+8. **For the reference plan's label odds the verdict is "not written, no verdict of
+   non-membership"**; the route through a ledger balance recorded as a rational is named and
+   not worked out. This replaces choice 5 of `2026-12-07--existence-round-choices` in its
+   wording "not covered"; the surrogate weight and what it gives are unchanged.
+9. **The reading of the evidence-indexed schedule as a measure of his imprecision is
+   removed**, which settles the part of choice 7 of `2026-12-07--existence-round-choices`
+   that kept it as an idea.
+10. **The verdict on the three-slot instance with a constructed market** is that his average
+    score has limit inferior at least one half and no strict gain is shown, in place of
+    choice 8 of `2026-12-07--existence-round-choices` (at least one fifth). A run with every
+    listed account's wealth bounded and the revealing plan never drawn is exhibited, its last
+    step (bounded settled wealth excludes exploitation) read from a Lean lemma and not
+    re-proved.
+11. **In the instance the revealing slot is restated as a plan of sincere publication**: his
+    price of the bit on the day after it enters his record, with one trader added to his list
+    that makes that price tend to the bit. *Rejected:* keeping "reveals the bit" as a
+    communication of its own class, which is no publication of a price.
+12. **Item 206 is filed** under the dispatch's grant, for the recursion and the direct form in
+    Lean, an outside reading, and the hypotheses left without a necessity instance, as a
+    route of the improvement claim of `design.protected-judgments-in-fact`. Item 205 is
+    updated through its node, its Statement unchanged.
+
+*Not settled by this entry:* whether the plans admitted before evidence are to be the pure
+additions the proofs cover or the sincere publications the ruling names; whether the grid term
+is accepted as part of the long-run tolerance; anything for a principal who is not such a
+market. Names, provisional: "plan of sincere publication", "pure addition",
+"assignment-blind", "reference surplus", "self-comparison account", "strip"; (Lit), (AI-q),
+(AI-H); Theorems S1, S2, S6; Propositions S3, S5, I3; Instance D; Lemma L; the documents
+`SINCERE.md` and `REVIEWS.md`; the Lean names `coupled_run_unique`,
+`coupled_run_unique_prices`, `Wit.coupled_unique`; item 206; the anchors
+`2026-12-07--sincere-publication-rulings` and `2026-12-07--existence-followup-choices`.
+
+### 2026-12-07 — a plan admitted on her side still passes his forecast test; the class supported before evidence; the self-comparison account as a declared design principle
+<!-- decision: 2026-12-07--admission-and-self-comparison-adopted; touches: item:206 -->
+
+**agent-decided, reversible.** The recommendation of the session that dispatched the second
+follow-up of the round `2026-12-07-existence` (Claude Fable 5.2, in a session with the
+maintainer; `prompts/2026-12-07-existence/PROMPT-followup-2.md` §1), adopted by that follow-up
+after outside review 73 and worked out in `SINCERE.md` §§1, 3 and 4 of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/`. It decides the question of which
+plans are admitted before evidence, which leaves *Awaiting the author* with this entry.
+
+1. **A plan admitted on her side still passes his forecast test.** Theorem S6 is a long-run
+   statement on sampled occasions about a principal of a stated construction. It does not set
+   a plan's charge to zero and exempts nothing from the restraint. What it contributes is that
+   plans of the supported class exist, pass the test once his forecasts have learned what S6
+   says of them, and help in the three-slot instance. *Rejected:* admission by theorem with
+   the forecast test waived, which would weaken "he never runs a plan he forecasts to worsen
+   her judgment beyond the tolerance".
+2. **The supported class** is: additions to her record of a recognisable form satisfying
+   prefix invariance and answer invariance, for a principal with the self-comparison accounts,
+   the grid term accepted. Inside it sincerity is not needed; outside it neither sincere nor
+   other additions have the guarantee. Membership of the class confers no admission (rule 1).
+   *Rejected:* sincere publications only, a condition the statements do not use; naming no
+   class on this theorem, which would leave what S6 supports unstated.
+3. **The self-comparison account is a declared design principle for an artificial principal**:
+   for each declared optional channel and protected decision, she keeps comparison accounts
+   against her own reference-interface computation from the same earlier history. It is stated
+   before and independently of the instance that shows what its absence costs, and it is not a
+   consequence of her being a market. *Rejected:* presenting it as a property of every market
+   principal, which non-exploitation, being relative to a listed family, does not give.
+
+*Not settled by this entry:* whether his forecasts of an untried plan of the class ever fall
+below the tolerance, so admission before evidence stays open; whether the grid term is
+accepted in a given deployment.
+
+### 2026-12-07 — the existence round, second follow-up: the corrections after outside review 73
+<!-- decision: 2026-12-07--existence-second-followup-choices; touches: item:206 -->
+
+**agent-decided, reversible.** The second follow-up of the round `2026-12-07-existence`
+(`prompts/2026-12-07-existence/PROMPT-followup-2.md`; worked out in `SINCERE.md`,
+`MEMBERSHIP.md` §1.2 and `REVIEWS.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/`).
+
+1. **Theorem S6's general clause uses TRUST's fixed report-only selectors.** *Rejected:*
+   evaluating a record-reading selector on the stripped observation, which `SINCERE.md` names
+   as the alternative and does not work out.
+2. **Proposition S5's rank counts the start atoms with declared start day at most `n`**, as the
+   dispatch asks, although the pinned library's stages are finite sets and an unrestricted
+   count would also be finite. *Rejected:* the unrestricted count, under which an atom
+   announcing a later start would enter the rank before its stretch begins.
+3. **Proposition I3 takes as hypothesis that the revealing plan is in the menu at every
+   episode**, in place of declaring it a plan of charge zero. *Rejected:* the declaration, which
+   `2026-12-07--admission-and-self-comparison-adopted`, rule 1, excludes.
+4. **"Pass the test once his forecasts have learned what S6 says"** is stated in `SINCERE.md`
+   §4 as a conditional, with "that they learn it is not shown". *Rejected:* stating it as a
+   consequence of S6, which bounds realised losses and says nothing of his forecasts.
+5. **`SINCERE.md`'s title names what is compared** and the round's verdict word is changed to
+   match; the file name is kept. *Rejected:* keeping a title and verdict that said what a
+   principal "cannot lose" and that an addition "does not worsen" her.
+6. **Item 206's Statement and version are unchanged**, the Statement not being false; its Item
+   section and deliverable (c) now name prefix invariance. Its work pointer to the queued
+   question moves to `2026-12-07--admission-and-self-comparison-adopted`. *Rejected:* a version
+   bump with the Statement unchanged.
+
+*Not settled by this entry:* the emitter identifying S5's traders with REFVALUE's comparison
+accounts; S5 and S6 in Lean (item 206). Names, provisional: "prefix invariance" (PI), the rank
+$a(D,n)$, "local allowance", "the supported class", "the self-comparison principle",
+"conditional usefulness witness"; the anchors `2026-12-07--admission-and-self-comparison-adopted`
+and `2026-12-07--existence-second-followup-choices`.
+
+### 2026-12-08 — the self-comparison account is a provisional form
+<!-- decision: 2026-12-08--self-comparison-form-provisional; touches: item:206 -->
+
+**Ruling of the maintainer, 2026-12-08.** The self-comparison account of
+`projects/normativity/legitimacy/rounds/2026-12-07-existence/SINCERE.md` (§1, Proposition S5,
+Theorem S6) stands as written and is not the final form of the statement. It enforces "her
+protected losses under his additions are no worse than her own under the reference plan" only
+in the limit, by a trader added to her list, with no account of what the trader's presence
+costs. The form sought states the comparison as an exact condition on her market, met day by
+day, with an account of the capital it takes. Later work does not build on the present form as
+settled; item 206's Lean target is to be read with this.
+
+*Not settled by this entry:* whether the comparison, which depends on her market's own prices
+on another record, can be stated as an exact condition at all.
