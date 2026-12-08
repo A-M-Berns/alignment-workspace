@@ -3122,6 +3122,38 @@ world without the adviser. No maintainer decision is waited on.
 *Context:* `RESULT.md`, `USEFULNESS.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/InductorUseful.lean` and `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`.
 *Consumed by:* item 198, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
+### 204. Her reference judgment worth deferring to, from her procedure — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-07--principal-side-rulings`. Where the adviser's guarantees are
+relative to a declared reference plan, one quantity about her stands in every conclusion: the
+**reference deficiency**, how far acting on her judgment under the reference plan falls short of
+a rule that uses the same record. Her judgment under the reference plan is worth deferring to
+when that is small for every covered decision problem and every rule in a declared class within
+her resources, and the ruling asks that this be derived from her being a market and not
+assumed. Nothing here constrains him beyond what the reference plan does, demands his
+calibration, or compares her with herself unadvised.
+
+(a), (b) and (d) are delivered on paper at sequence level
+(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`): if no staking
+account of the comparison stake (the difference in the two acts' payoff gaps, interpolated
+across a margin `m` around each switch of the selected act) exploits her market, then for every
+covered decision problem and every rule of the class the reference deficiency is at most
+`(D_0+D_1)/(2G)` plus half the switch size times the share of occasions on which her price is
+within `m` of a switch; with a randomised report, at most `H/(4G)` for the mixture. The step from
+non-exploitation to the average used rests on `TwoInductor.Quest.Hyp.stake_sum_le`,
+`WeightedBet.SubLin.of_eps` and `WeightedBet.SubLin.avg`. What this item still holds: (c)
+membership, which restricts the class to rules computable from her observation in time
+polynomial in the reading day; the chain for a general stake as one declaration with a witness;
+whether the margin term can be dropped for a market unexploited by the whole class; the realised
+form of the randomised report; the randomised report for more than two answers; an outside
+reading of `REFVALUE.md`.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `REFVALUE.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `TWOINDUCTOR.md` and `EXISTENCE.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`; `lean/Workspace/Deference/Contrib/WeightedBet.lean`.
+*Consumed by:* the composition of the adviser's guarantees with her reference deficiency (pull request #157's round), and the round that states the design theorem for two logical inductors.
+
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
 `lean-deference/AUDIT.md`, the development's own statement-level audit. Its §3 is

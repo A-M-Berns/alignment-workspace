@@ -2501,6 +2501,21 @@
         "design.silence-necessity-quarter",
         "design.publication-gain-quarter"
       ]
+    },
+    {
+      "id": "2026-12-07-principal-side",
+      "date": "2026-12-07",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-07-principal-side",
+      "verdict": "REFERENCE-DEFICIENCY-BOUNDED-ON-PAPER-FROM-NON-EXPLOITATION-BY-A-COMPARISON-FAMILY-WITH-MEMBERSHIP-A-TARGET — for a principal who is a market, on paper and at sequence level: if her market is not exploited by the comparison traders of a declared class of rules, then for every covered decision problem and every rule of the class the long-run advantage of the rule over acting on her grid report is at most (D_0+D_1)/(2G) plus half H times the share of occasions on which her price is within the margin m of a switch of the selected act, and at most H/(4G) for the mixture selected under a randomised report. The step from non-exploitation to the average used rests on kernel-checked lemmas (TwoInductor.Quest.Hyp.stake_sum_le, WeightedBet.SubLin.of_eps, WeightedBet.SubLin.avg) not assembled as one declaration. Not shown: that the comparison traders are in the class her market's existence theorem covers, so that the hypothesis follows from her being a market. Living note: REFVALUE.md. Open: membership, the margin term for a market unexploited by the whole class, the realised form of the randomised report, the randomised report for more than two answers, the assembled chain in Lean (item 204).",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-07-principal-side/CURRENT.md",
+      "depends_on": [
+        "2026-12-05-two-inductor-representation"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-07-principal-side/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }

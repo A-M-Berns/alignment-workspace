@@ -9997,3 +9997,73 @@ that does not disclose (items 188 and 189). Names, provisional: `Quest`, `sacct`
 `NoExploit`, `Sample`, `PWit`, "ledger", "published price", "reading day", "gated trader",
 "silent sample", "publication sample", Theorem C, Theorems P1, T2 and P4, (K), (H½), (Hq),
 (PR), (G), (L); the anchor `2026-12-07--principal-inductor-direct-stake-and-access`.
+
+### 2026-12-07 — on legitimacy: her judgment under the reference plan is worth deferring to when no rule within her resources would have done better in the long run on the decisions it bears on, derived from her being a market; nothing is demanded of his calibration
+<!-- decision: 2026-12-07--principal-side-rulings; touches: item:204 -->
+
+**Maintainer ruling**, recorded by the round `2026-12-07-principal-side`
+(`prompts/2026-12-07-principal-side/PROMPT.md` §1). Every statement it governs is category II.
+
+1. **Worth deferring to.** Her judgment under the reference plan is worth deferring to when no
+   rule she could have run herself, from everything she had at the time including what he
+   published, would have done better in the long run on the decisions it bears on: the
+   reference deficiency `ε_R(u, δ)` is small for every covered decision problem `u` and every
+   rule `δ` in a declared class within her own resources.
+2. **It is derived from how she reasons, not asked for.** The principal is idealised as a
+   logical inductor, and that is said plainly. Statements that assume something of her are kept
+   apart from statements that assume nothing of her.
+3. **The best-response rule is the instrument of whoever defers to her judgment**, as in thin
+   legitimacy's value clause, and not a claim about how she decides. How her own say relates to
+   her judgment is not treated here. The result degrades smoothly when the one deferring
+   responds only approximately.
+4. **Nothing is demanded of his calibration.** Under the reference plan he publishes his own
+   prices on the declared questions; what she gains from them is relative to what he believes.
+   What follows where his prices are accurate is stated as a consequence, not a hypothesis.
+5. **Standing rulings bind**: nothing compares her with herself unadvised or with a world
+   without him; every input carries who provides it, how one would know, what fails without it
+   and why it can be asked; a hypothesis is defensible and does work, and a necessity instance is
+   welcome and not required; existence is shown on paper; every part carries its standing.
+
+### 2026-12-07 — the reference deficiency is bounded on paper from non-exploitation by a comparison family: the stake through the existing account lemma, an interpolated stake against the continuity obstacle, a randomised report as the alternative, and the class of rules polynomial in the reading day
+<!-- decision: 2026-12-07--principal-side-choices; touches: item:204 -->
+
+**agent-decided, reversible.** The round `2026-12-07-principal-side`
+(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`), under
+`2026-12-07--principal-side-rulings`.
+
+1. **The comparison trader is a direct stake on the question** at her price, through
+   `TwoInductor.Quest.Hyp.stake_sum_le`, whose stake may be any feature of the reading day in
+   `[−1, 1]`. *Rejected:* a called-off contract with the weighted lemma
+   (`WeightedBet.weighted_unbiased`): its weight lies in `[0, 1]`, the stake here is signed, and
+   no condition needs pricing.
+2. **The continuity obstacle is met by interpolating the stake** across a margin `m` around
+   each switch of the selected act, the selector itself left as the one deferring uses it, at a
+   cost of half the switch size times the margin share. *Rejected:* a tapered stake, which costs
+   twice as much; a selector softened by her price, which the one deferring, who sees only her
+   report, cannot run.
+3. **A randomised report is stated beside it**, for the utility of the mixture selected: no margin
+   term and half the rounding term. *Rejected as the main form:* it changes the report protocol
+   and its realised form needs a coin independent of the answer and a strong law not written out.
+4. **Rules read her observation and not the prices of the reading day.** *Rejected:* rules that
+   read her current price; they bring back the discontinuity the repair removes, and acting on
+   her report is the selector itself.
+5. **The class of rules is those computable from her observation in time polynomial in the
+   reading day**, the class her market's existence theorem could cover. *Rejected:* every causal
+   rule, which no existence theorem covers.
+6. **A covered decision problem** has finitely many acts, rational utilities and consequences
+   depending on the answer alone. *Rejected:* problems whose consequences depend on other events,
+   on which her price of the question does not bear.
+7. **Notation:** her price `r_k`, her report `p_k`, her reading day `ρ_k`, as the dispatch has
+   them. *Rejected:* `TWOINDUCTOR.md`'s letters (reading day `r_k`, price `p_k`); the clash is
+   stated in `REFVALUE.md`.
+8. **The item is numbered 204** with maintainer order 218, past the numbers that pull request
+   #157's branch uses. *Rejected:* 200, the next number on `main`, which that branch has taken.
+9. **A round runner ships** (`run.py`, exact rationals) recomputing the instances and testing the
+   pointwise bounds on finite grids, beyond the dispatch's list. *Rejected:* instances recomputed
+   only outside the repository.
+
+*Not settled by this entry:* membership of the comparison traders in the existence theorem's
+class; whether the margin term can be dropped for a market unexploited by that whole class.
+Names, provisional: reference deficiency, comparison trader, switch point, margin share,
+Lemma 1, Repair A, Repair B, Theorem R, Corollary Q, Propositions 6 to 8; the anchors
+`2026-12-07--principal-side-rulings` and `2026-12-07--principal-side-choices`.

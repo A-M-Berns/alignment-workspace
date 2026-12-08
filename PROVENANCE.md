@@ -328,6 +328,7 @@ of thing this file exists to make visible.
 | `2026-12-04-cap-on-listed-event` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-04-cap-on-listed-event/PROMPT.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-04 |
 | `2026-12-05-design-theorem` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-05-design-theorem/PROMPT.md`, `PROMPT-followup.md`, `PROMPT-followup-2.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-05 |
 | `2026-12-05-two-inductor-representation` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-05-two-inductor-representation/PROMPT.md`); the follow-up by Claude Opus 5.5 (Anthropic), in a session with the maintainer, kept verbatim (`PROMPT-followup.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-06 |
+| `2026-12-07-principal-side` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-principal-side/PROMPT.md`) | Claude Opus 5.5 (Anthropic) | 2026-12-07 |
 
 Rounds predating this repository's provenance discipline — the consolidation and
 completing passes now frozen under `projects/normativity/consolidation-aug9/` — have

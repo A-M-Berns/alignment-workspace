@@ -1,7 +1,7 @@
 # Her judgment under the reference plan: a long-run bound on what any rule of hers could gain over acting on her report
 
-**Standing.** A design on paper; proofs here, checked by no machine; read by nobody outside;
-`ci-only`; names provisional. Every statement is **category II**
+**Standing.** A design on paper; proofs here, checked by no machine (`run.py` recomputes the
+instances and tests the pointwise bounds on finite grids); read by nobody outside; `ci-only`; names provisional. Every statement is **category II**
 (`../2026-12-05-two-inductor-representation/REPRESENTATION.md` §1): it assumes she is a market,
 an idealised principal (ruling 2 of 2026-12-07).
 
