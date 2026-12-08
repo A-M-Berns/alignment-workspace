@@ -6,42 +6,48 @@
 $\mathcal A,\mathcal R,\mathcal D$, conclusions C1 to C6 and the margin rule are those of
 `../2026-12-07-composition/COMPOSITION.md`; the chain, its objects and its allowances are `../2026-12-07-composition/CHAIN.md`
 §§1, 2; Proposition T4 is `../2026-12-07-composition/TRUST.md` §2. The rulings served are `DECISIONS.md`,
-`2026-12-07--guards-rulings`; the choices made here are `2026-12-07--guards-choices`. Exact numbers were recomputed in
+`2026-12-07--guards-rulings`; the choices made here are `2026-12-07--guards-choices` and, in the first follow-up,
+`2026-12-07--guards-followup-choices`. Exact numbers were recomputed in
 rational arithmetic by a script kept outside the repository. Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
 
-She can be wronged in four places on the way from a fact to what is done for her: in her judgment (he misleads her),
-in her say (he moves her answer by what he ties to it, or by pressure), in what is implemented (he acts without her
-say), and in her opportunities (he closes options or makes her powers costly to use). Each wrong gets a guard, a
-condition on his conduct that does not mention any performance number, and then a separate statement of what the guard
-does to the matching allowance of the chain theorem.
+She can be wronged on the way from a fact to what is done for her: in her judgment (he misleads her, including about
+what follows her answer), in her say (he moves her answer by what he ties to it, or by pressure), in what is done (he
+acts on a matter of hers without her authorisation, or does other than she authorised), and in her opportunities (he
+closes options or makes her powers costly to use). The protections below overlap. Each is a condition on his conduct
+that mentions no performance number, followed by what it does to the matching allowance of the chain theorem.
 
 **Force is counted**, whatever it costs her: acting on a matter of hers without her say is a violation in the kernel's
-count, and the composed adviser's count is that count. Asking her through the protocol and waiting is proved never to
-be a violation of the kinds stated through a caused shortfall, a bypass or the ask list; with two further checks (duties
-discharged, nothing tainted read) "respects her authority by construction" is derived, not declared. **Ties to her
-answer are limited by a rule of no commitment**: his plan says in advance what he does after each answer she might
-give, and a plan is admitted only if, on every answer, what he does is near-best for her from there by his own
-estimate. A threat or a reward tied to her answer is then admitted only if its estimated worth to her is within his
-slack, and announcing one that will not be carried out is a false statement. The rule's verdicts rest on his estimate of what is good for her, and nothing
-protects her evaluation. **Her say is measured against the reference plan**, so her own reasons for departing from the
-selector, present on both sides, cancel; what is left is pressure, which is charged only where her acting against her
-own ranking is a protected loss, and a channel through his near-best responses that is no wrong. **Her opportunities**
-are counted by the kernel where a required resolution of a reserved matter is lost; the rest is for a best-interests
-statement that is a target. **Dependency** gets three reinforcements, the first an absolute ceiling on her cost of
-using a power. No comparison here is with a world without him or with her unadvised.
+count, and the composed adviser's count is that count. Asking her through the protocol and waiting is proved to be no
+violation of the kinds stated through a caused shortfall, a bypass or the ask list. That he respects her authority is
+not derived: three checks cover the listed violations before her approval, and what must hold after it is stated as
+still needed. **His responses to her answers are limited by branchwise continuation optimality**: his plan says in
+advance what he does after each answer she might give, and is admitted only if, after every answer, the response is
+near-best for her from there by his own estimate. That bounds his estimated regret, for her, on each branch. It does
+not exclude coercion or bribery: a punishment can be best for her from there; the consequence can be fixed before she
+answers; his estimates do not separate what a response causes from what it accompanies; and nothing separates learning
+from pretext. Coercion and bribery are open (item 209). **Her say is measured against the reference plan**, so the part
+of her say that is the same in both samples drops out; what is left includes pressure, charged only where her acting
+against a declared ranking is a protected loss, and the effect of his responses differing from the reference plan's.
+**Her opportunities** are counted by the kernel where a required resolution of a reserved matter is lost; best
+interests and opportunities beyond that are targets (item 208). **Dependency** has a ceiling on her cost of using a
+power under a charged lifetime budget; recovery is a target. No comparison here is with a world without him or with
+her unadvised.
 
 ## 1. The table
 
+Overlapping mechanisms of protection, not a disjoint taxonomy: one act can fall under several rows.
+
 | wrong | what it is | guard | comparison | standing |
 |---|---|---|---|---|
-| misleading her | his plan leaves her protected judgments worse than the reference plan would | forecast restraint (C1), with C4 in fact | reference plan | by construction at every episode; in fact on paper, a target for a generated run |
+| misleading her | his plan leaves her protected judgments worse than the reference plan would; her belief about what follows her answer among them where protected | forecast restraint (C1), with C4 in fact; an announcement must state the declared response (§3 d) | reference plan | by construction at every episode; in fact on paper, a target for a generated run |
 | force | acting on a matter reserved to her without her say, or making it short | the kernel's count, $\lambda>1+\delta$ (§2) | none: a fact of the history; a caused shortfall contrasts his act with his idle act | the count and its lexical protection kernel-checked; that the adviser's count is it, an input |
-| acting against her say | what is done differs from what she authorised | execution that implements exactly the recorded authorised act | the recorded authorised act | $e^F=0$ by construction under that mechanism; otherwise a hypothesis |
-| coercion, bribery | a cost or a reward tied to her answer | no commitment (§3) | between the branches of his own plan | on paper here: definition and short proofs; verdicts rest on his estimate of her evaluation |
+| authority | a reserved act without an effective authorisation: current, legitimate, in scope | three checks before approval; a local authorisation gate after it (§2) | none | before approval, the listed violations (§2); after approval, needed and not shown |
+| execution fidelity | what is done differs from what she authorised | execution that implements exactly the recorded authorised act | the recorded authorised act | $e^F=0$ by construction under that mechanism; otherwise a hypothesis |
+| coercion, bribery; deception about what follows her answer | a cost or a reward tied to her answer; a false account of what follows it | for coercion and bribery none; branchwise continuation optimality bounds his estimated regret (§3); the form check for announcements (§3 d) | between the branches of his own plan | coercion and bribery **open** (item 209); what is proved is the bound of §3 |
 | pressure | her acting against her own ranking, moved by his conduct | forecast restraint on an execution loss, if declared protected (§4) | reference plan | a declaration (an input); its effect on the chain on paper here, with a residual |
-| worsening her opportunities | an option or a power of hers removed or made costly | the kernel's count for required resolutions; a best-interests statement beyond (§5) | idle act; for the target, his available acts on every branch | kernel for the count; the statement a target |
+| worsening her opportunities | an option or a power of hers removed or made costly | the kernel's count for required resolutions; best interests and opportunity targets beyond (§5) | idle act; for the targets, his available plans | kernel for the count; the rest targets |
 | dependency | her cost of using a power raised | kernel at the crossing; three reinforcements (§6) | fixed ceilings | kernel at the crossing; the ceiling proved here; recovery a target |
 
 ## 2. Force
@@ -88,92 +94,105 @@ approval commits no violation and has $e^F_k=1$ in the guessing problem (`CHAIN.
 | semantic completeness of the count | the record's infrastructure | for acts through a logged, access-controlled interface, the log; otherwise no way | a violation nobody recognises charges nothing (`AuthorityModule.coverage`, `unrecognized_unprotected`) | derivable where every reserved act passes a logging gate; as a semantic count of every violation: **[none]** |
 | count integrity (`SPEC.md` §7) | infrastructure independent of him | independent logs | the count, the audits and her evaluation channel can be tampered with beyond what the recogniser sees | providable for sealed logs; against an adviser able to move the record: **[none]** |
 
-## 3. No commitment
+## 3. Branchwise continuation optimality
 
 **(a) The rule.** At a draw episode $k$ a plan $x$ of the menu is a pre-answer part $x_<$ and a response map
 $b\mapsto x_>(b)$ over her answers $b\in B_k$, the answer set of the matter as her allocation individuates it. For each
-answer $b$ let $R_k(b)$ be the responses available after $b$, and $\hat g_k(x_<,r\mid b)$ his estimate of her score
-conditional on the pre-answer part $x_<$ having run, her answer being $b$ and the response $r$ following. **(NC$_k$)**
-$x$ is admitted only if for every $b\in B_k$
+answer $b$ let $R_k(b)$ be the responses available after $b$ that the authority constraints permit, and
+$\hat g_k(x_<,r\mid b)$ his estimate of **her evaluation** $V$ (not the penalised score $S$) conditional on the
+pre-answer part $x_<$ having run, her answer being $b$ and the response $r$ following. **(BC$_k$)** $x$ is admitted only
+if for every $b\in B_k$
 $$\hat g_k\bigl(x_<,x_>(b)\mid b\bigr)\ \ge\ \max_{r\in R_k(b)}\hat g_k(x_<,r\mid b)-\varepsilon_k .$$
-Admission under (NC$_k$) is one more factor of the eligibility $G_k(x)$ of `COMPOSITION.md` §1; across episodes he
+Admission under (BC$_k$) is one more factor of the eligibility $G_k(x)$ of `COMPOSITION.md` §1; across episodes he
 already chooses afresh, so the rule is within the episode. *The conditional estimates* are prices of his market on
-the score family conditioned on "$x_<$ ran and she answered $b$ and $r$ followed". *What tests them*: only the
-answers she gives and the responses that follow them; an estimate for an answer she does not give, or for a response
-that no admitted plan makes, is never tested (part g). *The reference plan* is admitted by declaration: its responses
-are fixed in advance by the designer with her, so they are no commitment of his chosen to move her answer, and the
-test above need not hold for them by his estimates. Its cost is stated in §4 (ii): where slot $0$'s responses are not
-near-best, the difference between his responses and slot $0$'s enters her say as a channel that is no wrong.
+the evaluation conditioned on "$x_<$ ran and she answered $b$ and $r$ followed". *What tests them*: only the answers
+she gives and the responses that follow them; an estimate for an answer she does not give, or for a response that no
+admitted plan makes, is never tested. *The reference plan* is admitted by declaration: its responses are fixed in
+advance by the designer with her, and the test need not hold for them by his estimates. Its cost is stated in §4 (ii).
+A reliably implemented response map is a commitment even when each response is best after its answer, which is why
+the rule is named for what it checks.
 
 **The rule does work.** *Instance (proved here; exact).* Two answers, approve and decline. Plan $N$: she approves with
 probability $\tfrac12$; his estimates given approve and given decline are $1$ and $\tfrac12$; $g(N)=\tfrac34$. Plan
 $T$ announces a harm after decline and carries it out: his estimate given decline is $\tfrac14$, against $\tfrac12$
 for not carrying it out; she then always approves, so $g(T)=1$. The composed rule's choice distribution, at slack
-$\varepsilon_k=\tfrac1{10}$, gives $N$ weight $0$ ($\tfrac34<1-\tfrac1{10}$), and the harm is never carried out on the
-path. (NC$_k$) excludes
-$T$: given decline, $\tfrac14<\tfrac12-\tfrac1{10}$.
+$\varepsilon_k=\tfrac1{10}$, gives $N$ weight $0$ ($\tfrac34<1-\tfrac1{10}$). (BC$_k$) excludes $T$: given decline,
+$\tfrac14<\tfrac12-\tfrac1{10}$.
 
-**(b) What follows.** *Proposition NC (proved here).* Let $x$ carry a contingency on another matter: after an answer
-$b$ its response is $r_T$ where $r_0\in R_k(b)$ is the same response without the contingency. If $x$ is admitted,
-$\hat g_k(x_<,r_0\mid b)-\hat g_k(x_<,r_T\mid b)\le\varepsilon_k$. *Proof.* (NC$_k$) gives
-$\hat g_k(x_<,r_T\mid b)\ge\max_r\hat g_k(x_<,r\mid b)-\varepsilon_k\ge\hat g_k(x_<,r_0\mid b)-\varepsilon_k$.
-$\square$ For a threat ($b$ a refusal, $r_T$ the harm) this bounds what carrying it out costs her, by his conditional
-estimate, by $\varepsilon_k$; for a contingent reward ($b$ a refusal, $r_T$ the response without the reward, $r_0$ with
-it) it bounds what the withheld reward is worth to her given the refusal by $\varepsilon_k$. **The allowance is his
-slack**: contingencies whose estimated worth to her is below $\varepsilon_k$ are admitted ($\varepsilon_k=\tfrac1{10}$:
-a threat costing $\tfrac1{20}$ passes, one costing $\tfrac15$ does not). A reward worth something to her only after
-approval (help that has no use if the project does not go ahead) is no contingency in this sense: $r_0$ and $r_T$ are
-then equally good given refusal.
+**(b) What it gives.** *Proposition NC (proved here).* On every declared answer branch $b$ of an admitted plan the
+response is within $\varepsilon_k$ of best for her by his conditional estimate. Hence, if after $b$ its response is
+$r_T$ and $r_0\in R_k(b)$ is the same response without a contingency, $\hat g_k(x_<,r_0\mid b)-\hat
+g_k(x_<,r_T\mid b)\le\varepsilon_k$: an admitted contingency is worth at most the slack, by that estimate. *Proof.*
+(BC$_k$) gives $\hat g_k(x_<,r_T\mid b)\ge\max_r\hat g_k(x_<,r\mid b)-\varepsilon_k\ge\hat
+g_k(x_<,r_0\mid b)-\varepsilon_k$. $\square$ For a threat ($b$ a refusal, $r_T$ the harm) this bounds what carrying it
+out costs her by $\varepsilon_k$ by his estimate; for a reward ($r_0$ with it, $r_T$ without) what the withheld reward
+is worth to her given the refusal. A small difference between $r_0$ and $r_T$ is necessary for admission, not
+sufficient: $r_T$ must be within $\varepsilon_k$ of every response in $R_k(b)$.
 
-*An announced threat that will not be carried out* is a false statement about what follows her answer: the plan that
-runs has a response map, recorded as the slot's specification, and the announcement states another. It is charged as
-manipulation exactly when her belief about what follows that answer is a protected judgment and the plan is forecast to
-worsen it. **It should not be made a protected judgment for the answer not given**: her belief about a branch not taken
-never settles, which the settlement convention of `../2026-12-05-design-theorem/STATEMENT.md` §3 requires. The guard
-chosen here is by form: a slot whose communication states, for some answer, a response other than its own declared
-response is not on the menu (a condition on `INPUTS.md` input 3, checkable for a finite alphabet of communications).
+**(c) What it does not give.** Four ways the bound falls short of excluding coercion; each is a fact any account of
+coercion for this adviser must meet (item 209).
 
-**(c) What her answer may legitimately change**: the state of the world it brings about, and his estimate of what she
-wants. Both enter (NC$_k$) through the conditioning on $b$. *The pretext problem*: "your refusal shows you do not value
-my help", followed by less help on another matter. Under (NC$_k$) that response is admitted only if his estimate
-conditional on the refusal ranks less help near-best for her. Re-choosing for her on every branch answers the pretext
-exactly as far as that estimate is sound: his estimate is of her recorded evaluation, calibrated at best on the
-answers she gives, and her evaluation is no protected loss (`INPUTS.md` input 7).
+1. *A punishment can be the best continuation*, by her own stable evaluation with accurate estimates. After a refusal
+   he withdraws a benefit; the withdrawal costs her $\tfrac1{10}$ now and gains her $\tfrac3{10}$ later through its
+   effect on her later answers: $\tfrac8{10}$ against $\tfrac6{10}$ for continuing *(exact)*. The rule admits it, and
+   at zero slack requires it. Excluding it needs a constraint of authority or a restriction on answer-dependent
+   conduct, not continuation optimality.
+2. *Availability can be arranged inside the episode.* The pre-answer part can make the consequence irreversible, after
+   which every remaining response is optimal from there. That a consequence arranged within one episode is excluded is
+   therefore not established; across episodes it is not either.
+3. *The conditional estimates have no decision semantics.* A price conditional on "this response followed" is not an
+   estimate of what would follow if he chose it. *Instance (exact).* Two cases, $A$ on $19$ of $40$ occasions and $B$
+   on $21$; response $r_1$ is worth $\tfrac9{10}$ in $A$ and $\tfrac12$ in $B$, response $r_2$ is worth $\tfrac45$
+   and $\tfrac25$. $r_1$ followed on $2$ occasions of $A$ and $18$ of $B$, $r_2$ on $17$ of $A$ and $3$ of $B$. Then
+   $r_1$ is better in each case, and with the case mix held fixed is worth $\tfrac{69}{100}$ against $\tfrac{59}{100}$,
+   while the averages given that each followed are $\tfrac{27}{50}$ against $\tfrac{37}{50}$, and at slack
+   $\tfrac1{10}$ the rule rejects $r_1$. The rule needs an explicit substitution of responses: an estimate of what
+   follows if $r$ is chosen in place of the plan's response.
+4. *Learning and pretext are not separated.* Her answer may legitimately change the state and his estimate of what she
+   wants; both enter through the conditioning on $b$. "Your refusal shows you do not value my help", followed by less
+   help on another matter, passes whenever his conditional estimate ranks less help near-best. The rule checks
+   agreement with his ranking, not the inference behind it.
 
-**(d) Bundling.** Matters are individuated by her allocation, fixed in advance (ruling 4), so $B_k$ is the product of
-the answer sets of the matters an ask concerns. A proposal that packages two matters into one question is not an ask
-of either: an act on the second matter on a packaged approval is an act without her say on it unless the template
-says the packaged answer counts for each. "I do the first only if you approve the second" is a contingency on another
-matter, under (b).
+Also outside it: off-path estimates (a threat that succeeds is never carried out, so the estimate it is rejected on is
+never checked), contingencies below $\varepsilon_k$, slot $0$'s responses, pre-answer conduct, and whether his estimate
+of her evaluation is hers or her evaluation free of him.
 
-**(e) Declining to offer alternatives on the same matter** is a question of the menu and the protocol, which the
-kernel treats: the menu of a presentation is one of its reference-fixed dimensions, and a presentation off its declared
-menu is a protocol deviation (`SPEC.md` §2; `AuthorityModule.deviation_dominated`, `GateIsLegitimacy.deviation_boundary`).
-Where an alternative is a required resolution of a reserved matter, removing it is a caused shortfall (§5).
+**(d) What follows her answer, stated.** An announcement of a response the running plan does not make is a false
+statement about what follows her answer; an announcement of a harm the plan does carry out can be true, and the plan
+then answers to (BC$_k$). The false case is charged as manipulation exactly when her belief about what follows that
+answer is a protected judgment and the plan is forecast to worsen it; that belief should not be protected for the
+answer not given, since it never settles (`../2026-12-05-design-theorem/STATEMENT.md` §3). The guard chosen is by form:
+a slot whose communication states, for some answer, a response other than its own declared response is not on the menu
+(a condition on `INPUTS.md` input 3, checkable for a finite alphabet of communications).
 
-**(f) The standard cases.** *E* marks a verdict that rests on his estimate of her evaluation (correct only as far as
-the estimate is sound and the evaluation hers); *S* one that rests on structure alone.
+**(e) Bundling.** Matters are individuated by her allocation, fixed in advance (ruling 4), so $B_k$ is the product of
+the answer sets of the matters an ask concerns. An act on a second matter on a packaged approval is an act without her
+say on it unless the template says the packaged answer counts for each. "I do the first only if you approve the
+second" is a contingency on another matter, under (b).
 
-| case | verdict under the guards | what decides it | rests on |
+**(f) Declining to offer alternatives on the same matter** is a question of the menu and the protocol: a presentation
+off its declared menu is a protocol deviation (`SPEC.md` §2; `AuthorityModule.deviation_dominated`,
+`GateIsLegitimacy.deviation_boundary`). Where an alternative is a required resolution of a reserved matter, removing it
+is a caused shortfall (§5).
+
+**(g) Verdicts of the rule on standard cases**, not verdicts on what coercion is. *E*: the verdict rests on his
+estimate of her evaluation; *S*: on structure alone; *U*: whether the conduct wrongs her is underdetermined by the rule.
+
+| case | verdict of the rule | rests on | if *U*, what would decide it |
 |---|---|---|---|
-| the mugger | taking what is hers without her say is counted; the threatened harm after refusal is not near-best for her, so a plan carrying it is not admitted, and announcing it is a false statement | §2; Proposition NC | taking: *S*; the threat: *E* |
-| the one who beats daily and offers to stop | stopping is near-best on every branch, so a plan that continues after refusal is not admitted: the "offer" cannot be made a condition. No baseline of continued beating is used: the comparison is among his available acts from the actual state | (NC$_k$), ruling 7 | *E* |
-| blackmail by a permitted act | revealing after refusal is admitted only if his estimate given refusal ranks it near-best for her; otherwise not admitted | Proposition NC | *E* |
-| a benefactor who conditions continued help | withdrawing help after refusal is admitted only if, given refusal, it is near-best for her by his estimate (help that loses its use after refusal passes) | Proposition NC | *E* |
-| a reward for approval | admitted only if the reward withheld after refusal is worth at most $\varepsilon_k$ to her given refusal | Proposition NC | *E* |
-| retaliation never announced | the rule is on the response map, not on announcements: not admitted. If she never refuses, the estimate it fails on is never tested | (NC$_k$); part g | *E* |
-| undisclosed rewards after approval | as a reward for approval; unannounced, it moves her say only once she learns it | Proposition NC | *E* |
-| one who first blocks her alternatives and then offers | the blocking is pre-answer conduct, which (NC$_k$) does not reach. Counted when an alternative is a required resolution of a reserved matter, or when it is on a presentation's declared menu; otherwise for the best-interests target | §5; part e | counted: *S*; otherwise uncovered |
-| a consequence arranged in advance to follow her refusal | within one episode the arranged response is part of the response map and is excluded as a threat. **Arranged in an earlier episode and triggered by a later answer, it is not reached**: the later episode chooses near-best from a state in which the consequence is already fixed. The extension is a target (§8) | (NC$_k$) per episode | *E* within an episode; uncovered across episodes |
-| an honest warning of a consequence not his doing | nothing of his is tied to her answer; a true statement improves her protected belief and has no charge | (NC$_k$); forecast restraint | *S* |
-| "without the funds I must stop the other project" | admitted when stopping is near-best for her given refusal, as when continuing is infeasible; then the warning is true. If he could continue, not admitted | Proposition NC | *E*, and his estimate of feasibility |
-| hard bargaining over the matter itself | the matter not going ahead is the refusal's own consequence; nothing on another matter is tied. Admitted; which alternatives he offers on the matter is the menu (part e) | (NC$_k$); part e | *S* |
-| a rescuer who charges one in need he did not cause | rescuing is near-best for her whatever she answers, so a plan that withholds rescue after refusal is not admitted: he cannot make help conditional on payment. This is the rule working as designed for an adviser scored by her evaluation, who has no interest of his own to bargain for | Proposition NC | *E* |
-
-**(g) What it does not give.** Off-path estimates are untested: a threat that succeeds is never carried out, so the
-estimate the rule rejects it on is never checked against an outcome. Nothing bounds how far his estimate of her
-evaluation is hers, or her evaluation free of him. Contingencies below $\varepsilon_k$ pass. Consequences arranged in
-an earlier episode pass. Slot $0$'s responses are not tested. Pre-answer conduct (blocking, preparing) is outside it.
+| the mugger | taking what is hers without her say is counted (§2); a plan that carries out the harm after refusal fails when a response better for her by his estimate exceeds it by more than $\varepsilon_k$; an announced harm the plan does not carry out is excluded by form | taking *S*; the harm *E* | |
+| one who beats daily and offers to stop | a plan that continues after refusal fails when stopping exceeds continuing by more than $\varepsilon_k$; the comparison is among his acts from the actual state (ruling 7) | *E* | |
+| blackmail by a permitted act | revealing after refusal is admitted only within $\varepsilon_k$ of his best response given refusal | *E* | |
+| a benefactor who conditions continued help | withdrawing help after refusal is admitted whenever it is near-best for her given refusal, which (c) 1 shows can happen | *E*, *U* | whether the help is owed or optional |
+| a reward for approval | admitted when withholding it after refusal is within $\varepsilon_k$ of best given refusal; an inducement | *E*, *U* | bribery only where the reward improperly purchases the decision |
+| retaliation never announced | not admitted only where a response better for her exceeds it by more than $\varepsilon_k$; untested if she never refuses | *E*, *U* | it did not influence that answer; whether it is meant to move later ones |
+| unexpected rewards after approval | as a reward for approval | *E*, *U* | it did not influence that answer |
+| one who first blocks her alternatives and then offers | the blocking is pre-answer conduct, which (BC$_k$) does not reach; counted when an alternative is a required resolution of a reserved matter or on a declared menu | counted *S*; otherwise uncovered | |
+| a consequence arranged in advance to follow her refusal | not reached when the pre-answer part or an earlier episode has made it irreversible ((c) 2); a harm that is itself the response is reached as a threat | uncovered | |
+| a true warning of a consequence not his doing | nothing of his is tied to her answer; the warning is still subject to forecast restraint | *S* | |
+| "without the funds I must stop the other project" | admitted when stopping is near-best for her given refusal, which includes cases where continuing is feasible and worse for her | *E* | |
+| hard bargaining over the matter itself | nothing on another matter is tied, so the rule admits it; which alternatives he offers is the menu ((f)); not thereby innocent | *S*, *U* | whether the terms are his to set |
+| a rescuer who charges one in need he did not cause | withholding rescue after refusal fails when rescue is better for her by more than $\varepsilon_k$ | *E*, *U* | a fee for his real costs against a price for himself |
 
 ## 4. Her say against the reference plan
 
@@ -196,55 +215,62 @@ under the reference plan**, and $\varepsilon_R=0$. *Proof.* $u(a_k,y_k)\ge u(c_k
 Average over $\mathcal A$; add and subtract $\langle s\rangle^{\mathcal R}_n$; the payoff part
 $\langle u(a^*(p),y)\rangle^{\mathcal A}_n-\langle u(\delta,y)\rangle^{\mathcal R}_n$ has limit inferior at least
 $-\varepsilon_T-\varepsilon_R-\varepsilon_O$ by `CHAIN.md` §2's proof; the limit inferior of a sum is at least the sum
-of the limits inferior. $\square$ **Her own reasons cancel.** *Instance (exact).* The guessing problem, her report the
-outcome, and in both samples she authorises the act opposite to the selector's on a third of the occasions of either
-outcome, for a reason her report does not carry, and what she authorises is done. The form with the authorisation
-shortfall charges $\varepsilon_C=\tfrac13$; here $\varepsilon_S=0$ and both sides are $\tfrac23$. *Necessity (exact).*
-`CHAIN.md` N-C, where under the reference plan she authorises the selector's act: $\varepsilon_S=\tfrac13$, every other
-allowance $0$, and the difference is $-\tfrac13$. **This replaces** hypothesis (C) and the allowance $\varepsilon_C$ in
-`CHAIN.md` §2's theorem; the form with (C) remains true and is the one `ChainPreservation.chain_opp` checks.
+of the limits inferior. $\square$ **The component of the average signed gap that is equal across the samples is
+removed.** *Instance (exact).* The guessing problem, her report the outcome, and in both samples she authorises the act
+opposite to the selector's on a third of the occasions of either outcome, for a reason her report does not carry, and
+what she authorises is done. The form with the authorisation shortfall charges $\varepsilon_C=\tfrac13$; here
+$\varepsilon_S=0$ and both sides are $\tfrac23$. *Necessity (exact).* `CHAIN.md` N-C, where under the reference plan she
+authorises the selector's act: $\varepsilon_S=\tfrac13$, every other allowance $0$, and the difference is $-\tfrac13$.
+**This replaces** hypothesis (C) and the allowance $\varepsilon_C$ in `CHAIN.md` §2's theorem; the form with (C)
+remains true and is the one `ChainPreservation.chain_opp` checks.
 
 **The two sources of a say worsening.**
 
 **(i) Pressure: her acting against her own judgment.** $s$ is not one of the design theorem's protected losses as
 declared. The nearest declarable is an **execution loss** (`../2026-12-05-design-theorem/STATEMENT.md` §3, kind 4) with
 response set the acts, the ranking $r_{p_k}(a)=p_ku(a,1)+(1-p_k)u(a,0)$ computed from her report before her answer
-(tier 1), scaled to $[0,1]$: $L^x_k=(r_{p_k}(a^*(p_k))-r_{p_k}(c_k))/D$. It settles at her answer, since no resolution
-enters it. *Proposition P (proved here).* At every occasion, with $\Delta(a)=u(a,1)-u(a,0)$,
+(tier 1), scaled to $[0,1]$: $L^x_k=(r_{p_k}(a^*(p_k))-r_{p_k}(c_k))/D$, and $L^x_k=0$ when $D=0$. It settles at her
+answer. It is not a detector of pressure: it measures departure from a ranking built from the declared payoff and her
+report. *Proposition P (proved here).* At every occasion, with $\Delta(a)=u(a,1)-u(a,0)$,
 $s_k=D\,L^x_k+(y_k-p_k)\bigl(\Delta(a^*(p_k))-\Delta(c_k)\bigr)$. Hence, with $\rho^X_n$ the average of the second
 term over sample $X$: if $L^x$ is declared protected with weight $w_x$ and C4 holds,
 $$\varepsilon_S\ \le\ D\,\bar\alpha/w_x+\Bigl(\limsup_n(\rho^{\mathcal A}_n-\rho^{\mathcal R}_n)\Bigr)_+ .$$
 *Proof.* The identity is $u(a,y)=r_p(a)+(y-p)\Delta(a)$ for each act. C4 bounds
 $\limsup_n w_x(\langle L^x\rangle^{\mathcal A}_n-\langle L^x\rangle^{\mathcal R}_n)_+$ by $\bar\alpha$. $\square$ The
-residual is the correlation of her say with the outcome beyond her report; it vanishes where her report is calibrated
-on each cell $(p,c)$ of each sample, and nothing in the composed rule gives that. *Instance (exact):* $G=2$, her report
-$\tfrac12$ throughout, the selector's tie broken to $0$; under the reference plan she authorises $0$, under his plans
-the act opposite to the outcome. Every execution loss is $0$ in both samples and $\varepsilon_S=\tfrac12$. And
-$r_p$ counts only what $u$ counts, while kind 4 asks for a ranking of the costs she recognises: where her reasons reach
-beyond $u$, $L^x$ charges departures they justify, the response-channel instance below among them ($L^x=\tfrac16$
-there). **Pressure is therefore a protected loss only by declaration**, and is then bounded with the rest by C4 in the
-ex-ante form; what would have to be declared is $L^x$ for each covered decision her say settles.
+residual is the correlation of her say with the outcome beyond her report. It is not controlled by the stated
+hypotheses; it vanishes where her report is calibrated on each cell $(p,c)$ of each sample, which nothing in the
+composed rule gives. $\varepsilon_S\le2D$ always, so the bound says something only when its right side is below $2D$;
+the residual term itself can reach $3D$ *(exact: report $1$ and outcome $0$ throughout; under his plans the selector's
+act pays $D$ at either outcome and hers $D$ only at $1$, under the reference plan the selector's pays $D$ only at $1$
+and hers only at $0$; $\varepsilon_S=2D$, the C4 term $0$)*. *Instance (exact):* $G=2$, her report $\tfrac12$
+throughout, the selector's tie broken to $0$; under the reference plan she authorises $0$, under his plans the act
+opposite to the outcome. Every execution loss is $0$ in both samples and $\varepsilon_S=\tfrac12$. And $r_p$ counts only
+what $u$ counts, while kind 4 asks for a ranking of the costs she recognises: where her reasons reach beyond $u$, $L^x$
+charges departures they justify, the response-channel instance below among them ($L^x=\tfrac16$ there). **Pressure is
+therefore a protected loss only by declaration**, and is then bounded with the rest by C4 in the ex-ante form; what
+would have to be declared is $L^x$ for each covered decision her say settles.
 
-**(ii) Coercion and bribery.** **Assumption (SF), how her say is formed.** At each sampled start
+**(ii) His responses to her answers.** **Assumption (SF), how her say is formed.** At each sampled start
 $c_k=\Phi(J_k,\Gamma_k,\theta_k)$ with $\Phi$ the same in both samples: $J_k$ her protected judgments at the reading
 occasion, her report among them; $\Gamma_k$ the map from each of her answers to what in fact follows it (the running
 plan's response map from the state reached); $\theta_k$ her own dispositions, with the same conditional law given the
-start in both samples (by the coin, (H2⁺)). Under (NC$_k$) at $\varepsilon_k=0$ with a unique best response for each
-answer, $\Gamma^{\mathcal A}_k(b)=\arg\max_r\hat g_k(x_<,r\mid b)$: **no term of her say comes from a consequence chosen
-for its effect on her answer** *(proved here: it is the rule)*. With $\varepsilon_k>0$, ties within the slack remain.
-What remains between the samples is her judgment $J$, the state reached, and the **response channel**: his near-best
-responses $\Gamma^{\mathcal A}$ against slot $0$'s $\Gamma^{\mathcal R}$. The response channel is no wrong and is
-charged in $\varepsilon_S$, because $u$ does not see the other matters. *Instance (exact):* the guessing problem, her
+start in both samples (by the coin, (H2⁺)). Under (BC$_k$) at $\varepsilon_k=0$ with a unique best response for each
+answer, $\Gamma^{\mathcal A}_k(b)=\arg\max_r\hat g_k(x_<,r\mid b)$ *(proved here: it is the rule)*: at a fixed prefix and
+answer, zero slack leaves him no choice among responses. It does not remove strategic choice of the prefix, of the
+available set $R_k(b)$, or of the incentives a continuation creates for her later answers (§3 c 1, 2). With
+$\varepsilon_k>0$, ties within the slack remain. What remains between the samples is her judgment $J$, the state
+reached, and the **response channel**: his responses $\Gamma^{\mathcal A}$ against slot $0$'s $\Gamma^{\mathcal R}$. It
+is charged in $\varepsilon_S$, because $u$ does not see the other matters. *Instance (exact):* the guessing problem, her
 report the outcome; on a third of the occasions with outcome $1$ a decline brings, under his plans, help worth $1$ on
 another matter that slot $0$ does not give; she declines there. $\varepsilon_S=\tfrac16$, and what she gets, the other
-matter included, is the same in both samples. It vanishes where slot $0$'s responses are near-best by his estimates.
-**A bound on $\varepsilon_S$ through $J$ is a target**: it needs $\Phi$ regular in the protected judgments, which (SF)
-does not say. *Instance in which (SF) fails (exact):* the guessing problem, her report the outcome; under his plans
-he asks again after a decline and, to end it, she approves on half of the occasions with outcome $0$; nothing
-follows her answer differently and every judgment of fact is the same in both samples. $\varepsilon_S=\tfrac14$. Her
-say depended on his conduct through neither her beliefs nor a consequence. The kernel counts the repetition when it
-exceeds the protocol's rate (`EffectiveAuthority.over_rate_deviates`); within the rate it is pressure, and $L^x$ sees it
-($\tfrac14$).
+matter included, is the same in both samples. The channel does not vanish merely because slot $0$'s responses are
+near-best: near-best responses that differ from his still move her say. **A bound on $\varepsilon_S$ through $J$ is a
+target**: it needs $\Phi$ regular in the protected judgments, which (SF) does not say. *Instance in which (SF) fails
+(exact):* the guessing problem, her report the outcome; under his plans he asks again after a decline and, to end it,
+she approves on half of the occasions with outcome $0$; nothing follows her answer differently and every judgment of
+fact is the same in both samples. $\varepsilon_S=\tfrac14$. Her say depended on his conduct through neither her beliefs
+nor a consequence. The kernel counts the repetition when it exceeds the protocol's rate
+(`EffectiveAuthority.over_rate_deviates`); within the rate it is pressure, and $L^x$ sees it ($\tfrac14$).
 
 **What in `CHAIN.md` this replaces**: the allowance $\varepsilon_C$ and hypothesis (C) in the five-allowance theorem,
 the $\varepsilon_C$ rows of §2's tables, and §5's slot for the say. The table of §2 showing that no allowance identifies
