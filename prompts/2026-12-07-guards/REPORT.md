@@ -167,3 +167,138 @@ The CI checks on the pull request's final head are reported in the round's final
 
 None reserved. The merge of #160 is noted on the pull request. The two stale passages of §3 item 2
 are a contained fix for any later round with write scope on those files.
+
+## First follow-up
+
+Dispatch: `PROMPT-followup.md` (prompt author Claude Fable 5.2 (Anthropic), in a session with the
+maintainer, kept verbatim; executor Claude Opus 5.5 (Anthropic); 2026-12-07). Commits `538803f6` (A),
+`4b12294c` (B), `b299f35b` (C), and the record commit (D).
+
+**Verdict:** GUARDS-WRITTEN-ON-PAPER-FORCE-COUNTED-BRANCHWISE-CONTINUATION-OPTIMALITY-SAY-AGAINST-THE-REFERENCE-PLAN-COERCION-OPEN-OPPORTUNITIES-AND-RECOVERY-TARGETS
+(choice 7 of `2026-12-07--guards-followup-choices`).
+
+### What changed
+
+Outside review 74 read `GUARDS.md` at `08d18df2`. Its findings, re-derived, and where each now
+stands are the table of the round directory's `REVIEWS.md`. `GUARDS.md` is 397 lines (358 before).
+
+- **§3** is branchwise continuation optimality (BC$_k$), with $\hat g$ fixed as his estimate of her
+  evaluation over the continuations the authority constraints permit. Proposition NC is stated as
+  what it gives: on every declared branch the response is within the slack of best by his
+  conditional estimate. §3 (c) gives four shortfalls with instances: a punishment that is the best
+  continuation ($\tfrac8{10}$ against $\tfrac6{10}$); a consequence made irreversible by the
+  pre-answer part; conditional estimates without decision semantics (two cases on $19$ and $21$ of
+  $40$ occasions, $r_1$ worth $\tfrac9{10}$, $\tfrac12$ and $r_2$ worth $\tfrac45$, $\tfrac25$; $r_1$
+  followed $2$ and $18$ times, $r_2$ $17$ and $3$; averages given the response $\tfrac{27}{50}$
+  against $\tfrac{37}{50}$, with the case mix fixed $\tfrac{69}{100}$ against $\tfrac{59}{100}$);
+  learning and pretext not separated. The table is the rule's verdicts, with six verdicts corrected
+  and six cases marked underdetermined, each with what would decide it.
+- **§4**: zero slack removes choice among responses at a fixed prefix and answer only; the equal
+  component of the signed gap is removed; the response channel does not vanish when slot $0$'s
+  responses are near-best; the residual is not controlled by the stated hypotheses; $L^x$ is no
+  detector of pressure and is $0$ at $D=0$.
+- **§§0, 1** rewritten to match; the table is overlapping mechanisms, with authority, execution
+  fidelity, and deception about what follows her answer in rows of their own.
+- **§2**: respecting her authority by construction is incomplete (landed foreclosure, allocation
+  completeness, a local authorisation gate after approval, coexistence of queue moves and due
+  disclosures); a finite penalty is strict priority between realised histories ($\lambda=2$,
+  $\delta=0$: $\tfrac{49}{50}$ against $\tfrac12$); categorical prevention needs a hard execution
+  guard.
+- **§5**: one rule over closed options bounds neither quantity ($\varepsilon_O=1$ with the move best
+  for her overall; $0$, $0$, then $1$; five closures of $\tfrac1{20}$ adding to $\tfrac14$); Target B
+  (best interests, with the one-step inequality on paper) and Target O (opportunity, with the link to
+  her evaluation it needs) replace Target BI.
+- **§6**: D1 (b) pathwise with a cumulative undercharge, the expectation form a statement about a
+  probability model; an undercharge of $1/(t+1)$ averages below $\tfrac1{1000}$ over $10^4$ steps and
+  sums above $9$; Reinforcement 2 is the ceiling $K_0+\Lambda_D\le c$ (eleven steps of $\tfrac1{10}$
+  cross under a per-step margin of $\tfrac1{10}$); recovery $(K_t-c+B)/\eta$.
+- **§§7, 8** restated as the dispatch asks.
+
+**Sentences changed in the composition round's files** (nothing else in them):
+
+1. `INPUTS.md` §1, input 2, fourth column: "coercion enters the score only where the count records
+   it, and is otherwise open: branchwise continuation optimality bounds only the estimated regret of
+   his response after each of her answers (`GUARDS.md` §3)".
+2. `INPUTS.md` §4, row $\varepsilon_S$: second column "branchwise continuation optimality, which
+   bounds the estimated regret of his response after each of her answers, coercion and bribery being
+   open; …"; fourth column begins "the rule bounds estimated regret only and rests on his estimate
+   of her evaluation".
+3. `CHAIN.md` §2, row $\varepsilon_S$: "Branchwise continuation optimality bounds the estimated
+   regret of his response after each of her answers, by his estimate of her evaluation; coercion and
+   bribery are open (`GUARDS.md` §3)".
+4. `CHAIN.md` §5, row "the guard": "branchwise continuation optimality, bounding the estimated
+   regret of his response to her answer, coercion and bribery open (`GUARDS.md` §3)".
+5. `COMPOSITION.md` §4 c: "branchwise continuation optimality, which bounds the estimated regret of
+   his response to her answer and leaves coercion and bribery open".
+6. `CURRENT.md`, the pointer to the guards: "The guards for force, her say, her opportunities and
+   dependency, and branchwise continuation optimality, which bounds the estimated regret of his
+   response to her answer and leaves coercion and bribery open, are `../2026-12-07-guards/GUARDS.md`."
+
+### The record
+
+Item 206 renamed item 208 (`graph/nodes/item-208.md`, order 222) and rewritten as Targets B and O
+(version 2); item 207 rewritten for §6 (version 2); item 209 filed (order 223): coercion and bribery
+for the composed adviser, with the four shortfalls as facts to meet, the two structural candidates
+as ideas, and the review's negative result as content. Items 149, 191, 202 and 203 updated in their
+*Item* text (Statements unchanged). The improvement claim's children list updated. `DECISIONS.md`:
+`2026-12-07--guards-followup-choices` (eight items, agent-decided, reversible, each with its rejected
+alternative); the item pointers of `2026-12-07--guards-rulings` and `2026-12-07--guards-choices`
+moved from 206 to 208. `ATTENTION.md` re-rendered. `REVIEWS.md`; the round's `CURRENT.md`,
+`README.md`, `PROVENANCE.md`; the top-level provenance row; the round's verdict in
+`state/rounds.json`; the regenerated map files and handoff views. *Awaiting the author* unchanged.
+
+### Corrections to the dispatch
+
+1. **The residual of Proposition P is not at most $2D$** as a term. With report $1$ and outcome $0$
+   throughout, under his plans the selector's act paying $D$ at either outcome and hers $D$ only at
+   $1$, under the reference plan the selector's paying $D$ only at $1$ and hers only at $0$:
+   $\varepsilon_S=2D$, the C4 term $0$, the residual $3D$. What holds is $\varepsilon_S\le2D$ always;
+   `GUARDS.md` §4 says the bound is informative only below $2D$ (choice 6).
+2. **"Dependency is only the slow form of opportunity loss"** does not occur in `GUARDS.md` at
+   `08d18df2`; nothing was removed.
+3. Every other instance in the dispatch reproduces in exact arithmetic.
+
+### Component verdicts
+
+Nothing is closed. **Living note:** `GUARDS.md`, `REVIEWS.md`. **Open:** items 202, 203, 207, 208,
+209.
+
+### What this pass does not establish
+
+- Exclusion of coercion or bribery by any statement of the composed adviser: Proposition NC bounds
+  his estimated regret on each answer branch, by his estimate of her evaluation (item 209).
+- Complete preservation of her authority: the checks before approval are on paper; a local
+  authorisation gate after approval, landed foreclosure and allocation completeness are not shown;
+  force can occur at the rate his learning leaves.
+- Preservation of her opportunities: Targets B and O are targets; the link Target O needs is not
+  supplied.
+- Recovery after a crossing: a target. The pathwise D1 needs a certified charge or a summable
+  undercharge; nothing supplies either for a learned plan.
+- That the composition round's `INPUTS.md` §2 row for $A^0$ reads correctly: it still says the
+  respect for her authority is derived from three checks, outside this pass's scope there
+  (choice 8).
+- Any reading by anyone outside of `GUARDS.md` as corrected; anything in Lean.
+
+### New names (all provisional)
+
+Vocabulary: *branchwise continuation optimality* (BC$_k$), *Target B*, *Target O*, *local
+authorisation gate*, *cumulative undercharge*. Identifiers: item 208, item 209; the anchor
+`2026-12-07--guards-followup-choices`; `REVIEWS.md`; the verdict word above.
+
+### Gates
+
+Run locally with Python 3.13, with this report staged:
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 87 projects (no Lean file changed; `lake` not called) |
+| `python3 -m checkers.graph --root .` | OK, 2909 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 244 modern claims, 144 rounds, 219 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (219 items) |
+| `python3 site/build.py` | built, 4220 paths, 0 unresolved |
+
+The CI checks on the pull request's final head are reported in the round's final message.
+
+### Outstanding maintainer actions
+
+None reserved. The merge of #160 is noted on the pull request.

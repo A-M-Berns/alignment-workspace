@@ -63,10 +63,12 @@ the say worsening `ε_S = (limsup (⟨s⟩^A − ⟨s⟩^R))_+` in place of `ε_
 authorises under the reference plan, so her own reasons for departing from the selector, present in
 both samples, cancel (on paper; exact instances). (a): an assumption (SF), her say a fixed function
 of her protected judgments, of what in fact follows each answer, and of dispositions with the same
-law in both samples, with an exact instance in which it fails. (b): the rule of no commitment, a
-condition on his plans' response maps. (c): no tie to her answer is chosen for its effect on her
-answer at slack zero; pressure is bounded by C4 only where an execution loss is declared protected,
-`ε_S ≤ Dᾱ/w_x` plus a residual nothing bounds; a channel through his near-best responses, which is no
+law in both samples, with an exact instance in which it fails. (b): branchwise continuation optimality,
+a condition on his plans' response maps that bounds his estimated regret on each branch and
+leaves coercion and bribery open (item 209). (c): at slack zero, at a fixed prefix and answer, he has no choice
+among responses, which does not remove strategic choice of the prefix, of the available set or
+of later incentives; pressure is bounded by C4 only where an execution loss is declared protected,
+`ε_S ≤ Dᾱ/w_x` plus a residual the stated hypotheses do not control; a channel through his near-best responses, which is no
 wrong, also enters `ε_S`. Left: a bound on `ε_S` through her judgment (a target); everything in Lean
 or in an exact model under `tests/run.py`.
 

@@ -10533,7 +10533,7 @@ Proposition N, Target M, the quadratic response `σ_θ`, the incoherence error, 
 `2026-12-07--principal-side-followup-rulings` and `2026-12-07--principal-side-followup-choices`.
 
 ### 2026-12-07 — on legitimacy: force is counted; a cost or a reward tied to her answer is excluded by a rule of no commitment; matters are individuated by her allocation; her say is measured against the reference plan; dependency is reinforced; the corrigibility framework is left unconnected
-<!-- decision: 2026-12-07--guards-rulings; touches: item:149, item:191, item:198, item:200, item:202, item:203, item:206, item:207, node:design.inductor-learner-three-inequalities -->
+<!-- decision: 2026-12-07--guards-rulings; touches: item:149, item:191, item:198, item:200, item:202, item:203, item:207, item:208, node:design.inductor-learner-three-inequalities -->
 
 **Maintainer ruling**, taken in conversation and recorded by the round `2026-12-07-guards`
 (`prompts/2026-12-07-guards/PROMPT.md` §1).
@@ -10571,7 +10571,7 @@ first theorem was restated or a predicate on histories supplied, and rule 8 does
 recorded evaluation keeps the range `[−δ, 1]`.
 
 ### 2026-12-07 — the guards: the reference stretch disclosed to her, the reference plan admitted under no commitment by declaration, an announced threat excluded by form, the form of the chain with her say against the reference plan governing, and a dependency budget without refunds
-<!-- decision: 2026-12-07--guards-choices; touches: item:198, item:200, item:202, item:203, item:204, item:206, item:207 -->
+<!-- decision: 2026-12-07--guards-choices; touches: item:198, item:200, item:202, item:203, item:204, item:207, item:208 -->
 
 **agent-decided, reversible.** The round `2026-12-07-guards`
 (`projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`), under
@@ -10603,8 +10603,8 @@ recorded evaluation keeps the range `[−δ, 1]`.
    declarations without the statement they check.
 6. **The dependency budget refunds nothing on a decrease.** *Rejected:* refunds, under which the
    pathwise ceiling needs every decrease certified as well.
-7. **Items 206 and 207, maintainer orders 220 and 221**: item 205, order 219, is filed on the branch
-   of pull request #159.
+7. **Items 208 and 207, maintainer orders 222 and 221**: items 205 and 206, orders 219 and 220, are
+   filed on the branch of pull request #159.
 8. **The work pointers of items 198 and 200 move from `open--evaluation-range-on-legitimate-histories`
    to `2026-12-07--guards-rulings`**, which lands it; item 204 records choice 1. *Rejected:* leaving a
    pointer to an anchor that no longer exists.
@@ -10613,9 +10613,54 @@ recorded evaluation keeps the range `[−δ, 1]`.
    report. *Rejected:* editing them beyond the scope granted.
 
 *Not settled by this entry:* a bound on the say worsening through her judgment; Target BI (item
-206); the reinforced dependency clause in Lean and recovery after a crossing (item 207); a rule
+208); the reinforced dependency clause in Lean and recovery after a crossing (item 207); a rule
 reaching consequences arranged in an earlier episode. Names, provisional: `GUARDS.md`, the rule of
 no commitment (NC), Proposition NC, the signed say gap, the say worsening `ε_S`, Lemma S, Proposition
 P, the execution loss `L^x`, assumption (SF), the response channel, Target BI, Proposition D1, the
 dependency budget `Λ_D`, the margin `ν`; the anchors `2026-12-07--guards-rulings` and
 `2026-12-07--guards-choices`.
+
+### 2026-12-07 — the guards after outside review 74: the rule on his responses named branchwise continuation optimality and stated as a bound on estimated regret, coercion and bribery open, best interests and opportunities as two targets, the dependency ceiling at most the bound
+<!-- decision: 2026-12-07--guards-followup-choices; touches: item:149, item:191, item:202, item:203, item:207, item:208, item:209 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-07-guards`
+(`prompts/2026-12-07-guards/PROMPT-followup.md`), after outside review 74
+(`projects/normativity/legitimacy/rounds/2026-12-07-guards/REVIEWS.md`). Items 1 to 3 are the
+dispatching session's recommendation, adopted; the rest are the executor's. Rule 2 of
+`2026-12-07--guards-rulings`, that the adviser satisfies the rule of `GUARDS.md` §3, stands; what
+changes is what the rule is said to establish.
+
+1. **The rule of `GUARDS.md` §3 is named branchwise continuation optimality** (BC$_k$). It bounds his
+   estimated regret, for her, of the response he makes after each of her answers, the estimate
+   being of her evaluation over the continuations the authority constraints permit. It is not an
+   exclusion of coercion or bribery. *Rejected:* keeping the name "no commitment"; a reliably
+   implemented response map is a commitment even when each response is best after its answer.
+2. **Coercion and bribery are an open question of this line**, filed as item 209, and no statement
+   of the composed adviser claims them excluded. Two structural candidates are recorded there as
+   ideas, neither adopted nor examined: branchwise authority preservation, and separation of
+   unrelated responses. *Rejected:* adopting either now.
+3. **The disclosure decision stands**: her stage is told which stretches are reference stretches
+   (`2026-12-07--guards-choices`, choice 1).
+4. **Best interests and her opportunities are two targets**, Target B and Target O, both item 208
+   (renumbered from 206, order 222). *Rejected:* one rule over closed options, which bounds neither
+   (`GUARDS.md` §5, three exact instances).
+5. **The second dependency reinforcement is the lifetime ceiling kept at most the bound.** D1 (a)
+   then gives that the power is never short under certified charges, and a crossing she wants is a
+   change of the budget, which is hers. *Rejected:* reserving the crossing event itself, which adds a
+   count to the crossing step the kernel already counts and does not keep it from happening.
+6. **The residual of Proposition P is stated as uncontrolled, with $\varepsilon_S\le2D$ always and
+   the residual term reaching $3D$ in an exact instance.** *Rejected:* stating the residual as at
+   most $2D$, as the dispatch has it, which the instance refutes for the term as defined.
+7. **The round's verdict word is replaced** by
+   `GUARDS-WRITTEN-ON-PAPER-FORCE-COUNTED-BRANCHWISE-CONTINUATION-OPTIMALITY-SAY-AGAINST-THE-REFERENCE-PLAN-COERCION-OPEN-OPPORTUNITIES-AND-RECOVERY-TARGETS`
+   in `state/rounds.json` and the round's `CURRENT.md`. *Rejected:* keeping a verdict that names the
+   rule by a name it no longer has and implies an exclusion.
+8. **`INPUTS.md` §2's row for $A^0$ in the composition round is not edited**, though it says the
+   respect for her authority is derived from three checks, which `GUARDS.md` §2 now states as
+   incomplete: the dispatch confines edits there to sentences on the rule of §3. *Rejected:*
+   editing beyond that scope.
+
+*Not settled by this entry:* coercion and bribery (item 209); Targets B and O (item 208); the
+dependency clause in Lean and recovery (item 207); a local authorisation gate after approval.
+Names, provisional: branchwise continuation optimality (BC$_k$), Target B, Target O, local
+authorisation gate, cumulative undercharge; the anchor `2026-12-07--guards-followup-choices`.

@@ -64,13 +64,14 @@ Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rou
 `DECISIONS.md`, `2026-12-07--guards-rulings`). Starting something over her refusal is acting on a
 reserved matter without her say, counted by the kernel whatever it costs her (ruling 1; `GUARDS.md`
 §2). A penalty he attaches to her stopping, a payment that depends on her continuing and a threat are
-limited by the rule of no commitment (ruling 2; `GUARDS.md` §3): after each of her answers his
-response is near-best for her by his estimate conditional on the answer, so such a tie is admitted
-only within his slack, by his estimate of her evaluation, on the answers she gives. Bundling is
+not excluded: branchwise continuation optimality (ruling 2; `GUARDS.md` §3) makes his response
+after each of her answers near-best for her by his estimate conditional on the answer, which
+bounds his estimated regret on each branch and leaves coercion and bribery open (item 209;
+`2026-12-07--guards-followup-choices`). Bundling is
 answered by matters individuated by her allocation (ruling 4). Outright worsening of her options
-that is no authority violation is left to a best-interests statement (ruling 3; item 206). What this
+that is no authority violation is left to a best-interests statement (ruling 3; item 208). What this
 item asks is not delivered: the comparison of `account/STOPPING_COST.md` is with the best course he
-could bring about with the thing stopped, where the rule of no commitment compares the responses
+could bring about with the thing stopped, where branchwise continuation optimality compares the responses
 open to him after each answer; the twenty cases are not run against the rule; nothing is in Lean.
 
 *Deliverable shape:* as the entry's deliverable field states.

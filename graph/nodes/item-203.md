@@ -63,9 +63,10 @@ Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rou
 resolution of a reserved matter (loss, foreclosure, pre-emption, bypass, entrenchment, by
 declaration); it does not count an option that is not a required resolution, or an option on a
 matter he holds. By ruling, outright worsening of her options that is no authority violation is not
-a separate wrong with its own guard and is to be limited by a best-interests statement: near-best for
-her on every branch of her choice and over the options he closes, filed as item 206. Left: (a) to
-(c) of this item, through item 206.
+a separate wrong with its own guard and is to be limited by a best-interests statement. One rule does
+not give both: best interests (Target B) and an opportunity statement naming its link to her
+evaluation (Target O) are separate targets, filed as item 208. Left: (a) to
+(c) of this item, through item 208.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

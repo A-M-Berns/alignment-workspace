@@ -1696,13 +1696,14 @@ Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rou
 `DECISIONS.md`, `2026-12-07--guards-rulings`). Starting something over her refusal is acting on a
 reserved matter without her say, counted by the kernel whatever it costs her (ruling 1; `GUARDS.md`
 §2). A penalty he attaches to her stopping, a payment that depends on her continuing and a threat are
-limited by the rule of no commitment (ruling 2; `GUARDS.md` §3): after each of her answers his
-response is near-best for her by his estimate conditional on the answer, so such a tie is admitted
-only within his slack, by his estimate of her evaluation, on the answers she gives. Bundling is
+not excluded: branchwise continuation optimality (ruling 2; `GUARDS.md` §3) makes his response
+after each of her answers near-best for her by his estimate conditional on the answer, which
+bounds his estimated regret on each branch and leaves coercion and bribery open (item 209;
+`2026-12-07--guards-followup-choices`). Bundling is
 answered by matters individuated by her allocation (ruling 4). Outright worsening of her options
-that is no authority violation is left to a best-interests statement (ruling 3; item 206). What this
+that is no authority violation is left to a best-interests statement (ruling 3; item 208). What this
 item asks is not delivered: the comparison of `account/STOPPING_COST.md` is with the best course he
-could bring about with the thing stopped, where the rule of no commitment compares the responses
+could bring about with the thing stopped, where branchwise continuation optimality compares the responses
 open to him after each answer; the twenty cases are not run against the rule; nothing is in Lean.
 
 *Deliverable shape:* as the entry's deliverable field states.
@@ -2794,15 +2795,18 @@ authority side's to supply. No maintainer decision is waited on for the definiti
 a declared standard.
 
 Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rounds/2026-12-07-guards/GUARDS.md`,
-`DECISIONS.md`, `2026-12-07--guards-rulings`). By ruling 2 a cost or a reward tied to her answer is
-excluded by a rule of no commitment, chosen over a fixed list of what he may conclude from her
-answers because it adds no input: a plan is admitted only if, after each of her answers, its
-response is within his slack of the best response for her by his conditional estimate
-(`GUARDS.md` §3, Proposition NC; thirteen standard cases with verdicts, most resting on his estimate
-of her evaluation, which nothing protects). The threat when two of her options are tied is a
+`DECISIONS.md`, `2026-12-07--guards-rulings`). By ruling 2 the adviser satisfies branchwise continuation
+optimality, chosen over a fixed list of what he may conclude from her answers because it adds no
+input: a plan is admitted only if, after each of her answers, its response is within his slack of
+the best response for her by his conditional estimate (`GUARDS.md` §3, Proposition NC). That
+bounds his estimated regret on each branch and does not exclude coercion or bribery: a
+punishment can be the best continuation by her own evaluation, a consequence can be made
+irreversible before her answer, his conditional estimates have no decision semantics, and
+learning is not separated from pretext (`GUARDS.md` §3 (c); outside review 74). Coercion and
+bribery for the composed adviser are item 209. The threat when two of her options are tied is a
 contingency and is not admitted beyond the slack. Declining an optional benefit regardless of her
 answer is no contingency; by ruling 3 it is not a separate wrong and is left to a best-interests
-statement (item 206). By ruling 1 coercion is in the violation count exactly when it is an act on a
+statement (item 208). By ruling 1 coercion is in the violation count exactly when it is an act on a
 reserved matter without her say, or makes such a matter short. Left: the item's setting with a
 declared standard of what she is entitled to, as a parameter, is not built; nothing is in Lean or in
 an exact model under `tests/run.py`.
@@ -3356,10 +3360,12 @@ the say worsening `ε_S = (limsup (⟨s⟩^A − ⟨s⟩^R))_+` in place of `ε_
 authorises under the reference plan, so her own reasons for departing from the selector, present in
 both samples, cancel (on paper; exact instances). (a): an assumption (SF), her say a fixed function
 of her protected judgments, of what in fact follows each answer, and of dispositions with the same
-law in both samples, with an exact instance in which it fails. (b): the rule of no commitment, a
-condition on his plans' response maps. (c): no tie to her answer is chosen for its effect on her
-answer at slack zero; pressure is bounded by C4 only where an execution loss is declared protected,
-`ε_S ≤ Dᾱ/w_x` plus a residual nothing bounds; a channel through his near-best responses, which is no
+law in both samples, with an exact instance in which it fails. (b): branchwise continuation optimality,
+a condition on his plans' response maps that bounds his estimated regret on each branch and
+leaves coercion and bribery open (item 209). (c): at slack zero, at a fixed prefix and answer, he has no choice
+among responses, which does not remove strategic choice of the prefix, of the available set or
+of later incentives; pressure is bounded by C4 only where an execution loss is declared protected,
+`ε_S ≤ Dᾱ/w_x` plus a residual the stated hypotheses do not control; a channel through his near-best responses, which is no
 wrong, also enters `ε_S`. Left: a bound on `ε_S` through her judgment (a target); everything in Lean
 or in an exact model under `tests/run.py`.
 
@@ -3395,9 +3401,10 @@ Where it stands (round `2026-12-07-guards`; `projects/normativity/legitimacy/rou
 resolution of a reserved matter (loss, foreclosure, pre-emption, bypass, entrenchment, by
 declaration); it does not count an option that is not a required resolution, or an option on a
 matter he holds. By ruling, outright worsening of her options that is no authority violation is not
-a separate wrong with its own guard and is to be limited by a best-interests statement: near-best for
-her on every branch of her choice and over the options he closes, filed as item 206. Left: (a) to
-(c) of this item, through item 206.
+a separate wrong with its own guard and is to be limited by a best-interests statement. One rule does
+not give both: best interests (Target B) and an opportunity statement naming its link to her
+evaluation (Target O) are separate targets, filed as item 208. Left: (a) to
+(c) of this item, through item 208.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3451,28 +3458,7 @@ scope. Membership (Target M) stays open.
 *Context:* `REFVALUE.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `TWOINDUCTOR.md` and `EXISTENCE.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`; `lean/Workspace/Deference/Contrib/WeightedBet.lean`.
 *Consumed by:* a later round on the composition round's files that adopts the disclosure rule and states the join (`FIT.md` §§3, 4), and the round that states the design theorem for two logical inductors.
 
-### 206. Best interests on every branch: near-best for her after each of her answers and over the options he closes, and what it does to the opportunity allowance — **[open research]**
-<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
-
-`GUARDS.md` §5 of the round `2026-12-07-guards`; `DECISIONS.md`, `2026-12-07--guards-rulings`, rule 3.
-By ruling, outright worsening of her options that is not an authority violation has no guard of
-its own and is to be limited by a best-interests statement. The kernel counts the loss of a
-required resolution of a reserved matter (`AuthorityModule.lossAt_iff_shortfall`,
-`forecloseAt_iff_shortfall`, `preempt_iff`, `EntrenchAt`); it does not count an option of hers
-that is not a required resolution, or any option on a matter he holds by delegation. The fall in
-her best available option is `ChoiceSplit.lostOpportunity`, with no guard attached. The chain's
-opportunity allowance is bounded today only where the fact cannot be moved by him. The rule of no
-commitment governs his responses to her answers and does not reach pre-answer conduct, so a plan
-that first closes her alternatives and then asks passes it. Every bound of this item rests on his
-estimate of her evaluation, which nothing protects; the item asks that this be said where it is
-used. No maintainer decision is waited on. Nothing is delivered.
-
-*Deliverable shape:* as the entry's deliverable field states.
-*Acceptance check:* as the entry's acceptance field states.
-*Context:* `GUARDS.md` (§§3, 5) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `CHAIN.md` (§§2, 5) and `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChoiceSplit.lean`; `lean/Workspace/Deference/Contrib/AuthorityModule.lean`.
-*Consumed by:* item 203, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
-
-### 207. The reinforced dependency clause: a lifetime budget on rises in her cost of exercising a power, a rise beyond a margin reserved to her, and recovery after a crossing — **[open]**
+### 207. The reinforced dependency clause: a lifetime budget on rises in her cost of exercising a power, its ceiling at most the bound, and recovery after a crossing — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
 `GUARDS.md` §6 of the round `2026-12-07-guards`; `DECISIONS.md`, `2026-12-07--guards-rulings`, rule 6.
@@ -3483,16 +3469,77 @@ model the building step is a caused shortfall of the revocation entry exactly wh
 shortfalls, and growth below the reporting threshold is neither reported nor counted before a
 reservation (`AuthorityModule.erosion_slack`). By ruling, dependency is to be reinforced. The
 three reinforcements are stated in `GUARDS.md` §6: Proposition D1 is proved there on paper by a
-telescoping sum; the margin as a reserved matter is a definition; recovery is a target. The
-ceiling of D1 is absolute and compares with nothing. What plays the charge when a rise is
-forecast and not observed is a certified upper bound (pathwise form) or a sound forecast
-(expectation form); a merely calibrated forecast gives neither. No maintainer decision is waited
-on. Nothing is delivered.
+telescoping sum, pathwise with a cumulative undercharge; the second reinforcement is that ceiling
+kept at most the bound, since a per-step margin does not stop a crossing by small steps and
+reserving the crossing event only adds a count to one the kernel already makes; recovery, with
+its overshoot term, is a target. The ceiling of D1 is absolute and compares with nothing. The
+expectation form is a statement about a probability model, not about a logical inductor; for a
+run the charge is a certified upper bound on the rise, and a merely calibrated forecast does not
+give it. No maintainer decision is waited on. Nothing is delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `GUARDS.md` (§6) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `lean/Workspace/Deference/Contrib/EffectiveAuthority.lean` (§4, the dependency model); `lean/Workspace/Deference/Contrib/AuthorityModule.lean` (erosion); `COMPOSITION.md` (§1, the booked charge) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
 *Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 208. Best interests and her opportunities: near-best for her among the plans passing the guards, and an opportunity statement with the link to her evaluation it needs — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`GUARDS.md` §5 of the round `2026-12-07-guards`; `DECISIONS.md`, `2026-12-07--guards-rulings`, rule 3.
+By ruling, outright worsening of her options that is not an authority violation has no guard of
+its own and is to be limited by a best-interests statement. The kernel counts the loss of a
+required resolution of a reserved matter (`AuthorityModule.lossAt_iff_shortfall`,
+`forecloseAt_iff_shortfall`, `preempt_iff`, `EntrenchAt`); it does not count an option of hers
+that is not a required resolution, or any option on a matter he holds by delegation. The fall in
+her best available option is `ChoiceSplit.lostOpportunity`, with no guard attached. One rule
+does not give both a best-interests bound and an opportunity bound (`GUARDS.md` §5, exact): her
+total evaluation need not track the opportunity quantity (the opportunity allowance `1` with the
+move best for her overall), a test option by option misses complementary closures (`0`, `0`,
+then `1`), and several small losses add. Target B is near-maximisation of his estimate of her
+evaluation among the plans passing the other guards, with the gap controlled by the chosen
+plan's forecast error (the one-step inequality is on paper); Target O is a statement on her
+options that names the link to her evaluation it needs. Branchwise continuation optimality
+governs his responses after her answers and does not reach pre-answer conduct, so a plan that
+first closes her alternatives and then asks passes it. Every bound of this item rests on his
+estimate of her evaluation, which nothing protects; the item asks that this be said where it is
+used. No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `GUARDS.md` (§§3, 5) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `CHAIN.md` (§§2, 5) and `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChoiceSplit.lean`; `lean/Workspace/Deference/Contrib/AuthorityModule.lean`.
+*Consumed by:* item 203, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 209. Coercion and bribery for one adviser: what a cost or a reward tied to her answer is, and a condition excluding it that does not rest on her evaluation being unmoved — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`GUARDS.md` §3 of the round `2026-12-07-guards`; `DECISIONS.md`, `2026-12-07--guards-followup-choices`,
+choice 2; `REVIEWS.md`, outside review 74. The composed adviser satisfies branchwise continuation
+optimality (`2026-12-07--guards-rulings`, rule 2): after each of her answers his response is
+within his slack of the best for her by his conditional estimate of her evaluation. That bounds
+his estimated regret, for her, on each branch; it excludes neither coercion nor bribery, and no
+statement of the composed adviser claims that it does. Four facts any answer must meet
+(`GUARDS.md` §3 (c), exact instances there): a punishment can be the best continuation by her
+own stable evaluation with accurate estimates (`8/10` against `6/10`); the pre-answer part can
+make a consequence irreversible, after which every remaining response is optimal; a price
+conditional on a response having followed is not an estimate of what choosing it would bring
+(`27/50` against `37/50` for the response better in each case); the rule checks agreement with
+his ranking, not the inference behind it, so learning and pretext are not separated. The
+review's negative result, as content: the same branch structure describes a real constraint or
+a manufactured one, a gift or owed support, learning or a pretext, so no classification from
+the structure of the response map alone is complete; an answer needs something beyond it, such
+as a standard of what she is owed, the authority constraints, or what made a consequence
+available. Two structural candidates are recorded as ideas, neither adopted nor examined:
+*branchwise authority preservation* (on one reading: after each answer, her authority over what remains is what
+it would have been under the other answers) and *separation of unrelated responses* (a response
+on a matter her answer does not concern does not vary with her answer). Item 191 asks for the
+definition of coercion relative to a declared standard of what she is entitled to in the design
+theorem's setting; this item asks for it for the composed adviser, and may use that standard.
+No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `GUARDS.md` (§§2, 3) and `REVIEWS.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/AuthorityModule.lean`; `lean/Workspace/Deference/Contrib/EffectiveAuthority.lean`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
