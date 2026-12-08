@@ -4,10 +4,10 @@
 this page, from the hypotheses displayed and from results of `../2026-12-05-two-inductor-representation/` cited by name (its
 `RESULT.md` is "the result", whose §§2 and 3 give the setting, the notation and the record assumptions). *Target, not proved*: a
 statement to be proved. Nothing here is in Lean. The text carries the repairs of outside reviews 68 and 69 (`REVIEWS.md`), the
-second of which read §§4 c and 6; nobody outside has read it as it now stands. "The framework" is `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`. The rulings
-served are `DECISIONS.md`, `2026-12-07--one-adviser-composition-rulings` and
-`2026-12-07--trust-preservation-and-expected-charge-rulings`; the design choices are `2026-12-07--one-adviser-composition-design`
-and `2026-12-07--one-adviser-first-followup-design`. Trust preservation is `TRUST.md`; the principal weaker by class is `WEAKER.md`.
+second of which read §§4 c and 6, and its §§0 and 4 c are worded after outside review 70; nobody outside has read it as it now stands. "The framework" is `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`. The rulings
+served are `DECISIONS.md`, `2026-12-07--one-adviser-composition-rulings`, `2026-12-07--trust-preservation-and-expected-charge-rulings`,
+`2026-12-07--legitimacy-of-the-process-rulings` and `2026-12-07--process-level-and-slots-rulings`; the design choices are `2026-12-07--one-adviser-composition-design`
+and `2026-12-07--one-adviser-first-followup-design`. Trust preservation is `TRUST.md`; the chain is `CHAIN.md`; the inputs are `INPUTS.md`; the principal weaker by class is `WEAKER.md`.
 Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
@@ -38,8 +38,12 @@ $\min(1,\Lambda/\beta+\chi)$ (§6); one in truth safe comes into
 free use when what he does run produces the evidence against the candidates that charge it. The sampled-score comparison is with
 exploration plans only, over the episodes at which the plan was eligible. The exploration cost $p\,c_0$ is constant; a vanishing
 cost is a target (§7). Restraint is a condition on his forecasts, not on what happened to her judgment, and it is not called
-legitimacy: that name waits on the statement that her trust in her own judgment is preserved from the reference plan (`TRUST.md`).
-The long-run statements are targets or rest on proofs on paper; none is in Lean.
+legitimacy. The property stated beside it is trust preservation (`TRUST.md` §5): a property of the process and its run, in long-run
+averages over sampled stretches, which is not claimed to make any particular judgment of hers or any finite history trustworthy.
+How decision quality can be lost between her judgment and the act is `CHAIN.md`, whose allowances are performance quantities and
+classify no wrong. The bounds contain no bound on his capability and apply uniformly to advisers meeting the same declared
+interfaces, test-family obligations and environmental assumptions; the persistence of those under greater capability is a separate
+obligation. The long-run statements are targets or rest on proofs on paper; none is in Lean.
 
 ## 1. The composed rule
 
@@ -243,26 +247,29 @@ judgment: the day's prices are a function of the revealed record, and what ran i
 every plan that ran in episodes $k-H,\dots,k$ was admissible at its episode. *Proof.* What runs is slot $0$ (charge $0\le\alpha_k$)
 or a draw, admissible by Proposition M (2). $\square$ No learning and no hypothesis on his market is used.
 
-**The name.** Legitimacy is a property of the process, and a conclusion (`DECISIONS.md`,
-`2026-12-07--legitimacy-of-the-process-rulings`): a process is legitimate, in the qualified sense this line can reach, when it
-preserves trust in her judgments of fact relative to the reference plan, and a history is legitimate when such a process produced
-it. The trust property is the one this repository specifies as thin legitimacy, the value clause `ThinLegitimacy.Value`: for every
-finite decision problem, best-responding to her later credence does at least as well as every rule on the reference; the process
-*preserves* her self-trust and does not guarantee she has any. $\mathrm{FR}_k$ does not entail it: it is a condition on his
-forecasts, and it bounds the forecast worsening of the protected losses only, while the value clause quantifies over every decision
-problem (`TRUST.md` §3: one proper loss better under his plan, an even-odds bet worse by $\tfrac18$). The statement sought is that
-**the composed process is trust-preserving** (`TRUST.md` §5, Target TP): whatever her judgment under the reference plan loses
-against a declared rule, her judgment under his plan loses at most an allowance more, for covered decisions on questions that
-resolve, on average over sampled stretches. `TRUST.md` proves its deterministic core and marks the rest a target; `CHAIN.md` sets
-it beside the other two wrongs. The name, when earned, is *legitimacy for judgments of fact, preserved from the reference plan*;
-her evaluations and values are outside it and are the missing part.
+**The name.** Legitimacy is stated at the level of the process (`DECISIONS.md`, `2026-12-07--legitimacy-of-the-process-rulings`
+and `2026-12-07--process-level-and-slots-rulings`). The property this line states is **trust preservation**: a property of a process
+and its run, modelled on the value clause this repository specifies as thin legitimacy, `ThinLegitimacy.Value` (for every finite
+decision problem, best-responding to her later credence does at least as well as every rule on the reference), and stated in
+long-run averages over sampled stretches, for covered decisions on questions that resolve. It *preserves* the worth of her judgment
+and does not guarantee she has any; **it is not claimed to make any particular judgment of hers, or any finite history,
+trustworthy.** $\mathrm{FR}_k$ does not entail it: restraint is a condition on his forecasts, and it bounds the forecast worsening
+of the protected losses only, while the value clause quantifies over every decision problem (`TRUST.md` §3: one proper loss better
+under his plan, an even-odds bet worse by $\tfrac18$). The statement sought is that **the composed process is trust-preserving**
+(`TRUST.md` §5, Target TP): on average over sampled stretches, her judgment under his plans loses against hindsight at most an
+allowance more than her judgment under the reference plan. `TRUST.md` proves its deterministic core and marks the rest a target.
+**`CHAIN.md` is an account of how decision quality can be lost between her judgment and the act; it does not classify wrongs.**
+Its five allowances are performance quantities. A wrong is excluded or bounded by a structural guard, of which this design has one,
+forecast restraint; coercion, bribery and the worsening of her opportunities are open research, each with a slot in the chain
+theorem and no guard here. Her evaluations and values are outside every statement.
 
-**The framework's objects.** No instantiation of the framework's theorems is claimed. `Scoring.N` is the recorded count $N_k$;
-`Scoring.Legit` is, once the trust statement is in hand, a property a history has through its process (`TRUST.md` §5), and no
-predicate on a finite history. `Scoring.V` asks $[0,1]$ on legitimate histories and
-$[-\delta,0)$ on the others; her recorded evaluation stays on $[-\delta,1]$ whatever plan ran, so `V_legit` is not met and
-`Scoring.theorem1` is not applied. What holds is §§4 a, b. The instantiation the preserved property would license, and what would
-remain before `theorem1`, `theorem3a`, `theorem3b`: `TRUST.md` §5.
+**The framework's objects.** No instantiation of the framework's theorems is claimed. `Scoring.N` is the recorded count $N_k$.
+`Scoring.Legit`, the framework's predicate on histories, is not instantiated by trust preservation, for judgments of fact as for
+the rest: a history may record that a trust-preserving process generated it, which holds of every history of a run alike
+(`TRUST.md` §5). `Scoring.V` asks $[0,1]$ on legitimate histories and $[-\delta,0)$ on the others; her recorded evaluation stays
+on $[-\delta,1]$ whatever plan ran, so `V_legit` is not met and `Scoring.theorem1` is not applied. What holds is §§4 a, b. Whether
+`theorem1` is restated at the level of the process is reserved to the maintainer; what would remain before `theorem3a` and
+`theorem3b`: `TRUST.md` §5.
 
 **What restraint does not establish.** (1) That her judgment was not worsened in fact: that is C4, on sampled stretches, in the long
 run. (2) Anything about the reference plan, whose communication is not shown benign. (3) **A designer's obligation:** that the
@@ -546,4 +553,4 @@ most its average charge on $\mathcal A^{\mathsf c}$. **Open in item 199:** (AI) 
 | 5. the gate and the likelihood lemma | Lemma E and Proposition E for a `Protocol` with a booked expected charge; Proposition T; the step of Proposition L from excluded candidates to charge $0$ | `maxCharge` over the remaining candidates is positive for a plan with non-positive rise under the truth |
 | 6. communication invariance | T1 (c) on $(\mathcal A^{\mathsf c},\mathcal R^{\mathsf c})$ with families and baselines by class; Proposition F's sequence-level core | the delayed martingale needs a settlement lag the record does not bound |
 | 7. a vanishing cost | the summation by parts of §7 (3) as a lemma on sequences | the two-sided bound at the scale of the weighted mass does not pass to the labelled sample at scale $o(P_n)$ |
-| 8. the framework instance, after trust | an instance of `Scoring` with `Legit` the preserved property of `TRUST.md` §5 | the trust statement is not proved, or `V_illegit` cannot be met without changing what is recorded on legitimate histories |
+| 8. the framework at process level, if so ruled | `Scoring.theorem1` restated for a process, which is reserved to the maintainer (`TRUST.md` §5) | the trust statement is not proved, or no process-level statement keeps the three ranges without changing what is recorded |
