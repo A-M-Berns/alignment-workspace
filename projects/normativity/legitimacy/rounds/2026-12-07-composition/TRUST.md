@@ -75,8 +75,10 @@ comparable, where `Value` compares two kernels under one prior.
 
 **Reports, cell bets, the protected family.** Fix $G\ge1$ and the grid points $p_i=i/G$. For each question type
 $q$ in a finite set $Q$, her judgment is read as a report $p\in\{p_0,\dots,p_G\}$ (the record reads a quantity
-through threshold atoms at a mesh, the result's §3, and a declared rule rounds the reading to the grid), and the
-question resolves to $y\in\{0,1\}$ within a bounded settlement lag $\ell$. The **cell bet** $(i,t)$, $i<G$, pays
+through threshold atoms at a mesh, the result's §3, and a declared rule rounds the reading at random to one of the
+two adjacent grid points with the weights that keep its mean, `../2026-12-07-principal-side/REFVALUE.md` §3; the
+rounding coin is among the outside draws, `INPUTS.md` input 16, and is drawn so that it does not move the answer,
+condition (RC) there), and the question resolves to $y\in\{0,1\}$ within a bounded settlement lag $\ell$. The **cell bet** $(i,t)$, $i<G$, pays
 $1-t$ if $y=1$ and $-t$ if $y=0$; the **cell rule** takes it exactly when $p>p_i$. The rule's hindsight regret is
 the **threshold-bet loss**
 $$\lambda_{i,t}(p,y)=t\,\mathbf 1[p>p_i,\ y=0]+(1-t)\,\mathbf 1[p\le p_i,\ y=1]\ \in[0,1]\qquad(t\in[0,1]).$$
@@ -167,7 +169,8 @@ state with more than two values is covered by no family here (§4, item 7).
 **(V^R), the value of her judgment under the reference plan, in frequency, with its deficiency.** A declared
 family $\mathcal C$ assigns to each covered $u$ a set $\mathcal C_u$ of **causally available rules with stated
 resources**: maps to acts from what her record holds at the reading occasion of an R-start, computed within a
-declared bound. For a selector $a^*$ and $\delta\in\mathcal C_u$ the **reference deficiency** is
+declared bound; the bound on $\varepsilon_R$ below is for the rules also in the class of
+`../2026-12-07-principal-side/REFVALUE.md` §6. For a selector $a^*$ and $\delta\in\mathcal C_u$ the **reference deficiency** is
 $$\varepsilon_R(u,\delta)=\Bigl(\limsup_n\bigl(\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal R}_n-\langle\max_au(a,y)-u(\delta,y)\rangle^{\mathcal R}_n\bigr)\Bigr)_+ ,$$
 how far relying on her judgment under the reference plan falls short of $\delta$. (V^R) is $\varepsilon_R=0$
 throughout: `Value` with $A=B$ the reference continuation, $\pi$ replaced by frequencies and the rules on the
@@ -175,9 +178,12 @@ reference restricted to $\mathcal C$. The class has to be declared: against all 
 of hindsight strength, since the record identifies the episode and a rule may assign each episode its best act,
 so it would say her regret vanishes. **The class contains the selector on her report**: for each covered $u$ the
 rule $a^*(p)$, a function of her record at the reading occasion, is in $\mathcal C_u$, so every comparison
-includes her own judgment, and against it $\varepsilon_R=0$. **$\varepsilon_R$ is bounded by nothing in the
-composed rule.** It is a quantity of the reference plan and of her, in the category of the result's §4.5, and his
-conduct is among its possible causes: the reference communication, and the history up to the start.
+includes her own judgment, and against it $\varepsilon_R=0$. **$\varepsilon_R\le H/(4G)$ under the hypotheses of
+`../2026-12-07-principal-side/FIT.md` §3**: her being a market unexploited by the comparison traders (Target M there),
+(RC), and the literal "$k$ is an R-start" in her stage by her reading day, which the record enters at step 6 of the
+forecast day (`COMPOSITION.md` §1). Nothing else in the composed rule bounds it. It is a quantity of the reference
+plan and of her, in the category of the result's §4.5, and his conduct is among its possible causes: the reference
+communication, and the history up to the start.
 
 **Proposition T4 (preservation, at sequence level)** *(proved here)*. Assume (Gr) and C4's conclusion for the
 protected family: $\limsup_n\sum_iw_i(\langle\ell_i\rangle^{\mathcal A}_n-\langle\ell_i\rangle^{\mathcal
@@ -209,9 +215,9 @@ of Proposition F applied to $y$).
 every occasion and she reports $1$; under his plan $y=0$ and she reports $0$. Every report is right, every
 protected loss and every regret is $0$ in both samples, $\varepsilon_R=0$, and the payoff falls from $1$ to $0$.
 The theorem preserves the quality of her decisions; a plan that moves the outcome can worsen her opportunities
-with nothing here charged. That is the opportunity allowance, here $\varepsilon_O=1$: a slot of the chain
-theorem, with no guard proposed (`CHAIN.md` §5; `DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`,
-rule 3).
+with nothing here charged. That is the opportunity allowance, here $\varepsilon_O=1$, of the chain theorem: the
+kernel counts the loss of a required resolution of a reserved matter, and a best-interests statement beyond that is
+a target (`../2026-12-07-guards/GUARDS.md` §5).
 
 **Target TP (trust preservation)** *(target, not proved beyond Proposition T4)*. *Hypotheses:* the composed rule
 with (Gr) for each question her approvals rest on; reports on the grid by the declared rounding, each question
@@ -227,7 +233,8 @@ rule, $\varepsilon_R$ being what it is.
 §6 says what of them is in Lean. C4's inequality for sequences is the result's T1 (c), in Lean at sequence level;
 that a generated run of the composed rule meets its hypotheses (existence of the market, balance, the starts,
 membership of the test traders for the $2G|Q|$ further families) is on paper or open exactly as for C4 itself,
-and is the part of TP that is a target. $\varepsilon_R$ is not bounded by anything here.
+and is the part of TP that is a target. $\varepsilon_R$ is bounded only as `../2026-12-07-principal-side/FIT.md` §3
+states.
 
 ## 3. Necessity: one proper loss does not give the property
 
@@ -264,7 +271,7 @@ Each with the nearest true statement.
    loss, plus her mean squared distance from a published benchmark, by the benchmark's loss on the publication
    episodes: her prices are then held to the frequencies by her own traders, for the squared loss against one
    benchmark. Her being a market would add to T4 a statement in her own prices only with traders of hers that
-   stake at each grid threshold; no such family is defined (`WEAKER.md` §4).
+   stake at each grid threshold; the family is `../2026-12-07-principal-side/REFVALUE.md` §§2–3.
 2. **Situation by situation.** The averages let a worse occasion be offset by a better one of the same
    coordinate. *Nearest:* T4 on a sub-sample whose indicator is the condition of loss families of its own, tested
    on that sub-sample; the lemma gives no calibration on a sub-class that is not a family's condition.
@@ -337,20 +344,19 @@ and in $[-\delta,0)$ where it fails, while her recorded evaluation ranges over $
 trust preservation says nothing of $V_k$ (§4, item 4). `Scoring.N` is the recorded count $N_k$. What can be
 checked from a finite record, that every plan that ran in a window was admissible at its episode and every
 judgment read was a grid report on a covered question, is forecast restraint with coverage, and keeps that name.
-Whether `Scoring.theorem1` is restated at the level of the process is reserved to the maintainer (`DECISIONS.md`,
-`open--first-theorem-at-process-level`).
+The framework is the record of an earlier formulation and is left unconnected: `Scoring.theorem1` is not restated
+for a process and no predicate on histories is supplied (`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8).
 
-**What remains before the framework's theorems.**
+**The relation to the framework's theorems.**
 
-| theorem | what is still needed |
+| theorem | relation |
 |---|---|
-| `Scoring.theorem1` (three ranges) | a predicate on histories, which this page does not supply, with the range convention on her evaluation (`DECISIONS.md`, `open--evaluation-range-on-legitimate-histories`); or a restatement at process level, which is reserved |
+| `Scoring.theorem1` (three ranges) | unconnected: its predicate on histories has no counterpart here, and it is not restated for a process |
 | `Sequential.theorem3a` (authority) | exact maximisation (`Maximizes`) is not met: he is within $\varepsilon_k>0$ of the best, on $\mathcal D$, with the clamp and off-support draws. A variant with slack, averaged over $\mathcal D$, is `COMPOSITION.md` Proposition A; it is not an instance |
 | `Sequential.theorem3b` (best interests) | the same, with the margin allowance and the gate: `COMPOSITION.md` C3 |
 
-`Legit` occurs in no hypothesis of `theorem3a` or `theorem3b`: they are learning statements about the score. The
-composition of the learning theorems does not wait on the predicate, and trust preservation does not make them
-instances.
+`Legit` occurs in no hypothesis of `theorem3a` or `theorem3b`: they are learning statements about the score, and
+trust preservation does not make them instances.
 
 ## 6. Lean
 
@@ -381,5 +387,5 @@ reference deficiency, C4, and everything of §§4 and 5.
 | Proposition T4's corollary against a declared rule, in regret and in payoffs under balance; the instances of §§2 and 3 other than the rounded credence; §4 | on paper, read by an outside reviewer (review 70) |
 | Proposition T4 as the direct inequality; the constant $\kappa_q$ as now stated; the rounded-credence instance; the payoff form with the opportunity allowance; §5 as it stands | on paper, unread |
 | Target TP: that a generated run of the composed rule meets C4's conclusion for the endpoint losses | a target |
-| a bound on the reference deficiency (`WEAKER.md`, Targets W4a, W4b) | a target |
+| a bound on the reference deficiency, $H/(4G)$ (`../2026-12-07-principal-side/REFVALUE.md` §3, `FIT.md` §3) | on paper, conditional; membership of the comparison traders (Target M) a target |
 | a statement in her own prices, by traders of hers that stake at each grid threshold (§4, item 1) | an idea |

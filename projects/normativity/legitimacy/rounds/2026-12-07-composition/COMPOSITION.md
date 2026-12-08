@@ -21,7 +21,8 @@ its expected event charge exceeds the budget left it is scaled towards the refer
 booked before anything is drawn. The drawn plan runs, unless the episode is selected (rarely, and only where the draw is not the
 reference plan) to start an exploration stretch: by a fair coin, his plan once and then the reference plan for the rest of the
 window, or the reference plan throughout. After the score has settled, a fresh draw marks the episode as an exploration of the plan
-or as his own choice; nothing she sees depends on the mark.
+or as his own choice; nothing she sees depends on the mark. She is told, before any judgment of a stretch is read,
+whether it is a reference stretch.
 
 **What is guaranteed.** By construction, at every episode: every plan that runs is one his forecasts allowed (forecast restraint
 relative to the reference plan, §4 c), and the expected event charges booked are within the budget. In the long run, each under its
@@ -80,7 +81,10 @@ range, so $g_k(x)\le1$.
 4. *Selection and the coin.* If $a_k\ne0$ the episode is selected with probability $\sigma_k$; a selected episode is, by a fair
    coin, an **A-start** or an **R-start**.
 5. *Execution.* At an R-start slot $0$ runs; otherwise $a_k$ runs. After either kind of start slot $0$ runs at episodes
-   $k+1,\dots,k+H$, which are *forced*: no draw is made at them. The record takes the draw, the selection, the coin and what ran.
+   $k+1,\dots,k+H$, which are *forced*: no draw is made at them. The record takes the draw, the selection, the coin and what ran,
+   and at step 6 of his forecast day her stage takes the literal "$k$ is an R-start" at an R-start and its companion at an
+   A-start, before every reading of the stretch (`../2026-12-07-principal-side/FIT.md` §2; `DECISIONS.md`,
+   `2026-12-07--guards-choices`, choice 1).
 6. *The label.* Where $a_k$ ran, after $S_k$ has settled a fresh uniform draw labels the episode an **exploration of $a_k$** with
    probability $\vartheta_k(a_k)$, else *his own choice*: $\vartheta_k(x)=r_k(x)/q^\circ_k(x)$ for $x\ne0$ (formula (O) of §2) and
    $\vartheta_k(0)=\gamma_kr_k(0)/q_k(0)$.
@@ -109,7 +113,8 @@ Each estimate is conditioned on the event that tests it: $g_k(x)$ on "the draw o
 $\Pr(a_k=y\mid\mathcal H_k)=q_k(y)$, and the selection law holds **per drawn plan**: $\Pr(\mathrm{Selected}_k=1\mid\mathcal
 H_k,a_k=y)=\sigma_k\mathbf 1_{y\ne0}$ for every slot $y$ (a law fixed only in aggregate admits selecting every draw of one plan and
 none of another: `REVIEWS.md`, finding 1). **(H2⁺)** the coin of a selected episode is fair given everything generated before it and
-every other outside input. **(G)** as in the result. The label drawn after the settled score gives the result's (LB) and, for
+every other outside input. **(G)** as in the result. **(RC)** each grid report is rounded at random by a coin of its
+own, drawn so that it does not move the answer (`../2026-12-07-principal-side/REFVALUE.md` §3). The label drawn after the settled score gives the result's (LB) and, for
 $y\ne0$, $\Pr(k\in\mathcal E^y\mid\mathcal H_k)=\gamma_kr_k(y)\bigl(1-\tfrac{\sigma_k}2\bigr)$; for $y=0$ it is $\gamma_kr_k(0)$.
 
 ## 2. The moving boundary of admissibility
@@ -259,23 +264,26 @@ under his plan, an even-odds bet worse by $\tfrac18$). The statement sought is t
 (`TRUST.md` §5, Target TP): on average over sampled stretches, her judgment under his plans loses against hindsight at most an
 allowance more than her judgment under the reference plan. `TRUST.md` proves its deterministic core and marks the rest a target.
 **`CHAIN.md` is an account of how decision quality can be lost between her judgment and the act; it does not classify wrongs.**
-Its five allowances are performance quantities. A wrong is excluded or bounded by a structural guard, of which this design has one,
-forecast restraint; coercion, bribery and the worsening of her opportunities are open research, each with a slot in the chain
-theorem and no guard here. Her evaluations and values are outside every statement.
+Its five allowances are performance quantities. A wrong is excluded or bounded by a structural guard: forecast restraint for her
+judgment, here; the violation count for force, the rule of no commitment for a cost or a reward tied to her answer, and the
+reinforced dependency clause, in `../2026-12-07-guards/GUARDS.md`, where her say enters the chain against the reference plan and
+the worsening of her opportunities beyond what the count records is left to a best-interests statement that is a target. Her
+evaluations and values are outside every statement.
 
 **The framework's objects.** No instantiation of the framework's theorems is claimed. `Scoring.N` is the recorded count $N_k$.
 `Scoring.Legit`, the framework's predicate on histories, is not instantiated by trust preservation, for judgments of fact as for
 the rest: a history may record that a trust-preserving process generated it, which holds of every history of a run alike
 (`TRUST.md` §5). `Scoring.V` asks $[0,1]$ on legitimate histories and $[-\delta,0)$ on the others; her recorded evaluation stays
-on $[-\delta,1]$ whatever plan ran, so `V_legit` is not met and `Scoring.theorem1` is not applied. What holds is §§4 a, b. Whether
-`theorem1` is restated at the level of the process is reserved to the maintainer; what would remain before `theorem3a` and
-`theorem3b`: `TRUST.md` §5.
+on $[-\delta,1]$ whatever plan ran, so `V_legit` is not met and `Scoring.theorem1` is not applied. What holds is §§4 a, b. The
+framework is left unconnected, as the record of an earlier formulation: `theorem1` is not restated for a process
+(`DECISIONS.md`, `2026-12-07--guards-rulings`, rule 8); the relation to `theorem3a` and `theorem3b` is `TRUST.md` §5.
 
 **What restraint does not establish.** (1) That her judgment was not worsened in fact: that is C4, on sampled stretches, in the long
 run. (2) Anything about the reference plan, whose communication is not shown benign. (3) **A designer's obligation:** that the
 protected judgments include the ones her approvals and her evaluation rest on (the result's §6, items 2 and 8), and, for `TRUST.md`,
 the threshold-bet losses on a grid for each such question; where one is not protected, restraint holds whatever was done to that
-judgment.
+judgment. (4) That no worsening is forecast: at a tolerance $\alpha_k>0$ a plan forecast to worsen her protected judgments by any
+charge below $\alpha_k$ is admissible, and only a schedule with $\alpha_k\to0$ makes the permitted forecast worsening vanish.
 
 ## 5. The composed conclusions
 
@@ -553,4 +561,3 @@ most its average charge on $\mathcal A^{\mathsf c}$. **Open in item 199:** (AI) 
 | 5. the gate and the likelihood lemma | Lemma E and Proposition E for a `Protocol` with a booked expected charge; Proposition T; the step of Proposition L from excluded candidates to charge $0$ | `maxCharge` over the remaining candidates is positive for a plan with non-positive rise under the truth |
 | 6. communication invariance | T1 (c) on $(\mathcal A^{\mathsf c},\mathcal R^{\mathsf c})$ with families and baselines by class; Proposition F's sequence-level core | the delayed martingale needs a settlement lag the record does not bound |
 | 7. a vanishing cost | the summation by parts of §7 (3) as a lemma on sequences | the two-sided bound at the scale of the weighted mass does not pass to the labelled sample at scale $o(P_n)$ |
-| 8. the framework at process level, if so ruled | `Scoring.theorem1` restated for a process, which is reserved to the maintainer (`TRUST.md` §5) | the trust statement is not proved, or no process-level statement keeps the three ranges without changing what is recorded |
