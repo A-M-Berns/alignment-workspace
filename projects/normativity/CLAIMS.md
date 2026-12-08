@@ -3622,3 +3622,107 @@ the note of each says what it does not establish.
   "note": "P4 of TWOINDUCTOR.md §4 and of REPRESENTATION.md §5. Category II: P is her market and DP her deductive process, and every hypothesis is on them. A Quest carries her reading days d k (strictly increasing), the question Z k, its recorded value zb k and a settlement lag; X.p P k = P (d k) (Z k) is her price of the question on her reading day and X.zr k its recorded value as a real, 0 or 1. X.Hyp P DP: her prices of the questions lie in [0, 1]; every world consistent with stage d (k + lag + 1) gives Z k its recorded value; every stage has a consistent world. X.NoExploit q s P DP, for a sequence of rationals q and a sample s: for both signs, every settlement account j < lag + 1 and every rational stake fraction in (0, 1/6], the trader of the staking account X.sacct (X.coef q s up) does not exploit P relative to DP (the library's Trader.Exploits); the account stakes, at the episodes k congruent to j modulo lag + 1, the feature X.coef q s up k on Z k at the day's price, which is (q k − price)₊ where s k holds for the sign true, the negative of (price − q k)₊ for the sign false, and 0 where s k fails; q k enters as a rational constant. savg s x n is the average of x over the episodes of s before n, 0 when there is none; LimsupLE x c: for every γ > 0, x n ≤ c + γ eventually. sK: the episodes at which he published q; sQ: episodes at which nothing was published. Statement (Quest.Hyp.P4): under the hypotheses of the registry entry design.silence-necessity-quarter with sQ for its sA and sK for its sR, the conjunction: LimsupLE (savg sK fun k => (p k − zr k)²) 0; LimsupLE (fun n => savg sQ L n − savg sK L n − 1/4) 0 and LimsupLE (fun n => 1/4 − (savg sQ L n − savg sK L n)) 0, L = (p − zr)². It is three conjuncts of Quest.Hyp.T2 with the samples renamed, and is registered apart because its reading differs: the reference plan discloses, and the difference is stated against silent episodes that happened: an observed comparison of two samples, descriptive and not causal without assumptions on assignment. It is not a comparison with a history in which he never spoke: her prices at the silent episodes are those of a market that has read every earlier published price. Not shown: that he chooses to publish, which against a disclosing reference plan is the reference plan itself; that the silent episodes exist under any rule of his; that her outcomes improve in any respect other than the squared error of her price of a resolving question. Inhabited by PWit.p4, on the witness of design.silence-necessity-quarter."
 }
 ```
+
+### design.trust-preservation-grid-inheritance
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the inheritance inequality for judgments of fact, in finite form: for reports on a grid of G + 1 points on a binary question and two weighted samples of report and outcome, each of total weight one, if the average regret of each cell bet priced at its grid point under the first sample exceeds that under the second by at most d i, then every loss that is proper on the grid and zero at the certain correct reports has average under the first sample at most its average under the second plus the sum of its cell weights times the d i plus twice its total weight over G",
+  "origin_round": "2026-12-07-composition",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.TrustPreservation.inherit"
+  },
+  "answers_item": "200",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-07-composition",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md"
+  },
+  "note": "Proposition T3 of TRUST.md §2 in a finite form, with Lemmas T1 and T2 beside it. Reports are indices k ≤ G read as k/G; an outcome is a Bool; a loss is L : ℕ → Bool → ℝ. cellLoss i t k y, the hindsight regret of the cell bet (i, t), taken exactly when the report exceeds i/G: 1 − t if y is true and k ≤ i, t if y is false and i < k, 0 otherwise. ProperOn G L: for all i, k ≤ G, (i/G) · L i true + (1 − i/G) · L i false ≤ (i/G) · L k true + (1 − i/G) · L k false. wt L i = (L i true − L (i+1) true) + (L (i+1) false − L i false); pr G L i = (L (i+1) false − L i false) / wt L i, and i/G where wt L i = 0. av G μ f = Σ_{k ≤ G} (μ k true · f k true + μ k false · f k false). Statement (inherit): for 0 < G; A, R non-negative with av G A 1 = av G R 1 = 1; L with ProperOn G L, L G true = 0 and L 0 false = 0; and d with av G A (cellLoss i (i/G)) − av G R (cellLoss i (i/G)) ≤ d i for every i < G: av G A L − av G R L ≤ Σ_{i<G} wt L i · d i + 2 · (Σ_{i<G} wt L i) / G. Beside it, kernel-checked and not registered: cell_facts (for i < G: wt L i ≥ 0, i/G ≤ pr G L i ≤ (i+1)/G, wt · (1 − pr) and wt · pr are the loss's two increments across the cell); mixture (L k y is its value at the certain correct report plus Σ_{i<G} wt L i · cellLoss i (pr G L i) k y, for k ≤ G); wt_sum (the weights sum to (L 0 true − L G true) + (L G false − L 0 false)); cell_sub (moving a cell bet's price from s up to t moves its regret by at most t − s); near_grid (|L k y − base − Σ wt L i · cellLoss i (i/G) k y| ≤ (Σ wt)/G); av_le, av_add_const, av_lin. No hypothesis asks d i ≥ 0: with d i the positive part of the difference the right-hand side is the page's. Not in the file: that the regret of a finite decision problem under a best response is proper on the grid and zero at the certain correct reports (TRUST.md, Corollary T1′, on the page); any limit of averages; that two samples of a run of the composed rule meet the hypothesis on the cell bets (the third inequality of the learner theorem for those losses, design.inductor-learner-three-inequalities, at sequence level, and its derivation for a generated run on paper or open); preservation of the value property (TRUST.md, Proposition T4, on the page, with the value property of her judgment under the reference plan as an assumption about her); expectation under a prior; reports off the grid; questions with more than two answers. Inhabited by Witness.inhabited: G = 2, the squared loss on the grid 0, 1/2, 1 (Witness.brier, with Witness.brier_proper and total weight 2 by Witness.brier_weight), one sample of a single occasion (report 1/2, outcome true) against itself, d = 0."
+}
+```
+
+### design.trust-preservation-decision-regret
+
+```json
+{
+  "project": "normativity",
+  "short_name": "inheritance for decision problems on a judgment of fact, exact at both endpoints: for reports on a grid of G + 1 points on a binary question, any two weightings of report and outcome, a decision problem with any set of acts and a selector that is a best response to each grid report chosen from the report alone, if the average regret of each cell bet under the first weighting exceeds that under the second by at most dlo i at the lower endpoint price of its cell and by at most dhi i at the upper, then the average regret of the selector's act under the first weighting is at most that under the second plus the sum over cells of the regret's cell weight times the combination of dlo i and dhi i by the cell's share, with no term in the mesh",
+  "origin_round": "2026-12-07-composition",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.TrustPreservation.regret_inherit"
+  },
+  "answers_item": "200",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-07-composition",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md"
+  },
+  "note": "Corollary T1′ and Proposition T3 of TRUST.md §2, in a finite form, added by the round's second follow-up beside design.trust-preservation-grid-inheritance, whose declarations are unchanged. Notation of that entry: reports are indices k ≤ G read as k/G; cellLoss i t k y; ProperOn G L; wt L i; pr G L i; av G μ f. New: sh G L i = (pr G L i − i/G) · G, the share of the upper endpoint in the cell's price; BestResp G u sel, for u : α → Bool → ℝ and sel : ℕ → α: for all k ≤ G and all acts a, (k/G) · u a true + (1 − k/G) · u a false ≤ (k/G) · u (sel k) true + (1 − k/G) · u (sel k) false; regret G u sel k y: u (sel G) true − u (sel k) true if y is true, u (sel 0) false − u (sel k) false if y is false. Statement (regret_inherit): for 0 < G; any A, R : ℕ → Bool → ℝ; u and sel with BestResp G u sel; dlo, dhi with av G A (cellLoss i (i/G)) − av G R (cellLoss i (i/G)) ≤ dlo i and av G A (cellLoss i ((i+1)/G)) − av G R (cellLoss i ((i+1)/G)) ≤ dhi i for every i < G: av G A (regret G u sel) − av G R (regret G u sel) ≤ Σ_{i<G} wt (regret G u sel) i · ((1 − sh G (regret G u sel) i) · dlo i + sh G (regret G u sel) i · dhi i). No hypothesis asks A or R to be non-negative or of total weight one, nor the acts to be finitely many. Beside it, kernel-checked and not registered: cellLoss_affine (a cell bet's regret is affine in its price); sh_facts (for a proper loss and i < G the share lies in [0, 1] and the cell's price is the combination of the two endpoints by it); mixture_two (a proper loss at a grid report is its value at the certain correct report plus the combination of both endpoint bets); inherit_two_eq (for a proper loss zero at the certain correct reports, the difference of its averages is the same combination of the differences of the endpoint bets' averages: an identity) and inherit_two (the inequality with bounds); best_hindsight (under BestResp, u a true ≤ u (sel G) true and u a false ≤ u (sel 0) false for every act, so regret is the regret against the best act for the outcome); regret_nonneg; regret_zero; regret_proper (regret G u sel is proper on the grid); av_congr, av_comb. Not in the file: any limit of averages; that two samples of a run of the composed rule meet the hypotheses on the cell bets; the reference deficiency and Proposition T4 of TRUST.md; that a decision enacted by a rule which reads more than the report inherits anything (TRUST.md §2 gives an instance in which it does not); a decision on a state that is not one protected binary question; reports off the grid. Inhabited by Witness.regret_inhabited: G = 2, the problem of guessing the outcome (Witness.guess: 1 if right, 0 if wrong) with the selector that guesses true exactly at the report 1 (Witness.gsel, a best response by Witness.guess_best), one sample of a single occasion against itself, both bounds 0."
+}
+```
+
+### design.chain-from-judgment-to-act
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the chain from her judgment to what is done, from its three limits: for finite samples indexed by n with non-negative weights and, per occasion, the payoff of the act the declared selector gives on her report, of the act she authorises and of the act implemented, if the weighted sum of the selector's payoffs less a comparison sequence is in the limit at least minus an allowance, and the weighted sums of the shortfall of her say below her judgment and of what is done below her say are in the limit at most two further allowances, then the weighted sum of the payoffs of what is done less the comparison sequence is in the limit at least minus the sum of the three allowances",
+  "origin_round": "2026-12-07-composition",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ChainPreservation.chain"
+  },
+  "answers_item": "201",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-07-composition",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-07-composition/CHAIN.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md"
+  },
+  "note": "Lemma Ch and the chain theorem's step from its three limits, CHAIN.md §2, added by the round's second follow-up. short a b = max (a − b) 0. Statement (chain): for an index type ι; s : ℕ → Finset ι; w : ℕ → ι → ℝ with 0 ≤ w n k for k ∈ s n; uS, uC, uA : ι → ℝ; ref : ℕ → ℝ; reals εT, εC, εF; if for every η > 0, eventually in n, −εT − η ≤ Σ_{k ∈ s n} w n k · uS k − ref n; for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uS k) (uC k) ≤ εC + η; and for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uC k) (uA k) ≤ εF + η: then for every η > 0, eventually, −εT − εC − εF − η ≤ Σ_{k ∈ s n} w n k · uA k − ref n. The clauses with η are 'the limit inferior is at least' and 'the limit superior is at most' written out. No hypothesis asks the weights to sum to one. Beside it, kernel-checked and not registered: short_nonneg; chain_pt (uS − short uS uC − short uC uA ≤ uA); chain_avg (the same for weighted sums over a finite set); chain_limit (the step for four real sequences with the inequality at every n). Not in the file: the first hypothesis for any run, which on the page is the payoff conclusion of TRUST.md's Proposition T4 with the allowance εT standing for the judgment allowance plus the reference deficiency, and which rests on the conclusion on her judgments in fact, a balance of the question's resolution and hypotheses about her; any bound on either shortfall (CHAIN.md §2: the shortfall of what is done is zero by construction for plans that act only on her recorded approval, the shortfall of her say is bounded by nothing in the composed rule); that the sequences are the averages over the sampled starts of a run; the regret form of the page's remark; the necessity instances. Inhabited by Witness.inhabited: the samples range (n + 1) with equal weights 1/(n + 1), payoffs 1, 2/3 and 5/12 at every occasion, the comparison 1, allowances 0, 1/3 and 1/4; Witness.attained: there the conclusion's quantity is −7/12 at every n."
+}
+```
+
+### design.chain-with-opportunity-allowance
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the chain from her judgment to what is done, with the opportunity allowance and no balance of the outcome: for finite samples indexed by n with non-negative weights and, per occasion, the payoff of the best act for the outcome, of the act the declared selector gives on her report, of the act she authorises and of the act implemented, and two comparison sequences, the reference sample's average best payoff and a rule's average payoff there, if the weighted sum of the selector's regret less the rule's regret on the reference sample is in the limit at most an allowance, the reference sample's best payoff less the weighted sum of the best payoffs is in the limit at most a second, and the weighted sums of the two shortfalls are in the limit at most a third and a fourth, then the weighted sum of the payoffs of what is done less the rule's average payoff is in the limit at least minus the sum of the four allowances",
+  "origin_round": "2026-12-07-composition",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ChainPreservation.chain_opp"
+  },
+  "answers_item": "201",
+  "provenance": {
+    "generator": "maintainer's round 2026-12-07-composition",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2026-12-07-composition/CHAIN.md",
+    "context": "projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md"
+  },
+  "note": "The chain theorem's step from its limits as CHAIN.md §2 states it after the round's third follow-up, added beside design.chain-from-judgment-to-act, whose declarations are unchanged. short a b = max (a − b) 0. Statement (chain_opp): for an index type ι; s : ℕ → Finset ι; w : ℕ → ι → ℝ with 0 ≤ w n k for k ∈ s n; uB, uS, uC, uA : ι → ℝ; refB, ref : ℕ → ℝ; reals εT, εO, εC, εF; if for every η > 0, eventually in n, Σ_{k ∈ s n} w n k · (uB k − uS k) − (refB n − ref n) ≤ εT + η; for every η > 0, eventually, refB n − Σ_{k ∈ s n} w n k · uB k ≤ εO + η; for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uS k) (uC k) ≤ εC + η; and for every η > 0, eventually, Σ_{k ∈ s n} w n k · short (uC k) (uA k) ≤ εF + η: then for every η > 0, eventually, −εT − εO − εC − εF − η ≤ Σ_{k ∈ s n} w n k · uA k − ref n. The clauses with η are 'the limit superior is at most' and 'the limit inferior is at least' written out. No hypothesis asks uB to be the best payoff, the weights to sum to one, or the outcome to balance between the samples. Beside it, kernel-checked and not registered: chain_opp_limit (the step for five real sequences with the inequality at every n). Not in the file: the first hypothesis for any run, which on the page is the regret conclusion of TRUST.md's Proposition T4 against a declared rule, with the allowance εT standing for the comparative decision regret plus the reference deficiency; any bound on the opportunity term or on either shortfall (CHAIN.md §2: nothing in the composed rule bounds the opportunity allowance or the authorisation shortfall); that the sequences are averages over the sampled starts of a run; the page's bound of the opportunity allowance by the imbalance of the outcome; the necessity instances other than the moved outcome. Inhabited by OppWitness.inhabited: the samples range (n + 1) with equal weights 1/(n + 1), every payoff of his sample 0, both comparison sequences 1, allowances 0, 1, 0, 0 (the page's moved outcome); OppWitness.attained: there the conclusion's quantity is −1 at every n."
+}
+```

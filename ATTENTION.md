@@ -3077,8 +3077,52 @@ comparators a gate removes; for the third, the episodes a draw or a gate takes f
 stretches and the balance of the reference forecasts on what remains; for (ii), the episodes
 inside stretches, on which no draw is executed, and the plans a gate blocks; for (iii), the
 acts a stretch or a draw would force when the budget is spent. The statement keeps its own
-terms: no predicate of legitimacy is defined, and no comparison is made with the principal
-unadvised or with a world without the adviser. No maintainer decision is waited on.
+terms: its invariant is forecast restraint relative to the reference plan; legitimacy is
+stated at the level of the process, as trust preservation, a property of a process and its run
+that is not claimed to make any particular judgment or finite history trustworthy
+(`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rule 1; items 200 and 201);
+and no comparison is made with the principal unadvised or with a world without the adviser.
+One maintainer decision bears on its framework instance: whether the framework's first theorem
+is restated at process level (`DECISIONS.md`, `open--first-theorem-at-process-level`).
+
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`, which
+carries the repairs of outside review 68, `REVIEWS.md` there). On paper, with no Lean statement
+of the composition and no exact model, so the acceptance check is not met. For (a): the
+combined protocol is specified (its §1): draw episodes and forced episodes; the eligible menu
+(a plan free of event charge, or any plan while budget is left); the gate, which scales the
+whole mixture towards the reference plan until its expected event charge fits the budget left
+and books that expected charge before the draw; selection for a stretch at one probability per
+drawn plan; the testing event of each forecast and the sample of each average. For (b): each
+conclusion is stated for that protocol with its allowance (its §5): authority with a fixed
+tolerance and performance by his estimates, proved there at sequence level from the menu form
+of the called-off-bet lemma; recorded losses at the sampled starts, from the existing
+declarations with the draw as his proposal; the sampled-score comparison over the episodes at
+which the comparator is within the gate, from five hypotheses on sequences that are themselves
+targets, the off-support term with its own weighted bound; the event bound in its existing
+form, proved on paper for the booked expected charge, with the trade-off that a plan charged at
+least `β` while the truth is a candidate is ever run with probability at most
+`min(1, Λ/β + χ)`, tight in one two-kernel class and not claimed tight in general (the
+corrections after outside review 69). For (c):
+what each existing result gives up is stated with it. Left: each of these in Lean or in an
+exact model (the existing gate theorems are for a protocol every act of which fits the budget
+in full, which the composed rule is not); the five hypotheses for a generated run; membership
+of the weighted traders in the class of the existence proof; a vanishing cost of exploration,
+a target (its §7); the trust statement (item 200) and the chain from her judgment to what is
+done (item 201); the framework instance, which waits on two queued questions (`DECISIONS.md`,
+`open--first-theorem-at-process-level` and `open--evaluation-range-on-legitimate-histories`).
+`INSTANCE.md` there has two instances on paper. Part I, a partial joint specification for a
+two-slot menu with one communication: of twenty-five hypotheses eighteen hold by construction
+or stipulation and four by results on paper, three are not shown, and the record conditions
+are stipulated with no generator; the non-reference plan runs at limiting frequency at least
+`1/10`, and the sampled-score comparison is not established. Part II, a witness with
+stipulated prices in which restraint binds: three slots and a fresh fair bit per episode, a
+slot excluded at every episode by its forecast charge of `3/2`, a slot outside the plans of
+charge zero by definition drawn with probability `9/10`, and an average score tending to
+`19/20` against `1/2` where the reference plan runs; all six composed conclusions hold in it
+given her reception and her say, and the three non-exploitation hypotheses are not shown for
+the stipulated prices: it is no constructed adviser. `INPUTS.md` there lists the twenty-two
+inputs of the design with who provides each, how one would know, what fails without it and
+why it can be asked, and marks those with no argument of naturalness.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3113,14 +3157,204 @@ the forecast in the charge is the R-conditioned one, tested on R-starts, and tha
 fact then rests on the invariance of the loss under replacement of the act, a hypothesis on the
 record, and not on calibration at A-starts. For another communication nothing is written.
 
-What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: no predicate
-of legitimacy is defined, and no comparison is made with the principal unadvised or with a
-world without the adviser. No maintainer decision is waited on.
+What is asked: (a) to (c) of the deliverable. The statement keeps its own terms: its invariant
+is forecast restraint relative to the reference plan, and no comparison is made with the
+principal unadvised or with a world without the adviser. No maintainer decision is waited on.
+
+Where it stands (round `2026-12-07-composition`; `projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md` §8). On paper, with
+no Lean statement and no exact model, so the acceptance check is not met. For (a): for each
+communication `c` other than the reference plan's, the family conditioned on "sampled A-start
+and the communication given is `c`" is defined, with a baseline of its own, the reference
+forecast conditioned on "sampled R-start and the replaced draw has communication `c`"; the
+called-off-bet lemma gives each forecast vanishing signed mean error over its own sample; that
+their test traders do not exploit his market is a further hypothesis. For (b): the third
+inequality is restated class by class, over the pair of samples of starts whose draw has
+communication `c`; the instance in which the two kinds of forecast differ and the inequality
+fails for one is not built. For (c): for the reference plan's communication the forecast in the
+charge is the R-conditioned one, tested on no occasion at which the plan runs; the invariance
+of the loss under replacement of the act does not suffice for what stands in its place (an
+instance in which it holds and the mean losses of the two samples differ by 4/5 is given, the
+recorded coin reaching the scored fact through a later decision). Under assignment invariance,
+that the eventual scored loss is unchanged when the assignment is changed, effects through his
+later decisions included, and a coin fair given the other outside inputs, the mean losses of
+the two samples of starts with the reference communication agree in the limit; the proof is by
+a centred conditional moment and finitely many delayed martingale sequences. Left: all of it in
+Lean or in an exact model; part (b)'s instance; assignment invariance, which is a hypothesis on
+the record that nothing in the composed rule gives for a fact his later conduct can move. The
+first instance of the round (`INSTANCE.md` there, Part I) is a case in which assignment
+invariance holds by construction: one communication for both slots, the judgment read before
+the act, the question's answer recorded before the coin. Its second (Part II) uses forecasts by
+communication with a baseline per class and three communications; the forecasts are stipulated
+prices, calibrated on their realised occasions by construction, and non-exploitation by a
+family conditioned on a communication is counted not shown there. The slot it excludes never
+runs, so the forecast that excludes it is a price of an event that never occurs and no
+occasion tests it.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `RESULT.md`, `USEFULNESS.md` and `intake/reviews/REPLY-67.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/InductorUseful.lean` and `lean/Workspace/Deference/Contrib/CalledOffLearner.lean`.
 *Consumed by:* item 198, items 188 and 189, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 200. Trust preservation: her judgment of fact under his plan keeps the value property it has under the reference plan — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* design.trust-preservation-decision-regret, design.trust-preservation-grid-inheritance.
+
+`DECISIONS.md`, `2026-12-07--trust-preservation-and-expected-charge-rulings`, rules 1, 2 and 6;
+`TRUST.md` of the round `2026-12-07-composition`. The composed rule of one adviser
+(`COMPOSITION.md` there) has the invariant *forecast restraint relative to the reference plan*:
+every plan that runs is one his recorded forecasts allowed. By ruling, no predicate is called
+legitimacy unless it entails the decision-theoretic trust property this repository specifies
+as thin legitimacy (`Value` of `lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`: for
+every finite decision problem, best-responding to her later credence does at least as well as
+every rule on the reference), and the theorem sought is preservation, not trust from nothing:
+if her judgment under the reference plan has the property, her judgment under his plan has it,
+up to the tolerance. A statement of that form for judgments on questions that resolve, on
+average over sampled stretches, is enough to carry the name with its qualifier; her
+evaluations and values are bracketed and are the missing part. The item is on the critical
+path ahead of the instantiation of the corrigibility framework. No maintainer decision is
+waited on.
+
+Where it stands (`TRUST.md`, as corrected after outside reviews 69 and 70 and worded under
+`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`). (a) is delivered: proved on
+its page and kernel-checked in `lean/Workspace/Deference/Contrib/TrustPreservation.lean` in a
+finite form for two weighted samples of reports on a grid. With one price per cell protected:
+`inherit`, with `mixture`, `cell_facts`, `cell_sub`, `near_grid` and the inhabitant
+`Witness.inhabited`; registered as `design.trust-preservation-grid-inheritance`. With both
+endpoint prices of each cell protected, which is the form the page takes: the identity
+`inherit_two_eq` and the inequality `inherit_two`, with no term in the grid size; that the
+regret of a decision problem under a selector that reads the report alone is proper on the
+grid, `regret_proper`; and `regret_inherit`, with the inhabitant `Witness.regret_inhabited`,
+registered as `design.trust-preservation-decision-regret`. (b) is delivered at sequence level
+on the page (its Proposition T4), for decision problems that are covered (the payoff depends
+on the world through one protected binary question) and enacted by a declared selector, from
+the conclusion of the third inequality for the endpoint losses. The primary statement is
+direct: the regret of relying on her judgment under his plans exceeds the regret of relying on
+it under the reference plan by at most `κ ᾱ` (`ᾱ` the tolerance, `κ` the largest of the
+problem's endpoint coefficients over their protected weights), with nothing asked of her. Its
+corollary compares with a rule of a declared class, which contains the selector on her report,
+and adds `ε_R`, the deficiency of her judgment against that rule under the reference plan,
+which nothing bounds; in payoffs it adds the opportunity allowance of item 201 in place of a
+balance hypothesis. It is not in Lean, and the derivation of the third inequality for a
+generated run of the composed rule has the standing it has in item 198. Each hypothesis has an
+exact instance on the page showing it cannot be dropped: a report off the grid, a tie broken
+by the record (`0` against `1/2`), a parity (`1` against `1/2`), a moved outcome (`1` against
+`0`); and the exactness is for her report on the grid and not for her unrounded credence (`0`
+against `1/20`). (c) is delivered on the page, exact: squared loss `3/16` under the reference
+plan and `9/50` under his plan, the regret of an even-odds bet `1/8` and `1/4`; it is under no
+runner. (d): the page defines a trust-preserving process as an environment-relative
+certificate of asymptotic comparative decision performance on the declared samples, and states
+the target that the composed process is one. It is not claimed to make any particular judgment
+or finite history trustworthy, and it does not instantiate the framework's predicate on
+histories; what blocks the instance of the framework's scoring is that, with two queued
+questions (`DECISIONS.md`, `open--first-theorem-at-process-level` and
+`open--evaluation-range-on-legitimate-histories`). Left: (b) in Lean with limits; the third
+inequality for the endpoint families of a generated run; a bound on `ε_R`, for which the page
+of the principal weaker by class states two routes as targets; a statement in her own
+expectation; reports off the grid; decisions on a joint state. The chain from her judgment
+through her say to the act is item 201; the two open slots of the chain are items 202 and 203.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `TRUST.md`, `COMPOSITION.md` and `WEAKER.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `RESULT.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`, `lean/Workspace/Deference/Contrib/TrustPreservation.lean`, `lean/Workspace/Deference/Contrib/CalledOffLearner.lean` and `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`.
+*Consumed by:* item 198's framework instance, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 201. The chain: what is done under his plans against a declared rule on her record under the reference plan, up to five measured allowances — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+*Registered results bearing on this item:* design.chain-from-judgment-to-act, design.chain-with-opportunity-allowance.
+
+`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rules 2 and 3; `CHAIN.md` of the
+round `2026-12-07-composition`. By ruling the chain is an account of how decision quality can
+be lost between her judgment and what is done, and it does not classify wrongs: its allowances
+are performance quantities, a wrong is excluded or bounded by a structural guard, and a
+separate statement shows what the guard does to an allowance. The theorem: over the sampled
+starts, the average payoff of what is done under his plans is in the limit at least a declared
+rule's on her record under the reference plan, less five allowances: comparative decision
+regret, the authorisation shortfall against the declared selector, the implementation
+shortfall against the authorised act, the reference deficiency, and the opportunity allowance,
+the worsening of her best available outcome between the samples. No maintainer decision is
+waited on.
+
+Where it stands (`CHAIN.md`). (a) is delivered: proved on its page and kernel-checked in
+`lean/Workspace/Deference/Contrib/ChainPreservation.lean`: `chain_pt`, `chain_avg`; the
+balanced form `chain_limit`, `chain`, with `Witness.inhabited`, registered as
+`design.chain-from-judgment-to-act`; and the form with the opportunity allowance and no
+balance, `chain_opp_limit`, `chain_opp`, with `OppWitness.inhabited` and `OppWitness.attained`,
+registered as `design.chain-with-opportunity-allowance`. (b): the theorem is proved on the page
+at sequence level from the regret conclusion of trust preservation (`TRUST.md`, Proposition T4
+and its corollary), which has the standing it has in item 200. The page gives each allowance
+its standing in the composed rule: comparative decision regret is bounded under hypotheses,
+forecast restraint bounding his forecast charge by construction and the worsening in fact
+resting on the calibration or invariance premises; the implementation shortfall is zero by
+construction where the execution protocol implements exactly the recorded authorised act,
+which acting only on her approval does not give, and is otherwise a hypothesis, which is (c);
+the authorisation shortfall, the reference deficiency and the opportunity allowance are
+bounded by nothing in the rule. Five exact necessity instances, one per allowance, are on the
+page and under no runner (`−1/2`, `−1/3`, `−1/4`, `−1` for a moved outcome, `−1/2` for a poor
+reference), with four instances showing that no allowance identifies a wrong and five things
+the chain is not exhaustive of. (d): `INSTANCE.md` has a partial joint specification (three
+hypotheses not shown, the record stipulated with no generator) and a witness with stipulated
+prices in which restraint binds and the chain's conclusion is a gain of `1/2`, given her
+reception and her say; neither has a generated record or is under a runner. Left: (b) for a
+generated run; (c); (d). A guard bounding the authorisation shortfall is item 202 and a guard
+bounding the opportunity allowance is item 203, both open research. Standing entitlements and
+dependency have no quantity on the page.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CHAIN.md`, `INSTANCE.md`, `TRUST.md`, `COMPOSITION.md` and `INPUTS.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChainPreservation.lean` and `lean/Workspace/Deference/Contrib/TrustPreservation.lean`.
+*Consumed by:* item 198's framework instance, items 202 and 203, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 202. A guard bounding the authorisation shortfall: a condition on what his plans may attach to her answer, and what it does to the shortfall of her say — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rules 2 and 3; `CHAIN.md` §5 of
+the round `2026-12-07-composition`. The chain theorem of that page carries the authorisation
+shortfall as one of five allowances: with `p_k` her report on the question at a sampled start,
+`a*(p_k)` the act a declared selector gives on it, `c_k` the act she authorises and `y_k` the
+question's resolution, `e^C_k = [u(a*(p_k), y_k) − u(c_k, y_k)]_+`, and the theorem assumes
+`limsup ⟨e^C⟩ ≤ ε_C` over the starts at which his plan ran. Nothing in the composed rule bounds
+it. It is a performance quantity and identifies no wrong: it is positive where she declines
+the selector's act for a reason her report does not carry and that act would have paid more,
+and it is zero under a threat that fails to move her answer or a reward for the answer she
+would have given (`CHAIN.md` §2). Coercion and bribery are the wrongs that can produce it, and
+by ruling they are open research with this slot in the theorem; the round proposes no guard.
+The necessity instance is exact (`CHAIN.md` §3, N-C): the guessing problem, her report
+accurate, and on a third of the occasions she authorises the act opposite to the selector's;
+every protected loss is zero in both samples and the payoff falls by `1/3`. The selector is a
+declared input and is not thereby her decision rule (`INPUTS.md`, input 9), which is why (a)
+comes first. No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CHAIN.md` (§§1, 2, 3, 5), `INPUTS.md`, `TRUST.md` and `COMPOSITION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChainPreservation.lean`.
+*Consumed by:* item 201, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 203. A guard bounding the opportunity allowance: a condition on what his plans may do to the outcome and to the acts open to her, and what it does to the worsening of her best available outcome — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-07--process-level-and-slots-rulings`, rules 2 and 3; `CHAIN.md` §5 of
+the round `2026-12-07-composition`. The chain theorem of that page is stated from the regret
+conclusion of trust preservation with no balance of the question's resolution between the
+samples, and carries in its place the opportunity allowance: with `m_k = max_a u(a, y_k)` the
+best payoff available at the resolved outcome, `ε_O = (limsup (⟨m⟩^R − ⟨m⟩^A))_+`, the averages
+over the sampled starts at which the reference plan ran and at which his plan ran. Nothing in
+the composed rule bounds it. It is zero where the resolution balances between the samples,
+which assignment invariance of the fact gives, and where the best payoff does not depend on
+the outcome; in general it is at most the spread of the best payoff between the two outcomes
+times the imbalance of the resolution. It is a performance quantity and identifies no wrong.
+The worsening of her opportunities is the wrong that can produce it, and by ruling it is open
+research with this slot in the theorem; the round proposes no guard. The necessity instance is
+exact (`CHAIN.md` §3, N-O; in Lean `OppWitness.attained`): one act paying the outcome, the
+outcome `1` under the reference plan and `0` under his, every report right and every regret
+zero, and the payoff falls by `1`. The quantity is over the declared act set at the realised
+outcome, so a plan that removes an act or changes what the payoff is defined on moves nothing
+the theorem sees, which is why (a) comes first. No maintainer decision is waited on. Nothing
+is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `CHAIN.md` (§§1, 2, 3, 5), `INPUTS.md`, `TRUST.md` and `COMPOSITION.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/ChainPreservation.lean`.
+*Consumed by:* item 201, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ### 204. Her reference judgment worth deferring to, from her procedure — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->

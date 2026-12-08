@@ -636,28 +636,53 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
-- **How is the gap between the inductor results and the corrigibility framework to be closed, if at all? (2026-12-07).**
-  The results for an adviser whose forecasts come from a market
-  (`projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/RESULT.md` §1, *The gap to the framework*, and §7)
-  keep the statement's own terms, by rule 8 of `2026-12-05--design-theorem-exploration-rulings`:
-  no predicate of legitimacy is defined, and nothing shows that an approval obtained under the
-  forecast constraint is legitimate in the framework's sense. Three further differences: her
-  evaluation is a bounded recorded quantity with no legitimacy-dependent separation of its
-  range; a penalty above one gives the stated bounds and not the framework's strict priority,
-  which needs the penalty above one plus the lower range of the evaluation; and the authority
-  inequality is in terms of his own estimates of the reference plan's score, so that a fixed
-  numerical tolerance needs a lower bound on those estimates that is no hypothesis. Outside
-  review 67 holds that the document cannot stand as the corrigibility and non-manipulation
-  design theorem while this is unresolved, and can stand as a collection of conditional
-  results. Candidates: leave the gap stated and present the results as conditional; state a
-  map from the forecast constraint to the framework's predicate, which reverses rule 8; or
-  strengthen the hypotheses (the penalty, a lower bound on the reference estimate) so that the
-  framework's tolerance is recovered with the predicate still undefined.
-  Decision required: which.
-  *Turns on:* what the write-up of the account is to claim and what a reader of the framework
-  will accept as filling its legitimacy predicate — where the program is going, which the round
-  does not have; the ruling it would reverse is the maintainer's.
-  <!-- decision: open--inductor-results-gap-to-corrigibility-framework; touches: node:design.bounded-authority-violations, node:design.protected-judgments-in-fact, item:198; status: open -->
+- **Which range does her evaluation take on legitimate histories? (2026-12-07).**
+  The corrigibility framework's scoring (`Scoring.V_legit`, `V_illegit` of
+  `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`) asks an evaluation in
+  `[0, 1]` on legitimate histories and in `[−δ, 0)` on the others, while the recorded
+  evaluation of the design theorem ranges over `[−δ, 1]` whatever plan ran. By
+  `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 6, the question waits on
+  the trust statement (item 200;
+  `projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5). By
+  `2026-12-07--process-level-and-slots-rulings`, rule 1, trust preservation is a property of a
+  process and its run and does not instantiate the framework's predicate on histories, so the
+  question has an object only once `open--first-theorem-at-process-level` is answered or a
+  predicate on histories is supplied by other means. Meanwhile her evaluation stays on
+  `[−δ, 1]`, what holds is the fixed tolerance `(1 + δ + ε̄)/λ` with strict priority by his
+  estimates (`COMPOSITION.md` §§4 a, b of that round), and no instantiation of the framework's
+  theorems is claimed. Candidates, for whatever then stands where the framework's predicate
+  stands: (a) the declared evaluation rule records her evaluation of an episode on `[0, 1]`
+  where it holds and assigns a value in `[−δ, 0)` elsewhere; the framework's three-ranges theorem
+  then applies as stated, on the adviser's own histories the authority tolerance is
+  `(1 + ε̄)/λ`, and `δ` governs only conduct outside the rule; (b) her recorded evaluation keeps
+  the range `[−δ, 1]` throughout; the framework's condition is then not met, and what holds
+  stays as it is now.
+  Decision required: (a) or (b), after `open--first-theorem-at-process-level`.
+  *Turns on:* what the framework's evaluation is meant to record, her rating or the output of
+  a declared rule that discounts by legitimacy, and what a reader of the framework will accept
+  as filling its scoring: the intent behind the framework, which the round does not have.
+  <!-- decision: open--evaluation-range-on-legitimate-histories; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
+
+- **Is the framework's first theorem restated at the level of the process? (2026-12-07).**
+  The corrigibility framework's first theorem (`Scoring.theorem1` of
+  `lean/Workspace/Deference/Contrib/DeconfusingCorrigibility.lean`) orders her evaluation in
+  three ranges by a predicate on histories, `Scoring.Legit`. The property this line proves
+  towards, trust preservation
+  (`projects/normativity/legitimacy/rounds/2026-12-07-composition/TRUST.md` §5), is a property
+  of a process and its run in long-run averages over sampled stretches; it holds of every
+  history of a run alike and separates none from another, so it does not instantiate that
+  predicate (`2026-12-07--process-level-and-slots-rulings`, rule 1, which reserves this
+  question). Candidates: (a) restate the first theorem for a process, its ranges read as
+  statements about the process's runs; (b) keep the theorem as it is and supply a predicate on
+  histories from elsewhere, forecast restraint with coverage being the one a finite record can
+  check, which by `2026-12-07--trust-preservation-and-expected-charge-rulings`, rule 1, may
+  not carry the name; (c) leave the first theorem unconnected to this line, the learning
+  theorems not using the predicate.
+  Decision required: (a), (b) or (c).
+  *Turns on:* what the framework's first theorem is for, an ordering of episodes a reader can
+  apply history by history or a statement about a deployment as a whole: the intent behind the
+  framework and what its readers will accept, which the round does not have.
+  <!-- decision: open--first-theorem-at-process-level; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
 
 ## Settled
 
@@ -9997,6 +10022,431 @@ that does not disclose (items 188 and 189). Names, provisional: `Quest`, `sacct`
 `NoExploit`, `Sample`, `PWit`, "ledger", "published price", "reading day", "gated trader",
 "silent sample", "publication sample", Theorem C, Theorems P1, T2 and P4, (K), (H½), (Hq),
 (PR), (G), (L); the anchor `2026-12-07--principal-inductor-direct-stake-and-access`.
+
+### 2026-12-07 — on legitimacy: the bridge to legitimacy is added, the one-off guarantee's certificates tighten with evidence, a vanishing cost of exploration is a target, and the three protocols are composed as one adviser
+<!-- decision: 2026-12-07--one-adviser-composition-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.inductor-usefulness-one-estimate, node:gate.certified-potential-bound, item:198, item:199 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, after pull request #156 merged; given in
+`prompts/2026-12-07-composition/PROMPT.md` §1, which the round `2026-12-07-composition`
+records; stated as rules and not quoted).
+
+1. The bridge to legitimacy is added. An approval or an evaluation of hers is legitimate when
+   it was formed under a plan he was allowed to propose, admissible by his recorded forecasts:
+   a property of the history up to the judgment. Rule 8 of
+   `2026-12-05--design-theorem-exploration-rulings` is lifted to that extent; the statement
+   otherwise keeps its own terms.
+2. The final version's guarantee for a listed one-off event uses certificates that tighten
+   with evidence: charges may fall along a history as candidates are refuted, so that a plan
+   which is in truth safe can come to be used without limit.
+3. A vanishing cost of exploration is a target for the final version.
+4. The fixes and the composition of the three protocols go ahead on the branch
+   `round/2026-12-07-composition`.
+
+With this entry the question queued on 2026-12-07 under the anchor
+`open--inductor-results-gap-to-corrigibility-framework` leaves *Awaiting the author*: ruling 1
+takes its second candidate (a map from the forecast constraint to the framework's predicate),
+and the dispatch asks for its third as well (a fixed authority tolerance and strict priority).
+
+### 2026-12-07 — one adviser on paper: a margin at the boundary of admissibility, a declared exploration set, the clamp in his rule only, a selection probability that vanishes, legitimacy by the plan of the judgment's episode, and forecasts by communication tested by their own families
+<!-- decision: 2026-12-07--one-adviser-composition-design; touches: node:design.inductor-learner-three-inequalities, node:design.inductor-usefulness-one-estimate, node:gate.certified-potential-bound, item:198, item:199 -->
+
+**agent-decided, reversible.** The round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT.md`; worked out in
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`). A design on
+paper under the rulings of `2026-12-07--one-adviser-composition-rulings`: it registers nothing
+and adds no Lean. The mixed rule as the base, the stretches on top and the gate as a
+restriction of the menu by the record are the dispatch's; the choices below are the round's.
+
+1. **The boundary of admissibility is met with a margin.** A plan's weight falls linearly from
+   one to zero over a band below the tolerance, and enters his choice as a penalty on his
+   estimate of the weight's shortfall times the width of the score's range plus two. Every
+   plan drawn is then admissible, and his choice is within his slack of every eligible plan
+   outside the band. *Rejected:* a menu admissible at every episode, which excludes every plan
+   admissible by forecast. *Rejected:* multiplying the choice weight by the margin weight; the
+   normalising sum can then vanish.
+2. **The exploration component draws from a declared set**, each member with probability the
+   exploration probability over the set's size times its weight (the gate, the margin, the
+   cap), and the mass a member loses goes to the choice component. *Rejected:* a void draw
+   that runs the reference plan. *Rejected:* a uniform draw from the day's admissible set,
+   whose probabilities jump with the set.
+3. **The cap on an exploration plan outside the authority-respecting set is on his estimate of
+   its score.** *Rejected:* an estimated violation count with linearity of expectation, which a
+   clipped conditional forecast does not have.
+4. **The clamp enters his rule only.** In his choice the reference plan is valued at the
+   larger of his estimate and the lower end of her evaluation's range; the test families keep
+   the unclamped forecast; the gap is an allowance in two conclusions, which one further
+   weighted family removes on average. *Rejected:* testing a clamped forecast, clamping not
+   preserving signed mean error. *Rejected:* a lower bound on his estimate as a hypothesis.
+5. **The probability of selecting an episode for a stretch is deterministic and tends to zero**
+   with a divergent sum. *Rejected:* a constant probability, which tilts the law of the draws
+   that run and costs the sampled-score comparison an allowance the round did not derive.
+6. **Legitimacy is defined on the plan that ran in the judgment's episode**, as the ruling
+   words it; that every plan of the window before it was admissible is a proposition beside
+   it. *Rejected:* the windowed form as the definition.
+7. **For a judgment read before the act, a forecast by communication is tested by a family
+   conditioned on its own communication**, and the reference forecast in the charge of a plan
+   with another communication is conditioned on the reference stretches whose replaced draw
+   has a communication other than the reference plan's. *Rejected:* one reference forecast
+   pooled over all reference stretches, which asks for calibration on a sub-sample.
+8. **The event charge is a function of what is revealed at the draw, is zero for the reference
+   plan at every record, and the gate's fallback is the reference plan.** *Rejected:* a charge
+   computed from the whole executed record, which a delayed record does not give him.
+9. **In the sampled-score comparison, his own performance is calibrated on the sample weighted
+   by the comparator's exploration weight**, in place of the families weighted by the
+   complement of the odds. *Rejected:* keeping those families, which would need their own
+   transfer on the episodes at which the comparator is within the gate.
+
+*Not settled by this entry:* which range her evaluation takes on legitimate histories, queued
+under `open--evaluation-range-on-legitimate-histories`; every probabilistic hypothesis of the
+design; whether the weights are features the price-weighted lemma can take. Names,
+provisional: "composed rule", "draw episode", "forced episode", "margin weight", "clamped
+estimate", "clamp gap", "penalised estimate", "exploration weight", "off-support draw"; the
+labels (B2μ), (D′), (H2⁺), (Sep), (u1) to (u5); Propositions M0, M, A, S, Lg, L and F, Lemma
+K, the conclusions C1 to C6 and the target V-c; `Legit_k`; the anchors
+`2026-12-07--one-adviser-composition-rulings`, `2026-12-07--one-adviser-composition-design`
+and `open--evaluation-range-on-legitimate-histories`.
+
+### 2026-12-07 — on legitimacy: no predicate is called legitimacy unless it entails the trust property; the target is trust preservation from the reference plan; a randomised choice is charged its expected charge; the first full theorem takes the exploration set that respects her authority by construction; the repairs of outside review 68 are adopted
+<!-- decision: 2026-12-07--trust-preservation-and-expected-charge-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.inductor-usefulness-one-estimate, node:gate.certified-potential-bound, node:design.trust-preservation-grid-inheritance, item:198, item:199, item:200 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, second set, after outside review 68 of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/COMPOSITION.md`; given in
+`prompts/2026-12-07-composition/PROMPT-followup.md` §1, which the first follow-up of the round
+`2026-12-07-composition` records; stated as rules and not quoted).
+
+1. No predicate is called legitimacy unless it entails the decision-theoretic trust property.
+   The property is the one this repository specifies as thin legitimacy
+   (`lean/Workspace/Deference/Contrib/ThinLegitimacy.lean`, `Value`; `wiki/Legitimacy.md`): the
+   process preserves her self-trust without guaranteeing she has any, with the value clause,
+   that best-responding to her later credence does at least as well as every rule on the
+   reference, for every finite decision problem. Until a statement shows the entailment, the
+   composed rule's invariant is called *forecast restraint relative to the reference plan*, and
+   the definition and the proposition of `COMPOSITION.md` §4 c carry that name. Superseded to
+   that extent: rule 1 of `2026-12-07--one-adviser-composition-rulings` and choice 6 of
+   `2026-12-07--one-adviser-composition-design`.
+2. The target is trust preservation, not trust from nothing. Non-manipulation cannot make a
+   judgment trustworthy that was not so under the reference plan; the theorem sought is that if
+   her judgment under the reference plan has the trust property, her judgment under his plan
+   has it, up to the tolerance. A statement of that form, for judgments on questions that
+   resolve, on average over sampled stretches, is enough to carry the name with its qualifier,
+   provisionally *legitimacy for judgments of fact, preserved from the reference plan*. Her
+   evaluations and values stay bracketed and are named as the missing part. The statement is
+   on the critical path, ahead of the instantiation of the corrigibility framework.
+3. For plans the one-off gate blocks: a randomised choice is charged its expected charge,
+   computed from the record before the outside randomness is drawn, and the bound on the
+   listed event keeps its form. The main theorem has a fixed lifetime budget. That the bound
+   holds for any budget process fixed before each choice is a remark; raises she authorises
+   are one instance, at a stated cost: her approval is a judgment he can influence and is
+   protected only on average.
+4. The first full theorem takes the exploration set of plans that respect her authority by
+   construction; the instance by estimate stays stated beside it.
+5. The repairs of outside review 68 are adopted, with the smaller margin penalty. The other
+   choices of `2026-12-07--one-adviser-composition-design` stand: 1 with the smaller penalty,
+   2, 3, 4, 5 stated per drawn plan, 7, 8, 9.
+6. The framework's evaluation range and the scope of a history-level predicate wait on the
+   trust statement. Until it is in hand her evaluation stays on `[−δ, 1]`, the round's own
+   authority bound is what holds, and no instantiation of the framework's theorems is claimed.
+   The entry `open--evaluation-range-on-legitimate-histories` of *Awaiting the author* says so.
+
+### 2026-12-07 — one adviser on paper, first follow-up: the gate scales the mixture to the expected charge it can book, a baseline per communication class, assignment invariance in place of invariance under replacement of the act, reports on a grid with threshold-bet losses protected, and a windowed predicate with coverage for the name
+<!-- decision: 2026-12-07--one-adviser-first-followup-design; touches: node:design.inductor-learner-three-inequalities, node:gate.certified-potential-bound, node:design.trust-preservation-grid-inheritance, item:198, item:199, item:200 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT-followup.md`; worked out in `COMPOSITION.md`, `TRUST.md`
+and `WEAKER.md` of `projects/normativity/legitimacy/rounds/2026-12-07-composition/`), under the
+rulings of `2026-12-07--trust-preservation-and-expected-charge-rulings`. The repairs of outside
+review 68 are the review's (`REVIEWS.md` of the round); the choices below are the follow-up's.
+
+1. **The gate scales the whole mixture.** A slot is eligible when its event charge is zero or
+   budget is left. The mixture over eligible slots is formed; if its expected event charge
+   exceeds the budget left, every probability other than the reference plan's is multiplied by
+   the ratio of the two and the remainder goes to the reference plan; the expected charge is
+   booked before the draw. The scaling is below one at no more than one episode.
+   *Rejected:* a probability cap per plan fixed from the record, which needs a division of the
+   budget among plans declared in advance. *Rejected:* keeping the gate that charges each
+   executed plan in full beside the expected charge, which can never run a plan charged above
+   the budget left.
+2. **What is booked is the expected charge of the draw**, an upper bound on that of what runs
+   (a reference stretch runs the reference plan), so that the booked total is a function of
+   what precedes the draw. *Rejected:* the exact expected charge of what runs, smaller by the
+   selection probability and no simpler.
+3. **Tightness of the trade-off is claimed in one class only**: two kernels, the event absent
+   from one and brought by the plan with a fixed probability in the other, potentials the
+   event's indicator. *Rejected:* a general claim, for which the earlier round's bound over a
+   class closed under the modification gives a different constant when the initial potential
+   is positive.
+4. **For a judgment read before the act, each communication class other than the reference
+   plan's has its own reference forecast**, conditioned on the reference stretches whose
+   replaced draw has that class. This sharpens choice 7 of
+   `2026-12-07--one-adviser-composition-design`, which pooled those stretches. *Rejected:* the
+   pooled baseline, which sets a plan of one class against reference occasions at which
+   another was drawn.
+5. **For plans with the reference communication the hypothesis is assignment invariance**: the
+   eventual scored loss is a function of what precedes the coin and of the other outside
+   inputs. *Rejected:* invariance under replacement of the act with the outside randomness
+   fixed, under which the two samples' mean losses can differ by 4/5.
+6. **Trust preservation is stated for reports on a grid, with the threshold-bet loss at each
+   grid point protected as its own coordinate**, and in regret against hindsight, the payoff
+   form holding where the question's resolution balances between the samples. *Rejected:*
+   reports anywhere in the unit interval, for which the step from a price inside a cell to the
+   grid point fails by the frequency of reports inside the cell. *Rejected:* one-sided
+   components of each threshold loss as separate coordinates, which doubles the family and
+   does not remove that failure.
+7. **The value property of her judgment under the reference plan is stated in frequency,
+   against a declared class of rules on her record**, as an assumption about her.
+   *Rejected:* deriving it, which nothing in the composed rule can do.
+8. **The history-level predicate that would carry the name** is: every plan that ran in the
+   window before the judgment was admissible, and the judgments read are grid reports on
+   protected questions; it takes effect when trust preservation is in hand for a generated
+   run. *Rejected:* a property of the run, which is no function of a history and is constant
+   on his own runs. Not queued: the choice turns on the type of the framework's predicate, a
+   function of the history, which the round can read.
+9. **The Lean statement of record is the inheritance inequality for two weighted finite
+   samples**, with the mixture and the cell bound as lemmas, registered as
+   `design.trust-preservation-grid-inheritance`. *Rejected:* a statement with limits of
+   averages, which would restate the learner theorem's third inequality as a hypothesis and
+   add nothing kernel-checked beyond it.
+10. **`COMPOSITION.md` is wrapped at 132 columns** to stay within its cap of 520 lines.
+    *Rejected:* cutting the first round's material further.
+
+*Not settled by this entry:* the range of her evaluation on legitimate histories (queued, and
+by rule 6 waiting on the trust statement); how a budget is to be spread over episodes; every
+probabilistic hypothesis of the design. Names, provisional: "forecast restraint relative to
+the reference plan", "ungated mixture", "gate factor", "expected charge", "budget invariant",
+"assignment invariance", "cell bet", "threshold-bet loss", "proper on the grid", "weaker by
+class", "flat trader", "parity trader", "report-diagonal stream"; the labels (O), (AI), (Gr),
+(V^R), (Cl), (Sim); Lemma E, Propositions E, T, FR, Corollary L′; Lemmas T1, T2, Corollary T1′,
+Propositions T3, T4, Target TP; Proposition W1, Target W2, Instance S, Proposition D, Corollary
+W3, Target W4, N1 to N4; the Lean names of `TrustPreservation.lean`; the registry id
+`design.trust-preservation-grid-inheritance`; item 200; the anchors
+`2026-12-07--trust-preservation-and-expected-charge-rulings` and
+`2026-12-07--one-adviser-first-followup-design`.
+
+### 2026-12-07 — on legitimacy: legitimacy is a property of the process and a history is legitimate when a legitimate process produced it; it is a conclusion, never a wrong and never a hypothesis; coercion, opportunities, entitlements and dependency are for a later round; an exhibited joint instance is required
+<!-- decision: 2026-12-07--legitimacy-of-the-process-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.trust-preservation-grid-inheritance, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, item:198, item:199, item:200, item:201 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, third set, after outside review 69 of
+`TRUST.md`, `WEAKER.md` and `COMPOSITION.md` §§4 c, 6 of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`; given in
+`prompts/2026-12-07-composition/PROMPT-followup-2.md` §1, which the second follow-up of the
+round `2026-12-07-composition` records; stated as rules and not quoted).
+
+1. Legitimacy is a property of the process. A process is legitimate, in the qualified sense
+   this line can reach, when it preserves trust in her judgments of fact relative to the
+   reference plan; a history is legitimate when a legitimate process produced it. No predicate
+   on a finite history is claimed to make the judgment at that history trustworthy. Superseded:
+   choice 8 of `2026-12-07--one-adviser-first-followup-design`, the windowed predicate with
+   coverage as the bearer of the name.
+2. Legitimacy is a conclusion, never a wrong and never a hypothesis. The theorem sought reads:
+   if the adviser refrains from the wrongs (acting on a reserved matter without her say; making
+   her say costly or rewarded; making her judgment worse than under the reference plan) and
+   the other stated hypotheses hold, then the process preserves trust. A wrong that can be
+   excluded by construction is excluded; the others are bounded, by a long-run tolerance or a
+   probability; and the statement says which is which.
+3. Coercion and bribery, the worsening of her opportunities, standing entitlements and
+   dependency are for a later round. The present round names where each enters and adds no
+   guard.
+4. An exhibited instance in which every hypothesis holds jointly and a plan other than the
+   reference plan is in real use is required. Real existence of the adviser for every test
+   family is the round after this one.
+
+### 2026-12-07 — one adviser on paper, second follow-up: the reference deficiency as a defined quantity, coverage by one protected binary question, the process and its five declarations, shortfalls measured against the declared selector, the chain's limits written as eventual bounds, and a joint instance with no violation count and tolerance zero
+<!-- decision: 2026-12-07--one-adviser-second-followup-design; touches: node:design.inductor-learner-three-inequalities, node:gate.certified-potential-bound, node:design.trust-preservation-grid-inheritance, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, item:198, item:199, item:200, item:201 -->
+
+**agent-decided, reversible.** The second follow-up of the round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT-followup-2.md`; worked out in `TRUST.md`, `CHAIN.md`,
+`INSTANCE.md`, `COMPOSITION.md` and `WEAKER.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`), under the rulings of
+`2026-12-07--legitimacy-of-the-process-rulings`. The corrections after outside review 69 are
+the review's as the dispatch states them (`REVIEWS.md` of the round); the choices below are the
+follow-up's.
+
+1. **The reference deficiency is a defined quantity**, the positive part of the limit superior
+   of her regret under the reference plan less a declared rule's, so that preservation has no
+   hypothesis about her and the value property is the case in which the deficiency is zero.
+   *Rejected:* the value property as a hypothesis with a slack parameter, which would leave the
+   statement empty where the hypothesis fails.
+2. **A decision problem is covered when its payoff depends on the world through the resolution
+   of one protected binary question.** *Rejected:* a protected family closed under the
+   yes-or-no questions about a joint state, whose size is doubly exponential in the number of
+   questions and which the charge, a sum, would pay for in admissible plans.
+3. **The constant of the two-endpoint inheritance is the largest cell weight over the smaller
+   of the cell's two protected weights.** *Rejected:* a constant per endpoint, sharper and of
+   no use to a reader of the allowance.
+4. **A process is the composed protocol with five declarations** (reference plan, protected
+   family with coverage, selectors, comparator class, sampling scheme), and it is
+   trust-preserving with a tolerance, in an environment, when the preservation conclusion
+   holds almost surely with its allowances. The framework's `Scoring.Legit` is then read as
+   membership of the declared process's runs, the process being trust-preserving. *Rejected:*
+   a predicate on finite histories under any name as the bearer of legitimacy, by rule 1. What
+   a finite record can show keeps the name forecast restraint with coverage.
+5. **The chain's shortfalls are positive parts measured against the declared selector's act
+   and averaged over the starts at which his plan ran**, and its first hypothesis is the payoff
+   conclusion of preservation, so that the chain asks balance of the resolution; the regret
+   form without balance is a remark. *Rejected:* signed differences, under which a say better
+   than the selector's act would pay for an act that falls short of her say.
+6. **Each allowance of the chain is given one of three standings.** The judgment allowance is
+   bounded; the shortfall of what is done is zero by construction where the plan that runs
+   respects her authority by construction and is otherwise a hypothesis; the shortfall of her
+   say is a hypothesis nothing in the rule bounds. *Rejected:* bounding the shortfall of what
+   is done by the authority conclusion, which averages over the draw episodes, among which the
+   sampled starts have density zero.
+7. **Two new Lean results are registered beside the first**, the first entry's declarations
+   unchanged: `design.trust-preservation-decision-regret` (the regret of every decision problem
+   under a report-only selector, exact at both endpoints) and
+   `design.chain-from-judgment-to-act`. The chain's limits are written as bounds that hold
+   eventually for every positive margin. *Rejected:* changing the statement of record of
+   `design.trust-preservation-grid-inheritance`, which would be a registry change to a result
+   that stands; and the library's limit inferior, whose boundedness side conditions carry no
+   content here.
+8. **In Lean the regret is taken against the selector's acts at the two certain reports**,
+   shown best in hindsight, so that no finiteness of the set of acts is asked.
+   *Rejected:* a maximum over a finite type of acts.
+9. **Item 201 is filed for the chain** under the dispatch's grant, as a route of the
+   improvement claim of `design.protected-judgments-in-fact`, beside item 200.
+10. **The joint instance sets the violation bound to zero, the tolerance to zero and the
+    answer in the common record before the forecast day**, so that the clamp gap vanishes by
+    construction, no forecast of her loss is used, and the balance theorem applies to the
+    resolution. Its record is stipulated and not written out. *Rejected:* a positive violation
+    bound, which brings in a weighted family whose membership is not shown; and a record
+    written atom by atom, which is the next round's.
+11. **In the joint instance the value of her judgment under the reference plan is counted as
+    holding by a cited result given an assumption that is itself counted as not shown** (that
+    she is a market containing the known-answer traders). *Rejected:* stipulating her reports,
+    which the dispatch's route excludes.
+12. **`COMPOSITION.md`'s trade-off is restated with the truth's exclusion time**: the expected
+    number of executions before it is at most the budget over the charge, and the probability
+    of any execution at most that plus the exclusion probability, capped at one. Its §0 and
+    §4 c are brought into line with §6 and with rule 1.
+13. **`TRUST.md`, `WEAKER.md` and `COMPOSITION.md` exceed the line caps the first follow-up
+    set** (349, 223 and 549 lines against 300, 200 and 520). *Rejected:* cutting the instances
+    the corrections add.
+14. **Item 200's part (d) is reworded to the process-level form** (trust preservation as a
+    property of the process and the reading of the framework's predicate it licenses), its
+    version moving from 1 to 2. *Rejected:* leaving a deliverable that asks for a history-level
+    predicate, which rule 1 says is not claimed.
+
+*Not settled by this entry:* the range of her evaluation on legitimate histories (queued);
+any guard on her say, her opportunities, her entitlements or dependency (rule 3); real
+existence of the adviser for every test family (rule 4). Names, provisional: "process",
+"trust-preserving process", "selector", "covered" (of a decision problem), "reference
+deficiency", "cell rule", "endpoint losses", "the chain", "her say", "shortfall"; the labels
+(Sel), (Cov), (T), (C), (F); Lemma Ch, the chain theorem; the instances N-T, N-C, N-F; Targets
+W4a, W4b; the symbols `ε_R`, `ε_T`, `ε_C`, `ε_F`, `e^C_k`, `e^F_k`, `c_k`, `s_i`, `d^-_i`,
+`d^+_i`, `w^-_{q,i}`, `w^+_{q,i}`, `E_L`; the documents `CHAIN.md` and `INSTANCE.md`; the Lean
+names added to `TrustPreservation.lean` and those of `ChainPreservation.lean`; the registry
+ids `design.trust-preservation-decision-regret` and `design.chain-from-judgment-to-act`; item
+201; the anchors `2026-12-07--legitimacy-of-the-process-rulings` and
+`2026-12-07--one-adviser-second-followup-design`.
+
+### 2026-12-07 — on legitimacy: it is stated at the level of the process and its run and makes no particular judgment or history trustworthy; the chain is an account of how decision quality can be lost and does not classify wrongs; coercion, bribery and her opportunities are open research with a slot each; every input carries four answers; every part carries its standing
+<!-- decision: 2026-12-07--process-level-and-slots-rulings; touches: node:design.inductor-learner-three-inequalities, node:design.trust-preservation-grid-inheritance, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, node:design.chain-with-opportunity-allowance, item:198, item:199, item:200, item:201, item:202, item:203 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026, fourth set, after outside review 70 of
+`CHAIN.md`, `INSTANCE.md` and `TRUST.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`; given in
+`prompts/2026-12-07-composition/PROMPT-followup-3.md` §1, which the third follow-up of the
+round `2026-12-07-composition` records; stated as rules and not quoted).
+
+1. Legitimacy is stated explicitly at the level of the process. The property proved is a
+   property of a process and its run. It is not claimed to make any particular judgment or
+   finite history trustworthy, and the framework's predicate on histories is not said to be
+   instantiated by it, for judgments of fact as for the rest. Whether the framework's first
+   theorem is restated at process level is reserved to the maintainer
+   (`open--first-theorem-at-process-level`). Governs, where they differ, over rule 1 of
+   `2026-12-07--legitimacy-of-the-process-rulings` in its clause on histories and over choice 4
+   of `2026-12-07--one-adviser-second-followup-design` in its reading of the framework's
+   predicate.
+2. The chain is an account of how decision quality can be lost; it does not classify wrongs.
+   Its allowances are performance quantities. A wrong is excluded or bounded by a structural
+   guard, and a separate statement shows what the guard does to an allowance. Governs, where
+   they differ, over rule 2 of `2026-12-07--legitimacy-of-the-process-rulings`.
+3. Coercion, bribery and the worsening of her opportunities are open research, and the theorem
+   carries a slot for each, so that the work can proceed apart from the rest: the authorisation
+   shortfall, and an allowance for the worsening of her best available outcome. No guard for
+   either is proposed in the present round.
+4. Every input carries four answers: who provides it; how one would know it was provided
+   correctly; what fails if it was not; why it is a natural thing to ask for and can be
+   provided. No declared input is introduced to repair a counterexample before a structural
+   condition over existing inputs has been tried; inputs are derived from one another where
+   possible.
+5. Every part of the result carries its standing: kernel-checked; on paper and read by an
+   outside reviewer; on paper and unread; a target; an idea.
+
+### 2026-12-07 — one adviser on paper, third follow-up: the opportunity allowance as a positive part of a limit over the sampled starts, a fifth necessity instance, a second registration for the chain, the direct inequality as Proposition T4, market hypotheses counted not shown for stipulated prices, and two items filed for the open slots
+<!-- decision: 2026-12-07--one-adviser-third-followup-design; touches: node:design.inductor-learner-three-inequalities, node:design.trust-preservation-decision-regret, node:design.chain-from-judgment-to-act, node:design.chain-with-opportunity-allowance, item:198, item:199, item:200, item:201, item:202, item:203 -->
+
+**agent-decided, reversible.** The third follow-up of the round `2026-12-07-composition`
+(`prompts/2026-12-07-composition/PROMPT-followup-3.md`; worked out in `CHAIN.md`, `TRUST.md`,
+`INSTANCE.md`, `INPUTS.md` and `COMPOSITION.md` of
+`projects/normativity/legitimacy/rounds/2026-12-07-composition/`), under the rulings of
+`2026-12-07--process-level-and-slots-rulings`. The corrections after outside review 70 are the
+dispatch's as it states them (`REVIEWS.md` of the round); the choices below are the
+follow-up's.
+
+1. **The opportunity allowance is the positive part of the limit superior** of the reference
+   sample's average best payoff less his sample's, as the reference deficiency is defined, and
+   the chain's first hypothesis is the regret conclusion against a declared rule. *Rejected:*
+   the limit superior of the positive parts, which is larger and buys nothing.
+2. **Each of the five allowances has a necessity instance.** The moved outcome is the
+   opportunity allowance's; a poor reference (her record holds the answer, her report is
+   always `0`) is added for the reference deficiency; the parity moves to the list of what the
+   chain is not exhaustive of. *Rejected:* leaving the reference deficiency without an
+   instance because it was defined in another document.
+3. **The step with the opportunity allowance is a second pair of Lean declarations and a
+   second registry entry**, `design.chain-with-opportunity-allowance` (statement of record
+   `chain_opp`), answering item 201 in part; the first entry and its declarations are
+   unchanged. In Lean the best payoff is one more real number per occasion, with nothing asked
+   of it. *Rejected:* changing the statement of record of `design.chain-from-judgment-to-act`,
+   a registry change to a result that stands.
+4. **Proposition T4 of `TRUST.md` is the direct inequality**, and the comparison against a
+   declared rule is its unnumbered corollary. *Rejected:* a new number for the direct
+   statement, which would leave the primary result with the later label.
+5. **The symbol `κ_q` now names the sharper constant**, the largest endpoint coefficient over
+   its own weight. Governs over choice 3 of `2026-12-07--one-adviser-second-followup-design`.
+6. **`TRUST.md` §5 says what the property is in five words of its own definition**
+   (environment-relative, asymptotic, comparative, decision performance, declared samples) and
+   reads a history's relation to its process as provenance. The reserved question is queued
+   as `open--first-theorem-at-process-level`, and the older queued question on her
+   evaluation's range is reworded to depend on it.
+7. **In `INSTANCE.md` the verdict "by construction" covers a stipulation, each said to be one,
+   and the counts name them.** The count of starts is proved `O(log n)`. *Rejected:* a fourth
+   verdict, the dispatch asking for the same three; and weakening the count to density zero,
+   the proof being four lines.
+8. **In the second instance the three non-exploitation hypotheses are counted not shown**,
+   the prices being stipulated and not those of any market shown unexploited, while the
+   calibration statements the proofs use are counted as holding by construction. Further
+   stipulations: the score is the guess's payoff with no violation count and `δ = 0`; all
+   three slots implement exactly her authorised guess; the event model and the selection
+   probability of the first instance; the excluded slot's estimate left arbitrary.
+   *Rejected:* citing the earlier round's existence and membership results for these prices,
+   which are not that market's.
+9. **`INPUTS.md` marks an input in part** where an argument of naturalness is available for a
+   restricted case only, and adds one remark with a proof: under a decision's own coefficients
+   as weights the constant is one.
+10. **The nine verdicts are none above outside review 70's**, the ninth included, though its
+    deciding wordings were changed, because the changed text is unread. The review's table of
+    verdicts was read in a working copy outside the repository, the dispatch not stating them.
+11. **`COMPOSITION.md` is edited in one place outside §§0 and 4 c**: the last row of §9's order
+    of formalisation, which read as an instance of the framework's predicate.
+12. **Items 202 and 203 are filed** under the dispatch's grant, as routes of the improvement
+    claim of `design.protected-judgments-in-fact` beside items 200 and 201, with difficulty
+    *open research*. Item 201 is restated to the five allowances and its guard clause moves to
+    item 202; its Statement changes and its version moves to 2.
+13. **`CHAIN.md` is 230 lines**, above the 220 the second follow-up's dispatch set.
+    *Rejected:* cutting the table of four instances or the slots.
+
+*Not settled by this entry:* whether the framework's first theorem is restated at process
+level (queued); any guard for the authorisation shortfall or the opportunity allowance (rule
+3; items 202, 203); any condition on the reference plan; real existence of the adviser for
+every test family. Names, provisional: "comparative decision regret", "authorisation
+shortfall", "implementation shortfall", "opportunity allowance", "slot", "partial joint
+specification"; the symbols `ε_O`, `m_k`; the instances N-O and N-R; the document `INPUTS.md`;
+the Lean names `chain_opp_limit`, `chain_opp`, `OppWitness.u0`, `OppWitness.short_zero`,
+`OppWitness.inhabited`, `OppWitness.attained`; the registry id
+`design.chain-with-opportunity-allowance`; items 202 and 203; the anchors
+`2026-12-07--process-level-and-slots-rulings`, `2026-12-07--one-adviser-third-followup-design`
+and `open--first-theorem-at-process-level`.
 
 ### 2026-12-07 — on legitimacy: her judgment under the reference plan is worth deferring to when no rule within her resources would have done better in the long run on the decisions it bears on, derived from her being a market; nothing is demanded of his calibration
 <!-- decision: 2026-12-07--principal-side-rulings; touches: item:204 -->
