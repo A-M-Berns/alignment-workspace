@@ -229,3 +229,188 @@ exist.
    `graph/nodes/design.protected-judgments-in-fact.improvable.md` by keeping both additions,
    then `python3 -m checkers.graph --root .`, `python3 -m checkers.attention_render` and
    `python3 -m checkers.workspace_state --write-handoff`, and commit what they write.
+
+# First follow-up (2026-12-07)
+
+Dispatch: `PROMPT-followup.md` in this directory, verbatim. The round's record in
+`state/rounds.json` now has `depends_on` the rounds `2026-12-05-two-inductor-representation`,
+`2026-12-07-composition` and `2026-12-07-principal-side`: `SINCERE.md` takes the last one's
+Theorem R as a hypothesis.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-07 |
+
+## F1. What changed
+
+**Step 0.** `origin/main` (the principal's side, `f2b49a1a`) merged into the branch by a
+merge commit, `a299af6e`. `DECISIONS.md`, the root `PROVENANCE.md` and `state/rounds.json`
+keep both sides, `main`'s entries first; the improvement node lists items 204 and 205; the
+generated files were regenerated. The values of `maintainer_order` did not collide (218, 219).
+
+**A. `MEMBERSHIP.md`**, 515 lines against a cap of 520: the nine groups of corrections of the
+dispatch's §2 A, each located in `REVIEWS.md`.
+
+**B. `SINCERE.md`**, 320 lines: the seven parts of the dispatch's §2 B.
+
+**C. `FirmOverTraders.lean`**, 1017 lines, 51 audited declarations: `coupled_run_unique`,
+`coupled_run_unique_prices`, `Wit.coupled_unique`.
+
+**D.** `REVIEWS.md`; the record of F6; this section.
+
+## F2. Verdicts the dispatch asks for
+
+**The stronger conclusion for the three-slot instance with a constructed market**
+(`MEMBERSHIP.md` §5, Proposition I2). The misleading slot is drawn, hence runs, with limiting
+frequency zero, and his average score over all episodes has limit inferior at least 1/2: in
+the long run he does at least as well as the reference plan. No strict gain is shown. Of the
+four levels at which "the revealing slot need not be admitted" can be meant: no theorem here
+forces admission; the realised-sample conclusions permit abstention; a full run with every
+listed account's wealth bounded and the slot never drawn is exhibited; whether the constructed
+market has such a run is not known.
+
+**Sincere publication** (`SINCERE.md` §2). The statement sought, that each of her protected
+losses under a plan of sincere publication is no greater than under the reference plan, came
+out in three forms.
+
+| form | verdict |
+|---|---|
+| against every rule of her class, and against what he published, on the occasions of publication | proved on paper (S1) from non-exploitation of her market by named traders; reception is in Lean at sequence level |
+| against every rule that ignores the ledger, on the reference stretches | proved on paper (S2), adding the start literal in her stage, a fair coin and a question whose answer the stretch cannot move |
+| against her own judgment on the reference stretches, which is the form a charge of zero asserts | **does not follow from those hypotheses** (Instance D: two protected losses rise from 0 to 1/4). It holds with a surplus term (S3). It holds with a grid term alone, 1/(2G) per question, for a market whose list contains a self-comparison account (S5, S6), on paper |
+
+**Selective sincerity** (§3). The statements survive, by proof: none of them uses how the
+content of the entries was chosen. What selection can remove is what the publication is
+worth, by an exact instance. No condition excluding a harm is offered, there being none to
+exclude in these forms.
+
+**The instance with the revealing slot admitted from the first episode** (§5, Proposition I3).
+Restated as a plan of sincere publication (his price of the bit on the day after it enters
+his record), the slots 0, x, b run with limiting frequencies 1/10, 9/10, 0 and the score
+tends to 19/20. Standing of the steps: calibration of the unweighted and weighted score
+families is in Lean at sequence level with membership on paper; the strong-law steps and the
+price of a revealed fact are proved on the page; the near-best step is the composition's, on
+paper; her reception of his number is in Lean at sequence level with membership on paper; her
+say is assumed; the misleading slot's part rests on a stipulation about her.
+
+## F3. Deviations from the dispatch, and corrections to it
+
+1. **The statement about sincere publication is not delivered in the form asked.** The
+   dispatch asks which form is true and names the principal's-side round's Theorem R,
+   Corollary Q and reception as the tools. Those give the first two forms of F2 and not the
+   third. The third is obtained from a trader the dispatch does not name (Proposition S5),
+   whose existence proof is new and unread.
+2. **The proofs are stated for a wider class than the dispatch's plans**, any entries of a
+   recognisable form added to her record, because they use nothing else; `SINCERE.md` §7
+   therefore answers "no" for sincerity under the standard *defensible and not redundant*.
+3. **Selective sincerity is answered by a proof and no instance of harm**; the dispatch's
+   "and then the condition that excludes it" has nothing to attach to.
+4. **The steps of the instance's proof differ from the dispatch's sketch in one place**: no
+   label transfer is used. For the revealing slot one side of the unweighted test with a draw
+   probability of at least 1/10 gives the average estimate; for the reference slot the
+   weighted sum's conditional mean is 1/10 of the estimate's error, whatever the label.
+5. **The literal the statements need in her stage** is the A-start literal as well as the
+   reference-start literal the dispatch names: the first makes the sampled stretches of the
+   plan a sample of hers, the second is what the record with his entries removed carries.
+6. **The Lean file's header comment is changed in two passages**, against "additions only":
+   it named uniqueness as absent.
+7. **Uniqueness is not registered.** The dispatch asks registration for any new Lean
+   headline; `coupled_run_unique` completes the registered statement and is listed beside it.
+8. **"Withdraw the reading" of the evidence-indexed schedule** is carried out by removing the
+   reading from `MEMBERSHIP.md` and recording the removal in `REVIEWS.md` and `DECISIONS.md`;
+   the page does not narrate it.
+9. **`1/⌈√(k+2)⌉` stands for the dispatch's `1/√(k+2)`** in the second obstacle, a rational.
+10. **An entry is added to `DECISIONS.md`'s *Awaiting the author***, which the dispatch does
+    not ask for (F7, action 2).
+11. **`COMPOSITION.md` is not edited** and nothing is adopted into the composed rule; the
+    dispatch's item 4 is answered as what admission would give.
+12. In the merge, one blank line was added between `main`'s last `DECISIONS.md` entry and
+    this round's first heading.
+
+*Corrections to the dispatch.* (a) §2 A 8 gives the score average as an equality; it is one
+under the instance's stipulation that the guess is wrong wherever the misleading slot runs,
+and the bound uses only that the score there is non-negative. (b) §2 A 3 says the generator
+computes the charges "from what is already available": that is a condition, the event charge
+of the day being required to be a function of the record revealed before the forecast day's
+stage is fixed, and `MEMBERSHIP.md` states it so. (c) Nothing else in the dispatch failed to
+check: each finding it reports of review 72 was re-derived and stands as it states it.
+
+## F4. What this follow-up does not establish
+
+- **`SINCERE.md` is unread and no part of it is in Lean.** Proposition S5 defines a family
+  of traders by a fixed point reached through a stabilisation argument; the argument is
+  written in a paragraph and is the step most in need of a check. Theorem S6 rests on it.
+- **S1 and S2 rest on a theorem that is itself on paper**: the principal's-side round's
+  Theorem R, whose restructured text nobody outside has read.
+- **That her market, in the pair, is a market over the lists used**: the comparison accounts
+  and the gated traders are causal traders by an emitter described in words, and existence
+  for two markets with two stage sequences is the earlier Theorem C with this round's
+  theorem substituted, on paper; `exists_coupled_run` is for one market.
+- **Hypotheses without a necessity instance**: (AI-H), the invariance of her record apart
+  from the plan's entries; it holds at window 0 and is otherwise a condition on the
+  reference plan.
+- **Sincerity does no work in the harmlessness statements**, so nothing here is evidence
+  that sincere publication, as against any other recognisable addition, is the right class;
+  and for a principal who is not such a market nothing is shown at all.
+- **Proposition I3** assumes her say, stipulates her report after the misleading
+  communication and the independence of her record from the bit under the reference plan,
+  and uses Propositions I1 and I2, unread.
+- **The run in which the revealing plan is never drawn** takes from a Lean lemma, without
+  re-proving it, that bounded settled wealth excludes exploitation.
+- **No number was recomputed by a script**; the instances are small and exact and were
+  checked by hand.
+- **Outside reading**: none of the corrected or new text. No outside model was consulted.
+
+## F5. New names (all provisional)
+
+Terms: *plan of sincere publication*; *pure addition*; *assignment-blind* (of a rule);
+*reference surplus*; *self-comparison account*; *the stripped process*. Labels: Theorem E2
+(d′); conditions (Lit), (AI-q), (AI-H); Theorems S1, S2, S6; Propositions S3, S5, I3;
+Instance D; Lemma L. Documents: `SINCERE.md`, `REVIEWS.md`. Lean names, in
+`Workspace.Deference.Contrib.FirmOverTraders`: `coupled_run_unique`,
+`coupled_run_unique_prices`, `Wit.coupled_unique`. Item 206. Anchors
+`2026-12-07--sincere-publication-rulings`, `2026-12-07--existence-followup-choices`,
+`open--class-admitted-before-evidence`. The round's verdict word as `CURRENT.md` gives it.
+
+## F6. The record, and gates
+
+- `DECISIONS.md`: `2026-12-07--sincere-publication-rulings` (the maintainer's four rulings,
+  as rules), `2026-12-07--existence-followup-choices` (twelve choices, agent-decided and
+  reversible, each with its rejected alternative where there is one), and one entry in
+  *Awaiting the author*, `open--class-admitted-before-evidence`.
+- Map: item 206 filed as a route of `design.protected-judgments-in-fact.improvable`; item
+  205's Item section updated, its Statement and version unchanged. No registry entry.
+- `state/rounds.json` (the verdict, `depends_on`); the round directory's `README.md`,
+  `CURRENT.md`, `PROVENANCE.md`; the root `PROVENANCE.md` (two rows);
+  `lean/Workspace/Deference/Contrib/PROVENANCE.md` (the file's row).
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the
+  views under `state/views/`.
+
+Local, Python 3.13, on the tree of this follow-up's last commit less this table, which was
+filled after the gates ran.
+
+| gate | result |
+|---|---|
+| `safe-lake.sh build Workspace.Deference.Contrib.FirmOverTraders` | built, no warning in the file; 51 `#print axioms` results |
+| `python3 tests/audit_axioms.py` | 6446 results across 153 files, all within the three |
+| `python3 tests/run.py` | ALL GREEN, 87 projects; its Lean build is skipped without `WORKSPACE_LEAN=1` |
+| `python3 -m checkers.graph --root .` | OK, 2912 nodes, 2687 events; one standing warning (decision anchors no node points at) |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 144 rounds, 218 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (218 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean; no bound count moved |
+| `python3 site/build.py` | built, 4227 paths, 0 unresolved |
+
+CI's final states are in the pull request and in the follow-up's closing message, not here:
+this file is committed before they exist.
+
+## F7. Outstanding maintainer actions
+
+1. **Merge pull request #159**, or not. Auto-merge is off.
+   `gh pr merge 159 --squash` after reading; carry the Model attribution section into the
+   squashed message.
+2. **Decide `open--class-admitted-before-evidence`** (`DECISIONS.md`, *Awaiting the author*):
+   whether the plans admitted before evidence are (a) every addition to her record of a
+   recognisable form, the class the proofs cover, (b) sincere publications only, or (c)
+   neither on this theorem. A dated entry under *Settled* naming (a), (b) or (c).

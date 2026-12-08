@@ -46,13 +46,16 @@ family's traders in the list, and what has to be checked of a trader is that its
 day is a function of the stages up to that day. `MEMBERSHIP.md` §2 of that round checks this
 on paper for every family the composed rule uses, writing each weight as an expression in the
 feature grammar, with one record condition (the gate bits, one per slot and episode, recorded
-before the forecast day) and one family that is not covered (the label's odds of the reference
+before the forecast day) and one weight left unwritten (the label's odds of the reference
 plan, which contain the gate's scaling factor; the odds without it are covered and give the
-same conclusion). No Lean declaration yet defines a test trader as a function of the process,
-or the composed rule as a record rule: the hypotheses `neS`, `neA`, `neR` of `Learner.T1` and
-`WNoExploit` of `weighted_unbiased` are discharged on paper only. This item is that step:
-`MEMBERSHIP.md` §6.2, steps 2 to 4. It does not ask for computability of the market or for a
-class of clocked machines (steps 6 and 7 there), which no conclusion uses. No maintainer
+same long-run conclusions). The generated process is the only one the rule allows
+(`FirmOverTraders.coupled_run_unique`). No Lean declaration yet defines a test trader as a
+function of the process, or the composed rule as a record rule: the hypotheses `neS`, `neA`,
+`neR` of `Learner.T1` and `WNoExploit` of `weighted_unbiased` are discharged on paper only.
+This item is that step: `MEMBERSHIP.md` §6.2, steps 2 to 6, in which agreement of the emitted
+trader with the Lean definitions asks that each weight be rebuilt from the stage of its own
+forecast day (its Proposition 4W). It does not ask for computability of the market or for a
+class of clocked machines (steps 7 and 8 there), which no conclusion uses. No maintainer
 decision is waited on. Nothing is delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.

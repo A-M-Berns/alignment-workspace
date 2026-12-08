@@ -1,4 +1,4 @@
-# Existence: the composed adviser's market in the pinned library's shape, and membership of every test family it needs
+# Existence: the composed adviser's market in the pinned library's shape, membership of every test family it needs, and additions to her record
 
 Round `2026-12-07-existence`, of 2026-12-07.
 
@@ -17,11 +17,22 @@ the three-slot instance of `../2026-12-07-composition/INSTANCE.md` with a constr
 (§5); what existence still rests on, each input with its four answers, and what a full
 formalisation needs, in order (§6); what is not established (§7).
 
+`SINCERE.md` opens with a third of a page in plain words and then gives: the plans of sincere
+publication and the wider kind its proofs use (§1); the statement that such a plan cannot
+worsen the judgment of a principal who is a market, in the forms that are true, with an exact
+instance for the form that needs a further trader in her market (§2); selective sincerity
+(§3); what it would do to admission (§4); the three-slot instance with the revealing plan
+admitted from the first episode (§5); what it does not give (§6); inputs and standards (§7).
+
+`REVIEWS.md` is an intake summary of outside review 72, with each finding, its status and
+where it is answered.
+
 In Lean: `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, registered as
 `design.market-for-causal-traders-coupled-run`.
 
-The maintainer's rulings served are `DECISIONS.md`, `2026-12-07--real-existence-rulings`; the
-round's choices are `2026-12-07--existence-round-choices`.
+The maintainer's rulings served are `DECISIONS.md`, `2026-12-07--real-existence-rulings` and
+`2026-12-07--sincere-publication-rulings`; the round's choices are
+`2026-12-07--existence-round-choices` and `2026-12-07--existence-followup-choices`.
 
 `CURRENT.md` says where the round stands and gives the standing of each part. The report is
 `prompts/2026-12-07-existence/REPORT.md`. All names are provisional.

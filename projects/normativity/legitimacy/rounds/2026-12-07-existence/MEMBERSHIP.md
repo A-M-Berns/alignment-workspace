@@ -481,7 +481,7 @@ reads their prices only.
 
 ### 6.2 A full formalisation, in order
 
-Sizes are in lines of Lean, grounded in the files read for `LIBRARY.md` and in this round's file (about 1010 lines).
+Sizes are in lines of Lean, grounded in the files read for `LIBRARY.md` and in this round's file (about 1020 lines).
 
 1. **Done**: E2 (a) to (d′), uniqueness included.
 2. **The record and its chronology** (about 150): the atoms a family reads, admissibility as a predicate on a process, the gate

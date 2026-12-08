@@ -3477,19 +3477,51 @@ family's traders in the list, and what has to be checked of a trader is that its
 day is a function of the stages up to that day. `MEMBERSHIP.md` §2 of that round checks this
 on paper for every family the composed rule uses, writing each weight as an expression in the
 feature grammar, with one record condition (the gate bits, one per slot and episode, recorded
-before the forecast day) and one family that is not covered (the label's odds of the reference
+before the forecast day) and one weight left unwritten (the label's odds of the reference
 plan, which contain the gate's scaling factor; the odds without it are covered and give the
-same conclusion). No Lean declaration yet defines a test trader as a function of the process,
-or the composed rule as a record rule: the hypotheses `neS`, `neA`, `neR` of `Learner.T1` and
-`WNoExploit` of `weighted_unbiased` are discharged on paper only. This item is that step:
-`MEMBERSHIP.md` §6.2, steps 2 to 4. It does not ask for computability of the market or for a
-class of clocked machines (steps 6 and 7 there), which no conclusion uses. No maintainer
+same long-run conclusions). The generated process is the only one the rule allows
+(`FirmOverTraders.coupled_run_unique`). No Lean declaration yet defines a test trader as a
+function of the process, or the composed rule as a record rule: the hypotheses `neS`, `neA`,
+`neR` of `Learner.T1` and `WNoExploit` of `weighted_unbiased` are discharged on paper only.
+This item is that step: `MEMBERSHIP.md` §6.2, steps 2 to 6, in which agreement of the emitted
+trader with the Lean definitions asks that each weight be rebuilt from the stage of its own
+forecast day (its Proposition 4W). It does not ask for computability of the market or for a
+class of clocked machines (steps 7 and 8 there), which no conclusion uses. No maintainer
 decision is waited on. Nothing is delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `MEMBERSHIP.md` (§§1, 2, 6) and `LIBRARY.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `COMPOSITION.md` §§1, 2 in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `EXISTENCE.md` §5 in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, `CalledOffLearner.lean`, `WeightedBet.lean`.
 *Consumed by:* items 198, 200 and 201, whose statements for a generated run take these hypotheses; and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 206. Additions to her record for a principal who is a market: the self-comparison account and her protected losses against her own under the reference plan — **[open]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`DECISIONS.md`, `2026-12-07--sincere-publication-rulings`, rule 2: the statement sought is that
+sincerely publishing what he believes cannot worsen her judgment in the long run, derived from
+how she reasons when she is a market. `SINCERE.md` of the round `2026-12-07-existence` works it
+out on paper. Against rules of her class on the occasions of publication, and against rules
+that ignore the ledger on the reference stretches, it follows from non-exploitation of her
+market by named traders (its Theorems S1 and S2, from the principal's-side round's Theorem R).
+Against her own judgment on the reference stretches it does not follow from those hypotheses
+(its Instance D: two protected losses rise from 0 to 1/4). It is restored by one further kind
+of trader in her market, a **self-comparison account**, which runs her market on her record
+with the plan's entries removed and bets on the difference: Proposition S5 says such a trader
+exists in the class `FirmOverTraders.exists_coupled_run` covers, by a recursion on the day
+that uses `states_congr`, and Theorem S6 that with it listed her protected losses under the
+plan exceed her own under the reference plan by at most a grid term, 1/(2G) per question.
+Both are proofs on paper that nobody outside the round has read; S5's recursion is the step
+most in need of a check. None of the statements uses that the number published is his price
+or that the list was fixed in advance: they hold for any entries of a recognisable form added
+to her record with the rest of it and the answers unchanged, and which class is admitted
+before evidence is queued for the maintainer (`open--class-admitted-before-evidence`). This
+item is S5 and S6 as declarations, the hypotheses about her record with a necessity instance
+or without, and the question of a rule within stated resources. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `SINCERE.md` (§§2 to 4) and `MEMBERSHIP.md` (§1) in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `REFVALUE.md` (§§2, 3) and `FIT.md` in `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `COMPOSITION.md` §8 and `TRUST.md` §2 in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`, `TwoInductor.lean`.
+*Consumed by:* the round that states the composed rule's set of plans admitted from the first episode, once the queued decision lands; items 198 and 200, whose statements for a generated run would take the bound for such plans; and the round that states the design theorem for two logical inductors.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

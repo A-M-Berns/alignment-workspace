@@ -684,6 +684,28 @@ commit.
   framework and what its readers will accept, which the round does not have.
   <!-- decision: open--first-theorem-at-process-level; touches: node:design.inductor-learner-three-inequalities, item:198, item:200; status: open -->
 
+- **Which plans are admitted before evidence: sincere publications, or every addition to her
+  record of a recognisable form? (2026-12-07).** Rule 2 of
+  `2026-12-07--sincere-publication-rulings` names the plans that differ from the reference plan
+  only by sincere publication. The statements the first follow-up of the round
+  `2026-12-07-existence` proves on paper
+  (`projects/normativity/legitimacy/rounds/2026-12-07-existence/SINCERE.md`, Theorems S1, S2 and
+  S6) use of such a plan only that its entries are of a recognisable form in her record and
+  that the rest of her record and the answers are as under the reference plan. They hold as
+  they stand for entries that are not his prices and for entries he selects by what he expects
+  her to conclude: for a principal who is a market, the clauses of sincerity do no work in the
+  proof. Candidates: (a) admit the pure additions, the class the theorem covers; (b) admit
+  sincere publications only, sincerity kept as a condition the theorem does not need; (c)
+  admit neither on this theorem and look for a statement in which sincerity is used. Nothing
+  is adopted into the composed rule meanwhile (`2026-12-07--existence-followup-choices`,
+  choice 5).
+  Decision required: (a), (b) or (c).
+  *Turns on:* what the admitted class is meant to capture, what cannot worsen the judgment of
+  a principal idealised as a market or what is owed to a person, for whom a false or selected
+  number is a different thing: the program's intent for the idealisation, which the round does
+  not have.
+  <!-- decision: open--class-admitted-before-evidence; touches: item:206; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -10676,3 +10698,97 @@ record; any rate; whether a plan forecast harmless is ever admitted. Names, prov
 `MEMBERSHIP.md`; the Lean file `FirmOverTraders.lean` and its names; the registry id
 `design.market-for-causal-traders-coupled-run`; item 205; the anchors
 `2026-12-07--real-existence-rulings` and `2026-12-07--existence-round-choices`.
+
+### 2026-12-07 — on admission before evidence: the question behind the usefulness gap; the theorem sought is that sincerely publishing what he believes cannot worsen her judgment in the long run, derived from how she reasons; no exploration exempt from restraint
+<!-- decision: 2026-12-07--sincere-publication-rulings; touches: node:design.market-for-causal-traders-coupled-run, item:205, item:206 -->
+
+**Maintainer's rulings** (Anson Berns, 7 December 2026; given in
+`prompts/2026-12-07-existence/PROMPT-followup.md` §1, which the first follow-up of the round
+`2026-12-07-existence` records; stated as rules and not quoted).
+
+1. The question behind the usefulness gap is what may justify admitting a plan before its own
+   occasions can teach him anything. Admission by his market's forecast alone leaves a helpful
+   plan locked out.
+2. The final theorem is not about certificates. A declared assumption about how she responds
+   is an input like any other and is not the route. The statement sought is that sincerely
+   publishing what he believes cannot worsen her judgment in the long run, derived from how
+   she reasons when she is a logical inductor; so that plans which differ from the reference
+   plan only by sincere publication, and by acts on her say, are admitted by theorem, and the
+   restraint machinery is needed only for communication that is not plain sincere publication.
+3. Deliberate exploration of plans exempt from restraint is not introduced.
+4. The standing rulings bind as in `2026-12-07--real-existence-rulings`, rule 5.
+
+### 2026-12-07 — the existence round, first follow-up: the statement about sincere publication in three forms, proved for any addition to her record of a recognisable form; the self-comparison account; uniqueness of the coupled run in Lean and not registered; one item filed
+<!-- decision: 2026-12-07--existence-followup-choices; touches: node:design.market-for-causal-traders-coupled-run, item:205, item:206 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-07-existence`
+(`prompts/2026-12-07-existence/PROMPT-followup.md`; worked out in `MEMBERSHIP.md`, `SINCERE.md`
+and `REVIEWS.md` of `projects/normativity/legitimacy/rounds/2026-12-07-existence/` and in
+`lean/Workspace/Deference/Contrib/FirmOverTraders.lean`), under the rulings of
+`2026-12-07--sincere-publication-rulings`.
+
+1. **The statement sought is reported in three forms and not as one.** Against rules of her
+   class on the occasions of publication, and against rules that ignore the ledger on the
+   reference stretches, it is proved on paper from non-exploitation of her market by named
+   traders. Against her own judgment on the reference stretches it does not follow from
+   those hypotheses: an exact instance has two protected losses rising from 0 to 1/4.
+   *Rejected:* reporting the comparison with rules as the statement sought, which is the form
+   a charge of zero does not assert.
+2. **The third form is obtained from one further kind of trader in her market**, the
+   self-comparison account, which runs her market on her record with his entries removed and
+   bets on the difference. Its existence in the class of `exists_coupled_run`, by a recursion
+   on the day, and the bound that follows (a grid term, 1/(2G) per question) are proved on
+   paper and marked as the step most in need of a check. *Rejected:* leaving the third form
+   with a surplus term bounded by nothing; asking for a rule within stated resources, which
+   nothing shows a clocked class contains.
+3. **The proofs are stated for a pure addition**, any entries of a recognisable form added to
+   her record with the reference communication unaltered, and `SINCERE.md` says that the
+   clauses of sincerity (the number is his price; the list is fixed in advance) are used by no
+   statement of harmlessness. *Rejected:* stating the theorems for sincere publication only,
+   which would leave a hypothesis that does no work looking as if it did.
+4. **Selective sincerity: the statements survive, by proof**, and no condition that excludes a
+   harm is offered, there being none to exclude in these forms; what selection can remove is
+   the worth of what is published, shown by an exact instance. *Rejected:* presenting the
+   fixed list as what protects her.
+5. **Nothing is adopted into the composed rule.** `SINCERE.md` §4 says what admitting a pure
+   addition from the first episode would give and which hypotheses about her the conclusions
+   would acquire; `COMPOSITION.md` is not edited and its set of plans of charge zero is
+   unchanged. *Rejected:* enlarging that set in this round, on a proof nobody else has read.
+6. **Uniqueness of the coupled run is in Lean and is not registered.**
+   `FirmOverTraders.coupled_run_unique`, with its form for prices and its witness, stands
+   beside the registered `exists_coupled_run`. *Rejected:* a second registry entry for a lemma
+   that completes the registered statement and answers no item of its own.
+7. **The Lean file's header comment is changed in two passages** so that it names the new
+   declarations and no longer lists uniqueness as absent, where the dispatch's scope is
+   additions only. *Rejected:* leaving a false sentence in the file.
+8. **For the reference plan's label odds the verdict is "not written, no verdict of
+   non-membership"**; the route through a ledger balance recorded as a rational is named and
+   not worked out. This replaces choice 5 of `2026-12-07--existence-round-choices` in its
+   wording "not covered"; the surrogate weight and what it gives are unchanged.
+9. **The reading of the evidence-indexed schedule as a measure of his imprecision is
+   removed**, which settles the part of choice 7 of `2026-12-07--existence-round-choices`
+   that kept it as an idea.
+10. **The verdict on the three-slot instance with a constructed market** is that his average
+    score has limit inferior at least one half and no strict gain is shown, in place of
+    choice 8 of `2026-12-07--existence-round-choices` (at least one fifth). A run with every
+    listed account's wealth bounded and the revealing plan never drawn is exhibited, its last
+    step (bounded settled wealth excludes exploitation) read from a Lean lemma and not
+    re-proved.
+11. **In the instance the revealing slot is restated as a plan of sincere publication**: his
+    price of the bit on the day after it enters his record, with one trader added to his list
+    that makes that price tend to the bit. *Rejected:* keeping "reveals the bit" as a
+    communication of its own class, which is no publication of a price.
+12. **Item 206 is filed** under the dispatch's grant, for the recursion and the direct form in
+    Lean, an outside reading, and the hypotheses left without a necessity instance, as a
+    route of the improvement claim of `design.protected-judgments-in-fact`. Item 205 is
+    updated through its node, its Statement unchanged.
+
+*Not settled by this entry:* whether the plans admitted before evidence are to be the pure
+additions the proofs cover or the sincere publications the ruling names; whether the grid term
+is accepted as part of the long-run tolerance; anything for a principal who is not such a
+market. Names, provisional: "plan of sincere publication", "pure addition",
+"assignment-blind", "reference surplus", "self-comparison account", "strip"; (Lit), (AI-q),
+(AI-H); Theorems S1, S2, S6; Propositions S3, S5, I3; Instance D; Lemma L; the documents
+`SINCERE.md` and `REVIEWS.md`; the Lean names `coupled_run_unique`,
+`coupled_run_unique_prices`, `Wit.coupled_unique`; item 206; the anchors
+`2026-12-07--sincere-publication-rulings` and `2026-12-07--existence-followup-choices`.
