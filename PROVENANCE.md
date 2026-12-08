@@ -334,6 +334,8 @@ of thing this file exists to make visible.
 | `2026-12-07-composition` (first follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-composition/PROMPT-followup.md`) | Claude Fable 5.2 (Anthropic); `WEAKER.md` by a subagent of the executor, the same model | 2026-12-07 |
 | `2026-12-07-composition` (second follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-composition/PROMPT-followup-2.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-07 |
 | `2026-12-07-composition` (third follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-composition/PROMPT-followup-3.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-07 |
+| `2026-12-07-principal-side` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-principal-side/PROMPT.md`) | Claude Opus 5.5 (Anthropic) | 2026-12-07 |
+| `2026-12-07-principal-side` (first follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-principal-side/PROMPT-followup.md`) | Claude Opus 5.5 (Anthropic) | 2026-12-07 |
 | `2026-12-07-existence` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-07-existence/PROMPT.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-07 |
 
 Rounds predating this repository's provenance discipline — the consolidation and
