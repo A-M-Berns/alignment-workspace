@@ -358,7 +358,7 @@ check("simplex grid for K = 4, G = 10 has 286 points; 2^d joint atoms",
 r, G = F(3, 5), 2
 wh = G * (r - F(1, 2))
 eps_mix = (1 - wh) * (r - c)
-check("(ii) randomised: w_hi = 1/5, eps_R = 1/25 within 2/25 and 1/8",
+check("(ii) and FIT.md §1, randomised: w_hi = 1/5, eps_R = 1/25 within 2/25 and 1/8",
       wh == F(1, 5) and eps_mix == F(1, 25) and G * (1 - r) * (r - F(1, 2)) * 1 == F(2, 25)
       and eps_mix <= F(2, 25) <= F(1, 8))
 ys = [1 - (k % 2) for k in range(200)]
