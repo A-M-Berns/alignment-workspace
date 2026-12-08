@@ -3369,24 +3369,30 @@ assumed. Nothing here constrains him beyond what the reference plan does, demand
 calibration, or compares her with herself unadvised.
 
 (a), (b) and (d) are delivered on paper at sequence level
-(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`): if no staking
-account of the comparison stake (the difference in the two acts' payoff gaps, interpolated
-across a margin `m` around each switch of the selected act) exploits her market, then for every
-covered decision problem and every rule of the class the reference deficiency is at most
-`(D_0+D_1)/(2G)` plus half the switch size times the share of occasions on which her price is
-within `m` of a switch; with a randomised report, at most `H/(4G)` for the mixture. The step from
-non-exploitation to the average used rests on `TwoInductor.Quest.Hyp.stake_sum_le`,
-`WeightedBet.SubLin.of_eps` and `WeightedBet.SubLin.avg`. What this item still holds: (c)
-membership, which restricts the class to rules computable from her observation in time
-polynomial in the reading day; the chain for a general stake as one declaration with a witness;
-whether the margin term can be dropped for a market unexploited by the whole class; the realised
-form of the randomised report; the randomised report for more than two answers; an outside
-reading of `REFVALUE.md`.
+(`projects/normativity/legitimacy/rounds/2026-12-07-principal-side/REFVALUE.md`), on the form the
+maintainer ruled the main one (`2026-12-07--principal-side-followup-rulings`): her price rounded
+at random to the two adjacent grid points. If no staking account of the comparison stake exploits
+her market, then for every covered decision problem and every rule computed from her record, her
+earlier prices and continuous functions of the day's prices, the reference deficiency is at most
+`H/(4G)`, for the mixture and, almost surely, for the realised acts when the rounding coin is
+independent of the answer. From her exact price a quadratic-regularised response gives an error
+equal to its smoothing. A deterministic report carries a margin term, which cannot be dropped
+where the answer may depend on her price. The step from non-exploitation to the average used rests
+on `TwoInductor.Quest.Hyp.stake_sum_le`, `WeightedBet.SubLin.of_eps` and
+`WeightedBet.SubLin.avg`. `FIT.md` in the same directory finds that the randomised report keeps
+every statement of the merged preservation result and that the bound joins it, with the reference
+deficiency replaced by `H/(4G)`, when the record enters "k is an R-start" into her stage before her
+reading day, which the merged protocol leaves undetermined. What this item still holds: (c)
+membership, stated as a compiler target with what `EXISTENCE.md` Proposition 4 already covers; the
+chain for a general stake as one declaration with a witness; her own expectation of the comparison
+gain; whether the margin term is needed for questions whose answer cannot depend on her price; the
+disclosure rule for the join and the sentences of the composition round's files listed in `FIT.md`
+§4; an outside reading of the restructured `REFVALUE.md` and of `FIT.md`.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `REFVALUE.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `TWOINDUCTOR.md` and `EXISTENCE.md` in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`; `lean/Workspace/Deference/Contrib/TwoInductor.lean`; `lean/Workspace/Deference/Contrib/WeightedBet.lean`.
-*Consumed by:* the composition of the adviser's guarantees with her reference deficiency (pull request #157's round), and the round that states the design theorem for two logical inductors.
+*Consumed by:* a later round on the composition round's files that adopts the disclosure rule and states the join (`FIT.md` §§3, 4), and the round that states the design theorem for two logical inductors.
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

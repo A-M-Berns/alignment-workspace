@@ -172,3 +172,136 @@ last push.
 | executor model | Claude Opus 5.5 (Anthropic) |
 | dispatched | 2026-12-07 |
 | executed | 2026-12-07 |
+
+## First follow-up
+
+Dispatched 2026-12-07 (`PROMPT-followup.md`, verbatim), after outside review 71 of `REFVALUE.md`.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer |
+| executor | Claude Opus 5.5 (Anthropic) |
+| date | 2026-12-07 |
+
+**Verdict: REFERENCE-DEFICIENCY-AT-MOST-H-OVER-4G-UNDER-A-RANDOMISED-REPORT-ON-PAPER-WITH-MEMBERSHIP-A-TARGET.**
+
+### What was delivered
+
+`REFVALUE.md` restructured (377 lines), `FIT.md` (127 lines), `REVIEWS.md`; `run.py` 51 exact checks.
+
+- **Main theorem, randomised report** (§3). Lemma 2: `u(δ,y) − u(σ(r),y) ≤ h(δ;σ(r))(y − r) +
+  G(p_hi − r)(r − p_lo)H_j`, the stake continuous and piecewise affine. Theorem R: under (N) for the
+  mixture, `ε_R ≤ H/(4G)`. **Theorem R′, proved**: with `ℱ_k^−` everything before the report draw and
+  (RC) the stated law given `ℱ_k^−` and `y_k`, the realised average equals the mixture's almost
+  surely: residue classes mod `ℓ+1`, the martingale `Σ Y_i/(1+N_i)` (bounded in L²), Kronecker's
+  lemma, classes combined. Without (RC): mixture `1/2`, realised `0` (`G = 1`); at `G = 2` the fixed
+  act earns `2/3` realised against `0`, above `H/(4G) = 1/4`.
+- **Exact price** (§4). Proposition C: an `η`-optimal continuous mixture gives
+  `ε_R ≤ limsup ⟨η⟩` with no repair. The quadratic response `σ_θ(r) = Proj_Δ(v(r)/θ)` is unique,
+  `‖v′‖/θ`-Lipschitz, within `θ/2`, and a feature: `σ_a = max(0, x_a − τ)`,
+  `τ = max_S (Σ_S x_a − 1)/|S|`. `θ_k → 0` gives `0`.
+- **Deterministic report, a remark** (§5). Repair A as before; the tapered stake costs
+  `(D_0+D_1)φ_m` (gap `1` against `1/10 + 1/5`). **Proposition N**: `y_k = 𝟙[r_k < 11/20]`, `G = 10`:
+  `⟨|r − b|⟩ → 0`, `⟨y⟩ → b`, the selector bets exactly when `y = 0`, passing wins by `99/400`
+  against `1/20`, `φ_m = 1` for every margin. **The world is admissible** in `TWOINDUCTOR.md` §1's
+  sense: a causal record rule of step 6 reading her price of that day, a fresh atom with one
+  literal, (R4) met. It settles that the margin term cannot be dropped where the answer may depend
+  on her price; for other questions it is open. The randomised report is untouched by it.
+- **Smaller corrections, comparator class, several answers** (§§2, 6, 9–11). Degenerate cases; one
+  sign and `ε_j → 0`; the tie cutoff at every cell boundary with the sample gate in the stake;
+  instance (iii) with `ℓ = 0`; the class under ruling 4, with the rule "bet iff `r_k < b`" beating the
+  selector by `99/200` in §5's world; the bound per fixed rule. Several answers: `‖r − π‖₁ = |Σr − 1|`
+  for the projection, the incoherence error `D_max⟨|Σr − 1|⟩` driven to zero by `(1 − Σr)/K` shares
+  of every atom, `r = (1,1)`; a randomised form by Kuhn hat functions, constant `2Σ_y D_y/G`;
+  `2^d` atoms, `C(G+K−1, K−1)` grid points.
+- **Targets and the strongest sentence** (§§12–14). Target M lists what a uniform compiler must
+  produce and what Proposition 4 covers. Her own lights: the lemma stated; "no expected net update"
+  fails to give it (expected later price `1/2`, acting on it `0`, a fixed act `1/2`). Strongest true
+  sentence: on any sample her trader recognises at reading time, under whatever plans ran, acting on
+  her randomised report is beaten by no rule of `𝒞` by more than `H/(4G)`, given Target M and (RC).
+- **`FIT.md`.** The randomised report keeps every statement of `TRUST.md` §2 and `CHAIN.md` §2 as
+  written; it adds the rounding coin to the outside draws and (RC), which in the composed process
+  holds where the fact is fixed before the draw or moved by nothing after it. Rule classes overlap
+  (hers adds earlier prices and continuous current-price dependence and is polynomial; `𝒞_u` admits
+  any declared bound). **The selection and the coin are drawn at step 4 of the draw episode, before
+  every reading of the stretch; whether her stage takes them is not said in the merged files.** With
+  a literal "k is an R-start" entered at step 6 of the forecast day, the R-starts are her sample and
+  the join reads T4's corollary with `κ_q(u)ᾱ + H/(4G)` and the chain with
+  `−κ_q(u)ᾱ − ε_C − ε_F − H/(4G) − ε_O`. Without it, the obstacle is that `ε_R` averages over a
+  sample her trader cannot gate. Seven sentences of the composition round are listed for a later
+  round.
+
+### Corrections to the dispatch, and deviations
+
+1. **The (RC) instance at `G = 1`** shows realised and mixture utilities differ, but the realised gap,
+   `1/2`, equals `H/(4G) = 1/2`; it does not exceed the bound. A `G = 2` instance that does is added.
+2. **"The selector bets exactly when `y = 0`"** holds with cell midpoints rounded up; with the
+   earlier runner's half-down rounding the price `11/20` itself is an exception. `REFVALUE.md` §5
+   declares midpoints up.
+3. **"For a market unexploited by the whole class"** in Proposition N rests on non-exploitation by
+   the stakes `b − r` and `±1`, which are P1's gated traders with constant benchmarks; their
+   membership is P1's representation lemma, unproved, and the text says so.
+4. **"Small margins are not improvable for an inductor"** (item 10) is stated with the scope
+   Proposition N gives it: where the answer may depend on her price.
+5. **`depends_on`** now includes `2026-12-07-composition`, since `FIT.md`'s join takes Proposition T4
+   as a hypothesis.
+6. **The join's residual work** is carried in item 204's text, not a new item.
+
+### The record
+
+`DECISIONS.md`: `2026-12-07--principal-side-followup-rulings` (the six rulings, as rules; it re-rules
+choices 2 to 4 of `2026-12-07--principal-side-choices`) and `2026-12-07--principal-side-followup-choices`
+(ten agent-decided, reversible choices with rejected alternatives). Item 204 updated through its node;
+`ATTENTION.md` re-rendered. `state/rounds.json`: verdict and `depends_on`. `README.md`, `CURRENT.md`,
+`PROVENANCE.md` of the round directory; a row in the top-level `PROVENANCE.md`; regenerated map files
+and views. No registry entry. Nothing is reserved to the author.
+
+### Component verdicts
+
+Nothing is closed. **Living notes:** `REFVALUE.md`, `FIT.md`. **Open** (item 204): Target M; her own
+lights; the margin term for questions whose answer cannot depend on her price; the assembled chain in
+Lean; the disclosure rule and the composition round's sentences (`FIT.md` §4); an outside reading.
+
+### What this follow-up does not establish
+
+- Membership: every conclusion about a market rests on Target M, not proved.
+- Anything kernel-checked beyond the three lemmas of the step from (N); Theorem R′, Proposition C,
+  Proposition N and the projection facts are on paper, and `run.py` tests pointwise bounds on finite
+  grids only.
+- (RC) for the composed process: it is a condition on the fact, met where the fact is sealed before
+  the report draw, and not derived.
+- The join: conditional on a disclosure rule the merged protocol does not contain, on Target M and on
+  the merged Target TP.
+- Her own expectation of her later judgments; a single occasion; a rule outside `𝒞`; her say or
+  values. The randomised form for several answers has a crude constant. Nobody outside has read the
+  restructured text.
+
+### New names (provisional)
+
+Lemma 2, Theorem R′, condition (RC), Proposition C, the quadratic response `σ_θ`, Proposition N,
+incoherence error, Target M, `FIT.md`; the anchors `2026-12-07--principal-side-followup-rulings` and
+`2026-12-07--principal-side-followup-choices`; the verdict word
+`REFERENCE-DEFICIENCY-AT-MOST-H-OVER-4G-UNDER-A-RANDOMISED-REPORT-ON-PAPER-WITH-MEMBERSHIP-A-TARGET`.
+
+### Gates
+
+Run locally with Python 3.13 on the staged tree (head `c8010e15` plus the record), this report staged:
+
+| gate | result |
+|---|---|
+| `python3 run.py` in the round directory | 51 checks, 0 failed |
+| `python3 tests/run.py` | ALL GREEN, 87 projects (Lean build skipped locally; no Lean file changed) |
+| `python3 -m checkers.graph --root .` | OK, 2906 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 244 modern claims, 143 rounds, 216 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (216 items) |
+| `python3 site/build.py` | built, 4212 paths, 0 unresolved |
+
+CI on the pull request's new head is reported in the round's final message, from a fresh query.
+
+### Outstanding maintainer actions
+
+1. **Merge pull request #158**, or say what blocks it: `gh pr merge 158 --squash`, carrying the
+   *Model attribution* section into the squashed message.
+2. **Re-rule any of the ten follow-up choices** in `DECISIONS.md` where one is wrong, in particular
+   choice 7 (the join conditional on disclosing reference starts to her stage), which a later round
+   on the composition round's files would adopt.
