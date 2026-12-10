@@ -25,5 +25,11 @@ The line's name is provisional.
   of the reading stands for which state; the statistic recovering the reading; variables
   from redundant copies; a procedure joining them; what is not shown.
 
+- `rounds/2026-12-10-order-error-and-target/README.md` — for a system whose reading is a world fact plus an
+  independent error: the order of world fact, reading and act from independence alone;
+  the setting as a common part; the error and the outcome as finest partitions
+  independent of the world fact; which outcome a setting is for; each exact hypothesis
+  and its failure; what is not shown.
+
 - Completed rounds: `rounds/`
 - No claims registry yet: the line has registered nothing.

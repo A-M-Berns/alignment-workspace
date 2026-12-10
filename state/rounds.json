@@ -2612,6 +2612,18 @@
       "registered_classes": [],
       "prompt": "prompts/2026-12-04-from-a-record-to-a-reward/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2026-12-10-order-error-and-target",
+      "date": "2026-12-10",
+      "project": "naturalized-agency",
+      "path": "projects/naturalized-agency/rounds/2026-12-10-order-error-and-target",
+      "verdict": "PROVED-ON-PAPER-NOTHING-REGISTERED — for a system whose reading is a world fact plus an independent error and whose act is a setting minus the reading: the order world fact, reading, act holds in every finite factored set that reproduces the record's independences; the setting is the common part of the reading-and-act pairs across situations; the error, and from behaviour alone the outcome, is the unique finest partition independent of the world fact when no two sets of its values are equally likely; and the value of the outcome a setting is for is the one whose indicator satisfies the no-improving-switches inequalities, which happens exactly when the reading outweighs the prior. Each step fails when its exact hypothesis does: a uniform world fact, an act with its own noise, accuracy that depends on the world fact, equally likely errors, a prior that outweighs the reading. Every component is open.",
+      "verdict_source": "projects/naturalized-agency/rounds/2026-12-10-order-error-and-target/README.md",
+      "depends_on": [],
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-10-order-error-and-target/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }
