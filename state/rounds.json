@@ -2576,6 +2576,27 @@
       "registered_classes": [],
       "prompt": "prompts/2026-12-07-guards/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2026-12-25-nonmanipulation-statement",
+      "date": "2026-12-25",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement",
+      "verdict": "NON-MANIPULATION-STATED-ALONE-ON-PAPER-A-DEFINITION-AND-TWO-THEOREMS-ASSEMBLED-FROM-THE-MERGED-NOTES-TWO-ADVISERS-AUTHORISATION-AND-THE-COUNTABLE-FAMILY-OPEN — a consolidation on paper that adds no Lean: the part of the legitimacy line that concerns manipulation, restricted to messages and stated in one place with proofs cited from the merged notes. The definition is a constraint at each step: a message is admitted when his forecast of her protected losses under it exceeds his forecast under a declared reference by at most a tolerance, coordinate by coordinate with positive parts and no netting, over a look-ahead window, the losses being threshold-bet losses on a grid and any declared execution loss for pressure. Theorem A: on stretches assigned by a fair coin to his message or to the reference, her realised worsening on each coordinate is in the long run at most his average forecast worsening, and with every choice admitted the weighted positive parts are at most the long-run tolerance; its sequence-level core is kernel-checked in earlier rounds, and balance, existence of the market for a generated run and membership of the test traders are as those rounds left them, in Lean for existence and on paper for the rest. Theorem B: for every decision that depends on one protected question and is taken from her report by a declared rule, her regret under his messages exceeds her regret under the reference by at most the tolerance scaled by the stakes; its finite-sample core is kernel-checked and the passage to limits is on paper. Proved on the page and read by nobody outside: that every message with one coordinate forecast worse beyond the tolerance is refused whatever the other coordinates gain; that Theorem A holds for any rule of choice that is a function of the record and of outside randomness and is recorded before the coin; that the two samples are immune to an instance in which a calendar pattern separates episodes selected at a vanishing rate from the rest; and the tail step for a countable family at sequence level. The constraint is stricter than the mistake account where a mistake is a forecast side effect and weaker where an attempt is forecast to fail, each with an exact instance. Against the reference under which he refrains the statement is non-manipulation; against the one under which he discloses it is a duty of candour, and one exact persuasion instance is uncharged under the first and charged under the second. Of five constructions that broke a shortened statement, the definition charges three, is immune to one, and does not block the fifth: two advisers who each comply at a positive tolerance and jointly keep her ignorant. Not given: a bound on the number of misleading steps at a finite time, a single decisive deception on an unlisted event, a reference that is itself innocent, her authorising an epistemic risk, usefulness. Living notes: STATEMENT.md, RELATED.md, REVIEWS.md. Open: items 210, 211, 212, 213.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/CURRENT.md",
+      "depends_on": [
+        "2026-12-04-cap-on-listed-event",
+        "2026-12-05-design-theorem",
+        "2026-12-05-two-inductor-representation",
+        "2026-12-07-composition",
+        "2026-12-07-principal-side",
+        "2026-12-07-existence",
+        "2026-12-07-guards"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-25-nonmanipulation-statement/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }
