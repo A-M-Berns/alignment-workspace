@@ -3,8 +3,8 @@
 Round directory: `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/` (below,
 *the round directory*). A consolidation on paper; no Lean file. Runner: `run.py` there, reached by
 `tests/run.py`. Round record: `state/rounds.json`, id `2026-12-25-nonmanipulation-statement`,
-`depends_on` the seven rounds of §4. Auto-merge off; the merge is the maintainer's, as a note on the
-pull request.
+`depends_on` the seven rounds of §4. Pull request: #161; auto-merge off, the merge is the
+maintainer's, as a note on the pull request.
 
 | | |
 |---|---|
