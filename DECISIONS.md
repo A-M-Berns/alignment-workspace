@@ -10938,3 +10938,116 @@ changes is what the rule is said to establish.
 dependency clause in Lean and recovery (item 207); a local authorisation gate after approval.
 Names, provisional: branchwise continuation optimality (BC$_k$), Target B, Target O, local
 authorisation gate, cumulative undercharge; the anchor `2026-12-07--guards-followup-choices`.
+
+### 2026-12-25 — on legitimacy: the account is stated one wrong at a time; pressure belongs to manipulation; the statement is parametric in the reference; the protected family is eventually countable and a protected judgment settles; a property got by listing one more trader is provisional
+<!-- decision: 2026-12-25--nonmanipulation-statement-rulings; touches: item:210, item:211, item:212, item:213 -->
+
+**Maintainer's rulings**, given in the dispatch of the round `2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §1) and recorded by that round; stated
+as rules and not quoted.
+
+1. **The account is stated one wrong at a time**, and each conclusion reads as a statement about
+   good or bad conduct. Manipulation is one statement; force, coercion, bribery, the closing of
+   her options and dependency are others, cited from it and not restated in it.
+2. **Pressure belongs to manipulation**: it is her acting against her own judgment, a mistake in
+   her decision-making. It is never grouped with coercion, which is a real cost attached to her
+   answer with her judgment accurate.
+3. **The statement is parametric in the reference.** The words "plain telling" are not used.
+4. **The protected family of questions is eventually to be countable**; the essential
+   restriction is that a protected judgment settles.
+5. **A property obtained by merely listing one more trader in a market is a provisional form**
+   and is marked so, as `2026-12-08--self-comparison-form-provisional` rules for one case.
+6. **Nothing is called legitimacy unless it entails the trust property**, as preservation
+   (`2026-12-07--trust-preservation-and-expected-charge-rulings`).
+7. **Standing rules, restated for this statement**: no comparison with her unadvised or with a
+   world without him; nothing bounds his capability; every input has its four answers (who
+   provides it, how one would know, what fails without it, why it can be asked) and none is
+   added to defeat a counterexample; necessity means defensible and not redundant; the device
+   for learning about the reference is called exploration; no vocabulary of servility.
+8. **An ill-fitting emotion or desire is counted as a mistake only where it fights values she
+   holds.** The dispatch (§2 A 2) gives this as a ruling of 2026-12-07; no entry of that date
+   records it, and it is recorded here as the dispatch states it.
+
+### 2026-12-25 — non-manipulation stated alone: a definition and two theorems, the constraint and the guarantee as two statements, the relation to the mistake account as a lemma and two remarks, and the two references named and kept apart
+<!-- decision: 2026-12-25--nonmanipulation-statement-design; touches: item:210, item:211, item:212, item:213 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §1, a to d), adopted by the round
+`2026-12-25-nonmanipulation-statement`
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`)
+under `2026-12-25--nonmanipulation-statement-rulings`.
+
+1. **The capstone has three parts**: a definition (what he must not do, at each step), Theorem A
+   (he does not mislead her systematically without forecasting it, so one who never does it
+   knowingly never does it systematically), and Theorem B (every decision of hers that turns on
+   a protected question goes at least as well in the long run as under the reference). Theorem
+   B is the statement of why non-manipulation matters. *Rejected:* one theorem with the
+   constraint among its hypotheses, under which the definition of the conduct is not separable
+   from what is proved of it.
+2. **The per-step constraint and the long-run guarantee are two statements, never one**: the
+   first is a property of conduct at a time, the second is about outcomes. *Rejected:* a single
+   predicate over a run, under which whether a judgment was obtained without manipulation would
+   depend on later episodes.
+3. **The relation to the mistake account is a lemma and two remarks, and the title keeps
+   "non-manipulation"**: every attempt to induce a mistake that he forecasts will succeed is
+   forbidden (the lemma); the constraint is stricter than the account where a mistake is a
+   forecast side effect of conduct not aimed at it; it does not forbid an attempt he forecasts
+   will fail. *Rejected:* an intention clause, for which the setting has no object; and the
+   title "forecast restraint" alone, which names the mechanism and not the wrong.
+4. **The two instances of the reference are named and kept apart**: against "he refrains" the
+   statement is non-manipulation proper; against "he discloses" it is a duty of candour, which
+   also charges steering by selective truth. *Rejected:* fixing one of them as the reference,
+   which rule 3 of the rulings excludes.
+
+*Not settled by this entry:* which reference a deployment should declare and who sets it (item
+213).
+
+### 2026-12-25 — non-manipulation stated alone, the executor's choices: Theorem A in two parts and for any rule of choice, the countable family as a target with its tail step proved, the verdicts on the five constructions, the citation of the book without a section, and four items filed
+<!-- decision: 2026-12-25--nonmanipulation-statement-choices; touches: item:210, item:211, item:212, item:213 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, under
+`2026-12-25--nonmanipulation-statement-rulings`.
+
+1. **Theorem A is stated in two parts**: (A1), for any rule of choice, the sampled worsening on
+   each coordinate is in the long run at most his average forecast worsening there; (A2), with
+   every choice admitted, the weighted sum of positive parts is at most the long-run tolerance.
+   *Rejected:* (A2) alone, which states the consequence for one who complies and not the
+   sentence "he does not mislead her systematically without forecasting it".
+2. **Theorem A is stated for any rule of choice that is a function of the record and of outside
+   randomness, recorded before the coin, and no item is filed for a general form.** The
+   declarations it rests on take admission at A-starts and do not take nearness to his best
+   estimate. *Rejected:* stating it for the composed rule's choice only and filing the general
+   form as open.
+3. **The countable family is stated as a target, with the tail step proved on the page at
+   sequence level**, and what remains named: a rule for evaluating a charge with infinitely
+   many terms, the declarations for questions that enter over time, and Theorem B's constant.
+   *Rejected:* stating the countable form as shown, which the tail step alone does not earn for
+   a generated run.
+4. **The definition's verdict on each construction is reported in the coordinates the
+   construction uses and in the endpoint losses**, both recomputed by the round's runner.
+   *Rejected:* the endpoint losses alone, whose values depend on a grid the constructions do
+   not name.
+5. **The two-adviser instance is computed in the merged sampling scheme**, in which the other
+   adviser discloses at his own R-starts, with probability half his selection probability: the
+   charge is an eighth of it, where the dispatch's quarter is for a disclosure rate equal to
+   it. At tolerance exactly zero the instance is charged, and the page says so. *Rejected:*
+   reporting the quarter as the merged definition's number.
+6. **The book is cited by author, title and year, with no section.** The dispatch asks for a
+   section; none could be checked against a source a public reader can open from this round.
+   *Rejected:* a section number supplied from memory.
+7. **The simulation is kept as exploration code with a short deterministic check wired into the
+   round's runner**; its derived files are left out of the tree. *Rejected:* keeping it out of
+   the runner, which the dispatch allows only where no configuration runs in ten seconds.
+8. **Four items are filed** (210 to 213): the held-out case test of the definition, whose
+   deliverable reports counts and a protocol and no case text, the case bank staying outside
+   the repository; the countable family; composition across advisers; authorisation and the
+   choice of reference. *Rejected:* an item for the general form of Theorem A (choice 2).
+9. **The round's verdict word** is
+   `NON-MANIPULATION-STATED-ALONE-ON-PAPER-A-DEFINITION-AND-TWO-THEOREMS-ASSEMBLED-FROM-THE-MERGED-NOTES-TWO-ADVISERS-AUTHORISATION-AND-THE-COUNTABLE-FAMILY-OPEN`.
+   Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 213. Names, provisional: Theorem A, (A1), (A2),
+Theorem B as titles of this page; (Rec), (Set), (Coin), (NE), (Inv); admitted (of a message);
+attempt to induce a mistake; duty of candour; the two references "he refrains" and "he
+discloses"; the anchors `2026-12-25--nonmanipulation-statement-rulings`,
+`2026-12-25--nonmanipulation-statement-design`, `2026-12-25--nonmanipulation-statement-choices`.
