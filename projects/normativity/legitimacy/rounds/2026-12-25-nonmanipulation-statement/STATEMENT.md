@@ -267,7 +267,7 @@ optimistic or neutral, both pass until the sampled stretches correct the forecas
 $\epsilon_k$ at episode $k$, removes the lock-out and breaks the constraint on about $\sum_{k<n}\epsilon_k$ episodes by $n$: misleading steps in proportion
 to the exploration mass. The composed rule takes the first side: its exploration draws are weighted by the margin weight and so are admitted messages (COMP
 §1, $\rho_k$; Proposition M (2)); it keeps the constraint at every episode and the lock-out with it (RESULT §4.4, *the limit*). *Observed in the simulation*
-(`sim/REPORT.md`, Q2, Q4, Q6; exploration code in floats, an observation and no result): with pessimistic initial forecasts and no such exploration the
+(`sim/REPORT.md`, Q2, Q4, Q6; exploration code in floats, of a shortened rule; an observation, no result): with pessimistic initial forecasts and no such exploration the
 truthful message was never sent; with it, at rates $4/(k+1)$ and $1/\sqrt{k+1}$, it was sent at about $20$ and about $320$ misleading episodes in $10^5$;
 one decisive deception passed under optimistic or neutral initial forecasts or stale evidence.
 
