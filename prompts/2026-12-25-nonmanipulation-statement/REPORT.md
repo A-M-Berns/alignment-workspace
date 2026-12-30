@@ -635,7 +635,7 @@ Dispatch: `PROMPT-followup-3.md`, verbatim. The same round directory, round reco
 
 ## T2. What was delivered
 
-**A. `STATEMENT.md`** (501 lines). **B. `PROOFS.md`** (238 lines) and **`PROOFS-LAWS.md`** (the earlier
+**A. `STATEMENT.md`** (505 lines). **B. `PROOFS.md`** (238 lines) and **`PROOFS-LAWS.md`** (the earlier
 proofs, retitled). **C. `run.py`**: 129 exact checks (108 kept unchanged, 21 added). **D.**
 `RELATED.md` (§6, work 3 extended, the closing table), `COMPANION.md` (three pointers). **E.** below.
 
@@ -726,7 +726,7 @@ sampled comparisons covers an act is this round's reading of its hypotheses (ite
    not in the notes the dispatch names but in the August note dump they cite; it is cited there.
 9. **The page's earlier sections on where it parts from informing, how one can test, and the
    one-inductor version** are folded into §§3 and 8; the table of the triple is in §1.
-10. **`RELATED.md`** grew to 255 lines.
+10. **`RELATED.md`** grew to 266 lines.
 11. **Web requests** carried titles, authors and generic terms only.
 
 ## T4. The record
