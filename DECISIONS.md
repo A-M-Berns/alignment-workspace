@@ -11175,3 +11175,98 @@ Propositions II, G1 to G4, L, Am, D, F; the conditions (Lab), (Gr), (Adm), (Am),
 belief term, execution term, cross term; the regret of what she does; the persuasion instance; the
 pooled instance; the anchors `2026-12-29--decomposition-theorem-rulings`,
 `2026-12-29--decomposition-theorem-design`, `2026-12-29--decomposition-theorem-choices`.
+
+### 2026-12-29 — on legitimacy: pressure re-described as a changed judgment calls for an invariance result; a mistake account and not a trickery account; the third term of the decomposition is where an assumption may be needed
+<!-- decision: 2026-12-29--decomposition-theorem-invariance-direction; touches: item:214, item:216, item:218 -->
+
+**Maintainer's direction**, given in the second follow-up dispatch of the round
+`2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-2.md` §1) and recorded by that round;
+stated as rules and not quoted.
+
+1. **An invariance result.** That pressure can be re-described as a changed judgment is answered by
+   a statement that what is charged does not depend on how the mistake is analysed.
+2. **A mistake account and not a trickery account.** The result's object is the mistake, by
+   whatever route it comes.
+3. **The third term of the decomposition is where an assumption may be needed.**
+4. **The statement is corrected and then walked through.**
+
+### 2026-12-29 — the decomposition theorem's corrections, as adopted: a reference stretch is told to her before her judgment is read and the sampling of his own message only afterwards; a named coherence assumption; belief and execution each guarded with no netting; her judgment read before her say
+<!-- decision: 2026-12-29--decomposition-theorem-corrections-design; touches: item:214, item:218 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-2.md` §1, a to d), adopted by the
+round `2026-12-25-nonmanipulation-statement`, second follow-up
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`). The
+dispatch gives the rejected alternatives of item 1; those of items 2 to 4 are in the executor's
+words. **Item 1 departs from the letter of rule 5 of `2026-12-29--decomposition-theorem-rulings`**
+(which kind a stretch was reaches her only after her judgment of it is read) for reference
+stretches, keeping it for his own messages; it replaces choices 1 and 2 of
+`2026-12-29--decomposition-theorem-choices`. The maintainer reverses by re-ruling.
+
+1. **A reference stretch is told to her before her judgment is read; which of his own messages
+   were sampled is told only afterwards.** This makes the reference starts a sample of hers at any
+   window and keeps a sampled message of his and an unselected one the same to her. *Rejected:* a
+   full delay of every label, which leaves that property a condition and, at a window of one or
+   more, a target; forbidding the bare reference as his own choice, which serves at window zero
+   only.
+2. **A named coherence assumption on his forecasts, (Coh)**, wherever a result proved for
+   probability laws is stated about his market. *Rejected:* carrying such a result over silently.
+3. **Belief and execution are each guarded, with no netting between them or against the outcome.**
+   Her total regret in a declared decision may be declared protected as well; it is not the default
+   and is never guarded alone. *Rejected:* a guard on her total regret alone, under which pressure
+   that happens to improve the outcome passes.
+4. **Her judgment is read before her say** on a decision, and the page says what that reading time
+   does. *Rejected:* a reading after her say, which records a changed judgment as her judgment and
+   leaves an act against judgment with nothing to be measured against.
+
+### 2026-12-29 — the decomposition theorem's corrections, the executor's choices: invariance to the selection as a separate condition, the entry made at a reference start, the pooled instance kept, the condition under which the two readings are charged alike, a new item for coherence in the limit
+<!-- decision: 2026-12-29--decomposition-theorem-corrections-choices; touches: item:213, item:214, item:216, item:217, item:218 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, second follow-up,
+under `2026-12-29--decomposition-theorem-invariance-direction` and
+`2026-12-29--decomposition-theorem-corrections-design`.
+
+1. **Invariance of the answers to the selection and the coin, (Inv+), is a condition beside
+   (Inv)**, used by Proposition L alone; (Inv) stays where both samples compared are selected.
+   *Rejected:* strengthening (Inv) everywhere, which asks more of Theorem V than its proof uses.
+2. **The entry of item 1 above is "a reference stretch starts here", made at a reference start
+   before her reading; that an episode was a sampled message of his is entered after her judgment
+   at lag zero is read.** *Rejected:* an entry at every episode at which the schedule sends the
+   reference, which a reference start's entry already implies; holding the second entry to the end
+   of the window, which changes nothing at lag zero.
+3. **The pooled instance kept is the one in which his message is legible to her only when her own
+   signal is one.** Both instances the dispatch names were verified. The other needs the selection
+   probability at one chosen message to differ with a circumstance outside the record, and the
+   selection probability is a function of the record. *Rejected:* keeping that one for its numbers.
+4. **The condition under which the two readings of an occasion of pressure are charged alike is
+   named (NI)**: given her judgment before and where she is moved to, the answer has the
+   probability her judgment before gave it. It is stated for laws and for a sample, as an
+   assumption about her. *Rejected:* calling the invariance unconditional; the two instances in
+   which the readings differ show it is not.
+5. **The second form is an invariance of the terms and of the charge**; her damage in fact carries
+   the third term as well. *Rejected:* "her damage is the execution term", which needs her report
+   calibrated where she departs.
+6. **The "cross term" is called the third term**, the direction's word.
+7. **Coherence in the limit is filed as item 218** and not folded into item 216, which is a Lean
+   port of finite statements. *Rejected:* a line added to item 216.
+8. **The average over the episodes at which his message was sent is given both weighted by the
+   selection probability (four sevenths) and unweighted (two fifths)**; the dispatch gives the
+   first without saying which it is.
+9. **The line caps are kept by putting the instances in full in `PROOFS.md`** and by shortening
+   the page's item on the held-out case test to a pointer to `REVIEWS.md` §4. *Rejected:* a wider
+   line.
+10. **The book's sections are cited by number and title as the dispatch gives them, and
+    `RELATED.md` says that the executor did not open the book** and that the pairing of section
+    with content is its inference from the titles. *Rejected:* citing the sections as verified.
+11. **Items 213, 214, 216 and 217 are brought into line with the page**, and item 218 is filed.
+12. **The round's verdict word** is
+    `NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-FIVE-LINES-CORRECTED-AFTER-A-CORRECTNESS-REVIEW-THE-OVERSEER-LINE-UNDER-A-LABEL-RULE-PRESSURE-CHARGED-ALIKE-ON-EITHER-ANALYSIS-WHERE-THE-MOVE-CARRIES-NO-INFORMATION`.
+    Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 218. Names, provisional: Proposition Inv; the second
+form; the conditions (Inv+), (Coh), (NI); eligible choice; the label rule; the reading time; her
+declared payoff; third term; the two readings (read after, read before); the inverse case; the
+anchors `2026-12-29--decomposition-theorem-invariance-direction`,
+`2026-12-29--decomposition-theorem-corrections-design`,
+`2026-12-29--decomposition-theorem-corrections-choices`.

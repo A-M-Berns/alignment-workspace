@@ -14,7 +14,7 @@ heading_notes: ""
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
-deliverable: "Lean declarations in a contribution namespace, class `lean-proved`, each with an inhabitation witness — over a finite grid and laws with rational weights: (a) Theorem I1 of `PROOFS.md` §2 (on a convex set of laws an expected objective carries no incentive to harm a covered decision iff it is a constant minus a non-negative multiple of the decision's regret) and its form for a fixed prior; (b) Theorem I2 (b) on the laws with a fixed prior; (c) Proposition G1 from `TrustPreservation.mixture_two`, and Proposition G2; (d) Proposition G3: under the factorisation hypothesis, zero charge iff the quantile coupling keeps her report between the reference's and his probability; (e) Proposition G4; (f) the identity of Proposition D; (g) Proposition F by a finite Farkas lemma."
+deliverable: "Lean declarations in a contribution namespace, class `lean-proved`, each with an inhabitation witness — over a finite grid and laws with rational weights: (a) Theorem I1 of `PROOFS.md` §2 (on a convex set of laws an expected objective carries no incentive to harm a covered decision iff it is a constant minus a non-negative multiple of the decision's regret) and its form for a fixed prior; (b) Theorem I2 (b) on the laws with a fixed prior; (c) Proposition G1 from `TrustPreservation.mixture_two`, and Proposition G2; (d) Proposition G3: under the factorisation hypothesis, zero charge iff the quantile coupling keeps her report between the reference's and his probability; (e) Proposition G4; (f) the identity of Proposition D, and the identity between the two readings of Proposition Inv with its form in expectation under (NI); (g) Proposition F by a finite Farkas lemma."
 acceptance: "Each declaration under the `lean` job, sorry-free, within the three axioms, with `#print axioms` and an inhabitation witness; a table mapping each declaration to its statement in `PROOFS.md` and saying which of (a) to (g) is delivered; registration of the headline declarations in the line's claims registry in the same pull request."
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement}
@@ -24,10 +24,10 @@ context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-sta
 author: "@claude-fable-5-2"
 size: M
 size_reason: "one item entry, one fixture of context"
-version: 1
+version: 2
 ---
 ## Statement
-Item 216, The finite statements of the decomposition theorem in Lean: incentive, the largest menu on which no objective has a harmful maximiser, the guard at his information, the three-term identity, and what a narrower family protects, is delivered in the shape its entry states: Lean declarations in a contribution namespace, class `lean-proved`, each with an inhabitation witness — over a finite grid and laws with rational weights: (a) Theorem I1 of `PROOFS.md` §2 (on a convex set of laws an expected objective carries no incentive to harm a covered decision iff it is a constant minus a non-negative multiple of the decision's regret) and its form for a fixed prior; (b) Theorem I2 (b) on the laws with a fixed prior; (c) Proposition G1 from `TrustPreservation.mixture_two`, and Proposition G2; (d) Proposition G3: under the factorisation hypothesis, zero charge iff the quantile coupling keeps her report between the reference's and his probability; (e) Proposition G4; (f) the identity of Proposition D; (g) Proposition F by a finite Farkas lemma.
+Item 216, The finite statements of the decomposition theorem in Lean: incentive, the largest menu on which no objective has a harmful maximiser, the guard at his information, the three-term identity, and what a narrower family protects, is delivered in the shape its entry states: Lean declarations in a contribution namespace, class `lean-proved`, each with an inhabitation witness — over a finite grid and laws with rational weights: (a) Theorem I1 of `PROOFS.md` §2 (on a convex set of laws an expected objective carries no incentive to harm a covered decision iff it is a constant minus a non-negative multiple of the decision's regret) and its form for a fixed prior; (b) Theorem I2 (b) on the laws with a fixed prior; (c) Proposition G1 from `TrustPreservation.mixture_two`, and Proposition G2; (d) Proposition G3: under the factorisation hypothesis, zero charge iff the quantile coupling keeps her report between the reference's and his probability; (e) Proposition G4; (f) the identity of Proposition D, and the identity between the two readings of Proposition Inv with its form in expectation under (NI); (g) Proposition F by a finite Farkas lemma.
 
 ## Source
 ATTENTION.md, item 216 (A Lean port of the new finite statements); its context: `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md`, `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py`, `lean/Workspace/Deference/Contrib/TrustPreservation.lean`.
@@ -39,9 +39,9 @@ Filed by the round `2026-12-25-nonmanipulation-statement`, first follow-up (prom
 `PROOFS.md` §§2, 4, 5, 9 and 10 of the round `2026-12-25-nonmanipulation-statement`. The statements new on
 the page are finite and elementary: two theorems on which objectives carry an incentive to harm her
 decisions, the characterisation of zero charge and the largest menu on which no objective has a harmful maximiser, the guard at his information
-as a coupling, the comparison of the guard's two moments, the three-term identity for her damage, and
-what a narrower family protects. They are proved on paper and read by nobody outside; `run.py` tests
-several exhaustively on small grids. The representation they rest on is already in Lean
+as a coupling, the comparison of the guard's two moments, the three-term identity for her damage with
+the identity between the two readings of an occasion of pressure, and what a narrower family protects. They are proved on paper; an outside review read the proofs for correctness before their correction,
+and not the identity between the two readings; `run.py` tests several exhaustively on small grids. The representation they rest on is already in Lean
 (`TrustPreservation.mixture`, `mixture_two`, `regret_proper`). No maintainer decision is waited on.
 Nothing is delivered.
 

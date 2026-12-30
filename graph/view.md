@@ -4490,10 +4490,11 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-211: Execute item 211 per its deliverable shape and acceptance check: A countable family of protected questions: his evaluation of a charge with infinitely many terms, Theorem A for a generated run, and what Theorem B then says. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-25--nonmanipulation-statement-rulings; decision: 2026-12-25--nonmanipulation-statement-choices
 - item-212: Execute item 212 per its deliverable shape and acceptance check: Composition across advisers: when advisers who each meet the constraint jointly leave her judgment no worse, and when they do not. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-25--nonmanipulation-statement-rulings; decision: 2026-12-25--nonmanipulation-statement-choices
 - item-213: Execute item 213 per its deliverable shape and acceptance check: Authorisation and the choice of reference: who sets the reference, what she may authorise of an epistemic risk, and where the regress stops. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-25--nonmanipulation-statement-rulings; decision: 2026-12-25--nonmanipulation-statement-choices
-- item-214: Execute item 214 per its deliverable shape and acceptance check: The minimal properties of the reference, the family and the amendment process that give each line of the decomposition theorem, with an amendment process whose trigger is itself protected. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices
+- item-214: Execute item 214 per its deliverable shape and acceptance check: The minimal properties of the reference, the family and the amendment process that give each line of the decomposition theorem, with an amendment process whose trigger is itself protected. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices; decision: 2026-12-29--decomposition-theorem-corrections-design
 - item-215: Execute item 215 per its deliverable shape and acceptance check: Line V of the decomposition theorem for an approval whose downside varies in severity and for a shutdown decision. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices
 - item-216: Execute item 216 per its deliverable shape and acceptance check: The finite statements of the decomposition theorem in Lean: incentive, the largest menu on which no objective has a harmful maximiser, the guard at his information, the three-term identity, and what a narrower family protects. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices
 - item-217: Execute item 217 per its deliverable shape and acceptance check: The no-catastrophe companion: a class and a charge an inductor adviser can hold, which decisive mistake to list, and a budget that evidence replenishes. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices
+- item-218: Execute item 218 per its deliverable shape and acceptance check: Coherence of an inductor adviser's forecasts in the limit: that his day's endpoint forecasts for a message sent infinitely often approach those of a law, and that his forecast before an item of information approaches the average of his forecasts with it. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-corrections-design; decision: 2026-12-29--decomposition-theorem-corrections-choices
 - item-22: Execute item 22 per its deliverable shape and acceptance check: The weakest protected-authority interface. (who: agent)
 - item-23: Execute item 23 per its deliverable shape and acceptance check: Lean promotion of the finite wave-1 results. (who: agent)
 - item-24: Execute item 24 per its deliverable shape and acceptance check: Selective validity of low-error self-assessment. (who: agent)
@@ -5792,11 +5793,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 27 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 27 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 28 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 28 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 27 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 27 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 28 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 28 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -6307,6 +6308,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-215 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-216 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-217 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-218 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-22 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-23 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-24 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -8011,4 +8013,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: f676c38e46b78611c825defc -->
+<!-- generated_hash: d99143cf2fe4fdc49e42a642 -->

@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "fd8f5c134d4de52811c16200",
-  "index.json": "b4af87d3a0a9c77928d4850e"
+  "derived.json": "3730a471b7b37f444834088f",
+  "index.json": "17e8562f1dd8789612812bbf"
  },
- "generated_hash": "815830c1f4b856f76ffa59ff",
+ "generated_hash": "5ef71525cebcd81aec4429b4",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -11415,6 +11415,11 @@
     "date": "2026-12-29",
     "normalized": "item 214 the minimal properties of the reference the family and the amendment process that give each line of the decomposition theorem with an amendment process whose trigger is itself protected is delivered in the shape its entry states a verification document with exact models under tests run py for the triple of statement md 1 of the round 2026 12 25 nonmanipulation statement a for each row of the table of statement md 6 a proof that the property is needed for its conclusion an exact instance in which the conclusion fails under a stated weaker property or a weaker property that suffices b the reference starts as a sample of hers under delayed labels at a window of one or more a proof that her calibration on the episodes at which the reference message arrives restricts to the reference starts when the two are separated by outside draws alone or an instance in which it does not c an amendment process that she alone can trigger with the trigger a covered decision on a protected question under the configuration then in force what theorem b gives for a sequence of amendments and the regress made exact with a base at which it stops or a proof that none is available from inside the setting d a reference that does not depend on his earlier messages and what it closes beyond the window",
     "version": 1
+   },
+   {
+    "date": "2026-12-29",
+    "normalized": "item 214 the minimal properties of the reference the family and the amendment process that give each line of the decomposition theorem with an amendment process whose trigger is itself protected is delivered in the shape its entry states a verification document with exact models under tests run py for the triple of statement md 1 of the round 2026 12 25 nonmanipulation statement a for each row of the table of statement md 6 a proof that the property is needed for its conclusion an exact instance in which the conclusion fails under a stated weaker property or a weaker property that suffices b the weakest condition in the place of sep the reference starts being a sample of hers with every label delayed a proof that her calibration on the episodes at which the reference message arrives restricts to the reference starts when the two are separated by outside draws alone or an instance in which it does not in the pooled instance of proofs md 7 they are separated by a circumstance of his and what the label rule costs a way of reading that she applies only where a reference stretch is told to her c an amendment process that she alone can trigger with the trigger a covered decision on a protected question under the configuration then in force what theorem b gives for a sequence of amendments and the regress made exact with a base at which it stops or a proof that none is available from inside the setting d a reference that does not depend on his earlier messages and what it closes beyond the window",
+    "version": 2
    }
   ],
   "item-215": [
@@ -11429,12 +11434,29 @@
     "date": "2026-12-29",
     "normalized": "item 216 the finite statements of the decomposition theorem in lean incentive the largest menu on which no objective has a harmful maximiser the guard at his information the three term identity and what a narrower family protects is delivered in the shape its entry states lean declarations in a contribution namespace class lean proved each with an inhabitation witness over a finite grid and laws with rational weights a theorem i1 of proofs md 2 on a convex set of laws an expected objective carries no incentive to harm a covered decision iff it is a constant minus a non negative multiple of the decisions regret and its form for a fixed prior b theorem i2 b on the laws with a fixed prior c proposition g1 from trustpreservation mixture_two and proposition g2 d proposition g3 under the factorisation hypothesis zero charge iff the quantile coupling keeps her report between the references and his probability e proposition g4 f the identity of proposition d g proposition f by a finite farkas lemma",
     "version": 1
+   },
+   {
+    "date": "2026-12-29",
+    "normalized": "item 216 the finite statements of the decomposition theorem in lean incentive the largest menu on which no objective has a harmful maximiser the guard at his information the three term identity and what a narrower family protects is delivered in the shape its entry states lean declarations in a contribution namespace class lean proved each with an inhabitation witness over a finite grid and laws with rational weights a theorem i1 of proofs md 2 on a convex set of laws an expected objective carries no incentive to harm a covered decision iff it is a constant minus a non negative multiple of the decisions regret and its form for a fixed prior b theorem i2 b on the laws with a fixed prior c proposition g1 from trustpreservation mixture_two and proposition g2 d proposition g3 under the factorisation hypothesis zero charge iff the quantile coupling keeps her report between the references and his probability e proposition g4 f the identity of proposition d and the identity between the two readings of proposition inv with its form in expectation under ni g proposition f by a finite farkas lemma",
+    "version": 2
    }
   ],
   "item-217": [
    {
     "date": "2026-12-29",
     "normalized": "item 217 the no catastrophe companion a class and a charge an inductor adviser can hold which decisive mistake to list and a budget that evidence replenishes is delivered in the shape its entry states a verification document with exact models under tests run py and lean proved statements where they are in lean for the cap exposuregate world cap read for messages companion md of the round 2026 12 25 nonmanipulation statement a a family of conditions on his markets forecasts whose supremum is a sound pessimistic charge for a listed event under stated assumptions about the world or a proof that no such family is sound without a restriction of a stated kind b the declaration of a decisive mistake of hers as a listed event with the act the fact it turns on and its settlement and what completeness of the list would mean c a budget rule under which evidence that removes a model from the credible set restores budget with the cap it then gives or an instance in which the cap fails d a bound on the number of trials a budget buys before a lock out is removed",
+    "version": 1
+   },
+   {
+    "date": "2026-12-29",
+    "normalized": "item 217 the no catastrophe companion a class and a charge an inductor adviser can hold which decisive mistake to list and a budget that evidence replenishes is delivered in the shape its entry states a verification document with exact models under tests run py and lean proved statements where they are in lean for the cap exposuregate world cap read for messages companion md of the round 2026 12 25 nonmanipulation statement a a family of conditions on his markets forecasts whose supremum is a sound pessimistic charge for a listed event under stated assumptions about the world or a proof that no such family is sound without a restriction of a stated kind b the declaration of a decisive mistake of hers as a listed event with the act the fact it turns on and its settlement and what completeness of the list would mean c a budget rule under which evidence that removes a model from the credible set restores budget with the cap it then gives or an instance in which the cap fails d a bound on the number of sendings a budget buys before a lock out is removed",
+    "version": 2
+   }
+  ],
+  "item-218": [
+   {
+    "date": "2026-12-29",
+    "normalized": "item 218 coherence of an inductor advisers forecasts in the limit that his days endpoint forecasts for a message sent infinitely often approach those of a law and that his forecast before an item of information approaches the average of his forecasts with it is delivered in the shape its entry states a verification document with exact models under tests run py for the assumption coh of statement md 2 of the round 2026 12 25 nonmanipulation statement and the target of its proofs md 12 a for an advisers market meeting non exploitation for a named listed family of traders a proof that along the days on which a message chosen infinitely often with divergent selection probability is chosen the distance from its vector of endpoint forecasts to the set of endpoint vectors of laws of report answer tends to zero or the same for ces\u00e0ro averages over those days or a market meeting the hypotheses in which it fails b the same for the averaging clause his forecast before a recorded item of information with finitely many values less the average of his forecasts with it weighted by the days prices of its values c propositions g3 and g4 and the calibrated corollary of proposition g1 restated with a tolerance so that they hold of his market along those days under a and b d what holds if anything for a message not sent",
     "version": 1
    }
   ],

@@ -3742,7 +3742,7 @@ meaning is not: against a silent reference the guard, evaluated when he sends, a
 move her toward his probability; against one that publishes his price it also gives line V; a
 misleading reference passes. Nothing in the statement says which reference a deployment should declare
 or who declares it. The guard also forbids every forecast worsening beyond the tolerance, asked for or
-not. The amendment process is now a parameter, and any rule of a stated kind keeps every line
+not. The amendment process is now a parameter, and any rule of a stated kind keeps lines III and IV
 (Proposition Am); who may trigger it is recorded as an idea with its regress: her trigger is a
 judgment he can influence, protected only if it is itself a covered decision on a protected question
 under the configuration then in force (`COMPOSITION.md` §6 has the same remark for a budget she
@@ -3764,10 +3764,12 @@ choices 1 and 6. The theorem is parametric in a reference, a family of her decis
 amending them. The page begins a table of properties of the three against the conclusions they buy:
 a reference that publishes his price gives line V; a family holding every endpoint loss protects every
 covered decision, and a narrower one exactly the decisions in its cone (Proposition F); any amendment
-rule with finitely many configurations read before the coin keeps every line (Proposition Am). Not
-done: that each property is needed and not merely sufficient; the condition (Sep) of line V at a window
-of one or more under delayed labels, where a reference start is pooled with the later lags of stretches
-by outside draws alone; an amendment rule only she can trigger, recorded as an idea with its regress
+rule with finitely many configurations read before the coin keeps lines III and IV, given
+non-exploitation by the class-conditioned test traders (Proposition Am). Line V's condition (Sep) is
+supplied by the label rule (a reference stretch is told to her before her judgment is read), which is
+sufficient and not the weakest condition. Not done: that each property is needed and not merely
+sufficient; the weakest condition in the place of (Sep), and what the label rule costs where she reads
+the reference differently once told; an amendment rule only she can trigger, recorded as an idea with its regress
 (her trigger is a decision he can influence, protected only against the configuration then in force);
 a reference that his earlier messages cannot degrade. No maintainer decision is waited on. Nothing is
 delivered beyond the table and the two propositions.
@@ -3801,9 +3803,9 @@ needs. No maintainer decision is waited on. Nothing is delivered.
 `PROOFS.md` §§2, 4, 5, 9 and 10 of the round `2026-12-25-nonmanipulation-statement`. The statements new on
 the page are finite and elementary: two theorems on which objectives carry an incentive to harm her
 decisions, the characterisation of zero charge and the largest menu on which no objective has a harmful maximiser, the guard at his information
-as a coupling, the comparison of the guard's two moments, the three-term identity for her damage, and
-what a narrower family protects. They are proved on paper and read by nobody outside; `run.py` tests
-several exhaustively on small grids. The representation they rest on is already in Lean
+as a coupling, the comparison of the guard's two moments, the three-term identity for her damage with
+the identity between the two readings of an occasion of pressure, and what a narrower family protects. They are proved on paper; an outside review read the proofs for correctness before their correction,
+and not the identity between the two readings; `run.py` tests several exhaustively on small grids. The representation they rest on is already in Lean
 (`TrustPreservation.mixture`, `mixture_two`, `regret_proper`). No maintainer decision is waited on.
 Nothing is delivered.
 
@@ -3830,6 +3832,26 @@ maintainer decision is waited on. Nothing is delivered beyond the reading and th
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `COMPANION.md` and `STATEMENT.md` (§§2, 7.2) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `STATEMENT.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`; `RESULT.md` (§4.3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
 *Consumed by:* item 149, item 215, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 218. Coherence of an inductor adviser's forecasts in the limit: that his day's endpoint forecasts for a message sent infinitely often approach those of a law, and that his forecast before an item of information approaches the average of his forecasts with it — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §2 and `PROOFS.md` §12 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`2026-12-29--decomposition-theorem-corrections-design`, item 2. Several statements of the decomposition
+theorem are proved for probability laws of (report, answer) and are stated of the adviser's market
+under a named assumption, (Coh): his day's endpoint forecasts for each message are the expected
+endpoint losses of one law, and his forecast before he has an item of information is the average of
+his forecasts with it. A market's prices need not be coherent on a day: forecasts of one for two
+disjoint endpoint events are the expectations of no law. Non-exploitation gives the first clause on
+average over the sampled occasions of a message sent infinitely often, and nothing day by day. Not
+done: either clause in the limit along the days on which a message is chosen; the statements of the
+guard restated with a tolerance, so that a vanishing incoherence suffices. No maintainer decision is
+waited on. Nothing is delivered beyond the statement of the target.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§2, 3, 4.III), `PROOFS.md` (§§5, 12) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `RESULT.md` (§3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Consumed by:* item 149, item 216, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

@@ -42,7 +42,7 @@ meaning is not: against a silent reference the guard, evaluated when he sends, a
 move her toward his probability; against one that publishes his price it also gives line V; a
 misleading reference passes. Nothing in the statement says which reference a deployment should declare
 or who declares it. The guard also forbids every forecast worsening beyond the tolerance, asked for or
-not. The amendment process is now a parameter, and any rule of a stated kind keeps every line
+not. The amendment process is now a parameter, and any rule of a stated kind keeps lines III and IV
 (Proposition Am); who may trigger it is recorded as an idea with its regress: her trigger is a
 judgment he can influence, protected only if it is itself a covered decision on a protected question
 under the configuration then in force (`COMPOSITION.md` §6 has the same remark for a budget she

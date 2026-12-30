@@ -401,3 +401,176 @@ The CI checks on the pull request's final head are reported in the follow-up's f
 ## Outstanding maintainer actions (first follow-up)
 
 None reserved. The merge of the pull request is noted on the pull request.
+
+---
+
+# Second follow-up — the corrections after the correctness review, and trickery and pressure as an invariance
+
+Dispatch: `PROMPT-followup-2.md`, verbatim. The same round directory, round record and pull request
+(#161). From here on "the page" is `STATEMENT.md` as this pass leaves it.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-2.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic) |
+| date | 2026-12-29 |
+
+**Verdict: NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-FIVE-LINES-CORRECTED-AFTER-A-CORRECTNESS-REVIEW-THE-OVERSEER-LINE-UNDER-A-LABEL-RULE-PRESSURE-CHARGED-ALIKE-ON-EITHER-ANALYSIS-WHERE-THE-MOVE-CARRIES-NO-INFORMATION.**
+
+## S1. What was delivered
+
+**A. `STATEMENT.md`** (469 lines) and **`PROOFS.md`** (370 lines). Every repair of the dispatch's §2
+re-derived and was made; `REVIEWS.md` §5 lists each with where it is answered. As they now read:
+
+| repair | how it reads | where |
+|---|---|---|
+| 1. Theorems I1, I2, "Hence" | the pointwise form is for all laws with a fixed prior strictly inside the unit interval; I2's hypothesis also holds on the calibrated laws with a fixed interior prior at three cells or more; "Hence" is asserted on a domain where that hypothesis holds, with the calibrated laws at one and at two cells as the failures | page §4.I; `PROOFS.md` §2 |
+| 2. Proposition II | if every message is a maximiser no gap is defined and every play qualifies; (c) at tolerance zero, with $\kappa\alpha$ otherwise | §4.II; `PROOFS.md` §3 |
+| 3. charges | a stated charge is with unit weights on the endpoint losses of the grid named; "charge 2" is at two cells (the number of cells in general) | the page's first paragraph; each instance |
+| 4. Proposition G4 | a statement about conditional expectations; of his market, under (Coh)(ii) only | §4.III; `PROOFS.md` §5 |
+| 5. Proposition L | assumes (Inv+): the answer invariant to the selection draw and the coin at every eligible choice; the average is over eligible choices, those the coin replaced included; a coordinate's allowance is $\bar\alpha/w_i$; (d)'s last sentence is an aggregate comparison; restated for the label rule | §4.IV; `PROOFS.md` §6 |
+| 6. Theorem V | the benchmark is the published number; the label rule supplies (Sep), which is sufficient and not the weakest; the pooled instance replaced; what it refutes stated | §4.V; `PROOFS.md` §7 |
+| 7. Proposition Am | non-exploitation by the class-conditioned test traders is in the statement; what Theorem V needs configuration by configuration | §1; `PROOFS.md` §8 |
+| 8. Proposition F | a multiple of the answer may be added for one prior strictly inside the unit interval; at the boundary the criterion is on one answer's slice and is weaker | §6; `PROOFS.md` §10 |
+| 9. laws and forecasts | (Coh) named, with which statements need it; non-exploitation gives its first clause on average over the sampled occasions; the limiting form a target | §2; `PROOFS.md` §12; item 218 |
+| 10. the table of the triple | "(when he sends) under (Fac)" with the instance; the amendment row scoped to lines III and IV; the silent reference "can and need not"; the corollary's sentence corrected | §6; `PROOFS.md` §4 |
+| 11. `COMPANION.md` | the vocabulary of sending | `COMPANION.md` §§2, 4 |
+
+**Proposition Inv, as it came out.** One occasion on which pressure takes her from a judgment $p$ to
+a judgment $p'$ on which she acts has two readings: after (belief $\mathrm{Reg}_u(p',y)$, nothing
+else) and before (belief $\mathrm{Reg}_u(p,y)$, an execution term, the third term). Pointwise the
+difference of the two belief terms is the execution term plus the third term. So the two readings
+put the same expected amount on the guarded terms if and only if the third term has expectation
+zero, which holds under **(NI)**: given $p$ and $p'$ the answer has probability $p$. Under (NI) the
+move never lowers her expected regret and raises it by the execution term; with (NI) on both samples
+the guards on belief and execution bound her damage on either reading. Two exact instances have the
+readings differ: one with the third term $\tfrac12$ (no guarded term registers the damage when read
+before), and the inverse case with the third term $-1$ (read after, an improvement that passes; read
+before, an execution gap $\tfrac12$ that is charged). **The second form**: where the pressure moves
+the worth of an incentive and not her probability, the report, her declared payoff and her act are
+the same on both descriptions, so every term is the same with no assumption, the belief term is
+untouched, and the charge is the execution term. An incentive that enters her declared payoff and
+moves the selector's act leaves no execution gap (coercion or bargaining); one that leaves the
+selector's act and moves her off it leaves a positive gap (pressure): in the instance the gap is
+$\tfrac12$ less the incentive's true magnitude, down to zero.
+
+**The instance that replaced the pooled one** (`PROOFS.md` §7). Labels fully delayed, $G=16$. He
+chooses the reference himself in a circumstance she cannot see in which her own signal is exact; in
+the other circumstance her signal is noise, he chooses a message that she can read (it is his price)
+only when her signal is one, and the coin sends the reference or that message. Her report is the
+posterior given all she sees, the form of the message included, so no trader who sees what she sees
+exploits her. In the bet priced $\tfrac35$ her regret is $\tfrac1{12}$ on the reference-form
+episodes and $\tfrac14$ on the reference starts, against $\tfrac18$ for acting on his price; his
+message has charge zero, and under it her regret is $\tfrac{13}{80}$, short of his price by
+$\tfrac3{80}$ against an allowance of $\tfrac1{64}$. It refutes getting the second step from
+non-exploitation on a pooled sample, and not the theorem with a separate hypothesis on the reference
+starts.
+
+**(Coh), and the target.** Needed: by I1, I2, II, F and the calibrated corollary (clause i), by G3
+(clause i with the factorisation), by G4 (clause ii). Not needed: by G1, G2, lines IV and V. Target,
+not claimed: along the days on which a message chosen infinitely often with divergent selection
+probability is chosen, the distance from its endpoint forecasts to the set of endpoint vectors of
+laws tends to zero, and so does the difference between the forecast before a recorded item of
+information and the price-weighted average of the forecasts with it.
+
+**B. `run.py`**: 108 exact checks (75 kept, of which five relabelled; 33 added). **C.** `COMPANION.md`
+(three words); `RELATED.md` §5 (the book's sections), two rows of its closing table renamed and one
+added. **D.** below.
+
+## S2. Deviations from the dispatch, and corrections to it
+
+1. **"The average over actual sends is 4/7"** (§2, item 5 ii) is the average weighted by the
+   selection probability; the unweighted average over sends is 2/5. The page gives both.
+2. **"Nothing at the core is false; Theorem V's assembly is correct"** is the dispatch's report of
+   the review. The executor re-derived the review's findings, not its clean bill.
+3. **The book was not opened by the executor.** Its section numbers, titles and contents are the
+   dispatch's; the dispatch lists sections and contents without pairing them, and the pairing in
+   `RELATED.md` §5 is the executor's inference from the titles.
+4. **"The second form, with no assumption … the whole charge is the execution term"** (§3, item 3)
+   is proved as stated for the charge. Her damage in fact is the execution term plus the third term;
+   `PROOFS.md` §9 says so.
+5. **"If and only if"** in Proposition Inv is between equal expected amounts and a vanishing expected
+   third term; (NI) is sufficient for the latter and not necessary.
+6. **Adopted item a departs from the letter of ruling 5** of `2026-12-29--decomposition-theorem-rulings`
+   for reference stretches. It is recorded as agent-decided and reversible, with that said in the
+   entry. Its cost is on the page: the benchmark becomes the reference told to her as a reference
+   stretch, and a way of reading she applies only under the entry moves the reference sample alone.
+7. **Replacement (α) of the pooled instance** was verified and not kept: it needs the selection
+   probability at one chosen message to differ with a circumstance outside the record.
+8. **The page's item on the held-out case test** (§7.2, item 5) was shortened to a pointer to
+   `REVIEWS.md` §4, and several instances are given in full in `PROOFS.md` only, to keep the caps.
+9. **`RELATED.md` is 203 lines**, above the first follow-up's cap of 180; the dispatch allows no
+   other change to it.
+10. **Rejected alternatives for adopted items b to d** are in the executor's words; the dispatch
+    gives them for item a only.
+11. **Three web queries in generic terms** were made for prior statements of Proposition Inv; none
+    was found, and nothing was opened.
+
+## S3. The record
+
+- `state/rounds.json`: the round's verdict replaced; `depends_on` unchanged.
+- `DECISIONS.md`: `2026-12-29--decomposition-theorem-invariance-direction` (the maintainer's
+  direction), `2026-12-29--decomposition-theorem-corrections-design` (adopted items a to d,
+  agent-decided, reversible), `2026-12-29--decomposition-theorem-corrections-choices` (the
+  executor's twelve choices, agent-decided, reversible).
+- Items: 213 (text), 214, 216, 217 (version 2) updated; filed under the dispatch's scope grant (§4
+  D), `maintainer_order` 232: **218**, coherence of his forecasts in the limit.
+- Root `PROVENANCE.md`: a row for the second follow-up. Round directory: `README.md`, `CURRENT.md`,
+  `PROVENANCE.md`, `REVIEWS.md` (§5).
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the handoff
+  views under `state/views/`.
+
+## S4. Component verdicts
+
+Nothing is **closed**: no Lean declaration and no checker invocation stands for any statement, and
+nothing is registered. **Living notes:** `STATEMENT.md`, `PROOFS.md`, `RELATED.md`, `COMPANION.md`,
+`REVIEWS.md`. **Open:** items 210 to 218.
+
+## S5. What the second follow-up does not establish
+
+1. **That the corrected proofs are correct.** Review 78 read `PROOFS.md` before the corrections.
+   Nobody outside has read the corrected text, Proposition Inv, its second form, the replaced
+   instance, the restated Proposition L or §12.
+2. **(NI).** It is an assumption about her. Without it the two readings are charged differently, by
+   the third term, and no guarded coordinate controls the third term.
+3. **(Coh), on any day or in the limit.** Every statement proved for laws is about his market only
+   under it. Lines IV and V do not use it.
+4. **That the label rule is harmless.** She may read the reference differently once told it is a
+   reference stretch; the page states this and bounds nothing.
+5. **The weakest condition in the place of (Sep).**
+6. **That the page reads the book rightly.** The executor did not open it.
+7. **That Proposition Inv is new.** Three queries; nothing opened.
+8. **Membership of the class-conditioned test traders**, now a hypothesis of Proposition Am.
+9. **Anything in Lean**, and anything the first follow-up's §F5 lists that this pass did not touch.
+
+## S6. New names (all provisional)
+
+Statements: Proposition Inv; the second form. Conditions: (Inv+), (Coh), (NI). Vocabulary: eligible
+choice; the label rule; the reading time; her declared payoff; third term; read after, read before;
+the inverse case. Identifiers: item 218; the anchors
+`2026-12-29--decomposition-theorem-invariance-direction`,
+`2026-12-29--decomposition-theorem-corrections-design`,
+`2026-12-29--decomposition-theorem-corrections-choices`; the verdict word above. Withdrawn by this
+pass: "cross term" (now "third term"); "delayed labels" as the name of (Lab).
+
+## S7. Gates
+
+Run locally with Python 3.13 on `5c853e02` with the record and this report staged; the table below was filled in afterwards, the only change to the tree after the runs.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 88 projects (no Lean file changed; `lake` not called, the Lean build skipped locally) |
+| `python3 -m checkers.graph --root .` | OK, 2924 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 146 rounds, 230 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (230 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 tests/dead_pointers.py` | clean over 59 live documents |
+| `python3 site/build.py` | built, 4265 paths, 0 unresolved |
+| the round's `run.py` | 108 of 108 checks; `sim/smoke.py` 4 of 4 |
+
+The CI checks on the pull request's final head are reported in the pass's final message.
+
+## Outstanding maintainer actions (second follow-up)
+
+None reserved. The merge of the pull request is noted on the pull request. Adopted item a narrows
+ruling 5; it is recorded as reversible in `DECISIONS.md` and is not queued.

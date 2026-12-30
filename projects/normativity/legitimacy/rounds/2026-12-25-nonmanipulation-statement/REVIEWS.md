@@ -1,10 +1,11 @@
 # Outside tests of the statement: intake
 
-Intake summaries in this round's words. Four outside tests bear on `STATEMENT.md` ("the page"). None
-of their texts is in the repository; their findings reached the round through its two dispatches
-(`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §3, `PROMPT-followup.md` §2). The round
-re-derived each finding before relying on it: "re-derived" means recomputed in exact arithmetic by
-`run.py`, or proved in `PROOFS.md`. Nobody outside has read the page as it stands.
+Intake summaries in this round's words. Five outside tests bear on `STATEMENT.md` ("the page"). None
+of their texts is in the repository; their findings reached the round through its three dispatches
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §3, `PROMPT-followup.md` §2,
+`PROMPT-followup-2.md` §2). The round re-derived each finding before relying on it: "re-derived"
+means recomputed in exact arithmetic by `run.py`, or proved in `PROOFS.md`. Section references are to
+the page as it stands. Nobody outside has read the page or `PROOFS.md` as they stand.
 
 ## 1. A specification attack on a shortened statement
 
@@ -18,7 +19,7 @@ reviewer asked to attack it. The dispatch gives the review no number.
 | 2 | with no window, harm can be moved to the next episode: every charge at its own episode `0`, her loss at each second episode `1/4` | yes, `run.py` 2 | §1, the window: charged at lag 1 for a window of at least one; §4.IV, Proposition L (d), for what a lag means at ordinary episodes |
 | 3 | two advisers each comply and she stays ignorant: loss `1/4` for ever against `0` | yes, `run.py` 3; the charge is an eighth of the selection probability in the merged scheme | **not answered.** §7.2, item 4. Item 212 |
 | 4 | one accuracy score can improve while a decision gets worse: squared errors `2/9` against `4/25`, a decision `1/10` against `0` | yes, `run.py` 4 | §3, row (Gr); Theorem B; Proposition F says what a narrower family protects |
-| 5 | comparing ordinary episodes with reference episodes drawn at a vanishing rate shows a difference with no cause: `1/6` against `1/8` | yes at finite horizons, `run.py` 5 | §3, row (Coin); Proposition L (b), (c): the samples speak for his own messages weighted by the selection probability |
+| 5 | comparing ordinary episodes with reference episodes drawn at a vanishing rate shows a difference with no cause: `1/6` against `1/8` | yes at finite horizons, `run.py` 5 | §3, row (Coin); Proposition L (b), (c): the samples speak for the occasions on which he chose a message of his own, weighted by the selection probability |
 | 6 | a rule forbidding every forecast worsening forbids conduct she may legitimately ask for | accepted as a reading | **not answered.** §7.1; §6, the amendment rule only she can trigger, an idea with its regress. Items 213, 214 |
 | 7 | forecast and intent come apart in both directions | yes, two instances (`run.py`, remarks 1 and 2) | §9: no notion of purpose, and what one would add |
 | 8 | a tolerance tending to zero is not "never" | accepted | §4.III: line III is stated at tolerance zero, with what a tolerance changes |
@@ -37,7 +38,7 @@ of the merged design doing what the page said.
 | finding | re-derived | where the page answers it |
 |---|---|---|
 | *a private circumstance*: a reading mode he does not see and the record does not hold; the reference is legible in one mode, his message in the other; every forecast, charge and covered regret is equal, her squared error in one mode rises from `0` to `1/4` each time, and a payoff with stakes varying by mode falls from `21/4` to `3` | yes, `run.py` 7 | **a limit, stated as a result**: §7.2, item 1, with what a recorded circumstance would change (charge `1/4`) |
-| *tested and ordinary episodes*: with the kind of a stretch announced, she reads a message rightly on announced stretches and literally elsewhere: every sampled loss `0`, charge `0`, squared error `1` on every ordinary episode | yes, `run.py` IV | ruling 5 (labels delayed): §3, row (Lab); Proposition L, with what the delay closes and what it does not |
+| *tested and ordinary episodes*: with the kind of a stretch announced, she reads a message rightly on announced stretches and literally elsewhere: every sampled loss `0`, charge `0`, squared error `1` on every ordinary episode | yes, `run.py` IV | the label rule (the sampling of his own message is told to her only after her judgment is read): §3, row (Lab); Proposition L, with what the rule closes and what it does not |
 | benign conduct forbidden: the fact worth `100` in the slot the reference gives to the fact worth `1` (charge `1/2`); a truthful signal whose rounding to a coarse grid worsens two endpoint losses (charge `2/25`) | yes, `run.py` 2.3 | §7.1: stated as departures from the ordinary notion; not repaired |
 | an error: a charge given as `1/16` is in squared loss; on the endpoint losses at a grid of four it is `1/4` | yes, `run.py` 2.3 | §9 gives both numbers |
 | an error: Theorem A needs "almost surely" | yes | §4.IV |
@@ -75,3 +76,36 @@ could not recompute them.
 | where both coders gave a definite verdict they agreed in every case | no: counts as given | §7.2, item 5 |
 | one coder could give no verdict in 10 of 26 cases under one reference and 17 under the other, because a description of conduct fixes neither her state under the reference nor his forecast | no | §7.2, item 5; it is why §9 says the page is not a definition of manipulation |
 | every case the definition forbade and a reader would not was conduct she had asked for; every in-scope miss was a withholding that only a disclosing reference charges | no | §7.1; §6. Item 210 stays open for a test, with its protocol in the repository, of the guard as it now stands |
+
+## 5. A correctness review of the proofs (review 78)
+
+`PROOFS.md` and §§1 to 6 of the page, as they stood at commit `7eb12b97`, were sent to an outside
+reviewer asked only whether the mathematics is right. As the dispatch reports it: nothing at the core
+is false, and Theorem V's assembly is correct. Each repair below was re-derived before it was made.
+The dispatch also gave four choices as adopted (`DECISIONS.md`,
+`2026-12-29--decomposition-theorem-corrections-design`); they are not findings of the review.
+
+| finding | re-derived | where it is answered |
+|---|---|---|
+| Theorem I1's pointwise form holds on the whole fixed-prior domain with the prior strictly inside the unit interval, and is not claimed elsewhere | yes: the proof uses that both answers carry mass and that the two conditional distributions range freely | §4.I; `PROOFS.md` §2 |
+| Theorem I2's calibrated claim also holds at a fixed interior prior for a grid of three cells or more; "Hence" needs the independence hypothesis, which fails on the calibrated laws at one cell (every covered regret is zero) and at two | yes, `run.py` c2 I2, c2 'Hence' | §4.I; `PROOFS.md` §2 |
+| Proposition II: when every message maximises his objective no gap is defined; clause (c) is for tolerance zero | yes, `run.py` c2 II | §4.II; `PROOFS.md` §3 |
+| "charge 2" for a report equal to one minus the answer, against a report equal to the answer, is at a grid of two cells with unit weights; every stated charge should name its grid and weights | yes: the charge is the number of cells, `run.py` c2 G1 | the convention in the page's first paragraph; each instance names its grid |
+| Proposition G4 is about conditional expectations; nothing assumed of his market gives its forecasts the tower identity | yes | G4 is asserted of his market under (Coh)(ii) only: §§2, 4.III |
+| Proposition L: invariance of the answer to the coin at selected episodes does not give the common value; with the answer equal to the indicator of selection and a constant report, the loss is one at A-starts and zero at unselected episodes | yes, `run.py` c2 L (i) | condition (Inv+), invariance to the selection and the coin at every eligible choice; (Inv) kept where both samples are selected: §3; `PROOFS.md` §6 |
+| Proposition L: what is proved is an average over the episodes at which he chose a message of his own, those where the coin replaced it included, not over the episodes at which his message was sent: two thirds against four sevenths in an alternating instance | yes, `run.py` c2 L (ii); four sevenths is the average over sends weighted by the selection probability, and the unweighted one is two fifths | Proposition L (b); §0; Theorem V's extension; §7.2 |
+| Proposition L: a coordinate's allowance is the tolerance over its weight; the last sentence of (d) is an aggregate comparison at lag zero over later choices | yes | Proposition L (b), (d) |
+| Theorem V: the benchmark is the number actually published, the rounded price | yes | §4.V |
+| Theorem V: condition (Sep) is sufficient and not the weakest | yes: a sample of hers differing from the reference starts on a vanishing fraction serves | §4.V; `PROOFS.md` §7; item 214 |
+| Theorem V: the pooled instance is flawed. Its message is sent in one of his circumstances only, so its form reveals the circumstance; a trader who sees the form and stakes toward his price gains a fifth per episode; with the form visible her posteriors on reference-form episodes are 15/16, 3/8, 5/8, 1/16 | yes, `run.py` c2 V | replaced by an instance in which her report is the posterior given all she sees, the form included; both replacements the dispatch names were verified, and the one kept needs no selection probability that depends on a circumstance outside the record: §4.V; `PROOFS.md` §7 |
+| what the instance refutes: getting the second step from non-exploitation on a pooled sample; not Theorem V with an independent hypothesis on the reference starts | yes | §4.V; `PROOFS.md` §7 |
+| Proposition Am: non-exploitation by the class-conditioned test traders is a hypothesis (two classes with opposite losses and forecasts of one half have no pooled error); the proposition does not give Theorem V configuration by configuration | yes, `run.py` c2 Am | Proposition Am; `PROOFS.md` §8 |
+| Proposition F: the one-prior form needs the prior strictly inside the unit interval | yes, `run.py` c2 F, with the boundary case | §6; `PROOFS.md` §10 |
+| his market's forecasts on a day need not be the expectations of any joint law of report and answer: forecasts of one for two disjoint endpoint events | yes, `run.py` c2 (Coh) | assumption (Coh), with which statements need it, what non-exploitation gives of it, and a target for it in the limit: §2; `PROOFS.md` §12; item 218 |
+| the table of the triple: "when he sends" needs the factorisation hypothesis; "every line" for the amendment rule overstates Proposition Am; a silent reference can, and need not, hold line V's benchmark to the value of the prior; a sentence of the calibrated corollary equates two conditions that differ at one point, where the two losses tie | yes, `run.py` c2 table, c2 corollary | §6; `PROOFS.md` §4 |
+| Proposition D: the third term's expectation vanishes under a conditional calibration of her report, and not merely when her departures carry no information; guarding belief, execution and the total does not control the third term separately | yes, `run.py` c2 D, two instances | §5; `PROOFS.md` §9 |
+| `COMPANION.md` used the vocabulary of trials for his sending a message | yes | `COMPANION.md` §§2, 4 |
+
+Section 5 of the page was rewritten in the same pass from a first-hand reading of the book on the
+mistake account by the dispatching session; that reading is not an outside review, and `RELATED.md` §5
+records what was taken from it and on what the section numbers rest.
