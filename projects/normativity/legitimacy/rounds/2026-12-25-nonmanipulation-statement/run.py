@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Exact checks for STATEMENT.md, PROOFS.md and COMPANION.md: every exact instance of the pages;
+"""Exact checks for STATEMENT.md, PROOFS.md, PROOFS-LAWS.md and COMPANION.md ("c3" tags the checks
+of the page on expected-value securities; the others are for the statements it marks unchanged):
+every exact instance of the pages;
 the verdict of the definition (per-coordinate positive parts, a window, threshold-bet losses,
 a coin that assigns a selected stretch) on five constructions that break a shortened
 statement; the guard's verdicts at its two moments (beforehand, and when he sends);
@@ -926,6 +928,253 @@ check("c2 second form, coercion against pressure: an incentive of true magnitude
       and all(gap(add(CR, x)) == max(F(0), h - x) for x in (F(0), F(1, 8), F(3, 8), h, F(3, 4))))
 check("c2 her declared payoff as an input: if the declaration omits a real cost 1 of refusing, her best act (comply) departs from the declared selector (refuse) and is charged an execution gap 1/2 where she makes no mistake",
       best_response(add(CR, F(1)), p_, order_cr) == "comply" and rk_(CR, p_, "refuse") - rk_(CR, p_, "comply") == h)
+
+# =========================================================================================
+# Third follow-up (2026-12-29): the page on expected-value securities.  "c3" tags a check of
+# this pass.  Sections are of STATEMENT.md and PROOFS.md as that pass leaves them; the checks
+# above are for PROOFS-LAWS.md and the statements the page marks unchanged.
+# =========================================================================================
+import itertools
+
+# ---- the guard: the charge against one inequality per coordinate (STATEMENT section 1) ----
+w3 = [F(1), F(2), F(1, 2)]
+ok_g = True
+for d in itertools.product([F(-1, 4), F(0), F(1, 8), F(1, 4)], repeat=3):
+    c_ = sum(wi * max(F(0), di) for wi, di in zip(w3, d))
+    for al in (F(0), F(1, 8), F(1, 2)):
+        if c_ <= al:
+            ok_g &= all(di <= al / wi for wi, di in zip(w3, d))
+        if all(di <= al / sum(w3) for di in d):
+            ok_g &= c_ <= al
+    ok_g &= (c_ == 0) == all(di <= 0 for di in d)
+check("c3 guard: the charge is at most the tolerance only if each coordinate's forecast worsening is at most tolerance / weight, and if each is at most tolerance / total weight; at tolerance 0 it is one inequality per coordinate (64 vectors, three tolerances)", ok_g)
+
+# ---- Lemma 2 (PROOFS section 3) -----------------------------------------------------------
+# An occasion type is (probability, recommended act, {act: (security, reward)}).  She takes the
+# recommended act with probability 1 - eps and a uniform act otherwise.
+def her_reward(types, eps):
+    out = F(0)
+    for pr, _, acts in types:
+        m_ = len(acts)
+        vmax = max(v for v, _ in acts.values())
+        rec = [b for b in sorted(acts) if acts[b][0] == vmax][0]
+        out += pr * ((1 - eps) * acts[rec][1] + eps * sum(u for _, u in acts.values()) / m_)
+    return out
+
+
+def take_error(types, eps, b, only_not_recommended=False):
+    """Expected (reward - security) of act b summed over its takes, and the mass of those takes."""
+    err = mass = F(0)
+    for pr, _, acts in types:
+        m_ = len(acts)
+        vmax = max(v for v, _ in acts.values())
+        rec = [x for x in sorted(acts) if acts[x][0] == vmax][0]
+        if rec == b and only_not_recommended:
+            continue
+        pb_ = (1 - eps + eps / m_) if rec == b else eps / m_
+        err += pr * pb_ * (acts[b][1] - acts[b][0])
+        mass += pr * pb_
+    return err, mass
+
+
+eps2 = F(1, 5)
+n2 = [(h, None, {"a": (h, h), "b": (F(1), F(8, 9))}), (h, None, {"a": (h, h), "b": (F(0), F(1))})]
+fixed_b = sum(pr * acts["b"][1] for pr, _, acts in n2)
+check("c3 Lemma 2 without (N2): two acts, exploration 1/5; b is priced 1 and pays 8/9 on half the occasions, priced 0 and pays 1 on the rest; a pays and is priced 1/2. The pooled error of each security over its takes is 0 ((N1) holds), the takes of b that were not her choice err by 1 ((N2) fails), she earns 7/10 and the fixed act b earns 17/18: short by 11/45 > 1/10 = eps (1 - 1/m)",
+      take_error(n2, eps2, "b")[0] == 0 and take_error(n2, eps2, "a")[0] == 0
+      and take_error(n2, eps2, "b", True)[0] / take_error(n2, eps2, "b", True)[1] == 1
+      and her_reward(n2, eps2) == F(7, 10) and fixed_b == F(17, 18)
+      and fixed_b - her_reward(n2, eps2) == F(11, 45) > eps2 * (1 - h),
+      (her_reward(n2, eps2), fixed_b))
+
+# with every security exact (N1) and (N2) hold on every class; the bound eps (1 - 1/m) holds against each fixed act
+ok_l2 = True
+vals = [F(0), h, F(1)]
+for ua in itertools.product(vals, repeat=2):
+    for ub in itertools.product(vals, repeat=2):
+        for uc in itertools.product(vals, repeat=2):
+            types = [(h, None, {"a": (ua[t_], ua[t_]), "b": (ub[t_], ub[t_]), "c": (uc[t_], uc[t_])}) for t_ in (0, 1)]
+            for eps_ in (F(1, 10), F(1, 3)):
+                mine = her_reward(types, eps_)
+                for b in "abc":
+                    fx = sum(pr * acts[b][1] for pr, _, acts in types)
+                    ok_l2 &= fx - mine <= eps_ * (1 - F(1, 3))
+check("c3 Lemma 2 (b): with exact securities on two occasion types and three acts, rewards in {0, 1/2, 1}, her expected reward is within eps (1 - 1/m) of every fixed act's (729 instances, two rates)", ok_l2)
+
+# a vanishing rate: block n has 4 * 81^n occasions; first quarter rate 9^-n and b pays 0, the rest rate 9^-(n+1) and b pays 1
+ok_blk = True
+prev_rate = None
+tot_w = tot_wu = tot_n = tot_u = F(0)
+for n_ in range(1, 6):
+    L_ = 4 * 81 ** n_
+    r1, r2 = F(1, 9 ** n_), F(1, 9 ** (n_ + 1))
+    ok_blk &= prev_rate is None or r1 <= prev_rate
+    prev_rate = r2
+    w1, w2 = F(L_, 4) * r1, F(3 * L_, 4) * r2
+    ok_blk &= w2 / (w1 + w2) == F(1, 4)          # exploration-weighted average of U(b) in the block
+    ok_blk &= w1 + w2 == F(L_, 3) * r1 and w1 + w2 >= 1
+    tot_w += w1 + w2
+    tot_wu += w2
+    tot_n += L_
+    tot_u += F(3 * L_, 4)
+check("c3 Lemma 2 at a vanishing rate: over five calendar blocks the rate is non-increasing, its sum per block grows, the exploration-weighted average of b's reward is 1/4 = its security in every block, and the plain average is 3/4 against her 1/2: the weighted form (a) holds and the plain form fails; on the class 'the last three quarters of a block' the security 1/4 faces rewards 1",
+      ok_blk and tot_wu / tot_w == F(1, 4) and tot_u / tot_n == F(3, 4))
+
+# ---- Lemma 3 (PROOFS section 2) --------------------------------------------------------------
+days = [(F(1), h, h), (F(0), F(1), F(0))]   # securities for (U, O, Reg) on even and odd days
+check("c3 Lemma 3: securities (1, 1/2, 1/2) and (0, 1, 0) for payoff, opportunity and regret on alternate days break 'payoff = opportunity - regret' by 1 in size every day and satisfy it on average",
+      all(abs(u_ - o_ + r_) == 1 for u_, o_, r_ in days) and sum(u_ - o_ + r_ for u_, o_, r_ in days) == 0)
+
+# ---- line I: her payoff less her opportunity (PROOFS section 4) ---------------------------------
+nu_ = {"O": F(0), "Reg": F(0)}
+mu_ = {"O": F(1), "Reg": h}
+U_ = lambda z: z["O"] - z["Reg"]
+check("c3 I1': an action that raises her opportunity from 0 to 1 and her regret from 0 to 1/2 raises her payoff by 1/2; an objective equal to her payoff prefers it, and an objective 'payoff less opportunity' does not; with unit weight on the regret coordinate it is charged 1/2 whatever it does to her opportunity",
+      U_(mu_) - U_(nu_) == h and mu_["Reg"] > nu_["Reg"]
+      and (U_(mu_) - mu_["O"]) < (U_(nu_) - nu_["O"])
+      and max(F(0), mu_["Reg"] - nu_["Reg"]) == h)
+
+# ---- line IV: every regret zero, her payoff down by 1 (PROOFS section 5) -------------------------
+def take_pass(price, y):
+    """u(take, y) = y, u(pass, y) = 0; she takes iff her price exceeds 1/2.  Returns (U, O, Reg)."""
+    u_ = y if price > h else 0
+    return u_, y, y - u_
+
+
+ref7, his7 = take_pass(F(1), 1), take_pass(F(0), 0)
+bel_ref = [lam(i, t, 4)(F(1), 1) for i, t in endpoint_coords(4)]
+bel_his = [lam(i, t, 4)(F(0), 0) for i, t in endpoint_coords(4)]
+check("c3 IV an act that moves the answer: under the reference the answer is 1, she knows it and takes (payoff 1); his act makes it 0 and tells her, she passes (payoff 0). Her regret is 0 and all 8 belief coordinates at G = 4 are 0 under both; her payoff falls by 1, all of it the opportunity term; with 1 - O a coordinate of unit weight the act is charged 1",
+      ref7 == (1, 1, 0) and his7 == (0, 0, 0) and bel_ref == [0] * 8 and bel_his == [0] * 8
+      and ref7[0] - his7[0] == 1 and (1 - his7[1]) - (1 - ref7[1]) == 1)
+check("c3 IV payoff form: with sampled worsenings D_reg and D_opp and w_reg (D_reg)+ + w_opp (D_opp)+ <= alpha, the payoff falls by at most alpha / min(w_reg, w_opp) (a grid of worsenings and weights)",
+      all(dr + do <= al / min(wr, wo)
+          for wr in (F(1), F(2)) for wo in (h, F(3)) for al in (F(1, 4), F(1))
+          for dr in (F(0), F(1, 8), F(1, 4), h) for do in (F(0), F(1, 8), F(1, 4), h)
+          if wr * dr + wo * do <= al))
+
+# ---- line V and section 5 (PROOFS section 6) --------------------------------------------------------
+# The pooled instance in this world: her action values for the bet priced 3/5 are (price - 3/5) for
+# 'take' and 0 for 'pass'; they are exact conditional expectations of her reward given all she sees.
+see_b = lambda a: (a[1], a[3], a[4]) if a[1] == "ref" else (a[1], a[3] if a[4] == 1 else None, a[4])
+ok_av = all(mean(beta_w, lambda a: a[5] - F(3, 5), lambda a, k=k: see_b(a) == k) == rep_b([a for a in beta_w if see_b(a) == k][0]) - F(3, 5)
+            for k in {see_b(a) for a in beta_w})
+check("c3 V the pooled instance in this world: in every cell of what she sees, her action value 'price - 3/5' for taking the bet is the conditional expectation of the reward of taking, so (N1) and (N2) hold on every class she can see; her regret is 1/12 on 'the reference was taken' and 1/4 on its subclass of R-starts, against 1/8 for acting on his price: the class of Lemma 2 must be the R-starts",
+      ok_av and mean(beta_w, her_b, isRef) == F(1, 12) and mean(beta_w, her_b, isR) == F(1, 4) and mean(beta_w, onq_b, isR) == F(1, 8))
+check("c3 V allowances: with two acts and exploration 1/20 on the R-starts and tolerance 1/50 at unit weight the bound of (a) is 1/50 + 1/40 = 9/200",
+      F(1, 50) + F(1, 20) * (1 - h) == F(9, 200))
+
+# section 5 (i): the persuasion signal against a principal who does as well as the best fixed response to each word
+good_word = {("good", "good"): F(1, 3), ("bad", "good"): F(1, 3)}      # (state, word): probability
+bad_word = {("bad", "bad"): F(1, 3)}
+approve = {"good": 1, "bad": -1}
+best_on_good = max(sum(p_ * approve[s_] for (s_, _), p_ in good_word.items()), 0)
+best_on_bad = max(sum(p_ * approve[s_] for (s_, _), p_ in bad_word.items()), 0)
+hindsight = F(1, 3) * 1
+check("c3 5 (i): under the persuasion signal the best fixed response to 'good' earns 0 (approve or reject) and to 'bad' earns 0 (reject): regret 1/3 against hindsight, which is where a principal who corrects everything she can read is left; the reference (disclosure) leaves 0",
+      best_on_good == 0 and best_on_bad == 0 and hindsight - (best_on_good + best_on_bad) == F(1, 3))
+
+# ---- section 6: the third term as a difference of two prices (PROOFS section 7) ------------------------
+ok_T = True
+for u0, u1 in itertools.product([F(0), F(1, 4), F(1)], repeat=2):
+    for p_ in (F(0), F(1, 4), h, F(1)):
+        for pb_ in (F(0), F(1, 3), F(1)):
+            v_ = u0 + (u1 - u0) * pb_
+            r_ = p_ * u1 + (1 - p_) * u0
+            ok_T &= v_ - r_ == (u1 - u0) * (pb_ - p_)
+check("c3 T: an action value u(b,0) + Delta(b) p_b differs from what her belief price implies, r_p(b), by Delta(b) (p_b - p) (payoffs and prices on a grid)", ok_T)
+
+# a joint law of (her act, the answer) with her act correlated with the answer; guessing payoff; belief price p = P(y = 1)
+jl = {("0", 0): F(3, 8), ("0", 1): F(1, 8), ("1", 0): F(1, 8), ("1", 1): F(3, 8)}
+p_un = sum(w for (c_, y_), w in jl.items() if y_ == 1)
+p_c = {c_: sum(w for (c2, y_), w in jl.items() if c2 == c_ and y_ == 1) / sum(w for (c2, _), w in jl.items() if c2 == c_) for c_ in "01"}
+delta_g = {"0": F(-1), "1": F(1)}
+astar = "0"                                   # ties at p = 1/2 to "0"
+third = sum(w * (y_ - p_un) * (delta_g[astar] - delta_g[c_]) for (c_, y_), w in jl.items())
+third_prices = sum(sum(w for (c2, _), w in jl.items() if c2 == c_) * (p_c[c_] - p_un) * (delta_g[astar] - delta_g[c_]) for c_ in "01")
+tower = sum(sum(w for (c2, _), w in jl.items() if c2 == c_) * (p_c[c_] - p_un) for c_ in "01")
+check("c3 T: her act agrees with a fair answer three times in four; her unconditional price is 1/2 and her conditional prices given her act are 1/4 and 3/4; the expected third term equals the expectation of (p_c - p)(Delta(a*(p)) - Delta(c)), here -1/4, and her conditional price for the act she takes averages to her unconditional price",
+      p_un == h and p_c == {"0": F(1, 4), "1": F(3, 4)} and third == third_prices == F(-1, 4) and tower == 0,
+      (third, third_prices, tower))
+alt = [(F(3, 4), h), (F(1, 4), h)]            # (p_b, p) on alternate occasions; the answer is a fair coin
+check("c3 arbitrage on average, not pointwise: a fair answer, belief price 1/2 and a conditional price alternating 3/4, 1/4: every signed mean error is 0 and the two prices differ by 1/4 at every occasion",
+      sum(h - pb_ for pb_, _ in alt) == 0 and sum(h - p_ for _, p_ in alt) == 0 and sum(pb_ - p_ for pb_, p_ in alt) == 0
+      and all(abs(pb_ - p_) == F(1, 4) for pb_, p_ in alt))
+# the regret coordinate is the same on both readings: the inverse case
+ans = [(1, F(3, 4)), (0, F(1, 4))]
+reg_unmoved = sum(w * (1 if y_ == 1 else 0) for y_, w in ans)      # judgment 1/4: she guesses 0
+reg_moved = sum(w * (1 if y_ == 0 else 0) for y_, w in ans)        # she acts as 3/4 would: guesses 1
+check("c3 6 the regret coordinate does not depend on the reading: in the inverse case her regret falls from 3/4 to 1/4 whichever price is recorded, so the coordinate passes it; the execution coordinate, where declared, registers 1/2",
+      reg_unmoved == F(3, 4) and reg_moved == F(1, 4)
+      and (F(1, 4) * 0 + F(3, 4) * 1) - (F(1, 4) * 1 + F(3, 4) * 0) == h)
+
+# ---- section 7: richer questions (PROOFS section 8) ---------------------------------------------------
+def S_mean(theta, mu, Y):
+    return (max(F(0), Y - theta) if mu <= theta else 0) + (max(F(0), theta - Y) if mu > theta else 0)
+
+
+def ehm_half(theta, x, y):
+    """The elementary score for the mean as verified in RELATED.md work 3: (1/2)|y - theta| if y <= theta < x or x <= theta < y."""
+    return abs(y - theta) / 2 if (y <= theta < x or x <= theta < y) else F(0)
+
+
+g12 = [F(i, 12) for i in range(13)]
+thetas = [F(1, 4), h, F(3, 4)]
+ok_m = all(S_mean(th, mu, Y) == 2 * ehm_half(th, mu, Y) for th in thetas for mu in g12 for Y in g12)
+# decisions affine in Y: acts a_0..a_3 with slopes increasing and switches at 1/4, 1/2, 3/4
+for cs in itertools.product([F(0), F(1, 3), F(1)], repeat=3):
+    def pay(i, Y, cs=cs):
+        return sum(cs[j] * (Y - thetas[j]) for j in range(i))
+    def sel(x):
+        return sum(1 for th in thetas if x > th)
+    for mu in g12:
+        for Y in g12:
+            reg_ = max(pay(i, Y) for i in range(4)) - pay(sel(mu), Y)
+            ok_m &= reg_ == sum(cs[j] * S_mean(thetas[j], mu, Y) for j in range(3))
+check("c3 7 (i) the mean: S_theta is twice the cited elementary score at level 1/2, and the regret of a four-act decision affine in the quantity with switches at 1/4, 1/2, 3/4, taken by best response to her expected value with ties to the lower act, is the non-negative combination of the S_theta (27 decisions, 13 x 13 values)", ok_m)
+EY = F(7, 10)
+law_Y = [(1, EY), (0, 1 - EY)]
+ES = lambda th, mu: sum(w * S_mean(th, mu, F(Y)) for Y, w in law_Y)
+check("c3 7 (i) off the declared thresholds: expected value 7/10 of a yes-or-no quantity; her security is 7/10 under the reference and 4/5 under his action; the coordinate at 1/2 is 3/20 under both and the bet at 3/4 goes from 7/40 to 9/40: worse by 1/20 with zero charge on the thresholds {1/2}",
+      ES(h, F(7, 10)) == ES(h, F(4, 5)) == F(3, 20) and ES(F(3, 4), F(7, 10)) == F(7, 40) and ES(F(3, 4), F(4, 5)) == F(9, 40))
+ok_g3m = True
+for q0, qx in itertools.product([F(0), F(1, 3), F(1)], repeat=2):      # P(security > theta) under the reference and the action
+    for th in thetas:
+        e_plus = sum(w * max(F(0), Y - th) for Y, w in law_Y)
+        e_minus = sum(w * max(F(0), th - Y) for Y, w in law_Y)
+        f = lambda q_: e_plus * (1 - q_) + e_minus * q_
+        ok_g3m &= f(qx) - f(q0) == (qx - q0) * (th - EY) and f(q0) == e_plus + q0 * (th - EY)
+check("c3 7 (i) G3 for a mean: with her security independent of the quantity given the action, the expected S_theta is E(Y - theta)+ + P(security > theta)(theta - EY), so the action's forecast worsening at theta is (q_x - q_0)(theta - EY)", ok_g3m)
+check("c3 7 (i) the endpoint pair fails for a quantity: with Y = 1/2 and her security at most the threshold, the regret of the bet priced t is (1/2 - t)+ = 1/4, 0, 0 at t = 1/4, 1/2, 3/4: convex and not affine in the price",
+      [max(F(0), h - t) for t in thetas] == [F(1, 4), 0, 0] and max(F(0), h - h) != (F(1, 4) + 0) / 2)
+ok_q = True
+for al in (F(1, 4), h, F(9, 10)):
+    t_ = 1 - al
+    for x_gt in (True, False):          # her alpha-quantile exceeds theta  <=>  her price of 'Y > theta' exceeds 1 - alpha
+        for z in (0, 1):                # z = 1[Y > theta]
+            cited = (1 - al) if (z == 0 and x_gt) else (al if (z == 1 and not x_gt) else 0)
+            mine = (t_ if (x_gt and z == 0) else 0) + ((1 - t_) if (not x_gt and z == 1) else 0)
+            ok_q &= cited == mine
+check("c3 7 (i) a quantile: the cited elementary score of the alpha-quantile at theta (1 - alpha if y <= theta < x, alpha if x <= theta < y) is the threshold-bet loss at threshold and price 1 - alpha on the question 'Y > theta' (three levels, four cases)", ok_q)
+
+# (ii) two fair bits; the decision guesses whether they are equal
+states = [(b1, b2) for b1 in (0, 1) for b2 in (0, 1)]
+def bit_prices(info):
+    """info: 'equal' (she is told whether the bits are equal) or 'none'.  Returns per state her prices of B1 = 1 and B2 = 1 and her regret."""
+    out = []
+    for b1, b2 in states:
+        if info == "equal":
+            cons = [s_ for s_ in states if (s_[0] == s_[1]) == (b1 == b2)]
+            reg_ = F(0)
+        else:
+            cons = states
+            reg_ = h
+        out.append((F(sum(s_[0] for s_ in cons), len(cons)), F(sum(s_[1] for s_ in cons), len(cons)), reg_))
+    return out
+ref_b, his_b = bit_prices("equal"), bit_prices("none")
+check("c3 7 (ii) finitely many answers: told whether two fair bits are equal she prices each bit at 1/2, as she does told nothing; every belief coordinate of the two bits is equal under both, and the decision that guesses whether they are equal has regret 0 against 1/2",
+      all(r[:2] == (h, h) for r in ref_b) and all(r[:2] == (h, h) for r in his_b)
+      and sum(r[2] for r in ref_b) / 4 == 0 and sum(r[2] for r in his_b) / 4 == h)
 
 failed = [r for r in RESULTS if not r["ok"]]
 if "--json" in sys.argv:

@@ -38,7 +38,7 @@ is taken. With $X$ the endpoint losses of a question this is `PROOFS-LAWS.md` §
 **(c)** At $G=1$ the endpoint losses are $\mathbf 1[p\le0,y=1]$ and $\mathbf 1[p>0,y=0]$, indicators of disjoint events; every law gives them expectations
 summing to at most $1$; securities $(1,1)$ belong to no law. Securities alternating $(1,1)$ and $(0,0)$ average to $(\tfrac12,\tfrac12)$, the vector of a law:
 (a) can hold with no coherence on any day. Likewise securities $\hat U=1$, $\hat O=\tfrac12$, $\widehat{\mathrm{Reg}}=\tfrac12$ on even days and
-$0,\tfrac12,\tfrac12$ on odd days violate $\hat U=\hat O-\widehat{\mathrm{Reg}}$ by $1$ every day and satisfy it on average (`run.py`).
+$0,1,0$ on odd days violate $\hat U=\hat O-\widehat{\mathrm{Reg}}$ by $1$ every day and satisfy it on average (`run.py`).
 
 **The target (item 218).** Along the eligible days $K_x$ on which an action $x$ is chosen, with $\sum_{k\in K_x}\sigma_k=\infty$: (i)
 $\operatorname{dist}(\hat L_k(x),\mathcal L)\to0$ for the belief coordinates; (ii) his security before a recorded item of information less the price-weighted
