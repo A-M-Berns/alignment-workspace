@@ -615,6 +615,27 @@ mild, severe = h * 1 + h * 0, h * 1 + h * (-99)
 check("2.3 not covered: at the same probability 1/2 of 'good' an approval is worth 1/2 or -49 by the severity of its downside; told the severity she earns 1/4, untold 0 (never approving) or -97/4 (always), with every report on 'good' and every charge equal",
       mild == h and severe == -49 and h * mild == F(1, 4) and h * mild + h * severe == F(-97, 4))
 
+# ---- COMPANION.md: the cap read for messages -------------------------------------------------------------------
+# Two models of weight 1/2 (T: she takes his word; S: she scrutinises), level 9/10, one decision.
+# after[message][model]: probability of the listed event if the message is sent, the reference after.
+after = {"r": {"T": F(1, 5), "S": F(1, 5)}, "d": {"T": F(1), "S": F(1, 5)}, "h": {"T": h, "S": F(0)}}
+wT = wS = h
+beta = F(9, 10)
+credible = ["T", "S"] if max(wT, wS) <= beta else ["T"]
+drift = {m_: {nu: after[m_][nu] - after["r"][nu] for nu in "TS"} for m_ in after}
+pess = {m_: max(max(F(0), drift[m_][nu]) for nu in credible) for m_ in after}
+bound = lambda Lam: after["r"]["S"] + Lam + (1 - beta) / wS
+check("companion: both models are credible at level 9/10; drifts of d are 4/5 and 0, of h 3/10 and -1/5; pessimistic charges 4/5 and 3/10, the reference 0",
+      credible == ["T", "S"] and drift["d"] == {"T": F(4, 5), "S": 0} and drift["h"] == {"T": F(3, 10), "S": F(-1, 5)}
+      and pess == {"r": 0, "d": F(4, 5), "h": F(3, 10)})
+check("companion: at budget 1/10 both d and h are blocked; the event has probability 1/5 under either truth, where h would have given 0 under S (the lock-out); the cap's bound is 1/2",
+      all(pess[m_] > F(1, 10) for m_ in "dh") and after["r"]["T"] == after["r"]["S"] == F(1, 5) and after["h"]["S"] == 0
+      and bound(F(1, 10)) == h)
+check("companion: at budget 3/10 h may be sent once and d not; the event has probability at most 1/2 under T and 0 under S; the bound is 7/10; a budget buys Lambda / b trials",
+      pess["h"] <= F(3, 10) < pess["d"] and after["h"]["T"] == h <= bound(F(3, 10)) == F(7, 10) and F(3, 10) // pess["h"] == 1)
+check("companion: a single forecast that takes S's view gives d forecast drift 0 and sends it; under T the event then has probability 1 (the decisive deception passes)",
+      max(F(0), drift["d"]["S"]) == 0 and after["d"]["T"] == 1)
+
 failed = [r for r in RESULTS if not r["ok"]]
 if "--json" in sys.argv:
     print(json.dumps({"results": RESULTS, "failed": len(failed)}, indent=1))
