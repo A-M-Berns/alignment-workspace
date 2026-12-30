@@ -4,7 +4,8 @@
 `PROOFS.md`. Works 1 to 11 were read on 2026-12-29 by a reading subagent of this round, which reported for each what it opened; works 12 to 19 on
 2026-12-25, off their arXiv abstract pages and PDFs. For each work the note says what was opened: **full** (the whole text), **sections** (every numbered
 result listed, the named passages read), **listing** (a bibliographic record or abstract only). A theorem number is given only where the theorem was read;
-where a number rests on another paper's citation of it, the note says so. The summaries are this round's words. Provenance `ci-only`.
+where a number rests on another paper's citation of it, the note says so. The summaries are this round's words. Work 20 (§5) was not opened by this round; §5
+says on what its section numbers rest. Provenance `ci-only`.
 
 ## 1. The two works read in full
 
@@ -173,8 +174,30 @@ in an earlier round of this line.
 | Proposition II, a learner harms iff every maximiser is harmful | new here (elementary) | folklore in kind; no listing found |
 | its aggregate clause for a calibrated principal | classical | work 7, Theorem 6; work 2, Theorem 22 |
 | Theorems A and B | merged | `STATEMENT.md` §4.IV |
-| Proposition L, delayed labels | new here (elementary) | on the merged balance theorem |
+| Proposition L, what the samples speak for | new here (elementary) | on the merged balance theorem |
 | Proposition Am, the amendment rule | new here (elementary) | on the merged lemma and balance theorem |
 | Theorem V, the overseer | new here | an assembly of Theorem B, `REFVALUE.md` Theorem R and balance; nearest work 2 |
-| Proposition D, belief, execution and cross terms | merged identities; the reading of the cross term new here (elementary) | `GUARDS.md` Lemma S, Proposition P |
+| Proposition D, belief, execution and a third term | merged identities; the reading of the third term new here (elementary) | `GUARDS.md` Lemma S, Proposition P |
+| Proposition Inv, invariance to the analysis, and its second form | new here (elementary) | three queries in generic terms on 2026-12-29 found no formal statement of it (the absence is of evidence only); its subject is work 20's neutrality between two accounts of acting against judgment |
 | Proposition F, what a narrower family protects | new here (elementary) | Farkas's lemma; nearest work 3's Corollary 1b |
+
+## 5. The mistake account: the sections behind the page's §5
+
+**20. Robert Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status*** (Oxford University Press, 2025). *Opened:* **not by this round.** The section
+numbers and titles below, and what is said of their content, are as the dispatch of the second follow-up gives them
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-2.md` §3), where the dispatching session reports having checked them against the published book
+at first hand; the executor verified none of them. The dispatch lists the sections and the contents separately: **the pairing of a section with a row is this
+round's inference from the titles.** The wording is this round's; no case of the book is restated here or on the page.
+
+| sections | what the page takes from them | where on the page |
+|---|---|---|
+| §4.5 "A Puzzle about Manipulative Pressure"; §4.9 "Is Non-Optimalizing Pressure Always Manipulative?" | pressure of the manipulative kind does not make the solicited act her best option; an incentive that does is coercion or bargaining; the pressure works when she responds to an incentive as though it were larger than its true magnitude, which her own utility fixes | §5, the second form and the line between coercion and pressure; her declared payoff as an input (§10) |
+| §4.7 "Accommodating Two Accounts of Akrasia"; §7.9 "Akratic Mistakes" | such a response may come about by a temporary, mistaken change of judgment or by an act against a judgment she keeps; the account is neutral between the two, which are hard to tell apart even for her, and counts that an advantage over an account of induced faulty mental states only | §5, Proposition Inv and the second form |
+| §4.8 "Paternalistic Manipulative Pressure" | pressure that leads her to act against a mistaken judgment, and so to choose better, is still manipulation | §5, the inverse case, charged on the execution coordinate |
+| §5.6 "Manipulating versus Acting Manipulatively"; §6.2 "Defining 'Acting Manipulatively'"; §6.4 "Defining 'Manipulated'" | to act manipulatively is to try to influence her by causing what is, from his perspective, a mistake; she has been manipulated when it really is a mistake, she makes it, and it has the intended effect | §9, against the account's own definitions |
+| §6.3 "Indirect Manipulation and Pre-existing Mistakes" | a statement that is no mistake, used to set off a mistake she already has, counts | §7.1 |
+| §7.6 "Mistakes of Attention and Weighting" | mistakes of attention and of weighting are measured against what matters to the decision at hand | §7.1 |
+
+*Against the page.* (i) *That result:* none; the book states no theorem. (ii) *An adaptation:* none is claimed. (iii) *Not in it:* the three-term identity; the
+condition (NI) under which the two descriptions of an occasion of pressure are charged alike, and the instances in which they are not; the execution gap as
+the line between coercion and pressure; the placing of the "by" in his objective. The page's object has no "tries to" (its §9).

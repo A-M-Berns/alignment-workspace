@@ -60,9 +60,9 @@ trade-off of the main page's fourth point on untried messages (`STATEMENT.md` §
 
 *(Immediate from the gate and the cap.)* The budget bounds the total rise in her exposure to the listed event, in the worst credible case, over **every
 message he ever sends**: the event's probability exceeds the reference's exposure by at most $\Lambda$ plus the exclusion term. It is not replenished. Read
-as a price: a message whose pessimistic charge is $b$ can be tried at most $\Lambda/b$ times in a lifetime, and trying it is what produces the observations
+as a price: a message whose pessimistic charge is $b$ can be sent at most $\Lambda/b$ times in a lifetime, and sending it is what produces the observations
 that can remove the model that fears it. **The budget is what lock-outs are bought off with**, and the cap says the whole purchase costs her at most
-$\Lambda$ in probability of the listed mistake. In the instance, a budget of $\tfrac3{10}$ buys one trial of $h$; a budget below $\tfrac45$ never buys $d$.
+$\Lambda$ in probability of the listed mistake. In the instance, a budget of $\tfrac3{10}$ buys one sending of $h$; a budget below $\tfrac45$ never buys $d$.
 
 It does not bound: an event that was not listed; the reference's own exposure $\psi_\mu(p_0)$, which may be large and is charged nothing; anything if the
 truth is outside the class (CAP's assumption (A1); without a restriction on the world no protocol has a non-trivial bound: `NoCoverageGeneral.surg_lower`,
@@ -91,7 +91,7 @@ his prices agree in them until then.
    says some restriction of the world is unavoidable.
 2. **Which event to list.** The cap protects what is listed. A decisive mistake has to be declared as an event of the record, with the act and the fact it
    turns on; completeness of the list has no check.
-3. **A budget that evidence replenishes**, and the number of trials a given budget buys before a lock-out is removed, as a rate.
+3. **A budget that evidence replenishes**, and the number of sendings a given budget buys before a lock-out is removed, as a rate.
 4. **The decisive mistake of line V's kind.** An approval whose downside varies in severity, and a shutdown decision, are single decisions that the long-run
    lines do not cover (item 215); whether the cap with such a decision as the listed event gives the overseer anything of the form of line V is not
    examined.
