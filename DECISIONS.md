@@ -11270,3 +11270,112 @@ declared payoff; third term; the two readings (read after, read before); the inv
 anchors `2026-12-29--decomposition-theorem-invariance-direction`,
 `2026-12-29--decomposition-theorem-corrections-design`,
 `2026-12-29--decomposition-theorem-corrections-choices`.
+
+### 2026-12-29 — on legitimacy: the decomposition theorem is to rest on two logical inductors that trade on expected-value securities and choose by them with exploration; an adviser who acts; richer questions; any principal first, then the two inductors and their comparative strengths; conditions stated formally
+<!-- decision: 2026-12-29--decomposition-theorem-securities-rulings; touches: item:214, item:215, item:218, item:219, item:220, item:221 -->
+
+**Maintainer's rulings**, given in the third follow-up dispatch of the round
+`2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-3.md` §1, which is dated 2026-12-30)
+and recorded by that round; stated as rules and not quoted.
+
+1. **The base setting.** Both parties are logical inductors that trade on expected-value
+   securities: variables estimating a reward conditional on each action of a finite menu, at each
+   choice. A decision theory sits in the background: each takes the action whose security is highest,
+   with exploration at a vanishing rate on top.
+2. **An adviser who acts** is preferred to one who only speaks; "only speaking" bears weight only
+   where it must.
+3. **Richer questions** than one yes-or-no question, where possible.
+4. **The amendment rule with finitely many configurations is enough for now.**
+5. **Any principal first, then the two-inductor case**, with as much as can be said about the
+   comparative strengths of the two.
+6. **Conditions are stated formally**, each also in plain words.
+7. **The rulings of the two earlier follow-ups stand**, with the standing rulings.
+
+### 2026-12-29 — the decomposition theorem on securities, as adopted: his exploration is into the reference action and hers uniform; two families of constraint, her regret and her opportunity; her belief and her action values both prices of hers; the page's order
+<!-- decision: 2026-12-29--decomposition-theorem-securities-design; touches: item:219, item:220 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-3.md` §1, a to d), adopted by the
+round `2026-12-25-nonmanipulation-statement`, third follow-up
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`). The
+rejected alternatives are in the executor's words. **Items 2 and 3 replace item 3 of
+`2026-12-29--decomposition-theorem-corrections-design`** (belief and execution each guarded, her
+total regret never guarded alone): a decision she faces is now protected through her regret in
+it, and pressure that moves her to a better act passes on that coordinate unless the execution
+coordinate is declared. The maintainer reverses by re-ruling.
+
+1. **His exploration is into the reference action; hers is uniform over her acts.** The
+   coin-assigned stretches are the form of his exploration that makes the two samples comparable.
+   *Rejected:* uniform exploration for him, under which no sample of the reference matched to his
+   own choices exists.
+2. **Two families of constraint on his choice, one per channel**: her regret in each protected
+   decision, and her opportunity, the best payoff the decision offers. The second is stated as the
+   interface to the statement about her options. *Rejected:* one family on her payoff, which nets
+   a worse choice against a better world.
+3. **Her belief and her action values are both prices of hers.** The threshold-bet losses are
+   kept as belief coordinates on her price of the answer, for decisions that may later be taken
+   from it; decisions she faces are protected through her regret in them. *Rejected:* a report on
+   a grid with a rounding rule and a declared selector as primitives.
+4. **The page is ordered**: the world; the conditions; the theorem for any principal; what is
+   added when she is an inductor; comparative strengths; trickery and pressure; richer questions;
+   what is not claimed. *Rejected:* the five lines first.
+
+### 2026-12-29 — the decomposition theorem on securities, the executor's choices: the earlier proofs kept as a file, the guard in the merged form, her price read on the grid, the draws acting only through the action, the lemma on exploration at a constant rate with one hypothesis a target, the overseer line by the new route, comparative strengths by families of classes, three items
+<!-- decision: 2026-12-29--decomposition-theorem-securities-choices; touches: item:210, item:211, item:212, item:213, item:214, item:215, item:216, item:217, item:218, item:219, item:220, item:221 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, third follow-up,
+under `2026-12-29--decomposition-theorem-securities-rulings` and
+`2026-12-29--decomposition-theorem-securities-design`.
+
+1. **The proofs of the statements that carry over are kept as `PROOFS-LAWS.md`**, the earlier
+   `PROOFS.md` with a new title and standing paragraph, and the page cites its sections.
+   *Rejected:* citing sections of a version that exists only in history.
+2. **The guard is the merged charge**, a weighted sum of coordinatewise positive parts against a
+   tolerance. The dispatch's form, one inequality per coordinate, is its case at tolerance zero
+   and brackets it otherwise. *Rejected:* one threshold per coordinate as the definition, to which
+   the kernel-checked conclusion on sampled worsening does not apply as stated.
+3. **The belief coordinates read her price on the grid through the record's threshold atoms; no
+   rounding rule is part of the world.** *Rejected:* keeping the mean-keeping random rounding,
+   which only the earlier route to the overseer line uses.
+4. **"The draws act only through the action taken", (Excl), takes the place of invariance of the
+   answers in Proposition L.** It lets an act move the answer. *Rejected:* keeping invariance to
+   the selection and the coin, which an adviser who acts cannot meet.
+5. **The lemma on exploration is stated at a constant rate on the class**, with her rate constant
+   on his explorations into the reference, which she is told, and free elsewhere; for a general
+   rate it is stated in averages weighted by her rate. *Rejected:* the plain average at a vanishing
+   rate, which an exact instance refutes for a family holding only the class of all occasions.
+6. **The hypothesis that her securities are right on the takes that were not her choice, (N2), is
+   named a hypothesis and its trader membership a target.** *Rejected:* two securities per act,
+   one conditioned on exploring, as the merged `InductorUseful.Explorer` has, which trades (N2)
+   for a transfer hypothesis of the same standing.
+7. **The overseer line adopts the route through the lemma on exploration**; the route through
+   the comparison accounts is kept for a principal who acts from a report. *Rejected:* keeping
+   the earlier route as the page's, whose hypothesis on her is close kin to its conclusion.
+8. **Her action value in a decision on a yes-or-no question is, by definition, the combination of
+   her declared payoffs at her conditional price of the answer given the act**, as his security
+   for a regret taken from her belief is the endpoint combination. *Rejected:* a separate security
+   with an additivity assumption.
+9. **Comparative strengths are stated by families of classes each market's traders are
+   conditioned on, with access kept apart from lists.** That a larger list reads the other
+   market's prices is not claimed. *Rejected:* stating the two extremes by inclusion of lists.
+10. **The two-inductor notes' statement that prediction forces independence of his published
+    numbers is cited with its own standing and not used.**
+11. **For a quantity, one belief coordinate per declared threshold; a quantile by reduction to a
+    yes-or-no question; a question with finitely many answers through the declared decisions.**
+    *Rejected:* two endpoint losses per cell for a quantity, which are convex and not affine in
+    the price.
+12. **Item 218 is widened to the additive clause; items 219 (her decision theory), 220 (an adviser
+    who acts, and her opportunities) and 221 (comparative strengths) are filed; items 210 to 217
+    have their pointers into the page brought into line.**
+13. **The round's verdict word** is
+    `NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-REWRITTEN-ON-EXPECTED-VALUE-SECURITIES-AN-ADVISER-WHO-ACTS-THE-OVERSEER-LINE-THROUGH-HER-OWN-EXPLORATION-GIVEN-A-HYPOTHESIS-THAT-IS-A-TARGET`.
+    Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 221. Names, provisional: Lemmas 1 to 3; Corollary I1′;
+Proposition II′; Proposition T; the conditions (Excl), (Fam), (Opp), (Pay), (X), (Fix), (N1),
+(N2); expected-value security; action value; belief price; belief coordinate; opportunity;
+opportunity term; reading on the grid; class her traders pick out; `PROOFS-LAWS.md`; the anchors
+`2026-12-29--decomposition-theorem-securities-rulings`,
+`2026-12-29--decomposition-theorem-securities-design`,
+`2026-12-29--decomposition-theorem-securities-choices`.

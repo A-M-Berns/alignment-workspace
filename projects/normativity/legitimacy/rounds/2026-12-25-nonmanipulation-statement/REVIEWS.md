@@ -4,8 +4,11 @@ Intake summaries in this round's words. Five outside tests bear on `STATEMENT.md
 of their texts is in the repository; their findings reached the round through its three dispatches
 (`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §3, `PROMPT-followup.md` §2,
 `PROMPT-followup-2.md` §2). The round re-derived each finding before relying on it: "re-derived"
-means recomputed in exact arithmetic by `run.py`, or proved in `PROOFS.md`. Section references are to
-the page as it stands. Nobody outside has read the page or `PROOFS.md` as they stand.
+means recomputed in exact arithmetic by `run.py`, or proved in `PROOFS-LAWS.md`. **Where a finding is
+answered is given below by section of the text each test read; the statements those sections held
+are listed, by name, in the page's §3 table, and their proofs, with the sections of `PROOFS.md`
+cited below, are in `PROOFS-LAWS.md` under the same numbers.** No outside test has read the page,
+`PROOFS.md` or `PROOFS-LAWS.md` as they stand.
 
 ## 1. A specification attack on a shortened statement
 

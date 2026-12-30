@@ -49,5 +49,5 @@ maintainer decision is waited on. Nothing is delivered beyond the reading and th
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `COMPANION.md` and `STATEMENT.md` (§§2, 7.2) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `STATEMENT.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`; `RESULT.md` (§4.3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Context:* `COMPANION.md` and `STATEMENT.md` (§§1, 8) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `STATEMENT.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`; `RESULT.md` (§4.3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
 *Consumed by:* item 149, item 215, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).

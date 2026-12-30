@@ -80,6 +80,19 @@ $\hat\ell_{k,i}(x)-\hat\ell_{k,i}(0)\le\alpha_k/w_i$ for each $i$ and follows fr
 
 **The parameters** (ruling 3), declared in advance, a **configuration**: the reference; the two families with grid and weights; and an **amendment rule**
 giving the configuration in force at $k$ from the record before that episode's draws, with finitely many configurations (ruling 4 of this pass).
+**What the triple buys** *(each row unchanged from `PROOFS-LAWS.md` unless a section of this page is named)*:
+
+| property of the triple | conclusion it buys | standing |
+|---|---|---|
+| any reference | lines III and IV relative to it; a misleading reference passes ($\tfrac{163}{300}$ against $\tfrac29$, charge $0$) | merged; exact |
+| the reference publishes a number | line V against every rule of that number; silent, she is held to the best fixed act per class (§4) | proved, under (Lab), (Her) |
+| the reference leaves her at the prior, prices calibrated | beforehand every calibrated action that does not move the answer is admitted; when he acts, under (Fac), only those moving her toward his probability | G1's corollary, G3 |
+| the family holds a decision she faces | her regret in it, by any route (§§3, 6) | immediate |
+| the family holds every endpoint loss of a question | every decision taken from the grid reading of her price; every trade-off between such decisions is forbidden | G1, G2 |
+| a narrower family | exactly the regrets that are non-negative combinations of its losses, up to a constant (Proposition F) | unchanged |
+| the family holds her opportunity | her payoff, with the opportunity term bounded (§3.IV) | proved here |
+| an amendment rule with finitely many configurations | lines III and IV configuration by configuration, given (NE) for the class-conditioned test traders (Proposition Am); infinitely many configurations each in force finitely often leave no long-run statement | unchanged |
+| an amendment rule only she can trigger; a reference independent of his earlier actions | her trigger is a decision he can influence, protected only if itself protected under the configuration then in force | idea; open (item 214) |
 
 **The dictionary.**
 

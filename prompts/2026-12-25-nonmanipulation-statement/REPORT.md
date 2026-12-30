@@ -574,3 +574,228 @@ The CI checks on the pull request's final head are reported in the pass's final 
 
 None reserved. The merge of the pull request is noted on the pull request. Adopted item a narrows
 ruling 5; it is recorded as reversible in `DECISIONS.md` and is not queued.
+
+---
+
+# Third follow-up — the rewrite on expected-value securities
+
+Dispatch: `PROMPT-followup-3.md`, verbatim. The same round directory, round record and pull request
+(#161). From here on "the page" is `STATEMENT.md` as this pass leaves it.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-3.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); three reading subagents of the executor, the same model (the merged Lean files; the merged notes; the public sources) |
+| date | 2026-12-29 |
+
+**Verdict: NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-REWRITTEN-ON-EXPECTED-VALUE-SECURITIES-AN-ADVISER-WHO-ACTS-THE-OVERSEER-LINE-THROUGH-HER-OWN-EXPLORATION-GIVEN-A-HYPOTHESIS-THAT-IS-A-TARGET.**
+
+## T1. What was found in the merged material
+
+- **`DeconfusingCorrigibility.lean` and what it rests on.** Sequence level throughout; no market.
+  `Sequential` carries an abstract estimate, a chosen action, an availability predicate and an
+  authority-respecting alternative; `Sequential.Maximizes` is an exact argmax; the learning input
+  `Sequential.UnbiasedFromFeedback` is one-sided, pooled over all decisions, and assumed.
+  `Sequential.theorem3b` compares the agent's *estimate* of an alternative sequence with its realised
+  score. `Exploration` is a deterministic set with a density; `Exploration.corollary_limit` keeps the
+  conclusions when the density is zero. Exploration is not a draw, is not into a named action, and no
+  independence is stated. `LICorrigibility.lean` is the one file using the library's expectation of
+  a logically uncertain variable; its header says a hard argmax is not an expressible feature of
+  prices. `BRIAFollowup.lean` is about an auction.
+- **`DesignExploration.lean`.** Sequence level: `Explore.c`, `Admissible`, an approximate argmax over
+  the admitted set (`Explore.B2`), balance assumed (`Explore.Balance`), `Explore.conclusion4`.
+- **`CalledOffBet.lean`, `CalledOffLearner.lean`.** The one market-level result: a called-off
+  security has vanishing signed mean error over the realised occasions of its condition if no
+  called-off test trader exploits (`Bet.unbiased`, for an arbitrary price history;
+  `menu_unbiased`, for a quantity in the unit interval, pooled over a sample with the action chosen;
+  efficient computability of the test traders is assumed in `Bet.unbiased_of_inductor`).
+  `Learner.T1` bundles it with the sequence-level conclusions.
+- **`InductorUseful.lean`, `WeightedBet.lean`.** `Explorer.useful` and `MixedExplorer.useful`: one
+  plan's realised average on its own exploration occasions is at most the overall average plus a
+  slack and the share of exploration, with balance and transfer assumed. `weighted_unbiased`: the
+  first lemma with weights that are features of the day's prices. `Limit.never_tried`: a concrete
+  instance meeting every hypothesis of `Learner.T1` in which a slot forecast inadmissible for ever
+  would have scored better.
+- **The two-inductor notes.** `RESULT.md` §3 (the record, a test family and its forecast), §4.1 (the
+  lemma), Theorem B (balance, on paper), §4.5 Theorem C (the pair, on paper). `REPRESENTATION.md`:
+  "stronger" has three independent senses, and the round as proved has the two markets differ by
+  access and not by class. "Predictable exactly when uninfluenced" is not a result of that round: it
+  is in the August note dump (`deference-in-logical-induction-v6.md` §4.4), proved in one direction
+  as a contrapositive, its Lean form propositional and never instantiated; `READING.md` §6 records
+  that its positive results are for a target that has not read him, which the line does not use.
+- **`COMPOSITION.md` §§1, 3, 8, `CHAIN.md` §2.** A plan is a pair of a communication and an act;
+  the menus of plans that act only on her recorded approval; Proposition FR by construction;
+  Proposition F (balance admitting the other outside inputs). The opportunity allowance is the fall
+  of her best available payoff between the samples, "the whole difference between the regret
+  statement and the payoff statement", zero where the resolution balances, otherwise a hypothesis.
+  `WEAKER.md` (not named by the dispatch, read for the comparative strengths): a pair with her list
+  smaller, "inclusion of classes orders guarantees and not abilities", and N2.
+- **The pinned library.** `LogicalInduction.LUV.expect`: the average over thresholds of the day's
+  price of "the variable exceeds the threshold". `lic_linearity_of_expectation`: asymptotic.
+
+## T2. What was delivered
+
+**A. `STATEMENT.md`** (501 lines). **B. `PROOFS.md`** (238 lines) and **`PROOFS-LAWS.md`** (the earlier
+proofs, retitled). **C. `run.py`**: 129 exact checks (108 kept unchanged, 21 added). **D.**
+`RELATED.md` (§6, work 3 extended, the closing table), `COMPANION.md` (three pointers). **E.** below.
+
+**The three lemmas of the dispatch's §3, with their standing.**
+
+1. *Securities are right on average for actions taken.* **Lean**, as above. Membership of the test
+   traders is on paper in the merged notes.
+2. *With exploration, no fixed act does better on a class her traders pick out.* **Proved here**
+   (`PROOFS.md` §3), from: her draw independent of everything before it and of the other outside
+   inputs; the world sees her draw only through her act; her securities right on average over the
+   takes of each act within the class (the first lemma for her market); and her securities right
+   over the takes of each act at which her securities recommended another act. The last is **a
+   hypothesis and its trader membership a target**: it is read from the day's prices by a hard
+   comparison, which the pinned library does not offer as a feature. Conclusion at a constant rate
+   on the class: her average reward is at least each fixed act's less the rate times one minus the
+   reciprocal of the number of acts. At a general rate: the securities of the acts she does not
+   choose are right on the average weighted by her rate; the plain form is a target. Two exact
+   instances: without the last hypothesis she earns 7/10 against a fixed act's 17/18; at a vanishing
+   rate a fixed act earns 3/4 against her 1/2 with every hypothesis met for the class of all
+   occasions. **In the corrigibility line's formalisation** nothing of this shape is present: see T1.
+3. *Securities for different variables hang together only in the limit.* On average over the
+   occasions an action is taken: **proved here** (`PROOFS.md` §2). In the limit, for unconditional
+   expectations: **cited** (the logical-induction paper's linearity theorem; in the library). On a
+   day: false. For the conditional securities along the days an action is chosen: **target**
+   (item 218).
+
+**The lines as they now read.** (I) unchanged proofs; new: the harmless objectives are her payoff
+less her opportunity, so her payoff itself carries an incentive to worsen her choice where he can
+raise her opportunity and her regret together. (II) Proposition II unchanged as an abstract
+statement; new: the sampled worsening equals the forecast worsening in the limit. (III) unchanged
+proofs; the guard is a constrained argmax; for a decision she faces "zero charge" is a definition;
+the form at his information applies to an action that does not move the answer. (IV) Theorems A
+and B as merged; new: the regret form for a faced decision, the payoff form with the opportunity
+term, Proposition L with "the draws act only through the action" in the place of invariance of
+the answers (one step changed). (V) re-proved through the second lemma; the earlier proof kept for
+a principal who acts from a report.
+
+**Line V by the new route.** It goes through. On his explorations into the reference with a given
+published value, the second lemma gives her at least what any fixed act earns there; summing over
+the finitely many published values and adding the guard's half gives the bound, with her rate of
+exploring where the earlier route had the grid term, for any finite decision with a settled
+reward. The condition that she can pick out his explorations into the reference is still needed,
+as membership of the class the lemma is applied to; the pooled instance carries over and shows it.
+
+**Comparative strengths.** Access and lists are kept apart. From hypotheses on her alone, on every
+class her traders pick out she corrects herself: no action she can see leaves her below the best
+fixed response to seeing it; that holds her to the best fixed act per class and not to the
+reference. If her traders read his choice she tells his explorations from his own choices of the
+reference and the overseer line needs no entry. The guard is for what her traders cannot read (no
+hypothesis on her list alone bounds her worsening: `WEAKER.md` N2) and for what she is not told. If
+his family of classes contains hers, the bounds of line IV hold class by class, given
+non-exploitation by the class-conditioned test traders. That a larger list reads the other market's
+prices is not claimed.
+
+**Richer questions.** A quantity through its mean (the cited mixture representation; one belief
+coordinate per declared threshold; lines III and IV with the same proofs; the form at his
+information with his expected value). A quantile, by reduction to a yes-or-no question. A question
+with finitely many answers: through the declared decisions she faces; the instance of two fair bits.
+Several questions and readings: any finite family.
+
+**What an acting adviser changes.** The regret statements need no invariance of the answer. The
+payoff statements carry the opportunity term. Line I gains the corollary on her payoff. The form at
+his information is confined to actions that do not move the answer. That the merged theorem on
+sampled comparisons covers an act is this round's reading of its hypotheses (item 220).
+
+## T3. Deviations from the dispatch, and corrections to it
+
+1. **The dispatch is dated 2026-12-30**; the pass ran on 2026-12-29, and its records carry that date.
+2. **"The agent that maximises an expected value over a menu with exploration into a reference
+   action"** is not what the corrigibility line's Lean has: its exploration is a deterministic set
+   on which any action within a tolerance may be taken, and its agent maximises an abstract
+   estimate (T1).
+3. **`PROOFS.md`: "unchanged, with the section of the previous version".** The earlier proofs are
+   kept as `PROOFS-LAWS.md` and cited there, so that no pointer is into history.
+4. **The guard** is kept in the merged form (a weighted sum of positive parts). The dispatch's
+   draft, one inequality per coordinate with a common allowance, is its case at tolerance zero.
+5. **The second lemma holds in the plain average at a constant rate on the class, not "at a
+   vanishing rate" as ruling 1 has her explore.** The page has her rate constant on his
+   explorations into the reference and free elsewhere, so that her overall frequency of exploring
+   vanishes where his does.
+6. **Adopted items b and c replace an adopted item of the second follow-up** (her total regret
+   "never guarded alone"). Pressure that moves her to a better act now passes on the default
+   coordinate. The decision entry says so.
+7. **The dispatch's dictionary row "unexploited forecasts / securities right on average for
+   actions actually taken"** is the first lemma; for the pooled Lean form no action need be taken
+   infinitely often.
+8. **"What the two-inductor notes establish on predictability and influence"**: the statement is
+   not in the notes the dispatch names but in the August note dump they cite; it is cited there.
+9. **The page's earlier sections on where it parts from informing, how one can test, and the
+   one-inductor version** are folded into §§3 and 8; the table of the triple is in §1.
+10. **`RELATED.md`** grew to 255 lines.
+11. **Web requests** carried titles, authors and generic terms only.
+
+## T4. The record
+
+- `state/rounds.json`: the round's verdict replaced; `depends_on` unchanged.
+- `DECISIONS.md`: `2026-12-29--decomposition-theorem-securities-rulings` (the maintainer's
+  rulings), `-securities-design` (adopted items a to d, agent-decided, reversible), `-securities-choices`
+  (the executor's thirteen choices, agent-decided, reversible).
+- Items: 210 to 217, pointers into the page; 215, text; 218, widened (version 2). Filed under the
+  dispatch's scope grant (§4 E), `maintainer_order` 233 to 235: **219** (her decision theory),
+  **220** (an adviser who acts, and her opportunities), **221** (comparative strengths).
+- Root `PROVENANCE.md`: a row. Round directory: `README.md`, `CURRENT.md`, `PROVENANCE.md`,
+  `REVIEWS.md` (its opening paragraph).
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the handoff
+  views under `state/views/`.
+
+## T5. Component verdicts
+
+Nothing is **closed**: no Lean declaration and no checker invocation stands for any statement, and
+nothing is registered. **Living notes:** `STATEMENT.md`, `PROOFS.md`, `PROOFS-LAWS.md`, `RELATED.md`,
+`COMPANION.md`, `REVIEWS.md`. **Open:** items 210 to 221.
+
+## T6. What the third follow-up does not establish
+
+1. **That the new proofs are correct.** Nobody outside has read `STATEMENT.md` or `PROOFS.md`.
+2. **The second lemma's last hypothesis**, from any list of traders; the lemma rests on it, and
+   line V rests on the lemma.
+3. **The lemma in plain averages at a vanishing rate.**
+4. **That the merged theorem on sampled comparisons covers an act.** The claim is a reading of the
+   hypotheses of two declarations by a subagent's report and the executor's inspection of their
+   statements, not of their proofs.
+5. **Coherence of his securities** on a day or in the limit.
+6. **Anything about a market's ability to read the other.** The comparative-strengths section is
+   stated by families of classes and proves nothing for a constructed pair.
+7. **That the carried-over proofs read correctly in the new world** beyond the argument of
+   `PROOFS.md` §1, which is short and unread.
+8. **That the public sources were read rightly.** They were read by a subagent; the executor
+   opened none. No proved optimality statement was found; the absence is of evidence only.
+9. **Anything in Lean.**
+
+## T7. New names (all provisional)
+
+Statements: Lemmas 1 to 3; Corollary I1′; Proposition II′; Proposition T. Conditions: (Excl),
+(Fam), (Opp), (Pay), (X), (Fix), (N1), (N2). Vocabulary: expected-value security; action value;
+belief price; belief coordinate; opportunity; opportunity term; reading on the grid; class her
+traders pick out; the two families. Files: `PROOFS-LAWS.md`. Identifiers: items 219 to 221; the
+three anchors of T4; the verdict word above. Withdrawn by this pass as names of the page's setting
+(kept in `PROOFS-LAWS.md`): report; covered decision; declared selector; (Inv+) as a hypothesis of
+Proposition L; (Sep) as a named condition.
+
+## T8. Gates
+
+Run locally with Python 3.13 on `781d5155` with the record and this report staged; the table below was filled in afterwards, the only change to the tree after the runs.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 88 projects (no Lean file changed; `lake` not called, the Lean build skipped locally) |
+| `python3 -m checkers.graph --root .` | OK, 2927 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 146 rounds, 233 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (233 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 tests/dead_pointers.py` | clean over 59 live documents |
+| `python3 site/build.py` | built, 4274 paths, 0 unresolved |
+| the round's `run.py` | 129 of 129 checks |
+
+The CI checks on the pull request's final head are reported in the pass's final message.
+
+## Outstanding maintainer actions (third follow-up)
+
+None reserved. The merge of the pull request is noted on the pull request. Adopted items b and c
+replace an adopted item of the second follow-up; that is recorded as reversible in `DECISIONS.md`
+and is not queued.
