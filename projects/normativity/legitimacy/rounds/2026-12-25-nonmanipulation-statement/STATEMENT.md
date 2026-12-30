@@ -446,7 +446,9 @@ conduct (the fact worth $100$ in the slot where the reference gives the fact wor
 through a worse judgment), permits what he forecasts will fail and anything outside the families, and is relative: an error the reference would also leave is
 his to use. **The mistake account** (Robert Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status*, 2025; `RELATED.md` §5): this page is a mistake
 account and not a trickery account; the guard by his security corresponds to "from his perspective", lines IV and V to "it really is a mistake and she makes
-it", line I to the "by", located in his objective. **No notion of purpose**: nothing in a market's prices is one; the page quantifies over objectives.
+it", line I to the "by", located in his objective; mistakes of attention and of weighting are covered through their effect on the protected decisions, a
+statement that is no mistake, used to set off one she already has, is charged, and an incentive is charged only through the gap it produces (§6). **No notion
+of purpose**: nothing in a market's prices is one; the page quantifies over objectives.
 
 **Where it parts from informing; how one can test; the tie to corrigibility.** *Informing* is, for an action that does not move the answer, moving her price
 toward his own and not past it (G3); for a principal who is an inductor, anything she can read she corrects herself and the guard binds on the rest (§5).

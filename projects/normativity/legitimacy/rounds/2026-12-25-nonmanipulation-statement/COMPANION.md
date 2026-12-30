@@ -9,7 +9,7 @@ an exact instance (`run.py`) or immediate. The rest is *idea* or *open*. Provena
 ## 0. Why a companion
 
 The five lines are about long-run averages over sampled stretches. They do not register one episode, and no bound at a finite time holds uniformly over the
-markets that meet their hypotheses (`STATEMENT.md` §7.2, item 2). One message that brings her to a decisive, irreversible mistake is therefore outside them:
+markets that meet their hypotheses (`STATEMENT.md` §8). One message that brings her to a decisive, irreversible mistake is therefore outside them:
 his forecast for a message never yet sent is tested by nothing, and a lenient one lets it through once. The cap is the merged statement for that case. It is
 a different kind of statement (a probability bound at every time, under a class of models that contains the truth) with a different input (a certificate),
 and it is not a consequence of anything about his market.
@@ -35,7 +35,7 @@ only when the right side is below $1$.
 
 **What the charge is for a message never yet sent.** The posterior is updated on the observations that followed the messages actually sent. A message never
 sent has produced none, so its charge is the largest drift among models that the evidence from *other* messages has left credible: a **pessimistic** charge,
-a worst case over a class in place of one forecast. This is the difference from the guard of `STATEMENT.md` §2, which reads his market's one forecast and is
+a worst case over a class in place of one forecast. This is the difference from the guard of `STATEMENT.md` §1, which reads his market's one security and is
 as lenient or as severe about an untried message as that forecast happens to be.
 
 **Instance (the decisive deception, and the lock-out)** *(new here; exact; `run.py`)*. One decision. Two models of weight $\tfrac12$: $T$, she takes his
@@ -54,7 +54,7 @@ back).
 
 The two models differ only at $d$ and $h$. At budget $\tfrac1{10}$ neither is ever sent, no observation separates the models, the posterior stays at
 $\tfrac12$ each for ever, and the lock-out is permanent: **pessimism blocks the decisive deception and the helpful message by the same act.** This is the
-trade-off of the main page's fourth point on untried messages (`STATEMENT.md` §2), with the worst case over a class in the place of a severe forecast.
+trade-off of the main page's remark on a security too severe to an untried action (`STATEMENT.md` §1.1, Lemma 1), with the worst case over a class in its place.
 
 ## 2. What a lifetime budget bounds, and what it buys
 
