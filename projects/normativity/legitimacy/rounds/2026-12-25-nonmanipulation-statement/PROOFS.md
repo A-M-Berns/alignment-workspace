@@ -253,7 +253,16 @@ U$, $\mathbf 1$ and $-\mathbf 1$. $\square$ Restricted to pairs of laws with one
 With $\mathcal U$ the endpoint losses this is Lemma 0 and G1. *Instance.* On the grid $G=20$ the regret of the even-odds bet is not in the span of the
 squared loss, $\mathbf 1$ and $y$ (`run.py`: rank $4$), and TRUST §3's two samples have the squared loss lower and the bet's regret higher.
 
-## 11. What is proved, and what is not
+## 11. A countable family: the tail step
+
+The family of `STATEMENT.md` is finite. For countably many coordinates with weights $w_i>0$, $\sum_iw_i<\infty$ (item 211), one step is immediate at
+sequence level. Let $D_{i,n}\in[-1,1]$ be the sampled worsening at coordinate $i$, and suppose that for each finite set $T$ of coordinates
+$\limsup_n\sum_{i\in T}w_i(D_{i,n})_+\le\bar\alpha$ (the finite statement, *Lean*: `DesignExploration.Explore.conclusion4_on`). Then for every $T$,
+$\sum_iw_i(D_{i,n})_+\le\sum_{i\in T}w_i(D_{i,n})_++\sum_{i\notin T}w_i$, so the limit superior of the whole sum is at most $\bar\alpha$ plus the tail
+weight of $T$, for every $T$: at most $\bar\alpha$. $\square$ Not done: a rule by which he evaluates a charge with infinitely many terms; the declarations
+for questions that enter over time; Theorem B, whose constant grows without bound as a question's weights shrink.
+
+## 12. What is proved, and what is not
 
 Proved here: Theorems I1, I2; Propositions II, G1 (with its corollary derived), G2, G3, G4, L, Am, F; the identity of Proposition D and the sufficient
 condition for its cross term to vanish; Theorem V from the merged Theorem B, REFVALUE Theorem R′ and the balance theorem, each of which is on paper with its

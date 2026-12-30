@@ -1,26 +1,30 @@
-# Non-manipulation, stated alone
+# Non-manipulation as a decomposition theorem
 
-Round `2026-12-25-nonmanipulation-statement`, a consolidation on paper. It rests on the rounds
+Round `2026-12-25-nonmanipulation-statement`, on paper. It rests on the rounds
 `2026-12-04-cap-on-listed-event`, `2026-12-05-design-theorem`, `2026-12-05-two-inductor-representation`,
 `2026-12-07-composition`, `2026-12-07-principal-side`, `2026-12-07-existence` and `2026-12-07-guards`,
-edits none of their files, and files items 210 to 213.
+edits none of their files, and files items 210 to 217.
 
-**`STATEMENT.md` is the result**: the part of the legitimacy line that concerns manipulation, in one
-place. A definition (a constraint on each message, by his forecast of her protected judgments against
-a declared reference), Theorem A (her realised mistakes on sampled stretches exceed those under the
-reference by no more than he forecast), Theorem B (every covered decision of hers goes at least as
-well in the long run as under the reference), each with its standing; the relation to the mistake
-account; what holds at a finite time; the two references; the principal as an inductor; what is not
-covered; the inputs. `RELATED.md` is the nearest formal work. `REVIEWS.md` is the intake of the
-outside review of a shortened statement. `CURRENT.md` says where each part stands. The report is
-under `prompts/2026-12-25-nonmanipulation-statement/`. All names are provisional.
+**`STATEMENT.md` is the result**: under conditions each more basic than the conclusion, an adviser
+has no incentive he can act on to leave her decisions worse than a declared reference would, and
+does not do so in practice. Five lines: why the incentive exists, when it becomes harm, what removes
+it (the guard, applied when he sends), that it holds in outcomes (the merged Theorems A and B, with
+labels delayed), and what it gives the overseer (under a reference that publishes his price, her
+decisions do as well as his would). Then her two layers (belief, execution and a cross term), what
+the reference, the family and the amendment rule must be for more, where the guard parts from
+informing, how one can test for it, the tie to corrigibility, the version with one inductor, and
+what the page is not. **`PROOFS.md`** proves what is new on the page. **`RELATED.md`** is the nearest
+formal work, with what was opened of each. **`COMPANION.md`** is a separate note on one decisive
+mistake, within the merged cap on a listed event. `REVIEWS.md` is the intake of three outside tests.
+`CURRENT.md` says where each part stands. The report is under
+`prompts/2026-12-25-nonmanipulation-statement/`. All names are provisional.
 
 **Rerun.** `python3 run.py` (exact rationals, standard library; `--json` for data): every exact
-number of `STATEMENT.md` and the definition's verdict on five constructions. `python3 tests/run.py`
-runs it and then `sim/smoke.py`.
+number of the three pages, the guard's verdicts beforehand and when he sends, and exhaustive tests on
+small grids. `python3 tests/run.py` runs it and then `sim/smoke.py`.
 
 **`sim/` is exploration code**: a one-bit simulation in floats of a shortened form of the rule,
-received as intake. No result rests on it; `STATEMENT.md` cites its findings as observations.
+received as intake. No result rests on it, and no page cites it for a result.
 `python3 sim.py 4`, from `sim/`, regenerates `sim/REPORT.md` in about a minute.
 
 No Lean file belongs to the round.

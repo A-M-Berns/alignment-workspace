@@ -211,3 +211,193 @@ The CI checks on the pull request's final head are reported in the round's final
 ## Outstanding maintainer actions
 
 None reserved. The merge of the pull request is noted on the pull request.
+
+---
+
+# First follow-up — non-manipulation as a decomposition theorem
+
+Dispatch: `PROMPT-followup.md`, verbatim. The same round directory, round record and pull request
+(#161). The sections above are the round as first run; from here on "the page" is `STATEMENT.md` as
+the follow-up rewrote it.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); the readings behind `RELATED.md` works 1 to 11 by a subagent of the executor, the same model |
+| date | 2026-12-29 |
+
+**Verdict: NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-FIVE-LINES-THE-OVERSEER-LINE-PROVED-UNDER-A-CONDITION-THAT-DELAYED-LABELS-MAKE-NECESSARY-TRICKERY-AND-PRESSURE-EXACT-WITH-A-CROSS-TERM.**
+
+## F1. What was delivered
+
+**A. `RELATED.md`** (180 lines). Sobel (2020) and Foster and Hart (2026) read in full; twelve further
+listings verified, each with what was opened of it; a closing table classifying every statement of
+the page.
+
+**B. `STATEMENT.md`** (439 lines, at the width the page had before). The five lines as they came out:
+
+| line | statement | standing | class |
+|---|---|---|---|
+| I, incentive | Theorem I1: an expected objective carries no incentive to harm one decision iff it is a constant, plus a term in the answer, plus a non-negative multiple of her payoff in it. Theorem I2: a continuous objective harmless for every decision is constant (fixed prior, any grid; calibrated laws, three cells or more) | proved in `PROOFS.md` §2; statements read by review 77 | new here (elementary) |
+| II, practice | Proposition II: against fixed response laws every learner harms her by a positive long-run amount iff every maximiser on the menu is harmful; when she learns too, only: pooled calibration bounds her regret by the best fixed act's | `PROOFS.md` §3; read by review 77 | new here (elementary); the aggregate clause classical |
+| III, removal | G1: zero charge iff no covered decision forecast worse. G2: the admitted set is the largest menu on which no objective has a harmful maximiser. G3: where her news comes through him, admitted iff her report can be coupled between the reference's and his probability. G4: the charge beforehand is at most the expected charge when he sends | `PROOFS.md` §§4, 5; read by review 77; G3 tested exhaustively at three cells | G1 an adaptation (Ehm and co-authors), its calibrated corollary classical (Krüger and Ziegel); G2, G4 new (elementary); G3 an adaptation of Sobel for a known answer, new (elementary) beyond |
+| IV, outcomes | Theorems A and B as merged; Proposition L: with labels delayed an A-start and an unselected episode are the same to her at lag zero, so the samples speak for his own messages weighted by the selection probability, and not at later lags | A, B: kernel-checked at sequence level and on paper, unchanged; L: `PROOFS.md` §6, unread | merged; L new (elementary) |
+| V, the overseer | Theorem V: under a reference that publishes his price, her regret in each covered decision exceeds that of acting on his price by at most $\kappa\bar\alpha+H_u/(4G)$ on the sampled stretches | `PROOFS.md` §7, unread; rests on three merged results on paper | new here (an assembly) |
+
+**Line V: proved, under a condition.** The proof is three steps: Theorem B; the principal-side
+round's Theorem R′ with Corollary Q on the reference starts; balance of the regret of acting on his
+price, which is fixed before the coin. The second step needs the reference starts to be a sample of
+hers, condition (Sep). With labels delayed (ruling 5) that is no longer a record rule: if he may send
+the bare reference by his own choice she cannot tell a reference start from it, and an exact instance
+(`PROOFS.md` §7; `run.py`) meets every other hypothesis and has her regret on the reference starts at
+`13/80` against `1/8` for acting on his price, so the conclusion fails by `3/80` against an allowance
+of `1/80`. (Sep) holds at window zero if no message of his own is the bare reference; at a longer
+window that is a target; the earlier record rule gives it at any window and departs from the letter
+of ruling 5 for reference stretches only.
+
+**The decomposition of trickery and pressure: exact, with a cross term.** Her damage in a decision is
+identically a belief term, an execution term and a cross term (the merged identities of the guards
+round, in one line). The two guarded families bound the first two. The cross term, what her act
+carries about the answer beyond her report, is bounded by neither: an instance has damage `1/2` with
+both other terms equal in the two samples. A protected coordinate for the regret of what she does
+bounds the whole for a declared decision.
+
+**C. `PROOFS.md`** (272 lines). **D. `run.py`**: 75 exact checks (31 kept, 44 added). **E.
+`COMPANION.md`** (99 lines): the merged cap read for a decisive mistake brought about by a message,
+an exact instance of the lock-out, what a budget bounds; no bound beyond the merged cap.
+
+*What reading Sobel and Foster and Hart in full changed.* Sobel's Proposition 7 is for *influential*
+deception with the comparison message quantified existentially, for a sender who knows the state and
+one belief per message; the page's guard at his information is an adaptation of his Definition 4.2
+and Lemmas 2 and 3 for that case, and the non-degenerate probability, the coupling, the half "not
+past his probability" and the reference are not in the paper. Foster and Hart's learner sees the
+reference every period, with a worst-case guarantee for a constructed procedure; under the page's
+design she sees his price on a randomly selected set only, so line V's learning half is the merged
+Theorem R and the step from the sampled stretches to his messages is the page's.
+
+*What ruling 5 closes and does not.* It closes the instance in which she reads a message rightly on
+announced stretches and literally elsewhere, and any dependence of how she reads his message on
+whether the episode is sampled, at lag zero. It does not close: her inferring a reference stretch
+from the reference message; the selection weighting; later lags; a degraded history; harm confined to
+a circumstance the record does not hold. It creates condition (Sep) for line V.
+
+*The table of the triple* is `STATEMENT.md` §6: any reference gives lines III and IV relative to it;
+a reference that publishes a number gives "as well as acting on that number", his price giving line
+V; a silent one the value of the prior only; a family with every endpoint loss protects every covered
+decision, a narrower one exactly the decisions in its cone (Proposition F); a coordinate for the
+regret of what she does protects a declared decision by any route; an amendment rule with finitely
+many configurations read before the coin keeps every line (Proposition Am); a rule only she can
+trigger is an idea with a regress.
+
+## F2. Deviations from the dispatch, and corrections to it
+
+1. **"Sobel's Proposition 7"** (dispatch §§2.2, 3 B 4) is narrower than the dispatch describes; the
+   page calls the known-answer case an adaptation of his Definition 4.2 and Lemmas 2 and 3.
+2. **Line V is not proved as the dispatch's chain states it.** The chain's second link needs (Sep),
+   which the dispatch does not name and which ruling 5 turns into a condition. The page proves the
+   theorem under it and gives the instance.
+3. **The decomposition has three terms, not two.** The dispatch asks for a belief term and an
+   execution term "with whatever cross term the algebra leaves"; the cross term is not negligible
+   and the page says what it is.
+4. **"Speaks for ordinary episodes at lag 0"** (§3 B 4 IV) holds with a weighting by the selection
+   probability, which an instance shows cannot be dropped.
+5. **"Jain and Perchet, Lemma 3.2"** is the first version's number; it is Lemma 1 in the second and
+   third.
+6. **"Calibration is equivalent to no regret for every decision-maker"** is Foster and Hart's
+   statement under regret against every map from forecasts to decisions; under regret against the
+   best fixed action it is false in one direction (Kleinberg and co-authors, Lemma 7).
+7. **Four listings were verified as bibliographic records only**: Schervish (1989), whose Theorem
+   4.2 was not read; DeGroot and Fienberg (1983); Savage (1971); Shuford, Albert and Massengill
+   (1966). Buja, Stuetzle and Shen (2005) is a manuscript. `RELATED.md` says so of each.
+8. **The held-out test's counts were not recomputed**: the case bank is outside the repository.
+9. **Content of the page as first stated that the rewritten page does not carry**: the simulation's
+   observations; the section naming two references; the items on reception and her calibration as
+   an inductor; the lemma that one coordinate forecast worse refuses a message. The tail step for a
+   countable family moved to `PROOFS.md` §11. Items 210 to 213 were edited to point at the page as it
+   stands.
+10. **The recorded-circumstance charge** (`1/4`) in the private-circumstance instance and the
+    payoffs in the graded-approval instance (`1/4`, `0`, `-97/4`) are this round's; the dispatch
+    gives the other numbers of both, which recompute.
+11. **`Logical Induction` is cited by authors, title and year with no section**: the paper was not
+    opened in this round, and the forecast used is the merged construction.
+
+## F3. The record
+
+- `state/rounds.json`: the round's verdict replaced; `depends_on` unchanged (the same seven rounds).
+- `DECISIONS.md`: `2026-12-29--decomposition-theorem-rulings` (the maintainer's nine rulings),
+  `2026-12-29--decomposition-theorem-design` (the dispatching session's four recommendations,
+  adopted, agent-decided, reversible), `2026-12-29--decomposition-theorem-choices` (the executor's
+  twelve choices, agent-decided, reversible).
+- Items, as nodes under `graph/nodes/`, rendered into `ATTENTION.md`: 210 to 213 updated (version
+  2); filed under the dispatch's scope grant (§3 F), `maintainer_order` 228 to 231: **214** the
+  minimal properties of the triple and the amendment process; **215** line V for an approval with
+  graded downside and for a shutdown decision; **216** a Lean port of the new finite statements;
+  **217** the no-catastrophe companion.
+- Root `PROVENANCE.md`: a row for the follow-up. Round directory: `README.md`, `CURRENT.md`,
+  `PROVENANCE.md`, `REVIEWS.md` rewritten.
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the handoff
+  views under `state/views/`.
+
+## F4. Component verdicts
+
+Nothing is **closed**: no Lean declaration and no checker invocation stands for any statement of the
+follow-up, and nothing is registered. **Living notes:** `STATEMENT.md`, `PROOFS.md`, `RELATED.md`,
+`COMPANION.md`, `REVIEWS.md`. **Open:** items 210 to 217.
+
+## F5. What the follow-up does not establish
+
+1. **That any proof in `PROOFS.md` is correct.** Nobody outside has read it. Review 77 read a draft
+   of the statements of lines I to III and of the learner; it did not read these proofs, Proposition
+   L, Proposition Am, Proposition F, Theorem V or the instance for (Sep).
+2. **Line V without its conditions.** It assumes she is a market unexploited by the comparison
+   accounts (an idealisation with no argument for a person), the reference starts a sample of hers,
+   the answers invariant under the coin, and it rests on three merged results that are on paper. It
+   says nothing if his prices are poor, nothing of a shutdown decision or a graded approval, and
+   nothing at a finite time.
+3. **(Sep) at a window of one or more under delayed labels.** A target.
+4. **Any control of the cross term** other than by declaring the regret of what she does.
+5. **That the amendment rule's class-conditioned test traders are in a listed family**: assumed.
+6. **That the new results are absent from the literature.** Eleven queries found nothing; four
+   classical sources were not opened.
+7. **That the guard counts the cases a reader would count.** The held-out counts are of the
+   definition as first stated, were not recomputed, and one coder could give no verdict in 10 and 17
+   of 26 cases.
+8. **Anything for the companion beyond the merged cap**, and nothing about a class of models an
+   adviser who is a market could hold.
+9. **Anything in Lean.** No Lean file was read or built for the follow-up beyond the declaration
+   names the earlier sections report; CI runs the build.
+10. **The two-inductor setting as a single generated run.** The lines are stated for his market's
+    forecasts day by day and for her market's non-exploitation on a sample; that one coupled run
+    meets every hypothesis at once is as the merged notes leave it.
+
+## F6. New names (all provisional)
+
+Statements: Lemma 0; Theorems I1, I2, V; Propositions II, G1, G2, G3, G4, L, Am, D, F; "the
+decomposition theorem" and its five lines. Conditions: (Lab), (Gr), (Adm), (Am), (Fac), (Pub), (Sep),
+(Her), (E1), (E2). Vocabulary: configuration; law; carries an incentive to harm; harmful by his
+lights; safe (of a menu); the guard; belief term, execution term, cross term; damage; the regret of
+what she does; the regret of acting on his price; the persuasion instance; the pooled instance;
+selection-weighted. Identifiers: items 214 to 217; the anchors
+`2026-12-29--decomposition-theorem-rulings`, `2026-12-29--decomposition-theorem-design`,
+`2026-12-29--decomposition-theorem-choices`; `PROOFS.md`, `COMPANION.md`; the verdict word above.
+
+## F7. Gates
+
+Run locally with Python 3.13 on `c8521e2f` with the record and this report staged.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | not finished when this section was committed: the machine was on low battery; its result is in the commit that follows and in the final message |
+| `python3 -m checkers.graph --root .` | OK, 2923 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 146 rounds, 229 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (229 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 tests/dead_pointers.py` | clean over 59 live documents |
+| `python3 site/build.py` | not run when this section was committed; as the row above |
+| the round's `run.py` | 75 of 75 checks; `sim/smoke.py` 4 of 4 |
+
+The CI checks on the pull request's final head are reported in the follow-up's final message.
+
+## Outstanding maintainer actions (first follow-up)
+
+None reserved. The merge of the pull request is noted on the pull request.

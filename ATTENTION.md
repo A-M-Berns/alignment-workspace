@@ -3674,82 +3674,162 @@ No maintainer decision is waited on. Nothing is delivered.
 *Context:* `GUARDS.md` (§§2, 3) and `REVIEWS.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `lean/Workspace/Deference/Contrib/AuthorityModule.lean`; `lean/Workspace/Deference/Contrib/EffectiveAuthority.lean`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
-### 210. A held-out case test of the definition of non-manipulation stated alone, under each of its two references — **[substantial]**
+### 210. A held-out case test of the guard of the decomposition theorem, under each of two references — **[substantial]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §§3, 4, 8 and 10 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
-`2026-12-25--nonmanipulation-statement-choices`, choice 8. The definition restated there (a charge
-per protected coordinate, positive parts with no netting, a window, threshold-bet losses, against a
-declared reference) has been tested on constructions and not on cases a reader would call
-manipulation. The page says in which directions it departs from the mistake account: it forbids a
-forecast side effect, it does not forbid an attempt he forecasts will fail, and its verdict on
-steering by selective truth turns on the reference. A held-out test says how often those departures,
-and the rows of §10, decide a case. The bank and the coders' replies stay outside the repository;
-what enters is the protocol and the counts. No maintainer decision is waited on. Nothing is delivered.
+`STATEMENT.md` §§2, 7 and 9 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`2026-12-25--nonmanipulation-statement-choices`, choice 8. The guard stated there (a charge per protected
+coordinate, positive parts with no netting, a window, threshold-bet losses, against a declared
+reference, applied when he sends) is tested on constructions. The page says where it departs from the
+ordinary notion: it forbids benign conduct that passes through a worse judgment, it permits what he
+forecasts will fail, and its verdict is relative to the reference. A held-out test of 26 described
+cases by two coders was run outside the repository against the definition as the round first stated
+it; its counts, as the round received them, are in `STATEMENT.md` §7.2 and
+`REVIEWS.md` §4, and the round could not recompute them. One coder could give no verdict in 10 of 26
+cases under one reference and 17 under the other. Not done: a test whose protocol and counts are in the
+repository, against the guard as it stands. The bank and the coders' replies stay outside the
+repository. No maintainer decision is waited on. Nothing is delivered in the shape the entry states.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md` (§§3, 4, 8, 10) and `RELATED.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`.
-*Consumed by:* item 149, and the round that revises the definition or fixes a reference (item 213).
+*Context:* `STATEMENT.md` (§§2, 6, 7, 9), `REVIEWS.md` (§4) and `RELATED.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`.
+*Consumed by:* item 149, and the round that fixes a reference (items 213, 214).
 
 ### 211. A countable family of protected questions: his evaluation of a charge with infinitely many terms, Theorem A for a generated run, and what Theorem B then says — **[open]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §2 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`PROOFS.md` §11 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
 `2026-12-25--nonmanipulation-statement-rulings`, rule 4, and `2026-12-25--nonmanipulation-statement-choices`,
-choice 3. The merged family of protected losses is finite. The ruling asks that it be countable in
-the end, the essential restriction being that a protected judgment settles. On the page the tail
-step is proved at sequence level: the coordinates outside a finite set contribute at most their
-total weight, since each difference of mean losses lies in `[-1, 1]`, so the finite statement for
-every finite set gives the statement for the whole family. Not done: a rule by which he evaluates
-admission, the charge being an infinite sum of price features; the declarations for questions that
-enter over time; and Theorem B, whose constant is a ratio to a coordinate's weight and grows without
-bound as the weights shrink. No maintainer decision is waited on. Nothing is delivered beyond the
-tail step.
+choice 3. The family of protected losses is finite. The ruling asks that it be countable in the end,
+the essential restriction being that a protected judgment settles. The tail step is proved at sequence
+level: the coordinates outside a finite set contribute at most their total weight, since each
+difference of mean losses lies in `[-1, 1]`, so the finite statement for every finite set gives the
+statement for the whole family. Not done: a rule by which he evaluates admission, the charge being an
+infinite sum of price features; the declarations for questions that enter over time; and Theorem B,
+whose constant is a ratio to a coordinate's weight and grows without bound as the weights shrink. No
+maintainer decision is waited on. Nothing is delivered beyond the tail step.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md` (§§2, 5, 6) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `lean/Workspace/Deference/Contrib/DesignExploration.lean` (`Explore.conclusion4_on`); `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `TRUST.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Context:* `STATEMENT.md` (§§1, 2, 4.IV) and `PROOFS.md` (§11) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `lean/Workspace/Deference/Contrib/DesignExploration.lean` (`Explore.conclusion4_on`); `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `TRUST.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ### 212. Composition across advisers: when advisers who each meet the constraint jointly leave her judgment no worse, and when they do not — **[open research]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §10 of the round `2026-12-25-nonmanipulation-statement`. The definition takes the
+`STATEMENT.md` §7.2, point 4, of the round `2026-12-25-nonmanipulation-statement`. The guard takes the
 conduct of everyone but the adviser as part of the world. Two advisers can then each comply while
 she stays ignorant: a fact is the exclusive-or of two bits, each adviser knows one, each one's
 reference discloses his and his message withholds it. With the other disclosing only at his own
 R-starts, each one's charge for withholding is an eighth of the selection probability; at tolerances
-at least that and tending to zero both comply, both theorems hold for each with long-run tolerance
-zero, and her loss is `1/4` for ever against `0` under joint disclosure (`run.py`, construction 3).
-At tolerance exactly zero withholding is charged. The round's runner has the arithmetic; no
-statement about joint conduct exists. No maintainer decision is waited on. Nothing is delivered.
+at least that and tending to zero both comply, every line of the theorem holds for each with long-run
+tolerance zero, and her loss is `1/4` for ever against `0` under joint disclosure (`run.py`,
+construction 3). At tolerance exactly zero withholding is charged. The round's runner has the
+arithmetic; no statement about joint conduct exists. No maintainer decision is waited on. Nothing is
+delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md` (§§3, 5, 10) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Context:* `STATEMENT.md` (§§2, 4.IV, 7.2) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `COMPOSITION.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ### 213. Authorisation and the choice of reference: who sets the reference, what she may authorise of an epistemic risk, and where the regress stops — **[open research]**
 <!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
 
-`STATEMENT.md` §§8 and 10 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
-`2026-12-25--nonmanipulation-statement-rulings`, rule 3, and `2026-12-25--nonmanipulation-statement-design`,
-choice 4. The statement is parametric in the reference and its meaning is not: against "he
-refrains" it is non-manipulation, against "he discloses" a duty of candour, and one exact instance
-of persuasion is uncharged under the first and charged under the second. Nothing in the statement
-says which reference a deployment should declare or who declares it, and a misleading reference
-passes. The constraint also forbids every forecast worsening beyond the tolerance, asked for or not.
-An idea is recorded on the page as an idea, not adopted and not examined: the reference is hers to
-set, an authorised way of continuing from her actual history, with what he owes her to disclose.
-Its regress: her authorisation is a judgment he can influence, protected only if it is itself a
-protected question against some earlier reference (`COMPOSITION.md` §6 has the same remark for a
-budget she raises). No maintainer decision is waited on. Nothing is delivered.
+`STATEMENT.md` §§1, 6 and 7.1 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`2026-12-29--decomposition-theorem-rulings`, rule 3. The theorem is parametric in the reference and its
+meaning is not: against a silent reference the guard, evaluated when he sends, admits the messages that
+move her toward his probability; against one that publishes his price it also gives line V; a
+misleading reference passes. Nothing in the statement says which reference a deployment should declare
+or who declares it. The guard also forbids every forecast worsening beyond the tolerance, asked for or
+not. The amendment process is now a parameter, and any rule of a stated kind keeps every line
+(Proposition Am); who may trigger it is recorded as an idea with its regress: her trigger is a
+judgment he can influence, protected only if it is itself a covered decision on a protected question
+under the configuration then in force (`COMPOSITION.md` §6 has the same remark for a budget she
+raises). Item 214 takes the amendment process and the properties of the triple; this item keeps who
+sets the reference and what she may authorise. No maintainer decision is waited on. Nothing is
+delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md` (§§3, 8, 10) and `RELATED.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `INPUTS.md` (§1, input 4) and `COMPOSITION.md` (§6, the remark on a budget process) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
-*Consumed by:* item 149, item 210, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+*Context:* `STATEMENT.md` (§§1, 2, 4, 6, 7.1) and `RELATED.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `INPUTS.md` (§1, input 4) and `COMPOSITION.md` (§6, the remark on a budget process) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Consumed by:* item 149, item 210, item 214, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 214. The minimal properties of the reference, the family and the amendment process that give each line of the decomposition theorem, with an amendment process whose trigger is itself protected — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§1, 4.V and 6 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`2026-12-29--decomposition-theorem-rulings`, rule 3, and `2026-12-29--decomposition-theorem-choices`,
+choices 1 and 6. The theorem is parametric in a reference, a family of her decisions and a rule for
+amending them. The page begins a table of properties of the three against the conclusions they buy:
+a reference that publishes his price gives line V; a family holding every endpoint loss protects every
+covered decision, and a narrower one exactly the decisions in its cone (Proposition F); any amendment
+rule with finitely many configurations read before the coin keeps every line (Proposition Am). Not
+done: that each property is needed and not merely sufficient; the condition (Sep) of line V at a window
+of one or more under delayed labels, where a reference start is pooled with the later lags of stretches
+by outside draws alone; an amendment rule only she can trigger, recorded as an idea with its regress
+(her trigger is a decision he can influence, protected only against the configuration then in force);
+a reference that his earlier messages cannot degrade. No maintainer decision is waited on. Nothing is
+delivered beyond the table and the two propositions.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§1, 3, 4.V, 6) and `PROOFS.md` (§§7, 8, 10) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `FIT.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `INPUTS.md` (§1, input 4) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Consumed by:* item 149, item 213, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 215. Line V of the decomposition theorem for an approval whose downside varies in severity and for a shutdown decision — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §4.V of the round `2026-12-25-nonmanipulation-statement`. Theorem V says that under a
+reference that publishes his price, her regret in every covered decision exceeds the regret of acting on
+his price by at most the scaled tolerance and a rounding term: on covered decisions, deferring to her
+costs nothing against his deciding on his own beliefs. A covered decision is a finite decision whose
+payoff turns on one protected yes-or-no question that settles, taken from her report by a declared
+selector. An outside review's reading, which the round accepts: an approval whose downside varies in
+severity is not one (at the same probability of the protected fact it is worth `1/2` or `-49`;
+`run.py`), and neither is a shutdown decision. These are the decisions the tie to corrigibility most
+needs. No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§1, 4.V, 7.3), `PROOFS.md` (§7) and `COMPANION.md` (§4) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `REFVALUE.md` (§10) in `projects/normativity/legitimacy/rounds/2026-12-07-principal-side`; `TRUST.md` (§2, coverage) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 216. The finite statements of the decomposition theorem in Lean: incentive, the largest menu on which no objective has a harmful maximiser, the guard at his information, the three-term identity, and what a narrower family protects — **[substantial]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`PROOFS.md` §§2, 4, 5, 9 and 10 of the round `2026-12-25-nonmanipulation-statement`. The statements new on
+the page are finite and elementary: two theorems on which objectives carry an incentive to harm her
+decisions, the characterisation of zero charge and the largest menu on which no objective has a harmful maximiser, the guard at his information
+as a coupling, the comparison of the guard's two moments, the three-term identity for her damage, and
+what a narrower family protects. They are proved on paper and read by nobody outside; `run.py` tests
+several exhaustively on small grids. The representation they rest on is already in Lean
+(`TrustPreservation.mixture`, `mixture_two`, `regret_proper`). No maintainer decision is waited on.
+Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `PROOFS.md` (§§1, 2, 4, 5, 9, 10), `STATEMENT.md` (§4) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `lean/Workspace/Deference/Contrib/TrustPreservation.lean`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 217. The no-catastrophe companion: a class and a charge an inductor adviser can hold, which decisive mistake to list, and a budget that evidence replenishes — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`COMPANION.md` of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`2026-12-29--decomposition-theorem-rulings`, rule 8. The five lines of the decomposition theorem are
+long-run statements and do not register one decisive, irreversible mistake brought about by a message.
+The companion reads the merged cap on a listed event for that case and claims nothing beyond it: a
+pessimistic charge over a class of models that contains the truth, with a lifetime budget, bounds the
+probability of the listed mistake; an exact instance shows the same pessimism blocking a decisive
+deception and locking out a helpful message for ever, and a single lenient forecast letting the
+deception through. Open: a class and a charge that an adviser who is a market can hold, which nothing
+about his market supplies; which event to list; a budget that evidence replenishes; rates. No
+maintainer decision is waited on. Nothing is delivered beyond the reading and the instance.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `COMPANION.md` and `STATEMENT.md` (§§2, 7.2) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `STATEMENT.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`; `RESULT.md` (§4.3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Consumed by:* item 149, item 215, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular
