@@ -1,370 +1,238 @@
-# Proofs for the decomposition theorem
+# Proofs for the decomposition theorem on expected-value securities
 
-**Standing.** On paper, checked by no machine; `run.py` recomputes every exact number and tests several statements exhaustively on small grids. The statements
-are those of `STATEMENT.md`, with its names and marks. **Outside review 78, asked only whether the mathematics is right, read this file as it stood at commit
-`7eb12b97`.** It found nothing false at the core and Theorem V's assembly correct; its repairs are made below and listed in `REVIEWS.md` §5. A proof marked
-"(r78, corrected)" was read by it and is repaired here; "(new since)" was written after it; a proof with no mark was read by it and stands as it was. Nobody
-outside has read the corrected or new text. A stated charge is with unit weights on the $2G$ endpoint losses of the grid named. Provenance `ci-only`.
+**Standing.** On paper, checked by no machine and read by nobody outside; `run.py` recomputes every exact number. The statements are those of `STATEMENT.md`
+("the page"), with its names and marks. This file proves what the page marks *proved here*. A statement the page marks *unchanged* is proved in
+`PROOFS-LAWS.md` at the section the page's table of §3 names, for laws of (report, answer) and for the sampled comparison; §1 below says how its words are
+read in the page's world and why each proof survives the reading. Provenance `ci-only`.
 
-## 1. Notation, and Lemma 0
+## 1. Notation, and the statements that carry over
 
-$\Gamma=\{0,\tfrac1G,\dots,1\}$. A **law** is a probability distribution on $\Gamma\times\{0,1\}$, a point of a simplex; an expectation of a function of
-$(p,y)$ is a linear functional on laws. $\lambda_{i,t}(p,y)=t\mathbf 1[p>\tfrac iG,y=0]+(1-t)\mathbf 1[p\le\tfrac iG,y=1]$. A covered decision is a finite
-set of acts, a payoff $u(a,y)$ and a selector $a^*:\Gamma\to$ acts with $a^*(p)$ maximising $r_p(a)=p\,u(a,1)+(1-p)\,u(a,0)$.
-$\mathrm{Reg}_u(p,y)=\max_au(a,y)-u(a^*(p),y)$ and $r_u(\mu)=\mathbb E_\mu\mathrm{Reg}_u$.
+Episodes, the record, the two markets $P$ and $Q$, securities, his draws (selection with probability $\sigma_k$, a fair coin), A-starts $\mathcal A$ and
+R-starts $\mathcal R$, eligible choices $e_k$, coordinates, the charge $c_k$ and $\mathrm{Adm}_k$ are as on the page, §1. For a decision she faces: menu $B$,
+$|B|=m$, act $c_k$, reward $U_k=U_k(c_k)\in[0,1]$, opportunity $O_k$, regret $\mathrm{Reg}_k=O_k-U_k$, action values $v_k(b)$, recommended act
+$a^Q_k\in\arg\max_bv_k(b)$.
 
-**Lemma 0** (TRUST Lemmas T1, T2; in Lean). $\mathrm{Reg}_u=\sum_{i<G}c_i\lambda_{i,t_i}$ on $\Gamma\times\{0,1\}$ with $c_i\ge0$, $t_i\in[\tfrac
-iG,\tfrac{i+1}G]$; and $\lambda_{i,t}=(1-s)\lambda_{i,i/G}+s\lambda_{i,(i+1)/G}$ for $s=G(t-\tfrac iG)$. *Proof, for self-containment.* Put $a_i=a^*(\tfrac
-iG)$, $x_i=u(a_{i+1},1)-u(a_i,1)$, $z_i=u(a_i,0)-u(a_{i+1},0)$, $s_i=x_i+z_i$, and $\alpha=\tfrac iG$, $\beta=\tfrac{i+1}G$. Optimality of $a_i$ at $\alpha$
-against $a_{i+1}$ reads $\alpha x_i\le(1-\alpha)z_i$, that is $\alpha s_i\le z_i$; optimality of $a_{i+1}$ at $\beta$ reads $z_i\le\beta s_i$. So
-$(\beta-\alpha)s_i\ge0$, $0\le z_i\le s_i$ and $x_i=s_i-z_i\ge0$. Since $a_G$ is best at $p=1$ and $a_0$ at $p=0$, $\mathrm{Reg}_u(\tfrac
-kG,1)=u(a_G,1)-u(a_k,1)=\sum_{i\ge k}x_i$ and $\mathrm{Reg}_u(\tfrac kG,0)=\sum_{i<k}z_i$. With $c_i=s_i$ and $t_i=z_i/s_i$ (any point of the cell if
-$s_i=0$), $c_i\lambda_{i,t_i}=z_i\mathbf 1[p>\tfrac iG,y=0]+x_i\mathbf 1[p\le\tfrac iG,y=1]$, and $\alpha\le t_i\le\beta$ is the pair of inequalities.
-Affinity in $t$: $\lambda_{i,t}-\lambda_{i,t'}=(t-t')(\mathbf 1[p>\tfrac iG]-y)$. $\square$
+**The reading.** In `PROOFS-LAWS.md` put: *message* := action; *forecast* := his security; *report* := $\rho(p)$, the reading of her price on the grid;
+*covered decision* := a decision taken from $\rho(p)$ by a best response. Then:
 
-**Each endpoint loss is a covered regret.** The bet that pays $1-t$ if $y=1$ and $-t$ if $y=0$, against passing: at $t=\tfrac iG$ with ties broken to
-"pass", and at $t=\tfrac{i+1}G$ with ties broken to "take", the best response on the grid is "take iff $p>\tfrac iG$" ($p>\tfrac iG$ on the grid means
-$p\ge\tfrac{i+1}G$), and its regret is $\lambda_{i,t}$.
+- §§1 to 5 and 10 there (Lemma 0, I1, I2, II, G1 to G4, F) are statements about laws on $\Gamma\times\{0,1\}$ and their proofs do not mention how the report
+  arises; $\lambda_{i,t}(p,y)$ depends on $p$ through $\rho(p)$ only. They hold as written. G2's proof uses only that the admitted set is cut out by
+  coordinatewise inequalities, so it holds for any family of coordinates. I1's first part uses only that $r_u$ is an affine functional on a convex domain.
+- §6 there (Proposition L) is changed in one step, §5 below. §7 (Theorem V by the comparison accounts) holds for a principal who acts from a report rounded
+  at random; the page adopts §6 below in its place and keeps §7's instances. §8 (Proposition Am) holds as written with "class" for "configuration" wherever
+  the class is a record atom fixed before his draws. §9 (D, Inv, the second form) are pointwise identities in $(p,u,c,y)$ and hold with $p$ her belief price.
+  §11 is at sequence level. §12 is extended by §2 below.
+- Theorem A and Theorem B (b) are the merged statements. That they cover an action that is an act rests on the hypotheses of the declarations
+  (`DesignExploration.Explore.conclusion4` is about indicator sequences, forecasts in $[0,1]$ and realised losses; `CalledOffLearner.Learner.T1` about recorded
+  conditions and settled quantities): nothing in them says what an action is. What an act can break is (Rec), (Set) and the window, which are hypotheses.
 
-## 2. Line I: incentive
+## 2. Lemma 3: coherence on average
 
-$W$ **carries an incentive to harm** $u$ on $\mathcal D$ if some $\mu,\nu\in\mathcal D$ have $W(\mu)>W(\nu)$ and $r_u(\mu)>r_u(\nu)$. Unfolded: $W$ carries
-none iff $r_u(\mu)>r_u(\nu)\Rightarrow W(\mu)\le W(\nu)$.
+**(a)** Let $X_1,\dots,X_r$ be settled variables in $[0,1]$ with $\sum_jc_jX_{j,k}=c_0$ at every occasion $k$ of a recorded condition $C$, and suppose Lemma 1
+holds for each $(X_j,C)$: $\langle X_j-\hat X_j\rangle^C_n\to0$, $\hat X_{j,k}$ the security. Then
+$\langle\sum_jc_j\hat X_j-c_0\rangle^C_n=\sum_jc_j\langle\hat X_j-X_j\rangle^C_n\to0$. If the realised vectors $X_k=(X_{j,k})_j$ lie in a closed convex set
+$\mathcal L$, so does their average, and $\operatorname{dist}(\langle\hat X\rangle^C_n,\mathcal L)\le\|\langle\hat X-X\rangle^C_n\|\to0$. $\square$ With
+$X=(U,O,\mathrm{Reg})$ and the identity $U-O+\mathrm{Reg}=0$: his securities for payoff, opportunity and regret add up on average over the occasions an action
+is taken. With $X$ the endpoint losses of a question this is `PROOFS-LAWS.md` §12's statement that (Coh)(i) holds on average.
 
-**Lemma 2.1 (level sets).** Let $\mathcal D$ be convex, $r=r_u$ not constant on $\mathcal D$, and $W$ continuous along segments of $\mathcal D$, carrying no
-incentive to harm $u$. Then $r(\mu)=r(\nu)$ implies $W(\mu)=W(\nu)$. *Proof.* Suppose $r(\mu)=r(\nu)$ and $W(\mu)>W(\nu)$. Take $\xi,\xi'\in\mathcal D$ with
-$r(\xi)>r(\xi')$ and put $\mu_\epsilon=(1-\epsilon)\mu+\epsilon\xi$, $\nu_\epsilon=(1-\epsilon)\nu+\epsilon\xi'$. Then
-$r(\mu_\epsilon)-r(\nu_\epsilon)=\epsilon(r(\xi)-r(\xi'))>0$ for every $\epsilon\in(0,1]$, and $W(\mu_\epsilon)-W(\nu_\epsilon)\to W(\mu)-W(\nu)>0$ as
-$\epsilon\to0$: an incentive. $\square$
+**(c)** At $G=1$ the endpoint losses are $\mathbf 1[p\le0,y=1]$ and $\mathbf 1[p>0,y=0]$, indicators of disjoint events; every law gives them expectations
+summing to at most $1$; securities $(1,1)$ belong to no law. Securities alternating $(1,1)$ and $(0,0)$ average to $(\tfrac12,\tfrac12)$, the vector of a law:
+(a) can hold with no coherence on any day. Likewise securities $\hat U=1$, $\hat O=\tfrac12$, $\widehat{\mathrm{Reg}}=\tfrac12$ on even days and
+$0,\tfrac12,\tfrac12$ on odd days violate $\hat U=\hat O-\widehat{\mathrm{Reg}}$ by $1$ every day and satisfy it on average (`run.py`).
 
-**Proof of Theorem I1.** *If:* $W=A-b\,r$ with $b\ge0$ and $W(\mu)>W(\nu)$ give $b>0$ and $r(\mu)<r(\nu)$. *Only if:* $W$ is affine on $\mathcal D$, hence
-continuous along segments, so by Lemma 2.1 $W=F\circ r$ for a function $F$ on the interval $r(\mathcal D)$. $F$ is affine: for $s=r(\mu)$, $t=r(\nu)$ and
-$\theta\in[0,1]$, $F((1-\theta)s+\theta t)=W((1-\theta)\mu+\theta\nu)=(1-\theta)F(s)+\theta F(t)$. So $W=A+B\,r$, and no incentive with $r$ not constant forces
-$B\le0$. *The fixed prior* (r78, corrected). Let $\mathcal D_\pi$ be **all** laws with $P(y=1)=\pi$, $0<\pi<1$: a law of it is $\mu(\cdot,1)=\pi\alpha$,
-$\mu(\cdot,0)=(1-\pi)\beta$ with $\alpha,\beta$ arbitrary distributions on $\Gamma$. $W=A-b\,r$ on $\mathcal D_\pi$ says that $g=w-A+b\,\mathrm{Reg}_u$ has
-$\pi\mathbb E_\alpha g(\cdot,1)+(1-\pi)\mathbb E_\beta g(\cdot,0)=0$ for all $\alpha,\beta$, so, both weights being positive, $g(\cdot,1)$ and $g(\cdot,0)$ are
-constants: $w(p,y)=A'+B'y-b\,\mathrm{Reg}_u(p,y)$. As $\max_au(a,y)$ is a function of $y$ alone, hence affine in $y\in\{0,1\}$, this is
-$w=A''+B''y+b\,u(a^*(p),y)$. Conversely such a $w$ gives $W=\text{const}-b\,r$ on $\mathcal D_\pi$. $\square$ Elsewhere only $W=A-b\,r$ is claimed.
+**The target (item 218).** Along the eligible days $K_x$ on which an action $x$ is chosen, with $\sum_{k\in K_x}\sigma_k=\infty$: (i)
+$\operatorname{dist}(\hat L_k(x),\mathcal L)\to0$ for the belief coordinates; (ii) his security before a recorded item of information less the price-weighted
+average of his securities with it tends to $0$; (iii) $\hat U_k(x)-\hat O_k(x)+\widehat{\mathrm{Reg}}_k(x)\to0$ where he holds all three. The cited theorem
+(the page's Lemma 3 (b)) is for unconditional expectations of provably related variables with coefficients generable from prices; the conditional securities
+here are floored ratios of prices, to which it does not apply as stated. Not claimed.
 
-**Proof of Theorem I2.** (a) *If* is immediate. *Only if:* by Lemma 2.1 $W=f\circ r$ on $\mathcal D$, and no incentive makes $f$ non-increasing. (b) Let
-$u_1,u_2$ be the two decisions, $r_j=r_{u_j}$, and $S=\{(r_1(\mu),r_2(\mu)):\mu\in\mathcal D\}$, a convex set with non-empty interior. Each $r_j$ is not
-constant, so by (a) $W=f_1(r_1)=f_2(r_2)$ on $\mathcal D$, that is $f_1(x)=f_2(y)$ for $(x,y)\in S$. Every point of $\operatorname{int}S$ has a rectangle
-$I\times J\subseteq S$ around it, on which $f_1(x)=f_2(y)$ for all $x\in I$, $y\in J$ makes both constant; so the function $(x,y)\mapsto f_1(x)$ is locally
-constant on the connected set $\operatorname{int}S$, equal to some $c$ there. For any $\mu\in\mathcal D$ take $\mu_0\in\mathcal D$ with
-$(r_1,r_2)(\mu_0)\in\operatorname{int}S$; the points $(1-\theta)\mu+\theta\mu_0$, $\theta\in(0,1]$, map into $\operatorname{int}S$ (an open segment from a
-point of a convex set to an interior point is interior), so $W=c$ on them, and $W(\mu)=c$ by continuity. $\square$
+## 3. Lemma 2
 
-*Where the hypothesis of (b) holds.* **Fixed prior $\pi\in(0,1)$, any $G\ge1$.** Take the endpoint losses $\lambda_{0,0}=\mathbf 1[p=0,y=1]$ and
-$\lambda_{G-1,1}=\mathbf 1[p=1,y=0]$. On the laws of $\mathcal D_\pi$ supported on reports $\{0,1\}$, with $a=P(p=1\mid y=1)$, $b=P(p=1\mid y=0)$ free in
-$[0,1]$, their expectations are $\pi(1-a)$ and $(1-\pi)b$: the image is a rectangle. **Calibrated laws, $G\ge3$.** A calibrated law is a distribution $\rho$ of
-the report, with $\mathbb E\lambda_{i,t}=\sum_x\rho(x)\min(t(1-x),(1-t)x)$ (§4). For $e_1=(0,\tfrac1G)$ and $e_2=(G-1,\tfrac{G-1}G)$ the values at the point
-masses $x=0,\tfrac1G,\tfrac{G-1}G$ are $(0,0)$, $(\tfrac{G-1}{G^2},\tfrac1{G^2})$, $(\tfrac1{G^2},\tfrac{G-1}{G^2})$, affinely independent iff $G\ne2$; their
-mixtures are calibrated laws. **Calibrated laws with a fixed prior $\pi\in(0,1)$, $G\ge3$** (new since). From $(1-\pi)\delta_0+\pi\delta_1$, whose endpoint
-losses are $0$, put for small $a,b\ge0$ mass $a$ at $\tfrac1G$, taking $a(1-\tfrac1G)$ from $0$ and $\tfrac aG$ from $1$, and mass $b$ at $\tfrac{G-1}G$, taking
-$\tfrac bG$ from $0$ and $b(1-\tfrac1G)$ from $1$: mass and mean are kept. The pair $(e_1,e_2)$ becomes
-$a(\tfrac{G-1}{G^2},\tfrac1{G^2})+b(\tfrac1{G^2},\tfrac{G-1}{G^2})$, linearly independent iff $G\ne2$. **Where it fails.** At $G=2$ every $\min(t(1-x),(1-t)x)$
-vanishes at $x=0,1$, so every endpoint loss of a calibrated law is a multiple of $\rho(\tfrac12)$: the laws are totally ordered, and $W=-\rho(\tfrac12)$ is
-continuous, harmless and not constant. At $G=1$ a calibrated report equals the answer, every covered regret is $0$, every objective is harmless, and $W=P(y=1)$
-is continuous and not constant. Without continuity, $W=\mathbf 1[\text{every endpoint loss is }0]$: $W(\mu)>W(\nu)$ forces $L(\mu)=0\le L(\nu)$.
+Let $\mathcal O$ be all outside inputs other than her exploration draws and $\mathcal G_k=\sigma(\mathcal O,\text{her draws at occasions }j<k)$. By (X) and
+(Fix), $\mathbf 1[k\in K]$, $v_k(\cdot)$, $a^Q_k$, $\varepsilon_k$ and every $U_k(b)$ are $\mathcal G_k$-measurable; given $\mathcal G_k$ she explores
+($X_k=1$) with probability $\varepsilon_k$ and then takes $D_k$ uniform on $B$; $c_k=D_k$ if $X_k=1$ and $a^Q_k$ otherwise. Put
+$d_k(b)=U_k(b)-v_k(b)\in[-1,1]$. On $\{c_k=b\}$ the realised error $U_k-v_k(b)$ is $d_k(b)$.
 
-**"Hence"** (r78, corrected: the domain). By G1 (§4), $W$ carries an incentive to harm some covered decision iff some $\mu,\nu$ have $W(\mu)>W(\nu)$ and
-$L(\mu)\not\le L(\nu)$ coordinatewise. If $W$ is continuous and not constant on a domain where (b) applies, (b) gives the incentive, against $u_1$ or $u_2$.
-Where (b) does not apply nothing is claimed: the calibrated laws at $G=1$ and at $G=2$ carry continuous, non-constant, harmless objectives.
+**Sampling lemma** (the martingale argument of `PROOFS-LAWS.md` §6 (b)). Let $E_k$ be an event determined by her draw at $k$ with
+$P(E_k\mid\mathcal G_k)=g_k$, and $\Lambda_k\in[-1,1]$ be $\mathcal G_k$-measurable. Almost surely on $\{\sum_kg_k=\infty\}$:
+$\sum_{k<n}(\mathbf 1_{E_k}-g_k)\Lambda_k=o(\sum_{k<n}g_k)$ and $|\{k<n:E_k\}|/\sum_{k<n}g_k\to1$. On $\{\sum_kg_k<\infty\}$ only finitely many $E_k$ occur
+(Borel–Cantelli in its conditional form) and both sums are bounded. *Proof.* $Z_k=(\mathbf 1_{E_k}-g_k)\Lambda_k$ is a martingale difference for
+$(\mathcal G_{k+1})$ with conditional variance at most $g_k$; with $S_n=\sum_{k<n}g_k$, $\sum_kZ_k/(1+S_{k+1})$ is bounded in $L^2$, converges, and
+Kronecker's lemma gives the claim. $\square$
 
-## 3. Line II: practice
+**(a)** Fix $b$ and put $K'=K\cap\{a^Q\ne b\}$. On $K'$ the act $b$ is taken exactly when $X_k=1$ and $D_k=b$: $g_k=\tfrac{\varepsilon_k}m\mathbf 1[k\in K']$.
+Where $\sum_{K'}\varepsilon_k=\infty$ the takes are infinitely many, (N2) gives $\sum_{k<n,\,k\in K',\,c_k=b}d_k(b)=o(\#\text{takes})=o(\sum_{k<n,k\in
+K'}\varepsilon_k)$, and the sampling lemma with $\Lambda_k=d_k(b)\mathbf 1[k\in K']$ turns the left side into
+$\tfrac1m\sum_{k<n,k\in K'}\varepsilon_kd_k(b)+o(\sum_{k<n,k\in K'}\varepsilon_k)$. $\square$
 
-**Proof of Proposition II** (r78, corrected). Let $\varsigma_n(m)$ be the share of $m$ among $m_1,\dots,m_n$ and $W^*=\max_MW$. (a) If $B\ne M$:
-$W^*-\tfrac1n\sum_{k\le n}W(m_k)=\sum_m\varsigma_n(m)(W^*-W(m))\ge g\sum_{m\notin B}\varsigma_n(m)$. If $B=M$ no gap is defined and the sums over $m\notin B$
-below are empty. (b) Write $d_m=r_u(\mu_m)-r_u(\mu_0)$, so the average excess regret is $\sum_m\varsigma_n(m)d_m$. *If:* with $d_m>0$ on $B$ and $\underline
-d=\min_Bd_m$, the average is at least $\underline d\sum_{m\in B}\varsigma_n(m)-\max_m|d_m|\sum_{m\notin B}\varsigma_n(m)\to\underline d$ by (a). *Only if:* if
-some $m^*\in B$ has $d_{m^*}\le0$, the play constantly $m^*$ has average objective $W^*$ and average excess regret $d_{m^*}\le0$. The same with $c(m)$ for
-$d_m$. (c) At tolerance zero this is Proposition G2. At a tolerance $\alpha$, $\sum_ew_e(\mathbb E_m\lambda_e-\mathbb E_0\lambda_e)_+\le\alpha$ and by Lemma 0
-$r_u(\mu_m)-r_u(\mu_0)$ is a combination of the endpoint differences with coefficients $k_e\ge0$: at most $\max_e(k_e/w_e)\alpha=\kappa_q(u)\alpha$. $\square$
-These are statements about expected regrets under the response laws; if the pairs (report, answer) are drawn independently given the messages, the realised
-averages differ from them by a bounded martingale average, which tends to $0$ almost surely.
+**(b)** Let $\varepsilon_k=\varepsilon$ on $K$, $N_n=|K\cap[0,n)|\to\infty$, and write $\Sigma_n[\cdot]$ for sums over $k<n$, $k\in K$.
 
-**The aggregate clause.** Let $(p_k,y_k)$ be any sequence with $p_k\in\Gamma$, and suppose it is calibrated in the pooled sense: for each $x\in\Gamma$,
-$\tfrac1n\sum_{k\le n}\mathbf 1[p_k=x](y_k-x)\to0$. Let $\phi_n(x)$ be the frequency of the report $x$ up to $n$ and $\bar y_n$ the frequency of $y=1$. For
-a covered $u$ put $\varrho(x)=x\,\mathrm{Reg}_u(x,1)+(1-x)\mathrm{Reg}_u(x,0)=x\,m_1+(1-x)m_0-\max_ar_x(a)$ with $m_y=\max_au(a,y)$: affine minus convex, so
-concave on $[0,1]$, and continuous. Then $\tfrac1n\sum_{k\le n}\mathrm{Reg}_u(p_k,y_k)=\sum_x\phi_n(x)\varrho(x)+o(1)$ by calibration at each $x$, which by
-Jensen is at most $\varrho(\sum_x\phi_n(x)x)+o(1)=\varrho(\bar y_n)+o(1)$, the last because calibration summed over $x$ gives $\sum_x\phi_n(x)x-\bar
-y_n\to0$. And $\varrho(\bar y_n)=\bar y_nm_1+(1-\bar y_n)m_0-\max_a\tfrac1n\sum_ku(a,y_k)$ is exactly the average regret of the best fixed act. $\square$
+*Step A: $\Sigma_n[\mathbf 1[a^Q\ne b]\,d(b)]=o(N_n)$.* If $K'$ is infinite this is (a) with a constant rate; if finite the sum is bounded.
 
-## 4. Line III: what zero charge means, and the largest safe menu
+*Step B: $\Sigma_n[\mathbf 1[a^Q=b]\,d(b)]=o(N_n)$.* On $\{a^Q_k=b\}$ she takes $b$ with probability $\theta=1-\varepsilon+\tfrac\varepsilon m>0$. By the
+sampling lemma, $\Sigma_n[\mathbf 1[c=b,a^Q=b]\,d(b)]=\theta\,\Sigma_n[\mathbf 1[a^Q=b]\,d(b)]+o(N_n)$. By (N1),
+$\Sigma_n[\mathbf 1[c=b]\,d(b)]=o(N_n)$ (bounded if the takes are finitely many); by (N2), $\Sigma_n[\mathbf 1[c=b,a^Q\ne b]\,d(b)]=o(N_n)$. Subtract and
+divide by $\theta$.
 
-Here $c(m)=\sum_ew_e(\mathbb E_m\lambda_e-\mathbb E_0\lambda_e)_+$ over the $2G$ endpoint losses, $w_e>0$.
+*Step C: the recommended act does as well as $b$.* From A and B, $\Sigma_n[d(b')]=o(N_n)$ for every $b'$: each security is right on the plain average over
+$K$. Since $v_k(b)\le v_k(a^Q_k)$,
+$$\Sigma_n\bigl[U(b)-U(a^Q)\bigr]=\Sigma_n\bigl[d(b)-d(a^Q)+v(b)-v(a^Q)\bigr]\le\Sigma_n[d(b)]-\sum_{b'}\Sigma_n\bigl[\mathbf 1[a^Q=b']\,d(b')\bigr]=o(N_n).$$
 
-**Proof of Proposition G1.** $c(m)=0$ iff no endpoint loss is higher in expectation under $\mu_m$ than under $\mu_0$. If so, Lemma 0 gives $r_u(\mu_m)\le
-r_u(\mu_0)$ for every covered $u$, each regret being a non-negative combination of endpoint losses. Conversely each endpoint loss is a covered regret (§1).
-$\square$ No common prior is used; one is needed only to read a comparison of regrets as a comparison of payoffs.
+*Step D: the cost of exploring.* $U_k(a^Q_k)-U_k\le\mathbf 1[X_k=1,D_k\ne a^Q_k]$, an event of conditional probability $\varepsilon(1-\tfrac1m)$ on $K$; by
+the sampling lemma $\Sigma_n[U(a^Q)-U]\le\varepsilon(1-\tfrac1m)N_n+o(N_n)$. Add C and D. $\square$ There are finitely many acts, so the exceptional null sets
+unite.
 
-**The corollary** (one sentence corrected after review 78). Let her report be calibrated under a law: $P(p=x,y=1)=x\,P(p=x)$. Then $\mathbb
-E\lambda_{i,t}=\sum_xP(p=x)\,[t(1-x)\mathbf 1[x>\tfrac iG]+(1-t)x\mathbf 1[x\le\tfrac iG]]$, and for $t$ in cell $i$ and $x$ on the grid the bracket is
-$\min(t(1-x),(1-t)x)=(1-t)x-(x-t)_+$: if $x>\tfrac iG$ then $x\ge\tfrac{i+1}G\ge t$ and $t(1-x)$ is the smaller; if $x\le\tfrac iG$ then $x\le t$ and $(1-t)x$
-is. ("$x>\tfrac iG$" and "$x\ge t$" differ at $x=t=\tfrac iG$, where the two expressions are equal.) So $\mathbb E\lambda_{i,t}=(1-t)\mathbb Ep-\mathbb
-E(p-t)_+$. With $\mathbb Ep=P(y=1)$ the same under $m$ and $0$: $c(m)=0$ iff $\mathbb E_m(p-t)_+\ge\mathbb E_0(p-t)_+$ for every $t\in\Gamma$. For distributions
-on $\Gamma$ the function $t\mapsto\mathbb E(p-t)_+$ is piecewise affine with kinks on $\Gamma$, so the inequality on $\Gamma$ is the inequality for all real
-$t$, which with equal means is the convex order. *The repaired Statement 5 of the note:* if her report under $m$ is calibrated and the reference leaves her at
-the constant report $\pi=P(y=1)\in\Gamma$, then $c(m)=0$ beforehand, since $\mathbb E(p-t)_+\ge(\mathbb Ep-t)_+$ by Jensen. It does not extend to a calibrated
-reference that informs her: the constant $\tfrac12$ against full disclosure has guessing regret $\tfrac12$ against $0$.
+**(N2) cannot be dropped** (`run.py`). Two acts, $\varepsilon=\tfrac15$, $\theta=\tfrac9{10}$. $a$: $U(a)=v(a)=\tfrac12$. Type-1 occasions (half): $v(b)=1$,
+$U(b)=\tfrac89$, so $b$ is recommended; type-2: $v(b)=0$, $U(b)=1$, so $a$ is. Per occasion the takes of $b$ contribute
+$\tfrac12\cdot\tfrac9{10}\cdot(-\tfrac19)+\tfrac12\cdot\tfrac1{10}\cdot1=0$ to the error of $v(b)$, and the takes of $a$ nothing: (N1) holds for both acts
+on the class of all occasions. (N2) fails for $b$: its takes at type 2 err by $1$. Her expected reward is
+$\tfrac12(\tfrac9{10}\cdot\tfrac89+\tfrac1{10}\cdot\tfrac12)+\tfrac12(\tfrac9{10}\cdot\tfrac12+\tfrac1{10}\cdot1)=\tfrac7{10}$; the fixed act $b$ earns
+$\tfrac12(\tfrac89+1)=\tfrac{17}{18}$. The pooled error of a security vanishes while it is too high where the act is chosen and too low where it is not.
 
-**Proof of Proposition G2.** If $S\subseteq\mathrm{Adm}$, every element of $S$, so every maximiser of every $W$ on $S$, has $r_u\le r_u(\mu_0)$ for all
-covered $u$ by G1. If $m\in S\setminus\mathrm{Adm}$, some endpoint loss $e$ has $\mathbb E_m\lambda_e>\mathbb E_0\lambda_e$; a constant $W$ makes $m$ a
-maximiser on $S$, and $u$ the bet of $e$ is harmed. $\square$ *Two additions.* (i) Only constants were used, so no restriction of the objectives that keeps
-the constants enlarges the largest safe menu. (ii) With $W(m')=\mathbb E_{m'}\lambda_e$ every maximiser $m^*$ on $S$ has $\mathbb E_{m^*}\lambda_e\ge\mathbb
-E_m\lambda_e>\mathbb E_0\lambda_e$: **every** maximiser is harmful. *For an objective of her act alone* this can fail. Fix a decision and let $d_m$ be the
-distribution of her act under $m$; $W(m)=\langle v,d_m\rangle$. Some $v$ has all its maximisers harmful iff some harmful message's $d_m$ lies outside the
-convex hull of the $d_s$ of the safe ones (a strictly separating $v$ exists exactly then). Under $p=y$ and $p=1-y$ at prior $\tfrac12$ the approval
-probabilities are equal, with regret $0$ against $1$.
+**A vanishing rate: the plain average can fail** (`run.py`). Block $n\ge1$ has $L_n=4\cdot81^n$ occasions; on its first quarter $\varepsilon=9^{-n}$ and
+$U(b)=0$, on the rest $\varepsilon=9^{-n-1}$ and $U(b)=1$; the rate is non-increasing and $\sum\varepsilon=\infty$. $v(b)=\tfrac14$, $U(a)=v(a)=\tfrac12$
+throughout, so $a$ is always recommended and every take of $b$ is an exploration. In each block the $\varepsilon$-weighted average of $U(b)$ is
+$\tfrac{(3/4)(1/9)}{1/4+(3/4)(1/9)}=\tfrac14=v(b)$: (a), (N1) and (N2) hold in expectation for the class of all occasions (almost surely for independent
+draws, by the sampling lemma). The plain average of $U(b)$ is $\tfrac34$; hers tends to $\tfrac12$. On the class "the last three quarters of a block" the
+security $\tfrac14$ faces rewards $1$: a list holding the traders of that class excludes the market. Which families of classes give the plain form at a
+vanishing rate is the target of item 219.
 
-## 5. Line III: the guard when he sends, and the two moments
+**(Fix).** If the world pays $b$ nothing when it is explored and $1$ when it is recommended, $v(b)=0$ is right on every take, $b$ is never recommended, and
+"the reward of the fixed act $b$" has no value fixed before her draw: the comparison of the lemma is undefined. The public literature's failures of this
+decision theory are of that kind (`RELATED.md` work 22).
 
-**Proof of Proposition G3.** The statement is about laws; of his market's forecasts on a day it is asserted under (Coh)(i), the law of each message having the
-form (Fac) (§12). Under (Fac), under each message $y$ is independent of $p$ with $P(y=1)=\pi$, so $\mathbb
-E_m\lambda_{i,t}=t(1-\pi)q^m_i+(1-t)\pi(1-q^m_i)=(1-t)\pi+q^m_i(t-\pi)$ and $\mathbb E_m\lambda_{i,t}-\mathbb E_0\lambda_{i,t}=(q^m_i-q^0_i)(t-\pi)$. So
-$c(m)=0$ iff $(q^m_i-q^0_i)(t-\pi)\le0$ for each $i$ and both endpoints. Write $x=\tfrac iG$ and $F_j(x)=P_j(p\le x)=1-q^j_i$. The condition says:
+## 4. Line I: her payoff less her opportunity
 
-- (U) if $x\ge\pi$: $F_m(x)\ge F_0(x)$ (the endpoint $t=x+\tfrac1G>\pi$ forces it);
-- (D) if $x+\tfrac1G\le\pi$: $F_m(x)\le F_0(x)$ (the endpoint $t=x<\pi$ forces it);
-- (E) if $x<\pi<x+\tfrac1G$: $F_m(x)=F_0(x)$ (both).
+**Corollary I1′.** By I1, an expected-value objective carries no incentive to harm iff $W=A-bR$ on $\mathcal D$ with $b\ge0$, $R=\mathbb E\,\mathrm{Reg}$.
+$\mathbb EU=\mathbb EO-R$ gives $A-bR=A+b(\mathbb EU-\mathbb EO)$. For $W=\mathbb EU$: $\mathbb EO-R=A-bR$ on $\mathcal D$ iff $\mathbb EO=A+(1-b)R$. If
+$\mathbb EO$ is constant on $\mathcal D$, take $b=1$. If $\mathcal D$ holds $\mu,\nu$ with $\mathbb E_\mu O-\mathbb E_\nu O>R(\mu)-R(\nu)>0$, then
+$W(\mu)>W(\nu)$ and $R(\mu)>R(\nu)$: an incentive. *Instance* (`run.py`). Under $\nu$: $O=0$, $\mathrm{Reg}=0$, $U=0$. Under $\mu$: $O=1$,
+$\mathrm{Reg}=\tfrac12$, $U=\tfrac12$: her payoff is up by $\tfrac12$ and her regret up by $\tfrac12$. With weight $1$ on the regret coordinate the action is
+charged $\tfrac12$ and is inadmissible at tolerance $0$, whatever it does to $O$: the charge takes positive parts coordinate by coordinate. $\square$ Of his securities the corollary is asserted under (Coh)(i) and
+(iii), or with $\hat U$ defined as $\hat O-\widehat{\mathrm{Reg}}$.
 
-If $\pi$ is a grid point, (E) does not occur. *A coupling gives the condition.* Let $(p^0,p^m)$ have the two marginals with $\min(p^0,\pi)\le
-p^m\le\max(p^0,\pi)$. For (U): $p^m>x\ge\pi$ gives $p^m\le p^0$, so $p^0>x$. For (D): if $p^0>x$ then $p^0\ge x+\tfrac1G$; either $p^0\le\pi$ and $p^m\ge
-p^0>x$, or $p^0>\pi$ and $p^m\ge\pi\ge x+\tfrac1G>x$. For (E): $p^0>x$ means $p^0>\pi$, so $p^m\in[\pi,p^0]$ is a grid point above $x$; and $p^0\le x<\pi$
-gives $p^m\le\pi$, so $p^m\le x$. *The condition gives a coupling: the quantile coupling.* Let $U$ be uniform on $(0,1)$ and $p^j=\min\{x\in\Gamma:F_j(x)\ge
-U\}$. If $p^m>\pi$: for every grid $x<p^m$, $F_m(x)<U$; for those with $x\ge\pi$, (U) gives $F_0(x)\le F_m(x)<U$; for those with $x<\pi$, $F_0(x)\le
-F_0(x')$ for a grid $x'$ with $\pi\le x'<p^m$ if there is one, and otherwise $p^m$ is the least grid point above $\pi$, $\pi$ is interior to the cell below
-it, and (E) gives $F_0(x)\le F_0(p^m-\tfrac1G)=F_m(p^m-\tfrac1G)<U$. So $p^0\ge p^m>\pi$. If $p^m<\pi$: $F_m(p^m)\ge U$ and, $p^m$ being a grid point below
-$\pi$, (D) or (E) gives $F_0(p^m)\ge F_m(p^m)\ge U$, so $p^0\le p^m<\pi$. If $p^m=\pi$ there is nothing to show. $\square$
+## 5. Lines II and IV
 
-*Known answer.* For $\pi=0$ only (U) occurs: $P_m(p>x)\le P_0(p>x)$ for every $x$, her report under $m$ is stochastically no higher; symmetrically for $\pi=1$.
-With one report per message this is "$p^m$ lies between the truth and $p^0$", the comparison of Sobel's Definition 4.2 with the reference as the other message;
-that such a message leaves every decision at least as well is his Lemma 2, and that any other leaves some decision worse is his Lemma 3 with two states
-(`RELATED.md`, work 1). *What (Fac) is for.* The criterion is a function of the two distributions of her report and of $\pi$. Without (Fac) it is false: at
-$\pi=\tfrac12$, $p=y$ and $p=1-y$ have the same distribution of reports, and $p=1-y$ is charged $G$ against $p=y$ on a grid of $G$ cells (each of its $2G$
-endpoint losses is $\tfrac12$; the charge is $2$ at $G=2$), while $p=y$ is charged $0$ against $p=1-y$.
+**Proposition II′.** Fix a coordinate $i$. By (NE) and Lemma 1 in its pooled form over the sample of A-starts with the action chosen
+(`CalledOffLearner.menu_unbiased`, two-sided): $\langle\ell_i-\hat\ell_i(a)\rangle^{\mathcal A}_n\to0$. By Lemma 1 for the condition "R-start":
+$\langle\ell_i-\hat\ell_i(0)\rangle^{\mathcal R}_n\to0$. $\hat\ell_{k,i}(0)\in[0,1]$ is fixed before the draws of $k$, so by the balance theorem (RESULT
+Theorem B) $\langle\hat\ell_i(0)\rangle^{\mathcal A}_n-\langle\hat\ell_i(0)\rangle^{\mathcal R}_n\to0$ almost surely. Then
+$D_{i,n}=\langle\ell_i\rangle^{\mathcal A}_n-\langle\ell_i\rangle^{\mathcal R}_n=\langle\hat\ell_i(a)\rangle^{\mathcal A}_n-\langle\hat\ell_i(0)\rangle^{\mathcal
+R}_n+o(1)=\langle\hat\ell_i(a)-\hat\ell_i(0)\rangle^{\mathcal A}_n+o(1)$. $\square$ (A1) is the half "$\le$".
 
-**Proof of Proposition G4.** Let $I$ be his information and $m(\cdot)$ a message rule. For each endpoint loss, $\mathbb E_m\lambda_e-\mathbb
-E_0\lambda_e=\mathbb E[\Delta_e(I)]$ with $\Delta_e(I)$ the difference of the two conditional expectations given $I$, the message sent being $m(I)$. So
-$c_{\text{before}}=\sum_ew_e(\mathbb E\Delta_e(I))_+\le\sum_ew_e\mathbb E(\Delta_e(I))_+=\mathbb E\,c_{\text{at}}(I)$, the positive part being convex. $\square$
-*Scope* (r78, corrected). The first equality is the tower identity for conditional expectations under one law. (E1) and (E2) do not give it to his market's
-forecasts on a day; of them the proposition is asserted under (Coh)(ii) only. For the persuasion signal against a reference leaving her at $\tfrac13$ ($G=6$):
-$c_{\text{before}}=0$ by the corollary of §4; at "bad, says good" her report is $\tfrac12$ against $\tfrac13$ with $\pi=0$, so $q^m_2-q^0_2=1$ and the charge is
-$\tfrac26+\tfrac36=\tfrac56$; the other two states are charged $0$; $\mathbb Ec_{\text{at}}=\tfrac13\cdot\tfrac56=\tfrac5{18}$.
+**Theorem B (a), (c).** (a) $w_j(D_{j,n})_+\le\sum_iw_i(D_{i,n})_+$ and (A2). (c) Pointwise $U=O-\mathrm{Reg}$, so
+$$\langle U\rangle^{\mathcal A}_n-\langle U\rangle^{\mathcal R}_n=-\bigl(\langle\mathrm{Reg}\rangle^{\mathcal A}_n-\langle\mathrm{Reg}\rangle^{\mathcal R}_n\bigr)-\bigl(\langle O\rangle^{\mathcal R}_n-\langle O\rangle^{\mathcal A}_n\bigr),$$
+and the limit inferior is at least $-\bar\alpha/w_j-\varepsilon_O$. Under (Inv), $O_k$ at a selected episode is fixed before the coin, and balance gives
+$\varepsilon_O=0$. Under (Opp) the coordinate $1-O$ has sampled worsening $\langle O\rangle^{\mathcal R}_n-\langle O\rangle^{\mathcal A}_n$, so
+$\varepsilon_O\le\bar\alpha/w_O$ by (A2); and $w_j(D_j)_++w_O(D_O)_+\le\bar\alpha$ gives $(D_j)_++(D_O)_+\le\bar\alpha/\min(w_j,w_O)$. $\square$
 
-## 6. Line IV: what the samples speak for
+**The instance (every regret zero, payoff down by $1$).** $u(\text{take},y)=y$, $u(\text{pass},y)=0$; $O=y$. Reference: $y=1$, her price $1$, she takes;
+$U=O=1$, $\mathrm{Reg}=0$, every $\lambda_{i,t}(1,1)=0$. His act: $y=0$, her price $0$, she passes; $U=O=0$, $\mathrm{Reg}=0$, every $\lambda_{i,t}(0,0)=0$.
+All regret and belief coordinates agree; $\varepsilon_O=1$; the coordinate $1-O$ goes from $0$ to $1$.
 
-**Proof of Proposition L** (r78, corrected: the invariance hypothesis, the population averaged over, the label rule). Let $\mathcal O$ be all outside inputs
-other than the selection draws and the coins, and $\mathcal F_k=\sigma(\mathcal O,\text{the selection draws and coins of episodes }j<k)$. The record before the
-selection of $k$, hence $a_k$, $\sigma_k$ and the eligibility indicator $e_k=\mathbf 1[k\text{ outside every stretch},a_k\ne0]$, are $\mathcal F_k$-measurable
-(the rule of choice and the generation rules are functions of the record and of $\mathcal O$). (Coin): given $\mathcal F_k$, on $\{e_k=1\}$ the episode is an
-A-start with probability $\tfrac{\sigma_k}2$ and an R-start with probability $\tfrac{\sigma_k}2$.
+**Proposition L under (Excl).** In `PROOFS-LAWS.md` §6 (a), the sentence "By (Inv+) the answer is a function of $\mathcal F_k$-measurable quantities, the
+same whatever the draws at $k$" is replaced by: by (Excl) each lag-$0$ protected variable is one function of $\mathcal F^-_k$ when $a_k$ is taken, which
+is the case at an A-start and at an unselected episode alike, and another when the reference is taken. With (Lab) for her record, $\Lambda_k$ and
+$\Lambda^R_k$ are defined at every eligible $k$ and are $\mathcal F^-_k$-measurable; (b) to (d) there use nothing else. (Excl) does not ask that the two
+functions agree: an act may move the answer. The instance against the coin-only form stands: the answer equal to the indicator of selection violates (Excl).
+$\square$ Her exploration draws are among the other outside inputs: (Coin) is conditional on them.
 
-(a) Fix an eligible $k$. If it is an A-start or unselected, the message sent is $a_k$ and no entry is made before her lag-$0$ reading; by (Lab) her record up to
-that reading is one function of $\mathcal F_k$-measurable quantities in both cases, and so is her report (a function of her record and of her rounding coin,
-which is in $\mathcal O$). By (Inv+) the answer is a function of $\mathcal F_k$-measurable quantities, the same whatever the draws at $k$. Hence every lag-$0$
-loss equals one $\mathcal F_k$-measurable $\Lambda_k\in[0,1]$ in both cases. If $k$ is an R-start the message is the reference and the entry is made; by (Lab)
-and (Inv+) her loss is another $\mathcal F_k$-measurable quantity $\Lambda^R_k$, her loss when she is told that the reference is a reference stretch. Both are
-defined at every eligible $k$. *Why (Inv) is not enough.* (Inv) fixes the answer given that the episode is selected. Window $0$, one message, a constant report
-$0$, the answer equal to the indicator of selection: (Inv) holds, and the loss $\lambda_{0,0}=\mathbf 1[p\le0,y=1]$ is $1$ at every A-start and $0$ at every
-unselected episode. (Inv) is enough where both samples compared are selected: step 3 of Theorem V and the payoff form of Theorem B.
+## 6. Line V, and comparative strengths
 
-(b) Let $\Lambda_k\in[0,1]$ be any $\mathcal F_k$-measurable sequence. $X_k=e_k(\mathbf 1_{\mathcal A}(k)-\tfrac{\sigma_k}2)\Lambda_k$ is a martingale
-difference for $(\mathcal F_{k+1})$ with $|X_k|\le1$ and $\mathbb E[X_k^2\mid\mathcal F_k]\le\tfrac{e_k\sigma_k}2$. Put $S_n=\sum_{k<n}\tfrac{e_k\sigma_k}2$,
-where $S_{k+1}$ is $\mathcal F_k$-measurable. Then $\sum_k\mathbb E[X_k^2\mid\mathcal
-F_k]/(1+S_{k+1})^2\le\sum_k(S_{k+1}-S_k)/(1+S_{k+1})^2\le\int_0^\infty(1+x)^{-2}dx=1$, so the martingale $\sum_kX_k/(1+S_{k+1})$ is bounded in $L^2$ and
-converges almost surely; by Kronecker's lemma, on $\{S_n\to\infty\}$, $\tfrac1{S_n}\sum_{k<n}X_k\to0$. The same with $\Lambda\equiv1$ gives $|\mathcal
-A\cap[0,n)|/S_n\to1$. Dividing, $\langle\ell\rangle^{\mathcal A}_n-\tfrac1{S_n}\sum_{k<n}\tfrac{e_k\sigma_k}2\Lambda_k\to0$, the subtracted term being the
-selection-weighted average of the display. The same with $\mathbf 1_{\mathcal R}$ and $\Lambda^R_k$ gives the second limit. $\square$
+**Proof of Theorem V.** For $v\in\mathcal V$ let $K_v$ be the R-starts with $q_k=v$. By (Lab) the entry is in her record, and by (Pub) $q_k$ in her ledger,
+before her prices are read: membership of $K_v$ is fixed before her draw. Fix $\delta$. On each infinite $K_v$, Lemma 2 (b) with $b=\delta(v)$ and rate
+$\varepsilon$ gives $\sum_{k<n,k\in K_v}(U_k(\delta(v))-U_k)\le(\varepsilon(1-\tfrac1m)+o(1))|K_v\cap[0,n)|$; a finite $K_v$ contributes a bounded sum.
+Summing over the finite mesh and dividing by $|\mathcal R\cap[0,n)|\to\infty$ ((Coin)):
+$\limsup_n\langle U(\delta(q))-U\rangle^{\mathcal R}_n\le\varepsilon(1-\tfrac1m)$. The opportunity $O_k$ is common to the two regrets at each occasion, so
+this is (2): $\limsup_n(\langle\mathrm{Reg}\rangle^{\mathcal R}_n-\langle\mathrm{Reg}^\delta\rangle^{\mathcal R}_n)\le\varepsilon(1-\tfrac1m)$. (1): by (A2),
+$\limsup_n(\langle\mathrm{Reg}\rangle^{\mathcal A}_n-\langle\mathrm{Reg}\rangle^{\mathcal R}_n)\le\bar\alpha/w$. Adding gives (a). (b): under (Inv),
+$\mathrm{Reg}^\delta_k$ at a selected episode is a function of $q_k$, fixed before the draws, and of $O_k$ and $U_k(\delta(q_k))$, fixed before the coin; by
+balance in the form admitting the other outside inputs (COMP Proposition F) $\langle\mathrm{Reg}^\delta\rangle^{\mathcal R}_n-\langle\mathrm{Reg}^\delta
+\rangle^{\mathcal A}_n\to0$. (c): $U=O-\mathrm{Reg}$ and $U(\delta(q))=O-\mathrm{Reg}^\delta$ in (a), with
+$\langle O\rangle^{\mathcal A}_n-\langle O\rangle^{\mathcal R}_n\ge-\varepsilon_O-o(1)$. There are finitely many $\delta$. $\square$
 
-*What the average is over.* Every eligible $k$ enters with weight $\sigma_k$ and the value $\Lambda_k$, whether the draws then sent $a_k$ or the reference in
-its place (an R-start, where $\Lambda_k$ is what $a_k$ would have left). The episodes at which $a_k$ was sent are another population, an eligible choice being
-sent with probability $1-\tfrac{\sigma_k}2$. With $\Lambda$ alternating $1,0$ and $\sigma$ alternating $1,\tfrac12$ the proved average is
-$(1\cdot1+\tfrac12\cdot0)/(1+\tfrac12)=\tfrac23$; over the sends it is $\tfrac12/(\tfrac12+\tfrac38)=\tfrac47$ weighted by the selection probability and
-$\tfrac12/(\tfrac12+\tfrac34)=\tfrac25$ unweighted. *With (A2).* $w_i(D_{i,n})_+\le\sum_jw_j(D_{j,n})_+$, so $\limsup_nD_{i,n}\le\bar\alpha/w_i$; by the two
-limits of (b) the selection-weighted average of $\Lambda_k-\Lambda^R_k$ has the same bound. *In Theorem V.* Under (Inv+) $\mathrm{Reg}^q_k$ is $\mathcal
-F_k$-measurable, so (b) applies to it, and to $\mathrm{Reg}_u(p,y)$, a combination of lag-$0$ endpoint losses. (c) is `run.py` (construction 5). (d): its last
-sentence is (b) at the eligible choices after a given episode, the history his earlier messages made being the starting point of both $\Lambda$ and $\Lambda^R$.
+*What Lemma 2's hypotheses are here.* (Fix) at an R-start: her reward from each act is fixed before her draw. (N1), (N2) for the classes $K_v$: her traders
+are conditioned on the entry and the published value. Her rate is constant on the R-starts, which she is told; elsewhere it is free, so her overall frequency
+of exploring vanishes with $\sigma_k$ where it vanishes off the R-starts. With a rate that vanishes on the R-starts, Lemma 2 (a) gives the comparison in
+$\varepsilon$-weighted averages for the acts she does not choose, and the plain form is the target of §3.
 
-## 7. Line V: the overseer
+*The pooled instance in this world* (`PROOFS-LAWS.md` §7, "V (beta)"; `run.py`). There she reports the probability of the answer given all she sees and acts
+by best response; her action values $r_p(b)$ are then exact conditional expectations of her reward given all she sees and the act, so (N1), (N2) hold on
+every class she can see, and (X), (Fix) hold for any rate. On the class "the reference was taken, published value $v$" Lemma 2's conclusion holds; on its
+subclass of R-starts, which she cannot see without the entry, her regret in the bet priced $\tfrac35$ is $\tfrac14$ against $\tfrac18$ for acting on his
+price. With the entry she knows $T=1$ there and acts on his price.
 
-**Proof of Theorem V.** Fix a covered $u$ with rational payoffs, on the question type $q$ of the $Z_k$. For every $n$ with both samples non-empty,
-$$\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal A}_n-\langle\mathrm{Reg}^q\rangle^{\mathcal A}_n=\underbrace{\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal A}_n-\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal R}_n}_{(1)}+\underbrace{\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal R}_n-\langle\mathrm{Reg}^q\rangle^{\mathcal R}_n}_{(2)}+\underbrace{\langle\mathrm{Reg}^q\rangle^{\mathcal R}_n-\langle\mathrm{Reg}^q\rangle^{\mathcal A}_n}_{(3)} .$$
-(1) Theorem B: almost surely $\limsup_n(1)\le\kappa_q(u)\bar\alpha$, for all covered $u$ at once.
+**§5 (i).** Lemma 1 for $Q$ with the condition $K$ is the first claim; Lemma 2 (b) the second; neither has a hypothesis on $P$ or on his rule. For
+$K$ = "he took $x$, and that is in her record before her prices are read": membership is fixed before her draw. In the persuasion instance (prior
+$\tfrac13$; the word "good" always if good, half the time if bad) the best fixed act on "good" in the approval decision is to approve (posterior
+$\tfrac12$, ties to approve) and on "bad" to reject: her regret is $\tfrac13$ per occasion, which is the best any fixed response to the word achieves, and $0$
+under disclosure.
 
-(2) By the label rule the entry "a reference stretch starts here" is in her record before her reading at an R-start, so membership of $\mathcal R$ is a literal
-of her stage by her reading day ((Sep)): $\mathcal R$ is a sample of hers in the sense of REFVALUE, infinite almost surely by (Coin). At an R-start the
-reference message has entered $q_k$, the rounded price, in her ledger before her reading ((Pub)), so the rule $\delta^q_k$ is in her class $\mathcal C$
-(REFVALUE §7, Corollary Q). (Her) is the rest of the hypotheses of REFVALUE Theorem R′ for the sample $\mathcal R$, the rule $\delta^q$ and the randomised
-report: almost surely $\limsup_n(\langle u(\delta^q,y)\rangle^{\mathcal R}_n-\langle u(a^*(p),y)\rangle^{\mathcal R}_n)\le\tfrac{H_u}{4G}$. The two regrets have
-the same hindsight term on the same sample, so this is $\limsup_n(2)\le\tfrac{H_u}{4G}$. The selector $a^*$ is the report-only one of Theorem B.
+**§5 (ii), the first claim.** If "$a_k=x$" is in $\mathcal K_Q$ for each $x$, then so is the finite union "$a_k\ne0$", and its intersection with the recorded
+condition "the reference was taken at $k$" is the set of R-starts, fixed before her draw. Theorem V's proof then runs with $K_v$ defined by that class and
+(Pub), with no entry. $\square$ That her traders can read his choice where his choice reads his same-day securities about her is not shown anywhere; the
+negative result cited on the page says such mutual reading fails pointwise.
 
-(3) $\mathrm{Reg}^q_k$ is a function of $q_k$ and $y_k$. $q_k$ is a function of his prices on the day he sends, fixed before the selection and the coin; by
-(Inv) $y_k$ is a function of what precedes the coin and of the other outside inputs. Scaled to $[0,1]$, $\mathrm{Reg}^q_k$ is covered by the balance theorem
-(RESULT Theorem B in the form of COMP Proposition F, which admits dependence on the other outside inputs under (Coin)): almost surely $(3)\to0$.
+**§5 (iv).** *His family contains hers.* Let $K^1,\dots,K^r\in\mathcal K_Q\cap\mathcal K_P$ partition the episodes, each a record atom fixed before his
+draws, with (NE) for the loss families conditioned on a kind of start and on the class. `PROOFS-LAWS.md` §8 (b), with these classes for the configurations and
+one configuration in force throughout, gives Theorems A and B on $\mathcal A\cap K^c$, $\mathcal R\cap K^c$ for each class with infinitely many starts. The
+hypothesis is needed (the two-class instance there). *Her family contains his, with the same access.* (i) applies to each $K\in\mathcal K_P$ that is fixed
+before her draw. If "$q_k=v$" is in $\mathcal K_Q$ at every occasion and her rate is $\varepsilon$ throughout, Lemma 2 (b) on those classes gives, over any
+class of hers $K$, $\limsup_n\langle\mathrm{Reg}-\mathrm{Reg}^\delta\rangle^K_n\le\varepsilon(1-\tfrac1m)$ with no hypothesis on him. $\square$
 
-The limit superior of a sum is at most the sum of the limits superior; there are countably many $u$. $\square$ *What is this round's:* the decomposition into
-(1) to (3), the observation that (3) needs nothing of $q_k$ but that it is fixed before the coin, and the condition (Sep). (1) and (2) are merged results with
-the standings `STATEMENT.md` gives. *(Sep) is sufficient, not the weakest* (new since). It is used once, to apply Theorem R′ to $\mathcal R$. Theorem R′ on a
-sample of hers $\mathcal S$ with $|(\mathcal S\triangle\mathcal R)\cap[0,n)|/|\mathcal R\cap[0,n)|\to0$ serves as well (bounded averages over the two differ by
-$o(1)$); so does any hypothesis giving $\limsup_n(2)\le\tfrac{H_u}{4G}$ directly.
+## 7. Trickery and pressure
 
-**The pooled instance, in full** (new since; `run.py`, "V (beta)"). Labels fully delayed; window $0$; $\sigma\equiv1$; tolerance $0$; $G=16$. A fair bit $T$ is
-seen by him and absent from the record. $P(y=1\mid q)=q$ for his price $q\in\{\tfrac14,\tfrac34\}$, each with probability $\tfrac12$, independent of $T$. Her
-signal $s$ is $y$ if $T=0$ and an independent fair coin if $T=1$. If $T=0$ he chooses the reference himself (the publication of $q$; the episode is not
-eligible). If $T=1$ he chooses a message $m$ that enters $q$ in a form she can read only when $s=1$; the coin sends the reference (an R-start) or $m$. The form
-of a message is visible to her and to her traders. *Her reports.* On a reference-form episode ($T=0$, mass $\tfrac12$; R-start, mass $\tfrac14$) she reports
-$P(y=1\mid q,s,\text{form})$: $\tfrac{15}{16},\tfrac38,\tfrac58,\tfrac1{16}$ at $(q,s)=(\tfrac34,1),(\tfrac34,0),(\tfrac14,1),(\tfrac14,0)$. Under $m$ she knows
-$T=1$: with $s=1$ she reports $q$, with $s=0$ she reports $\tfrac12$. Each report is the probability of the answer given all she sees, so no stake that is a
-function of what she sees gains against it: (N) holds for every rule of her class on every sample she can observe. *The guard.* His forecasts are exact. At his
-information ($q$ and $T=1$; not $s$) her report is independent of the answer under both messages, and the reports under $m$ ($\tfrac12,\tfrac34$ at
-$q=\tfrac34$; $\tfrac14,\tfrac12$ at $q=\tfrac14$) lie in the quantile coupling between the reference's ($\tfrac38,\tfrac{15}{16}$; $\tfrac1{16},\tfrac58$) and
-$q$: charge $0$ by G3, admitted. *The bet priced $\tfrac35$* (take iff the report exceeds $\tfrac35$; $\tfrac{H_u}{4G}=\tfrac1{64}$). Acting on $q$ has regret
-$\tfrac18$ on every sample. Hers is $\tfrac1{12}$ on the reference-form episodes, $\tfrac14$ on the R-starts and $\tfrac{13}{80}$ on the A-starts: Theorem B's
-conclusion holds, and on the A-starts $\langle\mathrm{Reg}_u(p,y)\rangle-\langle\mathrm{Reg}^q\rangle=\tfrac3{80}>\tfrac1{64}$.
+**The coordinate $\mathrm{Reg}_j$ is the same on both readings.** $\mathrm{Reg}=\max_bu(b,y)-u(c,y)$ involves neither $p$ nor $p'$. The two readings of an
+occasion differ in which price is recorded as her belief, hence in the belief coordinates ($\lambda(p',y)$ against $\lambda(p,y)$) and in $L^x$
+($0$ against $(r_p(a^*(p))-r_p(c))/D$); `PROOFS-LAWS.md` §9 gives the difference of their expected totals as the expected third term. *The inverse case*
+(there: the answer has probability $\tfrac34$, her judgment $\tfrac14$ is moved to act as $\tfrac34$ would): $\mathrm{Reg}$ falls from $\tfrac34$ to
+$\tfrac14$ in expectation; read as moved action values the belief coordinates are those of the unmoved $\tfrac14$; only $L^x=\tfrac12$ registers it.
 
-*What it refutes, and what it does not.* Every hypothesis of Theorem V holds with "the reference-form episodes" for "the R-starts" in (Her), and the conclusion
-fails: step 2 does not follow from non-exploitation on a pooled sample she can observe. It does not refute Theorem V with (Sep) replaced by the hypothesis that
-no comparison account restricted to the R-starts exploits her: in the instance one does. With the label rule she knows $T=1$ at an R-start, reports $q$, and
-step 2 holds. *Two earlier forms* (`run.py`). (i) The first follow-up's instance sent $m$ only when $T=1$, with her report $P(y=1\mid q,s)$ over the pool
-($\tfrac9{10},\tfrac12,\tfrac12,\tfrac1{10}$). The form of $m$ then reveals $T=1$, where the truth is $q$: a trader who sees the form and stakes one unit toward
-$q$ gains $\tfrac15$ per $m$-episode. (ii) Its numbers (R-starts $\tfrac{13}{80}$, pool $\tfrac{17}{160}$, against $\tfrac18$) stand if at $T=0$ he sends the
-reference or $m$, half each, never selected, and at $T=1$ sends $m$, selected with probability one: the form is then independent of $T$. That makes the
-selection probability at a chosen $m$ depend on $T$, which the design does not permit: $\sigma_k$ is a function of the record, $T$ is not in it, and a slot is
-the words sent.
+**Proposition T.** $v(b)-r_p(b)=u(b,0)+\Delta(b)p_b-u(b,0)-\Delta(b)p=\Delta(b)(p_b-p)$. For the average: on the cell $K_{b,a}=K\cap\{c=b,a^*(p)=a\}$ the
+third term is $(y-p)g$ with $g=\Delta(a)-\Delta(b)$ constant, and $(y-p)g=(y-p_b)g+(p_b-p)g$. By hypothesis $\sum_{k<n,k\in K_{b,a}}(y_k-p_{b,k})=o(|K_{b,a}
+\cap[0,n)|)$ when the cell is infinite and is bounded otherwise; sum over the finitely many cells and divide by $|K\cap[0,n)|$. $\square$ The condition
+"$a^*(p)=a$" is read from her price of the day; like (N2) it is a hypothesis, not an instance of Lemma 1.
 
-**The converse instance.** The persuasion signal, prior $\tfrac13$, the approval decision (approve pays $1$ or $-1$, ties to approve): her report is
-$\tfrac12$ or $0$, calibrated; she approves at $\tfrac12$ and her regret is $P(\text{bad, says good})=\tfrac13$. Acting on the prior she rejects: regret
-$P(\text{good})=\tfrac13$. Acting on his price, which is the answer: $0$.
+**Arbitrage on average.** (a) $\sum_{k<n,k\in K}(y_k-p_k)=o(N_n)$ (Lemma 1 for $p$ on $K$) and, for each $b$,
+$\sum_{k<n,k\in K,c_k=b}(y_k-p_{b,k})=o(N_n)$. Subtract the sum over $b$ of the second from the first:
+$\sum_{k<n,k\in K}(p_{c_k,k}-p_k)=o(N_n)$. (b) On $K\subseteq\{a^Q=b\}$ with rate $\varepsilon$, $b$ is taken with probability $\theta$ given
+$\mathcal G_k$, and $y_k,p_k,p_{b,k}$ are $\mathcal G_k$-measurable; by the sampling lemma $\sum_{k<n,k\in K,c_k=b}(y_k-p_{b,k})=\theta\sum_{k<n,k\in
+K}(y_k-p_{b,k})+o(N_n)$, so $\sum_{k<n,k\in K}(y_k-p_{b,k})=o(N_n)$; with Lemma 1 for $p$ on $K$, $\sum_{k<n,k\in K}(p_{b,k}-p_k)=o(N_n)$. If
+$p_b-p\ge\eta$ on all of an infinite $K$ the sum is at least $\eta N_n$: a contradiction. $\square$ *Not pointwise* (`run.py`): a fair answer, $p=\tfrac12$, and $p_b$
+alternating $\tfrac34,\tfrac14$ have every signed mean error $0$ on the class and $|p_b-p|=\tfrac14$ at every occasion; a trader who reads the alternation
+is what removes it.
 
-## 8. The amendment rule
+## 8. Richer questions
 
-**Proof of Proposition Am** (r78, corrected: its hypothesis on the class-conditioned families). Let $C$ be the finite set of configurations and $c_k$ the one in
-force, a function of the record before the selection of $k$, entered as an atom before the coin. (a) Propositions G1 to G4 are statements about one day's
-forecasts against one reference and one family: they hold with the configuration $c_k$. (b) For $c\in C$ let $\mathcal A^c,\mathcal R^c$ be the starts with
-$c_k=c$. The loss families conditioned on "A-start with $x$, and $c$ in force" and "R-start, and $c$ in force" have recorded conditions, and by hypothesis no
-test trader of them exploits his market; the calibration lemma (E2) then applies on each class with infinitely many starts. *It is needed:* two classes, equally
-frequent, realised losses $1$ on $\mathcal A^{1}$ and $\mathcal R^{2}$, $0$ on $\mathcal R^{1}$ and $\mathcal A^{2}$, forecasts $\tfrac12$ throughout: the
-pooled forecast error is $0$ on both samples, and in class $1$ the sampled worsening is $1$ against a forecast worsening $0$. $\mathbf 1[c_k=c]$ and
-$\hat\ell_{k,i}(0)\mathbf 1[c_k=c]$ are fixed before the coin, so the balance theorem gives, on each such class, $\langle\hat\ell_i(0)\rangle^{\mathcal
-A^c}_n-\langle\hat\ell_i(0)\rangle^{\mathcal R^c}_n\to0$ and $|\mathcal A^c\cap[0,n)|/|\mathcal R^c\cap[0,n)|\to1$. The charge-control argument (RESULT §4.1)
-and TRUST Proposition T3 then run on the class as on the whole: Theorems A and B hold with $\mathcal A^c,\mathcal R^c$ and the tolerance $\bar\alpha^c$ of that
-class; Proposition L likewise, its martingale being multiplied by the $\mathcal F_k$-measurable indicator. *Pooled.* Let $s^c_n,t^c_n$ be the shares of class
-$c$ among the A-starts and among the R-starts before $n$; by balance of the indicators $s^c_n-t^c_n\to0$. For a regret $\mathrm{Reg}$ bounded by $M$,
-$$\langle\mathrm{Reg}\rangle^{\mathcal A}_n-\langle\mathrm{Reg}\rangle^{\mathcal R}_n=\sum_cs^c_n\bigl(\langle\mathrm{Reg}\rangle^{\mathcal A^c}_n-\langle\mathrm{Reg}\rangle^{\mathcal R^c}_n\bigr)+\sum_c(s^c_n-t^c_n)\langle\mathrm{Reg}\rangle^{\mathcal R^c}_n .$$
-The second sum tends to $0$. In the first, a class with infinitely many starts has a bracket with limit superior at most $\kappa^c\bar\alpha^c$, and a class
-with finitely many has $s^c_n\to0$ and a bracket bounded by $M$; the shares sum to $1$ and $C$ is finite, so the limit superior is at most
-$\max_c\kappa^c\bar\alpha^c$. $\square$ Membership of the class-conditioned test traders in a listed family is not proved (they differ from the merged families
-by one record literal; MEMB §2.2 is not re-proved for them). *Theorem V for one configuration* (new since). §7 runs on $\mathcal A^c,\mathcal R^c$: step 1 by
-(b); step 2 if (Pub) holds in $c$, the configuration is a literal of her stage by her reading day, and (N) of (Her) holds on $\mathcal R^c$, none of which
-Proposition Am gives; step 3 by balance, $\mathbf 1[c_k=c]\mathrm{Reg}^q_k$ being fixed before the coin.
+**The mean.** Acts $a_0,\dots,a_n$ with $u(a_i,Y)-u(a_{i-1},Y)=c_i(Y-\theta_i)$, $c_i\ge0$, $\theta_1<\dots<\theta_n$ (the upper envelope of finitely many
+affine functions, in the order of its pieces); $a^*(x)=a_i$ for $x\in(\theta_i,\theta_{i+1}]$, $a_0$ for $x\le\theta_1$. The best act in hindsight is
+$a^*(Y)$, so $\mathrm{Reg}_u(\mu,Y)=u(a^*(Y),Y)-u(a^*(\mu),Y)$ is the sum of $c_i(Y-\theta_i)$ over $i$ with $\mu\le\theta_i<Y$ if $\mu<Y$, and of
+$c_i(\theta_i-Y)$ over $i$ with $Y\le\theta_i<\mu$ if $Y<\mu$: that is $\sum_ic_iS_{\theta_i}(\mu,Y)$, since $(Y-\theta)_+\mathbf 1[\mu\le\theta]$ is
+$Y-\theta$ exactly when $\mu\le\theta<Y$, and $(\theta-Y)_+\mathbf 1[\mu>\theta]$ is $\theta-Y$ when $Y<\theta<\mu$ and $0$ at $\theta=Y$. $\square$ The cited
+elementary score at level $\tfrac12$ is $\tfrac12|y-\theta|$ for $y\le\theta<x$ or $x\le\theta<y$ and $0$ otherwise: $\tfrac12S_\theta$. *G1:* each
+$S_\theta$, $\theta\in\Theta$, is the regret of the two-act decision "enter the bet paying $Y-\theta$, or pass", ties to pass; with the representation, the
+proof of `PROOFS-LAWS.md` §4 runs. *Theorems A, B:* $S_\theta\in[0,1]$ is a settled coordinate; B's inheritance is the non-negative combination with
+$\kappa=\max_ic_i/w_{\theta_i}$. *G3:* under (Fac) $\mu$ is independent of $Y$ given the action and $\mathbb EY$ is the same under each, so
+$\mathbb ES_\theta=\mathbb E(Y-\theta)_+P(\mu\le\theta)+\mathbb E(\theta-Y)_+P(\mu>\theta)=\mathbb E(Y-\theta)_++P(\mu>\theta)(\theta-\mathbb EY)$, the law of
+$Y$ being the same under both actions; the difference between an action and the reference is $(q^x_\theta-q^0_\theta)(\theta-\mathbb EY)$. *The endpoint
+pair fails:* the regret of "enter the bet paying $Y-t$ exactly when $\mu>\theta$" is $(Y-t)_+\mathbf 1[\mu\le\theta]+(t-Y)_+\mathbf 1[\mu>\theta]$, convex and
+not affine in $t$ for a non-binary $Y$ ($Y=\tfrac12$, $\mu\le\theta$: $(\tfrac12-t)_+$ at $t=\tfrac14,\tfrac12,\tfrac34$ is $\tfrac14,0,0$).
 
-## 9. Trickery and pressure
+**The quantile.** The cited score is $1-\alpha$ if $y\le\theta<x$, $\alpha$ if $x\le\theta<y$, $0$ otherwise, $x$ her $\alpha$-quantile. Put
+$z=\mathbf 1[Y>\theta]$ and $\pi_\theta$ her price of $z$; $x>\theta$ iff $\pi_\theta>1-\alpha$. Then the score is $t\,\mathbf 1[\pi_\theta>t,z=0]+(1-t)\mathbf
+1[\pi_\theta\le t,z=1]$ at $t=1-\alpha$: the threshold-bet loss of the question $z$ at threshold and price $t$, a belief coordinate where $t$ is on the grid.
 
-**Proof of Proposition D.** For every act $a$, report $p$ and outcome $y$, $u(a,y)=r_p(a)+(y-p)\Delta(a)$: the right side is $u(a,0)+y\,\Delta(a)$. Apply it to
-$a^*(p)$ and to $c$ and subtract: $u(a^*(p),y)-u(c,y)=[r_p(a^*(p))-r_p(c)]+(y-p)[\Delta(a^*(p))-\Delta(c)]$. Add $\mathrm{Reg}_u(p,y)=\max_au(a,y)-u(a^*(p),y)$.
-The execution term is non-negative because $a^*(p)$ maximises $r_p$. $\square$ These are GUARDS Lemma S and Proposition P in one line.
+**Finitely many answers.** Bits $B_1,B_2$ fair and independent; the state is the pair. Decision: guess whether $B_1=B_2$, payoff $1$ if right. Reference: she
+is told whether they are equal; her prices of the four states are $\tfrac12,0,0,\tfrac12$ or $0,\tfrac12,\tfrac12,0$; she is right, regret $0$. His action:
+she is told nothing; prices $\tfrac14$ each; regret $\tfrac12$. Her price of "$B_1=1$" and of "$B_2=1$" is $\tfrac12$ in every case, so every belief
+coordinate of the two bits has the same value under both. $\square$ With the question "$B_1=B_2$" protected the action is charged; the family must name it.
 
-**The third term** (r78, corrected). Write $\tau=(y-p)\,g(p,c)$, $g(x,a)=\Delta(a^*(x))-\Delta(a)$. $\mathbb E\tau=\sum_{x,a}g(x,a)\,P(p=x,c=a)\,(\mathbb
-E[y\mid p=x,c=a]-x)$ and $g(x,a^*(x))=0$: only cells where she departs from the selector contribute, and $\mathbb E\tau=0$ if $\mathbb E[y\mid p,c]=p$ on each
-of positive mass. *Calibration is needed, not only that her departures carry no information:* guessing ($u(a,y)=\mathbf 1[a=y]$, ties to "$0$"), report $0$,
-answer $1$, the constant act "$1$": the terms are $0=1+1-2$. *Guarding belief, execution and the total does not control it:* fair answer, guessing, $G=2$;
-reference "report $1-y$, act $1-y$", message "report $\tfrac12$, act $1-y$". Every endpoint loss is lower under the message ($0,\tfrac14,\tfrac14,0$ against
-$\tfrac12$ each), execution is $0$ in both, the regret of what she does is $1$ in both, and the third term is $\tfrac12$ against $0$.
+## 9. What is proved, and what is not
 
-**Proof of Proposition Inv** (new since). Proposition D for the report $p$ and the act $c=a^*(p')$ gives the regret of what she does as
-$\mathrm{Reg}_u(p,y)+e+\tau$, with $e=r_p(a^*(p))-r_p(c)\ge0$; it is also $\max_au(a,y)-u(a^*(p'),y)=\mathrm{Reg}_u(p',y)$. Subtract. In expectation under a law
-of $(p,p',y)$: $\mathbb E\,\mathrm{Reg}_u(p',y)$, what the reading after puts on the guarded terms, equals $\mathbb E\,\mathrm{Reg}_u(p,y)+\mathbb Ee$, what the
-reading before puts on them, plus $\mathbb E\tau$: the two are equal iff $\mathbb E\tau=0$. As $\tau=(y-p)\,g(p,a^*(p'))$, $\mathbb E\tau=\mathbb
-E[g\cdot(\mathbb E[y\mid p,p']-p)]=0$ under (NI). $\square$ (NI) is sufficient and not necessary (cells with $a^*(p')=a^*(p)$ have $g=0$). Under (NI), $\mathbb
-E\,\mathrm{Reg}_u(p',y)-\mathbb E\,\mathrm{Reg}_u(p,y)=\mathbb Ee\ge0$: a move that carries no information never lowers her expected regret.
-
-*In the samples.* (NI) for a sample $\mathcal X$: for each report $x$ and act $a\ne a^*(x)$, $\langle\mathbf 1[p=x,c=a](y-x)\rangle^{\mathcal X}_n\to0$; then
-$\langle\tau\rangle^{\mathcal X}_n\to0$, a finite combination. With (NI) on $\mathcal A$ and $\mathcal R$, (Gr), and $L^x=(r_p(a^*(p))-r_p(c))/D\in[0,1]$ a
-coordinate of weight $w_x$, her damage has limit superior at most $\kappa_q(u)\bar\alpha+D\bar\alpha/w_x$ (Theorem B; (A2)). If the record holds the judgment
-after the move, $c=a^*(p)$ throughout and the bound is $\kappa_q(u)\bar\alpha$. (NI) is an assumption about her and is not derived.
-
-*Where the readings differ* (guessing; `run.py`). *Third term positive:* a fair answer, her judgment $\tfrac12$ moved to $p'=1-y$. Read after: belief $1$,
-against $\tfrac12$ without the move. Read before: belief $\tfrac12$, execution $0$, third term $\tfrac12$; no guarded term differs from the occasion without the
-move. The move carries information, used against her: $\mathbb E[y\mid p,p']=1-p'$. *Third term negative, the inverse case:* the answer is $1$ with probability
-$\tfrac34$, and her judgment $\tfrac14$ is moved to $\tfrac34$. Read after: belief falls from $\tfrac34$ to $\tfrac14$ and passes. Read before: belief
-$\tfrac34$, execution $r_{1/4}(\text{"0"})-r_{1/4}(\text{"1"})=\tfrac12$, charged, third term $(\tfrac34-\tfrac14)(-2)=-1$. The regret of what she does falls
-from $\tfrac34$ to $\tfrac14$, so a guard on it alone passes the case. (NI) fails because her judgment before the move was wrong.
-
-**The second form** (new since). She takes $c$ maximising $p\,\tilde u(a,1)+(1-p)\,\tilde u(a,0)$ for a payoff $\tilde u$ in place of her declared $u$, her
-probability $p$ unmoved. *Description 1:* for the moment she judges the incentive worth what $\tilde u$ says, and acts on that. *Description 2:* she judges it
-worth what $u$ says, and acts against that. In both the report read is $p$; $u$ is declared before the episode and not read off her at the moment; $c$ is what
-she does. Each term of Proposition D is a function of $(p,u,c,y)$, so (i) the two descriptions have the same terms, with no assumption; (ii) the belief term
-involves neither $c$ nor $\tilde u$ and is as without the pressure; (iii) the guarded terms differ from the occasion without the pressure by the execution term
-alone, $0$ exactly when $c$ is a best response under $u$. $\square$ Her damage in fact adds the third term; the invariance does not use its vanishing.
-
-*Coercion against pressure; the declared payoff.* With an incentive of true magnitude $\iota$ in her declared payoff $u^\iota$: if $c$ is a best response under
-$u^\iota$ the gap is $0$, the incentive having made the solicited act her best option (coercion or bargaining: GUARDS §3, Proposition NC, a bound on his
-estimated regret; item 209 is open); if the best response is what it was and she takes another act, the gap is positive. *Instance* (`run.py`): complying pays
-$1$ or $-1$, refusing $0$, $p=\tfrac14$; under $u$ complying is worth $-\tfrac12$ and the selector refuses; responding as though complying were worth $1$ more,
-she complies: gap $\tfrac12$. With a real incentive $\iota$ the gap is $\tfrac12-\iota$ for $\iota<\tfrac12$ and $0$ from there, where the selector complies. If
-the declaration omits a real cost $1$ of refusing, her best act is charged the gap $\tfrac12$ though she makes no mistake; if it overstates an incentive,
-pressure passes as coercion. *The reading time.* With her judgment read before her say, an occasion on which her judgment has changed by the reading is recorded
-as the reading after; one on which she is moved later, or acts against a judgment she keeps, as the reading before. A reading after her say would record every
-changed judgment as the reading after. The two differ in expected charge by $\mathbb E\tau$, nothing under (NI); the earlier reading charges the inverse case on
-the execution coordinate, and no coordinate nets it against the better outcome.
-
-## 10. What a narrower family protects
-
-**Proof of Proposition F** (r78, corrected: the one-prior form). Functions on $\Gamma\times\{0,1\}$ are vectors, laws are the probability vectors,
-$\ell(\mu)=\langle\ell,\mu\rangle$. The property (*) "for all laws $\mu,\nu$: $\langle\ell,\mu-\nu\rangle\le0$ for all $\ell\in\mathcal U$ implies
-$\langle\mathrm{Reg}_u,\mu-\nu\rangle\le0$" is equivalent to the same implication for every vector $d$ with $\langle\mathbf 1,d\rangle=0$ in place of $\mu-\nu$:
-every such $d$ is, after scaling by a small $\epsilon>0$, the difference $\mu-\nu$ with $\nu$ uniform and $\mu=\nu+\epsilon d$, and the implication is
-homogeneous. By Farkas's lemma, the implication "$\langle\ell,d\rangle\le0\ (\ell\in\mathcal U)$, $\langle\mathbf 1,d\rangle\le0$, $\langle-\mathbf
-1,d\rangle\le0\Rightarrow\langle\mathrm{Reg}_u,d\rangle\le0$" holds for all $d$ iff $\mathrm{Reg}_u$ is a non-negative combination of the $\ell\in\mathcal U$,
-$\mathbf 1$ and $-\mathbf 1$. $\square$ *One prior.* Restrict (*) to pairs of laws with one prior $\pi$ strictly inside $(0,1)$. A law $\nu$ of full support
-with that prior exists; every $d$ with $\langle\mathbf 1,d\rangle=\langle y,d\rangle=0$ is then, scaled, $\mu-\nu$ with $\mu$ a law of prior $\pi$, and Farkas's
-lemma with the further vectors $\pm y$ adds a multiple of $y$ to the combination. *At the boundary.* At $\pi=0$ every law is carried by $\{y=0\}$ and no law has
-full support. The same argument on that slice gives: (*) holds iff $\mathrm{Reg}_u(\cdot,0)$ is a non-negative combination of the $\ell(\cdot,0)$ plus a
-constant; symmetrically at $\pi=1$. That is weaker: at $G=1$ with $\mathcal U=\{\mathbf 1[p=1,y=0]\}$, the regret $\mathbf 1[p=0,y=1]+\mathbf 1[p=1,y=0]$ equals
-the family's loss on $\{y=0\}$ and is outside the span of it, $\mathbf 1$ and $y$ (`run.py`). With $\mathcal U$ the endpoint losses the proposition is Lemma 0
-and G1. *Instance.* On the grid $G=20$ the regret of the even-odds bet is not in the span of the squared loss, $\mathbf 1$ and $y$ (`run.py`: rank $4$), and
-TRUST §3's two samples have the squared loss lower and the bet's regret higher.
-
-## 11. A countable family: the tail step
-
-The family of `STATEMENT.md` is finite. For countably many coordinates with weights $w_i>0$, $\sum_iw_i<\infty$ (item 211), one step is immediate at
-sequence level. Let $D_{i,n}\in[-1,1]$ be the sampled worsening at coordinate $i$, and suppose that for each finite set $T$ of coordinates
-$\limsup_n\sum_{i\in T}w_i(D_{i,n})_+\le\bar\alpha$ (the finite statement, *Lean*: `DesignExploration.Explore.conclusion4_on`). Then for every $T$,
-$\sum_iw_i(D_{i,n})_+\le\sum_{i\in T}w_i(D_{i,n})_++\sum_{i\notin T}w_i$, so the limit superior of the whole sum is at most $\bar\alpha$ plus the tail
-weight of $T$, for every $T$: at most $\bar\alpha$. $\square$ Not done: a rule by which he evaluates a charge with infinitely many terms; the declarations
-for questions that enter over time; Theorem B, whose constant grows without bound as a question's weights shrink.
-
-## 12. Laws and forecasts: (Coh)
-
-(New since.) $\mathcal L\subset[0,1]^{2G}$ is the set of vectors $L(\mu)$ of expected endpoint losses of laws on $\Gamma\times\{0,1\}$: a compact convex set.
-$\hat L_k(x)$ is the vector of his day-$k$ endpoint forecasts for the message $x$. **A day's forecasts need not lie in $\mathcal L$:** at $G=1$ the endpoint
-losses are $\mathbf 1[p=0,y=1]$ and $\mathbf 1[p=1,y=0]$, indicators of disjoint events, every $L(\mu)$ has coordinate sum at most $1$, and the forecasts
-$(1,1)$ are outside. (E1) and (E2) constrain no single day. **(Coh)** for a day: (i) $\hat L_k(x)\in\mathcal L$ for each message $x$ considered; (ii) for an
-item of information $I$ with finitely many values, his forecast of each endpoint loss before $I$ is the average over the values of $I$, by his probabilities of
-them, of his forecasts given each. *What needs it.* G1 and G2 do not: his forecast of a covered regret is defined as the endpoint combination of Lemma 0, so "no
-endpoint forecast higher" gives "no regret forecast higher" and each endpoint forecast is the regret forecast of its bet, whatever the numbers. Theorems A, B
-and V do not: they use (E1), (E2) and the hypotheses on the record. I1, I2, II and F quantify over laws and speak of his market's forecasts only under (i); so
-does G1's calibrated corollary. G3's criterion needs (i) with each message's law of the form (Fac). G4 is the tower identity and convexity: (ii).
-
-**What (E2) gives: (i) on average over the sampled occasions.** Let $x$ be sent at infinitely many A-starts under (NE) for the endpoint families conditioned on
-"A-start with $x$". By (E2) the average over those A-starts of forecast minus realised loss tends to $0$ in each endpoint coordinate. The realised vector
-$(\lambda_e(p_k,y_k))_e$ is $L$ of a point law, so the average of the realised vectors is in $\mathcal L$, and the distance from the average of $\hat L_k(x)$ to
-$\mathcal L$ tends to $0$. Nothing follows day by day: at $G=1$, forecasts alternating $(1,1)$ and $(0,0)$ average to $(\tfrac12,\tfrac12)$, which is $L$ of the
-law of $p=1-y$ at prior $\tfrac12$, and are outside $\mathcal L$ every other day. Nothing follows for a message not sent, or for (ii).
-
-**Target: (Coh) in the limit** (not claimed; item 218). Let $x$ be chosen at infinitely many eligible episodes $K_x$ with $\sum_{k\in K_x}\sigma_k=\infty$. (i)
-$\operatorname{dist}(\hat L_k(x),\mathcal L)\to0$ as $k\to\infty$ in $K_x$. (ii) For each recorded item $I$ with finitely many values and each endpoint
-coordinate, $\hat\ell_k(x)-\sum_v\hat P_k(I=v)\,\hat\ell_k(x\mid I=v)\to0$ as $k\to\infty$ in $K_x$, $\hat P_k$ being the day's price. The forms with Cesàro
-averages over $K_x$ would serve the long-run statements. The identity of G3 and the inequality of G4 would then hold along $K_x$ up to an error tending to $0$;
-the "if and only if" forms at tolerance zero do not pass to a limit and would be restated with a tolerance.
-
-## 13. What is proved, and what is not
-
-Proved here: Theorems I1, I2; Propositions II, G1 (with its corollary derived), G2, G3, G4, L, Am, F, Inv with its second form; the identity of Proposition D
-and the sufficient condition for its third term to vanish in expectation; Theorem V from the merged Theorem B, REFVALUE Theorem R′ and the balance theorem, each
-on paper with its own standing. **Line V: proved with the label rule, which supplies (Sep); the pooled instance of §7 shows that non-exploitation on a pooled
-sample does not give its second step.** **The decomposition of §9: exact; the third term is the difference between the two readings of an occasion of pressure;
-under (NI) the readings are charged alike and the guards on belief and execution bound her damage; where the pressure moves the worth of an incentive the
-invariance needs no assumption.** Not proved: (NI) from any hypothesis on her; (Coh), on any day or in the limit; the weakest condition in (Sep)'s place;
-membership of the class-conditioned traders of §8; anything for a generated run beyond what the merged notes have.
+Proved here: Lemma 2 from (X), (Fix), (N1), (N2), with the two instances; Lemma 3 (a); Corollary I1′; Proposition II′; Theorem B (a), (c); Proposition L under
+(Excl); Theorem V from Theorem A, Lemma 2 and balance; §5 (i), the first claim of (ii), and (iv) under the hypotheses named; the invariance of the regret
+coordinate; Proposition T; arbitrage on average; the representation for a mean with G1, G3 and the inheritance; the quantile reduction; the instances. **Line
+V by the new route: proved, given Lemma 2's hypotheses on her; the condition that she can pick out his explorations into the reference is still needed, as
+membership of a class, and the pooled instance shows it.** Not proved: (N2) from any list of traders; Lemma 2's plain form at a vanishing rate; (Coh) on any
+day or in the limit; that the merged Theorem A covers acts beyond the reading of §1; (NI); anything pointwise; anything for a generated run beyond the merged
+notes.
