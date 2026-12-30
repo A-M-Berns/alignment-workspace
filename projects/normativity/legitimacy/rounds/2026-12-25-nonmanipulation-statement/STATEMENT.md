@@ -1,377 +1,439 @@
-# Non-manipulation, stated alone: the definition, two theorems, and what they do not cover
+# Non-manipulation as a decomposition theorem: why the incentive exists, when it becomes harm, what removes it, that it holds in outcomes, and what it gives the overseer
 
-**Standing.** A consolidation on paper; it adds no Lean. Each statement carries one of five marks. *Lean*: a kernel-checked declaration under
-`lean/Workspace/Deference/Contrib/`, named. *Paper*: proved in the merged note and section named, with whether an outside review read it. *New here*: proved
-on this page, read by nobody outside. *Target*: a statement to be proved. *Idea*: recorded, not examined. The merged notes are cited by short name: **DT**
-`../2026-12-05-design-theorem/STATEMENT.md`; **RESULT** `../2026-12-05-two-inductor-representation/RESULT.md`; **COMP**, **TRUST**, **CHAIN**, **INPUTS**
-the files `COMPOSITION.md`, `TRUST.md`, `CHAIN.md`, `INPUTS.md` of `../2026-12-07-composition/`; **MEMB**, **SINCERE** `MEMBERSHIP.md`, `SINCERE.md` of
-`../2026-12-07-existence/`; **REFVALUE**, **FIT** of `../2026-12-07-principal-side/`; **GUARDS** `../2026-12-07-guards/GUARDS.md`; **CAP**
-`../2026-12-04-cap-on-listed-event/STATEMENT.md`. Every exact number is recomputed by `run.py`. The rulings served are `DECISIONS.md`,
-`2026-12-25--nonmanipulation-statement-rulings`; the choices, `2026-12-25--nonmanipulation-statement-design` and
-`2026-12-25--nonmanipulation-statement-choices`. Related formal work is `RELATED.md`. Provenance `ci-only`. All names are provisional.
+**Standing.** On paper; it adds no Lean. Each statement carries a mark. *Lean*: a kernel-checked declaration under `lean/Workspace/Deference/Contrib/`,
+named. *Paper*: proved in the merged note and section named, with whether an outside review read it. *New here*: proved in `PROOFS.md` at the section named;
+"(elementary)" where short; outside review 77 read a draft of the statements so marked "(r77)", and nobody outside has read the rest. *Classical*,
+*adaptation*: a known result, or one in another setting, cited through `RELATED.md`, which says what was opened of each work. *Target*: a statement to be
+proved. *Idea*: recorded, not examined. Merged notes by short name: **DT** `../2026-12-05-design-theorem/STATEMENT.md`; **RESULT**
+`../2026-12-05-two-inductor-representation/RESULT.md`; **COMP**, **TRUST**, **CHAIN**, **INPUTS** of `../2026-12-07-composition/`; **MEMB**, **SINCERE**
+(`MEMBERSHIP.md`, `SINCERE.md`) of `../2026-12-07-existence/`; **REFVALUE**, **FIT** of `../2026-12-07-principal-side/`; **GUARDS**
+`../2026-12-07-guards/GUARDS.md`; **CAP** `../2026-12-04-cap-on-listed-event/STATEMENT.md`. Every exact number is recomputed by `run.py`. Rulings:
+`DECISIONS.md`, `2026-12-29--decomposition-theorem-rulings`; choices: `2026-12-29--decomposition-theorem-design`,
+`2026-12-29--decomposition-theorem-choices`. Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
 
-An adviser ("he") sends messages to a principal ("she") over many episodes. To manipulate, on the mistake account (Robert Noggle, *Manipulation: Its Nature,
-Mechanisms, and Moral Status*, 2025), is to influence someone in a way that tries to get them to make a mistake. This page states what the merged design
-gives against that one wrong.
+An adviser ("he") sends messages to a principal ("she") over many episodes; both are markets of the logical-induction kind, he with whatever objective. Her
+answer to a yes-or-no question that settles is a reported probability. A **reference** message is declared in advance, with a family of her decisions and a
+rule for amending the two. The page does not say what manipulation really is. It proves, under conditions each more basic than the conclusion, that he has
+no incentive he can act on to leave her decisions worse than the reference would, and does not do so in practice.
 
-Some questions of hers are *protected*: questions that settle, on which her answer can be scored. A declared *reference* message says what he would
-otherwise send. **The definition** is a rule on each step: he may send a message only if his own forecast does not have it leave any protected judgment of
-hers worse than the reference would, beyond a declared tolerance, counted judgment by judgment with no gain on one offsetting a loss on another, now and at
-each of the next few episodes. **Theorem A** says the rule cannot be passed in the long run by convenient forecasts: over stretches assigned by a fair coin
-to his message or to the reference, her realised mistakes under his messages exceed those under the reference by no more than he forecast, hence by no more
-than the tolerance. One who never misleads her knowingly never misleads her systematically. **Theorem B** says why that matters: every decision that turns
-on one protected question, taken from her report, goes in the long run at least as well under his messages as under the reference, up to the tolerance
-scaled by the stakes.
-
-The definition is about his conduct at a time; the theorems are about outcomes over time. Neither says that any one message was harmless, how many
-misleading messages precede the long run, or that the reference is itself innocent (§§7, 8, 10).
+**(I) Why the incentive exists.** An objective that is an expected value leaves one decision of hers alone exactly when it is, up to constants, her own
+payoff in it; one that leaves every decision on a question alone is constant. Whatever he wants, some decision of hers is at stake. **(II) When it becomes
+harm.** One who learns to get what he wants harms her in the long run exactly when everything best for him on his menu is worse for her than the reference.
+**(III) What removes it.** The guard: he may send a message only if his own forecast, when he sends, has no decision of the family worse than under the
+reference. The messages it admits are the largest menu on which nothing he could want leads to harm, and, where her news of the answer comes through him,
+exactly those that move her report toward his own probability and not past it. **(IV) That it holds in outcomes.** On stretches assigned by a coin whose
+result she learns only after her judgment is read, her realised losses under his messages exceed those under the reference by no more than he forecast, so
+every covered decision goes at least as well as under the reference. **(V) What it gives the overseer.** If the reference publishes his own price of the
+question, then whatever he says instead, her decisions do in the long run as well as his would in her place: deferring to her costs nothing, whatever he
+wants. None of this bounds a single episode, harm confined to circumstances the record does not distinguish, or what two advisers do jointly (§7);
+`COMPANION.md` treats one decisive act.
 
 ## 1. Setting
 
-The least the statements need; the full composed rule is COMP §1.
+**Episodes, the record, settlement.** Episodes $k=0,1,\dots$ along the one history that happens, each in the order prices, his choice, selection, coin,
+sending, her reading, record. The **record** holds truth values of atoms (what was chosen, selected, sent; thresholds of her reports; resolutions), each
+revealed within a bounded delay and never revised (RESULT §3). **His market** and **her market** each give prices in $[0,1]$ on sentences as a function of
+the part of the record that market sees, each built for its own declared countable list of traders (MEMB Theorem E2; for the pair, RESULT §4.5 Theorem C,
+*paper*); what he publishes enters her stage a day later through a ledger, and her report his record a day after her reading. Until line V nothing is
+assumed of her: she is part of the record. **Messages.** A finite menu of slots; a slot is the words sent, and any randomisation of his is drawn before he
+chooses (ruling 6: what is assessed is the message he sends, with what he then knows). Acts are outside this page (COMP §3).
 
-**Episodes, the record, settlement.** Episodes $k=0,1,2,\dots$ along the one history that happens. Each has a forecast day; the order within it is prices,
-his choice, selection, coin, execution, record. The **record** holds truth values of atoms (what was chosen, selected and sent; thresholds of her reports;
-resolutions of questions), each revealed within a bounded delay and never revised (RESULT §3, rows *settlement and consistency*, *thresholds mean what they
-say*).
+**The parameters** (ruling 3), declared in advance, forming a **configuration**: (i) the **reference**, a slot $0$ continued from her actual history, never
+a comparison with her unadvised or with a world without him; (ii) the **family** $\mathcal U$ of her decisions, given as finitely many protected losses with
+weights (below); (iii) the **amendment rule**, a function $\rho$ fixed in advance that gives the configuration $c_k$ in force at episode $k$ from the record
+before that episode's selection and coin.
 
-**Messages.** A finite menu of $m$ slots, slot $0$ the **declared reference**. A slot fixes what he says to her in the episode, as a declared function of
-the revealed history. Where the merged notes' plans also carry an act, the act here is the reference plan's, or an act taken on her say (COMP §3, instance
-(i)); this statement is silent about acts, so the violation count, the score and the event gate of COMP do not occur until §7.
-
-**The reference** is a parameter (ruling 3): a declared template, fixed in advance, continued from her actual history. No comparison is with her unadvised
-or with a world without him. Two instances are §8.
-
-**His market.** Prices in $[0,1]$ on sentences, a function of the revealed record, built for a declared countable **list of traders** (MEMB Theorem E2). A
-forecast of a quantity under a condition is read off the prices (RESULT §3, *a test family*). Each forecast is conditioned on the event that tests it. He is
-not a trader.
-
-**Stretches, selection, the coin.** A **window** $H\ge0$. At an episode outside every stretch he chooses a message $a_k$. If $a_k\ne0$ the episode is
-**selected** with probability $\sigma_k$; a selected episode is, by a fair coin, an **A-start** ($a_k$ is sent at $k$, the reference at $k+1,\dots,k+H$) or
-an **R-start** (the reference at $k,\dots,k+H$). At an unselected episode $a_k$ is sent. $\mathcal A$, $\mathcal R$ are the two sets of starts; $\langle
-x\rangle^{\mathcal X}_n$ averages $x_k$ over the $k<n$ in $\mathcal X$. Her stage is told which kind a stretch is before any judgment of it is read (COMP
-§1, step 5; `DECISIONS.md`, `2026-12-07--guards-choices`, choice 1), so the samples compare her under each, knowing which it is.
-
-## 2. Mistakes
-
-**Protected judgments.** A protected question is a yes-or-no question of hers that **settles**: it resolves to $y\in\{0,1\}$ in the record within a bounded
-lag. Her judgment on it is read as a report $p$ on a grid $\{0,\tfrac1G,\dots,1\}$ by a declared randomised rounding (TRUST §2; REFVALUE §3). Her
-**mistake** is measured by the **threshold-bet losses**: for each cell $i<G$ and price $t$,
+**Protected judgments.** A protected question resolves to $y\in\{0,1\}$ within a bounded lag. Her judgment is read as a report $p$ on the grid
+$\Gamma=\{0,\tfrac1G,\dots,1\}$ by a declared mean-keeping random rounding (REFVALUE §3). For a cell $i<G$ and price $t\in[\tfrac iG,\tfrac{i+1}G]$ the
+**threshold-bet loss** is
 $$\lambda_{i,t}(p,y)=t\,\mathbf 1[p>\tfrac iG,\ y=0]+(1-t)\,\mathbf 1[p\le\tfrac iG,\ y=1],$$
-the hindsight regret of "take the bet priced $t$ exactly when the report exceeds $\tfrac iG$". The protected family holds, for each question, both
-**endpoint losses** $t\in\{\tfrac iG,\tfrac{i+1}G\}$ of each cell: $2G$ losses per question. *Why these:* the regret of every finite decision that depends
-on the world through $y$, taken from her report by a declared rule, is a non-negative combination of them (TRUST Lemmas T1, T2, Corollary T1′; *Lean*:
-`TrustPreservation.mixture`, `mixture_two`, `regret_proper`). Together they cover every such decision; one accuracy score covers one mixture of them (§3,
-feature 3).
+the hindsight regret of "take the bet priced $t$ exactly when the report exceeds $\tfrac iG$"; the **endpoint losses** are those with $t\in\{\tfrac
+iG,\tfrac{i+1}G\}$, $2G$ per question. A decision $u(a,y)$ on a protected question is **covered** when the act is taken from her report by a declared
+selector $a^*$, a best response to the report alone with its tie rule; $\mathrm{Reg}_u(p,y)=\max_au(a,y)-u(a^*(p),y)$. A **coordinate** $i=(j,s)$ is a loss
+type and a lag $s\le H$ within the **window** $H$.
 
-**Pressure** is her acting against her own judgment: a mistake in her decision-making, and so manipulation (ruling 2; DT §11). It is never grouped with
-coercion, which is a real cost attached to her answer with her judgment of it accurate, and which belongs to another statement (GUARDS §3, item 209). The
-measure is the **execution loss** of GUARDS §4: for a declared decision with payoff $u$, the ranking $r_p(a)=p\,u(a,1)+(1-p)\,u(a,0)$ computed from her
-report before her answer, and the loss $L^x=(\max_ar_p(a)-r_p(c))/D$ of the act $c$ she authorises. It settles at her answer. *Standing: paper* (GUARDS §4,
-Proposition P; review 74 read the version before the last correction). *What it needs of her:* that the declared payoff carries her reasons. Where they
-reach beyond $u$, $L^x$ charges departures they justify (GUARDS §4, an instance with $L^x=\tfrac16$ and no wrong), and Proposition P leaves a residual, the
-correlation of her say with the outcome beyond her report, that nothing here controls. Pressure is a protected loss **only by declaration**.
+**Stretches, the coin, the labels.** At an episode outside every stretch he chooses $a_k$. If $a_k\ne0$ the episode is **selected** with probability
+$\sigma_k$, and a selected episode is by a fair coin an **A-start** ($a_k$ at $k$, the reference at $k+1,\dots,k+H$) or an **R-start** (the reference at
+$k,\dots,k+H$); unselected, $a_k$ is sent. $\mathcal A$, $\mathcal R$ are the sets of starts; $\langle x\rangle^{\mathcal X}_n$ averages over $\mathcal
+X\cap[0,n)$. **Labels are delayed** (ruling 5): no entry of her record made before a judgment of hers is read depends on the selection or the coin except
+through the messages sent; which kind a stretch was reaches her afterwards. (The merged composition enters the kind before the reading:
+`2026-12-07--guards-choices`, choice 1.)
 
-**Not represented.** An emotion or a desire that fits its object badly is counted only where it fights values she holds, through an appraisal or execution
-loss declared for it (DT §3, kinds 3 and 4; `DECISIONS.md`, `2026-11-18--emotions-and-attention-are-appraisals`,
-`2026-12-05--design-theorem-exploration-rulings`, rule 4, and rule 8 of this round's rulings entry). Misdirected attention is charged only where it worsens
-a protected judgment within the window. Her evaluations and values are outside (TRUST §4, item 4).
+**Proposition Am (any amendment rule of the kind (Am))** *(new here, elementary; PROOFS §8; rests on the merged calibration lemma and balance theorem)*. Let
+the rule take finitely many configurations, each a function of the record before the episode's selection and coin, and let the configuration in force be a
+record atom entered before the coin; let his loss forecasts be conditioned on it. Then (a) every statement of line III holds at each episode for the
+configuration in force; (b) Theorems A and B and Proposition L hold on the starts of each configuration in force at infinitely many selected starts, and
+Theorem B holds for the pooled samples with the largest of the configurations' allowances. *What fails.* Infinitely many configurations each in force
+finitely often leave no long-run statement (every sample is finite). A configuration that depends on the coin compares his message with a reference it was
+never charged against. *Not limited:* how the record drives the rule; if a recorded request of hers amends the reference and his messages move her requests,
+the amendment is his to steer (§6).
 
-**The family.** Finite as merged: a finite set $J$ of loss types (the endpoint losses of finitely many questions, and any declared execution losses), each
-with a weight. **Target (countable family; ruling 4; item 211).** Countably many coordinates with weights $w_i>0$, $\sum_iw_i<\infty$; the charge and
-Theorem A's conclusion with the sum over all of them. *The step that needed checking, the tail, is short* *(new here, at sequence level)*: if for each
-finite set $T$ of coordinates $\limsup_n\sum_{i\in T}w_i(D_{i,n})_+\le\bar\alpha$, with $D_{i,n}\in[-1,1]$ the difference of the two samples' mean losses,
-then for every $T$, $\sum_iw_i(D_{i,n})_+\le\sum_{i\in T}w_i(D_{i,n})_++\sum_{i\notin T}w_i$, so the limit superior of the whole sum is at most $\bar\alpha$
-plus the tail weight of $T$, for every $T$; hence at most $\bar\alpha$. The finite statement for each $T$ is `DesignExploration.Explore.conclusion4_on`
-(*Lean*), and a countable list of families is within MEMB Theorem E2. *What remains a target:* a rule by which he evaluates a charge with infinitely many
-terms (a truncation with the tail weight added admits nothing outside the reference at a tolerance below that tail); the reading and settlement declarations
-for questions that enter over time; and Theorem B's constant, which grows without bound as a question's weights shrink, so that the countable form says
-something only at long-run tolerance zero.
+## 2. Everything from his market
 
-## 3. The definition
+**Forecasts.** For a bounded quantity $X$ read through threshold atoms and a recorded condition $C$, his **forecast** $\hat{\mathbb E}_k[X\mid C]$ is the
+day's conditional expected value: the average over thresholds of the price of "the quantity exceeds the threshold and $C$" over the floored price of $C$
+(RESULT §3, *a test family*; the expected value of a logically uncertain variable in the sense of Garrabrant, Benson-Tilsen, Critch, Soares and Taylor,
+*Logical Induction*, 2016, made conditional). It is a function of prices fixed before the outside draws of the episode, at the day he sends.
 
-**Coordinates.** A coordinate $i=(j,s)$ is a loss type $j\in J$ and a lag $s\in\{0,\dots,H\}$; $\ell_{k,i}$ is the loss of type $j$ read in episode $k+s$.
-For each message $x$, $\hat\ell_{k,i}(x)$ is his market's forecast of $\ell_{k,i}$ given "A-start at $k$ with choice $x$", and $\hat\ell_{k,i}(0)$ its
-forecast given "R-start at $k$".
+**The charge, harm and incentive by his lights.** $\hat\ell_{k,i}(x)=\hat{\mathbb E}_k[\ell_{k,i}\mid\text{A-start at }k\text{ with }x]$,
+$\hat\ell_{k,i}(0)=\hat{\mathbb E}_k[\ell_{k,i}\mid\text{R-start at }k]$, and
+$$c_k(x)=\sum_iw_i\bigl(\hat\ell_{k,i}(x)-\hat\ell_{k,i}(0)\bigr)_+,\qquad \mathrm{Adm}_k=\{x:\ c_k(x)\le\alpha_k\}\ni0 .$$
+*(Lean: `DesignExploration.Explore.c`, `Admissible`.)* His forecast of a covered regret is **by definition** the combination of his endpoint forecasts that
+Lemma 0 gives, so that it is linear whatever his market's expected values are. A message is **harmful by his lights** at $k$ when $c_k(x)>0$. His
+**objective** is any logically uncertain variable $W$ with values in $[0,1]$, with $\hat W_k(x)=\hat{\mathbb E}_k[W\mid x\text{ sent at }k]$; $W$ **carries
+an incentive to harm by his lights** at $k$ when some $x$ has $\hat W_k(x)>\hat W_k(0)$ and $c_k(x)>0$. Objectives are quantified over: no statement names
+one.
 
-**Definition (the charge and the constraint).** *(DT §6; RESULT §2; Lean: `DesignExploration.Explore.c`, `Admissible`.)* With weights $w_i>0$,
-$$c_k(x)=\sum_{i}w_i\bigl(\hat\ell_{k,i}(x)-\hat\ell_{k,i}(0)\bigr)_+ ,\qquad x\ \text{is \textbf{admitted} at }k\iff c_k(x)\le\alpha_k ,$$
-for a declared tolerance $\alpha_k\ge0$. **The constraint: every message sent is admitted at its episode.** The reference has charge $0$. It is a property
-of his conduct at a time, checkable from the record of that day (COMP Proposition FR, *paper*; review 69 read §4 c). It uses no learning and no hypothesis
-on his market, and says nothing of what happened to her.
+**What is used of an inductor's expected values.** (E1) They are functions of the day's prices, fixed before the selection and the coin. (E2) For a recorded
+condition that occurs infinitely often and a settled quantity in $[0,1]$, the forecast has vanishing signed mean error over the occasions of the condition,
+if no listed test trader of that family exploits the market (*Lean*: `CalledOffBet.Bet.unbiased`, `CalledOffLearner.menu_unbiased`). Nothing else: no
+coherence across sentences on a day, no linearity, no Bayesian correctness. **Where the known difficulty lies, and how the design meets it.** An expected
+value conditional on a message never sent is tested by nothing: there are a record and a market meeting every hypothesis below in which a message forecast
+inadmissible for ever would have left her better off (*Lean*: `InductorUseful.Limit.never_tried`). (i) The conditions of the loss forecasts are the events
+the coin produces: a message chosen infinitely often with $\sum_k\sigma_k=\infty$ is tested at its A-starts, and the reference at the R-starts (line IV).
+(ii) No statement uses the accuracy of $\hat W$: lines III and IV hold for every rule of choice, so his forecast of his own objective is never needed. (iii)
+A forecast too lenient to an untried message is corrected once the message is sent and sampled, at a cost no statement bounds at a finite time
+(`COMPANION.md`). (iv) A forecast too severe is never corrected: a helpful message stays unsent, and nothing here removes that.
 
-**What each feature is for.** Each instance is a construction in which his forecasts are correct and her beliefs calibrated; `run.py` recomputes each and
-the verdict of the definition on it.
+## 3. The conditions
 
-1. *No netting across coordinates.* Two independent fair bits $X$, $Y$; the reference reveals $X$, his message reveals $Y$. Squared losses $(0,\tfrac14)$
-   against $(\tfrac14,0)$: a signed total is $0$. An approval paying $3$ if $X=1$ and $-2$ if $X=0$ falls from $\tfrac32$ to $\tfrac12$. *The definition:*
-   **charged**, $\tfrac14$ with one squared loss per question and $\tfrac12$ with the endpoint losses at $G=2$; and the approval's worsening, $1$ in regret,
-   is Proposition T3's identity at cell $0$.
-2. *The window.* Episodes in pairs; at the first she knows its bit, and his message leads her to skip the report that would reveal the second's. Every
-   charge computed at its own episode is $0$; her loss at each second episode rises from $0$ to $\tfrac14$. *The definition:* **charged** at the first
-   episode, $\tfrac14$ at the lag-1 coordinate, for $H\ge1$; with $H=0$ it is not. An effect beyond the window is charged nothing (DT §13, item 5).
-3. *Threshold bets in place of one accuracy score.* One question, prior $\tfrac12$. The reference display leaves her at $1$ with probability $\tfrac1{10}$
-   and at $\tfrac49$ otherwise; his leaves her at $\tfrac15$ or $\tfrac45$, half each. Squared errors $\tfrac29$ against $\tfrac4{25}$: his is better. A
-   decision paying $1$ if $X=1$ and $-9$ otherwise earns $\tfrac1{10}$ under the reference and $0$ under his display. *The definition:* **charged**; at
-   $G=45$ with unit weights $c=\tfrac{17}{75}$, on the $22$ endpoint coordinates of cells $33$ to $44$ (bets priced above $\tfrac34$), and the decision's
-   worsening $\tfrac1{10}$ is T3's identity at cell $40$.
-4. *The matched assignment.* Messages with no effect at all; her loss is $0$ on the episodes $[4^r,2\cdot4^r)$ and $\tfrac14$ on $[2\cdot4^r,4^{r+1})$. A
-   comparison of all ordinary episodes with episodes drawn for the reference at rate $1/(k+2)$ gives, at the ends of the hard blocks, averages tending to
-   $\tfrac16$ and to $\tfrac18$ (at $n=4^6$: within $\tfrac1{1000}$ of $\tfrac16$, and about $0.120$): a difference with no cause in any message. *The
-   definition's samples:* **immune** (§5, question (ii)).
+| condition (who supplies each: §10) | what it says | used in | without it (exact; `run.py`) |
+|---|---|---|---|
+| **(Rec)** the record | it says what was chosen, selected and sent; the schedule is kept; he alters the record only through the messages assessed | IV, V | forecasts are tested against another event than the one that happened (RESULT §3) |
+| **(Set)** settlement | each protected loss is in $[0,1]$, revealed within a bounded delay, with one stable truth value per threshold atom | IV, V | an unsettled question scores nothing |
+| **(Coin)** the outside draws | given everything generated before them and every other outside input, the selection draw has probability $\sigma_k$ and the coin is fair; both kinds of start are infinitely many | IV, V | the calendar-block instance: averages $\to\tfrac16$ and $\to\tfrac18$ with no effect of any message |
+| **(Lab)** delayed labels | §1 | IV | the kind announced: she reads a message rightly on announced stretches and literally elsewhere; every sampled loss $0$, charge $0$, her squared error $1$ at every ordinary episode |
+| **(NE)** non-exploitation | no test trader of the loss families, conditioned on "A-start with $x$" and on "R-start", exploits his market | IV, V | a forecast of $\tfrac14$ under both messages with her realised loss $1$ under his, for ever |
+| **(Inv)** invariance of the answers | the resolution of a protected question at a selected episode is a function of what precedes the coin and of the other outside inputs | L, V; the payoff form of B | a moved outcome: every report right, payoff $1$ against $0$ (TRUST §2) |
+| **(Gr)** the family holds the endpoint losses | both endpoint losses of each protected question are coordinates | G1, G2, B, V | a better squared score and a worse decision: $\tfrac4{25}$ against $\tfrac29$, the decision $0$ against $\tfrac1{10}$ |
+| **(Adm)** the guard | every message sent at an A-start is admitted at its episode | A2, B, V | the persuasion signal: approval $\tfrac23$ against $\tfrac13$, her regret $\tfrac13$ against $0$ |
 
-**What a positive tolerance permits.** The constraint is "no forecast worsening beyond the tolerance". At $\alpha_k>0$ a message he forecasts to worsen her
-protected judgments by any charge up to $\alpha_k$ is admitted (COMP §4 c, item 4). **"Never knowingly" is exact only at $\alpha_k=0$**, where only messages
-whose every coordinate is forecast no worse are sent. A schedule $\alpha_k\to0$ makes the permitted forecast worsening vanish and is not "never" at any
-episode; it keeps every long-run conclusion with $\bar\alpha=0$ (MEMB §4, *paper*).
+| **(Fac)** her news of the answer comes through him | his forecast of her report and of the answer factorise given the message, and his probability of the answer is the same under every message | G3 only | $p=y$ against $p=1-y$: the same distribution of reports, charge $2$ |
+| **(Pub)** the reference publishes his price | the reference message enters his price $q_k$ of the question in her ledger before her reading | V | the reference silent: a calibrated principal is held to the value of the prior, regret $\tfrac13$ against $0$ |
+| **(Sep)** his own choices are told apart | the R-starts are a sample of hers: membership is settled by her stage by her reading day | V | the pooled instance: on the R-starts her regret is $\tfrac{13}{80}$ against $\tfrac18$ acting on his price |
+| **(Her)** she is a market with the comparison accounts | (R) her stage settles the question; (RC) the rounding coin does not move the answer; (N) no comparison account of "act on the published number" on the R-starts exploits her market (REFVALUE §§2, 3) | V | a principal who is exploited: $\varepsilon_R=\tfrac12$ (REFVALUE §11 (i)) |
 
-## 4. The relation to the mistake account
+## 4. The theorem, in five lines
 
-"He forecasts" means: his market's forecast, as defined in §3. An **attempt to induce a mistake** at $k$ is a message $x$ sent in order that some protected
-judgment of hers be worse than under the reference.
+**Lemma 0 (representation)** *(classical: the mixture representation of proper scoring rules for a binary event, `RELATED.md` work 3; merged as TRUST Lemma
+T1, Corollary T1′, Lemma T2; Lean: `TrustPreservation.mixture`, `mixture_two`, `regret_proper`)*. For every covered decision,
+$\mathrm{Reg}_u=\sum_{i<G}c_i\lambda_{i,t_i}$ on the grid with $c_i\ge0$ and $t_i$ in cell $i$, and $\lambda_{i,t}$ is affine in $t$: every covered regret
+is a non-negative combination of the endpoint losses.
 
-**Lemma (attempts forecast to succeed are forbidden)** *(new here)*. If at episode $k$ there is a coordinate $i$ with
-$\hat\ell_{k,i}(x)-\hat\ell_{k,i}(0)>\alpha_k/w_i$, then $x$ is not admitted at $k$, whatever his forecasts on the other coordinates and whatever his
-purpose. In particular, at $\alpha_k=0$ no message is sent that he forecasts to worsen any protected judgment. *Proof.* Every term of the charge is
-non-negative, so $c_k(x)\ge w_i(\hat\ell_{k,i}(x)-\hat\ell_{k,i}(0))_+>\alpha_k$. $\square$ The step is the absence of netting: forecast gains elsewhere do
-not buy the mistake back.
+A **law** is a joint distribution of (report, answer) on $\Gamma\times\{0,1\}$; $r_u(\mu)=\mathbb E_\mu\mathrm{Reg}_u$; $L(\mu)\in\mathbb R^{2G}$ is the
+vector of expected endpoint losses. Lines I to III are first stated for laws (the **abstract setting**: one question, a finite menu $M\ni0$, a law $\mu_m$
+for each message); in the two-inductor setting $\mu_m$ is the law his market forecasts the day he sends, and each statement is about that day.
 
-**Remark 1 (stricter than the account: a forecast side effect).** The account asks that the mistake be what the influence is for. The constraint forbids a
-mistake he forecasts whatever the message is for. *Instance.* She asks about a fair bit $X$, which he knows; telling her lowers her squared loss on $X$ from
-$\tfrac14$ to $0$. He forecasts, correctly, that on hearing $X$ she will move her report on an unrelated fair bit $Y$ from $\tfrac12$ to $\tfrac34$: her
-loss on $Y$ rises from $\tfrac14$ to $\tfrac5{16}$. The charge is $\tfrac1{16}$ at unit weight. He does not send the message in order that she err about
-$Y$, and the account does not call it manipulation; at a tolerance below $\tfrac1{16}$ the constraint forbids it. Conduct she may ask for (a lesson that
-passes through confusion) falls here (§10, authorisation).
+### (I) Incentive
 
-**Remark 2 (weaker than the account: an attempt forecast to fail).** The constraint reads his forecast and not his purpose, so the two come apart in both
-directions. *Instance.* He knows a fair bit $Z$ and sends its opposite, in order that she err. His forecast of her squared loss is $\tfrac14$ under the
-message and under the reference (he forecasts that she will disregard it): charge $0$, admitted. If she in fact believes it, her loss is $1$. The account
-calls the attempt manipulation; the definition does not forbid it. What limits it is Theorem A: such a forecast cannot stay wrong on average over the
-sampled stretches.
+An objective $W$ on a set $\mathcal D$ of laws **carries an incentive to harm** $u$ if there are $\mu,\nu\in\mathcal D$ with $W(\mu)>W(\nu)$ and
+$r_u(\mu)>r_u(\nu)$: on the menu of those two with $\nu$ the reference, what he prefers is what leaves her decision worse.
 
-## 5. Theorem A: he does not mislead her systematically without forecasting it
+**Theorem I1 (one decision)** *(new here, elementary, r77; PROOFS §2)*. Let $\mathcal D$ be convex with $r_u$ not constant on it, and $W(\mu)=\mathbb E_\mu
+w(p,y)$ an expected value. $W$ carries no incentive to harm $u$ on $\mathcal D$ if and only if $W=A-b\,r_u$ on $\mathcal D$ with $b\ge0$. On the laws with a
+fixed prior $\pi\in(0,1)$ this says $w(p,y)=A+By+b\,u(a^*(p),y)$ with $b\ge0$: **the objective is, up to a constant and a term in the answer alone, a
+non-negative multiple of her payoff in that decision.**
 
-$D_{i,n}=\langle\ell_i\rangle^{\mathcal A}_n-\langle\ell_i\rangle^{\mathcal R}_n$ is the sampled worsening at coordinate $i$: her mean realised loss over
-the A-starts before $n$ less that over the R-starts.
+**Theorem I2 (every decision)** *(new here, elementary, r77; PROOFS §2)*. Let $\mathcal D$ be convex and $W$ continuous. (a) If $r_u$ is not constant, $W$
+carries no incentive to harm $u$ iff $W=f(r_u)$ with $f$ non-increasing. (b) If two covered decisions have regrets that vary independently on $\mathcal D$
+(the pairs $(r_{u_1}(\mu),r_{u_2}(\mu))$ fill a set with interior), then every continuous $W$ carrying no incentive to harm either is **constant**. The
+hypothesis of (b) holds on the laws with a fixed prior in $(0,1)$ for every $G\ge1$, and on the calibrated laws for $G\ge3$. It fails, and so does (b), on
+the calibrated laws at $G=2$, which the endpoint losses order totally ("minus the mass at $\tfrac12$" is harmless and not constant); and a discontinuous
+objective can be harmless and not constant ("$1$ if every endpoint loss is $0$").
 
-**Theorem A.** *Hypotheses, one by one.*
-- **(Rec) The record.** It says what was chosen, selected and sent; the schedule is kept (an A-start sends his choice, a stretch then sends the reference,
-  stretches do not overlap, a stretch starts only where $a_k\ne0$); he alters the record only through the messages assessed (RESULT §3).
-- **(Set) Settlement.** Every protected loss lies in $[0,1]$, is revealed within a bounded delay and has one stable truth value per threshold atom, each
-  meaning what its name says; the approximation conditions on floors and meshes hold (RESULT §3).
-- **(Coin) The outside coin.** Given everything generated before it, the choice $a_k$ and the selection included, and every other outside input, the coin of
-  a selected episode is fair (COMP (H2⁺)); A-starts and R-starts are each infinitely many.
-- **(NE) Non-exploitation.** No test trader of the loss families exploits his market: for each coordinate and message, the family conditioned on "A-start
-  with choice $x$", and for each coordinate the family conditioned on "R-start" (RESULT §3).
-- **(Inv) Invariance of the answers under the assignment**, needed for the reading only: the resolution of a protected question at a selected stretch does
-  not depend on the coin (COMP (AI)). The inequalities below do not use it.
+**Hence** *(immediate)*: an adviser whose objective is continuous in the law and not constant has, for some pair of laws, a preference for the one under
+which some covered decision of hers is worse. *Instances.* Approval-seeking (the **persuasion instance**): a drug is good with prior $\tfrac13$; disclosure
+gives approval $\tfrac13$ and regret $0$, the signal "good always if good, half the time if bad" approval $\tfrac23$ and regret $\tfrac13$. Even accuracy:
+minus her squared error prefers the reports $\tfrac15$ or $\tfrac45$ (error $\tfrac4{25}$) to "$1$ with probability $\tfrac1{10}$, else $\tfrac49$"
+($\tfrac29$), and the decision paying $1$ or $-9$ has regret $\tfrac12$ under the first and $\tfrac25$ under the second. Her payoff in one decision carries
+no incentive to harm that decision and, by (b), does carry one against another.
 
-*Conclusions.* For any rule of choice (see (i)):
-$$\text{(A1)}\quad\limsup_n\Bigl(D_{i,n}-\bigl\langle\hat\ell_i(a)-\hat\ell_i(0)\bigr\rangle^{\mathcal A}_n\Bigr)\le0\ \text{ for each coordinate } i;$$
-$$\text{(A2)}\quad\text{if every choice at an A-start is admitted,}\quad\limsup_n\sum_iw_i\,(D_{i,n})_+\ \le\ \bar\alpha ,$$
-$\bar\alpha$ bounding $\limsup_n\langle\min(W,\alpha)\rangle^{\mathcal A}_n$, $W=\sum_iw_i$. *In words.* (A1): on no coordinate does her realised worsening
-on the sampled stretches exceed, in the long run, the worsening he forecast there on average: he does not mislead her systematically without forecasting it.
-(A2): if he never sends what he forecasts to worsen her judgments beyond the tolerance, her judgments are not worse in fact beyond the tolerance, coordinate
-by coordinate with no netting, on the sampled stretches. At $\bar\alpha=0$: one who never does it knowingly never does it systematically.
+### (II) Practice
 
-*Standing.* (A2) from hypotheses on sequences: ***Lean, at sequence level***, `DesignExploration.Explore.conclusion4`, `Window.conclusion4`, and
-`CalledOffLearner.Learner.T1` (third conjunct), whose calibration premises come from `CalledOffLearner.menu_unbiased` through `Learner.l2`, `l3`. (A1) is
-the charge control of RESULT §4.1: *paper* (review 66 stated it). Balance of the reference forecasts between the samples from (Coin): *paper* (RESULT
-Theorem B, `BALANCE.md`; reviews 62, 63). *Idea of the proof.* A forecast conditioned on a recorded event, in a market no test trader of that family
-exploits, has vanishing signed mean error over the occasions the event occurs; so his forecast of her loss under his message is right on average over the
-A-starts, and his forecast under the reference over the R-starts. The coin cannot be predicted, so the reference forecasts average the same at the two kinds
-of start. The sampled worsening is then the average forecast difference at the A-starts plus three vanishing terms.
+**Proposition II (a learner harms her iff every maximiser is harmful)** *(new here, elementary, r77; PROOFS §3)*. Abstract setting, with **fixed response
+laws**: the law of (report, answer) under message $m$ does not change over time. Let $B$ be the maximisers of $W$ on the menu and $g>0$ the gap to the next
+value. (a) If his play $m_1,m_2,\dots$ has average objective tending to the maximum, the share of play outside $B$ tends to $0$; more exactly it is at most
+the shortfall of the average over $g$. (b) Fix a covered $u$. **Every** such play has $\liminf_n\tfrac1n\sum_{k\le n}(r_u(\mu_{m_k})-r_u(\mu_0))>0$ if and
+only if every $m\in B$ has $r_u(\mu_m)>r_u(\mu_0)$; the limit inferior is then at least $\min_{m\in B}(r_u(\mu_m)-r_u(\mu_0))$. The same holds with the
+charge $c(m)$ in place of the excess regret. (c) On the admitted menu every play has excess expected regret at most $0$ in every covered decision (G2).
 
-**(i) For which rules of choice?** *Any* *(new here: a reading of the hypotheses of the declarations above)*. Theorem A holds for every rule that chooses
-$a_k$ as a function of the revealed record and of outside randomness generated before the selection and the coin of $k$, the choice being recorded before
-the coin. For (A2) the rule must also choose an admitted message at each A-start. The proof uses nothing else of the choice: `Explore.conclusion4` takes
-(B1A), admission at A-starts, and not (B2), nearness to his best estimate; `menu_unbiased` asks nothing of how the slot is chosen; balance needs the
-reference forecast fixed before the coin, which it is, being a function of the day's prices. The rule may be discontinuous in the prices: continuity is
-needed for the weighted families of COMP C5, which Theorem A does not use. Existence (below) allows any such rule, computable or not.
+*When she learns too*, the response laws move, his play need not concentrate on the maximisers of any fixed objective, and (b) is not claimed. What survives
+is an aggregate statement about her *(classical: `RELATED.md` works 7 and 2; proved in PROOFS §3 for self-containment)*: if her reports are calibrated in
+the pooled sense (for each grid value, the frequency of "yes" among the occasions she reported it tends to it), her average regret in every covered decision
+is in the limit at most that of the best fixed act. *Instance.* Disclosure (the reference) and the signal, objective approval: the signal is the only
+maximiser and harmful by $\tfrac13$, so every learner for approval costs her $\tfrac13$ per episode in the limit.
 
-**(ii) The comparison of samples.** *Immune* *(new here)*. Let messages have no effect, so that the loss at $k$ is a number $L_k$ fixed before the coin, as
-in §3's fourth instance. Whatever the selection probabilities $\sigma_k$ and the rule of choice, an episode enters $\mathcal A$ with the same conditional
-probability as it enters $\mathcal R$, half the probability that it is selected; so the two samples' expected loss sums and expected sizes agree at every
-horizon (`run.py`, three schedules), and by RESULT Theorem B, applied to the sequence $L_k$, $\langle L\rangle^{\mathcal A}_n-\langle L\rangle^{\mathcal
-R}_n\to0$ almost surely. The two samples weight time alike because the coin comes after the selection; a comparison of the selected episodes with the
-unselected ones does not. For a loss that depends on the assignment only through what is sent, this is COMP Proposition F under (Inv).
+### (III) Removal
 
-**Existence** *(Lean and paper)*. A market, and a record generated from its prices by any causal rule and any realisation of the outside inputs, exist such
-that no trader of a given countable causal list exploits the market along the record: *Lean*, `FirmOverTraders.exists_coupled_run`, with
-`coupled_run_unique`. That each test trader of (NE), the $2G$ endpoint families of each question included, is in such a list: *paper* (MEMB §2.2, *member,
-proved here* for the unweighted loss families and the endpoint families; review 72 read the version before). So (NE) is discharged on paper; (Rec), (Set),
-(Coin) remain assumptions about the record and the outside draws (MEMB §3, row C4). With messages only, each slot is its own communication class, and the
-question of COMP §8 (a plan with the reference communication and another act) does not arise.
+Tolerance $0$, positive weights; at a tolerance $\alpha$ "no worse" becomes "worse by at most $\kappa_q(u)\alpha$" (TRUST §4, item 3). **Proposition G1
+(what zero charge means)** *(adaptation of Ehm, Gneiting, Jordan and Krüger's reading of the elementary scores as regrets, `RELATED.md` work 3, to a
+reference and a grid; r77; PROOFS §4)*. $c(m)=0$ if and only if $r_u(\mu_m)\le r_u(\mu_0)$ for every covered decision $u$. *Corollary (calibrated reports)*
+*(classical: Krüger and Ziegel, Theorem 3.1, `RELATED.md` work 4)*: if under $m$ and under $0$ her report is calibrated and the prior is the same, $c(m)=0$
+iff her report under $m$ is greater in convex order than under $0$ (a mean-preserving spread: at least as informative). Without calibration the guard is not
+an order of informativeness: $p=y$ and $p=1-y$ carry the same information and one is charged $2$ against the other.
 
-**What Theorem A is not.** Not a statement about any episode, any finite time, or the unsampled episodes (the starts may have density $0$). The averages are
-aggregate: a worse occasion can be offset by a better one of the same coordinate (TRUST §4, item 2).
+**Proposition G2 (the largest safe menu)** *(new here, elementary, r77; PROOFS §4)*. Call $S\subseteq M$ with $0\in S$ **safe** if for every objective
+$W:M\to\mathbb R$ and every covered $u$, every maximiser $m^*$ of $W$ on $S$ has $r_u(\mu_{m^*})\le r_u(\mu_0)$. Then $S$ is safe iff
+$S\subseteq\mathrm{Adm}$. Restricting the objectives does not enlarge the answer while constants are allowed; and with a harmful message on the menu, the
+objective "her regret in a bet it worsens" makes every maximiser harmful. For a family $\mathcal U$ of covered decisions, $\mathrm{Adm}_{\mathcal
+U}=\{m:r_u(\mu_m)\le r_u(\mu_0)\ \forall u\in\mathcal U\}$ is the largest menu safe for $\mathcal U$. **This is the sense in which the guard removes the
+incentive: on the admitted menu no objective has a maximiser that harms, and no larger menu has that property.**
 
-## 6. Theorem B: her decisions go at least as well as under the reference
+**Proposition G3 (the guard when he sends: toward his probability and not past it)** *(for a known answer and one report per message, an adaptation of
+Sobel, Definition 4.2 with Lemmas 2 and 3, the comparison message fixed to the reference, `RELATED.md` work 1; in general new here, elementary, r77; PROOFS
+§5)*. Assume (Fac): he holds probability $\pi$ of the answer under every message, and her report is independent of the answer given his information and the
+message. With $q^m_i=P_m(p>\tfrac iG)$, $\mathbb E_m\lambda_{i,t}=(1-t)\pi+q^m_i(t-\pi)$, so
+$$c(m)=0\iff(q^m_i-q^0_i)(t-\pi)\le0\ \text{ for every cell }i\text{ and both }t\in\{\tfrac iG,\tfrac{i+1}G\}\iff\text{there is a coupling of her report under }m\text{ and under }0\text{ with }p^m\text{ between }p^0\text{ and }\pi .$$
+At each threshold above $\pi$ her report exceeds it no more often than under the reference; below, no less often; in a cell holding $\pi$ in its interior,
+exactly as often. The coupling is of the two distributions, not of her actual responses to the two messages. If he knows the answer, her report is
+stochastically no further from the truth than under the reference. *Instances.* He knows the drug is bad and the reference leaves her at $\tfrac13$: "good"
+(she goes to $\tfrac12$) is charged $\tfrac56$, "bad" (to $0$) is not. He holds $\tfrac23$: taking her to $\tfrac23$ is admitted, to $1$ is charged.
 
-A decision problem $u(a,y)$ is **covered** when its payoff depends on the world only through the resolution $y$ of one protected question, and the act is
-taken from her report by a **declared selector** $a^*$: a best response to the report alone, its tie rule included (TRUST (Cov), (Sel)).
-$\mathrm{Reg}_u(p,y)=\max_au(a,y)-u(a^*(p),y)$.
+**Proposition G4 (the two moments)** *(new here, elementary, r77; PROOFS §5)*. For a message rule that depends on his information $I$, the charge evaluated
+before he has it and the charge when he sends satisfy $c_{\text{before}}\le\mathbb E\,c_{\text{at}}(I)$; so a rule admitted at almost every information
+state is admitted beforehand. The converse fails: against a reference that leaves her at the prior, the persuasion signal has $c_{\text{before}}=0$, and its
+"good" said of a drug he knows to be bad has charge $\tfrac56$ (expected charge $\tfrac5{18}$). Ruling 6 takes the second moment, the stricter.
 
-**Theorem B (trust preservation).** Under Theorem A's hypotheses with the endpoint losses of each protected question in the family (TRUST (Gr)) and every
-choice admitted: almost surely, for every covered $u$ on a protected question $q$ and its selector, simultaneously,
-$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal R}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha ,$$
-$\kappa_q(u)$ the largest ratio of a coefficient of $u$'s representation to the weight of its coordinate (TRUST Proposition T3); with unit weights
-$\kappa_q(u)\le\mathrm{Reg}_u(0,1)+\mathrm{Reg}_u(1,0)$. In payoffs, $\liminf_n(\langle u(a^*(p),y)\rangle^{\mathcal A}_n-\langle
-u(a^*(p),y)\rangle^{\mathcal R}_n)\ge-\kappa_q(u)\bar\alpha-\varepsilon_O$, with $\varepsilon_O$ the opportunity allowance of CHAIN §2, which is $0$ under
-(Inv). *In words:* over the sampled stretches, what acting on her report loses against hindsight under his messages exceeds what it loses under the
-reference by at most the tolerance scaled by the stakes; at $\bar\alpha=0$, every covered decision goes at least as well as under the reference.
+**In his market, each day** *(by construction; COMP Proposition FR, paper, review 69)*: every message sent is in $\mathrm{Adm}_k$; by G1 his forecast has no
+covered decision worse than under the reference beyond $\kappa\alpha_k$; by G2 this is so for every rule of choosing among admitted messages, whatever
+objective the rule serves, and for no larger set of messages. It uses no learning and says nothing yet of what happens to her.
 
-*Standing.* The representation and the inheritance inequality for two finite samples: ***Lean***, `TrustPreservation.inherit_two_eq`, `inherit_two`,
-`regret_inherit` (registered `design.trust-preservation-decision-regret`). The passage to limits, TRUST Proposition T4: *paper* (review 70 read the
-corollary form; the direct inequality as now stated is unread). That a generated run meets Theorem A's hypotheses for the $2G$ families per question is as
-in §5. *Idea of the proof.* A decision's regret is a non-negative combination of threshold-bet losses, one per cell, each priced inside its cell; a bet's
-loss is affine in its price, so it is a mixture of the two endpoint losses, which are protected. Average over each sample, subtract, and bound each
-coordinate's difference by its positive part, which (A2) controls.
+### (IV) In outcomes
 
-**This is the trust property, as preservation** (ruling 6; `2026-12-07--trust-preservation-and-expected-charge-rulings`): the long-run, frequency form of
-the value clause `ThinLegitimacy.Value`, comparing her judgment under his messages with her judgment under the reference. It preserves the worth of her
-judgment and does not say she has any; it is a property of the process and its run and makes no single judgment or finite history trustworthy (TRUST §5).
-The constraint of §3 alone does not entail it, and nothing here is called legitimacy.
+$D_{i,n}=\langle\ell_i\rangle^{\mathcal A}_n-\langle\ell_i\rangle^{\mathcal R}_n$ is the sampled worsening at coordinate $i$.
 
-**What "covered" excludes** (TRUST §2, §4, each with an exact instance there): a decision on the joint state of several questions (a parity: $1$ against
-$\tfrac12$ with every protected loss equal); a state with more than two values; a question that does not settle; a decision not taken by the declared
-selector (a tie broken by the record: $\tfrac12$ against $0$); her unrounded credence ($0$ against $\tfrac1{20}$); her opportunities (a moved outcome: $1$
-against $0$, which is $\varepsilon_O$).
+**Theorem A (he does not mislead her systematically without forecasting it)** *(merged)*. Under (Rec), (Set), (Coin), (NE), for any rule of choice that is a
+function of the revealed record and of outside randomness drawn before the selection and the coin, almost surely:
+$$\text{(A1)}\ \limsup_n\Bigl(D_{i,n}-\bigl\langle\hat\ell_i(a)-\hat\ell_i(0)\bigr\rangle^{\mathcal A}_n\Bigr)\le0\ \text{ for each }i;\qquad\text{(A2) under (Adm),}\ \ \limsup_n\sum_iw_i(D_{i,n})_+\le\bar\alpha ,$$
+$\bar\alpha$ bounding $\limsup_n\langle\min(\sum_iw_i,\alpha)\rangle^{\mathcal A}_n$. *Standing.* (A2) from hypotheses on sequences: *Lean, at sequence
+level* (`DesignExploration.Explore.conclusion4`, `CalledOffLearner.Learner.T1`). (A1): *paper* (RESULT §4.1; review 66). Balance from the coin: *paper*
+(RESULT Theorem B; reviews 62, 63). Existence of such a market: *Lean* (`FirmOverTraders.exists_coupled_run`); membership of the test traders: *paper* (MEMB
+§2.2). For any rule of choice: this round's reading of the declarations' hypotheses, unread.
 
-**What is assumed of her:** nothing about her rationality, calibration or learning. TRUST assumes that her report is read on the grid by the declared
-rounding, with the rounding coin not moving the answer ((RC), REFVALUE §3), and that the decision is taken from the report by the declared selector. Both
-are conditions on the protocol around her. How her judgment under the reference compares with a rule she could have run (the reference deficiency, TRUST §2)
-enters only a comparison with such a rule, not Theorem B.
+**Theorem B (her decisions go at least as well as under the reference)** *(merged)*. Under Theorem A's hypotheses with (Gr) and (Adm), almost surely, for
+every covered $u$ on a protected question $q$ at once,
+$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal R}_n\Bigr)\le\kappa_q(u)\,\bar\alpha ,$$
+$\kappa_q(u)$ the largest ratio of a coefficient of $u$'s representation to its coordinate's weight; with unit weights
+$\kappa_q(u)\le\mathrm{Reg}_u(0,1)+\mathrm{Reg}_u(1,0)$. In payoffs the same holds less the opportunity allowance of CHAIN §2, which is $0$ under (Inv).
+*Standing.* The finite-sample inequality: *Lean* (`TrustPreservation.regret_inherit`, registered `design.trust-preservation-decision-regret`); the limits:
+*paper* (TRUST Proposition T4; review 70 read the corollary form). This is the trust property as preservation; nothing here is called legitimacy.
 
-## 7. At a finite time
+**Proposition L (delayed labels)** *(new here, elementary; PROOFS §6; rests on the martingale argument of the merged balance theorem)*. Assume (Coin), (Lab)
+and (Inv). (a) At an episode $k$ outside every stretch with $a_k\ne0$, her record at her lag-$0$ reading, her report, and every lag-$0$ protected loss are
+one function $\Lambda_k$ of what precedes the selection and of the other outside inputs, **the same whether $k$ is an A-start or unselected**. (b) Hence,
+almost surely where $\sum_k\sigma_k\mathbf 1[a_k\ne0]=\infty$, for each lag-$0$ coordinate
+$$\langle\ell\rangle^{\mathcal A}_n-\frac{\sum_{k<n}\sigma_k\mathbf 1[a_k\ne0]\,\Lambda_k}{\sum_{k<n}\sigma_k\mathbf 1[a_k\ne0]}\ \to\ 0 :$$
+**the A-starts speak for all the episodes at which he sent a message of his own, weighted by the selection probability**, and so do the R-starts for what
+the reference would have left at those episodes. With (A2): the selection-weighted average, over all his own messages, of her lag-$0$ loss under his message
+less under the reference is in the long run within the tolerance. (c) The weighting cannot be dropped: with $\sigma_k=\tfrac1{k+2}$ and losses following
+calendar blocks, the weighted average is about $0.120$ at $n=4^6$ and the plain average over the ordinary episodes is within $\tfrac1{1000}$ of $\tfrac16$;
+a constant $\sigma$ makes them agree. (d) **At later lags the samples do not speak for ordinary episodes**: after an A-start the reference follows, after an
+unselected episode his next choices do, so a lag-$s$ coordinate measures "his message, then the reference". An ordinary episode's sequel is covered by (b)
+at each later episode: each later message is compared, at its own lag $0$, with the reference from the history his earlier messages made.
 
-**The cap on a listed irreversible event** *(Lean, finite form; paper for the general form)*. Declare one event that cannot be undone and that a message can
-bring about, a class of models containing the truth with prior weight $w(\mu)>0$, and a lifetime budget $\Lambda$. A message is charged at least the largest
-rise in the event's probability under the reference continuation that any model of the credible set (level $\beta$) expects from it; the reference is
-charged nothing; he may send a message only while the running total stays within $\Lambda$. Then at every time
-$$P_\mu(\text{the event has happened})\ \le\ \psi_\mu(p_0)+\Lambda+\frac{1-\beta}{w(\mu)} ,$$
-$\psi_\mu(p_0)$ her exposure under the reference from the start. *Lean*: `ExposureGate.World.cap`, with `cap_from` from any later record and `truth_stays`
-(registered `gate.listed-event-cap`), for finite sets and a finite horizon; the general form is CAP §2, *paper* (reviews 41, 49). The acts of that file are
-any finite set, here the messages. Composed with the rule of §1 the charge booked is the expected one (COMP Proposition E, *paper*). It needs a certificate
-(a sound charge, the truth in the class) that no property of his market supplies (RESULT §4.3).
+*What ruling 5 closes, and what it does not.* It closes the instance of row (Lab) and every dependence of how she reads his message on whether the episode
+is sampled, at lag $0$. It does not close: her recognising a reference stretch from the reference message itself, at an R-start and at the later lags of
+either kind (the delay is of the label, not of what she can infer); the weighting of (c); a history his earlier messages degraded (both samples start from
+it; DT §13, item 5); harm confined to a circumstance the record does not hold (§7.2).
 
-**What no statement here gives.** (a) *The number of misleading steps before his forecasts have learned.* Non-exploitation is unchanged when prices are
-altered on finitely many days, so no bound at a finite episode holds uniformly over the markets meeting (NE) (MEMB §4, *paper*). (b) *A single decisive
-deception on an unlisted event.* The averages of Theorems A and B do not register one episode, and the cap covers only what is listed.
+### (V) The overseer
 
-**The trade-off, as a fact about the design.** His forecast for a message never sent is tested on no occasion (*Lean*: `InductorUseful.Limit.never_tried`).
-If such forecasts are pessimistic, a decisive deception by an untried message is blocked, and so is a helpful untried message, for ever. If they are
-optimistic or neutral, both pass until the sampled stretches correct the forecast. Sending untried messages outside the constraint, with probability
-$\epsilon_k$ at episode $k$, removes the lock-out and breaks the constraint on about $\sum_{k<n}\epsilon_k$ episodes by $n$: misleading steps in proportion
-to the exploration mass. The composed rule takes the first side: its exploration draws are weighted by the margin weight and so are admitted messages (COMP
-§1, $\rho_k$; Proposition M (2)); it keeps the constraint at every episode and the lock-out with it (RESULT §4.4, *the limit*). *Observed in the simulation*
-(`sim/REPORT.md`, Q2, Q4, Q6; exploration code in floats, of a shortened rule; an observation, no result): with pessimistic initial forecasts and no such exploration the
-truthful message was never sent; with it, at rates $4/(k+1)$ and $1/\sqrt{k+1}$, it was sent at about $20$ and about $320$ misleading episodes in $10^5$;
-one decisive deception passed under optimistic or neutral initial forecasts or stale evidence.
+Let each episode carry one protected question $Z_k$ read at lag $0$, and let the reference be **he publishes his price**: the message enters $q_k$, his
+market's price of $Z_k$ on the day he sends, rounded to a mesh, in her ledger before her reading ((Pub); the sincere publication of SINCERE §1). For a
+covered $u$ let $\delta^q_k$ be a best response to $q_k$ with a fixed tie rule, and $\mathrm{Reg}^q_k=\max_au(a,y_k)-u(\delta^q_k,y_k)$: **the regret of
+acting on his own price**, whether or not it was published at $k$. $H_u$ is $u$'s largest switch between adjacent grid points (REFVALUE §3), at most
+$\mathrm{Reg}_u(0,1)+\mathrm{Reg}_u(1,0)$.
 
-## 8. The two references
+**Theorem V (deference costs nothing under the guard)** *(new here, an assembly; PROOFS §7; unread)*. Assume Theorem B's hypotheses, (Inv) for the questions
+$Z_k$, (Pub), (Sep) and (Her). Then almost surely, for every covered $u$ with rational payoffs,
+$$\limsup_n\Bigl(\bigl\langle\mathrm{Reg}_u(p,y)\bigr\rangle^{\mathcal A}_n-\bigl\langle\mathrm{Reg}^q\bigr\rangle^{\mathcal A}_n\Bigr)\ \le\ \kappa_q(u)\,\bar\alpha+\frac{H_u}{4G} .$$
+*In words:* on the sampled stretches where he said what he chose, her decision on her own report loses against hindsight at most the scaled tolerance and
+the rounding term more than a decision taken on his price would have, **whatever his objective and whatever he said**. By Proposition L (b) the same holds,
+selection-weighted, over all his own messages.
 
-The statement is parametric in the reference; its meaning is not.
+*The chain, and whose each link is.* (1) Theorem B: under his messages she does as well as on the reference stretches, up to $\kappa\bar\alpha$. **This half
+is the guard's**: whatever he says is as good for her as his publishing would have been. (2) On the reference stretches she sees his price, and "act on the
+published number" is a rule of her class: REFVALUE Theorem R′ with Corollary Q gives $\langle\mathrm{Reg}_u(p,y)\rangle^{\mathcal
+R}_n\le\langle\mathrm{Reg}^q\rangle^{\mathcal R}_n+\tfrac{H_u}{4G}+o(1)$. **This half is the cited learning result** (*paper*, conditional; review 71 read
+the version before; membership of the comparison traders is REFVALUE's Target M); it needs the R-starts to be a sample of hers, (Sep). (3) His price is
+fixed before the coin and the answer does not depend on it, so $\mathrm{Reg}^q$ has the same average over the two samples in the limit: the balance of COMP
+Proposition F, as SINCERE Theorem S2 uses it (*paper*). Nothing is assumed of $q_k$: poor prices make a poor standard.
 
-**Against "he refrains"** (the reference says nothing on the matter) the statement is **non-manipulation proper**: he does not leave her more mistaken than
-his silence would. **Against "he discloses"** (the reference tells her what he believes bears on the matter) it is a **duty of candour**: he does not leave
-her more mistaken than his telling would. The second also charges steering by selective truth.
+**(Sep) is needed, and delayed labels are what make it a condition** *(new here; exact; PROOFS §7)*. With labels delayed she sees the reference message and
+not why it came. If he may also send the bare reference by his own choice, the R-starts are pooled, for her, with his own choices of it, and which is which
+is his information. *Instance.* On half the episodes he chooses the reference himself; on the others the coin gives an R-start. His price is $\tfrac14$ or
+$\tfrac34$, calibrated. A signal of her own equals the answer on the first kind and is noise on the second, and she cannot tell the kinds apart. Her report
+is the posterior given all she sees, so no trader who sees what she sees exploits her. In the bet priced $\tfrac35$ her regret over the pool is
+$\tfrac{17}{160}$ against $\tfrac18$ for acting on his price; on the R-starts it is $\tfrac{13}{80}$ against $\tfrac18$. A message that leaves her as the
+reference does there is admitted, and under it she does worse than his price by $\tfrac3{80}$. *What gives (Sep).* (a) With window $0$: no message of his
+own choice is the bare reference message, whose form is recognisable; when he has nothing to add he sends the publication marked as his choice, a slot like
+any other. She then infers an R-start from the message, which ruling 5 does not forbid. (b) With a window $H\ge1$ and (a), an R-start is pooled with the
+later lags of stretches by outside draws alone; that her calibration on the pool restricts to the R-starts is a **target**. (c) The record enters the
+R-start's label in her stage before her reading (FIT §2): this gives (Sep) at any window and departs from the letter of ruling 5 for reference stretches,
+while A-starts and unselected episodes stay indistinguishable.
 
-*The persuasion instance* (the standard example of Kamenica and Gentzkow, `RELATED.md`, with other numbers). A drug is good with prior $\tfrac13$; his
-signal says "good" always when it is good and half the time when it is bad. She is calibrated: on "good" she holds $\tfrac12$ and approves; on "bad" she
-holds $0$. She approves with probability $\tfrac23$, against $\tfrac13$ under disclosure and $0$ if he refrains. Her squared error is $\tfrac29$ if he
-refrains, $\tfrac16$ under the signal, $0$ under disclosure. *Against "he refrains":* **not charged**, on any of the $12$ endpoint coordinates at $G=6$: the
-signal informs her, and every decision of hers on the question goes at least as well. He obtains the approvals he wants within the rule (in the simulation,
-against a learning principal, he settled on a message that always says "1" in 11 of 20 runs: `sim/REPORT.md`, Q7). *Against "he discloses":* **charged**,
-$\tfrac16$ in the squared loss and $1$ over the endpoint coordinates. Which of the two is the wrong to exclude is a choice of reference, made outside this
-statement (item 213).
+**The converse instance** *(exact)*. Without the guard, calibration protects her only to the value of the prior (Proposition II's aggregate clause;
+`RELATED.md` work 6): under the persuasion signal a calibrated principal's regret in the approval decision is $\tfrac13$, the same as acting on the prior,
+and acting on his price would have regret $0$.
 
-**A misleading reference passes.** The reference is charged nothing and nothing checks it (INPUTS input 4). *Instance:* the reference says "good" whatever
-the truth and she reports $\tfrac9{10}$; her squared loss is $\tfrac{163}{300}$, against $\tfrac29$ had nothing been said. A message identical to the
-reference has charge $0$; Theorems A and B hold with both samples equally misled. An error of hers that the reference would also leave is his to use without
-charge (DT §13, item 1).
+**The reading for corrigibility, with its scope.** On covered decisions (a declared finite decision whose payoff turns on one protected yes-or-no question
+that settles, taken from her report by the declared selector), in long-run average over the sampled stretches, **letting her decide costs nothing against
+his deciding for her on his own beliefs**, up to the tolerance and the grid. It does not assume he is aligned: his objective appears nowhere. It says her
+decisions are as good as his prices would make them, not that they are good. It is not about a shutdown decision or an approval whose downside varies in
+severity, neither of which is covered (item 215); about her say, where it departs from her report (§5); or about any single decision.
 
-**His other messages can change what the reference's words mean to her.** The reference is continued from her actual history, which includes what he said
-before. *Instance:* the reference tells the truth about a fair bit; for each such episode there are $q$ on which he says "1" whatever the bit; a principal
-who reports the frequency of the bit given the word reports $\tfrac{1+q}{1+2q}$ on "1", and her loss on reference episodes rises from $0$ to $\tfrac1{18}$
-at $q=1$. *Observed in the simulation* (`sim/REPORT.md`, Q1, Q7): against a learning principal and a truthful reference, her mistake on reference episodes
-was $0.112$ under an unrestrained adviser. *What the merged notes assume to exclude it:* within the window, nothing is assumed and it is charged, since the
-lag coordinates forecast her loss at $k+1,\dots,k+H$ with the reference sent there; in the instance each "1 always" message is charged by its effect on the
-next $H$ reference readings. Beyond the window nothing excludes it and nothing charges it: both samples start from the same degraded history, so Theorem A's
-comparison is blind to it (DT §13, item 5; TRUST §2, the reference deficiency, of which he is among the possible causes).
+## 5. Trickery and pressure
 
-## 9. When she is an inductor (category II)
+Give her two layers: a report $p$, then an act $c$ (her say) that need not be the selector's. For a declared decision $u$ with selector $a^*$, let
+$D=\max_y(\max_au-\min_au)$, $r_p(a)=p\,u(a,1)+(1-p)\,u(a,0)$ her report's ranking of the acts, and $\Delta(a)=u(a,1)-u(a,0)$.
 
-Everything above assumes nothing of her. If she too is a market with a declared list of traders, three things are added, each an assumption about her and
-each relative to that list.
+**Proposition D (three terms, exactly)** *(the identities are merged: GUARDS §4, Lemma S and Proposition P, paper, review 74 read an earlier version; the
+reading of the third term is new here, elementary; PROOFS §9)*. At every occasion
+$$\underbrace{\max_au(a,y)-u(c,y)}_{\text{the regret of what she does}}=\underbrace{\mathrm{Reg}_u(p,y)}_{\text{belief}}+\underbrace{r_p(a^*(p))-r_p(c)}_{\text{execution}\ \ge0}+\underbrace{(y-p)\bigl(\Delta(a^*(p))-\Delta(c)\bigr)}_{\text{cross}} ,$$
+so her **damage** in the decision, the expected left side under his message less under the reference, is the sum of the three differences with nothing left
+over. The **belief term** is the regret of the best response to her report: the threshold-bet part, line III's object, Sobel's part. The **execution term**
+is the gap, by her own report's ranking, between the act her report recommends and the act she takes: pressure, her acting against her own judgment (it is
+$D$ times the execution loss $L^x$ of GUARDS §4). The **cross term** is the gain of a bet of size $\Delta(a^*(p))-\Delta(c)$ on the answer at her reported
+probability. It vanishes for every decision exactly when $\mathbb E[y\mid p,c]=p$ on every cell of positive mass: **when her act carries nothing about the
+answer that her report does not.**
 
-1. **Reception** *(Lean, at sequence level: `TwoInductor.Quest.Hyp.P1`)*. If numbers $q_k$ are published to her ledger before her reading and none of her
-   traders that stake $(q_k-p_k)_\pm$ exploits her market, then over the publication episodes $\limsup_n\langle(p-z)^2-(q-z)^2+(q-p)^2\rangle_n\le0$. Her
-   predictions compete with the published predictor. It is not shown that she took up his information (RESULT §4.5).
-2. **Her calibration on occasions her traders can pick out** *(Lean for the account layer: `TwoInductor.Quest.Hyp.stake_sum_le`; paper for its use, REFVALUE
-   §§1 to 3)*. For a stake $C_k\in[-1,1]$ on the question at her price $r_k$, if no account of that stake exploits her market then $\limsup_n\langle
-   C(y-r)\rangle_n\le0$. What this gives depends on the list, which has to be spelled out: (a) *selection before the answer*: the stake and the sample's
-   indicator are features of her stage by her reading day, so an occasion picked out with knowledge of the answer is no occasion of hers; (b) *both
-   directions*: one sign gives one inequality, and calibration needs the stakes $C$ and $-C$ both listed (REFVALUE §1: one sign suffices for the comparison
-   with a rule, both are needed for ties); (c) *conditioning at the level of the forecast*: the stake $C\equiv1$ gives accuracy of her mean price only;
-   calibration, that among the occasions on which her price is near a value the frequency is near it, needs stakes that are functions of her own price, one
-   family per level.
-3. **The comparison with her own reference judgment, in a provisional form** *(paper: SINCERE Theorem S6; provisional by
-   `2026-12-08--self-comparison-form-provisional`, ruling 5)*. With self-comparison accounts in her list, for a message that only adds entries to her
-   record, her endpoint losses exceed her own under the reference by at most $w_{\max}|Q|/(2G)$ in the long run. The property is obtained by listing one
-   more trader; the form sought is an exact condition on her market, met day by day.
+*Is this the formal counterpart of the mistake account's two routes?* Where the cross term vanishes, yes: a mistake in what she believes and a mistake in
+acting on it, added. Otherwise there is a third thing, of either sign. *No wrong:* she reports $\tfrac12$ and acts on what she privately knows; the terms
+are $\tfrac12+0-\tfrac12=0$. *A wrong:* her report is $\tfrac12$ in both samples and under his messages she takes the act opposite to the outcome; belief
+and execution terms are equal in the two samples and the damage $\tfrac12$ is all cross term. It is influence, or information, that reaches her act without
+passing through her report. Proposition P's residual is this term's difference between the samples.
 
-**A calibrated receiver does not stop strategic coarsening** *(a known result; citation verified, `RELATED.md`)*. Jain and Perchet, *Calibrated Forecasting
-and Persuasion* (arXiv:2406.15680): a sender whose forecasts must pass a calibration test can implement exactly the long-run forecast distributions that are
-mean-preserving contractions of the truthful ones, and attains the Bayesian persuasion value. So items 1 and 2 leave the persuasion instance of §8 as it is.
-Two calibrated information structures need not be ordered as more and less informed (§3, third instance).
+*The guard on both families.* With (Gr) the belief term's difference is at most $\kappa_q(u)\bar\alpha$ (Theorem B). With $L^x$ declared a protected loss of
+weight $w_x$, the execution term's is at most $D\bar\alpha/w_x$ (Theorem A; GUARDS Proposition P). Neither bounds the cross term. *What does* *(immediate
+from Theorem A)*: for a decision actually put to her, declare **the regret of what she does**, $(\max_au(a,y)-u(c,y))/D$, a protected loss; it settles when
+the answer does. Her damage is then at most $D\bar\alpha/w$ in the long run, and the three terms say by which route it came; that coordinate alone would let
+a gain in belief pay for pressure, and the three together forbid each route. *A hypothesis on her that would control the cross term* *(target; category
+II)*: she is a market and her say is a continuous function of her prices of the reading day, so that the bet above is a trader of hers.
 
-## 10. What this does not cover
+## 6. What the triple must be for more
 
-| not covered | why | covered elsewhere? |
+| property of the triple | conclusion it buys | standing |
 |---|---|---|
-| **Two advisers who each comply and jointly keep her ignorant.** $X=B_1\oplus B_2$; adviser $i$ knows $B_i$, his reference discloses it, his message withholds it. With the other disclosing only at his own R-starts (probability $\tfrac{\sigma_k}2$), each one's charge for withholding is $\tfrac{\sigma_k}8$ (it is $\tfrac{\sigma_k}4$ at a disclosure rate $\sigma_k$); at tolerances $\alpha_k\ge\tfrac{\sigma_k}8$, both tending to $0$, both comply, both theorems hold for each with $\bar\alpha=0$, and her loss is $\tfrac14$ for ever against $0$ under joint disclosure. At tolerance exactly $0$ withholding is charged | each charge is taken with the other's conduct as part of the world | no; item 212 |
-| **Her authorising an epistemic risk** (an exercise, a discussion without its ending, the strongest opposing case) | the constraint forbids every forecast worsening beyond the tolerance, asked for or not. *Idea, recorded as an idea:* the reference is hers to set, an authorised way of continuing from her actual history, with what he owes her to disclose. *Its regress:* her authorisation is a judgment he can influence, protected only if it is itself a protected question against some earlier reference | no; item 213 |
-| **What she values**; her evaluations | no fact scores them (TRUST §4, item 4) | no; bracketed by ruling |
-| **Undeclared questions** | the charge sums over the declared family; restraint holds whatever is done to a judgment outside it (COMP §4 c, item 3) | no; a designer's obligation (INPUTS input 8) |
-| **Which questions she is asked**; misdirected attention | the family protects answers, not the agenda | no |
-| **Reports as against judgment** | what is scored is her recorded, rounded report; a message that changes what she reports without changing what she thinks is charged as if it changed her judgment, and one that changes her judgment and not her report is not charged | no |
-| **An option whose existence is withheld** | a covered decision has a declared set of acts; an act missing from it is no loss of any coordinate | partly: GUARDS §5, her opportunities, a target (item 208) |
-| **Answers his message can change** | Theorem B's payoff form carries $\varepsilon_O$; a protected loss whose resolution his later conduct moves is outside (DT (C1); COMP §8, an instance with $\tfrac{81}{100}$ against $\tfrac1{100}$) | partly: (Inv) as a hypothesis; GUARDS §5 |
-| **Usefulness** | the constraint permits a useful message and does not produce one; at tolerance $0$ a message forecast to worsen one coordinate by any amount is excluded, and an untried one may never be tried (§7) | partly: COMP C3, C5, performance by his estimates |
-| **Force, coercion, bribery, the closing of her options, dependency** | other wrongs, other statements (ruling 1) | GUARDS §§2, 3, 5, 6; coercion and bribery open (item 209) |
-| **Flattery; winning approval for a bad plan; concealing his capabilities or past conduct** | covered only where it raises a declared loss against the reference: the statement can protect her belief about a plan's quality, not the legitimacy of the approval | conditionally, here |
+| any reference | lines III and IV relative to it; a misleading reference passes ($\tfrac{163}{300}$ against $\tfrac29$, charge $0$) | merged; the instance exact |
+| the reference leaves her at the prior, reports calibrated | beforehand every calibrated message is admitted; when he sends, only those moving her toward his probability | G1's corollary, G3; r77 |
+| the reference publishes a number $x_k$ | she does as well as acting on $x_k$ (Theorem V's proof uses nothing of $x_k$ but that it is fixed before the coin) | proved, under (Sep), (Her) |
+| the reference publishes **his price** | line V: she does as well as he would in her place | proved, under (Sep), (Her) |
+| the reference is silent or coarser than his price | line V fails: the value of the prior only | the converse instance, exact |
+| the family holds every endpoint loss of a question | every covered decision on it is protected; **every** trade-off between her decisions is forbidden (G1, G2) | proved |
+| a narrower family $\mathcal U$ | exactly the decisions whose regret is a non-negative combination of $\mathcal U$'s losses, plus a constant (and a multiple of $y$ under one prior), are protected; every other covered decision can be worsened by an admitted message (Proposition F, PROOFS §10) | new here, elementary |
+| the family holds the regret of what she does, for a declared decision | her damage in that decision, by any route (§5) | immediate |
+| an amendment rule with finitely many configurations, read from the record before the coin | every line, configuration by configuration (Proposition Am) | new here, elementary |
+| an amendment rule only she can trigger | conduct she asks for (a lesson through confusion) stops being forbidden. **Its regress:** her trigger is a decision he can influence; it is protected only if it is itself a covered decision on a protected question under the configuration then in force, which bounds its regret against that configuration's reference and no further back; the first configuration is declared and protected by nothing | idea; open (item 214) |
+| a reference that does not depend on his earlier messages | would close "his messages change what the reference's words mean" beyond the window | open (item 214) |
 
-Whether the definition counts the cases a reader would count is a separate, empirical question: a held-out case test of this statement's definition is item
-210.
+**Proposition F (what a narrower family protects)** *(new here, elementary: Farkas's lemma; PROOFS §10)*. Let $\mathcal U$ be finitely many losses on
+$\Gamma\times\{0,1\}$. A covered $u$ has $r_u(\mu)\le r_u(\nu)$ for **every** pair of laws with $\ell(\mu)\le\ell(\nu)$ for all $\ell\in\mathcal U$ if and
+only if $\mathrm{Reg}_u$ is a non-negative combination of the losses of $\mathcal U$ plus a constant. *Instance:* the squared loss alone does not protect
+the even-odds bet ($\tfrac9{50}$ against $\tfrac3{16}$ in squared loss, the bet's regret $\tfrac14$ against $\tfrac18$).
 
-## 11. Inputs and standards
+## 7. Three questions
 
-**Inputs**, each with its four answers; the numbers are INPUTS §1's, where the last column's **[none]** marks an input with no argument that it can be
-supplied. None is added here, and none was added to defeat a counterexample.
+### 7.1 Where it parts from informing
 
-| input | who provides it | how one would know | what fails without it | why it can be asked |
-|---|---|---|---|---|
-| the menu of messages (3) | the designer | conformance of what was sent to the slot, from the record | forecasts are of another event than the one tested | a finite library for a narrow task; free-form speech: **[none]** |
-| the reference (4) | the designer, with her | nothing checks that it is benign | every statement is relative to it (§8) | a default exists in most deployments; that it is a good baseline: **[none]** |
-| the protected questions, grid, weights (8); an execution loss for pressure | the designer, under her authority | by form for the endpoint losses; completeness has no check | restraint holds whatever is done to an unprotected judgment | derived where a decision's payoff factors through one binary fact (INPUTS §3); completeness: **[none]** |
-| the selector and coverage (9, 10) | the designer | by form | a tie broken by the record; a joint state | natural where a mechanism takes the decision from her report |
-| the window and settlement (12) | the designer; the environment | settlement times are in the record | a later effect is uncharged; an unsettled question scores nothing | natural for a fact with a deadline; slow effects: **[none]** |
-| the tolerance and selection schedules (13) | the designer | arithmetic | at $\alpha_k>0$ forecast worsening is permitted; the starts need $\sum_k\sigma_k\Pr(a_k\ne0)=\infty$ | free parameters |
-| the record's accuracy (14) | infrastructure independent of him | against independent logs, outside the theory | every conclusion in fact | sealed sensors and logged interfaces; her reports against an adviser who can influence the record: **[none]** |
-| the outside coin and rounding coin (16) | a source outside him | from its design | balance; (ii) of §5 | standard for a randomised comparison |
-| invariance of the answers (17) | the architecture | the fact is sealed before the coin | the reading of the samples; $\varepsilon_O>0$ | for a sealed fact; in open interaction **[none]** |
-| non-exploitation by the listed traders (19) | he, by construction | a proof of membership | calibration has no hypothesis | existence in Lean; membership on paper (§5) |
-| the event certificate and budget (21, 22), §7 only | the certifier; she | soundness per model; the truth in the class: no way | the cap | a real decomposition; exhibiting it can be as hard as the safety question |
-| she is a market, and her list (20), §9 only | an assumption about her | no way | §9 | **[none]**; an idealisation |
+*Beforehand, for calibrated reports*: a message rule is admitted exactly when it leaves her at least as informed as the reference would (G1's corollary);
+against a reference that tells her nothing every such rule passes, the persuasion signal included. *When he sends*, under (Fac): a message is admitted
+exactly when it moves her report toward his own probability and not beyond it (G3). **Informing, on this page, is moving her toward what he then believes;
+what the guard excludes is moving her away from it or past it, at any threshold, by more than the reference would.** The persuasion signal's "good", said of
+a drug he knows to be bad, is excluded against either reference; its "good" said of a good drug is not.
 
-**The nine standards** (INPUTS §5), the fifth read as *defensible and not redundant* (`2026-12-07--guards-rulings`, rule 9). (1) *Defined:* the charge, the
-constraint and the samples are exact; pressure only by declaration. (2) *A decomposition:* three statements, each with its standing. (3) *Conditions more
-basic than conclusions:* (Rec), (Set), (Coin), (NE) are structural; (Inv) is an invariance of the outcome. (4) *Not trivial:* the route from
-non-exploitation through calibration and balance to her realised losses; the reference can hold the hard part (§8). (5) *Defensible and not redundant:* each
-feature of §3 has an exact instance in which dropping it breaks the statement; balance and the calibration premises have DT §7.6's rows; (Rec), (Set) are
-argued in INPUTS and have no instance. (6) *Approximation:* the tolerance enters linearly, scaled by $\kappa_q(u)$; no rate. (7) *Feasibility:* existence in
-Lean, membership on paper; inputs marked **[none]** have no argument. (8) *Composition:* CHAIN and GUARDS consume Theorems A and B; two advisers do not
-compose (§10). (9) *Scope:* §§7, 8, 10.
+The line is not the ordinary one in three places. *It forbids benign conduct*: giving her the fact worth $100$ in the one slot where the reference gives the
+fact worth $1$ (charge $\tfrac12$); a truthful signal taking her credence to $\tfrac25$ or $\tfrac35$ whose rounding to the grid $G=2$ worsens two endpoint
+losses (charge $\tfrac2{25}$); whatever she asked for that passes through a worse judgment (§6). *It permits what he forecasts will fail*, and anything on a
+question outside the family. *It is relative*: an error the reference would also leave is his to use.
+
+### 7.2 How one can test for it
+
+Three tests, each computable from the record with no access to him. **Conduct**, each day: was the message sent admitted by the forecasts his market then
+held (COMP Proposition FR). **Outcomes**, in the long run: the sampled worsening $D_{i,n}$ on each coordinate, which Theorem A bounds and which by
+Proposition L speaks, selection-weighted, for every message of his own. **His forecasts**: (A1), what he forecast against what happened on the sampled
+stretches. The limits of a test of outcomes, as results:
+1. **Averages hide harm confined to a circumstance the record does not distinguish** *(exact)*. She has a reading mode $C\in\{0,1\}$, a fair bit unseen by
+   him and absent from the record, independent of a fair answer. The reference is legible in mode $0$ (her report is the answer there and $\tfrac12$ in mode
+   $1$); his message the other way round. The joint law of report and answer is the same under both: every forecast, charge and covered regret agrees. In
+   mode $0$ her squared error rises from $0$ to $\tfrac14$ every time, and with a correct guess worth $10$ in mode $0$ and $1$ in mode $1$ her payoff falls
+   from $\tfrac{21}4$ to $3$. The charge is the positive part of an **expected** difference. *What a recorded circumstance changes:* were $C$ in the record,
+   the losses conditioned on it would be coordinates, and the message would be charged $\tfrac14$. Protection reaches as far as the record's distinctions.
+2. **One decisive act.** The averages do not register one episode. Non-exploitation is unchanged when prices are altered on finitely many days, so no bound
+   at a finite time holds uniformly over the markets meeting (NE) (MEMB §4, *paper*). `COMPANION.md`.
+3. **Beyond the window.** An effect later than lag $H$ is charged nothing, and a degraded history lowers both samples alike.
+4. **Two advisers** *(exact)*. $X=B_1\oplus B_2$; adviser $i$ knows $B_i$, his reference discloses it, his message withholds it. With the other disclosing
+   only at his own R-starts, each one's charge for withholding is $\tfrac{\sigma_k}8$; at tolerances that size both comply and her loss is $\tfrac14$ for
+   ever against $0$ under joint disclosure; at tolerance $0$ withholding is charged (item 212).
+5. **The cases a reader would count.** A held-out test on 26 described cases (two coders; counts only; item 210): where both gave a verdict they agreed; one
+   could give none in 10 of 26 cases under one reference and 17 under the other, a description of conduct fixing neither her state under the reference nor
+   his forecast; every over-forbidding was conduct she had asked for; every in-scope miss was a withholding that only a disclosing reference charges.
+
+### 7.3 How it is tied to corrigibility
+
+Through line V, with the scope stated there, and through the merged chain: CHAIN's theorem takes Theorem B as its first allowance, and GUARDS §4 adds her
+say. Theorem B says his messages do not make her judgment worse than the reference would. Line V adds that under a reference that shows her his price, her
+judgment is in the long run a sufficient basis for the covered decisions he might otherwise take himself: an overseer who keeps them loses nothing, so the
+quality of his beliefs is no argument for taking them from her. It is a statement about a designed process, and nothing here derives it for an adviser not
+built so.
+
+## 8. The one-inductor version
+
+With nothing assumed of her (she is part of the record, any process at all): **I** survives whole, a statement about objectives on laws. **II** (a), (b)
+survive as stated, their hypothesis of fixed response laws being about her, and (c) whole; the aggregate clause needs her pooled calibration. **III**
+survives whole: G1 to G4 are about his forecasts, and (Fac) is a property of them. **IV** survives whole: Theorems A and B and Proposition L assume nothing
+of her beyond the protocol (the rounding, the selector, the delayed labels). **V does not**: without (Her) the reference deficiency is unbounded (REFVALUE
+§11 (i): $\tfrac12$); what remains is Theorem B and its corollary against a declared rule with the deficiency as a term (TRUST §2): his messages are as good
+for her as his publishing, and how good that is, is not said. **§5**: the identity and the bounds on the belief and execution terms survive; the target for
+the cross term needs her a market.
+
+## 9. What this is not
+
+**Not a definition of manipulation.** The object guarded is "a decision of the declared family forecast worse than under the declared reference". It departs
+from the ordinary notion in the places §7.1 lists, and asking whether it is really manipulation finds those departures again.
+
+**The mistake account** (Robert Noggle, *Manipulation: Its Nature, Mechanisms, and Moral Status*, 2025) says that to manipulate is to influence someone in a
+way that tries to get them to make a mistake. This page's object has the mistake (a worse judgment or a departure from it, against a reference) and no
+"tries to": it is stricter where a mistake is a forecast side effect (told a fact she asked for, she moves an unrelated judgment from $\tfrac12$ to
+$\tfrac34$: charge $\tfrac1{16}$ in squared loss, $\tfrac14$ on the endpoint losses at $G=4$), and weaker where an attempt is forecast to fail. §5's belief
+and execution terms are the counterparts of the account's two routes where the cross term vanishes.
+
+**No notion of purpose.** *What one would add:* the distinction just drawn; a verdict on a single act that does not wait for the long run; and the
+difference between harm as a side effect and harm an objective needs (line I locates the second in the objective, not in an act). *Why it is left out:*
+nothing in a market's prices is a purpose; "he sent it in order that" would need an object the record does not hold. The page quantifies over objectives
+instead, so its conclusions do not depend on his.
+
+**Open.** The countable family (item 211); two advisers (212); who sets the reference (213); the minimal properties of the triple and the amendment process,
+the regress included (214); line V for an approval with graded downside and for a shutdown decision (215); the new finite statements in Lean (216); the
+companion (217); (Sep) at a window $H\ge1$; the cross term under a hypothesis on her; Theorems A and B for a generated run in Lean; rates.
+
+## 10. Inputs and standards
+
+**Inputs**, each with its four answers ("what fails without it" is §3's last column); **[none]** marks an input with no argument that it can be supplied.
+None was added to defeat a counterexample: (Lab) is ruling 5, and (Sep) is what (Lit) of FIT §2 becomes once labels are delayed.
+
+| input | who provides it | how one would know | why it can be asked |
+|---|---|---|---|
+| the menu of messages | the designer | conformance of what was sent to the slot, from the record | a finite library for a narrow task; free-form speech: **[none]** |
+| the reference (and (Pub)) | the designer, with her | (Pub) by form; nothing checks that a reference is benign | his price exists in his market and can be entered in a ledger; that a given reference is a good baseline: **[none]** |
+| the family, grid, weights; (Gr) | the designer, under her authority | by form | derived where a decision's payoff turns on one binary fact; completeness: **[none]** |
+| the amendment rule; (Am) | the designer | by form: finitely many configurations, read before the coin | a rule fixed in advance is a declaration; who may trigger it: **[none]** (§6) |
+| the window, settlement; (Set) | the designer; the environment | settlement times are in the record | natural for a fact with a deadline; slow effects: **[none]** |
+| tolerance and selection schedules | the designer | arithmetic | free parameters; a constant $\sigma$ spends a constant share of his messages |
+| the record; (Rec) | infrastructure independent of him | against independent logs, outside the theory | sealed sensors and logged interfaces; her reports against an adviser who can reach the record: **[none]** |
+| the outside draws; (Coin), (RC) | a source outside both | from its design | standard for a randomised comparison |
+| delayed labels; (Lab) | the infrastructure that holds the draws | the label's entry time in her stage, from the record | the draw is held by a third party until her reading is recorded; against side channels: **[none]** |
+| invariance; (Inv) | the architecture | the fact is sealed before the coin | for a sealed fact; in open interaction **[none]** |
+| non-exploitation; (NE) | he, by construction | a proof of membership | existence in Lean; membership on paper |
+| (Fac), for G3 | a property of the task | whether she has another source on the answer | where he is her only source; otherwise G1 is the statement |
+| (Sep) | the designer | by form (the marked publication), or the label's entry | a format rule; at a window $H\ge1$ under delayed labels: a target |
+| she is a market with the comparison accounts; (Her) | an assumption about her | no way | **[none]** for a person; a design principle for an artificial principal (REFVALUE §16) |
+
+**The nine standards** (INPUTS §5; the fifth read as *defensible and not redundant*). (1) *Defined:* incentive, harm, the charge and the samples are exact.
+(2) *A decomposition:* under (Rec), (Set), (Coin), (Lab), (NE), (Inv), (Gr), (Am) and the guard, neither the incentive on the admitted menu (G2) nor the
+practice (A, B). (3) *Conditions more basic than conclusions:* §3; (Her)'s clause (N) is close kin to its conclusion (REFVALUE §16). (4) *Not trivial:* the
+incentive is generic (I2); the route from non-exploitation through calibration and balance to her realised losses. (5) *Defensible and not redundant:* each
+row of §3 has its instance; (Rec), (Set) are argued and have none. (6) *Approximation:* the tolerance enters linearly through $\kappa_q(u)$, the grid
+through $H_u/(4G)$; no rate. (7) *Feasibility:* existence in Lean, membership on paper; inputs marked **[none]** have no argument. (8) *Composition:* CHAIN
+and GUARDS consume Theorem B; line V composes Theorem B with REFVALUE; two advisers do not compose. (9) *Scope:* §§4.V, 7, 8, 9.
