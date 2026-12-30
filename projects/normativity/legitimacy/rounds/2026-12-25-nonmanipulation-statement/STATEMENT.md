@@ -296,8 +296,8 @@ so her **damage** in the decision, the expected left side under his message less
 over. The **belief term** is the regret of the best response to her report: the threshold-bet part, line III's object, Sobel's part. The **execution term**
 is the gap, by her own report's ranking, between the act her report recommends and the act she takes: pressure, her acting against her own judgment (it is
 $D$ times the execution loss $L^x$ of GUARDS §4). The **cross term** is the gain of a bet of size $\Delta(a^*(p))-\Delta(c)$ on the answer at her reported
-probability. It vanishes for every decision exactly when $\mathbb E[y\mid p,c]=p$ on every cell of positive mass: **when her act carries nothing about the
-answer that her report does not.**
+probability. It vanishes when $\mathbb E[y\mid p,c]=p$ on every cell of positive mass where she departs from the selector: **when her departures carry
+nothing about the answer that her report does not.**
 
 *Is this the formal counterpart of the mistake account's two routes?* Where the cross term vanishes, yes: a mistake in what she believes and a mistake in
 acting on it, added. Otherwise there is a third thing, of either sign. *No wrong:* she reports $\tfrac12$ and acts on what she privately knows; the terms
