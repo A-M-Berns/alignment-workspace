@@ -799,3 +799,161 @@ The CI checks on the pull request's final head are reported in the pass's final 
 None reserved. The merge of the pull request is noted on the pull request. Adopted items b and c
 replace an adopted item of the second follow-up; that is recorded as reversible in `DECISIONS.md`
 and is not queued.
+
+---
+
+# Fourth follow-up — the core
+
+Dispatch: `PROMPT-followup-4.md`, verbatim. The same round directory, round record and pull request
+(#161). From here on "the page" is `STATEMENT.md` as this pass leaves it. A cutting and correcting
+pass: no new result, no new setting, no Lean.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup-4.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); no subagent |
+| date | 2026-12-30 |
+
+**Verdict: NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-CUT-TO-A-CORE-FOUR-LINES-FOR-ANY-PRINCIPAL-DEFERENCE-A-CONDITIONAL-PROPOSITION-THE-REST-IN-A-FRONTIER-FILE.**
+
+## U1. What was delivered
+
+**A. `STATEMENT.md`** (299 lines): the core. **B. `PROOFS.md`** (343 lines): one file with a proof of
+every statement the page marks as proved here; `PROOFS-LAWS.md` removed. **C. `FRONTIER.md`** (160
+lines). **D. `run.py`**: 145 exact checks (128 unchanged; the false check of the instance at a
+vanishing rate replaced by three; 14 added). **E.** below.
+
+**The four lines, with their standing.** (I) Theorem I1 (an expected-value objective carries no
+incentive to harm a regret iff it is a constant less a non-negative multiple of it) and Theorem I2
+(a continuous objective harmless for two independently varying regrets is constant): proofs read by
+outside review 78, two clauses corrected since; the corollary on her payoff (an incentive exactly
+where the gain to her expected opportunity exceeds a positive loss in her expected regret): restated
+here, unread. (II) Proposition II (harm in the long run iff every maximiser is harmful): read by
+review 78, corrected since; Proposition II′ (the forecast worsening on sampled actions is the
+realised worsening, pooled): read by the third correctness review. (III) Propositions G1 to G3 read
+by review 78; G4 read by it, its scope corrected since; the daily statement by construction (merged,
+on paper). (IV) Theorems A and B (b) merged (the sampled inequality kernel-checked at sequence
+level); B (a) read by the third review; B (c), the payoff form, restated here, unread; Propositions
+L and Am read by review 78, corrected since.
+
+**How each repair of the dispatch's §2 reads** is `REVIEWS.md` §6, row by row, with where it is
+answered.
+
+**What was cut from the page, and where it went.**
+
+| cut | where it is |
+|---|---|
+| her market, her action values, her exploration; the lemma on exploration with its instances; her action values against her belief | `FRONTIER.md` §1; the lemma's proof `PROOFS.md` §7 |
+| "deference costs nothing" as a fifth line | the page's §6, as a conditional proposition; `PROOFS.md` §7 |
+| comparative strengths | `FRONTIER.md` §2; its first clause, corrected, on the page's §6 |
+| richer questions; what a narrower family protects; the tail step for countably many coordinates | `FRONTIER.md` §3 |
+| coherence on average and in the limit; the coherence target | `FRONTIER.md` §4 |
+| the table of what the triple buys; the calibrated corollary; the aggregate clause for a calibrated principal; the reading of the merged theorem for an act | `FRONTIER.md` §5; the rows the page keeps are its §§2, 6 and 7 |
+| the dictionary between the two vocabularies | one sentence in `PROOFS.md`, standing paragraph |
+| not carried by any of the three files: Proposition II's clause at a positive tolerance; the criterion for an objective of her act alone under Proposition G2; the payoff clause of the proposition on deference and its form for one configuration; the two earlier forms of the pooled instance; the remark that the label rule is sufficient and not the weakest (kept in item 214); the paragraph on how one can test conduct, outcomes and his securities from the record; the comparison with the corrigibility line's Lean; the sentences on mistakes of attention and weighting and on a true statement that sets off an existing mistake (`RELATED.md` §5 keeps the pointers) | the tree at commit `6288a1c7` |
+
+## U2. Deviations from the dispatch, and corrections to it
+
+1. **"This reverses choice 8 of the third follow-up."** No choice 8 of that pass concerns the default
+   family: choice 8 of `2026-12-29--decomposition-theorem-securities-choices` defines her action
+   value. The default under which pressure toward a better act passed is items 2 and 3 of
+   `2026-12-29--decomposition-theorem-securities-design`; the new decision entry names those.
+2. **"The lemma needs a rate strictly between 0 and 1."** The instance at rate zero checks out. The
+   proof uses only that the rate is positive; at rate one its bound is trivial. The lemma is stated
+   for a rate strictly between zero and one, as asked, and the proof says what it uses.
+3. **"The instance stands for ε < 1/8."** The round's derivation has it stand for every rate below
+   one quarter (two acts: the lemma's allowance is half the rate; her shortfall on the reference
+   starts is one eighth at every rate, the uniform act's regret there being equal to hers). The page
+   states one quarter; the dispatch's range is inside it.
+4. **`PROOFS.md` holds a proof of a statement that is stated in `FRONTIER.md`**, the lemma on
+   exploration, because the page's §6 cites it for one of the two routes.
+5. **"A result of the previous page is not dropped silently"** (the third follow-up's constraint,
+   carried by "as the earlier follow-ups"): the last row of the table in U1 lists what no file
+   carries. The page does not list it.
+6. **`FRONTIER.md` gives the argument in a line** for statements whose full proofs were in the two
+   earlier proofs files and are in none now (what a narrower family protects, the tail step, the
+   calibrated corollary, the aggregate clause, the representation for a mean, comparative strengths).
+7. **The page sets several paragraphs without a blank line between them** to stay within 300 lines.
+8. **The dispatch asks that the three earlier follow-up prompts be read.** Read in this pass: the
+   fourth prompt in full; the rulings and adopted items of the third; the scope and constraints of
+   the first and of the original; the second not re-read. `COMPANION.md` was read at its pointers
+   into the page, not in full.
+9. **Item 215 is retitled** ("Deference costs nothing, for an approval whose downside varies in
+   severity and for a shutdown decision"): its former title named a fifth line.
+10. **One sentence was added to `PROOFS.md` after deliverable B was committed** (what a sample speaks
+    for at a later lag) **and one paragraph** (the bound on her regret term by term on the recorded
+    reading), both from the earlier proofs; they are in the commit of the record.
+
+## U3. The record
+
+- `state/rounds.json`: the round's verdict replaced; `depends_on` unchanged.
+- `DECISIONS.md`: `2026-12-30--decomposition-theorem-core-ruling` (the maintainer's ruling),
+  `-core-design` (adopted items a to e, agent-decided, reversible), `-core-choices` (the executor's
+  thirteen choices, agent-decided, reversible).
+- Items 210 to 221: pointers brought into line; 211, 214 to 216 and 218 to 221 point at
+  `FRONTIER.md`; versions raised where a deliverable's text changed (all but 213 and 217). No item
+  filed, none closed.
+- Round directory: `REVIEWS.md` (§6, the third correctness review; the opening paragraph),
+  `README.md`, `CURRENT.md`, `PROVENANCE.md`, `RELATED.md` (pointers and the classification table),
+  `COMPANION.md` (pointers). Root `PROVENANCE.md`: a row.
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the handoff
+  views under `state/views/`.
+
+## U4. Component verdicts
+
+Nothing is **closed**: no Lean declaration and no checker invocation stands for any statement, and
+nothing is registered. **Living notes:** `STATEMENT.md`, `PROOFS.md`, `FRONTIER.md`, `RELATED.md`,
+`COMPANION.md`, `REVIEWS.md`. **Open:** items 210 to 221.
+
+## U5. What the fourth follow-up does not establish
+
+1. **That the page is correct as it stands.** No outside review has read it. The statements changed
+   in substance since any review, or read by none: the default family and the requirement (Obs)
+   (§2); the corollary on her payoff; the sentence that an incentive is existential; Theorem B (c);
+   Proposition Inv in both forms; everything in §6 (Proposition V, the routes, the lemma from the
+   weaker form of its hypothesis, what her market corrects, the pooled instance for an exploring
+   principal); and the corrections made after review 78 to Theorem I1's fixed-prior clause, Theorem
+   I2's third domain and "Hence", Propositions II, G4, L and Am.
+2. **That the repairs are the review's.** They are the dispatch's statement of them, each re-derived
+   by the executor; the review's text was not seen.
+3. **That each proof marked as read by a review reads as that review saw it.** The proofs were
+   re-worded from reports and messages to prices and actions by the executor; the claim "no change
+   of substance" is the executor's.
+4. **Anything about her.** The proposition on deference rests on a hypothesis about her that neither
+   route derives.
+5. **Coherence of his securities** on any day, which line I (said of his market), G3 and G4 ask.
+6. **That the merged theorem on sampled comparisons covers an act**, beyond the reading of two
+   declarations' statements.
+7. **That the execution gap as a default coordinate is the right default.** It is an adopted item;
+   its charge depends on when her price is read, and the page says so.
+8. **Anything in Lean.**
+
+## U6. New names (all provisional)
+
+Statements: Proposition V (the conditional proposition on deference). Conditions: (Obs); (Her) with
+its allowance; (N2′). Marks: [78], [3], the dagger. Files: `FRONTIER.md`. Identifiers: the three
+anchors of U3; the verdict word above. No longer names of the page: line V and Theorem V; Lemma 3;
+Proposition T; (Inv+); (Pub) and (Her) as rows of the table of conditions; `PROOFS-LAWS.md`.
+
+## U7. Gates
+
+Run locally with Python 3.13 on `031608b8` with the record and this report staged; the table below was filled in afterwards, the only change to the tree after the runs.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 88 projects (no Lean file changed; `lake` not called, the Lean build skipped locally) |
+| `python3 -m checkers.graph --root .` | OK, 2927 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 146 rounds, 233 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (233 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 tests/dead_pointers.py` | clean over 59 live documents |
+| `python3 site/build.py` | built, 4277 paths, 0 unresolved |
+| the round's `run.py` | 145 of 145 checks |
+
+The CI checks on the pull request's final head are reported in the pass's final message.
+
+## Outstanding maintainer actions (fourth follow-up)
+
+None reserved. The merge of the pull request is noted on the pull request. Adopted item c replaces
+an adopted item of the third follow-up; that is recorded as reversible in `DECISIONS.md` and is not
+queued.

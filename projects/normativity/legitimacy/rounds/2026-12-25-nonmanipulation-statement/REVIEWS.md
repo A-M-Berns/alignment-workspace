@@ -1,14 +1,15 @@
 # Outside tests of the statement: intake
 
-Intake summaries in this round's words. Five outside tests bear on `STATEMENT.md` ("the page"). None
-of their texts is in the repository; their findings reached the round through its three dispatches
+Intake summaries in this round's words. Six outside tests bear on `STATEMENT.md` ("the page"). None
+of their texts is in the repository; their findings reached the round through its dispatches
 (`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §3, `PROMPT-followup.md` §2,
-`PROMPT-followup-2.md` §2). The round re-derived each finding before relying on it: "re-derived"
-means recomputed in exact arithmetic by `run.py`, or proved in `PROOFS-LAWS.md`. **Where a finding is
-answered is given below by section of the text each test read; the statements those sections held
-are listed, by name, in the page's §3 table, and their proofs, with the sections of `PROOFS.md`
-cited below, are in `PROOFS-LAWS.md` under the same numbers.** No outside test has read the page,
-`PROOFS.md` or `PROOFS-LAWS.md` as they stand.
+`PROMPT-followup-2.md` §2, `PROMPT-followup-4.md` §2). The round re-derived each finding before
+relying on it: "re-derived" means recomputed in exact arithmetic by `run.py`, or proved in
+`PROOFS.md`. **In §§1 to 5, where a finding is answered is given by section of the text each test
+read; the statements those sections held are found by name in the page, in `PROOFS.md` or in
+`FRONTIER.md`.** §6 gives the present sections. No outside test has read the page, `PROOFS.md` or
+`FRONTIER.md` as they stand; the page marks, statement by statement, which review read which proof
+and what has changed since.
 
 ## 1. A specification attack on a shortened statement
 
@@ -112,3 +113,29 @@ The dispatch also gave four choices as adopted (`DECISIONS.md`,
 Section 5 of the page was rewritten in the same pass from a first-hand reading of the book on the
 mistake account by the dispatching session; that reading is not an outside review, and `RELATED.md` §5
 records what was taken from it and on what the section numbers rest.
+
+## 6. A correctness review of the page on expected-value securities (the third correctness review)
+
+The page and its proofs as they stood at commit `6288a1c7` were read by an outside reviewer for
+correctness. The dispatch (`PROMPT-followup-4.md` §2) gives the review no number, states its repairs
+and nothing else of it, and does not say which files it was given beyond those its findings name
+(`STATEMENT.md` and `PROOFS.md` as they then stood). Each repair was re-derived before it was made.
+"Where answered" is by section of the files as they stand.
+
+| finding | re-derived | where answered |
+|---|---|---|
+| the instance at a vanishing rate was false as written: with blocks of length `4·81^n` the security `1/4` is not right on the takes (both averages near `1/28` at the end of a first quarter); with blocks of length `4·9^n` the hypotheses hold, her payoff tends to `1/2`, and the plain average of the fixed act's reward has limit inferior `1/4` and limit superior `3/4` | yes, `run.py` c4 (three checks) | `FRONTIER.md` §1 |
+| the hypothesis (N2) is not the weakest: given (N1), right on average over the takes that were her recommendation, normalised by the size of the class, is enough; that form does not give the rate-weighted part of the lemma | yes: the proof is rewritten from that form, and the two forms are compared | `PROOFS.md` §7; `FRONTIER.md` §1; the page, §6 |
+| the lemma needs a rate strictly between `0` and `1`, stated; at rate `0` every observed security can be right while a fixed act earns `1` against her `1/2` | the instance yes, `run.py` c4; the proof uses only that the rate is positive, and at rate `1` its bound is trivial | `PROOFS.md` §7 |
+| the corollary on her payoff: an incentive exactly where the gain to her expected opportunity exceeds the loss in her expected regret and that loss is positive; raising both together is not enough | yes, `run.py` c4, with the pair `(0,0,0)`, `(1,1,0)` | the page, §4 (I); `PROOFS.md` §2 |
+| Theorem B in payoffs: the combined allowance is a statement with one limit superior over the shared budget; two separately computed allowances do not add to it | yes, `run.py` c4 | the page, §4 (IV); `PROOFS.md` §5 |
+| comparative strengths: the first claim of (ii) is not licensed (the family of her classes is not closed under intersection); the second half of (iv) is false as stated (two rows and two published values: `3/4` against `1/2`); (i) needs the tests, her draw and a positive constant rate, and carries the allowance | yes; the instance in `run.py` c4 | `FRONTIER.md` §2; (i) on the page, §6, and in `PROOFS.md` §7 |
+| trickery and pressure: "her action values are out of line exactly where" needs the act's payoff to depend on the answer; "out of line, so that her act differs" is not an implication; the finiteness of a class with a gap bounded below is for classes that have the tests and the sampling | yes, `run.py` c4 | `FRONTIER.md` §1; the page defines pressure by the execution gap, with no action values (§5) |
+| the condition (NI) equates the sum of the belief and execution terms across the two readings, not each (the bet priced `3/5`: `1/5 + 1/10` against `3/10 + 0`) | yes, `run.py` c4 | the page, §5, Proposition Inv; `PROOFS.md` §6 |
+| a quantity through its mean: the form at his information needs the distribution of the quantity, not only its mean, to be the same under the action and the reference (`0` to `1/4`); the quantile reduction is for the lower quantile of one coherent belief only | yes, `run.py` c4 (two checks) | `FRONTIER.md` §3 |
+| nothing is to be claimed in plain averages at a vanishing rate | accepted | the page, §4 (IV), Proposition L, and §7; `FRONTIER.md` §1 |
+| each action's security is tested only where that action is sampled infinitely often | accepted | the page, §4 (II), Proposition II′; `PROOFS.md` §3 |
+| a forecast defined as a difference of two securities need not lie in the unit interval or equal his security for the sum | yes, `run.py` c4 | `FRONTIER.md` §4; the page defines no forecast of her payoff, and says of the defined forecast of a regret taken from her belief that it is his security only under (Coh) (§4 (III)) |
+| an incentive in the existential sense does not make the chosen maximiser harmful; Proposition II's condition is needed | yes, `run.py` c4 | the page, §4 (II) |
+| the pooled instance's numbers are for a principal who does not explore; with exploration at rate `ε` her regrets are `(1 − ε)R_0 + εR_uniform`, and the instance stands for `ε < 1/8` | yes, `run.py` c4; the round's derivation has it stand for every rate below `1/4` (two acts: the allowance is `ε/2`, the shortfall on the reference starts `1/8`), which contains the dispatch's range | the page, §6; `PROOFS.md` §7 |
+| the example of securities coherent on average and incoherent every day should use forecasts `(1/2 + 1/(k+2), 1/2)` | yes, `run.py` c4 | `FRONTIER.md` §4 |

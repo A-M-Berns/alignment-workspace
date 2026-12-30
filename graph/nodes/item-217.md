@@ -37,7 +37,7 @@ Filed by the round `2026-12-25-nonmanipulation-statement`, first follow-up (prom
 
 ## Item
 `COMPANION.md` of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
-`2026-12-29--decomposition-theorem-rulings`, rule 8. The five lines of the decomposition theorem are
+`2026-12-29--decomposition-theorem-rulings`, rule 8. The four lines of the decomposition theorem are
 long-run statements and do not register one decisive, irreversible mistake brought about by a message.
 The companion reads the merged cap on a listed event for that case and claims nothing beyond it: a
 pessimistic charge over a class of models that contains the truth, with a lifetime budget, bounds the
@@ -49,5 +49,5 @@ maintainer decision is waited on. Nothing is delivered beyond the reading and th
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `COMPANION.md` and `STATEMENT.md` (§§1, 8) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `STATEMENT.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`; `RESULT.md` (§4.3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Context:* `COMPANION.md` and `STATEMENT.md` (§§1, 7) in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `STATEMENT.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event`; `lean/Workspace/Deference/Contrib/ExposureGate.lean`; `RESULT.md` (§4.3) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
 *Consumed by:* item 149, item 215, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).

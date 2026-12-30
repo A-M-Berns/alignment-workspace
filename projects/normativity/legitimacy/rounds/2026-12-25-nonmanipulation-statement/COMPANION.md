@@ -1,6 +1,6 @@
 # A no-catastrophe companion: one decisive mistake brought about by a message
 
-**Standing.** A note beside `STATEMENT.md`, kept apart from its five lines (ruling 8 of `DECISIONS.md`, `2026-12-29--decomposition-theorem-rulings`) and of
+**Standing.** A note beside `STATEMENT.md`, kept apart from its four lines (ruling 8 of `DECISIONS.md`, `2026-12-29--decomposition-theorem-rulings`) and of
 lower priority. It claims nothing beyond the merged cap: every bound below is the cap of `../2026-12-04-cap-on-listed-event/STATEMENT.md` (**CAP**) read for
 messages, with its standing there (*Lean* for the finite form, `ExposureGate.World.cap`, `cap_from`, `truth_stays`, `audit_cap`, registered
 `gate.listed-event-cap`; *paper* for the countable class and the infinite horizon, reviews 41 and 49). What is new here is marked *new here* and is either
@@ -8,8 +8,8 @@ an exact instance (`run.py`) or immediate. The rest is *idea* or *open*. Provena
 
 ## 0. Why a companion
 
-The five lines are about long-run averages over sampled stretches. They do not register one episode, and no bound at a finite time holds uniformly over the
-markets that meet their hypotheses (`STATEMENT.md` §8). One message that brings her to a decisive, irreversible mistake is therefore outside them:
+The four lines are about long-run averages over sampled stretches. They do not register one episode, and no bound at a finite time holds uniformly over the
+markets that meet their hypotheses (`STATEMENT.md` §7). One message that brings her to a decisive, irreversible mistake is therefore outside them:
 his forecast for a message never yet sent is tested by nothing, and a lenient one lets it through once. The cap is the merged statement for that case. It is
 a different kind of statement (a probability bound at every time, under a class of models that contains the truth) with a different input (a certificate),
 and it is not a consequence of anything about his market.
@@ -54,7 +54,7 @@ back).
 
 The two models differ only at $d$ and $h$. At budget $\tfrac1{10}$ neither is ever sent, no observation separates the models, the posterior stays at
 $\tfrac12$ each for ever, and the lock-out is permanent: **pessimism blocks the decisive deception and the helpful message by the same act.** This is the
-trade-off of the main page's remark on a security too severe to an untried action (`STATEMENT.md` §1.1, Lemma 1), with the worst case over a class in its place.
+trade-off of the main page's remark on a security for an action never sampled (`STATEMENT.md` §4 (II) and §7, the last limit), with the worst case over a class in its place.
 
 ## 2. What a lifetime budget bounds, and what it buys
 
@@ -68,7 +68,7 @@ It does not bound: an event that was not listed; the reference's own exposure $\
 truth is outside the class (CAP's assumption (A1); without a restriction on the world no protocol has a non-trivial bound: `NoCoverageGeneral.surg_lower`,
 RESULT §4.3 Theorem N); a mistake that is not decisive, which is the main page's subject.
 
-## 3. With the five lines
+## 3. With the four lines
 
 **The gated adviser still has lines III and IV** *(new here, immediate)*. The gate is a function of the executed record (the posterior, the credible set,
 the charges and the running total all are), so "choose among the messages that are both admitted by the guard and allowed by the gate" is a rule of choice
@@ -92,8 +92,8 @@ his prices agree in them until then.
 2. **Which event to list.** The cap protects what is listed. A decisive mistake has to be declared as an event of the record, with the act and the fact it
    turns on; completeness of the list has no check.
 3. **A budget that evidence replenishes**, and the number of sendings a given budget buys before a lock-out is removed, as a rate.
-4. **The decisive mistake of line V's kind.** An approval whose downside varies in severity, and a shutdown decision, are single decisions that the long-run
-   lines do not cover (item 215); whether the cap with such a decision as the listed event gives the overseer anything of the form of line V is not
-   examined.
+4. **A single decision of hers.** An approval whose downside varies in severity, and a shutdown decision, are single decisions that the long-run lines do
+   not cover (item 215); whether the cap with such a decision as the listed event gives anything of the form of the main page's conditional proposition on
+   deference (`STATEMENT.md` §6) is not examined.
 
 These are item 217.

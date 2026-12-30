@@ -36,15 +36,14 @@ ATTENTION.md, item 213 (Authorisation and the choice of reference); its context:
 Filed by the round `2026-12-25-nonmanipulation-statement` (prompts/2026-12-25-nonmanipulation-statement, PROMPT.md §2 E: attention items within the round's scope) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §§1 and 8 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
+`STATEMENT.md` §§1 and 7 of the round `2026-12-25-nonmanipulation-statement`; `DECISIONS.md`,
 `2026-12-29--decomposition-theorem-rulings`, rule 3. The theorem is parametric in the reference and its
-meaning is not: against a silent reference the guard, evaluated when he sends, admits the messages that
-move her toward his probability; against one that publishes his price it also gives line V; a
+meaning is not: against a silent reference the guard, applied when he acts, admits the actions that move her toward his probability, where the action does not move the answer; against one that publishes his price it also gives the conditional proposition of the page's §6; a
 misleading reference passes. Nothing in the statement says which reference a deployment should declare
 or who declares it. The guard also forbids every forecast worsening beyond the tolerance, asked for or
 not. The amendment process is now a parameter, and any rule of a stated kind keeps lines III and IV
 (Proposition Am); who may trigger it is recorded as an idea with its regress: her trigger is a
-judgment he can influence, protected only if it is itself a covered decision on a protected question
+judgment he can influence, protected only if it is itself a protected decision
 under the configuration then in force (`COMPOSITION.md` §6 has the same remark for a budget she
 raises). Item 214 takes the amendment process and the properties of the triple; this item keeps who
 sets the reference and what she may authorise. No maintainer decision is waited on. Nothing is
@@ -52,5 +51,5 @@ delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md` (§§1, 3, 4, 8) and `RELATED.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `INPUTS.md` (§1, input 4) and `COMPOSITION.md` (§6, the remark on a budget process) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
+*Context:* `STATEMENT.md` (§§1, 3, 4, 6, 7) and `RELATED.md` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `INPUTS.md` (§1, input 4) and `COMPOSITION.md` (§6, the remark on a budget process) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`.
 *Consumed by:* item 149, item 210, item 214, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).

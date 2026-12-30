@@ -193,7 +193,8 @@ over.* Every eligible $k$ enters with weight $\sigma_k$ and the value $\Lambda_k
 episodes at which $a_k$ was taken are another population, an eligible choice being taken with probability $1-\tfrac{\sigma_k}2$. With $\Lambda$ alternating
 $1,0$ and $\sigma$ alternating $1,\tfrac12$ the proved average is $\tfrac23$; over the takes it is $\tfrac47$ weighted by the selection probability and
 $\tfrac25$ unweighted (`run.py`). With a selection probability that vanishes, the plain average over eligible choices and the weighted one differ with no
-effect of any action (the calendar blocks, `run.py`: $\to\tfrac16$ against $\to\tfrac18$).
+effect of any action (the calendar blocks, `run.py`: $\to\tfrac16$ against $\to\tfrac18$). At a later lag a sample speaks for "his action, then the
+reference", the history his earlier actions made being the starting point of both functions; it does not speak for what follows an ordinary episode.
 
 **Proposition Am** [78]† (corrected as review 78 asked: the hypothesis on the class-conditioned families). Let $C$ be the finite set of configurations and
 $c_k$ the one in force, a function of the record before the selection of $k$, entered as an atom before the coin. Propositions G1 to G4 are statements about
@@ -249,6 +250,12 @@ complying is worth $-\tfrac12$ and the best response refuses; responding as thou
 incentive $\iota$ in the declared payoff the gap of complying is $\tfrac12-\iota$ for $\iota<\tfrac12$ and $0$ from there, where the best response complies.
 If the declaration omits a real cost $1$ of refusing, her best act is charged the gap $\tfrac12$ though she makes no mistake; if it overstates an incentive,
 pressure passes as coercion.
+
+**In the samples** [78]† (written after review 78). Where her regret in the decision is not itself declared a coordinate and the belief coordinates of its
+question and its execution gap are, Proposition D bounds it term by term on the recorded reading: by Theorem B (b) the belief term's sampled worsening has
+limit superior at most $\kappa_q(u)\bar\alpha$; by Theorem B (a) the execution gap's is at most $\bar\alpha/w_x$, $w_x$ its weight; and if on each of the two
+samples, for each grid reading $z$ and act $a\ne a^*(z)$, $\langle\mathbf 1[\rho(p)=z,c=a](y-z)\rangle\to0$ ((NI) for the sample), the third term's averages
+tend to $0$, being finite combinations of those. (NI) is an assumption about her and is not derived.
 
 ## 7. When she is an inductor
 
