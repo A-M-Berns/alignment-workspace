@@ -383,17 +383,17 @@ selection-weighted. Identifiers: items 214 to 217; the anchors
 
 ## F7. Gates
 
-Run locally with Python 3.13 on `c8521e2f` with the record and this report staged.
+Run locally with Python 3.13 on `c8521e2f` with the record and this report staged. `tests/run.py` was started in that state and finished after the record was committed as `4db4853c`, the tree unchanged between; `site/build.py` ran on `4db4853c`.
 
 | gate | result |
 |---|---|
-| `python3 tests/run.py` | not finished when this section was committed: the machine was on low battery; its result is in the commit that follows and in the final message |
+| `python3 tests/run.py` | ALL GREEN, 88 projects (no Lean file changed; `lake` not called, the Lean build skipped locally) |
 | `python3 -m checkers.graph --root .` | OK, 2923 nodes, 2687 events |
 | `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 146 rounds, 229 priorities |
 | `python3 -m checkers.attention_render --check` | the committed file equals the render (229 items) |
 | `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
 | `python3 tests/dead_pointers.py` | clean over 59 live documents |
-| `python3 site/build.py` | not run when this section was committed; as the row above |
+| `python3 site/build.py` | built, 4260 paths, 0 unresolved |
 | the round's `run.py` | 75 of 75 checks; `sim/smoke.py` 4 of 4 |
 
 The CI checks on the pull request's final head are reported in the follow-up's final message.
