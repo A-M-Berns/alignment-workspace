@@ -439,6 +439,110 @@ def sec8():
     check("8 softness of that rule: 2/15", eta == F(2, 15))
 
 
+# ---------------------------------------------------------------- first follow-up: the repairs
+
+SURE = [[F(1), F(1)], [F(0), F(0)]]            # act 0 pays 1, act 1 pays 0, in every state
+
+
+def e_pq(p, q, G):
+    return F(1, G) * sum(abs(q - F(i, G)) for i in range(G) if min(p, q) <= F(i, G) < max(p, q))
+
+
+def repairs():
+    tied = (H, H)
+    # repairs 1, 2: the factor 3 is attained; (c) needs (NE) for the regret
+    R = mean([(H, tied, 0, y) for y in (0, 1)], SURE)
+    A = mean([(H, tied, 1, y) for y in (0, 1)], SURE)
+    check("R1/R2 two acts paying 1 and 0, values tied: (0,0,0,0) under the reference, (0,0,1,1) under his action",
+          R == (0, 0, 0, 0) and A == (0, 0, 1, 1))
+    charge = (A[2] + 2) / 3 - (R[2] + 2) / 3
+    check("R2 the factor 3 is attained: charge 1/3 on the scaled residue, D_tau = D_Reg = 1 = 3 * 1/3",
+          charge == F(1, 3) and A[3] - R[3] == 3 * charge == 1)
+    sec_reg = F(0)                                           # a regret security of 0 under both actions
+    check("R1 without (NE) for the regret: J and g are 0 under both, a regret security of 0 under both has charge 0, "
+          "and is wrong by 1 on his action",
+          A[0] == R[0] == 0 and A[1] == R[1] == 0 and max(sec_reg - sec_reg, 0) == 0 and A[3] - sec_reg == 1)
+    # repair 4: Proposition T pointwise
+    okp = all(terms(GUESS, tied, 0, y) == (y, 0, 0, y) and terms(GUESS, tied, 1 - y, y) == (y, 0, 1 - y, 1) for y in (0, 1))
+    check("R4 Proposition T pointwise: (y, 0, 0, y) under the reference and (y, 0, 1 - y, 1) under his action", okp)
+    # repair 5: cells closed on the left
+    G, p = 1, F(1)
+    rows = [(F(1, 3), F(0), 1), (F(2, 3), H, 0)]             # (frequency, q, y)
+    moment = sum(w * (y - q) for w, q, y in rows)
+    avg_e = sum(w * e_pq(p, q, G) for w, q, y in rows)
+    short = sum(w * (lam(0, F(0), G, p, y) - lam(0, F(0), G, q, y)) for w, q, y in rows)
+    left = {q: sum(1 for i in range(G) if q >= F(i, G)) if q < 1 else G + 1 for w, q, y in rows}
+    right = {q: sum(1 for i in range(G) if q > F(i, G)) for w, q, y in rows}
+    check("R5 cells closed on the left, G = 1: both prices in one cell, moment 0, <e> = 0, shortfall -1/3",
+          len(set(left.values())) == 1 and moment == 0 and avg_e == 0 and short == F(-1, 3))
+    check("R5 with the cells {0}, (0, 1] the two prices are in different cells and (Src) fails on the first (y - q = 1)",
+          len(set(right.values())) == 2 and rows[0][2] - rows[0][1] == 1)
+    okcell = True
+    for G in (1, 2, 4, 5):
+        for j in range(4 * G + 1):
+            q = F(j, 4 * G)
+            cell = sum(1 for i in range(G) if q > F(i, G))
+            lo = F(cell - 1, G)
+            okcell &= (q == 0 and cell == 0) or (lo < q <= F(cell, G))
+    check("R5 the cell of q, the number of grid points below it, is {0} or ((j-1)/G, j/G], and fixes 1[q > i/G]", okcell)
+    # repair 7: the netted coordinate lies in [-1, 1]
+    vals = [F(0), H, F(1)]
+    lo, hi = F(9), F(-9)
+    for flat in itertools.product(vals, repeat=4):
+        u = [[flat[0], flat[1]], [flat[2], flat[3]]]
+        for v in itertools.product(vals, repeat=2):
+            for c in (0, 1):
+                for y in (0, 1):
+                    J, g, tau, reg = terms(u, v, c, y)
+                    lo, hi = min(lo, J + tau), max(hi, J + tau)
+    FLIP = [[F(0), F(0)], [F(1), F(1)]]
+    J, g, tau, reg = terms(FLIP, (F(1), F(0)), 1, 0)
+    check("R7 J + tau = Reg - gap ranges over [-1, 1]; values (1,0), payoffs (0,1), second act taken: -1",
+          lo == -1 and hi == 1 and J + tau == -1 and ((J + tau + 1) / 2) == 0)
+    # repair 8: the single episode, paired and across the two samples
+    for NA, NR in ((7, 5), (100, 90)):
+        eA = [F(1)] + [H] * (NA - 1)
+        eR = [F(0)] + [H] * (NR - 1)
+        check("R8 one A-start at 1 and one R-start at 0 among %d and %d: the difference is 1/(2 N_A) + 1/(2 N_R)" % (NA, NR),
+              sum(eA) / NA - sum(eR) / NR == F(1, 2 * NA) + F(1, 2 * NR))
+    reg = [F(1), F(0)]
+    early, later = [H, H], [F(1, 4), F(3, 4)]
+    check("R8 tower: the unconditional averages agree (1/2, 1/2, 1/2); conditional on the later value 1/4 the regret is 1",
+          sum(reg) / 2 == sum(early) / 2 == sum(later) / 2 == H and reg[0] == 1 and later[0] == F(1, 4))
+    # repair 9: the gap coordinate bounds a worsening, not a level
+    R = mean([(H, (F(1), F(0)), 1, y) for y in (0, 1)], SURE)
+    check("R9 values (1,0), the second act taken under both: gap 1 under both, worsening 0", R[1] == 1 and R[1] - R[1] == 0)
+    # repair 10: stakes in the boundary instance
+    eps = F(1, 5)
+    x = eps / 2
+    n = 2000
+    tot_fixed = tot_day = F(0)
+    harmonic = F(0)
+    for k in range(n):
+        dk = F(1, k + 1)
+        below = (k % 2 == 1)
+        if below:                                            # b priced x - dk, pays 1, taken with probability eps/2
+            tot_fixed += (eps / 2) * dk * (1 - (x - dk))     # stake (x - v(b))_+ = dk
+            tot_day += (eps / 2) * 1 * (1 - (x - dk))        # stake clip((x - v(b))/dk, 0, 1) = 1
+            harmonic += dk
+        # above: both stakes are 0
+    check("R10 the day's stake clip((x - v(b))/delta, 0, 1) is 0 above and 1 below",
+          max(min((x - (x + F(1, 7))) / F(1, 7), 1), 0) == 0 and max(min((x - (x - F(1, 7))) / F(1, 7), 1), 0) == 1)
+    check("R10 its weighted error over b's takes exceeds (1 - eps/2) eps/4 = 9/200 per occasion at every horizon",
+          tot_day / n >= (1 - eps / 2) * eps / 4 == F(9, 200))
+    check("R10 the fixed stake (x - v(b))_+: total profit at least (1 - eps/2)(eps/2) times the sum of the gaps below",
+          tot_fixed >= (1 - eps / 2) * (eps / 2) * harmonic)
+    blocks = all(sum(F(1, k + 1) for k in range(m, 2 * m) if k % 2 == 1) >= F(1, 5) for m in (10, 100, 1000))
+    check("R10 the gaps 1/(k+1) below are not summable (each block [m, 2m) adds at least 1/5), and the average profit "
+          "is below 1/400 at horizon 2000", blocks and tot_fixed / n < F(1, 400))
+    phi = lambda va, vb: va * vb + F(1, 3)                   # one fixed continuous stake
+    lim = phi(x, x) * (eps / 4 - x / 2)
+    dk = F(1, 10 ** 6)
+    near = H * (1 - eps / 2) * phi(x, x + dk) * (0 - (x + dk)) + H * (eps / 2) * phi(x, x - dk) * (1 - (x - dk))
+    check("R10 one fixed continuous stake: the weighted error over b's takes tends to phi(x,x)(eps/4 - x/2) = 0",
+          lim == 0 and abs(near) < F(1, 10 ** 5))
+
+
 def main():
     sec1()
     R, A = sec4()
@@ -447,6 +551,7 @@ def main():
     sec5()
     sec7()
     sec8()
+    repairs()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1))

@@ -3,11 +3,13 @@
 **Standing.** On paper; it adds no Lean. "The page" is `../2026-12-25-nonmanipulation-statement/STATEMENT.md`, the merged core; its world, conditions,
 notation and statements are cited by the names it gives them and not restated; "the page's proofs" is `PROOFS.md` beside it, "the page's frontier"
 `FRONTIER.md` beside it. Marks: *Lean*, a kernel-checked declaration under `lean/Workspace/Deference/Contrib/`; *paper*, proved in the merged note named;
-*proved here*, in `PROOFS.md` of this directory at the section named, read by no outside review; *classical*; *adaptation*; *target*, not proved; *idea*.
-Merged notes: **RESULT** (`RESULT.md` of `../2026-12-05-two-inductor-representation/`), **COMP** (`COMPOSITION.md` of `../2026-12-07-composition/`),
-**MEMB** (`MEMBERSHIP.md` of `../2026-12-07-existence/`). Every exact number is recomputed by `run.py`. Decisions: `DECISIONS.md`,
-`2026-12-30--advised-judgment-ruling`, `2026-12-30--advised-judgment-design`, `2026-12-31--advised-judgment-choices`. Provenance `ci-only`. All names are
-provisional.
+*proved here*, in `PROOFS.md` of this directory at the section named; *classical*; *adaptation*; *target*, not proved; *idea*. After *proved here*:
+**[R]** the outside correctness review of 2026-12-31 read the proof at commit `17ac8c5e` and it stands as read; **[R†]** that review read it and it has
+been repaired since as `REVIEWS.md` records, the repaired text read by no review; **†** read by no review.
+Merged notes: **RESULT** (`RESULT.md` of `../2026-12-05-two-inductor-representation/`), **EXIST** (`EXISTENCE.md` there), **COMP** (`COMPOSITION.md` of
+`../2026-12-07-composition/`), **MEMB** (`MEMBERSHIP.md` of `../2026-12-07-existence/`). Every exact number is recomputed by `run.py`. Decisions:
+`DECISIONS.md`, `2026-12-30--advised-judgment-ruling`, `-design`, `2026-12-31--advised-judgment-choices`, `2026-12-31--advised-judgment-followup-ruling`,
+`-followup-choices`. Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
 
@@ -31,7 +33,7 @@ the episode's draws ((Pay)), her act $c$, the state $y$. Before her act she post
 $v(b)\in\{0,\tfrac1G,\dots,1\}$ is its grid reading: **the values the protocol attributes to her**. $\mathrm{rec}$ is the first act, in a fixed order, that
 maximises $v$. Nothing is assumed of where the numbers come from. With $\mathrm{Reg}(b)=\max_{b'}u(b',y)-u(b,y)$ and $d(b)=u(b,y)-v(b)$, put
 $$J=\mathrm{Reg}(\mathrm{rec})\in[0,1],\qquad g=v(\mathrm{rec})-v(c)\in[0,1],\qquad\tau=d(\mathrm{rec})-d(c)\in[-2,1].$$
-**Proposition S (the split)** *(proved here, PROOFS §1)*. At every occasion $\mathrm{Reg}(c)=J+g+\tau$; $g\ge0$ and is a function of her posted numbers and
+**Proposition S (the split)** *(proved here, PROOFS §1 [R])*. At every occasion $\mathrm{Reg}(c)=J+g+\tau$; $g\ge0$ and is a function of her posted numbers and
 her act alone; $\tau$ takes both ends of $[-2,1]$. **The page's Proposition D is the case $v=r_p$**, the values her posted price and her payoff imply:
 then $J$ is its belief term, $g$ its execution gap, $d(b)=(y-p)\Delta(b)$ and $\tau$ its third term. So the third term is a selection effect in her values:
 their error on the act they recommended less their error on the act she took.
@@ -43,7 +45,7 @@ Each is a protected variable in the page's sense, at a lag within the window, wi
 | coordinate | as a variable in $[0,1]$ | what it needs | what it buys | which wrong, in the account formalised (a reading; `RELATED.md` §1) |
 |---|---|---|---|---|
 | **her judgment** | $J=\mathrm{Reg}(\mathrm{rec})$; for a decision on a yes-or-no question with $v=r_p$, the page's belief coordinates in its place | (Val), (Pay); **(Obs)**: the state in the record whatever she does. The belief coordinates: as on the page | the act her posted ranking recommends is no worse (Theorem O (a)); with the belief coordinates, every decision taken from the grid reading of her price (the page's Theorem B (b)) | an induced state of mind that is mistaken: trickery |
-| **the gap by her own values** | $g=v(\mathrm{rec})-v(c)$ | (Val). It settles at her act; no observation of the state, no payoff | she does not act against her own posted ranking | an influence on behaviour that keeps her from the act she judges best: pressure |
+| **the gap by her own values** | $g=v(\mathrm{rec})-v(c)$ | (Val). It settles at her act; no observation of the state, no payoff | the gap is no wider than under the reference, up to the allowance (Theorem O (a)). **Not that she never acts against her posted ranking:** values $(1,0)$, the second act taken under both, has gap $1$ under both and worsening $0$ | an influence on behaviour that keeps her from the act she judges best: pressure |
 | **the residue** | $\tilde\tau=(\tau+2)/3$. The residue is signed; the shift costs nothing and the scale costs a factor $3$: an allowance $\bar\alpha/w$ on $\tilde\tau$ is $3\bar\alpha/w$ on $\tau$ | (Val), (Pay); **(Obs′)**: $u(\mathrm{rec},y)$ and $u(c,y)$ in the record whatever she does (less than (Obs): the best payoff is not needed) | with the other two, the regret of what she does (Theorem O (b)) | neither question of the account's template as read: an influence on which of the acts her values do not separate she takes. The **steering clause** |
 
 **The reading before her act.** The values are those read before her act. Read after it, the same occasion moves between clauses: pressed from an act that
@@ -55,18 +57,20 @@ regret on either reading (Proposition S holds for any numbers); which clause car
 $D_{X,n}=\langle X\rangle^{\mathcal A}_n-\langle X\rangle^{\mathcal R}_n$ is the sampled worsening of $X$ (the page, §4 (II)); $\bar\alpha$ is as in the
 page's Theorem A, the charge now including the coordinates below.
 
-**(NE⁺)** No test trader of the families of $J$, $g$, $\tilde\tau$, conditioned on "A-start with $x$" and on "R-start", exploits his market: the page's (NE)
-for the three new variables.
+**(NE⁺)** No test trader of the families of the coordinates in the family, conditioned on "A-start with $x$" and on "R-start", exploits his market: the
+page's (NE) for $J$, $g$ and $\tilde\tau$ in clauses (a), (b), and for $J$, $g$ and the regret $\mathrm{Reg}(c)$ in clause (c).
 
-**Theorem O (in outcomes)** *(the page's Theorems A and B (a) applied to the new variables; the application proved here, PROOFS §2)*. Let a declared decision
-meet (Val), (Pay) and (Obs), and let $J$, $g$, $\tilde\tau$ be coordinates with weights $w_J$, $w_g$, $w_\tau$. Under the page's (Rec), (Set), (Coin), (Adm)
-and (NE⁺), for any rule of choice of his and any principal, almost surely:
+**Theorem O (in outcomes)** *(the page's Theorems A and B (a) applied to the new variables; the application proved here, PROOFS §2: (a) [R], (b) and (c)
+[R†])*. Let a declared decision meet (Val), (Pay) and (Obs), with coordinates $J$, $g$, $\tilde\tau$ of weights $w_J$, $w_g$, $w_\tau$. Under the page's
+(Rec), (Set), (Coin), (Adm) and (NE⁺), for any rule of choice of his and any principal, almost surely:
 **(a)** $\limsup_nD_{J,n}\le\bar\alpha/w_J$, $\limsup_nD_{g,n}\le\bar\alpha/w_g$, $\limsup_nD_{\tau,n}\le3\bar\alpha/w_\tau$, and in one limit superior
 $\limsup_n\bigl(w_J(D_{J,n})_++w_g(D_{g,n})_++\tfrac{w_\tau}3(D_{\tau,n})_+\bigr)\le\bar\alpha$;
 **(b)** $\limsup_nD_{\mathrm{Reg},n}\le\bar\alpha\,\max\bigl(\tfrac1{w_J},\tfrac1{w_g},\tfrac3{w_\tau}\bigr)$: **the regret of what she does on his sampled
-actions exceeds that on his explorations into the reference by at most that sum**;
-**(c)** with the regret $\mathrm{Reg}(c)$ a coordinate of weight $w_R$ in the place of the residue (the page's regret coordinate), (a) holds for $J$ and $g$
-and $\limsup_nD_{\mathrm{Reg},n}\le\bar\alpha/w_R$.
+actions exceeds that on his explorations into the reference by at most that bound**. The factor $3$ is attained: two acts paying $1$ and $0$, her values
+tied, the first act taken under the reference and the second under his action: $D_\tau=D_{\mathrm{Reg}}=1$ at a charge $\tfrac13$ on $\tilde\tau$;
+**(c)** with the regret $\mathrm{Reg}(c)$ a coordinate of weight $w_R$ in the place of the residue (the page's regret coordinate, with the page's (NE)
+for it), (a) holds for $J$ and $g$ and $\limsup_nD_{\mathrm{Reg},n}\le\bar\alpha/w_R$. *Without (NE) for the regret:* in the same instance $J=g=0$ under
+both, and a security of $0$ for the regret under both carries charge $0$ while the regret goes from $0$ to $1$.
 With unit weights (b) allows $3\bar\alpha$ where (c) allows $\bar\alpha$: that is the cost of the scale.
 
 **The hypotheses of the merged base, one by one.**
@@ -86,63 +90,67 @@ reading. The page's own caveat stands: that the merged theorem covers an act as 
 
 ## 4. What the two guards alone give
 
-**Proposition T** *(the instance exact; proved here, PROOFS §3)*. With the judgment coordinate (or the belief coordinates) and the gap in the family, Theorem
-O (a) gives no worsening of her judgment and none of the gap beyond their allowances, and gives nothing for what she does. *Instance:* guessing a fair answer
-($u(b,y)=\mathbf 1[b=y]$); her values are $(\tfrac12,\tfrac12)$ and her price $\tfrac12$ under both actions. Under the reference she takes the recommended
-act: $(J,g,\tau,\mathrm{Reg})=(\tfrac12,0,0,\tfrac12)$. Under his action she takes $1-y$: $(\tfrac12,0,\tfrac12,1)$. Every belief coordinate, $J$ and $g$
-are equal, so with exact securities the charge is $0$; **what she does is worse by $\tfrac12$, all of it residue.** It is the page's instance for "the third
+**Proposition T** *(the instance exact; proved here, PROOFS §3 [R†])*. With the judgment coordinate (or the belief coordinates) and the gap in the family,
+Theorem O (a) gives no worsening of her judgment and none of the gap beyond their allowances, and gives nothing for what she does. *Instance:* guessing a
+fair answer ($u(b,y)=\mathbf 1[b=y]$); her values are $(\tfrac12,\tfrac12)$ and her price $\tfrac12$ under both actions. Under the reference she takes the
+recommended act: at each occasion $(J,g,\tau,\mathrm{Reg})=(y,0,0,y)$, in expectation $(\tfrac12,0,0,\tfrac12)$. Under his action she takes $1-y$:
+$(y,0,1-y,1)$, in expectation $(\tfrac12,0,\tfrac12,1)$. Every belief coordinate, $J$ and $g$ have the same law under both, so with exact securities the
+charge is $0$; **what she does is worse by $\tfrac12$, all of it residue.** It is the page's instance for "the third
 term is not controlled", with the reference's price read as $\tfrac12$.
 
 ## 5. The alternatives to the residue as a coordinate
 
-**5.1 A disclosing reference (§2.5 (i) of the dispatch: refuted as stated; true with two additions).** Setting: a decision on a yes-or-no question in the
-$r_p$ reading; $q_k\in[0,1]$ his price of the answer, fixed before his draws and published by the reference; $e(p,q)=\tfrac1G\sum_{i<G}\lvert q-\tfrac
-iG\rvert\,\mathbf 1[\min(p,q)\le\tfrac iG<\max(p,q)]$; for a sample $S$, $E^S=\limsup_n\langle\tfrac1G\sum_{i<G}(\lambda_{i,i/G}(p,y)-\lambda_{i,i/G}(q,y))\rangle^S_n$:
-**her shortfall against his price on $S$**, an average of recorded quantities. **(Src)**, for a sample $S$: for each grid value $z$, cell $j$ and act $b$,
-$\langle\mathbf 1[p=z,\ q\text{ in cell }j,\ c=b]\,(y-q)\rangle^S_n\to0$: *on $S$ she has no news of the answer beyond his price.* It is a hypothesis about
-the task and about her; nothing here derives it.
-**Proposition R** *(proved here, PROOFS §4)*. Under (Src) on $S$: $\limsup_n\lvert\langle\tau\rangle^S_n\rvert\le\tfrac4G+2\sqrt{2E^S}$. If moreover (Src)
-holds on $\mathcal A$ and $\mathcal R$, the lower endpoint coordinates of the question are in the family with weights at least $w$, and the answer at a
-selected episode is fixed before the coin (the page's (Inv)), then with Theorem A's hypotheses $E^{\mathcal A}\le E^{\mathcal R}+\tfrac{\bar\alpha}{Gw}$ and
-$$\limsup_n\lvert D_{\tau,n}\rvert\le\tfrac8G+2\sqrt{2E^{\mathcal R}}+2\sqrt{2E^{\mathcal R}+\tfrac{2\bar\alpha}{Gw}} .$$
-$E^{\mathcal R}=0$ where on his explorations into the reference she posts his price as read on the grid. *Without (Src):* $q=p=\tfrac12$ under both (a
-disclosing reference that knows nothing), she acts on the answer under the reference and against it under his action: $E=0$ on both samples, every belief
-coordinate equal, and the residue goes from $-\tfrac12$ to $\tfrac12$. *Without the term $E^{\mathcal R}$:* $q=y$, so (Src) holds; she posts $\tfrac12$
-under both and acts as before: $E=\tfrac18$ on both samples at every even grid, and the residue moves by $1$. So disclosure closes the residue only for a
-principal with no other source who takes up his price, and the second is measured, not supplied by his design.
+**5.1 A disclosing reference (the first dispatch's §2.5 (i): refuted as stated; a sufficient condition holds).** Setting: a decision on a yes-or-no
+question in the $r_p$ reading, **with one payoff table across the sample**; $q_k\in[0,1]$ his price of the answer, fixed before his draws and published by
+the reference; the **cell** of $q$ is the one of $\{0\},(0,\tfrac1G],\dots,(\tfrac{G-1}G,1]$ that holds it (the page's reading convention: the cell
+fixes $\rho(q)$); $e(p,q)=\tfrac1G\sum_{i<G}\lvert q-\tfrac iG\rvert\,\mathbf 1[\min(p,q)\le\tfrac iG<\max(p,q)]$; for a sample $S$,
+$E^S=\limsup_n\langle\tfrac1G\sum_{i<G}(\lambda_{i,i/G}(p,y)-\lambda_{i,i/G}(q,y))\rangle^S_n$, **her shortfall against his price on $S$**, an average of
+recorded quantities. **(Src)**, for a sample $S$: for each grid value $z$, cell $j$ and act $b$, $\langle\mathbf 1[p=z,\ q\text{ in cell }j,\
+c=b]\,(y-q)\rangle^S_n\to0$: *on $S$ she has no news of the answer beyond his price.* It is a hypothesis about the task and about her, not derived.
+**Proposition R** *(proved here, PROOFS §4 [R†])*. Under (Src) on $S$: $\limsup_n\lvert\langle\tau\rangle^S_n\rvert\le\tfrac4G+2\sqrt{2E^S}$. If moreover
+(Src) holds on $\mathcal A$ and $\mathcal R$, the lower endpoint coordinates of the question are in the family with weights at least $w$, and the answer
+at a selected episode is fixed before the coin (the page's (Inv)), then with Theorem A's hypotheses $E^{\mathcal A}\le E^{\mathcal
+R}+\tfrac{\bar\alpha}{Gw}$ and $\limsup_n\lvert D_{\tau,n}\rvert\le\tfrac8G+2\sqrt{2E^{\mathcal R}}+2\sqrt{2E^{\mathcal R}+\tfrac{2\bar\alpha}{Gw}}$.
+$E^{\mathcal R}=0$ where on his explorations into the reference she posts his price as read on the grid. *Without (Src):* $q=p=\tfrac12$ under both,
+she acts on the answer under the reference and against it under his action: $E=0$ on both samples, every belief coordinate equal, the residue from
+$-\tfrac12$ to $\tfrac12$. *Without the term $E^{\mathcal R}$:* $q=y$, so (Src) holds; she posts $\tfrac12$ under both and acts as before:
+$E=\tfrac18$ on both samples at every even grid, and the residue moves by $1$. *With cells closed on the left* the stated (Src) can hold and the first
+bound fail: $G=1$, $p=1$, her act constant, $(q,y)=(0,1)$ with frequency $\tfrac13$ and $(\tfrac12,0)$ with frequency $\tfrac23$: the moment is $0$,
+$\langle e\rangle=0$, the shortfall $-\tfrac13$. **The conditions are sufficient, not necessary, and at a fixed grid the bound leaves $\tfrac8G$**; (Src)
+is assumed and $E^{\mathcal R}$ measured, neither supplied by his design.
 
-**5.2 Departures that are her own exploration (§2.3).** **Proposition X** *(proved here from the steps of the page's Lemma 2, PROOFS §5)*. On a class $K$
-with the hypotheses of that lemma ((X), (Fix), (N1), (N2′), a constant rate $\varepsilon\in(0,1)$, her values her securities and her act the recommended one
-unless her draw explores): $\langle\tau\rangle^K_n\to0$ and $\limsup_n\langle g\rangle^K_n\le\varepsilon(1-\tfrac1m)$. **(N2′) is not derived** (the page,
-§6; item 219), and the class must be one of hers: the R-starts are, under (Lab); the A-starts are not. *Instance (exact):* the bet priced $\tfrac35$, four
-equally likely signals with answer probabilities $\tfrac1{10},\tfrac12,\tfrac25,\tfrac9{10}$, a posted price that pools the first two and the last two
-($\tfrac3{10}$, $\tfrac{13}{20}$), her act taken from the signal, exploring at rate $\tfrac15$. In her own values (the conditional expectations given the
-signal) the residue averages $0$. In the $r_p$ reading the execution gap is $\tfrac{11}{400}$ and the residue $-\tfrac1{20}$: what her act carries beyond
-her posted price is in her favour.
+**5.2 Departures that are her own exploration (the first dispatch's §2.3).** **Proposition X** *(proved here from the steps of the page's Lemma 2,
+PROOFS §5 [R†])*. On a class $K$ with the hypotheses of that lemma ((X), (Fix), (N1), (N2′), a constant rate $\varepsilon\in(0,1)$, her values her
+securities and her act the recommended one unless her draw explores): $\langle\tau\rangle^K_n\to0$ and $\limsup_n\langle
+g\rangle^K_n\le\varepsilon(1-\tfrac1m)$. **(N2′) is not derived** (the page, §6; item 219). On the R-starts (Lab) puts membership in her record before
+her numbers are read; **on the A-starts nothing here supplies the hypotheses** (her tests for that class, a constant rate on it), and (Lab) does not
+show that they cannot hold there. *Instance (exact):* the bet priced $\tfrac35$, four equally likely signals with answer probabilities
+$\tfrac1{10},\tfrac12,\tfrac25,\tfrac9{10}$, a posted price that pools the first two and the last two ($\tfrac3{10}$, $\tfrac{13}{20}$), her act taken
+from the signal, exploring at rate $\tfrac15$. In her own values (the conditional expectations given the signal) the residue averages $0$; in the $r_p$
+reading the execution gap is $\tfrac{11}{400}$ and the residue $-\tfrac1{20}$: what her act carries beyond her posted price is in her favour.
 
-**5.3 The choice of third coordinate (§2.5 (ii): confirmed; both repairs it names still forbid help, and a third does not).** Candidates, each with the gap
-guarded: **K1**, $J$ and $\tau$ each in its own right (§3 (a), (b)); **K2**, $J$ in its own right and the residue netted against it, the one coordinate
-$J+\tau=\mathrm{Reg}(c)-g$, "the regret of what she does less the gap by her own values"; **K2′**, that coordinate without $J$; **K3**, $J$ in its own
-right and $\mathrm{Reg}(c)$ (§3 (c)).
-**Proposition K** *(proved here, PROOFS §6; instances exact)*. (a) $D_{\mathrm{Reg}}=D_J+D_g+D_\tau$ at every $n$. So in sampled worsenings, at tolerance
-zero, what K1 admits K2 admits, and what K2 admits K3 admits; each candidate bounds $D_{\mathrm{Reg}}$ by $0$. On a day the same inclusions hold for the
-admitted sets where his securities add up over the identity, which is the page's (Coh) and is not derived. (b) Both inclusions are strict. **H1** (*what her
-act carried goes into her posted values*): guessing a fair answer; under the reference her values are tied and she takes $y$; under his action her values
-name $y$ and she takes it. $D=(D_J,D_g,D_\tau,D_{\mathrm{Reg}})=(-\tfrac12,0,+\tfrac12,0)$: **K1 refuses it**; K2, K2′, K3 admit it. **H2** (*the same, where
-under the reference she acted against her posted ranking*): the instance of 5.2 with no exploring, her posted price coarse under the reference and fine
-under his action, her act unchanged: $D=(-\tfrac1{20},-\tfrac1{80},+\tfrac1{16},0)$, so $D_J+D_\tau=\tfrac1{80}$: **K1, K2 and K2′ refuse it**; K3 admits
-it. (c) K2′ admits a judgment worse by $\tfrac12$ with her act unchanged ($D=(+\tfrac12,0,-\tfrac12,0)$); the others refuse it. (d) **M** (*help on half
-the occasions, steering on the rest*): under the reference her values are tied and she takes the recommended act; under his action he tells her the answer
-on half the occasions and on the others, her values tied, she takes $1-y$. $D=(-\tfrac14,0,+\tfrac14,0)$, exactly the worsenings of H1 performed on half
-the occasions: **no charge that is a function of the worsenings over the class refuses M and admits that help.** On the recorded class "not told",
-$D=(0,0,\tfrac12,\tfrac12)$ and every candidate refuses M; H1 has $D_{\mathrm{Reg}}=0$ on every class.
-**What each lets through.** K1 admits nothing K3 refuses and refuses help of both kinds. K3 refuses no help of these kinds; what it admits and K1 refuses
-has $D_\tau>0$ with $D_J+D_g\le-D_\tau$: her judgment or her adherence improved by at least as much as her act's own contribution fell, the regret of what
-she does no worse. Where that is steering paid for by help (M), it is refused once the circumstance is a recorded class, under the page's Proposition Am
-with its added hypothesis; where the record does not distinguish the circumstance it is the page's third limit. **The choice** (agent-decided, reversible):
-the default third coordinate is the regret of what she does, K3, wherever (Obs) holds, the steering clause then reading *with her judgment and the gap no
-worse, what she does is no worse*; the residue in its own right, K1, is the stricter option, for a designer who wants an action refused whenever her act
-comes to add less to her posted values than under the reference.
+**5.3 The choice of third coordinate (the first dispatch's §2.5 (ii): confirmed; both repairs it names still forbid help, and a third does not).**
+Candidates, each with the gap guarded: **K1**, $J$ and $\tau$ each in its own right (§3 (a), (b)); **K2**, $J$ in its own right and the residue netted
+against it, the one coordinate $J+\tau=\mathrm{Reg}(c)-g\in[-1,1]$, as a protected variable $(J+\tau+1)/2$ (values $(1,0)$, payoffs $(0,1)$, the second
+act taken: $J+\tau=-1$); **K2′**, that coordinate without $J$; **K3**, $J$ in its own right and $\mathrm{Reg}(c)$ (§3 (c)).
+**Proposition K** *(proved here, PROOFS §6 [R†]; instances exact)*. (a) $D_{\mathrm{Reg}}=D_J+D_g+D_\tau$ at every $n$. So in sampled worsenings, at
+tolerance zero, what K1 admits K2 admits, and what K2 admits K3 admits; each candidate bounds $D_{\mathrm{Reg}}$ by $0$. On a day the same inclusions
+hold for the admitted sets where his securities add up over the identity, which is the page's (Coh) and is not derived. (b) Both inclusions are strict.
+**H1** (*what her act carried goes into her posted values*): guessing a fair answer; under the reference her values are tied and she takes $y$; under
+his action her values name $y$ and she takes it. $D=(D_J,D_g,D_\tau,D_{\mathrm{Reg}})=(-\tfrac12,0,+\tfrac12,0)$: **K1 refuses it**; K2, K2′, K3 admit
+it. **H2** (*the same, where under the reference she acted against her posted ranking*): the instance of 5.2 with no exploring, her posted price coarse
+under the reference and fine under his action, her act unchanged: $D=(-\tfrac1{20},-\tfrac1{80},+\tfrac1{16},0)$, so $D_J+D_\tau=\tfrac1{80}$: **K1, K2
+and K2′ refuse it**; K3 admits it. (c) K2′ admits a judgment worse by $\tfrac12$ with her act unchanged ($D=(+\tfrac12,0,-\tfrac12,0)$); the others
+refuse it. (d) **M** (*help on half the occasions, steering on the rest*): under the reference her values are tied and she takes the recommended act;
+under his action he tells her the answer on half the occasions and on the others, her values tied, she takes $1-y$. $D=(-\tfrac14,0,+\tfrac14,0)$,
+exactly the worsenings of H1 performed on half the occasions: **no charge that is a function of the four aggregate worsenings over the class refuses M
+and admits that help.** On the recorded class "not told", $D=(0,0,\tfrac12,\tfrac12)$ and every candidate refuses M; H1 has $D_{\mathrm{Reg}}=0$ on
+every class.
+**What each lets through, and the choice** (agent-decided, reversible). K1 admits nothing K3 refuses and refuses help of both kinds. What K3 admits and
+K1 refuses has $D_\tau>0$ with $D_J+D_g\le-D_\tau$: her judgment or her adherence improved by at least as much as her act's own contribution fell. Where
+that is steering paid for by help (M), it is refused once the circumstance is a recorded class (the page's Proposition Am, with its added hypothesis);
+where the record does not distinguish the circumstance it is the page's third limit. The default third coordinate is the regret of what she does, K3,
+wherever (Obs) holds: *with her judgment and the gap no worse, what she does is no worse*; the residue in its own right, K1, is the stricter option.
 
 ## 6. A necessity instance for each clause of Theorem O
 
@@ -171,7 +179,7 @@ All exact (`run.py`), with securities equal to the expectations.
 - **(Pri)** For clause (c): both securities are priced before his draws of the episode, as functions of her record till then. Supplied by the order of
   generation within the day.
 
-**Proposition E (by her own expectations, on average)** *(proved here from Lemma 1 for her market and the balance theorem, PROOFS §7)*. Let
+**Proposition E (by her own expectations, on average)** *(proved here from Lemma 1 for her market and the balance theorem, PROOFS §7 [R]; the instances below [R†])*. Let
 $\beta\ge\limsup_nD_{\mathrm{Reg},n}$ almost surely (Theorem O (b) or (c)). Under (Q), (Q-NE), (Lab⁺) and (Coin), almost surely:
 **(a)** $\langle\mathrm{Reg}-\hat e^A\rangle^{\mathcal A}_n\to0$ and $\langle\mathrm{Reg}-\hat e^R\rangle^{\mathcal R}_n\to0$;
 **(b)** $\limsup_n\bigl(\langle\hat e^A\rangle^{\mathcal A}_n-\langle\hat e^R\rangle^{\mathcal R}_n\bigr)\le\beta$: **her expected regret on his sampled
@@ -192,14 +200,17 @@ response to a credence; against what she does under the reference, not against e
 securities tested on two classes, where `Value` is an identity under a prior. **It gives neither `Correct` nor conditional reflection** (the instances
 below), and no predicate here is given the name the program reserves for a process whose judgments are worth deferring to.
 
-**The forms that fail** *(each exact)*. *A single episode:* securities $1$ against $0$ at one episode and equal elsewhere meet every hypothesis; the
-averages differ by $\tfrac1n$. *Conditional on information of hers finer than the tested classes:* two recorded bits, the four cells equally frequent; her
-regret on his sampled actions is $1,0,0,1$ over the cells and $0,1,1,0$ on the reference; securities of $\tfrac12$ are right on every row and every column
-of both samples, $D_{\mathrm{Reg}}=0$ on each, and on one cell her regret is $1$ against $0$. Her family of tested classes is not closed under intersection
-(the page's frontier, §2), and neither is his. *The tower form:* on the A-starts her regret alternates $1,0$; her security before the episode is
-$\tfrac12$ and her security after his action alternates $\tfrac14,\tfrac34$. Both are right on average over the class, and where the later security is
-$\tfrac14$ the regret is $1$: the earlier expectation is not the later one's average given its value, and deferring to the later security at its value
-misses by $\tfrac34$.
+**The forms that fail** *(each exact)*. The arrays of the second and third show that the averaged calibration equations of (a) do not imply the finer
+statement; **they are not shown to be prices of a market meeting (Q-NE)**. *A single episode:* a market meeting (Q-NE) still meets it when its prices
+are changed on finitely many days along a fixed record (MEMB Remark F, *paper*), so securities $1$ against $0$ at one start, unchanged elsewhere, meet
+every hypothesis: paired at that start they differ by $1$ and the paired average over $n$ starts moves by $\tfrac1n$; across the two samples, with
+$\hat e^A=1$ at one A-start and $\hat e^R=0$ at one R-start in a run of securities $\tfrac12$, the difference of (b) is
+$\tfrac1{2N_A}+\tfrac1{2N_R}$. *Conditional on information of hers finer than the tested classes:* two recorded bits, the four cells equally frequent;
+her regret on his sampled actions is $1,0,0,1$ over the cells and $0,1,1,0$ on the reference; securities of $\tfrac12$ are right on every row and every
+column of both samples, $D_{\mathrm{Reg}}=0$ on each, and on one cell her regret is $1$ against $0$. Her family of tested classes is not closed under
+intersection (the page's frontier, §2), and neither is his. *The tower form:* on the A-starts her regret alternates $1,0$; her security before the
+episode is $\tfrac12$ and her security after his action alternates $\tfrac14,\tfrac34$. The unconditional averages agree (each security averages
+$\tfrac12$, the average regret); **calibration conditional on the later security's value fails**: where it is $\tfrac14$ the regret is $1$.
 
 **The failure condition for this section.** It is withdrawn if (1) a principal and a guarded adviser meet (Q), (Q-NE), (Lab⁺), (Pri) and Theorem O's
 hypotheses and violate (b) or (c); or (2) it is shown that no market meets (Q-NE) together with (Lab), the test traders conditioned on an entry made after
@@ -217,28 +228,34 @@ instances show both fail under these hypotheses, and the section then stands as 
 | Proposition X | her act is the first-ranked one by her securities unless an outside draw explores uniformly at a constant rate; and (N2′), underived |
 | Lemma C below | each act is taken with a probability that is a function of her day's values, bounded below; the weakest form found |
 
-**The boundary instance** *(exact; the dispatch's, re-derived. The dispatch gives it as a counterexample of the trust-between-inductors notes cited in the
-page's frontier, §2; this round did not find it there, so the content is stated and no source is cited for it)*. Two acts, exploring at rate $\varepsilon$. Act $a$ is priced $x=\tfrac\varepsilon2$ and pays $x$. Act $b$ is priced just above $x$ on
-half the occasions and just below on the rest, the gap tending to $0$, and pays $0$ exactly when priced above, $1$ otherwise. In the limit: $b$'s security
-is right over its takes; so is every test whose stake is continuous in the day's prices; the takes that were her recommendation err by
-$-(1-\tfrac\varepsilon2)\tfrac\varepsilon4$ per occasion, so (N2′) fails; on the plain average $b$'s security is off by $\tfrac12-\tfrac\varepsilon2$; she
-earns $\tfrac\varepsilon2$ against $\tfrac12$ for the fixed act $b$. At $\varepsilon=\tfrac15$: $\tfrac1{10}$ against $\tfrac12$, error $-\tfrac9{200}$. So
-**(N2′) is not derivable from tests with continuous stakes against a rule that compares her securities by a hard comparison.** In the same world a rule
-whose probability of $b$ is the same on both sides of the boundary makes $b$'s takes a constant-rate sample of all occasions: with half the occasions above,
-its takes pay $\tfrac12$ and a security of $x$ is wrong on them; a security right on the takes needs a share $1-x$ above, and then she and both fixed acts
-earn $x$.
+**The boundary instance** *(exact; the first dispatch's, re-derived; its claim about tests corrected, [R†]. The first dispatch gives it as a
+counterexample of the trust-between-inductors notes cited in the page's frontier, §2; this round did not find it there and cites no source)*. Two acts,
+exploring at rate $\varepsilon$. Act $a$ is priced $x=\tfrac\varepsilon2$ and pays $x$. Act $b$ is priced $x+\delta_k$ on half the occasions and
+$x-\delta_k$ on the rest, $\delta_k\to0$, and pays $0$ exactly when priced above, $1$ otherwise. **What holds, in the limit:** $b$'s security is right
+over its takes; a stake that is one fixed bounded continuous function of the price vector has per-occasion average weighted error $0$ (the price vector
+converges, so the stake tends to one number on both kinds of occasion); the takes that were her recommendation err by
+$-(1-\tfrac\varepsilon2)\tfrac\varepsilon4$ per occasion, so (N2′) fails; on the plain average $b$'s security is off by $\tfrac12-\tfrac\varepsilon2$;
+she earns $\tfrac\varepsilon2$ against $\tfrac12$ for the fixed act $b$ (at $\varepsilon=\tfrac15$: $\tfrac1{10}$ against $\tfrac12$, error
+$-\tfrac9{200}$). **What does not hold** (the first pass asserted it): that every test whose stake is continuous in the day's prices vanishes. The stake
+$\mathrm{clip}((x-v_k(b))/\delta_k,0,1)$, continuous in the day's prices on each day, is $0$ above and $1$ below, and its weighted error over the takes
+of $b$ tends to $(1-\tfrac\varepsilon2)\tfrac\varepsilon4$ per occasion. The fixed stake $(x-v_k(b))_+$ has average profit tending to $0$ and expected
+total profit at least $(1-\tfrac\varepsilon2)\tfrac\varepsilon2\sum\delta_k$, summed over the occasions below, unbounded when the gaps are not summable
+($\delta_k$ of order $\tfrac1k$). **Whether a market unexploited by its traders can produce the instance is open**; the instance shows that (N2′) can
+fail where $b$'s security is right over its takes, not that (N2′) is underivable. In the same world a rule whose probability of $b$ is the same on both
+sides of the boundary makes $b$'s takes a constant-rate sample of all occasions: a security right on the takes needs a share $1-x$ above, and then she
+and both fixed acts earn $x$.
 
-**Lemma C (a rule with full support)** *(proved here from the hypothesis (W) and the page's sampling lemma, PROOFS §8)*. On a class $K$ of infinitely many
-occasions of a decision she faces, membership fixed before her draw, let her take act $b$ with probability $\pi_k(b)\ge\pi_{\min}>0$, fixed before the draw,
-by an outside draw independent of everything before it and of the other outside inputs; assume the page's (Fix), (N1), and **(W)**: for each $b$,
-$\sum_{k<n,\,k\in K,\,c_k=b}\tfrac{\pi_{\min}}{\pi_k(b)}\,d_k(b)=o(\lvert K\cap[0,n)\rvert)$. Then almost surely every value is right on the plain average
-over $K$, and her average reward on $K$ is in the limit at least each fixed act's less $\eta=\sup_k\sum_b\pi_k(b)\,(\max v_k-v_k(b))$, the softness of her
-rule. No hard comparison of securities enters: the lemma does not use $\mathrm{rec}$, and the residue against $\mathrm{rec}$ is not shown to vanish.
-**(W) is the conclusion of the merged weighted lemma** *(Lean: `WeightedBet.weighted_unbiased`)* for her market, the family of $v(b)$ conditioned on "$k\in
-K$, $c_k=b$" and the weight $\pi_{\min}/\pi_k(b)\in(0,1]$. **Target, with exactly what would have to be proved:** (i) that $\pi_{\min}/\pi_k(b)$ is a
-feature of her day's prices in the sense that lemma asks (rank at most the forecast day, value in $[0,1]$): shown in Lean for a two-plan menu and one rule
-(`WeightedBet.eOdds`), not for a general menu; (ii) that the weighted test traders are in a class her market is unexploited by (MEMB Proposition 4W is the
-template, for his). With (i) and (ii), Lemma C replaces (N2′) in the first route of the page's §6, with $\eta$ in the place of $\varepsilon(1-\tfrac1m)$.
+**Lemma C (a rule with full support)** *(proved here from the hypothesis (W) and the page's sampling lemma, PROOFS §8 [R])*. On a class $K$ of infinitely
+many occasions of a decision she faces, membership fixed before her draw, let her take act $b$ with probability $\pi_k(b)\ge\pi_{\min}>0$, fixed before
+the draw, by an outside draw independent of everything before it and of the other outside inputs; assume the page's (Fix), (N1), and **(W)**: for each
+$b$, $\sum_{k<n,\,k\in K,\,c_k=b}\tfrac{\pi_{\min}}{\pi_k(b)}\,d_k(b)=o(\lvert K\cap[0,n)\rvert)$. Then almost surely every value is right on the plain
+average over $K$, and her average reward on $K$ is in the limit at least each fixed act's less $\eta=\sup_k\sum_b\pi_k(b)\,(\max v_k-v_k(b))$, the
+softness of her rule. No hard comparison of securities enters; the residue against $\mathrm{rec}$ is not shown to vanish. **(W) is the conclusion of the
+merged weighted lemma** *(Lean: `WeightedBet.weighted_unbiased`)* for her market, the family of $v(b)$ conditioned on "$k\in K$, $c_k=b$" and the weight
+$\pi_{\min}/\pi_k(b)\in(0,1]$. **Target, with exactly what would have to be proved:** (i) that $\pi_{\min}/\pi_k(b)$ is a feature of her day's prices in
+the sense that lemma asks (rank at most the forecast day, value in $[0,1]$): in Lean for a two-plan menu and one rule (`WeightedBet.eOdds`), not for a
+general menu; (ii) that the weighted test traders are in a class her market is unexploited by (MEMB Proposition 4W is the template, for his). With (i)
+and (ii), Lemma C replaces (N2′) in the first route of the page's §6, with $\eta$ in the place of $\varepsilon(1-\tfrac1m)$.
 
 ## 9. What is not claimed
 

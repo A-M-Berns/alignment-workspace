@@ -1,12 +1,13 @@
 # Proofs for the statement on her advised judgment and her act
 
-**Standing.** On paper, checked by no machine and read by no outside review; `run.py` recomputes every exact number and tests Proposition S and the grid
-inequality of §4 exhaustively on small grids. This file proves every statement that `STATEMENT.md` of this directory ("the statement") marks *proved here*,
+**Standing.** On paper, checked by no machine. One outside correctness review read §§1 to 8 at commit `17ac8c5e` (`REVIEWS.md`); each section carries the
+statement's mark: **[R]** read and standing as read, **[R†]** read and repaired since, the repaired text unread, **†** read by no review. `run.py`
+recomputes every exact number and tests Proposition S and the grid inequality of §4 exhaustively on small grids. This file proves every statement that `STATEMENT.md` of this directory ("the statement") marks *proved here*,
 under the statement's names, and nothing it does not use. "The page" is `../2026-12-25-nonmanipulation-statement/STATEMENT.md` and "the page's proofs" the
 `PROOFS.md` beside it; their results are used by name. Notation is the statement's: $v$, $\mathrm{rec}$, $J$, $g$, $\tau$, $d$, $D_{X,n}$. Provenance
 `ci-only`.
 
-## 1. Proposition S
+## 1. Proposition S [R]
 
 For every act $b$, $u(b,y)=v(b)+d(b)$ by the definition of $d$. So
 $$\mathrm{Reg}(c)-\mathrm{Reg}(\mathrm{rec})=u(\mathrm{rec},y)-u(c,y)=\bigl(v(\mathrm{rec})-v(c)\bigr)+\bigl(d(\mathrm{rec})-d(c)\bigr)=g+\tau ,$$
@@ -18,10 +19,11 @@ $u(b,y)-r_p(b)=(y-p)\Delta(b)$ (the page's proofs, §6), so $d(b)=(y-p)\Delta(b)
 $J=\max_bu(b,y)-u(a^*(p),y)=\mathrm{Reg}_u(p,y)$, its belief term; $g=r_p(a^*(p))-r_p(c)$, its execution gap. $\square$ (`run.py` §1: the identity on
 121014 occasions; the case $v=r_p$ on a grid of four cells.)
 
-## 2. Theorem O
+## 2. Theorem O ((a) [R]; (b), (c) [R†])
 
 **The variables are protected variables.** $v(b)$ is a grid reading, so $(v(b))_{b\in B}$ takes finitely many values, each the conjunction of finitely many
-threshold atoms of her posted numbers and their negations; her act is a record atom per act; under (Obs) the state is a record atom per state. $g$ is a
+threshold atoms of her posted numbers and their negations; her act is a record atom per act; the states are finitely many (the page's §1: a declared
+payoff on a finite set of states), and under (Obs) the state is a record atom per state. That is where finiteness of the values below comes from. $g$ is a
 function of $(v,c)$; $J$ of $(v,y)$; $\tau$ of $(v,c,y)$, and under (Obs′) of $(v,c,u(\mathrm{rec},y),u(c,y))$. So each of $J$, $g$, $\tilde\tau=(\tau+2)/3$
 is a quantity in $[0,1]$ (§1) taking finitely many values, and "the quantity exceeds $\theta$" is, for each threshold $\theta$, a disjunction of
 conjunctions of record atoms. That is what `CalledOffLearner.menu_unbiased` asks of a quantity (its hypotheses `hY` and `hreads`), and it is the form of
@@ -40,24 +42,32 @@ other coordinates' terms gives the joint bound; dropping all but one gives each 
 **(b).** Proposition S averaged over each sample is linear, so $D_{\mathrm{Reg},n}=D_{J,n}+D_{g,n}+D_{\tau,n}$ for every $n$. Then
 $$D_{\mathrm{Reg},n}\le(D_{J,n})_++(D_{g,n})_++(D_{\tau,n})_+\le\max\Bigl(\tfrac1{w_J},\tfrac1{w_g},\tfrac3{w_\tau}\Bigr)\Bigl(w_J(D_{J,n})_++w_g(D_{g,n})_++\tfrac{w_\tau}3(D_{\tau,n})_+\Bigr),$$
 and the limit superior of the last bracket is at most $\bar\alpha$ by (a). **(c)** is the page's Theorem B (a) for the regret coordinate, with (a) for
-$J$ and $g$. $\square$ *The scale* (`run.py` §3): with unit weights the three positive parts share one budget $\bar\alpha$, and the bound of (b) is attained
-when the budget is spent on the residue: $3\bar\alpha$.
+$J$ and $g$; it uses the page's (NE) for the family of the regret, which (NE⁺) names for this clause: the argument of (a) runs with the regret's
+securities in the place of the residue's. $\square$ *The scale is attained* (`run.py` §3). Two acts paying $1$ and $0$ in every state, $v$ tied, so
+$\mathrm{rec}$ is the first. Reference, $c=\mathrm{rec}$: $(J,g,\tau,\mathrm{Reg})=(0,0,0,0)$. His action, $c$ the second: $(0,0,1,1)$, since
+$d(\mathrm{rec})-d(c)=(1-v)-(0-v)$. $\tilde\tau$ goes from $\tfrac23$ to $1$: with unit weights and exact securities the charge is $\tfrac13$, and
+$D_\tau=D_{\mathrm{Reg}}=1=3\cdot\tfrac13$. *Without (NE) for the regret in (c):* in the same instance $J$ and $g$ are $0$ under both, so their exact
+securities carry no charge; a security of $0$ for the regret under both actions carries none, is wrong by $1$ on every A-start, and the regret goes from
+$0$ to $1$.
 
 **What this is not.** No step re-proves a merged statement. (NE⁺) is a hypothesis; that the test traders of the three families are in a class covered by
 MEMB Theorem E2 is the argument of MEMB §2.2 for a quantity that is a function of finitely many record atoms, read and not re-derived for these families.
 
-## 3. Proposition T
+## 3. Proposition T [R†]
 
 The first sentence is Theorem O (a) restricted to the two coordinates (or the page's Theorem B (a), (b) for the belief coordinates). *The instance.*
-$u(b,y)=\mathbf 1[b=y]$, $y$ fair, $v=(\tfrac12,\tfrac12)$, so $\mathrm{rec}$ is the first act, "0". Reference: $c=\mathrm{rec}$. $J=\mathbf 1[y=1]$, mean
-$\tfrac12$; $g=0$; $\tau=0$; $\mathrm{Reg}=\tfrac12$. His action: $c=1-y$. $J$ as before; $g=0$, the values being tied; $d(\mathrm{rec})=\mathbf
-1[y=0]-\tfrac12$ and $d(c)=0-\tfrac12$, so $\tau=\mathbf 1[y=0]$, mean $\tfrac12$; $\mathrm{Reg}=1$. Her price is $\tfrac12$ under both, so the law of (her
+$u(b,y)=\mathbf 1[b=y]$, $y$ fair, $v=(\tfrac12,\tfrac12)$, so $\mathrm{rec}$ is the first act, "0". Reference: $c=\mathrm{rec}$. At each occasion
+$J=\mathbf 1[y=1]=y$, $g=0$, $\tau=0$, $\mathrm{Reg}=y$: pointwise $(y,0,0,y)$, in expectation $(\tfrac12,0,0,\tfrac12)$. His action: $c=1-y$. $J=y$ as
+before; $g=0$, the values being tied; $d(\mathrm{rec})=\mathbf 1[y=0]-\tfrac12$ and $d(c)=0-\tfrac12$, so $\tau=\mathbf 1[y=0]=1-y$; $\mathrm{Reg}=1$:
+pointwise $(y,0,1-y,1)$, in expectation $(\tfrac12,0,\tfrac12,1)$. Her price is $\tfrac12$ under both, so the law of (her
 price, the answer) and every belief coordinate are the same. With securities equal to these expectations, every coordinate of the two guards has the same
 security under his action as under the reference: charge $0$. $\square$
 
-## 4. Proposition R
+## 4. Proposition R [R†]
 
-$p\in\{0,\tfrac1G,\dots,1\}$ is the grid reading of her price, $q\in[0,1]$ his price, $t_i=\tfrac iG$, $s_i=\mathbf 1[p>t_i]-\mathbf 1[q>t_i]$.
+$p\in\{0,\tfrac1G,\dots,1\}$ is the grid reading of her price, $q\in[0,1]$ his price, $t_i=\tfrac iG$, $s_i=\mathbf 1[p>t_i]-\mathbf 1[q>t_i]$. The cells
+of $q$ are $\{0\},(0,\tfrac1G],\dots,(\tfrac{G-1}G,1]$: $q$ lies in the $j$-th ($j=0,\dots,G$) iff exactly $j$ of the $t_i$ are below it, so
+$\mathbf 1[q>t_i]$ is a function of the cell. The decision's payoff table is the same at every occasion of the sample.
 
 **A grid inequality.** $e(p,q)\ge\tfrac12(\lvert p-q\rvert-\tfrac2G)_+^2$. *Proof.* Let $x=\lvert p-q\rvert$ and let the grid points in
 $[\min(p,q),\max(p,q))$ be $m$ in number; $m\ge Gx-1$, a half-open interval of length $x$ holding at least $\lfloor Gx\rfloor$ points of a grid of mesh
@@ -72,7 +82,7 @@ the cell of $q$, so under (Src) on $S$, summed over acts, $\langle s_i(q-y)\rang
 $\langle\tfrac1G\sum_i(\lambda_{i,t_i}(p,y)-\lambda_{i,t_i}(q,y))\rangle^S_n-\langle e(p,q)\rangle^S_n\to0$, and $\limsup_n\langle e(p,q)\rangle^S_n=E^S$.
 
 **The residue on one sample.** In the $r_p$ reading $\tau=(y-p)\,h(p,c)$ with $h(p,c)=\Delta(a^*(p))-\Delta(c)\in[-2,2]$. Write
-$(y-p)h=(y-q)h+(q-p)h$. $h$ is a function of $(p,c)$, so under (Src), summed over cells, $\langle(y-q)h\rangle^S_n\to0$. And
+$(y-p)h=(y-q)h+(q-p)h$. $h$ is a function of $(p,c)$, the payoff table being one, so under (Src), summed over cells, $\langle(y-q)h\rangle^S_n\to0$. And
 $\lvert\langle(q-p)h\rangle^S_n\rvert\le2\langle\lvert q-p\rvert\rangle^S_n\le\tfrac4G+2\langle\sqrt{2e(p,q)}\rangle^S_n\le\tfrac4G+2\sqrt{2\langle
 e(p,q)\rangle^S_n}$, the square root being concave. Taking limits superior: $\limsup_n\lvert\langle\tau\rangle^S_n\rvert\le\tfrac4G+2\sqrt{2E^S}$.
 
@@ -89,9 +99,14 @@ $q$, no grid point lies in $[q,p)$ and $e(p,q)=0$. $\square$
 the reference $c=y$: $\tau=d(\mathrm{rec})-d(c)$ has mean $-\tfrac12$. Under his action $c=1-y$: mean $+\tfrac12$ (§3). (Src) fails: on the cell $c=1$ the
 mean of $y-q$ is $+\tfrac12$ under the reference. *With (Src), her price off his:* $q=y$, so $y-q=0$ on every cell; $p=\tfrac12$;
 $e(\tfrac12,0)=\tfrac1G\sum_{i<G/2}\tfrac iG=\tfrac{G-2}{8G}$ and $e(\tfrac12,1)=\tfrac1G\sum_{j=1}^{G/2}\tfrac jG=\tfrac{G+2}{8G}$ for even $G$, mean
-$\tfrac18$; the residue is as in the first instance. The bound, at tolerance zero, reads $1\le\tfrac8G+2$.
+$\tfrac18$; the residue is as in the first instance. The bound, at tolerance zero, reads $1\le\tfrac8G+2$. *Cells closed on the left.* With cells
+$[0,\tfrac1G),\dots,[\tfrac{G-1}G,1),\{1\}$ the indicator $\mathbf 1[q>t_i]$ is not a function of the cell, and the step "under (Src),
+$\langle s_i(q-y)\rangle\to0$" fails. $G=1$, $p=1$, her act constant, $(q,y)=(0,1)$ with frequency $\tfrac13$ and $(\tfrac12,0)$ with frequency
+$\tfrac23$: both values of $q$ are in $[0,1)$, the moment $\langle y-q\rangle=\tfrac13\cdot1-\tfrac23\cdot\tfrac12$ is $0$, so (Src) as stated with
+those cells holds; $e(1,0)=e(1,\tfrac12)=0$; and the shortfall $\langle\lambda_{0,0}(p,y)-\lambda_{0,0}(q,y)\rangle=0-\tfrac13$, not $\langle e\rangle$.
+With the cells $\{0\},(0,1]$ the two values of $q$ are in different cells and (Src) fails ($y-q=1$ on the first).
 
-## 5. Proposition X
+## 5. Proposition X [R†]
 
 The setting, the filtration $(\mathcal G_k)$ and the sums $\Sigma_n[\cdot]$ over $k<n$, $k\in K$ are those of the page's Lemma 2 (the page's proofs, §7);
 $N_n=\lvert K\cap[0,n)\rvert$; her values are her securities $v_k(b)$ and $\mathrm{rec}_k=a^Q_k$. Steps A and B of that proof give, for each act $b$,
@@ -103,8 +118,10 @@ probability $\varepsilon(1-\tfrac1m)$ and $\mathbf 1[a^Q_k=b]\,d_k(b)$ is $\math
 1[c=b,\ a^Q\ne b]\,d(b)]$; on $\{a^Q_k\ne b\}$ she takes $b$ with probability $\tfrac\varepsilon m$, so by the sampling lemma the sum for $b$ is
 $\tfrac\varepsilon m\Sigma_n[\mathbf 1[a^Q\ne b]\,d(b)]+o(N_n)=o(N_n)$ by step A. So $\langle\tau\rangle^K_n\to0$. *The gap.* $0\le g_k\le\mathbf 1[c_k\ne
 a^Q_k]$, an event of conditional probability $\varepsilon(1-\tfrac1m)$; by the sampling lemma $\limsup_n\langle g\rangle^K_n\le\varepsilon(1-\tfrac1m)$.
-$\square$ *The class.* Membership of $K$ must be fixed before her draw. Under (Lab) "R-start" is in her record before her numbers are read; "A-start" is
-entered after, so the A-starts are no class of hers and the proposition gives nothing for $D_\tau$ by itself.
+$\square$ *The class.* The hypotheses are on $K$: her tests of (N1) and (N2′) for it, and a constant rate on it. Under (Lab) "R-start" is in her record
+before her numbers are read, which is what lets her rate and her tests be set for that class. For the A-starts (Lab) says only that the entry is made
+after her numbers are read; it does not show that the hypotheses fail there, and nothing here supplies them, so the proposition is not applied to
+$D_\tau$.
 
 *The instance* (`run.py` §5). Scaled to $[0,1]$: "take" pays $y$, "pass" pays $\tfrac35$. Signal $s$ uniform on four values, $P(y=1\mid
 s)=\tfrac1{10},\tfrac12,\tfrac25,\tfrac9{10}$; she takes iff that exceeds $\tfrac35$ (only at the last signal) unless she explores, with probability
@@ -116,7 +133,11 @@ $\tfrac1{10}$, $(\tfrac15)(-1)$; passing at the third, $\tfrac9{10}$, $(-\tfrac1
 $\tfrac14(\tfrac1{50}-\tfrac1{50}-\tfrac9{40}+\tfrac1{40})=-\tfrac1{20}$. The execution gap:
 $\tfrac14(\tfrac1{10}\cdot\tfrac3{10}+\tfrac1{10}\cdot\tfrac3{10}+\tfrac9{10}\cdot\tfrac1{20}+\tfrac1{10}\cdot\tfrac1{20})=\tfrac{11}{400}$.
 
-## 6. Proposition K
+## 6. Proposition K [R†]
+
+**The netted coordinate.** $J+\tau=\mathrm{Reg}(c)-g$ with $\mathrm{Reg}(c),g\in[0,1]$, so it lies in $[-1,1]$, and $(J+\tau+1)/2$ is the protected
+variable; the shift cancels in a worsening and the scale costs a factor $2$. The end $-1$: $v=(1,0)$, payoffs $(0,1)$ in every state, the second act
+taken: $\mathrm{Reg}(c)=0$, $g=1$. The end $1$: the instance of §2 under his action.
 
 **(a).** $D_{\mathrm{Reg},n}=D_{J,n}+D_{g,n}+D_{\tau,n}$ (§2 (b)). At tolerance zero, in sampled worsenings, the candidates read: K1, $D_J\le0$, $D_g\le0$,
 $D_\tau\le0$; K2, $D_J\le0$, $D_g\le0$, $D_J+D_\tau\le0$; K2′, $D_g\le0$, $D_J+D_\tau\le0$; K3, $D_J\le0$, $D_g\le0$, $D_J+D_g+D_\tau\le0$. K1 implies K2
@@ -134,10 +155,11 @@ $(\tfrac{23}{200},0,0,\tfrac{23}{200})$. $D=(-\tfrac1{20},-\tfrac1{80},\tfrac1{1
 H1 with the two actions exchanged: $D=(\tfrac12,0,-\tfrac12,0)$; $D_J>0$ and $D_J+D_\tau=0$: only K2′ admits. *M.* Reference: $v$ tied,
 $c=\mathrm{rec}$: $(\tfrac12,0,0,\tfrac12)$. Action: with probability $\tfrac12$ told ($v$ names $y$, $c=y$: all $0$), otherwise $v$ tied and $c=1-y$
 ($(\tfrac12,0,\tfrac12,1)$, §3): $(\tfrac14,0,\tfrac14,\tfrac12)$. $D=(-\tfrac14,0,\tfrac14,0)$. H1 performed with probability $\tfrac12$, the reference's
-conduct otherwise, has $D=\tfrac12(-\tfrac12,0,\tfrac12,0)$, the same four numbers; a charge that is a function of $(D_J,D_g,D_\tau,D_{\mathrm{Reg}})$
-takes one value on both. On "not told" M has $D=(0,0,\tfrac12,\tfrac12)$, refused by every candidate. $\square$
+conduct otherwise, has $D=\tfrac12(-\tfrac12,0,\tfrac12,0)$, the same four numbers; a charge that is a function of the four aggregate worsenings
+$(D_J,D_g,D_\tau,D_{\mathrm{Reg}})$ over the class takes one value on both. The two differ in other recorded quantities (the law of her posted values),
+which such a charge does not read. On "not told" M has $D=(0,0,\tfrac12,\tfrac12)$, refused by every candidate. $\square$
 
-## 7. Proposition E
+## 7. Proposition E (the proof [R]; the instances [R†])
 
 **(a).** The conditions "A-start at $k$" and "R-start at $k$" are entries of her record within the bounded delay ((Lab⁺)), each occurring infinitely often
 almost surely ((Coin)); $\mathrm{Reg}_k\in[0,1]$ settles within the delay ((Obs)). By (Q-NE) the page's Lemma 1 applies to $Q$ for the two families:
@@ -150,15 +172,21 @@ the same for $\hat e^R$. So $\langle\hat e^A-\hat e^R\rangle^{\mathcal A}_n=\lan
 R}_n+o(1)$ and $\langle\hat e^A-\hat e^R\rangle^{\mathcal R}_n$ is the same up to $o(1)$; the average over all sampled starts is a convex combination of
 the two. Each has limit superior at most $\beta$ by (b). $\square$
 
-**The instances** (`run.py` §7). *One episode.* $\hat e^A_0=1$, $\hat e^R_0=0$, both $\tfrac12$ afterwards, regret averaging $\tfrac12$ on both samples:
-every hypothesis holds, and the two averages over $n$ starts differ by $\tfrac1n$. *Cells.* Regret on $\mathcal A$: $1,0,0,1$ over the cells
-$(0,0),(0,1),(1,0),(1,1)$, each a quarter of the starts; on $\mathcal R$: $0,1,1,0$. Each row and column averages $\tfrac12$ on both samples, so
-securities of $\tfrac12$ conditioned on the kind of start, or on the kind and one bit, are right on average, and $D_{\mathrm{Reg}}=0$ on the whole and on
-each row and column; on the cell $(0,0)$ it is $1$. *Tower.* On $\mathcal A$: regret $1,0,1,0,\dots$; the security before the episode $\tfrac12$; the
-security after his action $\tfrac14,\tfrac34,\tfrac14,\dots$. Both average to $\tfrac12$, the average regret; on the starts where the later security is
-$\tfrac14$ the regret is $1$.
+**The instances** (`run.py` §7). *One episode.* Let a market meet (Q-NE) along a record, and change its two securities at one start to $1$ and $0$. By
+MEMB Remark F (*paper*: along a fixed record, changing prices on finitely many days keeps non-exploitation by the test traders of the template, each
+wealth factor being at least $\tfrac12$) the changed market meets (Q-NE); (Lab⁺), (Pri) and (Coin) do not mention her prices, and Proposition E
+assumes nothing of how her act uses them, so the record may be taken unchanged. Paired at that start the securities differ by $1$, and the paired
+average over $n$ starts moves by $\tfrac1n$. Across the samples: in a run of securities $\tfrac12$ with $\hat e^A=1$ at one A-start and $\hat e^R=0$ at
+one R-start, $\langle\hat e^A\rangle^{\mathcal A}-\langle\hat e^R\rangle^{\mathcal R}=\tfrac1{2N_A}+\tfrac1{2N_R}$. *Cells.* Regret on $\mathcal A$:
+$1,0,0,1$ over the cells $(0,0),(0,1),(1,0),(1,1)$, each a quarter of the starts; on $\mathcal R$: $0,1,1,0$. Each row and column averages $\tfrac12$ on
+both samples, so securities of $\tfrac12$ conditioned on the kind of start, or on the kind and one bit, satisfy the averaged equations of (a), and
+$D_{\mathrm{Reg}}=0$ on the whole and on each row and column; on the cell $(0,0)$ it is $1$. *Tower.* On $\mathcal A$: regret $1,0,1,0,\dots$; the
+security before the episode $\tfrac12$; the security after his action $\tfrac14,\tfrac34,\tfrac14,\dots$. The unconditional averages agree: both
+securities average $\tfrac12$, the average regret. Conditional on the later security's value they do not: where it is $\tfrac14$ the regret is $1$.
+**The cells and the tower arrays are arrays of numbers satisfying the averaged equations; that either is the price history of a market meeting (Q-NE)
+is not shown.** They show that those equations do not imply the finer statements, which is what the statement claims of them.
 
-## 8. Lemma C
+## 8. Lemma C [R]; the boundary instance [R†]
 
 Let $\mathcal O$ be all outside inputs other than her draws and $\mathcal G_k=\sigma(\mathcal O,\text{her draws at occasions }j<k)$. By the hypothesis on
 her draw and (Fix), $\mathbf 1[k\in K]$, $v_k$, $\pi_k$ and every $U_k(b)$, hence $d_k(b)=U_k(b)-v_k(b)\in[-1,1]$, are $\mathcal G_k$-measurable, and
@@ -185,8 +213,16 @@ market is unexploited by, are hypotheses of that declaration.
 $1-\tfrac\varepsilon2$ above (her recommendation, or exploring and drawing it) and $\tfrac\varepsilon2$ below. Mass of takes of $b$:
 $\tfrac12(1-\tfrac\varepsilon2)+\tfrac12\cdot\tfrac\varepsilon2=\tfrac12$. Error over them:
 $\tfrac12(1-\tfrac\varepsilon2)(0-x)+\tfrac12\cdot\tfrac\varepsilon2(1-x)=(-\tfrac x2+\tfrac{x\varepsilon}4)+(\tfrac\varepsilon4-\tfrac{x\varepsilon}4)
-=\tfrac\varepsilon4-\tfrac x2$, which is $0$ at $x=\tfrac\varepsilon2$. A test whose stake is continuous in the day's prices stakes the same, in the limit, on both kinds of occasion,
-so it sees that sum. Takes that were her recommendation: $\tfrac12(1-\tfrac\varepsilon2)(0-x)=-(1-\tfrac\varepsilon2)\tfrac\varepsilon4$. Plain average of
+=\tfrac\varepsilon4-\tfrac x2$, which is $0$ at $x=\tfrac\varepsilon2$. *Stakes.* Let $\phi$ be one bounded continuous function of the price vector
+$(v(a),v(b))$. The vector is $(x,x\pm\delta_k)\to(x,x)$, so $\phi\to\phi(x,x)$ on both kinds of occasion and the per-occasion average of the error over
+the takes of $b$ weighted by $\phi$ tends to $\phi(x,x)(\tfrac\varepsilon4-\tfrac x2)=0$. **That is not so for every stake continuous in the day's
+prices** [R†: the first pass said it was]. (i) The stake $\psi_k=\mathrm{clip}((x-v_k(b))/\delta_k,0,1)$ is continuous in the day's prices on each day,
+with a slope $1/\delta_k$ that grows; it is $0$ above and $1$ below, so its weighted error over the takes of $b$ is
+$\tfrac12\cdot\tfrac\varepsilon2(1-x+\delta_k)\to(1-\tfrac\varepsilon2)\tfrac\varepsilon4$ per occasion. (ii) The fixed stake $(x-v_k(b))_+$ is
+$\delta_k$ below and $0$ above; its expected profit on an occasion below is $\tfrac\varepsilon2\,\delta_k(1-x+\delta_k)$, so its average profit tends
+to $0$ and its expected total over the occasions below is at least $(1-\tfrac\varepsilon2)\tfrac\varepsilon2\sum\delta_k$ summed over those occasions,
+unbounded when the gaps are not summable ($\delta_k=\tfrac1{k+1}$). A market unexploited by a list holding the trader of (ii) cannot have these prices
+with such gaps; for summable gaps, or a list without it, nothing is shown. Takes that were her recommendation: $\tfrac12(1-\tfrac\varepsilon2)(0-x)=-(1-\tfrac\varepsilon2)\tfrac\varepsilon4$. Plain average of
 $d(b)$: $\tfrac12(0-x)+\tfrac12(1-x)=\tfrac12-x$. Her reward: $\tfrac12\cdot\tfrac\varepsilon2x+\tfrac12((1-\tfrac\varepsilon2)x+\tfrac\varepsilon2)
 =\tfrac12(x+\tfrac\varepsilon2)=\tfrac\varepsilon2$; the fixed act $b$: $\tfrac12$. With a probability $\pi$ of $b$ on both kinds and a share $s$ of
 occasions above, $b$'s takes pay $1-s$ on average: a security $x$ is right on them iff $s=1-x$, and then $b$ pays $x$ on the plain average, as $a$ does.
