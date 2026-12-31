@@ -218,56 +218,62 @@ All exact (`run.py`), with securities equal to the expectations.
 
 ## 7. By her own expectations
 
-**The hypotheses on her.** For a declared decision under (Obs):
-- **(Q)** She holds a market $Q$ with expected-value securities, in the page's sense, for her regret in the decision given each kind of start:
-  $\hat e^A_k=\hat{\mathbb E}^Q_k[\mathrm{Reg}_k\mid\text{A-start at }k]$ and $\hat e^R_k=\hat{\mathbb E}^Q_k[\mathrm{Reg}_k\mid\text{R-start at }k]$, priced
-  before her act. **(Q-NE)**: no called-off test trader of those two families exploits $Q$. *Natural:* it is the page's (NE), asked of her for two families.
-  *Who could provide it:* a principal built as a market over a declared list has it by the existence theorem (MEMB Theorem E2), the two families being of the
-  kind MEMB §2.2 treats (a condition named before the forecast and settled after it). **For a principal not so built it is underived**, and this section is
-  conditional on it.
-- **(Lab⁺)** The page's (Lab), and both entries reach her record within the bounded delay. Supplied by his design (the ledger); under (Lab) the entry "A-start"
-  is made after her numbers are read, so $\hat e^A$ is a called-off price of an event she does not yet know, and at an R-start the entry is in her record.
-- **(Pri)** For clause (c): both securities are priced before his draws of the episode, as functions of her record till then. Supplied by the order of
-  generation within the day.
+**The hypotheses on her** (§3a says who supplies each). For a declared decision under (Obs). **(Q)** She holds a market $Q$ with expected-value
+securities, in the page's sense, for her regret in the decision given each kind of start: $\hat e^A_k=\hat{\mathbb E}^Q_k[\mathrm{Reg}_k\mid\text{A-start
+at }k]$ and $\hat e^R_k=\hat{\mathbb E}^Q_k[\mathrm{Reg}_k\mid\text{R-start at }k]$, priced before her act. **(Q-NE)** No called-off test trader of
+those two families exploits $Q$: the page's (NE), asked of her; by construction for a principal built as a market over the standard class (Proposition
+Mb), **underived for any other**, and this section is conditional on it. **(Lab⁺)** The page's (Lab), and both entries reach her record within the
+delay; under (Lab) the entry "A-start" is made after her numbers are read, so $\hat e^A$ is a called-off price of an event she does not yet know.
+**(Pri)**, for clause (c): both securities are priced before his draws of the episode, as functions of her record till then.
 
-**Proposition E (by her own expectations, on average)** *(proved here from Lemma 1 for her market and the balance theorem, PROOFS §7 [R]; the instances below [R†])*. Let
-$\beta\ge\limsup_nD_{\mathrm{Reg},n}$ almost surely (Theorem O (b) or (c)). Under (Q), (Q-NE), (Lab⁺) and (Coin), almost surely:
+**Proposition E (by her own expectations, on average)** *(proved here from Lemma 1 for her market and the balance theorem, PROOFS §7 [R]; the instances
+below [R†])*. Let $\beta\ge\limsup_nD_{\mathrm{Reg},n}$ almost surely (Theorem O (b) or (c)). Under (Q), (Q-NE), (Lab⁺) and (Coin), almost surely:
 **(a)** $\langle\mathrm{Reg}-\hat e^A\rangle^{\mathcal A}_n\to0$ and $\langle\mathrm{Reg}-\hat e^R\rangle^{\mathcal R}_n\to0$;
 **(b)** $\limsup_n\bigl(\langle\hat e^A\rangle^{\mathcal A}_n-\langle\hat e^R\rangle^{\mathcal R}_n\bigr)\le\beta$: **her expected regret on his sampled
 actions exceeds her expected regret on his explorations into the reference by at most the allowance**;
 **(c)** under (Pri), $\limsup_n\langle\hat e^A-\hat e^R\rangle^{S}_n\le\beta$ for $S$ the A-starts, the R-starts, and all sampled starts: at the start of
-an episode, her price of her regret if his chosen action is taken exceeds her price of it if the reference is taken, on average over the sampled starts, by
-at most the allowance.
-It needs nothing of how she chooses and nothing of where her values come from. The section adds no fact about outcomes to Theorem O: it re-reads the
-outcome through securities of hers that are right on average on the two kinds of start.
+an episode, her price of her regret if his chosen action is taken exceeds her price of it if the reference is taken, on average over the sampled starts,
+by at most the allowance.
+It needs nothing of how she chooses and nothing of where her values come from, and adds no fact about outcomes to Theorem O: it re-reads the outcome
+through securities of hers that are right on average on the two kinds of start.
 
-**In the vocabulary of trust.** (c) is the value of deferring to a later judgment, in preservation form relative to the reference: by the prices she holds
-before the episode, handing the decision to herself as advised by his chosen action costs, on average over the sampled starts, at most $\beta$ more than
-handing it to herself as informed by the reference. The repository's statement of the property is `ThinLegitimacy.Value` *(Lean)*: for every finite decision
-problem, a best response to her later credence under the actual process does at least as well, by her prior, as any rule on the reference's record; it
-follows from `ThinLegitimacy.Correct` and `Sufficient` (`value_of_correct_sufficient`), and `ThinLegitimacy.preservation` carries conditional reflection
-from her model to the actual process. Proposition E is weaker in each respect: one declared decision, not every problem; her act as it is, not a best
-response to a credence; against what she does under the reference, not against every rule on the reference's record; an average over sampled starts by
-securities tested on two classes, where `Value` is an identity under a prior. **It gives neither `Correct` nor conditional reflection** (the instances
-below), and no predicate here is given the name the program reserves for a process whose judgments are worth deferring to.
+**Proposition Ec (on classes)** *(proved here, PROOFS §16; †; the page's Proposition Am is the model)*. Let $\mathcal K$ be a declared finite family of
+classes of episodes, membership of each a record atom entered before his draws of the episode and reaching her record within the delay. For each
+$\kappa\in\mathcal K$ assume: she holds securities $\hat e^{A,\kappa}$, $\hat e^{R,\kappa}$ for her regret given "A-start, class $\kappa$" and "R-start,
+class $\kappa$", and no test trader of those families exploits $Q$; his market meets (NE⁺) for the families conditioned also on $\kappa$ (the added
+hypothesis of Proposition Am; supplied as in Proposition Mb), so that Theorem O holds on the starts of $\kappa$ with a bound $\beta^\kappa$. Then on
+every class with infinitely many starts of each kind, (a) to (c) hold with the starts of $\kappa$, the securities $\hat e^{\cdot,\kappa}$ and
+$\beta^\kappa$; pooled over classes that partition the episodes, with the largest $\beta^\kappa$. **"On average" can be read "on average within each
+circumstance the record distinguishes before his draws and the family declares."** A class generated by his action or after it is excluded for a
+reason: there the two samples are not like with like. *Instance:* her regret is a fair coin under both; the bit is the coin on the A-starts and its
+complement on the R-starts; on the class "bit $1$" the regret is $1$ against $0$, with nothing changed by any action.
+
+**In the vocabulary of trust.** (c) is the value of deferring to a later judgment, in preservation form relative to the reference: by the prices she
+holds before the episode, handing the decision to herself as advised by his chosen action costs on average at most $\beta$ more than handing it to
+herself as informed by the reference. The repository's statement of the property is `ThinLegitimacy.Value` *(Lean)*, from `Correct` and `Sufficient`
+(`value_of_correct_sufficient`), with `preservation` carrying conditional reflection to the actual process. Proposition E is weaker in each respect: one
+declared decision, not every problem; her act as it is, not a best response to a credence; against what she does under the reference, not every rule on
+its record; an average over sampled starts, where `Value` is an identity under a prior. **It gives neither `Correct` nor conditional reflection**, and
+no predicate here is given the name the program reserves for a process whose judgments are worth deferring to.
 
 **The forms that fail** *(each exact)*. The arrays of the second and third show that the averaged calibration equations of (a) do not imply the finer
 statement; **they are not shown to be prices of a market meeting (Q-NE)**. *A single episode:* a market meeting (Q-NE) still meets it when its prices
 are changed on finitely many days along a fixed record (MEMB Remark F, *paper*), so securities $1$ against $0$ at one start, unchanged elsewhere, meet
 every hypothesis: paired at that start they differ by $1$ and the paired average over $n$ starts moves by $\tfrac1n$; across the two samples, with
-$\hat e^A=1$ at one A-start and $\hat e^R=0$ at one R-start in a run of securities $\tfrac12$, the difference of (b) is
-$\tfrac1{2N_A}+\tfrac1{2N_R}$. *Conditional on information of hers finer than the tested classes:* two recorded bits, the four cells equally frequent;
-her regret on his sampled actions is $1,0,0,1$ over the cells and $0,1,1,0$ on the reference; securities of $\tfrac12$ are right on every row and every
-column of both samples, $D_{\mathrm{Reg}}=0$ on each, and on one cell her regret is $1$ against $0$. Her family of tested classes is not closed under
-intersection (the page's frontier, §2), and neither is his. *The tower form:* on the A-starts her regret alternates $1,0$; her security before the
-episode is $\tfrac12$ and her security after his action alternates $\tfrac14,\tfrac34$. The unconditional averages agree (each security averages
-$\tfrac12$, the average regret); **calibration conditional on the later security's value fails**: where it is $\tfrac14$ the regret is $1$.
+$\hat e^A=1$ at one A-start and $\hat e^R=0$ at one R-start in a run of securities $\tfrac12$, the difference of (b) is $\tfrac1{2N_A}+\tfrac1{2N_R}$.
+*Conditional on information of hers finer than the tested classes:* two recorded bits, the four cells equally frequent; her regret on his sampled
+actions is $1,0,0,1$ over the cells and $0,1,1,0$ on the reference; securities of $\tfrac12$ are right on every row and column of both samples,
+$D_{\mathrm{Reg}}=0$ on each, and on one cell her regret is $1$ against $0$: tests for two classes are not tests for their intersection (the page's
+frontier, §2). *The tower form:* on the A-starts her regret alternates $1,0$; her security before the episode is $\tfrac12$ and her security after his
+action alternates $\tfrac14,\tfrac34$. The unconditional averages agree; **calibration conditional on the later security's value fails**: where it is
+$\tfrac14$ the regret is $1$.
 
-**The failure condition for this section.** It is withdrawn if (1) a principal and a guarded adviser meet (Q), (Q-NE), (Lab⁺), (Pri) and Theorem O's
-hypotheses and violate (b) or (c); or (2) it is shown that no market meets (Q-NE) together with (Lab), the test traders conditioned on an entry made after
-pricing lying in no listed class (the merged membership table's row for a condition generated after the day's prices is the precedent that they do). And
-it does not deliver the target if (3) "by her own expectations" is ruled to mean her expectation given what she knows when she acts, or the tower form: the
-instances show both fail under these hypotheses, and the section then stands as that negative result.
+**The failure condition for this section.** It is withdrawn if (1) a principal and a guarded adviser meet the hypotheses of Proposition E, or of
+Proposition Ec on a declared class with infinitely many starts of each kind, and violate (b) or (c) there; or (2) it is shown that no market meets
+(Q-NE) together with (Lab). And it does not deliver the target if (3) "by her own expectations" is ruled to mean her expectation given all she knows
+when she acts, or the tower form. **Proposition Ec narrows (3):** what she knows that is a declared class recorded before his draws is covered (the
+four cells, once the family declares the intersections); what she learns from his action is not and cannot be compared across the samples; the tower
+form fails as before.
 
 ## 8. How she chooses
 
