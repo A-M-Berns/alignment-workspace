@@ -45,7 +45,7 @@ systematic part, by the constant a budgeted trader can win plus the summed toler
 can be uniform in the starting time. The merged calibration lemma's proof bounds a trader's gains by a constant
 plus a multiple of the number of occasions (`CalledOffLearner.Acct.Hyp.sum_le`), which is where a bound on totals
 would start. The dispatch of the round placed this after the statement on her judgment and her act
-(`DECISIONS.md`, `2026-12-30--advised-judgment-design`, item c). No maintainer decision is waited on. Nothing is delivered.
+(`DECISIONS.md`, `2026-12-30--advised-judgment-design`, item c). The second round's reading of its theorem for her judgment as a comparison of a bettor's average gains (`STATEMENT.md` §12 there) is an average per sampled start as well, and no bound on a bettor's total. No maintainer decision is waited on. Nothing is delivered.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

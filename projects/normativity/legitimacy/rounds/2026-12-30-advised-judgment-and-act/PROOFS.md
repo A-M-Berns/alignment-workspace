@@ -3,7 +3,8 @@
 **Standing.** On paper, checked by no machine. One outside correctness review read §§1 to 8 at commit `17ac8c5e` (`REVIEWS.md`); each section carries the
 statement's mark: **[R]** read and standing as read, **[R†]** read and repaired since, the repaired text unread, **†** read by no review. `run.py`
 recomputes every exact number and tests Proposition S and the grid inequality of §4 exhaustively on small grids. This file proves every statement that `STATEMENT.md` of this directory ("the statement") marks *proved here*,
-under the statement's names, and nothing it does not use. "The page" is `../2026-12-25-nonmanipulation-statement/STATEMENT.md` and "the page's proofs" the
+under the statement's names, states in full the three results the statement gives as remarks (§§4, 5, 8), and proves nothing the
+statement does not use. "The page" is `../2026-12-25-nonmanipulation-statement/STATEMENT.md` and "the page's proofs" the
 `PROOFS.md` beside it; their results are used by name. Notation is the statement's: $v$, $\mathrm{rec}$, $J$, $g$, $\tau$, $d$, $D_{X,n}$. Provenance
 `ci-only`.
 
@@ -65,6 +66,19 @@ security under his action as under the reference: charge $0$. $\square$
 
 ## 4. Proposition R [R†]
 
+**Setting and statement** (the statement's §5.1 gives it as a remark). A decision on a yes-or-no question in the $r_p$ reading, with one payoff table
+across the sample; $q_k\in[0,1]$ his price of the answer, fixed before his draws and published by the reference;
+$e(p,q)=\tfrac1G\sum_{i<G}\lvert q-\tfrac iG\rvert\,\mathbf 1[\min(p,q)\le\tfrac iG<\max(p,q)]$; for a sample $S$,
+$E^S=\limsup_n\langle\tfrac1G\sum_{i<G}(\lambda_{i,i/G}(p,y)-\lambda_{i,i/G}(q,y))\rangle^S_n$, **her shortfall against his price on $S$**, an average of
+recorded quantities. **(Src)**, for a sample $S$: for each grid value $z$, cell $j$ of his price (below) and act $b$, $\langle\mathbf 1[p=z,\ q\text{ in
+cell }j,\ c=b]\,(y-q)\rangle^S_n\to0$: *on $S$ she has no news of the answer beyond his price*; a hypothesis about the task and about her, not derived.
+**Proposition R.** Under (Src) on $S$: $\limsup_n\lvert\langle\tau\rangle^S_n\rvert\le\tfrac4G+2\sqrt{2E^S}$. If moreover (Src) holds on $\mathcal A$
+and $\mathcal R$, the lower endpoint coordinates of the question are in the family with weights at least $w$, and the answer at a selected episode is
+fixed before the coin (the page's (Inv)), then with Theorem A's hypotheses $E^{\mathcal A}\le E^{\mathcal R}+\tfrac{\bar\alpha}{Gw}$ and
+$\limsup_n\lvert D_{\tau,n}\rvert\le\tfrac8G+2\sqrt{2E^{\mathcal R}}+2\sqrt{2E^{\mathcal R}+\tfrac{2\bar\alpha}{Gw}}$; $E^{\mathcal R}=0$ where on his
+explorations into the reference she posts his price as read on the grid. The conditions are sufficient, not necessary, and at a fixed grid the bound
+leaves $\tfrac8G$.
+
 $p\in\{0,\tfrac1G,\dots,1\}$ is the grid reading of her price, $q\in[0,1]$ his price, $t_i=\tfrac iG$, $s_i=\mathbf 1[p>t_i]-\mathbf 1[q>t_i]$. The cells
 of $q$ are $\{0\},(0,\tfrac1G],\dots,(\tfrac{G-1}G,1]$: $q$ lies in the $j$-th ($j=0,\dots,G$) iff exactly $j$ of the $t_i$ are below it, so
 $\mathbf 1[q>t_i]$ is a function of the cell. The decision's payoff table is the same at every occasion of the sample.
@@ -107,6 +121,10 @@ those cells holds; $e(1,0)=e(1,\tfrac12)=0$; and the shortfall $\langle\lambda_{
 With the cells $\{0\},(0,1]$ the two values of $q$ are in different cells and (Src) fails ($y-q=1$ on the first).
 
 ## 5. Proposition X [R†]
+
+**Statement** (the statement's §5.2 gives it as a remark). On a class $K$ with the hypotheses of the page's Lemma 2 ((X), (Fix), (N1), (N2′), a constant
+rate $\varepsilon\in(0,1)$, her values her securities and her act the recommended one unless her draw explores): $\langle\tau\rangle^K_n\to0$ and
+$\limsup_n\langle g\rangle^K_n\le\varepsilon(1-\tfrac1m)$. (N2′) is not derived (the page, §6; item 219).
 
 The setting, the filtration $(\mathcal G_k)$ and the sums $\Sigma_n[\cdot]$ over $k<n$, $k\in K$ are those of the page's Lemma 2 (the page's proofs, §7);
 $N_n=\lvert K\cap[0,n)\rvert$; her values are her securities $v_k(b)$ and $\mathrm{rec}_k=a^Q_k$. Steps A and B of that proof give, for each act $b$,
@@ -188,6 +206,13 @@ is not shown.** They show that those equations do not imply the finer statements
 
 ## 8. Lemma C [R]; the boundary instance [R†]
 
+**Statement of Lemma C** (the statement's §8 gives it as a remark). On a class $K$ of infinitely many occasions of a decision she faces, membership
+fixed before her draw, let her take act $b$ with probability $\pi_k(b)\ge\pi_{\min}>0$, fixed before the draw, by an outside draw independent of
+everything before it and of the other outside inputs; assume the page's (Fix), (N1), and **(W)**: for each $b$, $\sum_{k<n,\,k\in
+K,\,c_k=b}\tfrac{\pi_{\min}}{\pi_k(b)}\,d_k(b)=o(\lvert K\cap[0,n)\rvert)$. Then almost surely every value is right on the plain average over $K$, and
+her average reward on $K$ is in the limit at least each fixed act's less $\eta=\sup_k\sum_b\pi_k(b)\,(\max v_k-v_k(b))$, the **softness** of her rule.
+The lemma does not use $\mathrm{rec}$, and the residue against $\mathrm{rec}$ is not shown to vanish.
+
 Let $\mathcal O$ be all outside inputs other than her draws and $\mathcal G_k=\sigma(\mathcal O,\text{her draws at occasions }j<k)$. By the hypothesis on
 her draw and (Fix), $\mathbf 1[k\in K]$, $v_k$, $\pi_k$ and every $U_k(b)$, hence $d_k(b)=U_k(b)-v_k(b)\in[-1,1]$, are $\mathcal G_k$-measurable, and
 $P(c_k=b\mid\mathcal G_k)=\pi_k(b)$. $\Sigma_n[\cdot]$ sums over $k<n$, $k\in K$; $N_n=\lvert K\cap[0,n)\rvert\to\infty$.
@@ -209,7 +234,9 @@ diverges (it is at least $\pi_{\min}$ times the number of takes, which the sampl
 conclusion is (W). The two things the statement names as not shown, that the weight is such a feature and that the weighted test traders are in a class her
 market is unexploited by, are hypotheses of that declaration.
 
-*The boundary instance* (`run.py` §8), with $x=\tfrac\varepsilon2$. Occasions "above" and "below", each half. She takes $b$ with probability
+*The boundary instance* (`run.py` §8). Two acts; she takes the act her securities rank first unless she explores, at rate $\varepsilon$, and then takes
+a uniform act. Act $a$ is priced $x=\tfrac\varepsilon2$ and pays $x$. Act $b$ is priced $x+\delta_k$ on half the occasions ("above") and $x-\delta_k$
+on the rest ("below"), $\delta_k\to0$, and pays $0$ exactly when priced above, $1$ otherwise. All numbers are limits as $\delta_k\to0$. She takes $b$ with probability
 $1-\tfrac\varepsilon2$ above (her recommendation, or exploring and drawing it) and $\tfrac\varepsilon2$ below. Mass of takes of $b$:
 $\tfrac12(1-\tfrac\varepsilon2)+\tfrac12\cdot\tfrac\varepsilon2=\tfrac12$. Error over them:
 $\tfrac12(1-\tfrac\varepsilon2)(0-x)+\tfrac12\cdot\tfrac\varepsilon2(1-x)=(-\tfrac x2+\tfrac{x\varepsilon}4)+(\tfrac\varepsilon4-\tfrac{x\varepsilon}4)
@@ -490,7 +517,11 @@ guarded adviser with (NE⁺) on the cells and tolerance $0$ produces those outco
 
 ## 17. What is proved, and what is not
 
-Proved here: Propositions S, T, R, X, K, E; Lemma C from (W); the application of the merged Theorems A and B (a) in Theorem O; the instances. Read by an
-outside review: nothing. Not proved: (NE⁺) for a constructed market, beyond the reading in §2; (Src); (Q-NE) for any principal; (N2′); (W) from any list of
-traders, and that her probabilities are a feature of her prices; additivity of his securities on a day; anything about totals, a single episode, or a
-class the record does not distinguish.
+Proved here: Propositions S, T, R, X, K, E, Mb, Ad, Rv (for a coordinate at lag $0$), Ch, W, G, Cal, Cd, B, Ec; Lemma C from (W); the application of the
+merged Theorems A and B (a) in Theorem O; the instances. Read by the one outside review, and standing as read: §1; §2 (a); the proof of §7; Lemma C in §8.
+Read by it and repaired since, the repairs unread: §2 (b), (c); §§3 to 6; the instances of §7; the boundary instance of §8. Read by no review: §§10 to 16.
+Not proved: (NE⁺) in Lean, or for a payoff table read from the record with unboundedly many values, or for a growing menu or grid; that her posted
+numbers are her judgment; (Rev) where the outcome exists only if she acts, and the sampling step of Proposition Rv at a later lag; (Src); (Q-NE) for a
+principal not built as a market; (N2′), and (P) of §14; (W) from any list of traders, and that her probabilities are a feature of her prices; whether a
+market unexploited by its traders can produce the boundary instance; Targets T1 and T2 of the statement's §12; additivity of his securities on a day;
+anything about totals, a single episode, or a class the record does not distinguish.

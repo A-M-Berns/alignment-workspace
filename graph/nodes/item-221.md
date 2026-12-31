@@ -47,10 +47,18 @@ claimed: a market's prices are not its traders'. Not done: any of these for a co
 well-foundedness of mutual reading; the independence of the allowance from the gap. No maintainer
 decision is waited on.
 
-**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §7 and `PROOFS.md` §7 there). If her market holds securities for her own regret that are right on average on his two kinds of sampled start, her
-expected regret on his sampled actions exceeds that on his explorations into the reference by at most the allowance of line IV, on average over the sampled starts. An exact instance with two recorded bits has securities right on every
-row and column of both samples and her regret one against zero on a cell: neither family of tested classes is closed under intersection, and the statement does not hold conditional on finer information of hers unless his family conditions
-on it too. Left: parts (a) to (d), none for a constructed pair.
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §§7, 12 and `PROOFS.md` §§7, 15, 16 there). If her market
+holds securities for her own regret that are right on average on his two kinds of sampled start, her expected regret on his sampled actions exceeds
+that on his explorations into the reference by at most the allowance of line IV, on average over the sampled starts, and on each class of a declared
+finite family recorded before his draws when both markets hold the tests conditioned on it. An exact instance with two recorded bits has securities
+right on every row and column of both samples and her regret one against zero on a cell: tests for two classes are not tests for their intersection.
+For her judgment the theorem in outcomes reads as a statement about bettors who hold the truth and take the other side of offers read from her posted
+numbers: none gains more on his sampled actions than on his explorations into the reference, on average, by more than the allowance. Her process of
+judgment is called unexploitable relative to a class of bettors up to an allowance when none of the class gains more than that per occasion on
+average, a provisional definition. Two targets are stated with what would have to be proved and what would refute each, over the class of efficiently
+computable record-reading traders: that what a trader of her own class can read of his action she corrects without the guard, which needs the gain of
+a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and that
+the guard is needed exactly for the traders of his class that are not in hers. Left: parts (a) to (d), none for a constructed pair; the two targets.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

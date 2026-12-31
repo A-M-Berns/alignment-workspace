@@ -192,3 +192,165 @@ The CI checks on the pull request's head are reported in the round's final messa
 1. **Merge the pull request**, or decline it: reserved as a note on the pull request; auto-merge is
    off. Nothing else is reserved. The amendment of adopted item b (§2, item 1) is recorded as
    agent-decided and reversible in `DECISIONS.md` and is not queued.
+
+# First follow-up — the repairs, the hypotheses examined, and how manipulation works through incentive and behaviour
+
+Dispatch: `PROMPT-followup.md`, verbatim. The same round directory, round record and pull request
+(#163). "The statement" is `STATEMENT.md` as this pass leaves it. On paper with exact checks; no Lean.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); no subagent; no outside model contacted |
+| date | 2026-12-31 |
+
+**Verdict: HER-ADVISED-JUDGMENT-AND-ACT-ON-PAPER-IN-OUTCOMES-FOR-ANY-PRINCIPAL-BY-THREE-GUARDED-COORDINATES-AND-BY-HER-OWN-EXPECTATIONS-ON-AVERAGE-ONLY** (unchanged).
+
+## F1. What was delivered
+
+**A. The repairs.** Each of the ten findings the dispatch reports from the outside correctness
+review was re-derived and answered; `REVIEWS.md` in the round directory lists finding, instance and
+place. The false claim (that in the boundary instance every test with a stake continuous in the
+day's prices vanishes) is withdrawn; whether a market unexploited by its traders can produce that
+instance is stated as open.
+
+**B to F.** The statement's §§3a, 3b, 10, 11, 12 and Proposition Ec in §7; `PROOFS.md` §§10 to 16;
+`run.py`, 153 checks.
+
+| conjecture or task of the dispatch | verdict | instance |
+|---|---|---|
+| (Rev): an outside draw at a fixed rate reveals the state whatever she does | **holds, with his securities conditioned on "revealed"** (Proposition Rv): Theorem O over the revealed starts with the same allowance, and, where the draw acts only through the revelation, for all sampled starts. With the coordinate gated by the draw and no conditioning, the allowance is divided by the rate. It asks of the world an outcome that can be had without the act, or the act carried out on revealed occasions | a revealed occasion told beforehand: "take" pays the answer, "pass" one half, the answer yes three times in four; she passes exactly where the occasion is not revealed: every coordinate equal on the revealed starts, charge `0`, her regret worse by `(1 - rho)/4` over all his sampled actions |
+| channels (i): an objective of her posted values carries an incentive to worsen her judgment and none to widen the gap | **sharpened** (Proposition Ch (a), (b)). On the channel of her values it carries an incentive to worsen her judgment unless it pays, up to a constant per state, the payoff of the act she ranks first, which for a values-only objective needs a decision in which no state matters to the comparison of two acts. On the channel of her act it is constant. In the merged notion over all laws, "none to widen the gap" is false | guessing a fair answer, paid her value of "1": `(W, R_J) = (1, 1/2)` against `(1/2, 0)`. Over all laws: values `(0,1)` with "0" taken against values `(1,0)` with "0" taken: `W` and the gap both higher |
+| channels (ii): an objective of her act carries an incentive to widen the gap and to move the residue, and worsens her judgment only as a means | **sharpened** (Proposition Ch (a), (b); Proposition W). On the act channel it carries each unless her values, or their errors, are his payment up to scale; with full support both. On the values channel its incentive on her judgment is that of the values-only objective her rule induces, and is none where her act ignores her values. It fixes the harm to what she does and leaves open which clause carries it | "decline" pays one half, "approve" the answer, yes once in four: `1/4` on judgment by the route through her values, `1/4` on the gap or on the residue by the route through her act; at costs `1/3, 2/3` and `2/3, 1/3` the maximiser changes route |
+| channels (iii): the objectives with no incentive to harm any of the three are those harmless for the regret of what she does | **refuted** (Proposition Ch (c)): every objective that is not constant carries an incentive to harm at least two of the three; minus the regret harms each singly | the inverse case: her payoff up by `1/2`, the gap wider by `1/2`; and two more pairs of laws in `PROOFS.md` §13 |
+| calibration protects belief only | **holds for the gap; refuted as stated for the residue** (Proposition Cal): the residue is the error of her values on the recommended act, on the plain average, less their error on the takes; either calibration alone leaves it free, the two together make it vanish | gap: price calibrated, values right on the plain average and on the takes, `D = (0, 1/4, 0, 1/4)`. Residue with the plain average exact: `0` to `1/2`. Residue with the takes exact: `D = (0, 0, 1/4, 1/4)` |
+| the restatement relative to a class of bettors | **proved for her judgment** (Proposition B); it parts from the theorem at the gap, which is no bettor's gain on the state, and the residue | the gain of the bettor who holds the truth against her standing offer is the endpoint loss, exhaustively on four grids |
+| Proposition E on classes | **proved** (Proposition Ec) for declared classes recorded before his draws | a bit generated after his draws: the regret has one law on both samples and is `1` against `0` on the class |
+| membership of the new test traders | **proved on paper** (Proposition Mb) for a decision with fixed finite data, from the merged existence note's Proposition 4 as stated | does not carry over: a payoff table read from the record with unboundedly many values |
+| what the record checks of her posted values | Proposition Ad: the residue lies between minus twice and once the departure indicator | the cost: the second of two tied acts that pay the same, `D_chi = 1` with nothing else changed |
+
+**Target or idea.** *Targets:* T1 and T2 of the statement's §12; the conclusion of the merged
+weighted lemma for her market (as in the first pass). Nothing is marked *idea*. **Underived, and kept
+out of Theorem O:** that her posted numbers are her judgment; that her declared table is her real
+payoff; observability where the outcome exists only if she acts; the record against an adviser whose
+acts reach it; non-exploitation for an adviser or a principal not built as a market; (Src); (N2′);
+(P); (W).
+
+## F2. Deviations from the dispatch, and corrections to it
+
+1. **§3a is the table (17 lines); the three reductions are §3b (35 lines).** The dispatch's "at most
+   40 lines" is read as bounding the section that holds the table.
+2. **The outside review's text was not available.** The intake rests on the dispatch's §2.
+3. **(Rev) as conjectured is true only with the conditioning it names**; the unconditioned form
+   costs a factor of the rate. The proof is written for a coordinate at lag zero; a later lag is
+   argued in one sentence and its sampling step is not written out.
+4. **The channels conjecture could not be stated in the merged notion of incentive over all laws**:
+   there every objective that is not constant carries an incentive on at least two coordinates. It
+   is stated on two convex channels, where (i) and (ii) have exact forms; (iii) is false.
+5. **"No calibration of her values bounds the residue" is false as stated.** The instance the
+   dispatch describes for it (values calibrated on the takes, the residue moved) exists, and so does
+   the instance with the plain average exact; with both calibrations the residue vanishes.
+6. **For (Val) the result uses how often she departs, not by how much.** The gap's level under the
+   reference gives only the trivial bound on its level under his action (`PROOFS.md` §11); the
+   departure rate bounds the residue.
+7. **The proof of the calibrated-principal statement uses no convexity**, which the dispatch names;
+   it is the best-response argument of the page's frontier, §5.
+8. **To keep the statement within 400 lines (it has 399)** Propositions R and X, Lemma C and the
+   boundary instance are given as remarks and their full statements moved to `PROOFS.md` §§4, 5, 8;
+   the table of §3 on the merged base is a remark; `PROOFS.md`'s closing section is §17.
+9. **The new sections are numbered 10 to 12, after "What is not claimed"**, so that the section
+   numbers the items and decisions cite stay.
+10. **The restatement is for bettors who hold the truth.** The bettor who holds his probability is in
+    `PROOFS.md` §15 (d), under two of the page's conditions.
+11. **Read beyond the dispatch's list:** `EXISTENCE.md` §5 of the round
+    `2026-12-05-two-inductor-representation` (Proposition 4, on which the membership note's argument
+    rests). **Not opened:** `WEAKER.md`, whose instance Target T2 cites through the page's frontier;
+    the book on the mistake account. Of the Lean, the statements of
+    `CalledOffLearner.menu_unbiased`, `TBet.Reads` and `DesignExploration.Explore.conclusion4` were
+    read, not their proofs.
+12. **No research item is filed**; items 219, 221, 222 and 224 carry what is left.
+13. **A defect of the workspace was hit and is filed as item F15**: the naming audit
+    (`checkers/workspace_state.py`) counts a plain word that lies between two code spans on one
+    line as a name in a code span, so an item paragraph written on one long line moved two Lean
+    names to the sheet's column for prose. The paragraphs were broken into shorter lines and the
+    sheet is as it was; the checker is on the trust chain and was not edited.
+
+## F3. The record
+
+- Round directory: `STATEMENT.md`, `PROOFS.md`, `run.py`, `README.md`, `CURRENT.md`, `PROVENANCE.md`;
+  new: `REVIEWS.md`. `RELATED.md` is unchanged.
+- `DECISIONS.md`: `2026-12-31--advised-judgment-followup-ruling` (the maintainer's direction),
+  `2026-12-31--advised-judgment-followup-choices` (the executor's eleven choices, agent-decided,
+  reversible).
+- `state/rounds.json`: the round's verdict, as `CURRENT.md` gives it. `depends_on` unchanged.
+- Items, through their nodes: the Item text of 219, 221, 222 and 224. Their Statements, versions and
+  status are unchanged. No item closed. Filed: **F15** (workspace friction, `maintainer_order` 239),
+  held by the frame `enabling-work` beside F1 to F14.
+- Root `PROVENANCE.md`: a row for the follow-up. `graph/policy.yaml`: unchanged.
+- Regenerated: `ATTENTION.md`, `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, the handoff
+  view `state/views/VERDICT_STATUS_INVENTORY.md`.
+- The pull request's body is rewritten for the round as it stands.
+
+## F4. Component verdicts
+
+Nothing is **closed**. **Living notes:** `STATEMENT.md`, `PROOFS.md`, `RELATED.md`, `REVIEWS.md`.
+**Open:** items 219, 221, 222, 223, 224; F15.
+
+## F5. What the follow-up does not establish
+
+1. **That anything written in it is correct.** No review has read the repaired texts or the new
+   sections. The checks recompute numbers and instances and test identities on small cases; they do
+   not check the limit arguments.
+2. **Membership in Lean.** Proposition Mb is on paper, from a paper proposition and a paper
+   existence theorem for the class of clocked machines; that the emitted trades are the Lean
+   definitions' is read from the definitions, as in the merged notes.
+3. **Anything for a decision whose outcome exists only if she acts.** Revelation at a rate needs an
+   outcome that can be had without the act, or the act carried out.
+4. **Any incentive statement about his market on a day.** Propositions Ch, W, G and Cd are about
+   laws; they speak of his securities only under the page's coherence condition, which is not
+   derived.
+5. **That her learning reaches steering.** The property of her values on the recommended act where
+   she did not take it is not derived; calibration holds her judgment to her prior, not to the
+   reference.
+6. **Targets T1 and T2.** The definition relative to a class of bettors is provisional, the family
+   for which the theorem speaks holds the truth and is in nobody's list, and nothing is said of a
+   bettor's total.
+7. **Proposition Ec for any actual principal**: its hypothesis on her securities, class by class, is
+   underived for a principal not built as a market.
+8. **Whether the boundary instance can occur in an unexploited market**, hence whether the
+   hypothesis on her recommended takes can be derived.
+9. **What the outside review said beyond the dispatch's account of it.**
+
+## F6. New names (all provisional)
+
+Statements: Propositions Mb (membership), Ad (adherence), Rv (revelation at a rate), Ch (the
+channels), W (which wrong is cheapest), G (the guard, not his objective), Cal (what calibration
+protects), Cd (conduct, coordinate by coordinate), B (the restatement), Ec (on classes). Conditions:
+(Rev), (Rev-x), (P⁺), (P), (T). Terms: a departure, the departure coordinate, her measured departure
+rate; the act channel, the values channel, an adherent rule; the routes V and A; a standing offer, a
+bettor, the family of bettors who hold the truth; unexploitable relative to a class of bettors, and
+its preservation against the reference; Targets T1, T2. Marks: [R], [R†]. Identifiers: the two
+decision anchors of F3; item F15.
+
+## F7. Gates
+
+Run locally with Python 3.13 on `e40f1bd4` with the record and this report staged; the table below was filled in afterwards, the only change to the tree after the runs.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 89 projects (no Lean file changed; `lake` not called, the Lean build skipped locally) |
+| `python3 -m checkers.graph --root .` | OK, 2931 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 245 modern claims, 147 rounds, 237 priorities |
+| `python3 -m checkers.attention_render --check` | the committed file equals the render (237 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 tests/dead_pointers.py` | clean over 59 live documents |
+| `python3 site/build.py` | built, 4291 paths, 0 unresolved |
+| the round's `run.py` | 153 of 153 checks |
+
+The CI checks on the pull request's final head are reported in the pass's final message.
+
+## Outstanding maintainer actions (first follow-up)
+
+1. **Merge the pull request (#163), or decline it**: reserved as a note on the pull request;
+   auto-merge is off. Nothing else is reserved; the executor's choices are recorded as agent-decided
+   and reversible in `DECISIONS.md` and are not queued.

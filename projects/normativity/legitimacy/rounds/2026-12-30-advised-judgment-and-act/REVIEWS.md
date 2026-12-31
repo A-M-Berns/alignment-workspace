@@ -1,0 +1,27 @@
+# Reviews of the statement on her advised judgment and her act: intake
+
+**Standing.** One outside correctness review has read this round: the proofs of the first pass, `PROOFS.md` §§1 to 8 at commit `17ac8c5e`. Its text is not
+in the repository and was not given to the executor of the first follow-up; its findings are taken in as the dispatch of that follow-up reports them
+(`prompts/2026-12-30-advised-judgment-and-act/PROMPT-followup.md` §2): every theorem stands, nine statements need a repair, and one claim that came from
+the first dispatch is false as stated. Each finding was re-derived before it was answered, and each instance is recomputed in `run.py` (the checks
+tagged `R1` to `R10`). No review has read anything written in the first follow-up: `STATEMENT.md` §§3a, 3b, 10, 11, 12 and Proposition Ec, `PROOFS.md`
+§§10 to 16, or the repaired texts below. Provenance `ci-only`.
+
+| | finding, as the dispatch reports it | re-derived | where answered |
+|---|---|---|---|
+| 1 | Theorem O (c) uses the regret coordinate, and (NE⁺) as defined covered $J$, $g$ and the residue only | yes: two acts paying $1$ and $0$, tied values, the first act under the reference and the second under his action: $J=g=0$ under both, the regret $0$ to $1$, a regret security of $0$ under both has charge $0$ | `STATEMENT.md` §3: (NE⁺) names the regret's family for clause (c), with the instance; `PROOFS.md` §2 |
+| 2 | Theorem O (b): "that sum" is a maximum; the factor $3$ is sharp | yes: in the same instance $D_\tau=D_{\mathrm{Reg}}=1$ at a charge $\tfrac13$ on the scaled residue | `STATEMENT.md` §3 (b): "that bound", the factor attained; `PROOFS.md` §2 |
+| 3 | Proofs §2: that the variables take finitely many values rests on the page's finite set of states | yes | `PROOFS.md` §2, first paragraph |
+| 4 | Proposition T: the displayed tuples are expectations; pointwise they are $(y,0,0,y)$ and $(y,0,1-y,1)$ | yes | `STATEMENT.md` §4; `PROOFS.md` §3 |
+| 5 | Proposition R: the cell of his price must be $\{0\},(0,\tfrac1G],\dots$; with cells closed on the left the stated (Src) holds and the argument fails; the payoff table must be the same across the sample | yes: $G=1$, $p=1$, $(q,y)=(0,1)$ with frequency $\tfrac13$ and $(\tfrac12,0)$ with frequency $\tfrac23$: moment $0$, $\langle e\rangle=0$, shortfall $-\tfrac13$ | `PROOFS.md` §4 (the statement, the cells, the instance); `STATEMENT.md` §5.1 |
+| 6 | Proposition X: (Lab) does not show that membership of the A-starts is unavailable before her draw | yes: it shows only when the entry is made | `STATEMENT.md` §5.2 and `PROOFS.md` §5: on the A-starts the hypotheses are not supplied |
+| 7 | Proposition K: the netted coordinate lies in $[-1,1]$ and as a protected variable is $(J+\tau+1)/2$; the indistinguishability of M is for functions of the four aggregate worsenings | yes: values $(1,0)$, payoffs $(0,1)$, the second act taken: $J+\tau=-1$ | `STATEMENT.md` §5.3; `PROOFS.md` §6 |
+| 8 | Proposition E, the forms that fail: the four-cell and the alternating arrays are not shown to be markets meeting (Q-NE); the single-episode figure $\tfrac1n$ is for the paired average, and across the two samples it is $\tfrac1{2N_A}+\tfrac1{2N_R}$; the alternating array is a failure of calibration conditional on the later security's value | yes. For the single episode the argument that such a market exists is given (a change of prices on finitely many days keeps non-exploitation along a fixed record: the merged membership note's Remark F); for the two arrays it is said that they are arrays | `STATEMENT.md` §7, "The forms that fail"; `PROOFS.md` §7 |
+| 9 | Statement §2: the gap coordinate buys a bound on the gap's worsening, not that she never acts against her ranking; §5.1: the conditions are sufficient, not necessary, and leave $\tfrac8G$ at a fixed grid | yes: values $(1,0)$, the second act taken under both: gap $1$ under both, worsening $0$ | `STATEMENT.md` §2 (the table's row for the gap), §5.1 |
+| 10 | **False as stated** (the first dispatch's §2.4; the first pass's Statement §8 and Proofs §8): that every test whose stake is continuous in the day's prices vanishes in the boundary instance, so that (N2′) is not derivable from such tests | yes: the stake $\mathrm{clip}((x-v_k(b))/\delta_k,0,1)$ is $0$ above the boundary and $1$ below, with error $(1-\tfrac\varepsilon2)\tfrac\varepsilon4$ per occasion in the limit; the fixed stake $(x-v_k(b))_+$ has average profit tending to $0$ and unbounded expected total when the gaps are not summable. What holds: one fixed bounded continuous function of the converging price vector has zero per-occasion average weighted error; the instance's arithmetic; that (N2′) fails in it | `STATEMENT.md` §8 and `PROOFS.md` §8: the claim is withdrawn, and whether a market unexploited by its traders can produce the instance is stated as open; items 219 and 224 carry it |
+
+**The marks.** In `STATEMENT.md` and `PROOFS.md`: **[R]** the review read the proof at `17ac8c5e` and it stands as read (Proposition S; Theorem O (a);
+the proof of Proposition E; Lemma C); **[R†]** the review read it and it has been repaired since as the table records, the repaired text read by no
+review (Theorem O (b), (c); Propositions T, R, X, K; the instances of Proposition E; the boundary instance); **†** read by no review (everything of the
+first follow-up). Whether the review read `RELATED.md` or the necessity instances of `STATEMENT.md` §6 is not known to
+the executor; they carry no mark.

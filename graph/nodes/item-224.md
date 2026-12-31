@@ -36,15 +36,20 @@ ATTENTION.md, item 224 (Her side in the library's shape: the weighted tests, and
 Filed by the round `2026-12-30-advised-judgment-and-act` (prompts/2026-12-30-advised-judgment-and-act, PROMPT.md §3 E) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
 
 ## Item
-`STATEMENT.md` §§3, 7 and 8 and `PROOFS.md` §§2 and 8 of the round `2026-12-30-advised-judgment-and-act`. Three things in that round are hypotheses that a constructed market would discharge, and none is discharged. Lemma C
-says that a principal who takes each act with a probability bounded below does on a class of occasions as well as each fixed act, less the softness of her
-rule; it is proved on paper from the conclusion of the merged weighted lemma for her market with the weight the bound over her probability, and that
-conclusion needs the weight to be a feature of her day's prices (in Lean for a menu of two plans and one rule, `WeightedBet.eOdds`) and the weighted test
-traders to be in a class her market is unexploited by. Theorem O asks non-exploitation of his market by the test traders of three more families, whose
-membership the round reads off the merged membership note without re-proving it. Proposition E asks the same of her market for her securities for her
-regret on the two kinds of start. No maintainer decision is waited on. Nothing is delivered beyond the paper proofs.
+`STATEMENT.md` §§3, 3b, 7 and 8 and `PROOFS.md` §§2, 8, 10 and 12 of the round `2026-12-30-advised-judgment-and-act`. Lemma C says that a principal
+who takes each act with a probability bounded below does on a class of occasions as well as each fixed act, less the softness of her rule; it is
+proved on paper from the conclusion of the merged weighted lemma for her market with the weight the bound over her probability, and that conclusion
+needs the weight to be a feature of her day's prices (in Lean for a menu of two plans and one rule, `WeightedBet.eOdds`) and the weighted test traders
+to be in a class her market is unexploited by. Neither is shown. Theorem O asks non-exploitation of his market by the test traders of the families of
+her judgment, the gap, the scaled residue and the regret, and Proposition E asks the same of her market for her securities for her regret on the two
+kinds of start. Membership of those test traders is proved on paper for a decision whose menu, states, grid and payoff table are fixed in advance:
+each quantity is a function of finitely many record atoms, its threshold sentences are written from the episode and the threshold alone, and
+Proposition 4 of `EXISTENCE.md` in the round `2026-12-05-two-inductor-representation` applies as stated, with one more record literal in the condition
+for a recorded class or for a revealed occasion. Not shown: the same in Lean; a payoff table read from the record with unboundedly many values; a menu
+or grid that grows; the sampling step of the proposition on revelation at a rate for a coordinate read at a later lag. No maintainer decision is
+waited on. Nothing is delivered in Lean.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
-*Context:* `STATEMENT.md` (§§3, 7, 8) and `PROOFS.md` (§§2, 7, 8) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `FRONTIER.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `WeightedBet.lean` and `CalledOffLearner.lean` in `lean/Workspace/Deference/Contrib`.
+*Context:* `STATEMENT.md` (§§3, 3b, 7, 8) and `PROOFS.md` (§§2, 7, 8, 10, 12) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `FRONTIER.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `WeightedBet.lean` and `CalledOffLearner.lean` in `lean/Workspace/Deference/Contrib`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).

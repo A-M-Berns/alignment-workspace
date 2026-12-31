@@ -11592,3 +11592,83 @@ her judgment (as a coordinate), the gap by her own values, the residue, the stee
 softness of a rule, her shortfall against his price; the candidates K1, K2, K2′, K3; the instances
 H1, H2, M; the anchors `2026-12-30--advised-judgment-ruling`, `2026-12-30--advised-judgment-design`,
 `2026-12-31--advised-judgment-choices`; the verdict word above.
+
+### 2026-12-31 — on legitimacy, her advised judgment and her act, the direction for the first follow-up: stronger and clearer forms; every hypothesis a condition that can be argued to be met; conclusions that show how manipulation works in incentive and in behaviour; unexploitability said "relative to a trader class"
+<!-- decision: 2026-12-31--advised-judgment-followup-ruling; touches: item:219, item:221, item:222, item:224 -->
+
+**Maintainer's ruling**, given in the dispatch of the first follow-up of the round
+`2026-12-30-advised-judgment-and-act`
+(`prompts/2026-12-30-advised-judgment-and-act/PROMPT-followup.md` §1) and recorded by that follow-up;
+stated as rules and not quoted.
+
+1. **Stronger and clearer forms** of the statements are to be pushed for.
+2. **Every hypothesis is a clear, justifiable, intelligible condition for which it can be argued that
+   it is met, in practice or by the design of the adviser.** A hypothesis for which that cannot be
+   argued is named as such and kept out of the theorem.
+3. **Safety conclusions are to shed light on how manipulation itself works, in incentive and in
+   behaviour**: which arrangements create which kind, when the incentive becomes conduct, what
+   removes each.
+4. **The idea of a process being unexploitable relative to a class of traders is to be connected to
+   the statements, and is called that: "relative to a trader class".** It is not called by the word
+   the program uses for a condition enforced by putting traders in a market, which is a different
+   thing.
+5. **The rulings of `2026-12-30--advised-judgment-ruling` stand.**
+
+### 2026-12-31 — her advised judgment and her act, first follow-up, the executor's choices: membership for fixed finite data; departures as an optional coordinate; revelation with conditioned securities; incentive stated on two channels; three calibration properties; a family of bettors who hold the truth; three results given as remarks; no new item
+<!-- decision: 2026-12-31--advised-judgment-followup-choices; touches: item:219, item:221, item:222, item:224, item:F15 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-30-advised-judgment-and-act`,
+under `2026-12-31--advised-judgment-followup-ruling`
+(`projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md`).
+
+1. **Non-exploitation of his market names the regret's family where the regret is the third
+   coordinate**, as one hypothesis with two readings by clause. *Rejected:* a second named
+   hypothesis.
+2. **Membership of the new test traders is stated for a decision whose menu, states, grid and payoff
+   table are fixed in advance**, as membership in the class of clocked record-query machines; the
+   form obtained by putting the families in a declared list is marked provisional. A payoff table
+   read from the record with unboundedly many values is named as not covered. *Rejected:* reading
+   membership off the merged membership note's table.
+3. **The departure indicator is an optional coordinate, not the default third one.** It needs no
+   observation of the state and bounds the residue's worsening by three times her measured departure
+   rate on his explorations into the reference plus its allowance; it charges the taking of the
+   second of two acts her values tie. *Rejected:* making it the default, which refuses that harmless
+   act.
+4. **Revelation at a rate is stated with his securities conditioned on "revealed"**, the bounds then
+   unchanged in the limit; the form with the coordinate gated by the reveal draw is recorded with
+   its allowance divided by the rate. The proof is written for a coordinate at lag zero. *Rejected:*
+   the gated form as the statement.
+5. **The incentive statements keep the merged notion of carrying an incentive** and are made on two
+   convex sets of laws, one on which he moves her act given her values and one on which he moves her
+   values under a fixed rule of hers. *Rejected:* a new notion of incentive for the purpose.
+6. **Three properties of her posted values are named** (right on the plain average at each posted
+   vector for every act; the same for the recommended act; right on the takes), the dispatched
+   conjecture on calibration is recorded as holding for the gap and refuted as stated for the
+   residue, and the property about the recommended act is named as underived.
+7. **The family of bettors is the bettors who hold the truth and take the other side of her standing
+   offers**, one per endpoint coordinate, and the bettor who exchanges the act her values rank first
+   for the best act. The definition of unexploitability relative to a class of bettors, and of its
+   preservation against the reference, is provisional; where a class is named it is the class of
+   efficiently computable record-reading traders. *Rejected:* a family of bettors with bounded
+   computation in the restatement itself, for which the theorem gives nothing.
+8. **Classes for the statement by her own expectations are declared, finite, and recorded before his
+   draws**, with her securities conditioned on each. *Rejected:* classes generated by his action,
+   on which the two samples are not comparable.
+9. **The disclosure proposition, the proposition on her own exploration, the lemma on a rule with
+   full support and the boundary instance are given as remarks in the statement**, their full
+   statements moved beside their proofs, to keep the statement within its length. *Rejected:*
+   cutting the new sections.
+10. **No research item is filed.** What the follow-up leaves is routed to items 219 (the open
+    question on the boundary instance; the underived property of her values), 221 (the two targets
+    relative to a trader class) and 224 (membership in Lean; revelation at a later lag). One item of
+    workspace friction is filed, F15: the naming audit counts a plain word that lies between two
+    code spans on a line as a name in a code span.
+11. **The round's verdict word is unchanged.** Nothing is registered and nothing is closed.
+
+*Not settled by this entry:* items 219, 221 to 224, F15. Names, provisional: Propositions Mb, Ad, Rv, Ch,
+W, G, Cal, Cd, B, Ec; the conditions (Rev), (Rev-x), (P⁺), (P), (T); a departure, the departure
+coordinate, her measured departure rate; the act channel, the values channel, an adherent rule; the
+routes V, A and the menu of Proposition W; a standing offer, a bettor, the family of bettors who hold
+the truth; unexploitable relative to a class of bettors, and its preservation against the reference;
+Targets T1, T2; the marks [R], [R†]; the anchors `2026-12-31--advised-judgment-followup-ruling`,
+`2026-12-31--advised-judgment-followup-choices`.

@@ -108,7 +108,7 @@ Owner @A-M-Berns, @abramdemski
 - rests on AI numbers (no human judgment yet): crux-formalize-before-write-up.partition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns, @abramdemski; holds 21 node(s)
+- frame owner @A-M-Berns, @abramdemski; holds 22 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -4015,7 +4015,7 @@ Owner @abramdemski
 - best next unit: do never-settled-standard
 
 ## Sub-frame enabling-work (in the-program): Which repository infrastructure makes the trust research vettable and publishable?
-Owner @A-M-Berns, @abramdemski; holds 21 node(s)
+Owner @A-M-Berns, @abramdemski; holds 22 node(s)
 
 ### Shared claims
 #### enabling-vetting-and-prioritization-system
@@ -4089,6 +4089,7 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - item-f12 (leaf/task)
 - item-f13 (leaf/task)
 - item-f14 (leaf/task)
+- item-f15 (leaf/task)
 
 ## Tasks and work pointers
 Task leaves and actioned claims (the work to do, who does it) and pointers to the repository's own work orders, open statements and rounds.
@@ -4583,6 +4584,7 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-98: Execute item 98 per its deliverable shape and acceptance check: The nondelegation certificate and the amendment event kind. (who: agent); decision: 2026-09-24--hypothesis-l-typing-decision-puts-content; decision: 2026-09-24--incentive-half-signs-landed-identity-best; decision: 2026-09-25--lexical-protected-authority-theorem-incentive-half
 - item-99: Execute item 99 per its deliverable shape and acceptance check: The allocation floor: delegation safety, allocation completeness, exact shortfall reporting, and the reach cone. (who: agent); decision: 2026-09-25--corrigibility-faithfulness-allocation-stated-landed-frame; decision: 2026-09-25--rubber-stamping-legitimate-non-hollowness-retracted
 - item-f14: Give every Lean file under lean/Workspace/Deference/Contrib/ a row in that directory's PROVENANCE.md, or have the naming audit read the root PROVENANCE.md as well. (who: either); round: projects/normativity/legitimacy/rounds/2026-12-04-cap-on-listed-event; decision: 2026-12-04--cap-on-listed-event-recorded
+- item-f15: Have the naming audit count a Lean name as reaching a document only where it occurs inside one code span, with the null-input case. (who: either); round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-31--advised-judgment-followup-choices
 - item-f1: Execute item F1 once the maintainers have specified it: Job names in prose, and root documents that classify into no layer. (who: either)
 - item-f10: Say in graph/PROTOCOL.md §2 or §5 what a research round files for itself on the map — a node of its own, or only the round pointers on its formal results and items — and have the checker or the render reflect the choice. (who: either); decision: open--research-round-node-on-map
 - item-f11: Add a gate that refuses a tracked living document carrying merge-conflict marker lines, with its null-input case, or say which existing gate is to see them. (who: either); decision: 2026-11-10--conflict-markers-gate
@@ -6404,6 +6406,7 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-98 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-99 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-f14 | leaf/task | 2 (both) | held by enabling-work, no belief | open | 0 | 0 (informs no goal) |
+| item-f15 | leaf/task | 2 (both) | held by enabling-work, no belief | open | 0 | 0 (informs no goal) |
 | item-f1 | leaf/task | 2 (both) | held by enabling-work, no belief | open | 0 | 0 (informs no goal) |
 | item-f10 | leaf/task | 2 (both) | held by enabling-work, no belief | open | 0 | 0 (informs no goal) |
 | item-f11 | leaf/task | 2 (both) | held by enabling-work, no belief | open | 0 | 0 (informs no goal) |
@@ -8025,4 +8028,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 5a9624fed5b4139896ece491 -->
+<!-- generated_hash: 0f797714c36773341e7abe65 -->
