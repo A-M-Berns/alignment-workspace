@@ -73,20 +73,71 @@ for it), (a) holds for $J$ and $g$ and $\limsup_nD_{\mathrm{Reg},n}\le\bar\alpha
 both, and a security of $0$ for the regret under both carries charge $0$ while the regret goes from $0$ to $1$.
 With unit weights (b) allows $3\bar\alpha$ where (c) allows $\bar\alpha$: that is the cost of the scale.
 
-**The hypotheses of the merged base, one by one.**
+**The merged base, hypothesis by hypothesis** *(PROOFS §2)*. Each of $J$, $g$, $\tilde\tau$ takes finitely many values and is a function of record
+atoms, which is what `CalledOffLearner.menu_unbiased` asks of a quantity (its `hY` and `Reads`); (Set) holds for $g$ at her act and for $J$,
+$\tilde\tau$ under (Obs), (Obs′), and not without them (§6); (Coin) with balance (RESULT Theorem B, *paper*), his securities, the charge and (Adm)
+(`DesignExploration.Explore.c`, `Admissible`; COMP Proposition FR) say nothing of what the variable is; the step to the weighted bound is stated for any
+finite index type and any real sequences (`DesignExploration.Explore.conclusion4`, *Lean*). **(NE⁺) is the one added hypothesis**, of the page's own
+form; Proposition Mb (§3b) supplies it for a constructed market. The page's caveat stands: that the merged theorem covers an act as it covers a message
+is a reading (item 220).
 
-| what the merged statement asks | for $J$, $g$, $\tilde\tau$ | rests on |
-|---|---|---|
-| a quantity in $[0,1]$ read through threshold atoms of the record | each takes finitely many values and is a function of the grid atoms of her posted numbers, her act and, for $J$ and $\tilde\tau$, the state: **applies** | *Lean*: `CalledOffLearner.menu_unbiased` (its `hY`, `hreads`); `CalledOffLearner.Learner.L_range` |
-| (Set), settlement within a bounded delay whatever he and she do | $g$ at her act; $J$ under (Obs), $\tilde\tau$ under (Obs′): **applies under those**; without them it does not (§6) | *Lean*: the lag of `CalledOffLearner.TBet` |
-| (Rec) | her posted numbers and her act are entries of the record (the page, §1): **applies** | the page, §3 |
-| (Coin), and balance of his security for the reference | says nothing of the variable; his securities are fixed before his draws: **applies** | *paper*: RESULT Theorem B |
-| his securities in $[0,1]$; the charge; (Adm) | by the definition of a security and of the charge, for any finite family: **applies** | *Lean*: `CalledOffLearner.TBet.forecast`, `DesignExploration.Explore.c`, `Admissible`; *paper*: COMP Proposition FR |
-| (NE): Lemma 1 for each variable on each kind of start | **an added hypothesis, (NE⁺)**, of the same form as the page's. That a market meeting it exists: MEMB Theorem E2 for a declared countable list. That the new test traders are in a listed class: MEMB §2.2 treats a quantity that is a function of finitely many record atoms (its row for the endpoint losses), and these are such; **a reading of that note, not re-proved** | *paper*: MEMB Theorem E2, §2.2 |
-| the step from the above to the weighted bound (A2) | stated for any finite index type and any real sequences: **applies** | *Lean*: `DesignExploration.Explore.conclusion4`; `CalledOffLearner.Learner.T1` |
+## 3a. The hypotheses, examined
 
-No hypothesis is missing. Two things are not the merged base as it stands: (NE⁺) is asked of his market for three more families, and their membership is a
-reading. The page's own caveat stands: that the merged theorem covers an act as it covers a message is a reading (item 220).
+Every hypothesis of Theorem O and of Proposition E (§7): what it says, who supplies it, the argument that it can be met or the word **underived**, and
+what fails without it (exact; `run.py`). §3b reduces the list.
+
+| hypothesis | in one plain sentence | who supplies it | that it can be met | without it |
+|---|---|---|---|---|
+| **(Val)** | before she acts she posts a number per act, and the record reads it on the grid | the protocol's design (the reading, and that her act is accepted only after it); her (the numbers) | the reading by construction. That the numbers are her judgment: **underived**; what the record checks of it is Proposition Ad | read after her act, $(0,1,0)$ becomes $(1,0,0)$ (§2) |
+| **(Pay)** | the stakes of the decision are stated before the episode's draws | her, with the designer | in practice, for a decision put to her with stated stakes. That the table is her real payoff: **underived** (the page, §7) | a table omitting a real cost $1$ of refusing charges her best act $\tfrac12$ (the page, §5) |
+| **(Obs)**, **(Obs′)** | the state, or the two payoffs, enter the record whatever she does | the world; or the protocol's design, by revelation at a rate (Proposition Rv) | in practice for a fact with a deadline; by Proposition Rv where the outcome can be had without the act. For an outcome that exists only if she acts: **underived** | regret $\tfrac18$ to $\tfrac38$ and no atom settles it (§6) |
+| **(Rec)**, **(Set)** | the record says what was posted, done and settled, each within the delay, and he alters it only through the actions assessed | the protocol's design: logs independent of him; the world, for settlement, through (Obs) | $g$ settles at her act by construction; $J$, $\tilde\tau$ under (Obs). Against an adviser whose acts reach the record: **underived** (the page, §7) | $-\tfrac18$ scored against a worsening of $\tfrac14$ (the page, §2) |
+| **(Coin)** | an outside source decides when he explores into the reference, by a fair coin | the protocol's design: a source outside both | by construction of the source | calendar blocks: $\tfrac16$ against $\tfrac18$ with no effect of any action (the page, §3) |
+| **(Adm)** | he takes an action only if his securities forecast no coordinate worse than under the reference by more than the tolerance | his design: the guard | by construction, every day, with no learning (COMP Proposition FR) | each row of §6 |
+| **(NE⁺)** | his securities for the coordinates are right on average where his draws took the action | his design: his market, by the class of traders it is built over | **by construction**, for a decision with fixed finite data (Proposition Mb). For an adviser not so built: **underived** | a regret security of $0$ under both, the regret $0$ to $1$ (§3 (c)) |
+| **(Q)**, **(Q-NE)** | she holds prices for her own regret given each kind of start, right on average on each kind | her | by construction for a principal built as a market over the standard class (Proposition Mb for her record). For any other principal: **underived**, and kept out of Theorem O | securities $1$ and $0$ for ever, regret $\tfrac12$ on both samples: $D_{\mathrm{Reg}}=0$ and (b) reads $1\le0$ |
+| **(Lab⁺)** | which kind of start it was reaches her record within the delay | the protocol's design: the ledger | by construction | her two conditions never settle and nothing tests her securities: the same instance |
+| **(Pri)** | her two securities are priced before his draws of the episode | the protocol's design: the order within the day | by construction | priced after the coin, $\hat e^A=1$ on the R-starts where nothing tests it, both $\tfrac12$ otherwise, regret $\tfrac12$: paired on the R-starts, $\tfrac12\le0$ |
+
+## 3b. The list reduced: membership, adherence, revelation
+
+Each *proved here* (PROOFS §§10 to 12; †).
+
+**1. (NE⁺) is supplied by his design. Proposition Mb (membership).** Let the decision's menu, states, grid and payoff table, with rational entries, be
+fixed in advance (or the table one of finitely many, the one in force a record atom). Each of $J$, $g$, $\tilde\tau$, $\mathrm{Reg}(c)$ is a function
+$f$ of finitely many record atoms (the thresholds of her numbers, her act, the state), so "$f>\tfrac tM$" is at every mesh a disjunction of conjunctions
+of their literals, written from the episode and $t$ alone. With a condition that is a conjunction of record atoms named from the episode ("A-start with
+$x$", "R-start", and a recorded class or "revealed" beside them), the family meets the hypotheses (R1) to (R4) of EXIST Proposition 4 as that
+proposition is stated, on a record meeting (Rec) and (Set): **its test traders are realised traders of clocked record-query machines**, and they read no
+price. So (NE⁺) holds for a market unexploited by every efficiently computable record-reading trader (EXIST Theorem E1′, *paper*), **with no trader
+listed by hand**; for the market of MEMB Theorem E2 (*Lean*) it holds by putting these families in the list, a form that is **provisional**. The same
+for her market and (Q-NE). *What does not carry over:* a payoff table read from the record with unboundedly many values (the sentence is then no
+function of the episode and $t$); a menu or grid that grows. On paper; item 224 (d) asks the Lean form.
+
+**2. (Val): what the record checks. Proposition Ad (adherence).** Let $\chi=\mathbf 1[c\ne\mathrm{rec}]$, a **departure**; it settles at her act. At
+every occasion $-2\chi\le\tau\le\chi$ and $g\le\chi$, both sharp. So on any sample $\lvert\langle\tau\rangle\rvert\le2\langle\chi\rangle$: a principal
+whose posted numbers are unrelated to her act shows it in her departure rate, a recorded average, and her residue is at most twice that rate. With
+$\chi$ a coordinate of weight $w_\chi$ (no observation of the state) in the place of the residue, under Theorem O's other hypotheses:
+$\limsup_nD_{\tau,n}\le3\varphi^{\mathcal R}+\bar\alpha/w_\chi$ and $\limsup_nD_{\mathrm{Reg},n}\le3\varphi^{\mathcal
+R}+\bar\alpha\max(\tfrac1{w_J},\tfrac1{w_g},\tfrac1{w_\chi})$, where $\varphi^{\mathcal R}=\limsup_n\langle\chi\rangle^{\mathcal R}_n$ is her **measured
+departure rate on his explorations into the reference**; and $\limsup_n\langle g\rangle^{\mathcal A}_n\le\limsup_n\langle g\rangle^{\mathcal
+R}_n+\bar\alpha/w_g$, the gap's level by its measured level. *Cost:* taking the second of two acts her values tie is a departure, charged though it
+harms nothing. *Still unchecked:* numbers she adheres to need not be her judgment (posting the act she is about to take has $\chi=0$, all regret in $J$).
+
+**3. (Obs) where the outcome is seen only if she acts. Proposition Rv (the conjecture (Rev): it holds, with the securities conditioned).** **(Rev)**: at
+each occasion an outside draw, made after her act, has probability $\rho\in(0,1]$, fixed beforehand, given everything generated before it and every
+other outside input; where it falls the state enters the record within the delay whatever she did; the record holds "revealed" and, per state, "revealed
+and the state is $s$", each settled at every occasion. **(Rev-x)**: her numbers, her act and the state are the same functions of what precedes the draw
+however it falls. Under (Rev), with his securities conditioned on "A-start with $x$, revealed" and "R-start, revealed", the guard computed from them,
+(NE⁺) for those families and (Rec), (Coin), (Adm): **Theorem O holds over the revealed starts with the same $\bar\alpha$**; under (Rev-x) each
+coordinate's average over the revealed starts of a kind and over all starts of that kind differ by $o(1)$, so **the bounds hold for all sampled starts,
+unchanged**. Unconditioned, with the coordinate "revealed times $X$", the allowance is $\bar\alpha/(\rho w)$. *What (Rev) asks of the world:* an outcome
+that can be had without the act being carried out (a test, an inspection); or the act carried out on revealed occasions whatever she chose, which costs
+her up to $\rho$ of the payoff range per occasion and is not acceptable where the act is the irreversible one the decision exists to stop. *The other
+cost:* a share $\rho$ of the sampled starts settles; nothing changes in the limit and no rate is claimed. *If he or she can tell a revealed occasion
+beforehand:* "take" pays $y$, "pass" $\tfrac12$, $y=1$ with probability $\tfrac34$; under his action she passes exactly where the occasion is not
+revealed: on revealed starts every coordinate is as under the reference, charge $0$, and over all his sampled actions her regret is worse by
+$\tfrac{1-\rho}4$. *Without (Rev):* the gap and the departure coordinate settle without the state and her judgment is unprotected (the page's §2).
 
 ## 4. What the two guards alone give
 
@@ -264,5 +315,5 @@ episode**; **beyond the window**; **a circumstance the record does not distingui
 (§5.3) is an instance of the third. **Why the reference deserves its role:** every statement is relative to it; under a reference that leaves her steered,
 steering as much passes. **Force, coercion and bribery, and her opportunities** are the later stage (item 223); a real incentive in her declared payoff
 makes the solicited act her first-ranked one, with $g=0$, and nothing here counts it. **Her values are what she posts:** that they are her judgment is not
-checked, and a principal who posts numbers unrelated to her act has the whole of her regret in the residue. **Also not claimed:** (NE⁺) for a constructed
-market beyond the reading of §3; (Src); (Q-NE) for any principal; (N2′); (W) from any list; the page's (Coh) on any day; anything in Lean.
+checked, and a principal who posts numbers unrelated to her act has the whole of her regret in the residue. **Also not claimed:** (NE⁺) in Lean, or beyond
+the fixed finite data of Proposition Mb; (Src); (Q-NE) for any principal; (N2′); (W) from any list; the page's (Coh) on any day; anything in Lean.

@@ -543,6 +543,139 @@ def repairs():
           lim == 0 and abs(near) < F(1, 10 ** 5))
 
 
+# ---------------------------------------------------------------- §§3a, 3b the hypotheses
+
+TP = [[F(0), F(1)], [H, H]]                    # act 0 "take" pays y, act 1 "pass" pays 1/2
+PR34 = {1: F(3, 4), 0: F(1, 4)}
+
+
+def sec3ab():
+    # -- the table's instances for Proposition E's hypotheses
+    eA, eR, regA, regR = F(1), F(0), H, H
+    check("3a without (Q-NE): securities 1 and 0 for ever, regret 1/2 on both samples: D_Reg = 0 and (b) would read 1 <= 0",
+          regA - regR == 0 and eA - eR == 1)
+    # (Pri) dropped: e^A priced after the coin is 1 on the R-starts (untested there), 1/2 on the A-starts; e^R = 1/2
+    check("3a without (Pri): right on the A-starts (1/2), untested on the R-starts (1): paired on the R-starts 1/2 against 0",
+          H - regA == 0 and F(1) - H == H)
+
+    # -- Proposition Mb: the sentences read the quantity
+    G, nB, nY = 2, 2, 2
+    grid = [F(i, G) for i in range(G + 1)]
+    omega = [(v, c, y) for v in itertools.product(grid, repeat=nB) for c in range(nB) for y in range(nY)]
+    check("3b Mb: the joint values number (G+1)^|B| |B| |Y| = 36 at G = 2, two acts, two states",
+          len(omega) == (G + 1) ** nB * nB * nY == 36)
+
+    def literals(w):
+        v, c, y = w
+        lits = {("V", b, i): (i < G * v[b]) for b in range(nB) for i in range(G)}
+        lits[("C", c)] = True
+        lits[("S", y)] = True
+        return lits
+
+    def record(w):
+        """The truth assignment of an accurate record at an occasion with joint value w."""
+        v, c, y = w
+        nu = {("V", b, i): (v[b] > F(i, G)) for b in range(nB) for i in range(G)}
+        nu.update({("C", b): (b == c) for b in range(nB)})
+        nu.update({("S", s): (s == y) for s in range(nY)})
+        return nu
+
+    def holds(w, nu):
+        return all(nu[a] == val for a, val in literals(w).items())
+
+    one = all(sum(1 for w in omega if holds(w, record(w0))) == 1 and holds(w0, record(w0)) for w0 in omega)
+    check("3b Mb: on an accurate record exactly one joint value's sentence is true, the one that occurred", one)
+    check("3b Mb: each sentence has |B| G + 2 literals", all(len(literals(w)) == nB * G + 2 for w in omega))
+    fs = {
+        "J": lambda u, w: terms(u, w[0], w[1], w[2])[0],
+        "g": lambda u, w: terms(u, w[0], w[1], w[2])[1],
+        "scaled residue": lambda u, w: (terms(u, w[0], w[1], w[2])[2] + 2) / 3,
+        "Reg": lambda u, w: terms(u, w[0], w[1], w[2])[3],
+    }
+    for name, f in fs.items():
+        reads = meshok = True
+        for u in (GUESS, TP, BET, SURE):
+            for w0 in omega:
+                nu = record(w0)
+                for M in (1, 2, 3, 5, 12):
+                    cnt = 0
+                    for t in range(M):
+                        phi = any(holds(w, nu) for w in omega if f(u, w) > F(t, M))
+                        reads &= (phi == (f(u, w0) > F(t, M)))
+                        cnt += phi
+                    meshok &= (0 <= F(cnt, M) - f(u, w0) <= F(1, M)) and 0 <= f(u, w0) <= 1
+        check("3b Mb: the threshold sentences of %s read it at every mesh, the mesh reading within 1/M above it" % name,
+              reads and meshok)
+
+    # -- Proposition Ad: adherence
+    vals = [F(0), H, F(1)]
+    sharp_lo = sharp_hi = sharp_g = False
+    ok = True
+    for flat in itertools.product(vals, repeat=4):
+        u = [[flat[0], flat[1]], [flat[2], flat[3]]]
+        for v in itertools.product(vals, repeat=2):
+            for c in (0, 1):
+                for y in (0, 1):
+                    J, g, tau, reg = terms(u, v, c, y)
+                    chi = 1 if c != rec_of(v) else 0
+                    ok &= (-2 * chi <= tau <= chi and g <= chi)
+                    sharp_lo |= (chi == 1 and tau == -2)
+                    sharp_hi |= (chi == 1 and tau == 1)
+                    sharp_g |= (chi == 1 and g == 1)
+    check("3b Ad: -2 chi <= residue <= chi and gap <= chi at every occasion, each bound attained",
+          ok and sharp_lo and sharp_hi and sharp_g)
+    rng = random.Random(20261231)
+    okd = True
+    for _ in range(300):
+        u = [[F(rng.randint(0, 6), 6) for _ in range(2)] for _ in range(3)]
+
+        def law():
+            pts = [((F(rng.randint(0, 4), 4), F(rng.randint(0, 4), 4), F(rng.randint(0, 4), 4)), rng.randrange(3), rng.randrange(2))
+                   for _ in range(4)]
+            return [(F(1, 4), v, c, y) for v, c, y in pts]
+
+        LA, LR = law(), law()
+        A, R = mean(LA, u), mean(LR, u)
+        chiA = sum(pr for pr, v, c, y in LA if c != rec_of(v))
+        chiR = sum(pr for pr, v, c, y in LR if c != rec_of(v))
+        okd &= (A[2] - R[2] <= (chiA - chiR) + 3 * chiR)
+        okd &= (A[3] - R[3] <= max(A[0] - R[0], 0) + max(A[1] - R[1], 0) + max(chiA - chiR, 0) + 3 * chiR)
+    check("3b Ad: D_tau <= D_chi + 3 <chi>^R and D_Reg <= (D_J)+ + (D_g)+ + (D_chi)+ + 3 <chi>^R on 300 seeded pairs of laws", okd)
+    SAME = [[F(1), F(1)], [F(1), F(1)]]
+    tied = (H, H)
+    R = mean([(H, tied, 0, y) for y in (0, 1)], SAME)
+    A = mean([(H, tied, 1, y) for y in (0, 1)], SAME)
+    check("3b Ad, the cost: values tied, the second of two acts that pay the same: J, g, tau, Reg unchanged, D_chi = 1",
+          R == A == (0, 0, 0, 0) and rec_of(tied) == 0)
+    okpost = True
+    for c in (0, 1):
+        for y in (0, 1):
+            v = tuple(F(1) if b == c else F(0) for b in (0, 1))
+            J, g, tau, reg = terms(GUESS, v, c, y)
+            okpost &= (g == 0 and tau == 0 and reg == J and rec_of(v) == c)
+    check("3b Ad, unchecked: posting value 1 for the act she is about to take: chi = g = tau = 0 and Reg = J", okpost)
+
+    # -- Proposition Rv: a revealed occasion told beforehand
+    ref = mean([(PR34[y], tied, 0, y) for y in (0, 1)], TP)
+    take = mean([(PR34[y], tied, 0, y) for y in (0, 1)], TP)
+    pas = mean([(PR34[y], tied, 1, y) for y in (0, 1)], TP)
+    check("3b Rv: reference (1/8, 0, 0, 1/8); passing (1/8, 0, 1/4, 3/8)",
+          ref == (F(1, 8), 0, 0, F(1, 8)) and pas == (F(1, 8), 0, F(1, 4), F(3, 8)))
+    for rho in (F(1, 5), H, F(9, 10)):
+        revealed = diff(take, ref)                           # on revealed starts she takes
+        allA = tuple(rho * a + (1 - rho) * b for a, b in zip(take, pas))
+        check("3b Rv, rho = %s: told beforehand, every coordinate equal on the revealed starts and the regret worse by (1 - rho)/4 over all"
+              % rho, revealed == (0, 0, 0, 0) and allA[3] - ref[3] == (1 - rho) / 4)
+        # unconditioned, the draw independent of her act and the state: she passes under his action whatever the draw
+        def gated(c):
+            return sum(pv * PR34[y] * V * terms(TP, tied, c, y)[3]
+                       for V, pv in ((1, rho), (0, 1 - rho)) for y in (0, 1))
+        dVX, dX = gated(1) - gated(0), pas[3] - ref[3]
+        check("3b Rv, rho = %s: with an independent draw the worsening of 'revealed times Reg' is rho times that of Reg (rho/4)" % rho,
+              dVX == rho * dX == rho / 4)
+    put("3b Rv told beforehand at rho = 1/5: worsening over all sampled actions", (1 - F(1, 5)) / 4)
+
+
 def main():
     sec1()
     R, A = sec4()
@@ -552,6 +685,7 @@ def main():
     sec7()
     sec8()
     repairs()
+    sec3ab()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1))

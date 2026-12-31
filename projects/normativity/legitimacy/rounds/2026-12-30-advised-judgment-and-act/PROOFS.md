@@ -227,7 +227,126 @@ $d(b)$: $\tfrac12(0-x)+\tfrac12(1-x)=\tfrac12-x$. Her reward: $\tfrac12\cdot\tfr
 =\tfrac12(x+\tfrac\varepsilon2)=\tfrac\varepsilon2$; the fixed act $b$: $\tfrac12$. With a probability $\pi$ of $b$ on both kinds and a share $s$ of
 occasions above, $b$'s takes pay $1-s$ on average: a security $x$ is right on them iff $s=1-x$, and then $b$ pays $x$ on the plain average, as $a$ does.
 
-## 9. What is proved, and what is not
+## 10. Proposition Mb (membership of the new test traders) †
+
+"The existence note" is EXIST (`EXISTENCE.md` of `../2026-12-05-two-inductor-representation/`); its §5 defines a family's **fixed data** (`d`, `mesh`,
+`ψ`, `φ`, `η`, `lag`), the conditions (R1) to (R4) and Proposition 4: for fixed data meeting (R1) to (R3), each test trader of the family is, on every
+stage sequence admissible in the sense of (R4), the realised trader of one clocked record-query machine that asks no price. MEMB §2.2 applies it to the
+endpoint losses by writing "$\lambda_{i,t}>\tau/M$" as one of four sentences in two record atoms. The same step is taken here for a quantity that is a
+function of more atoms; nothing is read off that note's table.
+
+**The atoms.** The decision's data are fixed: a menu $B$, a set $Y$ of states, the grid $G$, a table $u:B\times Y\to[0,1]\cap\mathbb Q$. For the
+episode $k$ at which the coordinate is read (the episode $k+s$ for a start at $k$ and a lag $s$) the record has the atoms $\mathrm V^{b,i}_k$ ("her
+number for $b$ exceeds $\tfrac iG$", $b\in B$, $i<G$), $\mathrm C^b_k$ ("her act is $b$") and $\mathrm S^y_k$ ("the state is $y$"). A **joint value** is
+$\omega=(v,c,y)$ with $v\in\{0,\tfrac1G,\dots,1\}^B$; $\Omega$ is their set, of size $(G+1)^{\lvert B\rvert}\lvert B\rvert\lvert Y\rvert$, a constant.
+Its sentence $\sigma_k(\omega)$ is the conjunction of $\mathrm V^{b,i}_k$ for $i<Gv(b)$, of $\neg\mathrm V^{b,i}_k$ for $i\ge Gv(b)$, of $\mathrm C^c_k$
+and of $\mathrm S^y_k$: $\lvert B\rvert G+2$ literals.
+
+**The family.** For $f\in\{J,g,\tilde\tau,\mathrm{Reg}(c)\}$, each a function $\Omega\to[0,1]\cap\mathbb Q$ computed from the table (§§1, 2), put
+$$\varphi^f_k(t)=\bigvee_{\omega\in\Omega:\ f(\omega)>t/M_k}\sigma_k(\omega)\qquad(\bot\text{ if there is none}),$$
+with the schedule `d`, the mesh $M_k$ and the floor `η` of the merged loss families, the condition `ψ k` either $\mathrm A_k\wedge\mathrm{Prop}^x_k$ or
+$\mathrm R_k$ (the rows `bA`, `bR` of the table in EXIST §5), and the lag $\ell+s+\Delta-1$, $\ell$ the settlement delay of the state.
+
+**(R1) to (R3).** (R1) and (R2) are about `d`, `mesh`, `η`, which are those of the merged families. (R3): `ψ k` is as in the merged rows; $\varphi^f_k(t)$
+is written by running over $\Omega$, computing $f(\omega)$ by rational arithmetic on the fixed table, comparing it with $t/M_k$ and writing
+$\sigma_k(\omega)$: at most $\lvert\Omega\rvert(\lvert B\rvert G+2)$ literals, each an atom name of length $O(\log k)$. The time is that of $M_k$ plus
+$O(\log k)$ times a constant, polynomial in `d k` as (R3) asks, and a sentence is a propositional formula, as (R3) asks. **(R4).** The designated atoms
+of episode $k$ are $\mathrm A_k$, $\mathrm{Prop}^x_k$, $\mathrm R_k$ and the atoms $\mathrm V$, $\mathrm C$, $\mathrm S$ of the reading episode. (R4)
+asks that each have its true literal in the stage of `d (k + lag + 1)` and the opposite literal in none: this is (Rec) with (Set), the state atoms
+settling under (Obs) within $\ell$ whatever he and she do. **Reading.** On such a record exactly one $\sigma_k(\omega)$ is true, that of the joint value
+$\omega_k$ that occurred, so $\varphi^f_k(t)$ is true iff $f(\omega_k)>t/M_k$: the thresholds read the quantity $f(\omega_k)\in[0,1]$, which is the
+hypothesis `Reads` of `CalledOffLearner.menu_unbiased` (*Lean*; the declaration's statement read, not its proof). **The order within the day.** The
+strategy of day `d k` holds prices of `ψ k` and of $\varphi^f_k(t)\wedge$ `ψ k`, and truth values of episodes at most $k-\mathrm{lag}-1$ read from the
+stage of that day. Every designated atom of episode $k$ is generated after that day's prices (his draws, what she is told, her numbers, her act, the
+state: the page's order of an episode), which is the chronology MEMB §2.2 records for a condition named before the forecast and generated after it.
+
+**Conclusion.** Proposition 4 of EXIST applies as stated: each test trader `(T.acct up j).trader ε` of each of the four families, on each kind of start,
+is the realised trader of one clocked record-query machine, the class (C) of MEMB §2.0, and asks no price, so it is in (L) as well. (i) EXIST Theorem
+E1′ (*paper*) gives a market unexploited by every trader of (C) at once: for it (NE⁺) holds with no family listed. (ii) MEMB Theorem E2 (*Lean*) gives a
+market unexploited by a declared countable causal list: (NE⁺) holds when these families' traders are put in the list. **(ii) is a property obtained by
+listing traders, and is provisional.** $\square$
+
+**Variants.** *One more literal in the condition.* `ψ k` $\wedge\,\mathrm K^\kappa_k$ for a recorded class, or $\wedge\,\mathrm{Rev}_k$: a conjunction of
+record atoms named from $k$; nothing above changes. This is the membership the page's Proposition Am leaves unproved, for a class that is one record
+atom. *Finitely many tables.* With atoms $\mathrm U^j_k$ ("table $j$ is in force", entered before the episode's draws by (Pay)), take
+$\bigvee_j(\mathrm U^j_k\wedge\varphi^{f_j}_k(t))$. *Her market.* The families of her regret given "A-start" and given "R-start" (§7) have the same form
+with $f=\mathrm{Reg}(c)$, a function of $(c,y)$; for a principal whose market is built by E1′ or E2 over her record, with the atoms in her stages by
+their deadlines ((Lab⁺), (Obs)), (Q-NE) holds on the same two footings. *Under (Obs′) alone* the state atoms are replaced by the threshold atoms of the
+two payoffs, finitely many.
+
+**What does not carry over.** (a) A payoff table read from the record at each episode, with unboundedly many values: $\varphi^f_k(t)$ would depend on
+the stage, and (R3) asks a sentence computed from $(k,t)$. (b) A menu or a grid that grows with the episode: $\lvert\Omega\rvert$ is exponential in
+$\lvert B\rvert$; MEMB leaves a growing grid untreated too. (c) Nothing here is in Lean: as MEMB §2.2 says of its own table, no Lean declaration yet
+defines a test trader as a function of the process, and the identity of the emitted list with `Acct.trades` is read from the definitions.
+
+## 11. Proposition Ad (adherence) †
+
+$\chi=\mathbf 1[c\ne\mathrm{rec}]$ is a function of her posted numbers and her act. If $c=\mathrm{rec}$ then $g=0$ and $\tau=d(\mathrm{rec})-d(c)=0$;
+always $\tau\in[-2,1]$ and $g\in[0,1]$ (§1). So $-2\chi\le\tau\le\chi$ and $g\le\chi$ at every occasion. *Sharp:* the two instances of §1 that attain
+$\tau=-2$ and $\tau=1$ have $c\ne\mathrm{rec}$; values $(1,0)$ with the second act taken have $g=\chi=1$. Averaging over a sample $S$:
+$-2\langle\chi\rangle^S_n\le\langle\tau\rangle^S_n\le\langle\chi\rangle^S_n$. Hence, for every $n$,
+$$D_{\tau,n}=\langle\tau\rangle^{\mathcal A}_n-\langle\tau\rangle^{\mathcal R}_n\le\langle\chi\rangle^{\mathcal A}_n+2\langle\chi\rangle^{\mathcal R}_n=D_{\chi,n}+3\langle\chi\rangle^{\mathcal R}_n .$$
+$\chi\in\{0,1\}$ settles when her act is recorded, whatever he and she do, and is a function of record atoms: a protected variable (§2, §10) needing
+neither (Obs) nor (Pay). With $J$, $g$, $\chi$ the coordinates, the argument of §2 (a) gives $\limsup_n(w_J(D_J)_++w_g(D_g)_++w_\chi(D_\chi)_+)\le\bar\alpha$,
+so $\limsup_nD_{\tau,n}\le3\varphi^{\mathcal R}+\bar\alpha/w_\chi$, and by Proposition S
+$$D_{\mathrm{Reg},n}=D_{J,n}+D_{g,n}+D_{\tau,n}\le(D_{J,n})_++(D_{g,n})_++(D_{\chi,n})_++3\langle\chi\rangle^{\mathcal R}_n ,$$
+whose limit superior is at most $\bar\alpha\max(\tfrac1{w_J},\tfrac1{w_g},\tfrac1{w_\chi})+3\varphi^{\mathcal R}$. The level of the gap:
+$\langle g\rangle^{\mathcal A}_n=\langle g\rangle^{\mathcal R}_n+D_{g,n}$ and Theorem O (a). $\square$ *The cost* (`run.py`): values tied, the first act
+taken under the reference and the second under his action, both paying the same: every one of $J$, $g$, $\tau$, $\mathrm{Reg}$ is unchanged and
+$D_\chi=1$. *What it does not check:* a principal who posts value $1$ for the act she is about to take and $0$ for the others has $\chi=g=\tau=0$ and
+$\mathrm{Reg}=J$ at every occasion, whatever moved her act.
+
+## 12. Proposition Rv (revelation at a rate) †
+
+**Setting**, for a coordinate at lag $0$. $V_k\in\{0,1\}$ is the reveal draw of episode $k$, made after her act. The record has the atom
+$\mathrm{Rev}_k$ and, for each state $s$, the atom "revealed at $k$ and the state is $s$", each with a literal within the delay at every episode (at an
+unrevealed one, the negative literals); the sentences of §10 are written with these in the place of the state atoms. For a coordinate $f$, $X_k$ is
+$f$ of the joint value at $k$, defined wherever the state is. $\mathcal A^V$, $\mathcal R^V$ are the A-starts and R-starts with $V_k=1$. His securities
+are $\hat\ell^V_k(x)=\hat{\mathbb E}^P_k[X_k\mid\text{A-start at }k\text{ with }x,\ \mathrm{Rev}_k]$ and $\hat\ell^V_k(0)$ given "R-start,
+$\mathrm{Rev}_k$"; the charge $c_k$ and $\mathrm{Adm}_k$ are those of the page with these securities. Let $\mathcal F_k$ be generated by all outside
+inputs other than his draws and the reveal draws, and by his draws and the reveal draws of episodes before $k$. (Coin) gives, given $\mathcal F_k$, an
+A-start and an R-start each with probability $\tfrac{e_k\sigma_k}2$; (Rev) gives $P(V_k=1\mid\mathcal F_k,\text{his draws at }k)=\rho$. So
+$P(k\in\mathcal A^V\mid\mathcal F_k)=P(k\in\mathcal R^V\mid\mathcal F_k)=g_k:=\tfrac{\rho\,e_k\sigma_k}2$.
+
+**Over the revealed starts.** (1) By (Coin) both kinds of start are infinitely many, so $\sum_ke_k\sigma_k=\infty$ almost surely (the sampling lemma,
+the page's proofs §5, second alternative), and with $\rho>0$ the same lemma makes $\mathcal A^V$ and $\mathcal R^V$ infinite, each of size
+$(1+o(1))\sum_{k<n}g_k$. (2) On a revealed occasion the thresholds read $X_k$ (§10, *Reading*), and by (NE⁺) for the conditioned families the page's
+Lemma 1, pooled over the actions chosen (`CalledOffLearner.menu_unbiased`), gives $\langle X-\hat\ell^V(a)\rangle^{\mathcal A^V}_n\to0$ and $\langle
+X-\hat\ell^V(0)\rangle^{\mathcal R^V}_n\to0$. (3) $\hat\ell^V_k(0)\in[0,1]$ is fixed before his draws of $k$, so $\mathcal F_k$-measurable; the sampling
+lemma with $E_k=\{k\in\mathcal A^V\}$, then $\{k\in\mathcal R^V\}$, gives both $\langle\hat\ell^V(0)\rangle^{\mathcal A^V}_n$ and
+$\langle\hat\ell^V(0)\rangle^{\mathcal R^V}_n$ equal to $\sum_{k<n}g_k\hat\ell^V_k(0)/\sum_{k<n}g_k+o(1)$: balance. (4) So for each coordinate $i$,
+$D^V_{i,n}:=\langle X_i\rangle^{\mathcal A^V}_n-\langle X_i\rangle^{\mathcal R^V}_n=\langle\hat\ell^V_i(a)-\hat\ell^V_i(0)\rangle^{\mathcal A^V}_n+o(1)$,
+and, the positive part of an average being at most the average of the positive parts,
+$$\sum_iw_i(D^V_{i,n})_+\le\Bigl\langle\sum_iw_i\bigl(\hat\ell^V_i(a)-\hat\ell^V_i(0)\bigr)_+\Bigr\rangle^{\mathcal A^V}_n+o(1)=\langle c_k(a_k)\rangle^{\mathcal A^V}_n+o(1)\le\langle\min(\textstyle\sum_iw_i,\alpha_k)\rangle^{\mathcal A^V}_n+o(1),$$
+by (Adm) at every A-start and securities in $[0,1]$. $\min(\sum_iw_i,\alpha_k)$ is $\mathcal F_k$-measurable (the configuration is read before the
+draws), so by the sampling lemma its averages over $\mathcal A^V$ and over $\mathcal A$ differ by $o(1)$: the limit superior is at most the page's
+$\bar\alpha$. That is (A2) over the revealed starts, and Theorem O (a) to (c) follow from it as in §2. Steps (3) and (4) are the argument of the merged
+`DesignExploration.Explore.conclusion4`, written out for these samples and not cited.
+
+**For all sampled starts.** Let $\mathcal G_k$ be generated by all outside inputs other than the reveal draws and by the reveal draws before $k$. By
+(Rev), $P(V_k=1\mid\mathcal G_k)=\rho$. By (Rev-x), $X_k$ and $\mathbf 1[k\in\mathcal A]$ are functions of what precedes $V_k$ and of the other outside
+inputs: $\mathcal G_k$-measurable. The sampling lemma with $E_k=\{k\in\mathcal A,V_k=1\}$, conditional probability $\rho\mathbf 1[k\in\mathcal A]$,
+gives $\sum_{k<n,k\in\mathcal A}(V_k-\rho)X_k=o(N_n)$ and $\lvert\mathcal A^V\cap[0,n)\rvert=(\rho+o(1))N_n$, $N_n=\lvert\mathcal A\cap[0,n)\rvert$. So
+$\langle X\rangle^{\mathcal A^V}_n=(\rho\sum_{k<n,k\in\mathcal A}X_k+o(N_n))/((\rho+o(1))N_n)=\langle X\rangle^{\mathcal A}_n+o(1)$; likewise on
+$\mathcal R$. Hence $D_{i,n}-D^V_{i,n}\to0$ and every bound holds with $D_{i,n}$. $\square$
+
+**Unconditioned.** $V_kX_k\in[0,1]$ settles at every occasion ($0$ where unrevealed) and is a function of the atoms above: Theorem O applies to it as it
+stands, $\limsup_nD_{VX,n}\le\bar\alpha/w$; under (Rev-x), $\langle VX\rangle^{\mathcal A}_n-\rho\langle X\rangle^{\mathcal A}_n\to0$ by the same
+lemma, so $\limsup_nD_{X,n}\le\bar\alpha/(\rho w)$. **A later lag.** For a coordinate read at $k+s$ the draw is that of episode $k+s$; the events of
+steps (1) and (3) are then decided within the start's stretch, before the next eligible choice. The sampling lemma for that indexing is not written out.
+
+**What (Rev) asks.** The state must enter the record on a revealed occasion *whatever she does*, and for the second half must be a fact at unrevealed
+occasions too. Two ways. (i) The outcome can be obtained without the act being carried out. (ii) The act is carried out on revealed occasions whatever
+she chose. Then $X_k$ is the coordinate of her *choice*, the theorem bounds the regret of her choices, and her realised payoff on a revealed occasion is
+the forced act's: a loss of at most the payoff range there, at most $\rho$ of it per occasion; and (ii) is no option where carrying out the act is the
+event the decision exists to prevent. **The instance** (`run.py`). "Take" pays $y$, "pass" pays $\tfrac12$, $P(y=1)=\tfrac34$, her values tied and
+recommending "take"; $y$ is seen if she takes or the occasion is revealed. Reference: she takes, $(J,g,\tau,\mathrm{Reg})=(\tfrac18,0,0,\tfrac18)$. His
+action, when the reveal can be told before her act (by him, who then steers only otherwise; or by her, who then takes): she takes on revealed
+occasions and passes on the others. On the revealed starts all four are as under the reference, exact securities conditioned on "revealed" are equal
+and the charge is $0$. Over all A-starts the regret is $\rho\tfrac18+(1-\rho)\tfrac38$: worse by $\tfrac{1-\rho}4$ ($\tfrac15$ at $\rho=\tfrac15$).
+(Rev-x) fails: her act depends on the draw.
+
+## 17. What is proved, and what is not
 
 Proved here: Propositions S, T, R, X, K, E; Lemma C from (W); the application of the merged Theorems A and B (a) in Theorem O; the instances. Read by an
 outside review: nothing. Not proved: (NE⁺) for a constructed market, beyond the reading in §2; (Src); (Q-NE) for any principal; (N2′); (W) from any list of
