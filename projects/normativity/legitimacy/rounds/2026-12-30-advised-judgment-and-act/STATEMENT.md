@@ -217,8 +217,8 @@ instances show both fail under these hypotheses, and the section then stands as 
 | Proposition X | her act is the first-ranked one by her securities unless an outside draw explores uniformly at a constant rate; and (N2′), underived |
 | Lemma C below | each act is taken with a probability that is a function of her day's values, bounded below; the weakest form found |
 
-**The boundary instance** *(exact; the counterexample of the trust-between-inductors notes that the page's frontier, §2, cites, "worth nothing exactly when
-chosen"; not new)*. Two acts, exploring at rate $\varepsilon$. Act $a$ is priced $x=\tfrac\varepsilon2$ and pays $x$. Act $b$ is priced just above $x$ on
+**The boundary instance** *(exact; the dispatch's, re-derived. The dispatch gives it as a counterexample of the trust-between-inductors notes cited in the
+page's frontier, §2; this round did not find it there, so the content is stated and no source is cited for it)*. Two acts, exploring at rate $\varepsilon$. Act $a$ is priced $x=\tfrac\varepsilon2$ and pays $x$. Act $b$ is priced just above $x$ on
 half the occasions and just below on the rest, the gap tending to $0$, and pays $0$ exactly when priced above, $1$ otherwise. In the limit: $b$'s security
 is right over its takes; so is every test whose stake is continuous in the day's prices; the takes that were her recommendation err by
 $-(1-\tfrac\varepsilon2)\tfrac\varepsilon4$ per occasion, so (N2′) fails; on the plain average $b$'s security is off by $\tfrac12-\tfrac\varepsilon2$; she
