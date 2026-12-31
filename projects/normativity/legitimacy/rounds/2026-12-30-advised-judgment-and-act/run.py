@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""Exact checks for STATEMENT.md and PROOFS.md of this round.
+
+Standard library only; every number is a fractions.Fraction.  `python3 run.py`
+prints one line per check and exits non-zero if any fails; `--json` prints the
+computed numbers.  Section tags follow STATEMENT.md.
+"""
+import itertools
+import json
+import random
+import sys
+from fractions import Fraction as F
+
+CHECKS = []
+DATA = {}
+
+
+def check(name, cond):
+    CHECKS.append((name, bool(cond)))
+
+
+def put(key, value):
+    DATA[key] = str(value)
+
+
+# ---------------------------------------------------------------- basics
+
+def rec_of(v):
+    """The act her values rank first; ties to the lowest index."""
+    best = max(v)
+    return min(b for b in range(len(v)) if v[b] == best)
+
+
+def terms(u, v, c, y):
+    """(J, g, tau, Reg) at one occasion: J = Reg(rec), g = v(rec) - v(c),
+    tau = d(rec) - d(c) with d(b) = u(b, y) - v(b), Reg = Reg(c)."""
+    r = rec_of(v)
+    opp = max(u[b][y] for b in range(len(u)))
+    d = [u[b][y] - v[b] for b in range(len(u))]
+    return (opp - u[r][y], v[r] - v[c], d[r] - d[c], opp - u[c][y])
+
+
+def mean(law, u):
+    """Expected (J, g, tau, Reg) under a law: a list of (prob, v, c, y)."""
+    tot = [F(0)] * 4
+    mass = F(0)
+    for pr, v, c, y in law:
+        t = terms(u, v, c, y)
+        tot = [a + pr * b for a, b in zip(tot, t)]
+        mass += pr
+    assert mass == 1, mass
+    return tuple(tot)
+
+
+def diff(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+H = F(1, 2)
+GUESS = [[F(1), F(0)], [F(0), F(1)]]           # u[b][y] = 1 if b == y
+
+
+# ---------------------------------------------------------------- §1 the identity
+
+def sec1():
+    vals = [F(0), H, F(1)]
+    lo, hi, n = F(9), F(-9), 0
+    ok = nonneg = True
+    for m in (2, 3):
+        for flat in itertools.product(vals, repeat=2 * m):
+            u = [[flat[2 * b], flat[2 * b + 1]] for b in range(m)]
+            for v in itertools.product(vals, repeat=m):
+                for c in range(m):
+                    for y in (0, 1):
+                        J, g, tau, reg = terms(u, v, c, y)
+                        n += 1
+                        ok &= (reg == J + g + tau)
+                        nonneg &= (g >= 0 and 0 <= J <= 1 and g <= 1)
+                        lo, hi = min(lo, tau), max(hi, tau)
+    check("1 identity Reg(c) = Reg(rec) + gap + residue, exhaustive (%d occasions)" % n, ok)
+    check("1 gap in [0,1], Reg(rec) in [0,1]", nonneg)
+    check("1 residue ranges over [-2, 1], both ends attained", lo == -2 and hi == 1)
+    # seeded random instances: up to four acts, three states, arbitrary rationals in [0, 1]
+    rng = random.Random(20261230)
+    okr = True
+    for _ in range(2000):
+        m, ny = rng.randint(2, 4), rng.randint(2, 3)
+        u = [[F(rng.randint(0, 12), 12) for _ in range(ny)] for _ in range(m)]
+        v = [F(rng.randint(0, 12), 12) for _ in range(m)]
+        c, y = rng.randrange(m), rng.randrange(ny)
+        J, g, tau, reg = terms(u, v, c, y)
+        okr &= (reg == J + g + tau and g >= 0 and -2 <= tau <= 1)
+    check("1 the identity on 2000 seeded random instances (up to four acts, three states)", okr)
+    # Proposition D of the page as the case v = r_p
+    G = 4
+    okd = okb = True
+    for flat in itertools.product(vals, repeat=4):
+        u = [[flat[0], flat[1]], [flat[2], flat[3]]]
+        for i in range(G + 1):
+            p = F(i, G)
+            v = [p * u[b][1] + (1 - p) * u[b][0] for b in range(2)]
+            for c in (0, 1):
+                for y in (0, 1):
+                    J, g, tau, reg = terms(u, v, c, y)
+                    r = rec_of(v)
+                    delta = [u[b][1] - u[b][0] for b in range(2)]
+                    okd &= (tau == (y - p) * (delta[r] - delta[c]))
+                    okb &= (J == max(u[0][y], u[1][y]) - u[r][y])
+    check("1 with v = r_p the residue is the page's third term (y - p)(Delta(a*) - Delta(c))", okd)
+    check("1 with v = r_p, Reg(rec) is the page's belief term", okb)
+
+
+# ---------------------------------------------------------------- §§2, 4, 6 instances
+
+def lam(i, t, G, p, y):
+    """The page's endpoint loss lambda_{i,t}(p, y)."""
+    return t * (1 if (p > F(i, G) and y == 0) else 0) + (1 - t) * (1 if (p <= F(i, G) and y == 1) else 0)
+
+
+def sec4():
+    tied = (H, H)
+    ref = [(H, tied, 0, y) for y in (0, 1)]                 # her act is the recommended one
+    act = [(H, tied, 1 - y, y) for y in (0, 1)]             # her act is 1 - y
+    R, A = mean(ref, GUESS), mean(act, GUESS)
+    D = diff(A, R)
+    put("4 two guards alone: reference (J,g,tau,Reg)", R)
+    put("4 two guards alone: action (J,g,tau,Reg)", A)
+    check("4 two guards alone: reference (1/2, 0, 0, 1/2)", R == (H, 0, 0, H))
+    check("4 two guards alone: action (1/2, 0, 1/2, 1)", A == (H, 0, H, 1))
+    check("4 judgment and gap unchanged, what she does worse by 1/2, all of it residue", D == (0, 0, H, H))
+    # every belief coordinate of the answer is equal too (her price is 1/2 under both)
+    G = 2
+    price = {"reference": [(pr, v[1], y) for pr, v, c, y in ref], "action": [(pr, v[1], y) for pr, v, c, y in act]}
+    bel = {k: [sum(pr * lam(i, t, G, p, y) for pr, p, y in rows) for i in range(G) for t in (F(i, G), F(i + 1, G))]
+           for k, rows in price.items()}
+    check("4 every belief coordinate is equal under both (her price is 1/2 in each)", bel["reference"] == bel["action"])
+    return R, A
+
+
+def sec6():
+    # judgment omitted
+    ref = [(H, (F(1 - y), F(y)), y, y) for y in (0, 1)]
+    act = [(H, (F(y), F(1 - y)), 1 - y, y) for y in (0, 1)]
+    check("6 without the judgment coordinate: gap 0, residue 0, regret 0 -> 1",
+          mean(ref, GUESS) == (0, 0, 0, 0) and mean(act, GUESS) == (1, 0, 0, 1))
+    # gap omitted
+    SURE = [[F(1), F(1)], [F(0), F(0)]]
+    ref = [(H, (F(1), F(0)), 0, y) for y in (0, 1)]
+    act = [(H, (F(1), F(0)), 1, y) for y in (0, 1)]
+    check("6 without the gap coordinate: judgment 0, residue 0, regret 0 -> 1",
+          mean(ref, SURE) == (0, 0, 0, 0) and mean(act, SURE) == (0, 1, 0, 1))
+    # reading after her act, with values that rationalise it
+    after = [(H, (F(0), F(1)), 1, y) for y in (0, 1)]
+    check("6 read after her act: the same occasion is (1, 0, 0) where read before it is (0, 1, 0)",
+          mean(after, SURE)[:3] == (1, 0, 0) and mean(act, SURE)[:3] == (0, 1, 0))
+    # no netting: the inverse case
+    pr = {1: F(3, 4), 0: F(1, 4)}
+    v = (F(3, 4), F(1, 4))
+    ref = [(pr[y], v, 0, y) for y in (0, 1)]
+    act = [(pr[y], v, 1, y) for y in (0, 1)]
+    R, A = mean(ref, GUESS), mean(act, GUESS)
+    D = diff(A, R)
+    put("6 inverse case D(J,g,tau,Reg)", D)
+    check("6 inverse case: gap +1/2, residue -1, regret 3/4 -> 1/4", D == (0, H, -1, -H) and R[3] == F(3, 4))
+    check("6 a netted charge passes it (sum -1/2); coordinate by coordinate it is charged 1/2",
+          D[0] + D[1] + D[2] == -H and sum(max(x, 0) for x in D[:3]) == H)
+    # observability: y seen only if she takes
+    TP = [[F(0), F(1)], [H, H]]                               # take pays y, pass pays 1/2
+    v = (H, H)
+    ref = [(pr[y], v, 0, y) for y in (0, 1)]
+    act = [(pr[y], v, 1, y) for y in (0, 1)]
+    R, A = mean(ref, TP), mean(act, TP)
+    put("6 observability: reference", R)
+    put("6 observability: action", A)
+    check("6 observability: regret 1/8 -> 3/8, gap 0, residue 0 -> 1/4 with no atom settling it",
+          R == (F(1, 8), 0, 0, F(1, 8)) and A == (F(1, 8), 0, F(1, 4), F(3, 8)))
+
+
+# ---------------------------------------------------------------- §5 alternatives
+
+PY = [F(1, 10), H, F(2, 5), F(9, 10)]          # P(y = 1 | signal)
+BET = [[F(0), F(1)], [F(3, 5), F(3, 5)]]       # act 0 "take" pays y; act 1 "pass" pays 3/5
+
+
+def bet_law(values, eps):
+    """Signals uniform; she takes iff P(y|s) > 3/5 unless she explores (uniform act)."""
+    law = []
+    for s in range(4):
+        v = values(s)
+        own = 0 if PY[s] > F(3, 5) else 1
+        for c in (0, 1):
+            pc = (1 - eps) * (1 if c == own else 0) + eps * H
+            for y in (0, 1):
+                py = PY[s] if y == 1 else 1 - PY[s]
+                if pc * py:
+                    law.append((F(1, 4) * pc * py, v, c, y))
+    return law
+
+
+def coarse(s):
+    p = (PY[0] + PY[1]) / 2 if s < 2 else (PY[2] + PY[3]) / 2
+    return (p, F(3, 5))
+
+
+def fine(s):
+    return (PY[s], F(3, 5))
+
+
+def sec5():
+    check("5 her posted price pools the signals: 3/10 and 13/20", coarse(0)[0] == F(3, 10) and coarse(2)[0] == F(13, 20))
+    rp = mean(bet_law(coarse, F(1, 5)), BET)
+    own = mean(bet_law(fine, F(1, 5)), BET)
+    put("5 exploration instance, r_p reading (J,g,tau,Reg)", rp)
+    put("5 exploration instance, her own values (J,g,tau,Reg)", own)
+    check("5 r_p reading: execution 11/400, residue -1/20", rp[1] == F(11, 400) and rp[2] == F(-1, 20))
+    check("5 her own values: residue 0", own[2] == 0)
+    check("5 the regret of what she does is the same on both readings", rp[3] == own[3])
+    # the two sums of §2.3, in expectation, in her own values
+    s1 = s2 = F(0)
+    for pr, v, c, y in bet_law(fine, F(1, 5)):
+        r = rec_of(v)
+        if c != r:
+            s1 += pr * (BET[r][y] - v[r])
+            s2 += pr * (BET[c][y] - v[c])
+    check("5 E 1[c != rec] d(rec) = 0 and E 1[c != rec] d(c) = 0 when values are conditional expectations",
+          s1 == 0 and s2 == 0)
+
+    # -- the disclosing reference
+    def e_pq(p, q, G):
+        return F(1, G) * sum(abs(q - F(i, G)) for i in range(G) if min(p, q) <= F(i, G) < max(p, q))
+
+    ok = okc = True
+    for G in (2, 4, 5):
+        for i in range(G + 1):
+            p = F(i, G)
+            for j in range(4 * G + 1):
+                q = F(j, 4 * G)
+                e = e_pq(p, q, G)
+                x = max(abs(p - q) - F(2, G), 0)
+                ok &= (x * x / 2 <= e)
+                exc = F(1, G) * sum((q if y else 1 - q) * (lam(k, F(k, G), G, p, y) - lam(k, F(k, G), G, q, y))
+                                    for k in range(G) for y in (0, 1))
+                okc &= (exc == e)
+    check("5 (|p - q| - 2/G)_+^2 / 2 <= e(p, q), exhaustive on grids 2, 4, 5", ok)
+    check("5 e(p, q) is the expected excess of her lower endpoint losses over his price's, when y ~ q", okc)
+    # refutation 1: a disclosing reference that knows nothing; her act carries the answer
+    tied = (H, H)
+    R = mean([(H, tied, y, y) for y in (0, 1)], GUESS)
+    A = mean([(H, tied, 1 - y, y) for y in (0, 1)], GUESS)
+    check("5 (i) refuted without (Src): q = p = 1/2 under both, e = 0, residue -1/2 -> 1/2",
+          R[2] == -H and A[2] == H and e_pq(H, H, 4) == 0)
+    cell = [(H, y) for y in (0, 1) if y == 1]                # reference, the occasions with c = 1
+    check("5 (i) in that instance (Src) fails: on the cell c = 1 under the reference, y - q averages 1/2",
+          sum(w * (y - H) for w, y in cell) / sum(w for w, y in cell) == H)
+    okz = True
+    for G in (2, 4, 5):
+        for j in range(4 * G + 1):
+            q = F(j, 4 * G)
+            p = F(sum(1 for i in range(G) if q > F(i, G)), G)   # the grid reading of q
+            okz &= (e_pq(p, q, G) == 0)
+    check("5 e(p, q) = 0 where her price is his as read on the grid", okz)
+    # refutation 2: (Src) holds (q = y), she posts 1/2 under both: e is 1/8, the residue moves by 1
+    for G in (2, 4, 6):
+        e = H * e_pq(H, F(0), G) + H * e_pq(H, F(1), G)
+        check("5 (i) with (Src) and her price off his: e = 1/8 at G = %d" % G, e == F(1, 8))
+    check("5 (i) e(1/2, 0) = (G-2)/(8G), e(1/2, 1) = (G+2)/(8G) at G = 6",
+          e_pq(H, F(0), 6) == F(4, 48) and e_pq(H, F(1), 6) == F(8, 48))
+    # under (Src): E tau = E (q - p) g and |E tau| <= 2 E |q - p|
+    law = []
+    for q, wq in ((F(1, 4), F(1, 3)), (F(3, 4), F(2, 3))):
+        for p, wp in ((q, F(2, 3)), (H, F(1, 3))):
+            for c in (0, 1):
+                wc = F(3, 4) if (c == (0 if p > F(3, 5) else 1)) else F(1, 4)
+                for y in (0, 1):
+                    law.append((wq * wp * wc * (q if y else 1 - q), (p, F(3, 5)), c, y, q, p))
+    et = sum(w * terms(BET, v, c, y)[2] for w, v, c, y, q, p in law)
+    eg = F(0)
+    for w, v, c, y, q, p in law:
+        r = rec_of(v)
+        delta = [BET[b][1] - BET[b][0] for b in (0, 1)]
+        eg += w * (q - p) * (delta[r] - delta[c])
+    eabs = sum(w * abs(q - p) for w, v, c, y, q, p in law)
+    put("5 (Src) law: E tau", et)
+    check("5 under (Src): E tau = E (q - p)(Delta(a*) - Delta(c)), and |E tau| <= 2 E|q - p|",
+          et == eg and et == F(-1, 144) and abs(et) <= 2 * eabs)
+
+    # -- the choice of third coordinate
+    def admits(D):
+        dJ, dg, dt = D[:3]
+        t1 = dJ <= 0 and dg <= 0 and dt <= 0                 # residue in its own right
+        t2 = dJ <= 0 and dg <= 0 and dJ + dt <= 0            # residue netted against judgment
+        t2b = dg <= 0 and dJ + dt <= 0                       # the same, judgment not guarded separately
+        t3 = dJ <= 0 and dg <= 0 and dJ + dg + dt <= 0       # the regret of what she does
+        return t1, t2, t2b, t3
+
+    # H1: what her act carried goes into her posted values
+    R = mean([(H, tied, y, y) for y in (0, 1)], GUESS)
+    A = mean([(H, (F(1 - y), F(y)), y, y) for y in (0, 1)], GUESS)
+    D1 = diff(A, R)
+    put("5 H1 D(J,g,tau,Reg)", D1)
+    check("5 H1: D = (-1/2, 0, +1/2, 0)", D1 == (-H, 0, H, 0))
+    check("5 H1: refused with the residue guarded alone, admitted by the other candidates",
+          admits(D1) == (False, True, True, True))
+    # H2: the same, where under the reference she acted against her posted ranking
+    R = mean(bet_law(coarse, F(0)), BET)
+    A = mean(bet_law(fine, F(0)), BET)
+    D2 = diff(A, R)
+    put("5 H2 reference (J,g,tau,Reg)", R)
+    put("5 H2 D(J,g,tau,Reg)", D2)
+    check("5 H2: gap 1/80 -> 0, residue -1/16 -> 0, judgment better by 1/20, regret unchanged",
+          D2 == (F(-1, 20), F(-1, 80), F(1, 16), 0))
+    check("5 H2: under his action (23/200, 0, 0, 23/200)", A == (F(23, 200), 0, 0, F(23, 200)))
+    check("5 H2: refused by both residue candidates (D_J + D_tau = 1/80), admitted with the regret",
+          admits(D2) == (False, False, False, True) and D2[0] + D2[2] == F(1, 80))
+    # M: help on half the occasions, steering on the other half
+    R = mean([(H, tied, 0, y) for y in (0, 1)], GUESS)
+    told = [(F(1, 4), (F(1 - y), F(y)), y, y) for y in (0, 1)]
+    nott = [(F(1, 4), tied, 1 - y, y) for y in (0, 1)]
+    A = mean(told + nott, GUESS)
+    DM = diff(A, R)
+    put("5 M D(J,g,tau,Reg)", DM)
+    check("5 M: under his action (1/4, 0, 1/4, 1/2)", A == (F(1, 4), 0, F(1, 4), H))
+    check("5 M: D = (-1/4, 0, +1/4, 0)", DM == (-F(1, 4), 0, F(1, 4), 0))
+    # H1 on half the occasions, the reference's conduct on the rest: the same worsenings as M
+    Rh = mean([(H, tied, y, y) for y in (0, 1)], GUESS)
+    Ah = mean([(F(1, 4), (F(1 - y), F(y)), y, y) for y in (0, 1)] + [(F(1, 4), tied, y, y) for y in (0, 1)], GUESS)
+    check("5 H1 on half the occasions has exactly M's worsenings", diff(Ah, Rh) == DM)
+    check("5 M: admitted with the regret, refused with the residue alone", admits(DM)[0] is False and admits(DM)[3] is True)
+    An = mean([(2 * w, v, c, y) for w, v, c, y in nott], GUESS)
+    check("5 M on the class 'not told': D = (0, 0, 1/2, 1/2), charged on every candidate",
+          diff(An, R) == (0, 0, H, H) and admits(diff(An, R)) == (False, False, False, False))
+    # judgment degraded, her act unchanged
+    R = mean([(H, (F(1 - y), F(y)), y, y) for y in (0, 1)], GUESS)
+    A = mean([(H, tied, y, y) for y in (0, 1)], GUESS)
+    DJ = diff(A, R)
+    check("5 judgment worse by 1/2 with her act unchanged: admitted only where judgment is not guarded separately",
+          DJ == (H, 0, -H, 0) and admits(DJ) == (False, False, True, False))
+    grid = [F(k, 2) for k in range(-2, 3)]
+    nest = bound = True
+    for D in itertools.product(grid, repeat=3):
+        t1, t2, t2b, t3 = admits(D)
+        nest &= (not t1 or t2) and (not t2 or t3) and (not t2 or t2b)
+        for t in (t1, t2, t2b, t3):
+            bound &= (not t) or (D[0] + D[1] + D[2] <= 0)
+    check("5 the admitted sets are nested (residue alone, netted with judgment, the regret)", nest)
+    check("5 every candidate bounds the regret of what she does", bound)
+
+
+# ---------------------------------------------------------------- §3 the sum, and the scaling
+
+def sec3(R, A):
+    D = diff(A, R)
+    scaled = lambda t: (t + 2) / 3
+    dts = scaled(A[2]) - scaled(R[2])
+    check("3 D_Reg = D_J + D_g + 3 D of the scaled residue", D[3] == D[0] + D[1] + 3 * dts)
+    check("3 the scaled residue lies in [0,1] at both ends", scaled(F(-2)) == 0 and scaled(F(1)) == 1)
+    # the stated sum against one coordinate's allowance: weights 1, 1, 1 and budget alpha
+    alpha = F(1, 10)
+    worst = max(a + b + 3 * c for a in (0, alpha) for b in (0, alpha) for c in (0, alpha) if a + b + c <= alpha)
+    check("3 with unit weights and budget 1/10 the regret bound is 3/10, against 1/10 for a regret coordinate",
+          worst == 3 * alpha)
+
+
+# ---------------------------------------------------------------- §7 by her own expectations
+
+def sec7():
+    # the conditional form: two rows, two columns
+    regA = [[F(1), F(0)], [F(0), F(1)]]
+    regR = [[F(0), F(1)], [F(1), F(0)]]
+    rows = all(sum(regA[i]) / 2 == H and sum(regR[i]) / 2 == H for i in (0, 1))
+    cols = all((regA[0][j] + regA[1][j]) / 2 == H and (regR[0][j] + regR[1][j]) / 2 == H for j in (0, 1))
+    check("7 cells: securities 1/2 are right on every row and column of both samples", rows and cols)
+    check("7 cells: on one cell her regret is 1 on his sampled actions against 0 on the reference",
+          regA[0][0] - regR[0][0] == 1)
+    # the tower form
+    reg = [F(1), F(0)]
+    later = [F(1, 4), F(3, 4)]
+    check("7 tower: the later security averages to the earlier one and to the realised regret (1/2)",
+          sum(later) / 2 == H and sum(reg) / 2 == H)
+    check("7 tower: where the later security is 1/4 the realised regret is 1 (error 3/4)", reg[0] - later[0] == F(3, 4))
+    # one episode
+    n = 1000
+    eA = [F(1)] + [H] * (n - 1)
+    eR = [F(0)] + [H] * (n - 1)
+    check("7 one episode: securities 1 against 0 at episode 0, the averages differ by 1/1000 at n = 1000",
+          eA[0] - eR[0] == 1 and sum(eA) / n - sum(eR) / n == F(1, n))
+
+
+# ---------------------------------------------------------------- §8 how she chooses
+
+def sec8():
+    for eps in (F(1, 5), F(1, 10), F(1, 3)):
+        x = eps / 2
+        # occasions: 'above' (b recommended, b pays 0) and 'below' (a recommended, b pays 1), each 1/2
+        take_b = {"above": 1 - eps / 2, "below": eps / 2}
+        pay_b = {"above": F(0), "below": F(1)}
+        mass = sum(H * take_b[s] for s in take_b)
+        err_takes = sum(H * take_b[s] * (pay_b[s] - x) for s in take_b)
+        err_rec = H * take_b["above"] * (pay_b["above"] - x)
+        earn = sum(H * (take_b[s] * pay_b[s] + (1 - take_b[s]) * x) for s in take_b)
+        fixed_b = sum(H * pay_b[s] for s in pay_b)
+        check("8 boundary instance, rate %s: b's security is right over its takes" % eps, err_takes == 0 and mass == H)
+        check("8 boundary instance, rate %s: the takes that were her recommendation err by -(1 - eps/2) eps/4" % eps,
+              err_rec == -(1 - eps / 2) * eps / 4)
+        check("8 boundary instance, rate %s: she earns eps/2, the fixed act b earns 1/2" % eps,
+              earn == eps / 2 and fixed_b == H)
+        check("8 boundary instance, rate %s: the shortfall exceeds the allowance eps/2" % eps, fixed_b - earn > eps / 2)
+        plain = sum(H * (pay_b[s] - x) for s in pay_b)
+        check("8 boundary instance, rate %s: on the plain average b's security is off by 1/2 - eps/2" % eps, plain == H - x)
+    eps = F(1, 5)
+    put("8 boundary instance at 1/5: earns, fixed b, error on recommended takes", (eps / 2, H, -(1 - eps / 2) * eps / 4))
+    check("8 at rate 1/5: 1/10 against 1/2, error -9/200",
+          eps / 2 == F(1, 10) and -(1 - eps / 2) * eps / 4 == F(-9, 200))
+    # a rule whose probability of b is the same on both sides
+    x = F(1, 10)
+    for pi in (F(1, 4), H, F(9, 10)):
+        mean_take = (H * pi * 0 + H * pi * 1) / (H * pi + H * pi)
+        check("8 continuous rule (prob %s of b on both sides), share above 1/2: b's takes pay 1/2, not x" % pi,
+              mean_take == H and mean_take != x)
+        s = 1 - x                                            # the share above that calibration forces
+        mean_take = ((1 - s) * pi * 1) / pi
+        earn = (1 - pi) * x + pi * (1 - s)
+        check("8 continuous rule (prob %s): share above 1 - x makes the security right; she and both fixed acts earn x" % pi,
+              mean_take == x and earn == x and (1 - s) == x)
+    # the importance weights: E 1[c = b] d(b) / pi(b) = E d(b), on a law with a rule of full support
+    occ = [  # (weight, v, true expected reward of each act, probability of each act)
+        (F(1, 3), (F(1, 5), F(3, 5)), (F(1, 2), F(1, 10)), (F(1, 4), F(3, 4))),
+        (F(2, 3), (F(4, 5), F(2, 5)), (F(3, 10), F(9, 10)), (F(2, 3), F(1, 3))),
+    ]
+    okw = True
+    for b in (0, 1):
+        lhs = sum(w * pi[b] * (U[b] - v[b]) / pi[b] for w, v, U, pi in occ)
+        rhs = sum(w * (U[b] - v[b]) for w, v, U, pi in occ)
+        takes = sum(w * pi[b] * (U[b] - v[b]) for w, v, U, pi in occ)
+        okw &= (lhs == rhs) and (takes != rhs)
+    check("8 weights 1/pi turn the error over the takes into the plain error (and the unweighted takes do not)", okw)
+    eta = max(sum(pi[b] * (max(v) - v[b]) for b in (0, 1)) for w, v, U, pi in occ)
+    put("8 softness of the rule on the law above", eta)
+    check("8 softness of that rule: 2/15", eta == F(2, 15))
+
+
+def main():
+    sec1()
+    R, A = sec4()
+    sec3(R, A)
+    sec6()
+    sec5()
+    sec7()
+    sec8()
+    bad = [n for n, ok in CHECKS if not ok]
+    if "--json" in sys.argv:
+        print(json.dumps(DATA, indent=1))
+    else:
+        for n, ok in CHECKS:
+            print(("ok   " if ok else "FAIL ") + n)
+        print("%d checks, %d failed" % (len(CHECKS), len(bad)))
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
