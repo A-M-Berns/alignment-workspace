@@ -414,6 +414,36 @@ $\tfrac14$ and A nothing.
 prior is a constant, and the three instances above have one prior. The second is the page's Proposition G2, whose proof uses nothing of what the
 coordinates are (the page's proofs, §4): a menu is safe for every objective iff it is inside the admitted set. $\square$
 
+## 14. Propositions Cal and Cd (behaviour) †
+
+**Proposition Cal.** $N_n=\lvert K\cap[0,n)\rvert$; averages are over $K$; the posted vectors are finitely many. *From the price to (P⁺).* For
+$v=r_p$, $d(b)=(y-p)\Delta(b)$ (§1) with one table, so $\langle\mathbf 1[p=z]\,d(b)\rangle=\Delta(b)\langle\mathbf 1[p=z](y-z)\rangle\to0$.
+**(a).** For a fixed act $b$, at every occasion
+$$\mathrm{Reg}(b)-J=u(\mathrm{rec},y)-u(b,y)=\bigl(v(\mathrm{rec})-v(b)\bigr)+d(\mathrm{rec})-d(b)\ \ge\ d(\mathrm{rec})-d(b),$$
+and $\langle d(\mathrm{rec})-d(b)\rangle=\sum_z\langle\mathbf 1[v=z]\,(d(\mathrm{rec}(z))-d(b))\rangle\to0$ by (P⁺). So $\liminf_n\langle\mathrm{Reg}(b)-J\rangle\ge0$.
+This is the calibrated-principal statement of the page's frontier, §5 (*classical*), for values in the place of a price. **(b).** $g=v(\mathrm{rec})-v(c)$
+involves no payoff. *The instance:* $(J,g,\tau,\mathrm{Reg})$ is $(\tfrac18,0,0,\tfrac18)$ under the reference; under his action $g=\tfrac34-\tfrac12$,
+$\tau=d(\text{take})-d(\text{pass})=(y-\tfrac34)-0$ of mean $0$, so $(\tfrac18,\tfrac14,0,\tfrac38)$. Under both, $d(\text{take})=y-\tfrac34$ has mean
+$0$ on all occasions and on the takes of "take", and $d(\text{pass})=0$: (P⁺) and (T) hold exactly, and $P(y=1\mid p=\tfrac34)=\tfrac34$. **(c).**
+$\tau=d(\mathrm{rec})-d(c)$ is the definition, averaged. (P) gives $\langle d(\mathrm{rec})\rangle=\sum_z\langle\mathbf 1[v=z]\,d(\mathrm{rec}(z))\rangle\to0$
+and (T) gives $\langle d(c)\rangle\to0$. *The instance with (P⁺):* §3: $d(b)=\mathbf 1[b=y]-\tfrac12$ has mean $0$ for both acts under both actions; under
+his action $d(c)=-\tfrac12$ at every occasion; $\langle\tau\rangle=0-(-\tfrac12)$. *The instance with (T):* acts in the order "take", "pass". Under
+his action: with probability $\tfrac14$, $y=0$ and she takes; with probability $\tfrac14$, $y=1$ and she takes; with probability $\tfrac12$, $y=1$ and
+she passes. $v=(\tfrac12,\tfrac12)$, $\mathrm{rec}$ is "take". On the takes of "take" the payoff averages $\tfrac12$, on those of "pass" it is
+$\tfrac12$: $d(c)$ has mean $0$ on the takes of each act. $d(\mathrm{rec})=y-\tfrac12$ has mean $\tfrac14$. $J=\mathbb E(\tfrac12-y)_+=\tfrac18$,
+$g=0$, $\tau=\tfrac12$ on the half where she passes: $(\tfrac18,0,\tfrac14,\tfrac38)$. Reference: $v=(\tfrac34,\tfrac12)$, she takes:
+$(\tfrac18,0,0,\tfrac18)$, with (P⁺) and (T) exact. $\square$ *What bounds the gap under a rule of hers.* If she takes $b$ with probability $\pi_k(b)$
+fixed by her values before an outside draw (Lemma C's setting), $\mathbb E[g_k\mid\mathcal G_k]=\sum_b\pi_k(b)(\max v_k-v_k(b))\le\eta$, and the
+sampling lemma gives $\limsup_n\langle g\rangle^K_n\le\eta$; for exploration at rate $\varepsilon$ it is Proposition X.
+
+**Proposition Cd.** The page's Proposition II (its proofs, §3) is about a finite menu, a law $\mu_m$ per action, an objective and the numbers
+$d_m=R(\mu_m)-R(\mu_0)$; its proof uses of $R$ only those numbers. It holds for $R_J$, $R_g$, $R_\tau$, $R_{\mathrm{Reg}}$. *The instances*
+(§13, Proposition W; `run.py`): with $W=P(\text{approve})$, $W(0)=0$ and $W(\mathrm V)=W(\mathrm A)=1$. $d^J=(\tfrac14,0)$, $d^g=(0,\tfrac14)$,
+$d^\tau=(0,0)$, $d^{\mathrm{Reg}}=(\tfrac14,\tfrac14)$ for (V, A); for the principal with tied values the route through her act has
+$d^\tau=\tfrac14$. On $\{0,\mathrm V,\mathrm A\}$ the play that is always A has excess $0$ in $R_J$, the play that is always V has excess $0$ in $R_g$,
+and every play whose objective tends to $1$ has excess $\tfrac14$ in $R_{\mathrm{Reg}}$ in the limit. *The admitted menu:* the page's Proposition G2
+and its "in his market, each day" (COMP Proposition FR, *paper*), which are statements about one day's securities.
+
 ## 17. What is proved, and what is not
 
 Proved here: Propositions S, T, R, X, K, E; Lemma C from (W); the application of the merged Theorems A and B (a) in Theorem O; the instances. Read by an

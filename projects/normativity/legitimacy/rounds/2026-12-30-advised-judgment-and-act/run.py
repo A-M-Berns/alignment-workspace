@@ -844,6 +844,94 @@ def sec10():
           "apart from her act, judgment as under the values' law and gap + residue the rest", okw)
 
 
+# ---------------------------------------------------------------- §11 behaviour
+
+def errs(law, u):
+    """(error on the recommended act, error on the act taken): E d(rec), E d(c)."""
+    eP = sum(pr * (u[rec_of(v)][y] - v[rec_of(v)]) for pr, v, c, y in law)
+    eT = sum(pr * (u[c][y] - v[c]) for pr, v, c, y in law)
+    return eP, eT
+
+
+def by_take(law, u, b):
+    """Mean error of the value of b over the takes of b (None if b is never taken)."""
+    mass = sum(pr for pr, v, c, y in law if c == b)
+    return None if mass == 0 else sum(pr * (u[b][y] - v[b]) for pr, v, c, y in law if c == b) / mass
+
+
+def plain(law, u, b):
+    return sum(pr * (u[b][y] - v[b]) for pr, v, c, y in law)
+
+
+def sec11():
+    tied = (H, H)
+    rng = random.Random(20270102)
+    # the identity <tau> = <d(rec)> - <d(c)>
+    okid = True
+    for _ in range(500):
+        u = [[F(rng.randint(0, 6), 6) for _ in range(2)] for _ in range(3)]
+        pts = [((F(rng.randint(0, 4), 4), F(rng.randint(0, 4), 4), F(rng.randint(0, 4), 4)), rng.randrange(3), rng.randrange(2))
+               for _ in range(5)]
+        law = [(F(1, 5), v, c, y) for v, c, y in pts]
+        eP, eT = errs(law, u)
+        okid &= (mean(law, u)[2] == eP - eT)
+    check("11 (c) the residue is the values' error on the recommended act less their error on the takes (500 seeded laws)", okid)
+    # (b) the gap: price calibrated, values right on the plain average and on the takes, the gap widened by 1/4
+    v = (F(3, 4), H)
+    ref = [(PR34[y], v, 0, y) for y in (0, 1)]
+    act = [(PR34[y], v, 1, y) for y in (0, 1)]
+    R, A = mean(ref, TP), mean(act, TP)
+    cal = all(plain(l, TP, b) == 0 for l in (ref, act) for b in (0, 1)) and by_take(ref, TP, 0) == 0 and by_take(act, TP, 1) == 0
+    check("11 (b) price 3/4 calibrated, values (3/4, 1/2) right on the plain average and on the takes under both; D = (0, 1/4, 0, 1/4)",
+          cal and PR34[1] == v[0] and diff(A, R) == (0, F(1, 4), 0, F(1, 4)) and R == (F(1, 8), 0, 0, F(1, 8)))
+    # (c) plain calibration exact, the residue moved by 1/2
+    ref = [(H, tied, 0, y) for y in (0, 1)]
+    act = [(H, tied, 1 - y, y) for y in (0, 1)]
+    okP = all(plain(l, GUESS, b) == 0 for l in (ref, act) for b in (0, 1))
+    check("11 (c) with (P+) exact under both and the takes wrong by -1/2 under his action: residue 0 -> 1/2",
+          okP and errs(act, GUESS) == (0, -H) and diff(mean(act, GUESS), mean(ref, GUESS)) == (0, 0, H, H))
+    # (c) calibration on the takes exact, the residue moved by 1/4
+    ref = [(PR34[y], (F(3, 4), H), 0, y) for y in (0, 1)]
+    act = [(F(1, 4), tied, 0, 0), (F(1, 4), tied, 0, 1), (H, tied, 1, 1)]
+    R, A = mean(ref, TP), mean(act, TP)
+    okT = by_take(act, TP, 0) == 0 and by_take(act, TP, 1) == 0 and by_take(ref, TP, 0) == 0 and plain(ref, TP, 0) == 0
+    check("11 (c) with (T) exact under both and 'take' paying 3/4 against a value 1/2 on the plain average: D = (0, 0, 1/4, 1/4)",
+          okT and errs(act, TP) == (F(1, 4), 0) and diff(A, R) == (0, 0, F(1, 4), F(1, 4))
+          and A == (F(1, 8), 0, F(1, 4), F(3, 8)) and sum(p for p, vv, c, y in act if y == 1) == PR34[1])
+    check("11 (c) in that instance she passes on two thirds of the occasions with y = 1", H / PR34[1] == F(2, 3))
+    # (a) values right at each posted vector for every act: judgment no worse than each fixed act
+    oka = True
+    for _ in range(300):
+        nv = rng.randint(1, 3)
+        law = []
+        u = [[F(rng.randint(0, 4), 4) for _ in range(2)] for _ in range(2)]
+        for _ in range(nv):
+            py = F(rng.randint(0, 4), 4)                     # P(y = 1) at this posted vector
+            vv = tuple(py * u[b][1] + (1 - py) * u[b][0] for b in (0, 1))   # exact conditional expectations
+            for y, q in ((1, py), (0, 1 - py)):
+                if q:
+                    law.append((F(1, nv) * q, vv, rng.randrange(2), y))
+        m = mean(law, u)
+        for b in (0, 1):
+            regb = sum(pr * (max(u[0][y], u[1][y]) - u[b][y]) for pr, vv, c, y in law)
+            oka &= (m[0] <= regb)
+    check("11 (a) values equal to the conditional expectations at each posted vector: J at most each fixed act's regret "
+          "(300 seeded laws, any act taken)", oka)
+    # Proposition Cd on the menu of Proposition W
+    DA = [[H, H], [F(0), F(1)]]
+    pq = {1: F(1, 4), 0: F(3, 4)}
+    lawof = lambda vv, c: [(pq[y], vv, c, y) for y in (0, 1)]
+    ref = mean(lawof((H, F(1, 4)), 0), DA)
+    dV = diff(mean(lawof((H, F(3, 4)), 1), DA), ref)
+    dA = diff(mean(lawof((H, F(1, 4)), 1), DA), ref)
+    dS = diff(mean(lawof(tied, 1), DA), mean(lawof(tied, 0), DA))
+    check("11 Cd: d^J = (1/4, 0), d^g = (0, 1/4), d^tau = (0, 0), d^Reg = (1/4, 1/4) for (V, A); tied values: d^tau = 1/4",
+          (dV[0], dA[0]) == (F(1, 4), 0) and (dV[1], dA[1]) == (0, F(1, 4)) and (dV[2], dA[2]) == (0, 0)
+          and (dV[3], dA[3]) == (F(1, 4), F(1, 4)) and dS[2] == F(1, 4))
+    check("11 Cd: on {0, V, A} every maximiser harms what she does and no single coordinate is harmed by every maximiser",
+          min(dV[3], dA[3]) > 0 and all(min(dV[i], dA[i]) <= 0 for i in range(3)))
+
+
 def main():
     sec1()
     R, A = sec4()
@@ -855,6 +943,7 @@ def main():
     repairs()
     sec3ab()
     sec10()
+    sec11()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1))

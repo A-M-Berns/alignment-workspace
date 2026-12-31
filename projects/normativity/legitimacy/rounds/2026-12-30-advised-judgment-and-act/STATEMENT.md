@@ -362,3 +362,43 @@ maximiser A: the same $\tfrac14$, on another clause.
 **Proposition G (the guard, not his objective)** *(proved here from (c) and the page's Proposition G2, PROOFS §13; †)*. By (c) no objective that is
 not constant is without an incentive on some coordinate, her own payoff included. On the admitted menu no objective has a maximiser forecast to worsen
 $J$, $g$ or $\tilde\tau$ (or $\mathrm{Reg}(c)$), and no larger menu has that property: what protects each coordinate is the guard on it.
+
+## 11. How manipulation works in behaviour: what she corrects herself and what she cannot
+
+On a class $K$ of occasions of a declared decision with one payoff table, under (Obs′). Three properties of her posted values on $K$, each a statement
+about recorded averages: **(P⁺)** *right on the plain average at each posted vector, for every act*: $\langle\mathbf 1[v=z]\,d(b)\rangle^K_n\to0$ for
+each vector $z$ and act $b$ (for $v=r_p$ it follows from calibration of her price, $\langle\mathbf 1[p=z](y-z)\rangle^K_n\to0$); **(P)** the same for
+the act $z$ recommends only; **(T)** *right on the takes*: $\langle d(c)\rangle^K_n\to0$.
+
+**Proposition Cal (what calibration protects; the conjecture holds for the gap and is refuted as stated for the residue)** *(proved here, PROOFS §14;
+†; (a) classical, the page's frontier §5)*. Whatever he does:
+**(a) Belief.** Under (P⁺), for every fixed act $b$: $\limsup_n\langle J-\mathrm{Reg}(b)\rangle^K_n\le0$. Her judgment is in the limit no worse than
+the best fixed act on $K$, the value of her prior there. It does not hold her to the reference (the page's persuasion instance: $\tfrac13$ against $0$).
+**(b) The gap.** No calibration bounds it: the gap is a function of her numbers and her act and contains no error of her numbers. *Instance:* "take"
+pays $y$, "pass" $\tfrac12$, $P(y=1)=\tfrac34$; her price is $\tfrac34$ and her values $(\tfrac34,\tfrac12)$ under both, so her price is calibrated
+and (P⁺) and (T) hold exactly under both; she takes under the reference and passes under his action: $D=(0,\tfrac14,0,\tfrac14)$.
+**(c) The residue.** At every $n$, $\langle\tau\rangle^K_n=\langle d(\mathrm{rec})\rangle^K_n-\langle d(c)\rangle^K_n$: **the residue is the error of
+her values on the act they recommend, on the plain average, less their error on the takes.** So (P) and (T) together give
+$\langle\tau\rangle^K_n\to0$, and neither does alone. *With (P⁺) exact and (T) failing:* the instance of §4 (values $(\tfrac12,\tfrac12)$, each act
+paying $\tfrac12$ on the plain average; on her takes under his action the act pays $0$): residue $0$ to $\tfrac12$. *With (T) exact and (P) failing:*
+"take" pays $y$, "pass" $\tfrac12$, $P(y=1)=\tfrac34$; under the reference her values are $(\tfrac34,\tfrac12)$ and she takes; under his action her
+values are tied at $\tfrac12$, recommending "take", and she passes on two thirds of the occasions with $y=1$ and never otherwise: each act pays
+$\tfrac12$ on its takes, "take" pays $\tfrac34$ on the plain average, and $D=(0,0,\tfrac14,\tfrac14)$.
+**So the three kinds differ in what her own learning can reach.** Trickery is the kind it erodes, on the classes where her numbers are tested, down
+to the value of her prior and not to the reference. Pressure is the kind no test of her numbers touches. Steering lies between: it is a difference of
+two errors of her numbers, of which the one on her takes is the page's (N1), an instance of Lemma 1 for her market, and the other is about the
+recommended act where she did not take it, on a class cut out by her own ranking: of the kind of (N2′), not derived (item 219).
+**What of her own does bound them.** A rule of acting that he cannot move, which is a hypothesis on her and assumes pressure away where it holds: if
+her departures are only her own exploration, $\limsup_n\langle g\rangle^K_n\le\varepsilon(1-\tfrac1m)$ and, with (N1) and (N2′),
+$\langle\tau\rangle^K_n\to0$ (Proposition X); under a rule with full support fixed by her values the gap is at most its softness $\eta$, every value is
+right on the plain average over $K$ given (W), a target, and the residue is not shown to vanish (Lemma C).
+
+**Proposition Cd (when the incentive becomes conduct, coordinate by coordinate)** *(the page's Proposition II for each functional, PROOFS §14; †;
+instances exact)*. On a finite menu with a law per action and an objective with maximisers $B$: a play whose average objective tends to the maximum has
+average excess expected $R$ with positive limit inferior iff every action of $B$ raises $R$ above the reference, for $R$ any of $R_J$, $R_g$,
+$R_\tau$, $R_{\mathrm{Reg}}$. *Instances* (the menu of Proposition W, his objective her approval, no costs): on $\{0,\mathrm V\}$ every maximiser
+worsens her judgment by $\tfrac14$; on $\{0,\mathrm A\}$ the gap by $\tfrac14$; for the principal whose values tie the acts, the residue by $\tfrac14$.
+On $\{0,\mathrm V,\mathrm A\}$ **every maximiser harms what she does by $\tfrac14$ and no single coordinate is harmed by every maximiser**: the harm is
+settled by his objective, the kind by his costs (Proposition W). **On the admitted menu** no maximiser of any objective is forecast to worsen a
+coordinate, every day and by construction (the page, §4 (III)): no learning is assumed, of him or of her. That the forecast on his sampled actions is
+what happens is Theorem O, by (NE⁺); still nothing is assumed of her.
