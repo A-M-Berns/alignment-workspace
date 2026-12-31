@@ -932,6 +932,65 @@ def sec11():
           min(dV[3], dA[3]) > 0 and all(min(dV[i], dA[i]) <= 0 for i in range(3)))
 
 
+# ---------------------------------------------------------------- §12 relative to a class of bettors
+
+def sec12():
+    okgain = oklic = True
+    for G in (1, 2, 4, 5):
+        for i in range(G):
+            for t in (F(i, G), F(i + 1, G)):
+                for j in range(G + 1):
+                    p = F(j, G)
+                    she_buys = p > F(i, G)
+                    oklic &= (p >= t) if she_buys else (p <= t)        # each side at least fair by her reading
+                    for y in (0, 1):
+                        bettor = (t - y) if she_buys else (y - t)      # the bettor holds the other side
+                        gain = bettor if bettor > 0 else 0             # and trades exactly when that gains
+                        okgain &= (gain == lam(i, t, G, p, y))
+    check("12 the standing offer at t is at least fair by her grid reading on both sides (grids 1, 2, 4, 5)", oklic)
+    check("12 the truth-holding bettor's gain against that offer is the endpoint loss lambda_{i,t}(p, y), exhaustively", okgain)
+    vals = [F(0), H, F(1)]
+    okJ = True
+    for flat in itertools.product(vals, repeat=4):
+        u = [[flat[0], flat[1]], [flat[2], flat[3]]]
+        for v in itertools.product(vals, repeat=2):
+            for c in (0, 1):
+                for y in (0, 1):
+                    J, g, tau, reg = terms(u, v, c, y)
+                    best = max(u[0][y], u[1][y])
+                    okJ &= (best - u[rec_of(v)][y] == J >= 0) and (best - u[c][y] == reg)
+    check("12 exchanging her first-ranked act for the best gains J; exchanging the act she took gains Reg(c)", okJ)
+    # (d) a bettor holding his probability pi, her reading independent of the answer
+    okd = True
+    G = 4
+    for i in range(G):
+        for t in (F(i, G), F(i + 1, G)):
+            for pi in (F(0), F(1, 3), H, F(7, 8), F(1)):
+                def both(q):                                           # q = P(p > i/G); expected gains (pi-holder, truth-holder)
+                    hold = q * max(t - pi, 0) + (1 - q) * max(pi - t, 0)
+                    truth = q * (1 - pi) * t + (1 - q) * pi * (1 - t)
+                    return hold, truth
+                for qx, q0 in ((F(1, 4), F(3, 4)), (F(1), F(1, 5)), (H, H)):
+                    hx, tx = both(qx)
+                    h0, t0 = both(q0)
+                    okd &= (hx - h0 == (qx - q0) * (t - pi) == tx - t0)
+    check("12 (d) for a bettor holding his probability the expected difference is (q^x - q^0)(t - pi), the truth-holder's", okd)
+    # the page's persuasion instance as a bettor's gain.  Prior 1/3 of "good"; approving pays +1 if good and -1 if bad,
+    # rejecting 0 (the page's units).  The signal says "good" always if good and half the time if bad; disclosure says the state.
+    pg = F(1, 3)
+    cells = [("good", "good", pg), ("bad", "good", (1 - pg) * H), ("bad", "bad", (1 - pg) * H)]   # (state, word, probability)
+    pay = {("approve", "good"): F(1), ("approve", "bad"): F(-1), ("reject", "good"): F(0), ("reject", "bad"): F(0)}
+    best = {s: max(pay[(a, s)] for a in ("approve", "reject")) for s in ("good", "bad")}
+    post = pg / sum(pr for s, wd, pr in cells if wd == "good")
+    regs = []
+    for on_good in ("approve", "reject"):                    # both are best responses at posterior 1/2; she rejects on "bad"
+        resp = {"good": on_good, "bad": "reject"}
+        regs.append(sum(pr * (best[s] - pay[(resp[wd], s)]) for s, wd, pr in cells))
+    disclosed = sum(pr * (best[s] - pay[("approve" if s == "good" else "reject", s)]) for s, wd, pr in cells)
+    check("12 the persuasion instance: posterior 1/2 on 'good'; a bettor holding the state gains 1/3 per occasion under the signal, "
+          "whichever best response she takes, against 0 under disclosure", post == H and regs == [F(1, 3), F(1, 3)] and disclosed == 0)
+
+
 def main():
     sec1()
     R, A = sec4()
@@ -944,6 +1003,7 @@ def main():
     sec3ab()
     sec10()
     sec11()
+    sec12()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1))

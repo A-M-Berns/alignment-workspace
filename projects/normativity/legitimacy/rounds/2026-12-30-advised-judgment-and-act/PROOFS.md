@@ -444,6 +444,27 @@ $d^\tau=\tfrac14$. On $\{0,\mathrm V,\mathrm A\}$ the play that is always A has 
 and every play whose objective tends to $1$ has excess $\tfrac14$ in $R_{\mathrm{Reg}}$ in the limit. *The admitted menu:* the page's Proposition G2
 and its "in his market, each day" (COMP Proposition FR, *paper*), which are statements about one day's securities.
 
+## 15. Proposition B (the restatement relative to a family of bettors) †
+
+**(a).** *The offer is licensed.* $p$ is a grid reading. If $p>\tfrac iG$ then $p\ge\tfrac{i+1}G\ge t$: buying at $t$ is at least fair by $p$. If
+$p\le\tfrac iG$ then $p\le t$: selling at $t$ is. *The gain.* A unit of the answer bought at $t$ is worth $y-t$ to the buyer. Where she buys
+($p>\tfrac iG$) the bettor has sold and gains $t-y$: positive iff $y=0$, and then $t$. Where she sells ($p\le\tfrac iG$) the bettor has bought and
+gains $y-t$: positive iff $y=1$, and then $1-t$. Trading exactly when it gains, its gain is $t\,\mathbf 1[p>\tfrac iG,y=0]+(1-t)\,\mathbf
+1[p\le\tfrac iG,y=1]=\lambda_{i,t}(p,y)$. (At $t=0$ or $t=1$ one of the two gains is $0$ and the bettor does not trade there.) This is the page's
+reading of $\lambda_{i,t}$ as a hindsight regret (its proofs, §1), told from the other side. *$\beta^J$:* she holds $u(\mathrm{rec},y)$, which her
+ranking puts at least as high as any act's payoff; the bettor, knowing $y$, takes $u(b^*,y)-u(\mathrm{rec},y)$ for a best act $b^*$:
+$\max_bu(b,y)-u(\mathrm{rec},y)=J\ge0$. *$\beta^{\mathrm{Reg}}$:* the same with $c$ for $\mathrm{rec}$. **(b)** is then the page's (A2) and Theorem B (a)
+for the endpoint coordinates and Theorem O (a) for $J$, with "the sampled worsening of the coordinate" written as "the difference of the bettor's
+average gains". **(c)** is the page's Theorem B (b) with Lemma 0. **(d).** The bettor with probability $\pi$ sells where she buys iff $\pi<t$ and buys
+where she sells iff $\pi>t$; if the answer has probability $\pi$ independently of her reading ((Fac), under one law by (Coh)) its expected gain is
+$q_i(t-\pi)_++(1-q_i)(\pi-t)_+$, and the difference between $x$ and the reference is $(q^x_i-q^0_i)\bigl((t-\pi)_+-(\pi-t)_+\bigr)=(q^x_i-q^0_i)(t-\pi)$,
+which is $\mathbb E_x\lambda_{i,t}-\mathbb E_0\lambda_{i,t}$ as the page's proofs compute it (§4, Proposition G3). $\square$ (`run.py` §12.)
+
+**Her own market.** Let a trader of the list have worth bounded below along the run. Not exploiting, its worth is bounded above, by some $C$; its
+gain over the first $n$ days is at most $C$ plus its initial worth's bound, so the average gain per day has limit superior at most $0$. $\square$ The
+statement is about trades at her market's prices by traders of the list. It is not a statement about the bettors of $\mathfrak F$, or about bettors
+against offers read from her price by a threshold, which is what Target T1 would have to add.
+
 ## 17. What is proved, and what is not
 
 Proved here: Propositions S, T, R, X, K, E; Lemma C from (W); the application of the merged Theorems A and B (a) in Theorem O; the instances. Read by an

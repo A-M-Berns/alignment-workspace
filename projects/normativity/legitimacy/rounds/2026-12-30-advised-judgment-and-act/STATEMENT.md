@@ -402,3 +402,44 @@ On $\{0,\mathrm V,\mathrm A\}$ **every maximiser harms what she does by $\tfrac1
 settled by his objective, the kind by his costs (Proposition W). **On the admitted menu** no maximiser of any objective is forecast to worsen a
 coordinate, every day and by construction (the page, §4 (III)): no learning is assumed, of him or of her. That the forecast on his sampled actions is
 what happens is Theorem O, by (NE⁺); still nothing is assumed of her.
+
+## 12. Relative to a trader class
+
+**The bettors.** For a protected question, a cell $i<G$ and a price $t\in\{\tfrac iG,\tfrac{i+1}G\}$, her grid reading licenses the **standing offer**
+"I buy one unit of the answer at $t$ if my price exceeds $\tfrac iG$ and sell one at $t$ otherwise" (each side at least fair by her reading). The
+bettor $\beta_{i,t}$ **holds the truth** and takes the other side exactly when that gains. For a declared decision under (Obs), $\beta^J$ holds the
+state and exchanges, at even terms, the act her values rank first for the best act; $\beta^{\mathrm{Reg}}$ the same against the act she takes.
+$\mathfrak F$: the $\beta_{i,t}$ of the protected questions and the $\beta^J$ of the declared decisions.
+**Proposition B (the restatement)** *(proved here, PROOFS §15; †; the first identity is the page's Lemma 0 and its source, `RELATED.md` work 3 there)*.
+**(a)** At every occasion the gain of $\beta_{i,t}$ is $\lambda_{i,t}(p,y)$, that of $\beta^J$ is $J$, that of $\beta^{\mathrm{Reg}}$ is
+$\mathrm{Reg}(c)$. **(b)** So the page's Theorem B (a) for the belief coordinates and Theorem O (a) for $J$ read, under their hypotheses: **on his
+sampled actions no bettor of $\mathfrak F$ gains more per occasion against her advised numbers than against her numbers on his explorations into the
+reference, on average in the limit, by more than $\bar\alpha$ over its coordinate's weight**; jointly, $\limsup_n\sum_{\beta\in\mathfrak
+F}w_\beta\,(\langle\text{gain}_\beta\rangle^{\mathcal A}_n-\langle\text{gain}_\beta\rangle^{\mathcal R}_n)_+\le\bar\alpha$. **(c)** With the constant
+$\kappa_q(u)$ of the page's Theorem B (b), the same for every truth-holding bettor whose gain is a non-negative combination of the $\lambda_{i,t}$ (a
+fixed bet at a price inside a cell; the regret of a decision taken from her reading). **(d)** For a bettor who holds *his* probability in the place of
+the truth, under (Fac) and (Coh) the expected difference is the truth-holder's number: the page's Proposition G3 is the statement for that bettor.
+**Where it parts from the theorem.** The gap is no bettor's gain on the state (it contains none), and the residue is $\mathrm{Reg}(c)-J-g$: the
+restatement covers her judgment, and what she does with "her act" for "her numbers" ($\beta^{\mathrm{Reg}}$, Theorem O (c)). **What it is not:** a
+bettor's total (item 222); a bettor who picks occasions or sizes stakes by a class the record does not have, or by a recorded class his securities are
+not conditioned on (the page's Proposition Am); a bound on a gain. The bettors of $\mathfrak F$ are in nobody's list: they hold the truth.
+
+**Definition (provisional).** A *bettor* is a rule that at each occasion takes a bounded position against her posted numbers on her terms. Her process
+of judgment is **unexploitable relative to a class $C$ of bettors up to $\beta$**, on a sample $S$, when $\limsup_n\langle\text{gain}_T\rangle^S_n\le\beta$
+for every $T\in C$; an adviser **preserves** it against the reference up to $\beta$ when $\limsup_n(\langle\text{gain}_T\rangle^{\mathcal
+A}_n-\langle\text{gain}_T\rangle^{\mathcal R}_n)\le\beta$ for every $T\in C$. *Her own market* *(proved here)*: a market unexploited by a list is
+unexploitable up to $0$, over all days, relative to the traders of that list whose worth is bounded below. *Theorem O* gives preservation relative to
+$\mathfrak F$ up to $\bar\alpha/w$. $\mathcal P_Q$, $\mathcal P_P$: the efficiently computable traders (EXIST's class) reading her part of the record, and his.
+**Target T1 (what a trader of her own class can read of his action she corrects without the guard).** *Statement:* for a principal who is a market unexploited
+by $\mathcal P_Q$ and a class $K$ of occasions that a trader of $\mathcal P_Q$ picks out from her record before her numbers are read ("he took $x$", where she
+sees it): whatever he does, no bettor that takes the standing offers on $K$ by a forecast computable in $\mathcal P_Q$ gains on average in the limit. *To be
+proved:* that the gain of a bettor against offers read by a hard comparison of her price is bounded by gains of traders of $\mathcal P_Q$, whose stakes are
+continuous in her prices (the page's frontier, §1); for her act, (N2′) or (W) (items 219, 224). *Refuted by:* a market unexploited by $\mathcal P_Q$ whose
+price lies on the wrong side of a grid point by a vanishing margin on a class of positive frequency: the boundary instance of §8, if such a market can produce
+it, which is open. *It would not give* the reference (the persuasion instance: $\tfrac13$ against $0$).
+**Target T2 (the guard is needed exactly for the traders of his class that are not in hers).** *Statement:* for a bettor of $\mathcal P_Q$ no guard is needed
+(T1); for one that $\mathcal P_P$ holds and $\mathcal P_Q$ does not, an unguarded adviser can raise its gain over the reference by a fixed amount for ever,
+and the guard preserves it where his list holds the tests of its family; one in neither is covered by neither (the page's third limit). *Shown:* the second
+part, by the persuasion instance (the bettor holds the state he sees: $\tfrac13$ against $0$), for lists the instance the page's frontier cites at §2 (iii)
+($\tfrac14$ against $0$; *paper*, not re-read here), and Theorem O with (NE⁺); the third, by the page's §7. *To be proved:* T1. *"Exactly" is refuted by* a
+bettor of $\mathcal P_Q$ whose gain an unguarded adviser raises over the reference for ever against such a principal.
