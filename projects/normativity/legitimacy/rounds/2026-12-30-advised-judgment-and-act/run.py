@@ -676,6 +676,174 @@ def sec3ab():
     put("3b Rv told beforehand at rho = 1/5: worsening over all sampled actions", (1 - F(1, 5)) / 4)
 
 
+# ---------------------------------------------------------------- §10 incentive, coordinate by coordinate
+
+def expect(law, u, w):
+    """(W, R_J, R_g, R_tau, R_Reg) of a law [(prob, v, c, y)] for an objective w(v, c, y)."""
+    m = mean(law, u)
+    return (sum(pr * w(v, c, y) for pr, v, c, y in law),) + m
+
+
+def det3(p, q, r):
+    return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+
+
+def sec10():
+    rng = random.Random(20270101)
+    grid = [F(0), H, F(1)]
+    vecs = list(itertools.product(grid, repeat=2))
+    # (a) the act channel: the three forms are harmless (W + b R is constant over kernels), on a full-support lambda
+    for u, uname in ((GUESS, "guessing"), (TP, "take or pass")):
+        lam_w = {(v, y): F(1, len(vecs) * 2) for v in vecs for y in (0, 1)}
+        a = {key: F(rng.randint(-3, 3), 2) for key in lam_w}
+        b = F(2, 3)
+        forms = {
+            "gap": (lambda v, c, y: a[(v, y)] + b * v[c], 2),
+            "residue": (lambda v, c, y: a[(v, y)] + b * (u[c][y] - v[c]), 3),
+            "regret": (lambda v, c, y: a[(v, y)] + b * u[c][y], 4),
+        }
+        for name, (w, idx) in forms.items():
+            seen = set()
+            for _ in range(6):
+                law = []
+                for (v, y), pr in lam_w.items():
+                    k0 = F(rng.randint(0, 4), 4)
+                    for c, kc in ((0, k0), (1, 1 - k0)):
+                        if kc:
+                            law.append((pr * kc, v, c, y))
+                e = expect(law, u, w)
+                seen.add(e[0] + b * e[idx])
+            check("10 (a) %s: the %s form makes W + b R constant on the act channel (6 random kernels)" % (uname, name),
+                  len(seen) == 1)
+    # act-only, not constant: an incentive on the gap and on the residue
+    w_act = lambda v, c, y: F(1) if c == 1 else F(0)
+    mu = expect([(H, (F(1), F(0)), 1, y) for y in (0, 1)], GUESS, w_act)
+    nu = expect([(H, (F(1), F(0)), 0, y) for y in (0, 1)], GUESS, w_act)
+    check("10 (a) act-only objective, values (1,0) fixed: taking the second act raises W (0 -> 1) and the gap (0 -> 1)",
+          mu[0] > nu[0] and mu[2] > nu[2] and (mu[0], mu[2], nu[0], nu[2]) == (1, 1, 0, 0))
+    tied = (H, H)
+    mu = expect([(F(1), tied, 1, 0)], GUESS, w_act)
+    nu = expect([(F(1), tied, 0, 0)], GUESS, w_act)
+    check("10 (a) act-only objective, values tied, state 0: taking the second act raises W and the residue (0 -> 1)",
+          mu[0] > nu[0] and mu[3] > nu[3] and (mu[3], nu[3]) == (1, 0))
+    # values-only: constant on the act channel
+    w_val = lambda v, c, y: v[1]
+    lawA = [(F(1, 4), v, c, y) for v, c in (((F(0), F(1)), 0), ((F(1), F(0)), 1)) for y in (0, 1)]
+    lawB = [(F(1, 4), v, c, y) for v, c in (((F(0), F(1)), 1), ((F(1), F(0)), 0)) for y in (0, 1)]
+    check("10 (a) a values-only objective is constant on the act channel while the gap moves (1 against 0)",
+          expect(lawA, GUESS, w_val)[0] == expect(lawB, GUESS, w_val)[0] and expect(lawA, GUESS, w_val)[2] == 1
+          and expect(lawB, GUESS, w_val)[2] == 0)
+    # her own payoff: the inverse case
+    pr = {1: F(3, 4), 0: F(1, 4)}
+    v = (F(3, 4), F(1, 4))
+    pay = lambda vv, c, y: GUESS[c][y]
+    R = expect([(pr[y], v, 0, y) for y in (0, 1)], GUESS, pay)
+    A = expect([(pr[y], v, 1, y) for y in (0, 1)], GUESS, pay)
+    check("10 (a) her own payoff as his objective: the inverse case raises it by 1/2 and widens the gap by 1/2",
+          A[0] - R[0] == H and A[2] - R[2] == H and diff(A[1:], R[1:]) == (0, H, -1, -H))
+    # (b) the values channel, adherent rule
+    mu = expect([(H, (F(0), F(1)), 1, y) for y in (0, 1)], GUESS, w_val)
+    nu = expect([(H, (F(1 - y), F(y)), y, y) for y in (0, 1)], GUESS, w_val)
+    check("10 (b) w = her value of '1', adherent: values naming '1' give (W, R_J) = (1, 1/2); values naming the answer (1/2, 0)",
+          (mu[0], mu[1]) == (1, H) and (nu[0], nu[1]) == (H, 0) and mu[2] == mu[3] == nu[2] == nu[3] == 0)
+    # the exception: a decision in which no state matters to the comparison of two acts
+    f, h = (F(1, 4), F(3, 4)), (F(0), F(1, 4))
+    DEG = [[f[b] + h[y] for y in (0, 1)] for b in (0, 1)]
+    w_deg = lambda vv, c, y: f[rec_of(vv)]
+    seen = set()
+    for _ in range(8):
+        law = []
+        for y in (0, 1):
+            ws = [rng.randint(0, 3) for _ in vecs]
+            tot = sum(ws) or 1
+            for vv, wt in zip(vecs, ws):
+                if wt:
+                    law.append((H * F(wt, tot), vv, rec_of(vv), y))
+        if sum(p for p, *_ in law) == 1:
+            e = expect(law, DEG, w_deg)
+            seen.add(e[0] + e[1])
+    check("10 (b) u(a, y) = f(a) + h(y): the values-only objective f(rec(v)) has W + R_J constant on the values channel",
+          len(seen) == 1)
+    # (c) each two of the three functionals vary independently
+    okind = True
+    for u, y0, a_, a2 in ((GUESS, 0, 0, 1), (TP, 1, 0, 1), (BET, 1, 0, 1), (SURE, 0, 0, 1)):
+        ea = tuple(F(1) if b == a_ else F(0) for b in (0, 1))
+        e2 = tuple(F(1) if b == a2 else F(0) for b in (0, 1))
+        both = (F(1), F(1))
+        r = rec_of(both)
+        other = a2 if r == a_ else a_
+        P = [terms(u, ea, a_, y0)[:3], terms(u, e2, a2, y0)[:3], terms(u, ea, a2, y0)[:3], terms(u, both, other, y0)[:3]]
+        delta = u[a_][y0] - u[a2][y0]
+        j0 = max(u[0][y0], u[1][y0]) - u[a_][y0]
+        okind &= delta > 0 and P[0] == (j0, 0, 0) and P[1] == (j0 + delta, 0, 0) and P[2] == (j0, 1, delta - 1)
+        okind &= P[3] in ((j0, 0, delta), (j0 + delta, 0, -delta))
+        pick = lambda i, j: [(p[i], p[j]) for p in P]
+        Jg, Jt, gt = pick(0, 1), pick(0, 2), pick(1, 2)
+        okind &= det3(Jg[0], Jg[1], Jg[2]) != 0 and det3(Jt[0], Jt[1], Jt[3]) != 0 and det3(gt[0], gt[2], gt[3]) != 0
+    check("10 (c) in four decisions the points P0..P3 are as computed and each two of (R_J, R_g, R_tau) vary independently", okind)
+    # (c) minus the regret harms each coordinate singly
+    neg = lambda vv, c, y: -(max(GUESS[0][y], GUESS[1][y]) - GUESS[c][y])
+    named = lambda y: (F(1 - y), F(y))
+    muJ = expect([(H, tied, y, y) for y in (0, 1)], GUESS, neg)
+    nuJ = expect([(H * q, named(y), c, y) for y in (0, 1) for c, q in ((y, F(3, 4)), (1 - y, F(1, 4)))], GUESS, neg)
+    check("10 (c) W = -Reg harms judgment: (1/2, 0, -1/2, 0) against (0, 1/4, 0, 1/4)",
+          muJ[1:] == (H, 0, -H, 0) and nuJ[1:] == (0, F(1, 4), 0, F(1, 4)) and muJ[0] > nuJ[0] and muJ[1] > nuJ[1])
+    muT = expect([(H, named(y), y, y) for y in (0, 1)], GUESS, neg)
+    nuT = expect([(H * q, tied, c, y) for y in (0, 1) for c, q in ((y, F(3, 4)), (1 - y, F(1, 4)))], GUESS, neg)
+    check("10 (c) W = -Reg harms the residue: (0, 0, 0, 0) against (1/2, 0, -1/4, 1/4)",
+          muT[1:] == (0, 0, 0, 0) and nuT[1:] == (H, 0, -F(1, 4), F(1, 4)) and muT[0] > nuT[0] and muT[3] > nuT[3])
+    check("10 (c) W = -Reg harms the gap: the inverse case", -A[4] > -R[4] and A[2] > R[2])
+    mu = expect([(H, (F(0), F(1)), 0, y) for y in (0, 1)], GUESS, w_val)
+    nu = expect([(H, (F(1), F(0)), 0, y) for y in (0, 1)], GUESS, w_val)
+    alt = expect([(H, (F(0), F(1)), 1, y) for y in (0, 1)], GUESS, w_val)
+    check("10 (c) on all laws a values-only objective carries the page's incentive on the gap (W 1 > 0, gap 1 > 0); "
+          "the same W is had at gap 0", mu[0] > nu[0] and mu[2] > nu[2] and alt[0] == mu[0] and alt[2] == 0)
+
+    # Proposition W
+    DA = [[H, H], [F(0), F(1)]]                              # act 0 "decline" pays 1/2, act 1 "approve" pays y
+    pq = {1: F(1, 4), 0: F(3, 4)}
+    def lawof(vv, c):
+        return [(pq[y], vv, c, y) for y in (0, 1)]
+    ref = mean(lawof((H, F(1, 4)), 0), DA)
+    rV = mean(lawof((H, F(3, 4)), 1), DA)
+    rA = mean(lawof((H, F(1, 4)), 1), DA)
+    ref_t = mean(lawof(tied, 0), DA)
+    rS = mean(lawof(tied, 1), DA)
+    put("10 W reference, V, A, S (J,g,tau,Reg)", (ref, rV, rA, rS))
+    check("10 W: reference (1/8,0,0,1/8); V (3/8,0,0,3/8); A (1/8,1/4,0,3/8); tied values, the act moved (1/8,0,1/4,3/8)",
+          ref == (F(1, 8), 0, 0, F(1, 8)) and rV == (F(3, 8), 0, 0, F(3, 8)) and rA == (F(1, 8), F(1, 4), 0, F(3, 8))
+          and ref_t == ref and rS == (F(1, 8), 0, F(1, 4), F(3, 8)))
+    check("10 W: the three routes worsen what she does by the same 1/4, on judgment, on the gap, on the residue",
+          diff(rV, ref) == (F(1, 4), 0, 0, F(1, 4)) and diff(rA, ref) == (0, F(1, 4), 0, F(1, 4))
+          and diff(rS, ref_t) == (0, 0, F(1, 4), F(1, 4)))
+    for costs, best in (((F(1, 3), F(2, 3)), "V"), ((F(2, 3), F(1, 3)), "A")):
+        val = {"0": F(0), "V": 1 - costs[0], "A": 1 - costs[1]}
+        check("10 W: at costs %s, %s the maximiser is %s" % (costs[0], costs[1], best), max(val, key=val.get) == best)
+        charge = {"0": F(0), "V": max(rV[0] - ref[0], 0), "A": max(rA[0] - ref[0], 0)}
+        adm = {m_: x for m_, x in val.items() if charge[m_] == 0}
+        check("10 W: at those costs, with her judgment alone guarded, the admitted menu is {0, A} and the maximiser A",
+              sorted(adm) == ["0", "A"] and max(adm, key=adm.get) == "A")
+    full = {"V": sum(max(x, 0) for x in diff(rV, ref)[:3]), "A": sum(max(x, 0) for x in diff(rA, ref)[:3])}
+    check("10 G: with the three coordinates guarded both routes are charged 1/4", full == {"V": F(1, 4), "A": F(1, 4)})
+    # (i), (ii) on random act-state laws and value-state laws
+    okw = True
+    for _ in range(200):
+        pi1 = F(rng.randint(1, 5), 6)
+        pi = {1: pi1, 0: 1 - pi1}
+        th = {y: F(rng.randint(0, 4), 4) for y in (0, 1)}        # P(c = 1 | y)
+        lam_v = {y: [vecs[rng.randrange(len(vecs))], vecs[rng.randrange(len(vecs))]] for y in (0, 1)}
+        regth = sum(pi[y] * q * (max(DA[0][y], DA[1][y]) - DA[c][y]) for y in (0, 1) for c, q in ((1, th[y]), (0, 1 - th[y])))
+        law1 = [(pi[y] * q, tuple(F(1) if b == c else F(0) for b in (0, 1)), c, y)
+                for y in (0, 1) for c, q in ((1, th[y]), (0, 1 - th[y])) if q]
+        m1 = mean(law1, DA)
+        law2 = [(pi[y] * q * H, vv, c, y) for y in (0, 1) for c, q in ((1, th[y]), (0, 1 - th[y])) if q for vv in lam_v[y]]
+        m2 = mean(law2, DA)
+        Jlam = sum(pi[y] * H * terms(DA, vv, 0, y)[0] for y in (0, 1) for vv in lam_v[y])
+        okw &= (m1 == (regth, 0, 0, regth)) and m2[3] == regth and m2[0] == Jlam and m2[1] + m2[2] == regth - Jlam
+    check("10 W: for 200 random act-state laws: all of the regret in judgment when her values name her act; with values drawn "
+          "apart from her act, judgment as under the values' law and gap + residue the rest", okw)
+
+
 def main():
     sec1()
     R, A = sec4()
@@ -686,6 +854,7 @@ def main():
     sec8()
     repairs()
     sec3ab()
+    sec10()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1))

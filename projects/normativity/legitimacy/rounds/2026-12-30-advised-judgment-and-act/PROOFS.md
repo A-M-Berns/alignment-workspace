@@ -346,6 +346,74 @@ occasions and passes on the others. On the revealed starts all four are as under
 and the charge is $0$. Over all A-starts the regret is $\rho\tfrac18+(1-\rho)\tfrac38$: worse by $\tfrac{1-\rho}4$ ($\tfrac15$ at $\rho=\tfrac15$).
 (Rev-x) fails: her act depends on the draw.
 
+## 13. Propositions Ch, W and G (incentive, coordinate by coordinate) †
+
+$\Omega$ is the finite set of joint values $(v,c,y)$ of §10; a law is a point of the simplex on $\Omega$; $W(\mu)=\mathbb E_\mu w$ and $R_J$, $R_g$,
+$R_\tau$, $R_{\mathrm{Reg}}$ are linear in the law. The page's Theorem I1 (its proofs, §2) is used as proved there: on a convex domain, for an affine
+$R$ not constant on it and an affine $W$, no incentive to harm $R$ iff $W=A-bR$ on the domain with $b\ge0$; its proof uses of $R$ only that it is
+affine, so it applies to the signed $R_\tau$. Theorem I2: a continuous $W$ on a convex domain carrying no incentive to harm either of two affine
+functionals whose joint range has non-empty interior is constant.
+
+**(a) The act channel.** A law of $\mathcal D_{\rm act}(\lambda)$ is $\lambda(v,y)\,k(c\mid v,y)$ for a kernel $k$; mixtures mix the kernels, so the
+set is convex. $J$ is a function of $(v,y)$, so $R_J$ is constant. Let $r$ be one of $g$, $\tau$, $\mathrm{Reg}(c)$ with $R$ not constant on the
+channel. By Theorem I1, no incentive iff for some $A$ and $b\ge0$, $\sum_{v,y}\lambda(v,y)\sum_ck(c\mid v,y)\,[w+b\,r](v,c,y)=A$ for every kernel.
+Taking kernels that differ at one $(v,y)$ of the support, this holds iff $[w+b\,r](v,c,y)$ does not depend on $c$ there: $w=a(v,y)-b\,r$. With
+$g=v(\mathrm{rec})-v(c)$, $\tau=d(\mathrm{rec})-d(c)$ and $\mathrm{Reg}(c)=\max_{b'}u(b',y)-u(c,y)$, the terms free of $c$ go into $a$: the three
+displayed forms. *Values and state only:* $w=w(v,y)$ makes $W$ constant on the channel. *Act only:* $w=w(c)$ not constant has the gap's form iff
+$w(c)-b\,v(c)$ is free of $c$ at each $v$ of the support; $b=0$ would make $w$ constant, so $b>0$ and $v(c)=\alpha(v)+w(c)/b$; likewise for the
+residue with $u(c,y)-v(c)$. If the support holds a $v$ that ties two acts $w$ pays differently, the first fails. *No incentive on either, full
+support.* Let $\lambda$ give every $v\in\Gamma^B$ positive weight at a state $y$ that separates two acts, and let
+$w=a_1+b_1v(c)=a_2+b_2(u(c,y)-v(c))$ there. Then
+$K(v)=(b_1+b_2)v(c)-b_2u(c,y)$ is free of $c$ for every $v$. For $v,v'$ differing at one act $c_0$ only, $K(v)=K(v')$ by another act and
+$K(v')-K(v)=(b_1+b_2)(v'(c_0)-v(c_0))$ by $c_0$: $b_1+b_2=0$, so $b_1=b_2=0$ and $w=a(v,y)$. (Both functionals are not constant on such a channel:
+a $v$ that separates two acts moves the gap, and the all-tied $v$ moves the residue wherever two acts pay differently.) *Act only, full support:* the all-tied $v$ makes $w(c)$ free of $c$ in the gap's form, and in the residue's form makes $w(c)-b\,u(c,y)$
+free of $c$, after which a $v$ that is not tied gives $b=0$: neither form holds, so a non-constant $w(c)$ carries both incentives. *Her own payoff*,
+$w=u(c,y)$, has the third form; on such a channel it has neither of the first two (the gap's form at the all-tied $v$ makes $u$ free of $c$ at $y$;
+the residue's there gives $b=1$ and then $v(c)$ free of $c$ for every $v$). *Instance* (§6, "no netting"; `run.py`): the answer has
+probability $\tfrac34$, her values rank "no" first, and she is pressed to "yes": $D=(0,\tfrac12,-1,-\tfrac12)$: her payoff higher, the gap wider.
+
+**(b) The values channel.** A law is $\pi(y)\,m(v\mid y)\,\kappa(c\mid v)$; mixtures mix $m$: convex. $W=\sum_y\pi(y)\sum_vm(v\mid y)\,\bar w(v,y)$ and
+$R_J=\sum_y\pi(y)\sum_vm(v\mid y)\,J(v,y)$. By Theorem I1, no incentive to harm $R_J$ (not constant) iff $\sum_y\pi(y)\sum_vm(v\mid y)[\bar
+w+bJ](v,y)=A$ for all $m$; $\pi$ has full support and each $m(\cdot\mid y)$ is free, so iff $[\bar w+bJ](\cdot,y)$ is a constant $a(y)$ for each
+$y$: $\bar w=a(y)-bJ=a'(y)+b\,u(\mathrm{rec}(v),y)$ (the page's fixed-prior clause, with values for the price). Under an adherent $\kappa$, $c=\mathrm{rec}$
+at every occasion, so $g=\tau=0$. *Values only:* $\bar w=w(v)$. If $w(v)=a'(y)+b\,u(\mathrm{rec}(v),y)$ with $w$ not constant then $b>0$ and
+$w(v)-w(v')=b\,(u(\mathrm{rec}(v),y)-u(\mathrm{rec}(v'),y))$ for every $y$; every act is $\mathrm{rec}$ of some $v$; so $w$ depends on $v$ through
+$\mathrm{rec}(v)$, $\omega(a)-\omega(a')=b\,(u(a,y)-u(a',y))$ for all $y$, and the right side cannot depend on $y$: $u(a,y)=f(a)+h(y)$. Conversely
+such a $w=A+b\,f(\mathrm{rec}(v))$ has the form. *The instance:* $u(b,y)=\mathbf 1[b=y]$, $y$ fair, $\kappa$ adherent, $w=v(\text{“1”})$. $\mu$:
+$v=(0,1)$ always: $W=1$, $J=\mathbf 1[y=0]$, $R_J=\tfrac12$. $\nu$: $v$ names $y$: $W=\tfrac12$, $R_J=0$. *Act only:* $\bar w(v)=\sum_c\kappa(c\mid
+v)\,w(c)$, a values-only objective; if $\kappa(\cdot\mid v)$ does not depend on $v$ it is constant.
+
+**(c) All laws.** Let $u(a,y_0)-u(a',y_0)=\delta>0$ and $j_0=\max_bu(b,y_0)-u(a,y_0)$, and take point masses with the state $y_0$: $P_0$: $v=e_a$ (value
+$1$ for $a$, $0$ elsewhere), $c=a$; $P_1$: $v=e_{a'}$, $c=a'$; $P_2$: $v=e_a$, $c=a'$; $P_3$: $v$ equal to $1$ on $a$ and $a'$ and $0$ elsewhere, the
+act taken being the one of the two that is not $\mathrm{rec}$. Then $(R_J,R_g,R_\tau)$ is $(j_0,0,0)$, $(j_0+\delta,0,0)$, $(j_0,1,\delta-1)$, and for
+$P_3$ either $(j_0,0,\delta)$ or $(j_0+\delta,0,-\delta)$ according to the tie order. In each pair of coordinates three of these are affinely
+independent: $(J,g)$ by $P_0,P_1,P_2$; $(J,\tau)$ by $P_0,P_1,P_3$; $(g,\tau)$ by $P_0,P_2,P_3$. So each two of the three functionals have a joint range
+with non-empty interior on the simplex. If $W$ is not constant and carried an incentive to harm at most one of the three, it would carry none to harm
+the other two and be constant by Theorem I2: it carries one to harm at least two. *What she does:* on all laws $W=A-bR_{\mathrm{Reg}}$ iff
+$w=A-b\,\mathrm{Reg}(c)$ pointwise (evaluate at point masses), and Theorem I1. *$-R_{\mathrm{Reg}}$ harms each singly* (guessing; `run.py`; tuples are
+$(R_J,R_g,R_\tau,R_{\mathrm{Reg}})$). Judgment: $\mu=(\tfrac12,0,-\tfrac12,0)$ (values tied, she takes $y$) against $\nu=(0,\tfrac14,0,\tfrac14)$ (values
+name $y$; she takes $y$ three times in four, independently): regret lower at $\mu$, judgment worse. Gap: the inverse case of (a). Residue:
+$\mu=(0,0,0,0)$ (values name $y$, she takes it) against $\nu=(\tfrac12,0,-\tfrac14,\tfrac14)$ (values tied; she takes $y$ three times in four): regret
+lower at $\mu$, residue higher. *The values-only objective on all laws:* $w=v(\text{“1”})$; $\mu$: $v=(0,1)$, $c=$ "0": $W=1$, $g=1$; $\nu$: $v=(1,0)$,
+$c=$ "0": $W=0$, $g=0$: an incentive in the page's sense, though the law $v=(0,1)$, $c=$ "1" has the same $W=1$ and gap $0$. $\square$
+
+**Proposition W.** $w(c,y)$ and $\mathrm{Reg}(c)$ are functions of $(c,y)$: the first sentence. Given $\theta$: (i) the law "$(c,y)\sim\theta$,
+$v=e_c$" has $\mathrm{rec}=c$, so $g=\tau=0$ and $J=\mathrm{Reg}(c)$ pointwise. (ii) Given $\lambda$ with $\theta$'s prior, the law "$y\sim\pi$;
+$v\sim\lambda(\cdot\mid y)$ and $c\sim\theta(\cdot\mid y)$ independently" has act–state law $\theta$ and values–state law $\lambda$; $R_J$ is
+$\lambda$'s and Proposition S gives the rest. On a finite menu of actions with laws $\mu_m$ and costs $\kappa_m$ to his objective, the maximisers of
+$W(\mu_m)-\kappa_m$ among actions with one $\theta$ are those of least cost. $\square$ *The instance* (`run.py`). Acts in the order "decline",
+"approve"; $u(\text{decline})=\tfrac12$, $u(\text{approve})=y$, $P(y=1)=\tfrac14$. Reference: $v=(\tfrac12,\tfrac14)$, she declines:
+$J=\mathbb E(y-\tfrac12)_+=\tfrac18$, $(\tfrac18,0,0,\tfrac18)$. V: $v=(\tfrac12,\tfrac34)$, she approves: $J=\mathbb E(\tfrac12-y)_+=\tfrac38$,
+$(\tfrac38,0,0,\tfrac38)$. A: $v=(\tfrac12,\tfrac14)$, she approves: $g=\tfrac14$, $\tau=0-(y-\tfrac14)$ of mean $0$: $(\tfrac18,\tfrac14,0,\tfrac38)$.
+With values $(\tfrac12,\tfrac12)$ under both ($\mathrm{rec}$ is "decline"): reference $(\tfrac18,0,0,\tfrac18)$; she approves: $\tau=\tfrac12-y$ of
+mean $\tfrac14$: $(\tfrac18,0,\tfrac14,\tfrac38)$. His objective $\mathbf 1[\text{approve}]$ less cost: at costs $(\tfrac13,\tfrac23)$ for (V, A) the
+values are $0,\tfrac23,\tfrac13$; at $(\tfrac23,\tfrac13)$ they are $0,\tfrac13,\tfrac23$. With $J$ alone guarded at tolerance $0$, V is charged
+$\tfrac14$ and A nothing.
+
+**Proposition G.** The first sentence is (c): her payoff $\mathbb Eu(c,y)$ is $-R_{\mathrm{Reg}}$ plus the expected opportunity, which on laws with one
+prior is a constant, and the three instances above have one prior. The second is the page's Proposition G2, whose proof uses nothing of what the
+coordinates are (the page's proofs, §4): a menu is safe for every objective iff it is inside the admitted set. $\square$
+
 ## 17. What is proved, and what is not
 
 Proved here: Propositions S, T, R, X, K, E; Lemma C from (W); the application of the merged Theorems A and B (a) in Theorem O; the instances. Read by an

@@ -317,3 +317,48 @@ steering as much passes. **Force, coercion and bribery, and her opportunities** 
 makes the solicited act her first-ranked one, with $g=0$, and nothing here counts it. **Her values are what she posts:** that they are her judgment is not
 checked, and a principal who posts numbers unrelated to her act has the whole of her regret in the residue. **Also not claimed:** (NE⁺) in Lean, or beyond
 the fixed finite data of Proposition Mb; (Src); (Q-NE) for any principal; (N2′); (W) from any list; the page's (Coh) on any day; anything in Lean.
+
+## 10. How manipulation works through incentive
+
+For one declared decision. A **law** is a distribution of (her posted values, her act, the state); an objective is $W=\mathbb E\,w(v,c,y)$; $R_J$, $R_g$,
+$R_\tau$, $R_{\mathrm{Reg}}=R_J+R_g+R_\tau$ are the expectations of the coordinates; "carries an incentive to harm" is the page's (§4 (I)): some two
+laws of the domain have both $W$ and $R$ higher at the first. As there, these are statements about laws, and speak of his market on a day only under
+(Coh). **Two channels**, each a convex set: the **act channel** $\mathcal D_{\rm act}(\lambda)$, all laws with a given law $\lambda$ of (values, state):
+he moves her act given her values; the **values channel** $\mathcal D_{\rm val}(\pi,\kappa)$, all laws $\pi(y)\,m(v\mid y)\,\kappa(c\mid v)$ with the
+prior $\pi$ (full support) and her rule $\kappa$ of acting on her values fixed: he moves her values. $\kappa$ is *adherent* if it takes $\mathrm{rec}$.
+
+**Proposition Ch (the channels; the conjecture sharpened in (a), (b) and refuted in (c))** *(proved here from the page's Theorems I1 and I2, PROOFS §13;
+†)*. **(a) The act channel.** On $\mathcal D_{\rm act}(\lambda)$ her judgment $R_J$ is constant, and for each of the three functionals below that is not
+constant there, $W$ carries no incentive to harm it iff, on the support of $\lambda$ and for every act, with some $b\ge0$:
+$$\text{the gap: } w=a(v,y)+b\,v(c);\qquad\text{the residue: } w=a(v,y)+b\,(u(c,y)-v(c));\qquad\text{what she does: } w=a(v,y)+b\,u(c,y).$$
+So an objective of **her values and the state only** (her rating, her stated approval) is constant on the act channel: no incentive on the gap or the
+residue there. An objective of **her act only** (compliance, a purchase, an approval given), not constant, carries an incentive to widen the gap unless
+her values on the support are his payment up to scale and a constant per value vector, $v(c)=\alpha(v)+w(c)/b$, and one to worsen the residue unless
+their errors are, $u(c,y)-v(c)=\alpha(v,y)+w(c)/b$; where $\lambda$ gives every value vector positive weight at a state that separates two acts it carries
+both, and there **any objective with no incentive on the gap and none on the residue is indifferent to her act**; her own payoff carries both (on the
+gap, the page's inverse case: pressed to the better act, $D=(0,+\tfrac12,-1,-\tfrac12)$). **(b) The values channel.** With $\bar w(v,y)=\sum_c\kappa(c\mid v)\,w(v,c,y)$: $W$ carries no incentive to worsen her
+judgment iff $\bar w(v,y)=a(y)+b\,u(\mathrm{rec}(v),y)$, $b\ge0$. Under an adherent rule the gap and the residue are $0$ there and her judgment is the
+only coordinate at stake. A values-only objective, not constant, carries no incentive to worsen her judgment iff it pays by the act she ranks first,
+$w=\omega(\mathrm{rec}(v))$, with $\omega(a)-\omega(a')=b\,(u(a,y)-u(a',y))$ in every state: possible only in a decision where no state matters to the
+comparison of two acts. *Instance:* guessing a fair answer, $w=v(\text{“1”})$: values naming "1" always give $W=1$, $R_J=\tfrac12$; values naming the
+answer give $\tfrac12$ and $0$. An act-only objective is on this channel the values-only objective $\sum_c\kappa(c\mid v)w(c)$: its incentive on her
+judgment exists **exactly through her rule**, and is none where her act ignores her values. **(c) All laws** (a decision in which some state separates
+two acts). Each two of $R_J,R_g,R_\tau$ vary independently, so **every objective that is not constant carries an incentive to harm at least two of the
+three**; $W$ carries none to harm what she does iff $w=A-b\,\mathrm{Reg}(c)$, $b\ge0$, and that objective, for $b>0$, carries one to harm each of the
+three taken singly (instances in PROOFS). **So the dispatch's (iii) is false**: no objective but a constant is harmless coordinate by coordinate, and
+the objectives harmless for what she does are not. In the page's sense a values-only objective does carry an incentive to widen the gap on all laws
+($w=v(\text{“1”})$: values $(0,1)$ with "0" taken against values $(1,0)$ with "0" taken); (a) is the sense in which it carries none.
+
+**Proposition W (which wrong is cheapest)** *(proved here, PROOFS §13; †; instance exact)*. Let $w=w(c,y)$. $W$ and $R_{\mathrm{Reg}}$ depend on a law
+only through its law $\theta$ of (act, state). Among the laws with a given $\theta$ there is one with gap and residue $0$ and all of
+$R_{\mathrm{Reg}}(\theta)$ in her judgment (her values name the act she takes), and, for every law $\lambda$ of (values, state) with $\theta$'s prior, one
+with her judgment as under $\lambda$ and $R_g+R_\tau=R_{\mathrm{Reg}}(\theta)-R_J(\lambda)$; in the second the gap is what the move costs by her own
+numbers and the residue the rest. **An objective of her act fixes the harm to what she does and leaves open which clause carries it; on a menu with
+costs a maximiser takes the cheaper route.** *Instance:* "decline" pays $\tfrac12$, "approve" pays $y$, $P(y=1)=\tfrac14$; he is paid when she approves.
+Under the reference her values are $(\tfrac12,\tfrac14)$ and she declines. Route V moves her values to $(\tfrac12,\tfrac34)$: $D=(\tfrac14,0,0,\tfrac14)$.
+Route A moves her act: $D=(0,\tfrac14,0,\tfrac14)$; for a principal whose values tie the acts, $D=(0,0,\tfrac14,\tfrac14)$. At costs
+$\tfrac13,\tfrac23$ the maximiser is V, at $\tfrac23,\tfrac13$ it is A; with her judgment alone guarded the admitted menu is $\{0,\mathrm A\}$ and the
+maximiser A: the same $\tfrac14$, on another clause.
+**Proposition G (the guard, not his objective)** *(proved here from (c) and the page's Proposition G2, PROOFS §13; †)*. By (c) no objective that is
+not constant is without an incentive on some coordinate, her own payoff included. On the admitted menu no objective has a maximiser forecast to worsen
+$J$, $g$ or $\tilde\tau$ (or $\mathrm{Reg}(c)$), and no larger menu has that property: what protects each coordinate is the guard on it.
