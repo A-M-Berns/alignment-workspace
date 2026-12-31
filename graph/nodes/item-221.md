@@ -1,0 +1,51 @@
+---
+id: item-221
+kind: leaf
+leaf_kind: route
+given: design.protected-judgments-in-fact@valid
+action: "Execute item 221 per its deliverable shape and acceptance check: Comparative strengths of the two markets: what follows when her traders read his choice or his price, the bounds class by class when his family of classes contains hers, and whether inclusion of lists gives either."
+who: agent
+item: "221"
+title: "Comparative strengths of the two markets: what follows when her traders read his choice or his price, the bounds class by class when his family of classes contains hers, and whether inclusion of lists gives either"
+section: "Normativity line — legitimacy"
+maintainer_order: 235
+difficulty: "open research"
+heading_notes: ""
+project: normativity.legitimacy
+dispatchable: true
+item_status: open
+deliverable: "A verification document with exact models under `tests/run.py` — for `FRONTIER.md` §2 of the round `2026-12-25-nonmanipulation-statement`: (a) a pair of markets, by the construction of `WEAKER.md` Proposition W1, in which her list contains his, with a proof that his published price or his choice is, or is not, read by a trader of hers before she acts; (b) for his family of classes containing hers: membership of the test traders of his loss securities conditioned on a class of hers, and Theorems A and B on each such class for the pair; (c) the reading of one market by the other within a day: a statement of what delay makes it well founded when his choice reads his securities about her response, against the negative results of the two-inductor notes that `READING.md` §6 records; (d) a statement in which the allowance of line IV does not grow with the gap between the lists (`WEAKER.md`, Target W4)."
+acceptance: "Each exact instance under `tests/run.py`; the verification document says which of (a) to (d) it delivers, names the lists and the access of each market in every statement, and marks a property got by listing one more trader as a provisional form."
+work:
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement}
+  - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-design}
+  - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
+context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md"]
+author: "@claude-fable-5-2"
+size: M
+size_reason: "one item entry, one fixture of context"
+version: 2
+---
+## Statement
+Item 221, Comparative strengths of the two markets: what follows when her traders read his choice or his price, the bounds class by class when his family of classes contains hers, and whether inclusion of lists gives either, is delivered in the shape its entry states: A verification document with exact models under `tests/run.py` — for `FRONTIER.md` §2 of the round `2026-12-25-nonmanipulation-statement`: (a) a pair of markets, by the construction of `WEAKER.md` Proposition W1, in which her list contains his, with a proof that his published price or his choice is, or is not, read by a trader of hers before she acts; (b) for his family of classes containing hers: membership of the test traders of his loss securities conditioned on a class of hers, and Theorems A and B on each such class for the pair; (c) the reading of one market by the other within a day: a statement of what delay makes it well founded when his choice reads his securities about her response, against the negative results of the two-inductor notes that `READING.md` §6 records; (d) a statement in which the allowance of line IV does not grow with the gap between the lists (`WEAKER.md`, Target W4).
+
+## Source
+ATTENTION.md, item 221 (Comparative strengths of the two markets); its context: `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md`, `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md`, `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py`, `projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md`, `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md`.
+
+## Notes
+Filed by the round `2026-12-25-nonmanipulation-statement`, third follow-up (prompts/2026-12-25-nonmanipulation-statement, PROMPT-followup-3.md §4 E: items for whatever the page leaves as targets) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
+
+## Item
+`FRONTIER.md` §2, `STATEMENT.md` §6 and `PROOFS.md` §7 of the round `2026-12-25-nonmanipulation-statement`. The round separates
+access (what part of the record each market sees) from lists (which traders each is unexploited by) and
+proves, from hypotheses on her alone, that on a class of occasions that has her tests, her draw and a positive constant rate of exploring she corrects herself, so that no action she can see leaves her more than that rate's allowance below the best fixed response to seeing it. If the classes on which he chose an action of his own, the reference was taken and a given value was published are classes of hers, she tells his explorations into the reference without being told. If his family of
+classes contains hers, the bounds of line IV hold class by class, given non-exploitation by the
+class-conditioned test traders. That a larger list reads the other market's prices or rule is not
+claimed: a market's prices are not its traders'. Not done: any of these for a constructed pair; the
+well-foundedness of mutual reading; the independence of the allowance from the gap. No maintainer
+decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `FRONTIER.md` (§2), `STATEMENT.md` (§6), `PROOFS.md` (§7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `WEAKER.md` (§§1 to 5) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `READING.md` (§6) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
