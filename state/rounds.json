@@ -2597,6 +2597,25 @@
       "registered_classes": [],
       "prompt": "prompts/2026-12-25-nonmanipulation-statement/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2026-12-30-advised-judgment-and-act",
+      "date": "2026-12-30",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act",
+      "verdict": "HER-ADVISED-JUDGMENT-AND-ACT-ON-PAPER-IN-OUTCOMES-FOR-ANY-PRINCIPAL-BY-THREE-GUARDED-COORDINATES-AND-BY-HER-OWN-EXPECTATIONS-ON-AVERAGE-ONLY — on paper, adding no Lean, on the merged core of the round 2026-12-25-nonmanipulation-statement. With her ranking of the acts read before her act, her regret in a declared decision is exactly the regret of the act her values rank first, plus the gap by her own values, plus a residue that is a selection effect in her values; the merged core's third term is the case in which her values are those her posted price implies. Each of the three is a protected variable, and the merged theorems on sampled comparisons apply to them hypothesis by hypothesis, with non-exploitation of his market asked for three more families and their membership a reading: on his sampled actions each is worse than on his explorations into the reference by at most its allowance, and so is the regret of what she does, for any principal. Guarding her judgment and the gap alone leaves what she does worse by one half in an exact instance. The residue guarded in its own right forbids help; the regret of what she does in its place forbids none of that help, the admitted sets being nested, and is the adopted default; steering paid for by help has the same worsenings over a class as help and is separated only on a recorded class. A disclosing reference bounds the residue only where she has no news of the answer beyond his price, by a root of her measured shortfall against it: refuted as conjectured, by two instances. If she holds securities for her own regret, right on average on his two kinds of sampled start, her expected regret on his sampled actions exceeds that on his explorations into the reference by at most the allowance, on average and paired at the start of the episode; the forms for a single episode, conditional on finer information of hers, and by the tower fail, each by an instance, and nothing is given the name reserved for a process whose judgments are worth deferring to. A principal who takes each act with a probability bounded below does as well as each fixed act up to the softness of her rule, given the conclusion of the merged weighted lemma for her market, which is a target. Living notes: STATEMENT.md, PROOFS.md, RELATED.md. Open: items 219, 221, 222, 223, 224.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/CURRENT.md",
+      "depends_on": [
+        "2026-12-25-nonmanipulation-statement",
+        "2026-12-05-design-theorem",
+        "2026-12-05-two-inductor-representation",
+        "2026-12-07-composition",
+        "2026-12-07-existence"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-30-advised-judgment-and-act/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }

@@ -20,6 +20,8 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement}
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-design}
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
+  - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/RELATED.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "lean/Workspace/Deference/Contrib/InductorUseful.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -44,6 +46,12 @@ for her securities. The fourth, that each security is right on average over the 
 pinned library: it is a hypothesis, and an exact instance shows the lemma fails without it (she earns
 `7/10`, a fixed act `17/18`). At a vanishing rate the lemma gives the comparison only in averages
 weighted by her rate, and an exact instance has the plain average of a fixed act's reward move between `1/4` and `3/4` against her `1/2`. The first route to the hypothesis of the page's conditional proposition (§6) rests on the lemma. No maintainer decision is waited on. Nothing is delivered beyond the paper proof and the instances.
+
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §§5.2, 8 and `PROOFS.md` §§5, 8 there). Under the lemma's hypotheses the residue of her regret, the error of her values on the act they recommended less
+their error on the act she took, averages to zero on the class, and the gap by her own values to at most the lemma's allowance. An exact limiting instance has every test with a stake continuous in the day's prices vanish while the takes that
+were her recommendation err, and she earns one tenth against one half for a fixed act: the underived hypothesis does not follow from such tests against a rule that compares her securities by a hard comparison. For a rule that takes each act
+with a probability bounded below, the conclusion of the merged weighted lemma, with the weight the bound over her probability, gives the comparison with each fixed act up to the softness of the rule, with no hard comparison (Lemma C, on paper).
+Left: part (a) for a constructed market; that conclusion for her market (item 224); parts (b) to (d).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

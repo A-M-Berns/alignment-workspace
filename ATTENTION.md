@@ -3856,6 +3856,12 @@ pinned library: it is a hypothesis, and an exact instance shows the lemma fails 
 `7/10`, a fixed act `17/18`). At a vanishing rate the lemma gives the comparison only in averages
 weighted by her rate, and an exact instance has the plain average of a fixed act's reward move between `1/4` and `3/4` against her `1/2`. The first route to the hypothesis of the page's conditional proposition (§6) rests on the lemma. No maintainer decision is waited on. Nothing is delivered beyond the paper proof and the instances.
 
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §§5.2, 8 and `PROOFS.md` §§5, 8 there). Under the lemma's hypotheses the residue of her regret, the error of her values on the act they recommended less
+their error on the act she took, averages to zero on the class, and the gap by her own values to at most the lemma's allowance. An exact limiting instance has every test with a stake continuous in the day's prices vanish while the takes that
+were her recommendation err, and she earns one tenth against one half for a fixed act: the underived hypothesis does not follow from such tests against a rule that compares her securities by a hard comparison. For a rule that takes each act
+with a probability bounded below, the conclusion of the merged weighted lemma, with the weight the bound over her probability, gives the comparison with each fixed act up to the softness of the rule, with no hard comparison (Lemma C, on paper).
+Left: part (a) for a constructed market; that conclusion for her market (item 224); parts (b) to (d).
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `FRONTIER.md` (§1), `STATEMENT.md` (§6), `PROOFS.md` (§7), `RELATED.md` (§6) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `InductorUseful.lean` and `WeightedBet.lean` in `lean/Workspace/Deference/Contrib`.
@@ -3892,9 +3898,66 @@ claimed: a market's prices are not its traders'. Not done: any of these for a co
 well-foundedness of mutual reading; the independence of the allowance from the gap. No maintainer
 decision is waited on.
 
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §7 and `PROOFS.md` §7 there). If her market holds securities for her own regret that are right on average on his two kinds of sampled start, her
+expected regret on his sampled actions exceeds that on his explorations into the reference by at most the allowance of line IV, on average over the sampled starts. An exact instance with two recorded bits has securities right on every
+row and column of both samples and her regret one against zero on a cell: neither family of tested classes is closed under intersection, and the statement does not hold conditional on finer information of hers unless his family conditions
+on it too. Left: parts (a) to (d), none for a constructed pair.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `FRONTIER.md` (§2), `STATEMENT.md` (§6), `PROOFS.md` (§7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `WEAKER.md` (§§1 to 5) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `READING.md` (§6) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 222. A bound on the systematic part of the total worsening of a protected variable: by a budgeted trader's constant plus the summed tolerance, and whether the constant can be uniform in the starting time — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §9 of the round `2026-12-30-advised-judgment-and-act`, and §7 of the page it rests on (`STATEMENT.md` of the round `2026-12-25-nonmanipulation-statement`). Every statement of the two
+rounds is a long-run average over the sampled starts: each protected variable is worse on the adviser's sampled
+actions than on his explorations into the reference by at most the tolerance, in the limit. Nothing bounds a total.
+The realised total over a horizon carries mean-zero noise of the order of the square root of the number of
+sampled starts, so no bound on the realised total by a constant can hold; the item asks for a bound on the
+systematic part, by the constant a budgeted trader can win plus the summed tolerance, and whether that constant
+can be uniform in the starting time. The merged calibration lemma's proof bounds a trader's gains by a constant
+plus a multiple of the number of occasions (`CalledOffLearner.Acct.Hyp.sum_le`), which is where a bound on totals
+would start. The dispatch of the round placed this after the statement on her judgment and her act
+(`DECISIONS.md`, `2026-12-30--advised-judgment-design`, item c). No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 9) and `PROOFS.md` (§2) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `STATEMENT.md` (§§4, 7) and `COMPANION.md` in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `CalledOffBet.lean`, `CalledOffLearner.lean` and `ExposureGate.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 223. The later stage of the statement on her advised judgment and her act: the same statement with a named place each for force, for coercion and bribery, and for her opportunities — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§3, 7 and 9 of the round `2026-12-30-advised-judgment-and-act`. That round states, for any principal, that her judgment, the gap by her own values and the regret of what she does are on the adviser's sampled actions
+no worse than on his explorations into the reference, up to the tolerance, and, if she holds securities for her own regret, the same by her own expectations
+on average. By the maintainer's ruling (`DECISIONS.md`, `2026-12-30--advised-judgment-ruling`, rule 1) that is the first of two stages. The later stage
+is the same statement with a named place each for force, for coercion and bribery, and for her opportunities; the merged guards note has force counted,
+a branchwise bound with coercion and bribery open (item 209), and her opportunities as an interface. A real incentive in her declared payoff makes the
+solicited act her first-ranked one, with a gap of zero, and the first stage counts none of it. The statement by her own expectations of the first stage is
+averaged and gives neither a correct later credence nor conditional reflection, so it does not entail the repository's trust property. No maintainer
+decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 7, 9) and `PROOFS.md` (§§2, 7) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `STATEMENT.md` (§§2, 4, 5) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `GUARDS.md` in `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `ThinLegitimacy.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 224. Her side in the merged library's shape: the weight of a rule with full support as a feature of her day's prices, membership of the weighted test traders for her market, and membership of the test traders of the three new coordinates and of her securities on the two kinds of start — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§3, 7 and 8 and `PROOFS.md` §§2 and 8 of the round `2026-12-30-advised-judgment-and-act`. Three things in that round are hypotheses that a constructed market would discharge, and none is discharged. Lemma C
+says that a principal who takes each act with a probability bounded below does on a class of occasions as well as each fixed act, less the softness of her
+rule; it is proved on paper from the conclusion of the merged weighted lemma for her market with the weight the bound over her probability, and that
+conclusion needs the weight to be a feature of her day's prices (in Lean for a menu of two plans and one rule, `WeightedBet.eOdds`) and the weighted test
+traders to be in a class her market is unexploited by. Theorem O asks non-exploitation of his market by the test traders of three more families, whose
+membership the round reads off the merged membership note without re-proving it. Proposition E asks the same of her market for her securities for her
+regret on the two kinds of start. No maintainer decision is waited on. Nothing is delivered beyond the paper proofs.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 7, 8) and `PROOFS.md` (§§2, 7, 8) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `FRONTIER.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `WeightedBet.lean` and `CalledOffLearner.lean` in `lean/Workspace/Deference/Contrib`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line

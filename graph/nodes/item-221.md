@@ -20,6 +20,8 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement}
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-design}
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
+  - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md"]
 author: "@claude-fable-5-2"
 size: M
@@ -44,6 +46,11 @@ class-conditioned test traders. That a larger list reads the other market's pric
 claimed: a market's prices are not its traders'. Not done: any of these for a constructed pair; the
 well-foundedness of mutual reading; the independence of the allowance from the gap. No maintainer
 decision is waited on.
+
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §7 and `PROOFS.md` §7 there). If her market holds securities for her own regret that are right on average on his two kinds of sampled start, her
+expected regret on his sampled actions exceeds that on his explorations into the reference by at most the allowance of line IV, on average over the sampled starts. An exact instance with two recorded bits has securities right on every
+row and column of both samples and her regret one against zero on a cell: neither family of tested classes is closed under intersection, and the statement does not hold conditional on finer information of hers unless his family conditions
+on it too. Left: parts (a) to (d), none for a constructed pair.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

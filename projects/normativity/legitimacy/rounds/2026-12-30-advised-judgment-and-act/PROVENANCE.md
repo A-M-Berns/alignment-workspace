@@ -1,0 +1,9 @@
+# Provenance — her advised judgment and her act
+
+| file | generator | review status | date | round |
+|---|---|---|---|---|
+| `STATEMENT.md` | Claude Fable 5.2 (Anthropic), executor; prompt author Claude Fable 5.2 (Anthropic), whose dispatch (`prompts/2026-12-30-advised-judgment-and-act/PROMPT.md`) gives the maintainer's rulings, three adopted items, the identity, the two guards, three instances and three conjectures, each stated there as not established. The identity and the instances were re-derived; the hypothesis-by-hypothesis application of the merged theorems, Propositions R, K and E, Lemma C, the verdict on each conjecture, the instances H1, H2 and M, the necessity instances, the failure condition and the choice of third coordinate are the executor's | `ci-only` | 2026-12-31 | `prompts/2026-12-30-advised-judgment-and-act/` |
+| `PROOFS.md` | Claude Fable 5.2 (Anthropic), executor; every proof written by the executor; read by no outside review | `ci-only` | 2026-12-31 | `prompts/2026-12-30-advised-judgment-and-act/` |
+| `run.py`, `tests/run.py` | Claude Fable 5.2 (Anthropic), executor; the instances of the dispatch's §§2.1, 2.3 and 2.4 re-derived; the rest the executor's | `ci-only` | 2026-12-31 | `prompts/2026-12-30-advised-judgment-and-act/` |
+| `RELATED.md` | Claude Fable 5.2 (Anthropic), executor; §1's section numbers and contents of the book on the mistake account are the dispatch's (§2.2), from the dispatching session's reading, not verified by the executor; §2 reads the works through the merged round's related-work note and opened no outside text | `ci-only` | 2026-12-31 | `prompts/2026-12-30-advised-judgment-and-act/` |
+| `README.md`, `CURRENT.md` | Claude Fable 5.2 (Anthropic), executor; prompt author Claude Fable 5.2 (Anthropic) | `ci-only` | 2026-12-31 | `prompts/2026-12-30-advised-judgment-and-act/` |

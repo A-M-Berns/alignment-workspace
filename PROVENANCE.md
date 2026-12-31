@@ -348,6 +348,7 @@ of thing this file exists to make visible.
 | `2026-12-25-nonmanipulation-statement` (second follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-2.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-29 |
 | `2026-12-25-nonmanipulation-statement` (third follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-3.md`) | Claude Fable 5.2 (Anthropic); the readings of the merged Lean files, of the merged notes and of the public sources behind `RELATED.md` §6 by subagents of the executor, the same model | 2026-12-29 |
 | `2026-12-25-nonmanipulation-statement` (fourth follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-4.md`) | Claude Fable 5.2 (Anthropic) | 2026-12-30 |
+| `2026-12-30-advised-judgment-and-act` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-30-advised-judgment-and-act/PROMPT.md`) | Claude Fable 5.2 (Anthropic); no subagent | 2026-12-31 |
 
 Rounds predating this repository's provenance discipline — the consolidation and
 completing passes now frozen under `projects/normativity/consolidation-aug9/` — have
