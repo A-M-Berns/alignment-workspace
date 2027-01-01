@@ -57,8 +57,10 @@ numbers: none gains more on his sampled actions than on his explorations into th
 judgment is called unexploitable relative to a class of bettors up to an allowance when none of the class gains more than that per occasion on
 average, a provisional definition. Two targets are stated with what would have to be proved and what would refute each, over the class of efficiently
 computable record-reading traders: that what a trader of her own class can read of his action she corrects without the guard, which needs the gain of
-a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and that
-the guard is needed exactly for the traders of his class that are not in hers. Left: parts (a) to (d), none for a constructed pair; the two targets.
+a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and where
+the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
+covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
+such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

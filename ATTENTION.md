@@ -3914,8 +3914,10 @@ numbers: none gains more on his sampled actions than on his explorations into th
 judgment is called unexploitable relative to a class of bettors up to an allowance when none of the class gains more than that per occasion on
 average, a provisional definition. Two targets are stated with what would have to be proved and what would refute each, over the class of efficiently
 computable record-reading traders: that what a trader of her own class can read of his action she corrects without the guard, which needs the gain of
-a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and that
-the guard is needed exactly for the traders of his class that are not in hers. Left: parts (a) to (d), none for a constructed pair; the two targets.
+a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and where
+the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
+covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
+such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3970,8 +3972,9 @@ her judgment, the gap, the scaled residue and the regret, and Proposition E asks
 kinds of start. Membership of those test traders is proved on paper for a decision whose menu, states, grid and payoff table are fixed in advance:
 each quantity is a function of finitely many record atoms, its threshold sentences are written from the episode and the threshold alone, and
 Proposition 4 of `EXISTENCE.md` in the round `2026-12-05-two-inductor-representation` applies as stated, with one more record literal in the condition
-for a recorded class or for a revealed occasion. Not shown: the same in Lean; a payoff table read from the record with unboundedly many values; a menu
-or grid that grows; the sampling step of the proposition on revelation at a rate for a coordinate read at a later lag. No maintainer decision is
+for a recorded class or for a revealed occasion. Not shown: the same in Lean; the same for data that change with the episode or are read from the
+record (a payoff table, a menu or grid that grows), which need further hypotheses of uniform encoding, running time and settlement; the sampling step
+of the proposition on revelation at a rate for a coordinate read at a later lag, the proposition being stated for lag zero. No maintainer decision is
 waited on. Nothing is delivered in Lean.
 
 *Deliverable shape:* as the entry's deliverable field states.

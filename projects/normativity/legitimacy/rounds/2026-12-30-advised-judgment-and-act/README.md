@@ -1,6 +1,6 @@
 # Her advised judgment and her act
 
-Round `2026-12-30-advised-judgment-and-act`, on paper, with one follow-up (2026-12-31). It rests on the round
+Round `2026-12-30-advised-judgment-and-act`, on paper, with two follow-ups (2026-12-31, 2027-01-01). It rests on the round
 `2026-12-25-nonmanipulation-statement` (the merged core, "the page") and, through the statements it
 cites, on `2026-12-05-design-theorem`, `2026-12-05-two-inductor-representation`, `2026-12-07-composition`
 and `2026-12-07-existence`; it edits none of their files. Items 219, 221, 222 and 224 are in line with
@@ -17,8 +17,8 @@ condition (§7); what each result needs of how she chooses (§8); what is not cl
 manipulation works through incentive (§10) and in behaviour (§11); the theorem for her judgment as a
 statement relative to a class of bettors, with a provisional definition and two targets (§12).
 **`PROOFS.md`** proves every statement marked as proved here, and holds the full statements of the
-three results the statement gives as remarks. **`REVIEWS.md`** takes in the one outside correctness
-review. **`RELATED.md`** reads the account formalised and the trust literature against the statement.
+three results the statement gives as remarks. **`REVIEWS.md`** takes in the two outside correctness
+reviews. **`RELATED.md`** reads the account formalised and the trust literature against the statement.
 `CURRENT.md` says where each part stands. The report is under
 `prompts/2026-12-30-advised-judgment-and-act/`. All names are provisional.
 
