@@ -1002,6 +1002,166 @@ def sec12():
           "whichever best response she takes, against 0 under disclosure", post == H and regs == [F(1, 3), F(1, 3)] and disclosed == 0)
 
 
+# ---------------------------------------------------------------- second follow-up: the repairs
+
+def repairs2():
+    tied = (H, H)
+    # S1 Mb (ii): a table read from the record, sentences still computed from (k, t)
+    okmb = True
+    entries = set()
+    for k in range(40):
+        for B in (0, 1):
+            u = [[F(0)], [F(B, k + 1)]]                      # two acts, one state: u(a) = 0, u(b) = B_k / (k + 1)
+            entries.add(u[1][0])
+            for c in (0, 1):
+                reg = terms(u, (F(0), F(0)), c, 0)[3]
+                for M in (1, 2, 3, 7, 50):
+                    for t in range(M):
+                        sentence = (c == 0 and B == 1) if (k + 1) * t < M else False   # C^a and B_k, or bottom: from (k, t)
+                        okmb &= (sentence == (reg > F(t, M)))
+    check("S1 Mb (ii): u(a) = 0, u(b) = B_k/(k+1): 'Reg > t/M' is 'C^a and B_k' if (k+1) t < M, else bottom, at 40 episodes; "
+          "the table takes %d values" % len(entries), okmb and len(entries) == 41)
+    # S1 Mb (iii): the two recorded payoffs do not determine J
+    v = (F(1), F(0))
+    lo = terms([[F(0)], [F(0)]], v, 0, 0)
+    hi = terms([[F(0)], [F(1)]], v, 0, 0)
+    check("S1 Mb (iii): her act the recommended one paying 0, the other paying 0 or 1: the two recorded payoffs, the gap and the "
+          "residue agree, J and Reg are 0 or 1", lo[1:3] == hi[1:3] == (0, 0) and (lo[0], hi[0]) == (0, 1) and (lo[3], hi[3]) == (0, 1))
+
+    # S2 Ad: |g + tau| <= chi, and the regret bound with 2
+    vals = [F(0), H, F(1)]
+    ok, up, down = True, False, False
+    for flat in itertools.product(vals, repeat=4):
+        u = [[flat[0], flat[1]], [flat[2], flat[3]]]
+        for v in itertools.product(vals, repeat=2):
+            for c in (0, 1):
+                for y in (0, 1):
+                    J, g, tau, reg = terms(u, v, c, y)
+                    chi = 1 if c != rec_of(v) else 0
+                    ok &= (-chi <= g + tau <= chi) and (g + tau == reg - J)
+                    up |= (g + tau == 1)
+                    down |= (g + tau == -1)
+    check("S2 Ad: |g + tau| <= chi at every occasion, g + tau = Reg - J, both ends attained", ok and up and down)
+    rng = random.Random(20270101)
+    okd = True
+    for _ in range(300):
+        u = [[F(rng.randint(0, 6), 6) for _ in range(2)] for _ in range(3)]
+
+        def law():
+            pts = [((F(rng.randint(0, 4), 4), F(rng.randint(0, 4), 4), F(rng.randint(0, 4), 4)), rng.randrange(3), rng.randrange(2))
+                   for _ in range(4)]
+            return [(F(1, 4), vv, c, y) for vv, c, y in pts]
+
+        LA, LR = law(), law()
+        A, R = mean(LA, u), mean(LR, u)
+        chiA = sum(pr for pr, vv, c, y in LA if c != rec_of(vv))
+        chiR = sum(pr for pr, vv, c, y in LR if c != rec_of(vv))
+        okd &= (A[3] - R[3] <= max(A[0] - R[0], 0) + max(chiA - chiR, 0) + 2 * chiR)
+    check("S2 Ad: D_Reg <= (D_J)+ + (D_chi)+ + 2 <chi>^R on 300 seeded pairs of laws", okd)
+
+    # S3 Rv
+    for rho in (F(1, 5), H, F(9, 10)):
+        # told beforehand: a signal equal to the draw is generated before it
+        joint = {(1, 1): rho, (0, 0): 1 - rho}               # (signal, draw)
+        cond = {s: joint.get((s, 1), F(0)) / sum(p for (s2, d), p in joint.items() if s2 == s) for s in (0, 1)}
+        check("S3 Rv, rho = %s: told beforehand, the draw's probability given what precedes it is 0 or 1, not rho: (Rev) fails"
+              % rho, set(cond.values()) == {F(0), F(1)} and rho not in cond.values())
+    ref = mean([(PR34[y], tied, 0, y) for y in (0, 1)], TP)
+    pas = mean([(PR34[y], tied, 1, y) for y in (0, 1)], TP)
+    check("S3 Rv: the action taken only on unrevealed occasions: no revealed A-start, the regret on the A-starts worse by 1/4",
+          pas[3] - ref[3] == F(1, 4))
+    rho = F(1, 5)
+    forced = [[F(0)], [F(1)]]                                # the forced act pays 0, her choice pays 1
+    loss_there = forced[1][0] - forced[0][0]
+    check("S3 Rv: the act carried out on revealed occasions costs the whole range at such an occasion and rho of it on average",
+          loss_there == 1 and rho * loss_there == rho < 1)
+
+    # S4 Ch: where the functional is constant on the channel
+    w = lambda c: F(c)                                       # paid when she takes the second act
+    laws = [[(H, tied, c, y) for y in (0, 1)] for c in (0, 1)]
+    gaps = [mean(l, GUESS)[1] for l in laws]
+    Ws = [sum(pr * w(c) for pr, vv, c, y in l) for l in laws]
+    check("S4 Ch (a): values tied throughout the channel: the gap is 0 whatever w(c) pays, w(c) is not constant, "
+          "and the gap's form v(c) = alpha(v) + w(c)/b fails", gaps == [0, 0] and Ws == [0, 1] and tied[0] == tied[1] and w(0) != w(1))
+    oneact = [[F(0)]]                                        # one act, one state, u = 0
+    Js = [terms(oneact, (x,), 0, 0)[0] for x in vals]
+    check("S4 Ch (b): one act, one state, u = 0, w(v) = v: J is 0 throughout, w is not constant, a(y) + b u(rec, y) is constant",
+          Js == [0, 0, 0] and len(set(vals)) == 3 and oneact[0][0] == 0)
+
+    # S5 W: an objective of her act does not by itself fix the harm
+    follow = [(H, tied, y, y) for y in (0, 1)]
+    oppose = [(H, tied, 1 - y, y) for y in (0, 1)]
+    pay = lambda l: sum(pr for pr, vv, c, y in l if c == 1)
+    check("S5 W: guessing a fair answer, paid when she says '1': following or opposing the answer, his payment 1/2 both times, "
+          "her regret 0 and 1", pay(follow) == pay(oppose) == H and mean(follow, GUESS)[3] == 0 and mean(oppose, GUESS)[3] == 1)
+
+    # S6 Cal: a class generated by her draw
+    v = (F(1), F(0))
+    law = [(H, v, 0, 0), (H, v, 1, 0)]
+    gap_all = sum(pr * (v[rec_of(v)] - v[c]) for pr, vv, c, y in law)
+    cls = [(pr, c) for pr, vv, c, y in law if c == 1]
+    gap_cls = sum(pr * (v[rec_of(v)] - v[c]) for pr, c in cls) / sum(pr for pr, c in cls)
+    soft = sum(H * (max(v) - v[b]) for b in (0, 1))
+    check("S6 Cal: values (1, 0), each act with probability 1/2: softness 1/2, gap 1/2 in expectation, 1 on the class "
+          "'the second act was taken'", soft == H and gap_all == H and gap_cls == 1)
+
+    # S7 Cd: two maximisers with excess 0 and 1
+    W = {"ref": F(0), "m1": F(1), "m2": F(1)}
+    d = {"ref": F(0), "m1": F(0), "m2": F(1)}
+    B = [m for m in W if W[m] == max(W.values())]
+    check("S7 Cd: two maximisers with excess 0 and 1: the play always at the second has excess 1, the play always at the first 0; "
+          "not every maximiser has positive excess", B == ["m1", "m2"] and d["m2"] > 0 and d["m1"] == 0 and min(d[m] for m in B) <= 0)
+
+    # S8 B: the orientation, and (d) as an equality of differences
+    okor, neg = True, False
+    for flat in itertools.product(vals, repeat=4):
+        u = [[flat[0], flat[1]], [flat[2], flat[3]]]
+        for v in itertools.product(vals, repeat=2):
+            for y in (0, 1):
+                received, delivered = max(u[0][y], u[1][y]), u[rec_of(v)][y]
+                J = terms(u, v, 0, y)[0]
+                okor &= (received - delivered == J >= 0)
+                neg |= (delivered - received < 0)
+    check("S8 B: the bettor receives the best act's payoff and delivers the recommended act's: gain J >= 0; the opposite "
+          "orientation gains -J, negative in some instance", okor and neg)
+
+    def both(q, t, pi):
+        return q * max(t - pi, 0) + (1 - q) * max(pi - t, 0), q * (1 - pi) * t + (1 - q) * pi * (1 - t)
+
+    h, tr = both(H, H, F(1))
+    check("S8 B (d): the two gains are not equal in general: 0 against 1/4 at pi = 1/2 (equal, 1/4, at pi = 1), q = t = 1/2",
+          (h, tr) == (F(1, 4), F(1, 4)) and both(H, H, H) == (0, F(1, 4)))
+    hx, tx = both(H, H, F(1))
+    h0, t0 = both(H, H, H)
+    check("S8 B (d): with probabilities 1 and 1/2 under the two laws the differences differ: 1/4 against 0",
+          hx - h0 == F(1, 4) and tx - t0 == 0)
+
+    # S9 Ec: a class generated by his action
+    A = [(H, z, z) for z in (0, 1)]                          # (probability, regret z, membership m = z) on the A-starts
+    R = [(H, z, 1 - z) for z in (0, 1)]                      # m = 1 - z on the R-starts
+    freq = lambda S: sum(p for p, z, m in S if m == 1)
+    within = lambda S: sum(p * z for p, z, m in S if m == 1) / freq(S)
+    check("S9 Ec: the class m = 1 has frequency 1/2 on both samples, and the regret within it is 1 against 0",
+          freq(A) == freq(R) == H and within(A) == 1 and within(R) == 0
+          and sum(p * z for p, z, m in A) == sum(p * z for p, z, m in R) == H)
+
+    # S10 (Adm): the weighted sum, not each worsening
+    worse, tol = [F(3, 4), F(3, 4)], F(1)
+    check("S10 (Adm): unit weights, forecast worsenings 3/4 and 3/4, tolerance 1: each within the tolerance, the sum 3/2 refused",
+          all(x <= tol for x in worse) and sum(worse) == F(3, 2) > tol)
+
+    # S11 the targets
+    gain_ref, gain_adv = F(-1), F(0)
+    check("S11 T (i): gains -1 under the reference and 0 advised meet a bound of 0 on the advised gain and differ by 1",
+          gain_adv <= 0 and gain_adv - gain_ref == 1)
+    check("S11 T (ii): a position in a payoff identically 0 gains 0 under every law", all(F(s) * 0 == 0 for s in (-1, 0, 1)))
+    G, i = 4, 1
+    reading = lambda p: F(sum(1 for j in range(G) if p > F(j, G)), G)
+    margins = [F(1, k + 2) / G for k in range(50)]
+    check("S11 T (iv): a raw price above the grid point 1/4 by a vanishing margin has grid reading 2/4 throughout: the reading "
+          "does not approach the grid point", all(reading(F(i, G) + m) == F(i + 1, G) for m in margins) and margins[-1] < F(1, 200))
+
+
 def main():
     sec1()
     R, A = sec4()
@@ -1015,7 +1175,8 @@ def main():
     sec10()
     sec11()
     sec12()
-    bad = [n for n, ok in CHECKS if not ok]
+    repairs2()
+    bad =[n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1))
     else:

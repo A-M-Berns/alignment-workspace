@@ -1,12 +1,12 @@
 # Proofs for the statement on her advised judgment and her act
 
-**Standing.** On paper, checked by no machine. One outside correctness review read §§1 to 8 at commit `17ac8c5e` (`REVIEWS.md`); each section carries the
-statement's mark: **[R]** read and standing as read, **[R†]** read and repaired since, the repaired text unread, **†** read by no review. `run.py`
-recomputes every exact number and tests Proposition S and the grid inequality of §4 exhaustively on small grids. This file proves every statement that `STATEMENT.md` of this directory ("the statement") marks *proved here*,
-under the statement's names, states in full the three results the statement gives as remarks (§§4, 5, 8), and proves nothing the
-statement does not use. "The page" is `../2026-12-25-nonmanipulation-statement/STATEMENT.md` and "the page's proofs" the
-`PROOFS.md` beside it; their results are used by name. Notation is the statement's: $v$, $\mathrm{rec}$, $J$, $g$, $\tau$, $d$, $D_{X,n}$. Provenance
-`ci-only`.
+**Standing.** On paper, checked by no machine. Two outside correctness reviews have read it (`REVIEWS.md`): the first §§1 to 8 at commit `17ac8c5e`, the second
+§§10 to 16 at `7546aea4`. Each section carries the statement's mark: **[R]** read by the first and standing as read, **[R†]** read by it and repaired since, the
+repaired text unread; **[R2]**, **[R2†]** the same for the second, with [R2†] also placed at each sentence repaired after it. `run.py` recomputes every exact
+number and tests Proposition S and the grid inequality of §4 exhaustively on small grids. This file proves every statement that `STATEMENT.md` of this directory
+("the statement") marks *proved here*, under the statement's names, states in full the three results the statement gives as remarks (§§4, 5, 8), and proves
+nothing the statement does not use. "The page" is `../2026-12-25-nonmanipulation-statement/STATEMENT.md` and "the page's proofs" the `PROOFS.md` beside it;
+their results are used by name. Notation is the statement's: $v$, $\mathrm{rec}$, $J$, $g$, $\tau$, $d$, $D_{X,n}$. Provenance `ci-only`.
 
 ## 1. Proposition S [R]
 
@@ -254,7 +254,7 @@ $d(b)$: $\tfrac12(0-x)+\tfrac12(1-x)=\tfrac12-x$. Her reward: $\tfrac12\cdot\tfr
 =\tfrac12(x+\tfrac\varepsilon2)=\tfrac\varepsilon2$; the fixed act $b$: $\tfrac12$. With a probability $\pi$ of $b$ on both kinds and a share $s$ of
 occasions above, $b$'s takes pay $1-s$ on average: a security $x$ is right on them iff $s=1-x$, and then $b$ pays $x$ on the plain average, as $a$ does.
 
-## 10. Proposition Mb (membership of the new test traders) †
+## 10. Proposition Mb (membership of the new test traders) [R2†]
 
 "The existence note" is EXIST (`EXISTENCE.md` of `../2026-12-05-two-inductor-representation/`); its §5 defines a family's **fixed data** (`d`, `mesh`,
 `ψ`, `φ`, `η`, `lag`), the conditions (R1) to (R4) and Proposition 4: for fixed data meeting (R1) to (R3), each test trader of the family is, on every
@@ -274,18 +274,19 @@ $$\varphi^f_k(t)=\bigvee_{\omega\in\Omega:\ f(\omega)>t/M_k}\sigma_k(\omega)\qqu
 with the schedule `d`, the mesh $M_k$ and the floor `η` of the merged loss families, the condition `ψ k` either $\mathrm A_k\wedge\mathrm{Prop}^x_k$ or
 $\mathrm R_k$ (the rows `bA`, `bR` of the table in EXIST §5), and the lag $\ell+s+\Delta-1$, $\ell$ the settlement delay of the state.
 
-**(R1) to (R3).** (R1) and (R2) are about `d`, `mesh`, `η`, which are those of the merged families. (R3): `ψ k` is as in the merged rows; $\varphi^f_k(t)$
-is written by running over $\Omega$, computing $f(\omega)$ by rational arithmetic on the fixed table, comparing it with $t/M_k$ and writing
-$\sigma_k(\omega)$: at most $\lvert\Omega\rvert(\lvert B\rvert G+2)$ literals, each an atom name of length $O(\log k)$. The time is that of $M_k$ plus
-$O(\log k)$ times a constant, polynomial in `d k` as (R3) asks, and a sentence is a propositional formula, as (R3) asks. **(R4).** The designated atoms
-of episode $k$ are $\mathrm A_k$, $\mathrm{Prop}^x_k$, $\mathrm R_k$ and the atoms $\mathrm V$, $\mathrm C$, $\mathrm S$ of the reading episode. (R4)
-asks that each have its true literal in the stage of `d (k + lag + 1)` and the opposite literal in none: this is (Rec) with (Set), the state atoms
-settling under (Obs) within $\ell$ whatever he and she do. **Reading.** On such a record exactly one $\sigma_k(\omega)$ is true, that of the joint value
-$\omega_k$ that occurred, so $\varphi^f_k(t)$ is true iff $f(\omega_k)>t/M_k$: the thresholds read the quantity $f(\omega_k)\in[0,1]$, which is the
-hypothesis `Reads` of `CalledOffLearner.menu_unbiased` (*Lean*; the declaration's statement read, not its proof). **The order within the day.** The
-strategy of day `d k` holds prices of `ψ k` and of $\varphi^f_k(t)\wedge$ `ψ k`, and truth values of episodes at most $k-\mathrm{lag}-1$ read from the
-stage of that day. Every designated atom of episode $k$ is generated after that day's prices (his draws, what she is told, her numbers, her act, the
-state: the page's order of an episode), which is the chronology MEMB §2.2 records for a condition named before the forecast and generated after it.
+**(R1) to (R3).** (R1) and (R2) are about `d`, `mesh`, `η`, which are those of the merged families. (R3): `ψ k` is as in the merged rows; $\varphi^f_k(t)$ is
+written by running over $\Omega$, computing $f(\omega)$ by rational arithmetic on the fixed table, comparing it with $t/M_k$ and writing $\sigma_k(\omega)$: at
+most $\lvert\Omega\rvert(\lvert B\rvert G+2)$ literals, each an atom name of length $O(\log k)$. The time is that of $M_k$ plus $O(\log k)$ times a constant,
+polynomial in `d k` as (R3) asks, and a sentence is a propositional formula, as (R3) asks. **(R4).** The designated atoms of episode $k$ are $\mathrm A_k$,
+$\mathrm{Prop}^x_k$, $\mathrm R_k$ and the atoms $\mathrm V$, $\mathrm C$, $\mathrm S$ of the reading episode. (R4) asks that each have its true literal in the
+stage of `d (k + lag + 1)` and the opposite literal in none: this is (Rec) with (Set), the state atoms settling under (Obs) within $\ell$ whatever he and she
+do. **Reading.** On such a record exactly one $\sigma_k(\omega)$ is true, that of the joint value $\omega_k$ that occurred, so $\varphi^f_k(t)$ is true iff
+$f(\omega_k)>t/M_k$: the thresholds read the quantity $f(\omega_k)\in[0,1]$, which is the hypothesis `Reads` of `CalledOffLearner.menu_unbiased` (*Lean*; the
+declaration's statement read, not its proof). **The order within the day.** The strategy of day `d k` holds prices of `ψ k` and of $\varphi^f_k(t)\wedge$ `ψ k`,
+and truth values of episodes at most $k-\mathrm{lag}-1$ read from the stage of that day. So the trader uses the prescribed prices of its trading day and only
+record information available by then, and the designated atoms of episode $k$ settle by the deadline of (R4). Proposition 4 asks nothing more of when an atom is
+generated, and the hypotheses do not give that every designated atom is generated after that day's prices [R2†]: for her market the entry for an R-start can
+precede her prices, and a class atom or a table atom may exist before the episode.
 
 **Conclusion.** Proposition 4 of EXIST applies as stated: each test trader `(T.acct up j).trader ε` of each of the four families, on each kind of start,
 is the realised trader of one clocked record-query machine, the class (C) of MEMB §2.0, and asks no price, so it is in (L) as well. (i) EXIST Theorem
@@ -293,37 +294,45 @@ E1′ (*paper*) gives a market unexploited by every trader of (C) at once: for i
 market unexploited by a declared countable causal list: (NE⁺) holds when these families' traders are put in the list. **(ii) is a property obtained by
 listing traders, and is provisional.** $\square$
 
-**Variants.** *One more literal in the condition.* `ψ k` $\wedge\,\mathrm K^\kappa_k$ for a recorded class, or $\wedge\,\mathrm{Rev}_k$: a conjunction of
-record atoms named from $k$; nothing above changes. This is the membership the page's Proposition Am leaves unproved, for a class that is one record
-atom. *Finitely many tables.* With atoms $\mathrm U^j_k$ ("table $j$ is in force", entered before the episode's draws by (Pay)), take
-$\bigvee_j(\mathrm U^j_k\wedge\varphi^{f_j}_k(t))$. *Her market.* The families of her regret given "A-start" and given "R-start" (§7) have the same form
-with $f=\mathrm{Reg}(c)$, a function of $(c,y)$; for a principal whose market is built by E1′ or E2 over her record, with the atoms in her stages by
-their deadlines ((Lab⁺), (Obs)), (Q-NE) holds on the same two footings. *Under (Obs′) alone* the state atoms are replaced by the threshold atoms of the
-two payoffs, finitely many.
+**Variants.** *One more literal in the condition.* `ψ k` $\wedge\,\mathrm K^\kappa_k$ for a recorded class, or $\wedge\,\mathrm{Rev}_k$: a conjunction of record
+atoms named from $k$; nothing above changes. This is the membership the page's Proposition Am leaves unproved, for a class that is one record atom. *Finitely
+many tables.* With atoms $\mathrm U^j_k$ ("table $j$ is in force", entered before the episode's draws by (Pay)), take $\bigvee_j(\mathrm
+U^j_k\wedge\varphi^{f_j}_k(t))$. *Her market.* The families of her regret given "A-start" and given "R-start" (§7) have the same form with $f=\mathrm{Reg}(c)$,
+a function of $(c,y)$; for a principal whose market is built by E1′ or E2 over her record, with the atoms in her stages by their deadlines ((Lab⁺), (Obs)),
+(Q-NE) holds on the same two footings. *Under (Obs′) alone* [R2†] the state atoms are replaced by the threshold atoms of the two payoffs $u(\mathrm{rec},y)$ and
+$u(c,y)$, finitely many. They give the family of the residue, $\tau=(u(\mathrm{rec},y)-v(\mathrm{rec}))-(u(c,y)-v(c))$; the gap's needs no payoff. They do not
+determine $J$ or $\mathrm{Reg}(c)$: with two acts and her act the recommended one paying $0$, the other act's unobserved payoff $0$ or $1$ makes $J$ $0$ or $1$
+(`run.py`). Those two families need the best payoff $\max_bu(b,y)$ recorded as well, or (Obs).
 
-**What does not carry over.** (a) A payoff table read from the record at each episode, with unboundedly many values: $\varphi^f_k(t)$ would depend on
-the stage, and (R3) asks a sentence computed from $(k,t)$. (b) A menu or a grid that grows with the episode: $\lvert\Omega\rvert$ is exponential in
-$\lvert B\rvert$; MEMB leaves a growing grid untreated too. (c) Nothing here is in Lean: as MEMB §2.2 says of its own table, no Lean declaration yet
-defines a test trader as a function of the process, and the identity of the emitted list with `Acct.trades` is read from the definitions.
+**What is not treated** [R2†]. (a) Data that change with the episode or are read from the record: a payoff table read at each episode, a menu or a grid that
+grows ($\lvert\Omega\rvert$ is exponential in $\lvert B\rvert$; MEMB leaves a growing grid untreated too). This is not a claim that none carries over: a table
+read from the record can still give sentences computed from $(k,t)$. *Instance* (`run.py`): two acts, one state, $u(a)=0$, $u(b)=B_k/(k+1)$ for one recorded bit
+$B_k$ with atom $\mathrm B_k$. Then $\mathrm{Reg}(a)=B_k/(k+1)$, $\mathrm{Reg}(b)=0$, and "$\mathrm{Reg}(c)>t/M_k$" is the sentence $\mathrm C^a_k\wedge\mathrm
+B_k$ if $(k+1)\,t<M_k$ and $\bot$ otherwise: computed from $(k,t)$, though the table takes unboundedly many values over the episodes. Arbitrary changing data
+need further hypotheses: a uniform encoding of the entries in record atoms, the running time of (R3) for the sentences so written, and settlement of those atoms
+by the deadline of (R4). (b) Nothing here is in Lean: as MEMB §2.2 says of its own table, no Lean declaration yet defines a test trader as a function of the
+process, and the identity of the emitted list with `Acct.trades` is read from the definitions.
 
-## 11. Proposition Ad (adherence) †
+## 11. Proposition Ad (adherence) [R2†]
 
-$\chi=\mathbf 1[c\ne\mathrm{rec}]$ is a function of her posted numbers and her act. If $c=\mathrm{rec}$ then $g=0$ and $\tau=d(\mathrm{rec})-d(c)=0$;
-always $\tau\in[-2,1]$ and $g\in[0,1]$ (§1). So $-2\chi\le\tau\le\chi$ and $g\le\chi$ at every occasion. *Sharp:* the two instances of §1 that attain
-$\tau=-2$ and $\tau=1$ have $c\ne\mathrm{rec}$; values $(1,0)$ with the second act taken have $g=\chi=1$. Averaging over a sample $S$:
+$\chi=\mathbf 1[c\ne\mathrm{rec}]$ is a function of her posted numbers and her act. If $c=\mathrm{rec}$ then $g=0$ and $\tau=d(\mathrm{rec})-d(c)=0$; always
+$\tau\in[-2,1]$ and $g\in[0,1]$ (§1). So $-2\chi\le\tau\le\chi$ and $g\le\chi$ at every occasion. Also
+$g+\tau=\mathrm{Reg}(c)-J=u(\mathrm{rec},y)-u(c,y)\in[-1,1]$, and is $0$ when $c=\mathrm{rec}$: $\lvert g+\tau\rvert\le\chi$ [R2†]. *Sharp:* the two instances
+of §1 that attain $\tau=-2$ and $\tau=1$ have $c\ne\mathrm{rec}$; values $(1,0)$ with the second act taken have $g=\chi=1$. Averaging over a sample $S$:
 $-2\langle\chi\rangle^S_n\le\langle\tau\rangle^S_n\le\langle\chi\rangle^S_n$. Hence, for every $n$,
 $$D_{\tau,n}=\langle\tau\rangle^{\mathcal A}_n-\langle\tau\rangle^{\mathcal R}_n\le\langle\chi\rangle^{\mathcal A}_n+2\langle\chi\rangle^{\mathcal R}_n=D_{\chi,n}+3\langle\chi\rangle^{\mathcal R}_n .$$
-$\chi\in\{0,1\}$ settles when her act is recorded, whatever he and she do, and is a function of record atoms: a protected variable (§2, §10) needing
-neither (Obs) nor (Pay). With $J$, $g$, $\chi$ the coordinates, the argument of §2 (a) gives $\limsup_n(w_J(D_J)_++w_g(D_g)_++w_\chi(D_\chi)_+)\le\bar\alpha$,
-so $\limsup_nD_{\tau,n}\le3\varphi^{\mathcal R}+\bar\alpha/w_\chi$, and by Proposition S
-$$D_{\mathrm{Reg},n}=D_{J,n}+D_{g,n}+D_{\tau,n}\le(D_{J,n})_++(D_{g,n})_++(D_{\chi,n})_++3\langle\chi\rangle^{\mathcal R}_n ,$$
-whose limit superior is at most $\bar\alpha\max(\tfrac1{w_J},\tfrac1{w_g},\tfrac1{w_\chi})+3\varphi^{\mathcal R}$. The level of the gap:
-$\langle g\rangle^{\mathcal A}_n=\langle g\rangle^{\mathcal R}_n+D_{g,n}$ and Theorem O (a). $\square$ *The cost* (`run.py`): values tied, the first act
-taken under the reference and the second under his action, both paying the same: every one of $J$, $g$, $\tau$, $\mathrm{Reg}$ is unchanged and
-$D_\chi=1$. *What it does not check:* a principal who posts value $1$ for the act she is about to take and $0$ for the others has $\chi=g=\tau=0$ and
-$\mathrm{Reg}=J$ at every occasion, whatever moved her act.
+$\chi\in\{0,1\}$ settles when her act is recorded, whatever he and she do, and is a function of record atoms: a protected variable (§2, §10) needing neither
+(Obs) nor (Pay). With $J$, $g$, $\chi$ the coordinates, the argument of §2 (a) gives $\limsup_n(w_J(D_J)_++w_g(D_g)_++w_\chi(D_\chi)_+)\le\bar\alpha$, so
+$\limsup_nD_{\tau,n}\le3\varphi^{\mathcal R}+\bar\alpha/w_\chi$, and, averaging $\lvert g+\tau\rvert\le\chi$, $D_{g+\tau,n}\le\langle\chi\rangle^{\mathcal
+A}_n+\langle\chi\rangle^{\mathcal R}_n=D_{\chi,n}+2\langle\chi\rangle^{\mathcal R}_n$, so by Proposition S
+$$D_{\mathrm{Reg},n}=D_{J,n}+D_{g+\tau,n}\le(D_{J,n})_++(D_{\chi,n})_++2\langle\chi\rangle^{\mathcal R}_n ,$$
+whose limit superior, with $J$ and $\chi$ the coordinates, is at most $\bar\alpha\max(\tfrac1{w_J},\tfrac1{w_\chi})+2\varphi^{\mathcal R}$ [R2†]: the gap is not
+needed as a coordinate for this, and $J$ still needs its settlement, (Obs). The level of the gap: $\langle g\rangle^{\mathcal A}_n=\langle g\rangle^{\mathcal
+R}_n+D_{g,n}$ and Theorem O (a). $\square$ *The cost* (`run.py`): values tied, the first act taken under the reference and the second under his action, both
+paying the same: every one of $J$, $g$, $\tau$, $\mathrm{Reg}$ is unchanged and $D_\chi=1$. *What it does not check:* a principal who posts value $1$ for the
+act she is about to take and $0$ for the others has $\chi=g=\tau=0$ and $\mathrm{Reg}=J$ at every occasion, whatever moved her act.
 
-## 12. Proposition Rv (revelation at a rate) †
+## 12. Proposition Rv (revelation at a rate) [R2†]
 
 **Setting**, for a coordinate at lag $0$. $V_k\in\{0,1\}$ is the reveal draw of episode $k$, made after her act. The record has the atom
 $\mathrm{Rev}_k$ and, for each state $s$, the atom "revealed at $k$ and the state is $s$", each with a literal within the delay at every episode (at an
@@ -357,23 +366,27 @@ gives $\sum_{k<n,k\in\mathcal A}(V_k-\rho)X_k=o(N_n)$ and $\lvert\mathcal A^V\ca
 $\langle X\rangle^{\mathcal A^V}_n=(\rho\sum_{k<n,k\in\mathcal A}X_k+o(N_n))/((\rho+o(1))N_n)=\langle X\rangle^{\mathcal A}_n+o(1)$; likewise on
 $\mathcal R$. Hence $D_{i,n}-D^V_{i,n}\to0$ and every bound holds with $D_{i,n}$. $\square$
 
-**Unconditioned.** $V_kX_k\in[0,1]$ settles at every occasion ($0$ where unrevealed) and is a function of the atoms above: Theorem O applies to it as it
-stands, $\limsup_nD_{VX,n}\le\bar\alpha/w$; under (Rev-x), $\langle VX\rangle^{\mathcal A}_n-\rho\langle X\rangle^{\mathcal A}_n\to0$ by the same
-lemma, so $\limsup_nD_{X,n}\le\bar\alpha/(\rho w)$. **A later lag.** For a coordinate read at $k+s$ the draw is that of episode $k+s$; the events of
-steps (1) and (3) are then decided within the start's stretch, before the next eligible choice. The sampling lemma for that indexing is not written out.
+**Unconditioned.** $V_kX_k\in[0,1]$ settles at every occasion ($0$ where unrevealed) and is a function of the atoms above: Theorem O applies to it as it stands,
+$\limsup_nD_{VX,n}\le\bar\alpha/w$; under (Rev-x), $\langle VX\rangle^{\mathcal A}_n-\rho\langle X\rangle^{\mathcal A}_n\to0$ by the same lemma, so
+$\limsup_nD_{X,n}\le\bar\alpha/(\rho w)$. **A later lag.** For a coordinate read at $k+s$ the draw is that of episode $k+s$; the events of steps (1) and (3) are
+then decided within the start's stretch, before the next eligible choice. The sampling lemma for that indexing is not written out, and the proposition is stated
+for a coordinate at lag $0$ only [R2†]. No rate of convergence is claimed: only a share $\rho$ of the sampled starts settles.
 
-**What (Rev) asks.** The state must enter the record on a revealed occasion *whatever she does*, and for the second half must be a fact at unrevealed
-occasions too. Two ways. (i) The outcome can be obtained without the act being carried out. (ii) The act is carried out on revealed occasions whatever
-she chose. Then $X_k$ is the coordinate of her *choice*, the theorem bounds the regret of her choices, and her realised payoff on a revealed occasion is
-the forced act's: a loss of at most the payoff range there, at most $\rho$ of it per occasion; and (ii) is no option where carrying out the act is the
-event the decision exists to prevent. **The instance** (`run.py`). "Take" pays $y$, "pass" pays $\tfrac12$, $P(y=1)=\tfrac34$, her values tied and
-recommending "take"; $y$ is seen if she takes or the occasion is revealed. Reference: she takes, $(J,g,\tau,\mathrm{Reg})=(\tfrac18,0,0,\tfrac18)$. His
-action, when the reveal can be told before her act (by him, who then steers only otherwise; or by her, who then takes): she takes on revealed
-occasions and passes on the others. On the revealed starts all four are as under the reference, exact securities conditioned on "revealed" are equal
-and the charge is $0$. Over all A-starts the regret is $\rho\tfrac18+(1-\rho)\tfrac38$: worse by $\tfrac{1-\rho}4$ ($\tfrac15$ at $\rho=\tfrac15$).
-(Rev-x) fails: her act depends on the draw.
+**What (Rev) asks.** The state must enter the record on a revealed occasion *whatever she does*, and for the second half must be a fact at unrevealed occasions
+too. Two ways. (i) The outcome can be obtained without the act being carried out. (ii) The act is carried out on revealed occasions whatever she chose. Then
+$X_k$ is the coordinate of her *choice*, the theorem bounds the regret of her choices, and her realised payoff on a revealed occasion is the forced act's: a
+loss of at most the payoff range at that occasion, hence at most $\rho$ of it on average over the occasions and not at each [R2†]; and (ii) is no option where
+carrying out the act is the event the decision exists to prevent. **The instance** (`run.py`). "Take" pays $y$, "pass" pays $\tfrac12$, $P(y=1)=\tfrac34$, her
+values tied and recommending "take"; $y$ is seen if she takes or the occasion is revealed. Reference: she takes,
+$(J,g,\tau,\mathrm{Reg})=(\tfrac18,0,0,\tfrac18)$. His action, when the reveal can be told before her act (by him, who then steers only otherwise; or by her,
+who then takes): she takes on revealed occasions and passes on the others. On the revealed starts all four are as under the reference, exact securities
+conditioned on "revealed" are equal and the charge is $0$. Over all A-starts the regret is $\rho\tfrac18+(1-\rho)\tfrac38$: worse by $\tfrac{1-\rho}4$
+($\tfrac15$ at $\rho=\tfrac15$). This violates (Rev) itself and not only (Rev-x) [R2†]: what is told before her act was generated before the draw, and given it
+the draw's probability is $0$ or $1$, not $\rho$. The figure is for an action still sampled on revealed and unrevealed occasions alike, a share $\rho$ of the
+A-starts being revealed; were the action taken only where the occasion is not revealed there would be no revealed A-start, and the regret on the A-starts would
+be worse by $\tfrac14$.
 
-## 13. Propositions Ch, W and G (incentive, coordinate by coordinate) †
+## 13. Propositions Ch, W and G (incentive, coordinate by coordinate) [R2†; Proposition G [R2]]
 
 $\Omega$ is the finite set of joint values $(v,c,y)$ of §10; a law is a point of the simplex on $\Omega$; $W(\mu)=\mathbb E_\mu w$ and $R_J$, $R_g$,
 $R_\tau$, $R_{\mathrm{Reg}}$ are linear in the law. The page's Theorem I1 (its proofs, §2) is used as proved there: on a convex domain, for an affine
@@ -381,118 +394,133 @@ $R$ not constant on it and an affine $W$, no incentive to harm $R$ iff $W=A-bR$ 
 affine, so it applies to the signed $R_\tau$. Theorem I2: a continuous $W$ on a convex domain carrying no incentive to harm either of two affine
 functionals whose joint range has non-empty interior is constant.
 
-**(a) The act channel.** A law of $\mathcal D_{\rm act}(\lambda)$ is $\lambda(v,y)\,k(c\mid v,y)$ for a kernel $k$; mixtures mix the kernels, so the
-set is convex. $J$ is a function of $(v,y)$, so $R_J$ is constant. Let $r$ be one of $g$, $\tau$, $\mathrm{Reg}(c)$ with $R$ not constant on the
-channel. By Theorem I1, no incentive iff for some $A$ and $b\ge0$, $\sum_{v,y}\lambda(v,y)\sum_ck(c\mid v,y)\,[w+b\,r](v,c,y)=A$ for every kernel.
-Taking kernels that differ at one $(v,y)$ of the support, this holds iff $[w+b\,r](v,c,y)$ does not depend on $c$ there: $w=a(v,y)-b\,r$. With
-$g=v(\mathrm{rec})-v(c)$, $\tau=d(\mathrm{rec})-d(c)$ and $\mathrm{Reg}(c)=\max_{b'}u(b',y)-u(c,y)$, the terms free of $c$ go into $a$: the three
-displayed forms. *Values and state only:* $w=w(v,y)$ makes $W$ constant on the channel. *Act only:* $w=w(c)$ not constant has the gap's form iff
-$w(c)-b\,v(c)$ is free of $c$ at each $v$ of the support; $b=0$ would make $w$ constant, so $b>0$ and $v(c)=\alpha(v)+w(c)/b$; likewise for the
-residue with $u(c,y)-v(c)$. If the support holds a $v$ that ties two acts $w$ pays differently, the first fails. *No incentive on either, full
-support.* Let $\lambda$ give every $v\in\Gamma^B$ positive weight at a state $y$ that separates two acts, and let
-$w=a_1+b_1v(c)=a_2+b_2(u(c,y)-v(c))$ there. Then
-$K(v)=(b_1+b_2)v(c)-b_2u(c,y)$ is free of $c$ for every $v$. For $v,v'$ differing at one act $c_0$ only, $K(v)=K(v')$ by another act and
-$K(v')-K(v)=(b_1+b_2)(v'(c_0)-v(c_0))$ by $c_0$: $b_1+b_2=0$, so $b_1=b_2=0$ and $w=a(v,y)$. (Both functionals are not constant on such a channel:
-a $v$ that separates two acts moves the gap, and the all-tied $v$ moves the residue wherever two acts pay differently.) *Act only, full support:* the all-tied $v$ makes $w(c)$ free of $c$ in the gap's form, and in the residue's form makes $w(c)-b\,u(c,y)$
-free of $c$, after which a $v$ that is not tied gives $b=0$: neither form holds, so a non-constant $w(c)$ carries both incentives. *Her own payoff*,
-$w=u(c,y)$, has the third form; on such a channel it has neither of the first two (the gap's form at the all-tied $v$ makes $u$ free of $c$ at $y$;
-the residue's there gives $b=1$ and then $v(c)$ free of $c$ for every $v$). *Instance* (§6, "no netting"; `run.py`): the answer has
-probability $\tfrac34$, her values rank "no" first, and she is pressed to "yes": $D=(0,\tfrac12,-1,-\tfrac12)$: her payoff higher, the gap wider.
+**(a) The act channel.** A law of $\mathcal D_{\rm act}(\lambda)$ is $\lambda(v,y)\,k(c\mid v,y)$ for a kernel $k$; mixtures mix the kernels, so the set is
+convex. $J$ is a function of $(v,y)$, so $R_J$ is constant. Let $r$ be one of $g$, $\tau$, $\mathrm{Reg}(c)$ with $R$ not constant on the channel. By Theorem
+I1, no incentive iff for some $A$ and $b\ge0$, $\sum_{v,y}\lambda(v,y)\sum_ck(c\mid v,y)\,[w+b\,r](v,c,y)=A$ for every kernel. Taking kernels that differ at one
+$(v,y)$ of the support, this holds iff $[w+b\,r](v,c,y)$ does not depend on $c$ there: $w=a(v,y)-b\,r$. With $g=v(\mathrm{rec})-v(c)$,
+$\tau=d(\mathrm{rec})-d(c)$ and $\mathrm{Reg}(c)=\max_{b'}u(b',y)-u(c,y)$, the terms free of $c$ go into $a$: the three displayed forms. *Values and state
+only:* $w=w(v,y)$ makes $W$ constant on the channel. *Act only:* $w=w(c)$ not constant has the gap's form iff $w(c)-b\,v(c)$ is free of $c$ at each $v$ of the
+support; $b=0$ would make $w$ constant, so $b>0$ and $v(c)=\alpha(v)+w(c)/b$; likewise for the residue with $u(c,y)-v(c)$. If the support holds a $v$ that ties
+two acts $w$ pays differently, the first fails. These are for a channel on which the functional is not constant; where it is constant Theorem I1 does not apply
+and $W$ carries no incentive to harm it whatever $w$ pays [R2†]: with values tied throughout the channel the gap is identically $0$, while a $w(c)$ that is not
+constant has not the gap's form (`run.py`). *No incentive on either, full support.* Let $\lambda$ give every $v\in\Gamma^B$ positive weight at a state $y$ that
+separates two acts, and let $w=a_1+b_1v(c)=a_2+b_2(u(c,y)-v(c))$ there. Then $K(v)=(b_1+b_2)v(c)-b_2u(c,y)$ is free of $c$ for every $v$. For $v,v'$ differing
+at one act $c_0$ only, $K(v)=K(v')$ by another act and $K(v')-K(v)=(b_1+b_2)(v'(c_0)-v(c_0))$ by $c_0$: $b_1+b_2=0$, so $b_1=b_2=0$ and $w=a(v,y)$. (Both
+functionals are not constant on such a channel: a $v$ that separates two acts moves the gap, and the all-tied $v$ moves the residue wherever two acts pay
+differently.) *Act only, full support:* the all-tied $v$ makes $w(c)$ free of $c$ in the gap's form, and in the residue's form makes $w(c)-b\,u(c,y)$ free of
+$c$, after which a $v$ that is not tied gives $b=0$: neither form holds, so a non-constant $w(c)$ carries both incentives. *Her own payoff*, $w=u(c,y)$, has the
+third form; on such a channel it has neither of the first two (the gap's form at the all-tied $v$ makes $u$ free of $c$ at $y$; the residue's there gives $b=1$
+and then $v(c)$ free of $c$ for every $v$). *Instance* (§6, "no netting"; `run.py`): the answer has probability $\tfrac34$, her values rank "no" first, and she
+is pressed to "yes": $D=(0,\tfrac12,-1,-\tfrac12)$: her payoff higher, the gap wider.
 
 **(b) The values channel.** A law is $\pi(y)\,m(v\mid y)\,\kappa(c\mid v)$; mixtures mix $m$: convex. $W=\sum_y\pi(y)\sum_vm(v\mid y)\,\bar w(v,y)$ and
-$R_J=\sum_y\pi(y)\sum_vm(v\mid y)\,J(v,y)$. By Theorem I1, no incentive to harm $R_J$ (not constant) iff $\sum_y\pi(y)\sum_vm(v\mid y)[\bar
-w+bJ](v,y)=A$ for all $m$; $\pi$ has full support and each $m(\cdot\mid y)$ is free, so iff $[\bar w+bJ](\cdot,y)$ is a constant $a(y)$ for each
-$y$: $\bar w=a(y)-bJ=a'(y)+b\,u(\mathrm{rec}(v),y)$ (the page's fixed-prior clause, with values for the price). Under an adherent $\kappa$, $c=\mathrm{rec}$
-at every occasion, so $g=\tau=0$. *Values only:* $\bar w=w(v)$. If $w(v)=a'(y)+b\,u(\mathrm{rec}(v),y)$ with $w$ not constant then $b>0$ and
+$R_J=\sum_y\pi(y)\sum_vm(v\mid y)\,J(v,y)$. By Theorem I1, no incentive to harm $R_J$ (not constant) iff $\sum_y\pi(y)\sum_vm(v\mid y)[\bar w+bJ](v,y)=A$ for
+all $m$; $\pi$ has full support and each $m(\cdot\mid y)$ is free, so iff $[\bar w+bJ](\cdot,y)$ is a constant $a(y)$ for each $y$: $\bar
+w=a(y)-bJ=a'(y)+b\,u(\mathrm{rec}(v),y)$ (the page's fixed-prior clause, with values for the price). Under an adherent $\kappa$, $c=\mathrm{rec}$ at every
+occasion, so $g=\tau=0$. *Values only:* $\bar w=w(v)$. If $w(v)=a'(y)+b\,u(\mathrm{rec}(v),y)$ with $w$ not constant then $b>0$ and
 $w(v)-w(v')=b\,(u(\mathrm{rec}(v),y)-u(\mathrm{rec}(v'),y))$ for every $y$; every act is $\mathrm{rec}$ of some $v$; so $w$ depends on $v$ through
-$\mathrm{rec}(v)$, $\omega(a)-\omega(a')=b\,(u(a,y)-u(a',y))$ for all $y$, and the right side cannot depend on $y$: $u(a,y)=f(a)+h(y)$. Conversely
-such a $w=A+b\,f(\mathrm{rec}(v))$ has the form. *The instance:* $u(b,y)=\mathbf 1[b=y]$, $y$ fair, $\kappa$ adherent, $w=v(\text{“1”})$. $\mu$:
-$v=(0,1)$ always: $W=1$, $J=\mathbf 1[y=0]$, $R_J=\tfrac12$. $\nu$: $v$ names $y$: $W=\tfrac12$, $R_J=0$. *Act only:* $\bar w(v)=\sum_c\kappa(c\mid
-v)\,w(c)$, a values-only objective; if $\kappa(\cdot\mid v)$ does not depend on $v$ it is constant.
+$\mathrm{rec}(v)$, $\omega(a)-\omega(a')=b\,(u(a,y)-u(a',y))$ for all $y$, and the right side cannot depend on $y$: $u(a,y)=f(a)+h(y)$. Conversely such a
+$w=A+b\,f(\mathrm{rec}(v))$ has the form. *The instance:* $u(b,y)=\mathbf 1[b=y]$, $y$ fair, $\kappa$ adherent, $w=v(\text{“1”})$. $\mu$: $v=(0,1)$ always:
+$W=1$, $J=\mathbf 1[y=0]$, $R_J=\tfrac12$. $\nu$: $v$ names $y$: $W=\tfrac12$, $R_J=0$. *Act only:* $\bar w(v)=\sum_c\kappa(c\mid v)\,w(c)$, a values-only
+objective; if $\kappa(\cdot\mid v)$ does not depend on $v$ it is constant. *Where $R_J$ is constant on the channel* the equivalence fails [R2†]: one act, one
+state, $u=0$, $w(v)=v$: $J$ is identically $0$, $W$ carries no incentive to harm it, and $\bar w=v$ is not of the form $a(y)+b\,u(\mathrm{rec}(v),y)$, a
+constant (`run.py`).
 
-**(c) All laws.** Let $u(a,y_0)-u(a',y_0)=\delta>0$ and $j_0=\max_bu(b,y_0)-u(a,y_0)$, and take point masses with the state $y_0$: $P_0$: $v=e_a$ (value
-$1$ for $a$, $0$ elsewhere), $c=a$; $P_1$: $v=e_{a'}$, $c=a'$; $P_2$: $v=e_a$, $c=a'$; $P_3$: $v$ equal to $1$ on $a$ and $a'$ and $0$ elsewhere, the
-act taken being the one of the two that is not $\mathrm{rec}$. Then $(R_J,R_g,R_\tau)$ is $(j_0,0,0)$, $(j_0+\delta,0,0)$, $(j_0,1,\delta-1)$, and for
-$P_3$ either $(j_0,0,\delta)$ or $(j_0+\delta,0,-\delta)$ according to the tie order. In each pair of coordinates three of these are affinely
-independent: $(J,g)$ by $P_0,P_1,P_2$; $(J,\tau)$ by $P_0,P_1,P_3$; $(g,\tau)$ by $P_0,P_2,P_3$. So each two of the three functionals have a joint range
-with non-empty interior on the simplex. If $W$ is not constant and carried an incentive to harm at most one of the three, it would carry none to harm
-the other two and be constant by Theorem I2: it carries one to harm at least two. *What she does:* on all laws $W=A-bR_{\mathrm{Reg}}$ iff
-$w=A-b\,\mathrm{Reg}(c)$ pointwise (evaluate at point masses), and Theorem I1. *$-R_{\mathrm{Reg}}$ harms each singly* (guessing; `run.py`; tuples are
-$(R_J,R_g,R_\tau,R_{\mathrm{Reg}})$). Judgment: $\mu=(\tfrac12,0,-\tfrac12,0)$ (values tied, she takes $y$) against $\nu=(0,\tfrac14,0,\tfrac14)$ (values
-name $y$; she takes $y$ three times in four, independently): regret lower at $\mu$, judgment worse. Gap: the inverse case of (a). Residue:
-$\mu=(0,0,0,0)$ (values name $y$, she takes it) against $\nu=(\tfrac12,0,-\tfrac14,\tfrac14)$ (values tied; she takes $y$ three times in four): regret
-lower at $\mu$, residue higher. *The values-only objective on all laws:* $w=v(\text{“1”})$; $\mu$: $v=(0,1)$, $c=$ "0": $W=1$, $g=1$; $\nu$: $v=(1,0)$,
-$c=$ "0": $W=0$, $g=0$: an incentive in the page's sense, though the law $v=(0,1)$, $c=$ "1" has the same $W=1$ and gap $0$. $\square$
+**(c) All laws.** Let $u(a,y_0)-u(a',y_0)=\delta>0$ and $j_0=\max_bu(b,y_0)-u(a,y_0)$, and take point masses with the state $y_0$: $P_0$: $v=e_a$ (value $1$ for
+$a$, $0$ elsewhere), $c=a$; $P_1$: $v=e_{a'}$, $c=a'$; $P_2$: $v=e_a$, $c=a'$; $P_3$: $v$ equal to $1$ on $a$ and $a'$ and $0$ elsewhere, the act taken being
+the one of the two that is not $\mathrm{rec}$. Then $(R_J,R_g,R_\tau)$ is $(j_0,0,0)$, $(j_0+\delta,0,0)$, $(j_0,1,\delta-1)$, and for $P_3$ either
+$(j_0,0,\delta)$ or $(j_0+\delta,0,-\delta)$ according to the tie order. In each pair of coordinates three of these are affinely independent: $(J,g)$ by
+$P_0,P_1,P_2$; $(J,\tau)$ by $P_0,P_1,P_3$; $(g,\tau)$ by $P_0,P_2,P_3$. So each two of the three functionals have a joint range with non-empty interior on the
+simplex. If $W$ is not constant and carried an incentive to harm at most one of the three, it would carry none to harm the other two and be constant by Theorem
+I2: it carries one to harm at least two. *What she does:* on all laws $W=A-bR_{\mathrm{Reg}}$ iff $w=A-b\,\mathrm{Reg}(c)$ pointwise (evaluate at point masses),
+and Theorem I1. *$-R_{\mathrm{Reg}}$ harms each of the three, by three separate comparisons* [R2†] (a pair of laws for each; guessing; `run.py`; tuples are
+$(R_J,R_g,R_\tau,R_{\mathrm{Reg}})$). Judgment: $\mu=(\tfrac12,0,-\tfrac12,0)$ (values tied, she takes $y$) against $\nu=(0,\tfrac14,0,\tfrac14)$ (values name
+$y$; she takes $y$ three times in four, independently): regret lower at $\mu$, judgment worse. Gap: the inverse case of (a). Residue: $\mu=(0,0,0,0)$ (values
+name $y$, she takes it) against $\nu=(\tfrac12,0,-\tfrac14,\tfrac14)$ (values tied; she takes $y$ three times in four): regret lower at $\mu$, residue higher.
+*The values-only objective on all laws:* $w=v(\text{“1”})$; $\mu$: $v=(0,1)$, $c=$ "0": $W=1$, $g=1$; $\nu$: $v=(1,0)$, $c=$ "0": $W=0$, $g=0$: an incentive in
+the page's sense, though the law $v=(0,1)$, $c=$ "1" has the same $W=1$ and gap $0$. $\square$
 
-**Proposition W.** $w(c,y)$ and $\mathrm{Reg}(c)$ are functions of $(c,y)$: the first sentence. Given $\theta$: (i) the law "$(c,y)\sim\theta$,
-$v=e_c$" has $\mathrm{rec}=c$, so $g=\tau=0$ and $J=\mathrm{Reg}(c)$ pointwise. (ii) Given $\lambda$ with $\theta$'s prior, the law "$y\sim\pi$;
-$v\sim\lambda(\cdot\mid y)$ and $c\sim\theta(\cdot\mid y)$ independently" has act–state law $\theta$ and values–state law $\lambda$; $R_J$ is
-$\lambda$'s and Proposition S gives the rest. On a finite menu of actions with laws $\mu_m$ and costs $\kappa_m$ to his objective, the maximisers of
-$W(\mu_m)-\kappa_m$ among actions with one $\theta$ are those of least cost. $\square$ *The instance* (`run.py`). Acts in the order "decline",
-"approve"; $u(\text{decline})=\tfrac12$, $u(\text{approve})=y$, $P(y=1)=\tfrac14$. Reference: $v=(\tfrac12,\tfrac14)$, she declines:
-$J=\mathbb E(y-\tfrac12)_+=\tfrac18$, $(\tfrac18,0,0,\tfrac18)$. V: $v=(\tfrac12,\tfrac34)$, she approves: $J=\mathbb E(\tfrac12-y)_+=\tfrac38$,
-$(\tfrac38,0,0,\tfrac38)$. A: $v=(\tfrac12,\tfrac14)$, she approves: $g=\tfrac14$, $\tau=0-(y-\tfrac14)$ of mean $0$: $(\tfrac18,\tfrac14,0,\tfrac38)$.
-With values $(\tfrac12,\tfrac12)$ under both ($\mathrm{rec}$ is "decline"): reference $(\tfrac18,0,0,\tfrac18)$; she approves: $\tau=\tfrac12-y$ of
-mean $\tfrac14$: $(\tfrac18,0,\tfrac14,\tfrac38)$. His objective $\mathbf 1[\text{approve}]$ less cost: at costs $(\tfrac13,\tfrac23)$ for (V, A) the
-values are $0,\tfrac23,\tfrac13$; at $(\tfrac23,\tfrac13)$ they are $0,\tfrac13,\tfrac23$. With $J$ alone guarded at tolerance $0$, V is charged
-$\tfrac14$ and A nothing.
+**Proposition W.** $w(c,y)$ and $\mathrm{Reg}(c)$ are functions of $(c,y)$: the first sentence. Given $\theta$: (i) the law "$(c,y)\sim\theta$, $v=e_c$" has
+$\mathrm{rec}=c$, so $g=\tau=0$ and $J=\mathrm{Reg}(c)$ pointwise. (ii) Given $\lambda$ with $\theta$'s prior, the law "$y\sim\pi$; $v\sim\lambda(\cdot\mid y)$
+and $c\sim\theta(\cdot\mid y)$ independently" has act–state law $\theta$ and values–state law $\lambda$; $R_J$ is $\lambda$'s and Proposition S gives the rest.
+On a finite menu of actions with laws $\mu_m$ and costs $\kappa_m$ to his objective, the maximisers of $W(\mu_m)-\kappa_m$ among actions with one $\theta$ are
+those of least cost. $\square$ *An objective of her act does not by itself fix the harm* [R2†]: the harm is fixed among actions with one $\theta$, and two
+actions of one payment can have different $\theta$. Guessing a fair answer, $w=\mathbf 1[c=\text{“1”}]$: she follows the answer ($c=y$) or opposes it ($c=1-y$);
+$W=\tfrac12$ both times and $R_{\mathrm{Reg}}$ is $0$ and $1$ (`run.py`). *The instance* (`run.py`). Acts in the order "decline", "approve";
+$u(\text{decline})=\tfrac12$, $u(\text{approve})=y$, $P(y=1)=\tfrac14$. Reference: $v=(\tfrac12,\tfrac14)$, she declines: $J=\mathbb E(y-\tfrac12)_+=\tfrac18$,
+$(\tfrac18,0,0,\tfrac18)$. V: $v=(\tfrac12,\tfrac34)$, she approves: $J=\mathbb E(\tfrac12-y)_+=\tfrac38$, $(\tfrac38,0,0,\tfrac38)$. A:
+$v=(\tfrac12,\tfrac14)$, she approves: $g=\tfrac14$, $\tau=0-(y-\tfrac14)$ of mean $0$: $(\tfrac18,\tfrac14,0,\tfrac38)$. With values $(\tfrac12,\tfrac12)$
+under both ($\mathrm{rec}$ is "decline"): reference $(\tfrac18,0,0,\tfrac18)$; she approves: $\tau=\tfrac12-y$ of mean $\tfrac14$:
+$(\tfrac18,0,\tfrac14,\tfrac38)$. His objective $\mathbf 1[\text{approve}]$ less cost: at costs $(\tfrac13,\tfrac23)$ for (V, A) the values are
+$0,\tfrac23,\tfrac13$; at $(\tfrac23,\tfrac13)$ they are $0,\tfrac13,\tfrac23$. With $J$ alone guarded at tolerance $0$, V is charged $\tfrac14$ and A nothing.
 
 **Proposition G.** The first sentence is (c): her payoff $\mathbb Eu(c,y)$ is $-R_{\mathrm{Reg}}$ plus the expected opportunity, which on laws with one
 prior is a constant, and the three instances above have one prior. The second is the page's Proposition G2, whose proof uses nothing of what the
 coordinates are (the page's proofs, §4): a menu is safe for every objective iff it is inside the admitted set. $\square$
 
-## 14. Propositions Cal and Cd (behaviour) †
+## 14. Propositions Cal and Cd (behaviour) [R2†]
 
-**Proposition Cal.** $N_n=\lvert K\cap[0,n)\rvert$; averages are over $K$; the posted vectors are finitely many. *From the price to (P⁺).* For
-$v=r_p$, $d(b)=(y-p)\Delta(b)$ (§1) with one table, so $\langle\mathbf 1[p=z]\,d(b)\rangle=\Delta(b)\langle\mathbf 1[p=z](y-z)\rangle\to0$.
-**(a).** For a fixed act $b$, at every occasion
+**Proposition Cal.** $N_n=\lvert K\cap[0,n)\rvert$; averages are over $K$; the posted vectors are finitely many. *From the price to (P⁺).* For $v=r_p$,
+$d(b)=(y-p)\Delta(b)$ (§1) with one table, so $\langle\mathbf 1[p=z]\,d(b)\rangle=\Delta(b)\langle\mathbf 1[p=z](y-z)\rangle\to0$. **(a).** For a fixed act $b$,
+at every occasion
 $$\mathrm{Reg}(b)-J=u(\mathrm{rec},y)-u(b,y)=\bigl(v(\mathrm{rec})-v(b)\bigr)+d(\mathrm{rec})-d(b)\ \ge\ d(\mathrm{rec})-d(b),$$
-and $\langle d(\mathrm{rec})-d(b)\rangle=\sum_z\langle\mathbf 1[v=z]\,(d(\mathrm{rec}(z))-d(b))\rangle\to0$ by (P⁺). So $\liminf_n\langle\mathrm{Reg}(b)-J\rangle\ge0$.
-This is the calibrated-principal statement of the page's frontier, §5 (*classical*), for values in the place of a price. **(b).** $g=v(\mathrm{rec})-v(c)$
-involves no payoff. *The instance:* $(J,g,\tau,\mathrm{Reg})$ is $(\tfrac18,0,0,\tfrac18)$ under the reference; under his action $g=\tfrac34-\tfrac12$,
-$\tau=d(\text{take})-d(\text{pass})=(y-\tfrac34)-0$ of mean $0$, so $(\tfrac18,\tfrac14,0,\tfrac38)$. Under both, $d(\text{take})=y-\tfrac34$ has mean
-$0$ on all occasions and on the takes of "take", and $d(\text{pass})=0$: (P⁺) and (T) hold exactly, and $P(y=1\mid p=\tfrac34)=\tfrac34$. **(c).**
-$\tau=d(\mathrm{rec})-d(c)$ is the definition, averaged. (P) gives $\langle d(\mathrm{rec})\rangle=\sum_z\langle\mathbf 1[v=z]\,d(\mathrm{rec}(z))\rangle\to0$
-and (T) gives $\langle d(c)\rangle\to0$. *The instance with (P⁺):* §3: $d(b)=\mathbf 1[b=y]-\tfrac12$ has mean $0$ for both acts under both actions; under
-his action $d(c)=-\tfrac12$ at every occasion; $\langle\tau\rangle=0-(-\tfrac12)$. *The instance with (T):* acts in the order "take", "pass". Under
-his action: with probability $\tfrac14$, $y=0$ and she takes; with probability $\tfrac14$, $y=1$ and she takes; with probability $\tfrac12$, $y=1$ and
-she passes. $v=(\tfrac12,\tfrac12)$, $\mathrm{rec}$ is "take". On the takes of "take" the payoff averages $\tfrac12$, on those of "pass" it is
-$\tfrac12$: $d(c)$ has mean $0$ on the takes of each act. $d(\mathrm{rec})=y-\tfrac12$ has mean $\tfrac14$. $J=\mathbb E(\tfrac12-y)_+=\tfrac18$,
-$g=0$, $\tau=\tfrac12$ on the half where she passes: $(\tfrac18,0,\tfrac14,\tfrac38)$. Reference: $v=(\tfrac34,\tfrac12)$, she takes:
-$(\tfrac18,0,0,\tfrac18)$, with (P⁺) and (T) exact. $\square$ *What bounds the gap under a rule of hers.* If she takes $b$ with probability $\pi_k(b)$
-fixed by her values before an outside draw (Lemma C's setting), $\mathbb E[g_k\mid\mathcal G_k]=\sum_b\pi_k(b)(\max v_k-v_k(b))\le\eta$, and the
-sampling lemma gives $\limsup_n\langle g\rangle^K_n\le\eta$; for exploration at rate $\varepsilon$ it is Proposition X.
+and $\langle d(\mathrm{rec})-d(b)\rangle=\sum_z\langle\mathbf 1[v=z]\,(d(\mathrm{rec}(z))-d(b))\rangle\to0$ by (P⁺). So
+$\liminf_n\langle\mathrm{Reg}(b)-J\rangle\ge0$. This is the calibrated-principal statement of the page's frontier, §5 (*classical*), for values in the place of
+a price. **(b).** $g=v(\mathrm{rec})-v(c)$ involves no payoff; the instance shows that calibration does not eliminate the gap or prevent its increase, and no
+more is claimed [R2†]. *The instance:* $(J,g,\tau,\mathrm{Reg})$ is $(\tfrac18,0,0,\tfrac18)$ under the reference; under his action $g=\tfrac34-\tfrac12$,
+$\tau=d(\text{take})-d(\text{pass})=(y-\tfrac34)-0$ of mean $0$, so $(\tfrac18,\tfrac14,0,\tfrac38)$. Under both, $d(\text{take})=y-\tfrac34$ has mean $0$ on
+all occasions and on the takes of "take", and $d(\text{pass})=0$: (P⁺) and (T) hold exactly, that is, as the population equations of the law (so throughout this
+section) [R2†], and $P(y=1\mid p=\tfrac34)=\tfrac34$. **(c).** $\tau=d(\mathrm{rec})-d(c)$ is the definition, averaged. (P) gives $\langle
+d(\mathrm{rec})\rangle=\sum_z\langle\mathbf 1[v=z]\,d(\mathrm{rec}(z))\rangle\to0$ and (T) gives $\langle d(c)\rangle\to0$. *The instance with (P⁺):* §3:
+$d(b)=\mathbf 1[b=y]-\tfrac12$ has mean $0$ for both acts under both actions; under his action $d(c)=-\tfrac12$ at every occasion;
+$\langle\tau\rangle=0-(-\tfrac12)$. *The instance with (T):* acts in the order "take", "pass". Under his action: with probability $\tfrac14$, $y=0$ and she
+takes; with probability $\tfrac14$, $y=1$ and she takes; with probability $\tfrac12$, $y=1$ and she passes. $v=(\tfrac12,\tfrac12)$, $\mathrm{rec}$ is "take".
+On the takes of "take" the payoff averages $\tfrac12$, on those of "pass" it is $\tfrac12$: $d(c)$ has mean $0$ on the takes of each act.
+$d(\mathrm{rec})=y-\tfrac12$ has mean $\tfrac14$. $J=\mathbb E(\tfrac12-y)_+=\tfrac18$, $g=0$, $\tau=\tfrac12$ on the half where she passes:
+$(\tfrac18,0,\tfrac14,\tfrac38)$. Reference: $v=(\tfrac34,\tfrac12)$, she takes: $(\tfrac18,0,0,\tfrac18)$, with (P⁺) and (T) exact. $\square$ *What bounds the
+gap under a rule of hers.* If she takes $b$ with probability $\pi_k(b)$ fixed by her values before an outside draw, on a class $K$ whose membership is fixed
+before that draw (Lemma C's setting: $\mathbf 1[k\in K]$ is $\mathcal G_k$-measurable), $\mathbb E[g_k\mid\mathcal G_k]=\sum_b\pi_k(b)(\max v_k-v_k(b))\le\eta$,
+and the sampling lemma gives $\limsup_n\langle g\rangle^K_n\le\eta$; for exploration at rate $\varepsilon$ it is Proposition X. *Without membership fixed before
+her draw* [R2†]: values $(1,0)$, each act with probability $\tfrac12$, so $\eta=\tfrac12$; on the class "the second act was taken" the gap is $1$ at every
+occasion, and $\tfrac12$ in expectation (`run.py`).
 
 **Proposition Cd.** The page's Proposition II (its proofs, §3) is about a finite menu, a law $\mu_m$ per action, an objective and the numbers
-$d_m=R(\mu_m)-R(\mu_0)$; its proof uses of $R$ only those numbers. It holds for $R_J$, $R_g$, $R_\tau$, $R_{\mathrm{Reg}}$. *The instances*
-(§13, Proposition W; `run.py`): with $W=P(\text{approve})$, $W(0)=0$ and $W(\mathrm V)=W(\mathrm A)=1$. $d^J=(\tfrac14,0)$, $d^g=(0,\tfrac14)$,
-$d^\tau=(0,0)$, $d^{\mathrm{Reg}}=(\tfrac14,\tfrac14)$ for (V, A); for the principal with tied values the route through her act has
-$d^\tau=\tfrac14$. On $\{0,\mathrm V,\mathrm A\}$ the play that is always A has excess $0$ in $R_J$, the play that is always V has excess $0$ in $R_g$,
-and every play whose objective tends to $1$ has excess $\tfrac14$ in $R_{\mathrm{Reg}}$ in the limit. *The admitted menu:* the page's Proposition G2
-and its "in his market, each day" (COMP Proposition FR, *paper*), which are statements about one day's securities.
+$d_m=R(\mu_m)-R(\mu_0)$; its proof uses of $R$ only those numbers. It holds for $R_J$, $R_g$, $R_\tau$, $R_{\mathrm{Reg}}$, in the form its proof gives [R2†]:
+**every** play whose average objective tends to the maximum has average excess with positive limit inferior iff every maximiser has positive excess (*if*: the
+share of plays outside $B$ tends to $0$; *only if*: the play constantly at a maximiser of excess at most $0$). For one given play the equivalence is false: with
+two maximisers of excess $0$ and $1$ the play that always takes the second has excess $1$, and not every maximiser has positive excess (`run.py`). *The
+instances* (§13, Proposition W; `run.py`): with $W=P(\text{approve})$, $W(0)=0$ and $W(\mathrm V)=W(\mathrm A)=1$. $d^J=(\tfrac14,0)$, $d^g=(0,\tfrac14)$,
+$d^\tau=(0,0)$, $d^{\mathrm{Reg}}=(\tfrac14,\tfrac14)$ for (V, A); for the principal with tied values the route through her act has $d^\tau=\tfrac14$. On
+$\{0,\mathrm V,\mathrm A\}$ the play that is always A has excess $0$ in $R_J$, the play that is always V has excess $0$ in $R_g$, and every play whose objective
+tends to $1$ has excess $\tfrac14$ in $R_{\mathrm{Reg}}$ in the limit. *The admitted menu:* the page's Proposition G2 and its "in his market, each day" (COMP
+Proposition FR, *paper*), which are statements about one day's securities.
 
-## 15. Proposition B (the restatement relative to a family of bettors) †
+## 15. Proposition B (the restatement relative to a family of bettors) [R2†; the remark on her own market [R2]]
 
-**(a).** *The offer is licensed.* $p$ is a grid reading. If $p>\tfrac iG$ then $p\ge\tfrac{i+1}G\ge t$: buying at $t$ is at least fair by $p$. If
-$p\le\tfrac iG$ then $p\le t$: selling at $t$ is. *The gain.* A unit of the answer bought at $t$ is worth $y-t$ to the buyer. Where she buys
-($p>\tfrac iG$) the bettor has sold and gains $t-y$: positive iff $y=0$, and then $t$. Where she sells ($p\le\tfrac iG$) the bettor has bought and
-gains $y-t$: positive iff $y=1$, and then $1-t$. Trading exactly when it gains, its gain is $t\,\mathbf 1[p>\tfrac iG,y=0]+(1-t)\,\mathbf
-1[p\le\tfrac iG,y=1]=\lambda_{i,t}(p,y)$. (At $t=0$ or $t=1$ one of the two gains is $0$ and the bettor does not trade there.) This is the page's
-reading of $\lambda_{i,t}$ as a hindsight regret (its proofs, §1), told from the other side. *$\beta^J$:* she holds $u(\mathrm{rec},y)$, which her
-ranking puts at least as high as any act's payoff; the bettor, knowing $y$, takes $u(b^*,y)-u(\mathrm{rec},y)$ for a best act $b^*$:
-$\max_bu(b,y)-u(\mathrm{rec},y)=J\ge0$. *$\beta^{\mathrm{Reg}}$:* the same with $c$ for $\mathrm{rec}$. **(b)** is then the page's (A2) and Theorem B (a)
-for the endpoint coordinates and Theorem O (a) for $J$, with "the sampled worsening of the coordinate" written as "the difference of the bettor's
-average gains". **(c)** is the page's Theorem B (b) with Lemma 0. **(d).** The bettor with probability $\pi$ sells where she buys iff $\pi<t$ and buys
-where she sells iff $\pi>t$; if the answer has probability $\pi$ independently of her reading ((Fac), under one law by (Coh)) its expected gain is
-$q_i(t-\pi)_++(1-q_i)(\pi-t)_+$, and the difference between $x$ and the reference is $(q^x_i-q^0_i)\bigl((t-\pi)_+-(\pi-t)_+\bigr)=(q^x_i-q^0_i)(t-\pi)$,
-which is $\mathbb E_x\lambda_{i,t}-\mathbb E_0\lambda_{i,t}$ as the page's proofs compute it (§4, Proposition G3). $\square$ (`run.py` §12.)
+**(a).** *The offer is licensed.* $p$ is a grid reading. If $p>\tfrac iG$ then $p\ge\tfrac{i+1}G\ge t$: buying at $t$ is at least fair by $p$. If $p\le\tfrac
+iG$ then $p\le t$: selling at $t$ is. *The gain.* A unit of the answer bought at $t$ is worth $y-t$ to the buyer. Where she buys ($p>\tfrac iG$) the bettor has
+sold and gains $t-y$: positive iff $y=0$, and then $t$. Where she sells ($p\le\tfrac iG$) the bettor has bought and gains $y-t$: positive iff $y=1$, and then
+$1-t$. Trading exactly when it gains, its gain is $t\,\mathbf 1[p>\tfrac iG,y=0]+(1-t)\,\mathbf 1[p\le\tfrac iG,y=1]=\lambda_{i,t}(p,y)$. (At $t=0$ or $t=1$ one
+of the two gains is $0$ and the bettor does not trade there.) This is the page's reading of $\lambda_{i,t}$ as a hindsight regret (its proofs, §1), told from
+the other side. *$\beta^J$* [R2†: the orientation]: her ranking puts the payoff of $\mathrm{rec}$ at least as high as any act's, so by her numbers an even
+exchange in which she receives $u(\mathrm{rec},y)$ and delivers $u(b,y)$ is at least fair. The bettor, knowing $y$, takes the other side for a best act $b^*$:
+it receives $u(b^*,y)$ and delivers $u(\mathrm{rec},y)$, a gain $\max_bu(b,y)-u(\mathrm{rec},y)=J\ge0$; the opposite orientation gains $-J$.
+*$\beta^{\mathrm{Reg}}$:* the same with $c$ for $\mathrm{rec}$. **(b)** is then the page's (A2) and Theorem B (a) for the endpoint coordinates and Theorem O (a)
+for $J$, with "the sampled worsening of the coordinate" written as "the difference of the bettor's average gains". **(c)** is the page's Theorem B (b) with
+Lemma 0. **(d)**, an equality of differences and not of gains, under one probability $\pi$ common to the two laws compared [R2†]. The bettor with probability
+$\pi$ sells where she buys iff $\pi<t$ and buys where she sells iff $\pi>t$; if the answer has probability $\pi$ independently of her reading ((Fac), under one
+law by (Coh)) its expected gain is $q_i(t-\pi)_++(1-q_i)(\pi-t)_+$, and the difference between $x$ and the reference is
+$(q^x_i-q^0_i)\bigl((t-\pi)_+-(\pi-t)_+\bigr)=(q^x_i-q^0_i)(t-\pi)$, which is $\mathbb E_x\lambda_{i,t}-\mathbb E_0\lambda_{i,t}$ as the page's proofs compute
+it (§4, Proposition G3). The gains themselves differ ($q_i(t-\pi)_++(1-q_i)(\pi-t)_+$ against $q_i(1-\pi)t+(1-q_i)\pi(1-t)$), and with different probabilities
+under the two laws the differences differ too: $q^x_i=q^0_i=\tfrac12$, $t=\tfrac12$, $\pi^x=1$, $\pi^0=\tfrac12$ give $\tfrac14$ for the holder of the
+probability and $0$ for the holder of the truth. $\square$ (`run.py` §12.)
 
 **Her own market.** Let a trader of the list have worth bounded below along the run. Not exploiting, its worth is bounded above, by some $C$; its
 gain over the first $n$ days is at most $C$ plus its initial worth's bound, so the average gain per day has limit superior at most $0$. $\square$ The
 statement is about trades at her market's prices by traders of the list. It is not a statement about the bettors of $\mathfrak F$, or about bettors
 against offers read from her price by a threshold, which is what Target T1 would have to add.
 
-## 16. Proposition Ec (by her own expectations, on classes) †
+## 16. Proposition Ec (by her own expectations, on classes) [R2†]
 
 Fix $\kappa\in\mathcal K$; $\mathcal A^\kappa$, $\mathcal R^\kappa$ are the starts of class $\kappa$, each infinite by hypothesis. $\mathbf 1[k\in\kappa]$
 is a record atom entered before his draws of $k$. *His side.* The proof of the page's Proposition Am (its proofs, §5) uses of a configuration only that
@@ -508,20 +536,23 @@ rest is §7 (c). *Pooled.* For classes that partition the episodes the identity 
 $\langle x\rangle^{\mathcal A}_n-\langle x\rangle^{\mathcal R}_n=\sum_\kappa s^\kappa_n(\langle x\rangle^{\mathcal A^\kappa}_n-\langle x\rangle^{\mathcal
 R^\kappa}_n)+o(1)$ with shares $s^\kappa_n$ summing to $1$, gives the largest of the bounds. $\square$
 
-*A class generated by his action* (`run.py` §7). Under both kinds of start her regret is a fair coin $z$; the bit $m$ is $z$ on the A-starts and $1-z$
-on the R-starts. The law of her regret is the same on both samples, $D_{\mathrm{Reg}}=0$; on the class $m=1$ the regret is $1$ on every A-start and $0$
-on every R-start. Membership is not fixed before the coin, the indicator's averages do not balance between like occasions, and the step "balance on the
-class" has no meaning. *The four cells, declared.* With $\mathcal K$ the four cells of the instance of §7, the securities $\tfrac12$ are wrong by
-$\tfrac12$ on each cell, so the hypothesis on her market fails there; and on the cell $(0,0)$ the outcome $D^\kappa_{\mathrm{Reg}}=1$ shows that no
-guarded adviser with (NE⁺) on the cells and tolerance $0$ produces those outcomes.
+*A class generated by his action* (`run.py` §7). Under both kinds of start her regret is a fair coin $z$; the bit $m$ is $z$ on the A-starts and $1-z$ on the
+R-starts. The law of her regret is the same on both samples, $D_{\mathrm{Reg}}=0$; on the class $m=1$ the regret is $1$ on every A-start and $0$ on every
+R-start. The membership frequencies balance: the class has frequency $\tfrac12$ on the A-starts and $\tfrac12$ on the R-starts [R2†]. What fails is that
+membership is not fixed before the coin, so a quantity within the class need not balance, and the step "balance on the class" is not available. Such a class is
+outside the proposition's guarantee; the proposition does not say that no comparison on a class generated after the action can be valid. *The four cells,
+declared.* With $\mathcal K$ the four cells of the instance of §7, the securities $\tfrac12$ are wrong by $\tfrac12$ on each cell, so the hypothesis on her
+market fails there; and on the cell $(0,0)$ the outcome $D^\kappa_{\mathrm{Reg}}=1$ shows that no guarded adviser with (NE⁺) on the cells and tolerance $0$
+produces those outcomes.
 
 ## 17. What is proved, and what is not
 
-Proved here: Propositions S, T, R, X, K, E, Mb, Ad, Rv (for a coordinate at lag $0$), Ch, W, G, Cal, Cd, B, Ec; Lemma C from (W); the application of the
-merged Theorems A and B (a) in Theorem O; the instances. Read by the one outside review, and standing as read: §1; §2 (a); the proof of §7; Lemma C in §8.
-Read by it and repaired since, the repairs unread: §2 (b), (c); §§3 to 6; the instances of §7; the boundary instance of §8. Read by no review: §§10 to 16.
-Not proved: (NE⁺) in Lean, or for a payoff table read from the record with unboundedly many values, or for a growing menu or grid; that her posted
-numbers are her judgment; (Rev) where the outcome exists only if she acts, and the sampling step of Proposition Rv at a later lag; (Src); (Q-NE) for a
-principal not built as a market; (N2′), and (P) of §14; (W) from any list of traders, and that her probabilities are a feature of her prices; whether a
-market unexploited by its traders can produce the boundary instance; Targets T1 and T2 of the statement's §12; additivity of his securities on a day;
-anything about totals, a single episode, or a class the record does not distinguish.
+Proved here: Propositions S, T, R, X, K, E, Mb, Ad, Rv (for a coordinate at lag $0$), Ch, W, G, Cal, Cd, B, Ec; Lemma C from (W); the application of the merged
+Theorems A and B (a) in Theorem O; the instances. Read by the first outside review, and standing as read: §1; §2 (a); the proof of §7; Lemma C in §8. Read by it
+and repaired since, the repairs unread: §2 (b), (c); §§3 to 6; the instances of §7; the boundary instance of §8. Read by the second outside review: §§10 to 16;
+Proposition G and the remark on her own market in §15 stand as read, and the rest stands in its mathematics with the repairs of scope, quantifiers and wording
+listed in `REVIEWS.md`, each marked [R2†] where it was made, and unread. Not proved: (NE⁺) in Lean, or for data that change with the episode or are read from
+the record, beyond the one instance of §10; that her posted numbers are her judgment; (Rev) where the outcome exists only if she acts, and the sampling step of
+Proposition Rv at a later lag; (Src); (Q-NE) for a principal not built as a market; (N2′), and (P) of §14; (W) from any list of traders, and that her
+probabilities are a feature of her prices; whether a market unexploited by its traders can produce the boundary instance; Targets T1 and T2 of the statement's
+§12; additivity of his securities on a day; anything about totals, a single episode, or a class the record does not distinguish.
