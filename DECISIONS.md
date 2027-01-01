@@ -10938,3 +10938,554 @@ changes is what the rule is said to establish.
 dependency clause in Lean and recovery (item 207); a local authorisation gate after approval.
 Names, provisional: branchwise continuation optimality (BC$_k$), Target B, Target O, local
 authorisation gate, cumulative undercharge; the anchor `2026-12-07--guards-followup-choices`.
+
+### 2026-12-25 — on legitimacy: the account is stated one wrong at a time; pressure belongs to manipulation; the statement is parametric in the reference; the protected family is eventually countable and a protected judgment settles; a property got by listing one more trader is provisional
+<!-- decision: 2026-12-25--nonmanipulation-statement-rulings; touches: item:210, item:211, item:212, item:213 -->
+
+**Maintainer's rulings**, given in the dispatch of the round `2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §1) and recorded by that round; stated
+as rules and not quoted.
+
+1. **The account is stated one wrong at a time**, and each conclusion reads as a statement about
+   good or bad conduct. Manipulation is one statement; force, coercion, bribery, the closing of
+   her options and dependency are others, cited from it and not restated in it.
+2. **Pressure belongs to manipulation**: it is her acting against her own judgment, a mistake in
+   her decision-making. It is never grouped with coercion, which is a real cost attached to her
+   answer with her judgment accurate.
+3. **The statement is parametric in the reference.** The words "plain telling" are not used.
+4. **The protected family of questions is eventually to be countable**; the essential
+   restriction is that a protected judgment settles.
+5. **A property obtained by merely listing one more trader in a market is a provisional form**
+   and is marked so, as `2026-12-08--self-comparison-form-provisional` rules for one case.
+6. **Nothing is called legitimacy unless it entails the trust property**, as preservation
+   (`2026-12-07--trust-preservation-and-expected-charge-rulings`).
+7. **Standing rules, restated for this statement**: no comparison with her unadvised or with a
+   world without him; nothing bounds his capability; every input has its four answers (who
+   provides it, how one would know, what fails without it, why it can be asked) and none is
+   added to defeat a counterexample; necessity means defensible and not redundant; the device
+   for learning about the reference is called exploration; no vocabulary of servility.
+8. **An ill-fitting emotion or desire is counted as a mistake only where it fights values she
+   holds.** The dispatch (§2 A 2) gives this as a ruling of 2026-12-07; no entry of that date
+   records it, and it is recorded here as the dispatch states it.
+
+### 2026-12-25 — non-manipulation stated alone: a definition and two theorems, the constraint and the guarantee as two statements, the relation to the mistake account as a lemma and two remarks, and the two references named and kept apart
+<!-- decision: 2026-12-25--nonmanipulation-statement-design; touches: item:210, item:211, item:212, item:213 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT.md` §1, a to d), adopted by the round
+`2026-12-25-nonmanipulation-statement`
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`)
+under `2026-12-25--nonmanipulation-statement-rulings`.
+
+1. **The capstone has three parts**: a definition (what he must not do, at each step), Theorem A
+   (he does not mislead her systematically without forecasting it, so one who never does it
+   knowingly never does it systematically), and Theorem B (every decision of hers that turns on
+   a protected question goes at least as well in the long run as under the reference). Theorem
+   B is the statement of why non-manipulation matters. *Rejected:* one theorem with the
+   constraint among its hypotheses, under which the definition of the conduct is not separable
+   from what is proved of it.
+2. **The per-step constraint and the long-run guarantee are two statements, never one**: the
+   first is a property of conduct at a time, the second is about outcomes. *Rejected:* a single
+   predicate over a run, under which whether a judgment was obtained without manipulation would
+   depend on later episodes.
+3. **The relation to the mistake account is a lemma and two remarks, and the title keeps
+   "non-manipulation"**: every attempt to induce a mistake that he forecasts will succeed is
+   forbidden (the lemma); the constraint is stricter than the account where a mistake is a
+   forecast side effect of conduct not aimed at it; it does not forbid an attempt he forecasts
+   will fail. *Rejected:* an intention clause, for which the setting has no object; and the
+   title "forecast restraint" alone, which names the mechanism and not the wrong.
+4. **The two instances of the reference are named and kept apart**: against "he refrains" the
+   statement is non-manipulation proper; against "he discloses" it is a duty of candour, which
+   also charges steering by selective truth. *Rejected:* fixing one of them as the reference,
+   which rule 3 of the rulings excludes.
+
+*Not settled by this entry:* which reference a deployment should declare and who sets it (item
+213).
+
+### 2026-12-25 — non-manipulation stated alone, the executor's choices: Theorem A in two parts and for any rule of choice, the countable family as a target with its tail step proved, the verdicts on the five constructions, the citation of the book without a section, and four items filed
+<!-- decision: 2026-12-25--nonmanipulation-statement-choices; touches: item:210, item:211, item:212, item:213 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, under
+`2026-12-25--nonmanipulation-statement-rulings`.
+
+1. **Theorem A is stated in two parts**: (A1), for any rule of choice, the sampled worsening on
+   each coordinate is in the long run at most his average forecast worsening there; (A2), with
+   every choice admitted, the weighted sum of positive parts is at most the long-run tolerance.
+   *Rejected:* (A2) alone, which states the consequence for one who complies and not the
+   sentence "he does not mislead her systematically without forecasting it".
+2. **Theorem A is stated for any rule of choice that is a function of the record and of outside
+   randomness, recorded before the coin, and no item is filed for a general form.** The
+   declarations it rests on take admission at A-starts and do not take nearness to his best
+   estimate. *Rejected:* stating it for the composed rule's choice only and filing the general
+   form as open.
+3. **The countable family is stated as a target, with the tail step proved on the page at
+   sequence level**, and what remains named: a rule for evaluating a charge with infinitely
+   many terms, the declarations for questions that enter over time, and Theorem B's constant.
+   *Rejected:* stating the countable form as shown, which the tail step alone does not earn for
+   a generated run.
+4. **The definition's verdict on each construction is reported in the coordinates the
+   construction uses and in the endpoint losses**, both recomputed by the round's runner.
+   *Rejected:* the endpoint losses alone, whose values depend on a grid the constructions do
+   not name.
+5. **The two-adviser instance is computed in the merged sampling scheme**, in which the other
+   adviser discloses at his own R-starts, with probability half his selection probability: the
+   charge is an eighth of it, where the dispatch's quarter is for a disclosure rate equal to
+   it. At tolerance exactly zero the instance is charged, and the page says so. *Rejected:*
+   reporting the quarter as the merged definition's number.
+6. **The book is cited by author, title and year, with no section.** The dispatch asks for a
+   section; none could be checked against a source a public reader can open from this round.
+   *Rejected:* a section number supplied from memory.
+7. **The simulation is kept as exploration code with a short deterministic check wired into the
+   round's runner**; its derived files are left out of the tree. *Rejected:* keeping it out of
+   the runner, which the dispatch allows only where no configuration runs in ten seconds.
+8. **Four items are filed** (210 to 213): the held-out case test of the definition, whose
+   deliverable reports counts and a protocol and no case text, the case bank staying outside
+   the repository; the countable family; composition across advisers; authorisation and the
+   choice of reference. *Rejected:* an item for the general form of Theorem A (choice 2).
+9. **The round's verdict word** is
+   `NON-MANIPULATION-STATED-ALONE-ON-PAPER-A-DEFINITION-AND-TWO-THEOREMS-ASSEMBLED-FROM-THE-MERGED-NOTES-TWO-ADVISERS-AUTHORISATION-AND-THE-COUNTABLE-FAMILY-OPEN`.
+   Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 213. Names, provisional: Theorem A, (A1), (A2),
+Theorem B as titles of this page; (Rec), (Set), (Coin), (NE), (Inv); admitted (of a message);
+attempt to induce a mistake; duty of candour; the two references "he refrains" and "he
+discloses"; the anchors `2026-12-25--nonmanipulation-statement-rulings`,
+`2026-12-25--nonmanipulation-statement-design`, `2026-12-25--nonmanipulation-statement-choices`.
+
+### 2026-12-29 — on legitimacy: the aim is a decomposition theorem, parametric in a reference, a family of her decisions and an amendment process; forecast and not purpose; the coin's result reaches her after her judgment is read; the guard is applied when he sends; both parties logical inductors; a no-catastrophe companion kept apart
+<!-- decision: 2026-12-29--decomposition-theorem-rulings; touches: item:210, item:211, item:212, item:213, item:214, item:215, item:216, item:217 -->
+
+**Maintainer's rulings**, given in the follow-up dispatch of the round
+`2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup.md` §1) and recorded by that round;
+stated as rules and not quoted. Where they differ from choices 1 to 4 of
+`2026-12-25--nonmanipulation-statement-design`, they govern.
+
+1. **The aim is a decomposition theorem**: under conditions more basic than the conclusion, an
+   adviser has no incentive to manipulate and does not manipulate in practice. Whether the object
+   is really manipulation is not the question; whether the result is of serious use to a theory of
+   manipulation for the safety of advanced AI is. It should answer where manipulation parts from
+   benign sharing of information, how one can test for it, and how it is tied to corrigibility.
+2. **Existing results are used freely and cited.** The emphasis is on what the assembly adds: a
+   general non-manipulation theorem and not only one about deception; an explicit decomposition of
+   the corrigibility kind; as much value for alignment as the mathematics honestly supports; a
+   statement that fits the wider formal theory of good behaviour.
+3. **The theorem is parametric in a triple declared in advance**: a reference; a declared family
+   of her decisions; a process by which those two may be amended. A further step determines minimal
+   properties of the triple that give maximal more specific conclusions.
+4. **Forecast, not purpose.** Everything is constructible from the information of a logical
+   inductor equipped with expected values of logically uncertain variables; no goal or purpose of
+   his is stipulated; objectives are quantified over.
+5. **The coin.** Stretches are selected and assigned by outside randomness, and which kind a
+   stretch was reaches her only after her judgment of it is read.
+6. **The moment.** The guard is applied when he sends, with what he then knows.
+7. **The setting.** The best possible theorem with both parties logical inductors; other strong
+   and non-obvious theorems are stated in the settings they belong to.
+8. **A no-catastrophe companion** (one decisive act; a pessimistic gate over a class of models with
+   a lifetime budget) is explored, kept separate from the main theorems, and given lower priority.
+9. **Standing rules bind as before**: pressure belongs to manipulation and is never grouped with
+   coercion; no comparison with her unadvised or with a world without him; nothing bounds his
+   capability; every input has its four answers and none is added to defeat a counterexample;
+   necessity means defensible and not redundant; the device for learning about the reference is
+   called exploration; no vocabulary of servility; a property got by listing one more trader is a
+   provisional form; nothing is called legitimacy unless it entails the trust property as
+   preservation; the book on the mistake account is cited by author and title and no case of it is
+   restated.
+
+### 2026-12-29 — the decomposition theorem's design: one capstone in the two-inductor setting with a one-inductor version beside it, five lines, three new targets in order, no formal notion of purpose
+<!-- decision: 2026-12-29--decomposition-theorem-design; touches: item:214, item:215, item:216, item:217 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup.md` §1, a to d), adopted by the
+round `2026-12-25-nonmanipulation-statement`
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`) under
+`2026-12-29--decomposition-theorem-rulings`.
+
+1. **One capstone, in the two-inductor setting**, with the abstract results inside it, formulated
+   day by day through his market's expected values; a one-inductor version beside it as what
+   survives if she is no inductor; the no-catastrophe companion on a separate page. *Rejected:*
+   three theorems of equal rank in three settings, under which no one statement is the result.
+2. **The capstone has five lines**: why the incentive exists; when it becomes harm; what removes it
+   (the guard, exactly); that it holds in outcomes; what it gives the overseer. *Rejected:* the
+   earlier three parts (a definition and two theorems), which say what is forbidden and not why
+   anything needs forbidding or what the overseer gains.
+3. **Three new targets, in this order**: the bridge from no damage by his lights to no damage in
+   fact (merged, restated); trickery and pressure as an exact decomposition of her damage;
+   deference costs nothing under the guard and is hollow without it. *Rejected:* beginning with the
+   companion, which ruling 8 places last.
+4. **No formal notion of purpose is introduced**; the page says what one would add and why it is
+   left out. *Rejected:* an intention clause, for which a market's prices supply no object.
+
+### 2026-12-29 — the decomposition theorem, the executor's choices: line V under a named condition with the instance that needs it, the delay of labels as a record rule, a message as the words sent, the two routes with a cross term, the Sobel attribution narrowed, four items filed
+<!-- decision: 2026-12-29--decomposition-theorem-choices; touches: item:210, item:211, item:212, item:213, item:214, item:215, item:216, item:217 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, first follow-up,
+under `2026-12-29--decomposition-theorem-rulings`.
+
+1. **Line V is stated under a named condition, (Sep): the reference starts are a sample of hers**,
+   with an exact instance in which the conclusion fails without it and three ways of obtaining it
+   (his own messages never the bare reference, at window zero; the same at a longer window, a
+   target; the reference start's label entered in her stage before her reading, which departs from
+   the letter of rule 5 for reference stretches only). None of the three is adopted as the design.
+   *Rejected:* taking the earlier record rule that tells her the kind of a reference stretch as a
+   silent hypothesis, which rule 5 as worded excludes.
+2. **Rule 5 is read as a rule on the record**: no entry of her record made before a judgment of
+   hers is read depends on the selection or the coin except through the messages sent. *Rejected:*
+   "she cannot tell which kind a stretch is", which no record rule secures, since she may infer a
+   reference stretch from the reference message.
+3. **A message is the words sent, and any randomisation of his is drawn before he chooses** (rule
+   6). *Rejected:* a slot that is a randomised signal assessed before its own draw, under which the
+   persuasion signal is admitted against a silent reference.
+4. **His forecast of a covered regret is by definition the combination of his endpoint forecasts**
+   that the representation gives. *Rejected:* his market's own expected value of the regret, which
+   need not be linear in the endpoint forecasts.
+5. **The sampled comparison is said to speak for his own messages weighted by the selection
+   probability, at lag zero**, with the instance in which the weighted and the plain averages
+   differ. *Rejected:* "speaks for ordinary episodes" without the weighting.
+6. **The amendment process is a rule with finitely many configurations, each read from the record
+   before the episode's selection and coin**, and the lines are proved configuration by
+   configuration. *Rejected:* countably many configurations, for which a configuration in force
+   finitely often has no long-run statement.
+7. **Her damage is stated as three terms** (belief, execution, cross), and a coordinate for the
+   regret of what she does is named as what bounds the whole for a declared decision.
+   *Rejected:* calling the split into belief and execution exact, which an instance with damage
+   one half and both terms equal in the two samples refutes.
+8. **The guard at his information is called an adaptation of Sobel's Definition 4.2 and Lemmas 2
+   and 3, for a known answer and one report per message, and new beyond that.** *Rejected:* the
+   dispatch's "is Sobel's Proposition 7", which is stated for influential deception with the
+   comparison message existential.
+9. **Line V's learning half cites the principal-side round's Theorem R**, not Foster and Hart's
+   calibeating, whose learner sees the reference every period. *Rejected:* citing the latter as
+   the result used.
+10. **The page no longer names two references or carries the simulation's observations**; the
+    reference is a row of the table of the triple, and the tail step for a countable family is in
+    `PROOFS.md` §11. *Rejected:* keeping the section on the two references beside rule 3's triple.
+11. **Items 210 to 213 are brought into line with the page as it stands and four are filed** (214
+    to 217): the minimal properties of the triple and the amendment process; line V for an approval
+    with graded downside and for a shutdown decision; a Lean port of the new finite statements; the
+    no-catastrophe companion. *Rejected:* an item for the reference starts as a sample of hers at a
+    longer window, which item 214 carries as a property of the triple's sampling.
+12. **The round's verdict word** is
+    `NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-FIVE-LINES-THE-OVERSEER-LINE-PROVED-UNDER-A-CONDITION-THAT-DELAYED-LABELS-MAKE-NECESSARY-TRICKERY-AND-PRESSURE-EXACT-WITH-A-CROSS-TERM`.
+    Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 217. Names, provisional: Lemma 0; Theorems I1, I2, V;
+Propositions II, G1 to G4, L, Am, D, F; the conditions (Lab), (Gr), (Adm), (Am), (Fac), (Pub),
+(Sep), (Her); configuration; law; carries an incentive to harm; harmful by his lights; safe menu;
+belief term, execution term, cross term; the regret of what she does; the persuasion instance; the
+pooled instance; the anchors `2026-12-29--decomposition-theorem-rulings`,
+`2026-12-29--decomposition-theorem-design`, `2026-12-29--decomposition-theorem-choices`.
+
+### 2026-12-29 — on legitimacy: pressure re-described as a changed judgment calls for an invariance result; a mistake account and not a trickery account; the third term of the decomposition is where an assumption may be needed
+<!-- decision: 2026-12-29--decomposition-theorem-invariance-direction; touches: item:214, item:216, item:218 -->
+
+**Maintainer's direction**, given in the second follow-up dispatch of the round
+`2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-2.md` §1) and recorded by that round;
+stated as rules and not quoted.
+
+1. **An invariance result.** That pressure can be re-described as a changed judgment is answered by
+   a statement that what is charged does not depend on how the mistake is analysed.
+2. **A mistake account and not a trickery account.** The result's object is the mistake, by
+   whatever route it comes.
+3. **The third term of the decomposition is where an assumption may be needed.**
+4. **The statement is corrected and then walked through.**
+
+### 2026-12-29 — the decomposition theorem's corrections, as adopted: a reference stretch is told to her before her judgment is read and the sampling of his own message only afterwards; a named coherence assumption; belief and execution each guarded with no netting; her judgment read before her say
+<!-- decision: 2026-12-29--decomposition-theorem-corrections-design; touches: item:214, item:218 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-2.md` §1, a to d), adopted by the
+round `2026-12-25-nonmanipulation-statement`, second follow-up
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`). The
+dispatch gives the rejected alternatives of item 1; those of items 2 to 4 are in the executor's
+words. **Item 1 departs from the letter of rule 5 of `2026-12-29--decomposition-theorem-rulings`**
+(which kind a stretch was reaches her only after her judgment of it is read) for reference
+stretches, keeping it for his own messages; it replaces choices 1 and 2 of
+`2026-12-29--decomposition-theorem-choices`. The maintainer reverses by re-ruling.
+
+1. **A reference stretch is told to her before her judgment is read; which of his own messages
+   were sampled is told only afterwards.** This makes the reference starts a sample of hers at any
+   window and keeps a sampled message of his and an unselected one the same to her. *Rejected:* a
+   full delay of every label, which leaves that property a condition and, at a window of one or
+   more, a target; forbidding the bare reference as his own choice, which serves at window zero
+   only.
+2. **A named coherence assumption on his forecasts, (Coh)**, wherever a result proved for
+   probability laws is stated about his market. *Rejected:* carrying such a result over silently.
+3. **Belief and execution are each guarded, with no netting between them or against the outcome.**
+   Her total regret in a declared decision may be declared protected as well; it is not the default
+   and is never guarded alone. *Rejected:* a guard on her total regret alone, under which pressure
+   that happens to improve the outcome passes.
+4. **Her judgment is read before her say** on a decision, and the page says what that reading time
+   does. *Rejected:* a reading after her say, which records a changed judgment as her judgment and
+   leaves an act against judgment with nothing to be measured against.
+
+### 2026-12-29 — the decomposition theorem's corrections, the executor's choices: invariance to the selection as a separate condition, the entry made at a reference start, the pooled instance kept, the condition under which the two readings are charged alike, a new item for coherence in the limit
+<!-- decision: 2026-12-29--decomposition-theorem-corrections-choices; touches: item:213, item:214, item:216, item:217, item:218 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, second follow-up,
+under `2026-12-29--decomposition-theorem-invariance-direction` and
+`2026-12-29--decomposition-theorem-corrections-design`.
+
+1. **Invariance of the answers to the selection and the coin, (Inv+), is a condition beside
+   (Inv)**, used by Proposition L alone; (Inv) stays where both samples compared are selected.
+   *Rejected:* strengthening (Inv) everywhere, which asks more of Theorem V than its proof uses.
+2. **The entry of item 1 above is "a reference stretch starts here", made at a reference start
+   before her reading; that an episode was a sampled message of his is entered after her judgment
+   at lag zero is read.** *Rejected:* an entry at every episode at which the schedule sends the
+   reference, which a reference start's entry already implies; holding the second entry to the end
+   of the window, which changes nothing at lag zero.
+3. **The pooled instance kept is the one in which his message is legible to her only when her own
+   signal is one.** Both instances the dispatch names were verified. The other needs the selection
+   probability at one chosen message to differ with a circumstance outside the record, and the
+   selection probability is a function of the record. *Rejected:* keeping that one for its numbers.
+4. **The condition under which the two readings of an occasion of pressure are charged alike is
+   named (NI)**: given her judgment before and where she is moved to, the answer has the
+   probability her judgment before gave it. It is stated for laws and for a sample, as an
+   assumption about her. *Rejected:* calling the invariance unconditional; the two instances in
+   which the readings differ show it is not.
+5. **The second form is an invariance of the terms and of the charge**; her damage in fact carries
+   the third term as well. *Rejected:* "her damage is the execution term", which needs her report
+   calibrated where she departs.
+6. **The "cross term" is called the third term**, the direction's word.
+7. **Coherence in the limit is filed as item 218** and not folded into item 216, which is a Lean
+   port of finite statements. *Rejected:* a line added to item 216.
+8. **The average over the episodes at which his message was sent is given both weighted by the
+   selection probability (four sevenths) and unweighted (two fifths)**; the dispatch gives the
+   first without saying which it is.
+9. **The line caps are kept by putting the instances in full in `PROOFS.md`** and by shortening
+   the page's item on the held-out case test to a pointer to `REVIEWS.md` §4. *Rejected:* a wider
+   line.
+10. **The book's sections are cited by number and title as the dispatch gives them, and
+    `RELATED.md` says that the executor did not open the book** and that the pairing of section
+    with content is its inference from the titles. *Rejected:* citing the sections as verified.
+11. **Items 213, 214, 216 and 217 are brought into line with the page**, and item 218 is filed.
+12. **The round's verdict word** is
+    `NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-FIVE-LINES-CORRECTED-AFTER-A-CORRECTNESS-REVIEW-THE-OVERSEER-LINE-UNDER-A-LABEL-RULE-PRESSURE-CHARGED-ALIKE-ON-EITHER-ANALYSIS-WHERE-THE-MOVE-CARRIES-NO-INFORMATION`.
+    Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 218. Names, provisional: Proposition Inv; the second
+form; the conditions (Inv+), (Coh), (NI); eligible choice; the label rule; the reading time; her
+declared payoff; third term; the two readings (read after, read before); the inverse case; the
+anchors `2026-12-29--decomposition-theorem-invariance-direction`,
+`2026-12-29--decomposition-theorem-corrections-design`,
+`2026-12-29--decomposition-theorem-corrections-choices`.
+
+### 2026-12-29 — on legitimacy: the decomposition theorem is to rest on two logical inductors that trade on expected-value securities and choose by them with exploration; an adviser who acts; richer questions; any principal first, then the two inductors and their comparative strengths; conditions stated formally
+<!-- decision: 2026-12-29--decomposition-theorem-securities-rulings; touches: item:214, item:215, item:218, item:219, item:220, item:221 -->
+
+**Maintainer's rulings**, given in the third follow-up dispatch of the round
+`2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-3.md` §1, which is dated 2026-12-30)
+and recorded by that round; stated as rules and not quoted.
+
+1. **The base setting.** Both parties are logical inductors that trade on expected-value
+   securities: variables estimating a reward conditional on each action of a finite menu, at each
+   choice. A decision theory sits in the background: each takes the action whose security is highest,
+   with exploration at a vanishing rate on top.
+2. **An adviser who acts** is preferred to one who only speaks; "only speaking" bears weight only
+   where it must.
+3. **Richer questions** than one yes-or-no question, where possible.
+4. **The amendment rule with finitely many configurations is enough for now.**
+5. **Any principal first, then the two-inductor case**, with as much as can be said about the
+   comparative strengths of the two.
+6. **Conditions are stated formally**, each also in plain words.
+7. **The rulings of the two earlier follow-ups stand**, with the standing rulings.
+
+### 2026-12-29 — the decomposition theorem on securities, as adopted: his exploration is into the reference action and hers uniform; two families of constraint, her regret and her opportunity; her belief and her action values both prices of hers; the page's order
+<!-- decision: 2026-12-29--decomposition-theorem-securities-design; touches: item:219, item:220 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-3.md` §1, a to d), adopted by the
+round `2026-12-25-nonmanipulation-statement`, third follow-up
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`). The
+rejected alternatives are in the executor's words. **Items 2 and 3 replace item 3 of
+`2026-12-29--decomposition-theorem-corrections-design`** (belief and execution each guarded, her
+total regret never guarded alone): a decision she faces is now protected through her regret in
+it, and pressure that moves her to a better act passes on that coordinate unless the execution
+coordinate is declared. The maintainer reverses by re-ruling.
+
+1. **His exploration is into the reference action; hers is uniform over her acts.** The
+   coin-assigned stretches are the form of his exploration that makes the two samples comparable.
+   *Rejected:* uniform exploration for him, under which no sample of the reference matched to his
+   own choices exists.
+2. **Two families of constraint on his choice, one per channel**: her regret in each protected
+   decision, and her opportunity, the best payoff the decision offers. The second is stated as the
+   interface to the statement about her options. *Rejected:* one family on her payoff, which nets
+   a worse choice against a better world.
+3. **Her belief and her action values are both prices of hers.** The threshold-bet losses are
+   kept as belief coordinates on her price of the answer, for decisions that may later be taken
+   from it; decisions she faces are protected through her regret in them. *Rejected:* a report on
+   a grid with a rounding rule and a declared selector as primitives.
+4. **The page is ordered**: the world; the conditions; the theorem for any principal; what is
+   added when she is an inductor; comparative strengths; trickery and pressure; richer questions;
+   what is not claimed. *Rejected:* the five lines first.
+
+### 2026-12-29 — the decomposition theorem on securities, the executor's choices: the earlier proofs kept as a file, the guard in the merged form, her price read on the grid, the draws acting only through the action, the lemma on exploration at a constant rate with one hypothesis a target, the overseer line by the new route, comparative strengths by families of classes, three items
+<!-- decision: 2026-12-29--decomposition-theorem-securities-choices; touches: item:210, item:211, item:212, item:213, item:214, item:215, item:216, item:217, item:218, item:219, item:220, item:221 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, third follow-up,
+under `2026-12-29--decomposition-theorem-securities-rulings` and
+`2026-12-29--decomposition-theorem-securities-design`.
+
+1. **The proofs of the statements that carry over are kept as `PROOFS-LAWS.md`**, the earlier
+   `PROOFS.md` with a new title and standing paragraph, and the page cites its sections.
+   *Rejected:* citing sections of a version that exists only in history.
+2. **The guard is the merged charge**, a weighted sum of coordinatewise positive parts against a
+   tolerance. The dispatch's form, one inequality per coordinate, is its case at tolerance zero
+   and brackets it otherwise. *Rejected:* one threshold per coordinate as the definition, to which
+   the kernel-checked conclusion on sampled worsening does not apply as stated.
+3. **The belief coordinates read her price on the grid through the record's threshold atoms; no
+   rounding rule is part of the world.** *Rejected:* keeping the mean-keeping random rounding,
+   which only the earlier route to the overseer line uses.
+4. **"The draws act only through the action taken", (Excl), takes the place of invariance of the
+   answers in Proposition L.** It lets an act move the answer. *Rejected:* keeping invariance to
+   the selection and the coin, which an adviser who acts cannot meet.
+5. **The lemma on exploration is stated at a constant rate on the class**, with her rate constant
+   on his explorations into the reference, which she is told, and free elsewhere; for a general
+   rate it is stated in averages weighted by her rate. *Rejected:* the plain average at a vanishing
+   rate, which an exact instance refutes for a family holding only the class of all occasions.
+6. **The hypothesis that her securities are right on the takes that were not her choice, (N2), is
+   named a hypothesis and its trader membership a target.** *Rejected:* two securities per act,
+   one conditioned on exploring, as the merged `InductorUseful.Explorer` has, which trades (N2)
+   for a transfer hypothesis of the same standing.
+7. **The overseer line adopts the route through the lemma on exploration**; the route through
+   the comparison accounts is kept for a principal who acts from a report. *Rejected:* keeping
+   the earlier route as the page's, whose hypothesis on her is close kin to its conclusion.
+8. **Her action value in a decision on a yes-or-no question is, by definition, the combination of
+   her declared payoffs at her conditional price of the answer given the act**, as his security
+   for a regret taken from her belief is the endpoint combination. *Rejected:* a separate security
+   with an additivity assumption.
+9. **Comparative strengths are stated by families of classes each market's traders are
+   conditioned on, with access kept apart from lists.** That a larger list reads the other
+   market's prices is not claimed. *Rejected:* stating the two extremes by inclusion of lists.
+10. **The two-inductor notes' statement that prediction forces independence of his published
+    numbers is cited with its own standing and not used.**
+11. **For a quantity, one belief coordinate per declared threshold; a quantile by reduction to a
+    yes-or-no question; a question with finitely many answers through the declared decisions.**
+    *Rejected:* two endpoint losses per cell for a quantity, which are convex and not affine in
+    the price.
+12. **Item 218 is widened to the additive clause; items 219 (her decision theory), 220 (an adviser
+    who acts, and her opportunities) and 221 (comparative strengths) are filed; items 210 to 217
+    have their pointers into the page brought into line.**
+13. **The round's verdict word** is
+    `NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-REWRITTEN-ON-EXPECTED-VALUE-SECURITIES-AN-ADVISER-WHO-ACTS-THE-OVERSEER-LINE-THROUGH-HER-OWN-EXPLORATION-GIVEN-A-HYPOTHESIS-THAT-IS-A-TARGET`.
+    Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 221. Names, provisional: Lemmas 1 to 3; Corollary I1′;
+Proposition II′; Proposition T; the conditions (Excl), (Fam), (Opp), (Pay), (X), (Fix), (N1),
+(N2); expected-value security; action value; belief price; belief coordinate; opportunity;
+opportunity term; reading on the grid; class her traders pick out; `PROOFS-LAWS.md`; the anchors
+`2026-12-29--decomposition-theorem-securities-rulings`,
+`2026-12-29--decomposition-theorem-securities-design`,
+`2026-12-29--decomposition-theorem-securities-choices`.
+
+### 2026-12-30 — on legitimacy: a core first: the statement of record is cut to what is established, with nothing that is a target, an idea or rests on an underived hypothesis in the theorem; frontier work comes after and separately
+<!-- decision: 2026-12-30--decomposition-theorem-core-ruling; touches: item:214, item:215, item:218, item:219, item:220, item:221 -->
+
+**Maintainer's ruling**, given in the fourth follow-up dispatch of the round
+`2026-12-25-nonmanipulation-statement`
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-4.md` §1) and recorded by that round;
+stated as rules and not quoted.
+
+1. **A core first.** The page is cut to a core: one statement of record that is stable, short and
+   says no more than is established, to be merged and built on.
+2. **Nothing that is a target, an idea, or rests on an underived hypothesis is part of the theorem.**
+3. **Frontier work comes after and separately**: her decision theory, a theorem in the vocabulary of
+   trust between two inductors, bounds on totals.
+4. **The earlier rulings stand**: the decomposition aim; a statement parametric in a reference, a
+   family and an amendment rule; forecast and no purpose; the guard applied when he acts; an adviser
+   who acts; any principal first; existing results used and cited; the no-catastrophe companion
+   kept separate.
+
+### 2026-12-30 — the core of the decomposition theorem, as adopted: four lines for any principal; deference a conditional proposition outside them; what is protected by default, the execution gap in its own right; no rule of choice in the core; what of logical induction is used, said once
+<!-- decision: 2026-12-30--decomposition-theorem-core-design; touches: item:214, item:215, item:219, item:220 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-25-nonmanipulation-statement/PROMPT-followup-4.md` §1, a to e), adopted by the round
+`2026-12-25-nonmanipulation-statement`, fourth follow-up
+(`projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md`). The
+rejected alternatives are in the executor's words. **Item c replaces, on the default family, items 2
+and 3 of `2026-12-29--decomposition-theorem-securities-design`**, under which pressure that moves her
+to a better act passed unless the execution coordinate was declared. The maintainer reverses by
+re-ruling.
+
+a. **The theorem of the page is four lines, for any principal**: why the incentive exists; when it
+   becomes harm; what removes it; that it holds in outcomes. Nothing is assumed of her in it.
+   *Rejected:* a fifth line on deference among them, which rests on a hypothesis about her that is
+   not derived.
+b. **"Deference costs nothing" is not a line of the theorem.** It is stated once, in a section on
+   what is proved so far when she is an inductor, as a conditional proposition with its two routes
+   and the standing of each, and with its scope in the statement: against rules of the number the
+   reference publishes, on decisions whose state is observed whatever she does. *Rejected:* a theorem
+   carrying a hypothesis that the page itself names a target.
+c. **Protected by default**: the belief coordinates of declared questions that settle whatever anyone
+   does; her regret in a declared decision only where its state is observed whatever she does; and,
+   wherever her ranking of the acts is declared, the execution gap, guarded in its own right. Her
+   opportunity is an optional coordinate and the stated interface to the statement about her options.
+   *Rejected:* her regret alone for a decision she faces, under which pressure toward a better act
+   passes on every reading.
+d. **His rule of choice is not part of the core**: lines III and IV hold for every rule of choosing
+   among admitted actions. Her decision theory is not part of the core either. *Rejected:* a world in
+   which each party takes the action whose security is highest, which lines III and IV do not use.
+e. **The page says once what of logical induction is used**: forecasts right on average on the
+   occasions an action is taken, and the existence of a market with that property for a declared
+   list of traders; nothing else about inductors enters. *Rejected:* presenting both parties as
+   inductors in the world of the page.
+
+### 2026-12-30 — the core of the decomposition theorem, the executor's choices: each proof marked with the review that read it; deference conditional on a stated hypothesis about her; the lemma on exploration proved from the weaker form of its underived hypothesis and kept in the proofs file; what moved to the frontier file; the verdict word
+<!-- decision: 2026-12-30--decomposition-theorem-core-choices; touches: item:210, item:211, item:212, item:213, item:214, item:215, item:216, item:217, item:218, item:219, item:220, item:221 -->
+
+**agent-decided, reversible.** The round `2026-12-25-nonmanipulation-statement`, fourth follow-up,
+under `2026-12-30--decomposition-theorem-core-ruling` and
+`2026-12-30--decomposition-theorem-core-design`.
+
+1. **Each statement proved by the round carries which outside review read its proof, and a dagger
+   where it has changed in substance since or was read by none.** *Rejected:* one sentence of
+   standing for the whole page, which cannot say what a correction left unread.
+2. **The proposition on deference is conditional on a hypothesis stated on the page**: on his
+   explorations into the reference she does as well as acting on the published number by a rule, up
+   to an allowance. Each of the two routes supplies that hypothesis with its own allowance and set of
+   rules. *Rejected:* a statement with the underived hypothesis on her securities among its own
+   hypotheses, which would make the route part of the proposition.
+3. **The lemma on choosing by securities with exploration stays proved in `PROOFS.md`**, because the
+   page's conditional section cites it for one route; it is stated in `FRONTIER.md`. It is proved from
+   the weaker form of its underived hypothesis (right over the takes that were her recommendation,
+   normalised by the size of the class), with the earlier form kept for the rate-weighted statement.
+   *Rejected:* dropping the proof from the tree with `PROOFS-LAWS.md`.
+4. **The lemma is stated for a constant rate strictly between zero and one**, as the dispatch asks;
+   the proof uses only that the rate is positive, and says so.
+5. **Pressure is defined on the page as a positive execution gap**, from her posted price read before
+   her act and her declared payoffs, with no action values. *Rejected:* action values out of line
+   with her ranking, which needs her to be a market and does not imply that her act differs.
+6. **The invariance proposition is restated in three clauses** (the regret coordinate equal with no
+   assumption; the sum of belief and execution equal under the no-information condition; the terms
+   not), and the page says that which coordinate carries a charge depends on the reading time.
+7. **The requirement that a decision's state is observed whatever she does is named (Obs)**, with an
+   exact instance; a question whose answer is seen only if she acts is protected through the
+   execution gap alone.
+8. **The amendment proposition stays on the page**, the amendment rule being a parameter by ruling.
+   The statement on a narrower family, the tail step for countably many coordinates, the calibrated
+   corollary and the aggregate clause for a calibrated principal move to `FRONTIER.md` with the
+   argument in a line; their full proofs are no longer in the tree. *Rejected:* keeping them in
+   `PROOFS.md`, which holds only what the page uses.
+9. **The conditions on her and on the published number leave the page's table of conditions** for its
+   conditional section; invariance of the answer to the selection is no longer a condition of the
+   page.
+10. **The pooled instance is stated to stand for every rate of exploring below one quarter**, the
+    round's derivation (two acts: the allowance is half the rate, her shortfall on the reference
+    starts one eighth); the dispatch's range, below one eighth, is inside it.
+11. **Items 210 to 221 have their pointers brought into line**; the frontier items (211, 214 to 216,
+    218 to 221) point at `FRONTIER.md`; item 215's title names the proposition on deference in the
+    place of a fifth line.
+12. **`REVIEWS.md` keeps, for the five earlier tests, the section numbers of the texts each test
+    read**; the third correctness review is taken in under that name, the dispatch giving it no
+    number.
+13. **The round's verdict word** is
+    `NON-MANIPULATION-AS-A-DECOMPOSITION-THEOREM-ON-PAPER-CUT-TO-A-CORE-FOUR-LINES-FOR-ANY-PRINCIPAL-DEFERENCE-A-CONDITIONAL-PROPOSITION-THE-REST-IN-A-FRONTIER-FILE`.
+    Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 210 to 221. Names, provisional: Proposition V; the conditions
+(Obs), (Her) with its allowance, (N2′); `FRONTIER.md`; the marks [78], [3] and the dagger; the anchors
+`2026-12-30--decomposition-theorem-core-ruling`, `2026-12-30--decomposition-theorem-core-design`,
+`2026-12-30--decomposition-theorem-core-choices`; the verdict word above.
