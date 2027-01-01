@@ -63,6 +63,36 @@ continuations, nothing about their value.
 The results each layer rests on, stated at theorem level with their strength labels,
 are collected on the [Theorem Spine](Theorem-Spine).
 
+## One relation across the lines
+
+> **Status — Aspirational.** An orienting reading of how the lines relate. It
+> supplies no definition and no claim; each line's statements keep their own
+> vocabulary.
+
+A reasoner *endorses* a process when it would take that process's conclusions as
+its own on learning them, and the process is *legitimate* when that endorsement
+is merited: legitimacy stands to endorsement as good stands to utility
+(“Meaning and Agency”, in [Sources](Sources)). Read through that pair, the lines
+ask when endorsement between a person and a more capable reasoner is warranted,
+in each direction, and what keeps the process that produces it from being
+corrupted.
+
+| variation on the pair | where it is studied |
+|---|---|
+| a bounded reasoner taking a better-informed process's conclusions as its own | [Deference](Deference), with Total Trust and Value as candidate mathematical faces on [Logical Induction and Deference](Logical-Induction-and-Deference) |
+| a capable reasoner continuing to take the person's future corrections as its own | [Corrigibility](Corrigibility) |
+| endorsement obtained against endorsement merited: her judgment is legitimate when the adviser did nothing to corrupt it | [Legitimacy](Legitimacy) |
+| what merit answers to when the standards themselves change | [Normativity](Normativity) |
+| a reasoner endorsed by its own prior | decision theory, `projects/decision-theory/` |
+
+The pair describes what passes through someone's judgment. Authority, force,
+lost opportunity, and the record of what is owed are conditions on the
+interaction around that judgment, and [Corrigibility](Corrigibility),
+[Legitimacy](Legitimacy) and [Diachronic Answerability](Diachronic-Answerability)
+state them in their own terms. Endorsement here is an attitude toward a process;
+on [Normative Record and Inquiry](Normative-Record-and-Inquiry) an endorsement is
+a content's membership in a stance.
+
 ## Current mathematical shape
 
 Let `S` be public pre-action states, `D` public burdens, and `A` a finite response
