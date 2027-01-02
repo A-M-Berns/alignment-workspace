@@ -177,7 +177,8 @@ cell's one-sided constants (`cell_pm` through `subLin_scale`), at most $M\sum_c|
 sharpens OP §4's $H_n\ge-(C+\gamma W_n+2L_n)$ by the factor two.
 
 **Proposition P (the act guard)** *(proved here)*. **The act guard** with tolerance $\tau^g_k$: he takes a conduct only if $g_c\le\tau^g_k$ on every
-live cell $c$ of its menu; with the rule of Q2, $\bar\tau^g_k=\max(\tau^g_k,\text{the least worst gap on his menu})$. Under (NS) for these cells, at
+live cell $c$ of its menu; with the rule of Q2, $\bar\tau^g_k=\max(\tau^g_k,\text{the least worst gap on his menu})$, the least being taken among
+the conducts the guard on her prices admits where that guard is kept too (the order, prices first, is a choice). Under (NS) for these cells, at
 every occasion but the finitely many whose realised cell was not live, $g_k\le\bar\tau^g_k$. *Proof.* The gap is a function of the cell; Lemma N
 (OP-PROOFS §5) is for any finite family of cells. $\square$ **Nothing settles**: his prices of the cells, her posted prices and her act are all that
 is read; neither (NE-A) nor any price of his for a sentence $S_a$ is used.
@@ -254,7 +255,8 @@ reversible: the act guard with the rule of Q2. *Rejected:* the merged gap coordi
 **(5) Readings** *(the sections as OP-RELATED §1 gives them; no text opened; each a reading)*. §4.7 (two ways pressure works): *her judgment is changed
 for a time* is read by the spread guard with the sentences settled by her later verdict; *she acts against a judgment she keeps* by the act guard.
 §7.9 (giving in as reacting as though the incentive were larger than it is): her price of $S_c$ above his, which holds the incentive as it is
-*(exact: a small incentive, his prices $(\tfrac12,\tfrac12)$, hers $\tfrac14\to1$ on "take": value $\tfrac38$)*. §4.9 (an offer is manipulative only
+*(exact: a small incentive, his prices $(\tfrac12,\tfrac12)$, hers $\tfrac14\to1$ on "take": value $\tfrac38$; as a spread, $-\tfrac12\to1$ against
+his $0$: value $\tfrac32$)*. §4.9 (an offer is manipulative only
 where it induces that; honest bargaining is not): **an honest incentive and an honest argument pass** *(exact: her prices $(\tfrac14,\tfrac34)$ before,
 his $(\tfrac34,\tfrac14)$, hers after $(\tfrac34,\tfrac14)$, "take" taken: every sentence, the spread and the act have value $0$)*. §4.8 is listed there
 with no content and is read against nothing here. **A real cost for refusing, with her judgment accurate, has the numbers of the honest incentive and

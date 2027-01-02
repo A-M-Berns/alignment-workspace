@@ -308,6 +308,8 @@ def q4_act(rng):
     Jh = {"take": F(1), "pass": F(0)}
     check("Q4 over-reaction to a small incentive: 'take' 1/4 -> 1 against his 1/2, guard value 3/8",
           guard_value(Jm["take"], Jh["take"], X["take"]) == F(3, 8))
+    check("Q4 the same as a switch spread: -1/2 -> 1 against his 0, guard value 3/2",
+          guard_value(Jm["take"] - Jm["pass"], Jh["take"] - Jh["pass"], X["take"] - X["pass"]) == F(3, 2))
 
     # the theorem as the dispatch words it is false: a true statement about the worse act
     Jm = {"b": H, "c": F(1, 4)}
@@ -400,12 +402,44 @@ def q4_act(rng):
     check("Q4 (3) settled value of the first-ranked act less that of her act = gap + error there - error on her act", ok)
 
 
+# ---------------------------------------------------------------- STATEMENT.md
+
+def statement_instances():
+    # §2 clause 3: a partial lie passes clause 1
+    pm, Xv, said = F(1, 5), H, F(3, 10)
+    check("S §2 partial lie: her price 1/5 -> 3/10 toward his 1/2 has value 0; his stated price is 1/5 from his own",
+          guard_value(pm, said, Xv) == 0 and Xv - said == F(1, 5))
+
+    # §4 without (NE-A): he prices yes at 1 where it comes three times in four; she follows him
+    a = stake(H, F(1) - H)
+    fade = F(3, 4) * (-a) * (1 - 1) + F(1, 4) * (-a) * (0 - 1)
+    check("S §4 without (NE-A): his price 1, hers 1/2 -> 1, value 0; the bet against her move earns 1/4 an occasion",
+          guard_value(H, F(1), F(1)) == 0 and a == 1 and fade == F(1, 4))
+
+    # §4 without the guard: he talks her out of her own signal (Q1); the bet against her move
+    tot = F(0)
+    for yv in (0, 1):
+        for sig in (0, 1):
+            pr = H * (F(3, 4) if sig == yv else F(1, 4))
+            p1 = F(3, 4) if sig else F(1, 4)
+            a = stake(F(1, 4), H - p1)
+            tot += pr * (-a) * (yv - H)
+    check("S §4 without the guard: the bet against the moves he causes earns 1/4 an occasion at her prices", tot == F(1, 4))
+
+    # §3 the bound of (1) in Instance M under the rule: the bet against her move earns 1/4 = least value / delta
+    a = stake(H, H)
+    fade = F(3, 4) * (-a) * (1 - 1) + F(1, 4) * (-a) * (0 - 1)
+    check("S §3 Instance M under the rule: the bet against her move earns 1/4 an occasion, the bound (1/8)/(1/2)",
+          fade == F(1, 4) == F(1, 8) / H)
+
+
 def main():
     rng = random.Random(20270102)
     q1_window(rng)
     q2_feasible(rng)
     q3_digest()
     q4_act(rng)
+    statement_instances()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1, sort_keys=True))
