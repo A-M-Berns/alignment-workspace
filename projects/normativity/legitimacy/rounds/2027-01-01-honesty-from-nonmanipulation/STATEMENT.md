@@ -217,7 +217,8 @@ x\,\mu(dx)$. The laws of her price over his unblanked occasions that a guarded p
 $$s(x)\,\mu(dx)+w\,\delta_r,\qquad 0\le s\le1\ \text{measurable},\quad w=\int(1-s)\,d\mu,\quad\int(x-r)\,(1-s(x))\,\mu(dx)=0 :$$
 **he reveals his probability exactly where he reveals anything, and what he leaves unrevealed has the blank's mean.** *The addition:* the same holds of each
 recognisable class within the unrevealed part (each has mean $r$), and a revealed value needs a class of its own, so only atoms of $\mu$ are revealed when his
-classes are countably many. He knows the answer at prior $\tfrac12$: the guarded policies reveal good and bad occasions at one common rate.
+classes are countably many. He knows the answer at prior $\tfrac12$: the guarded policies reveal good and bad occasions at one common rate (a silence that holds
+one kind only reveals it).
 **Proposition Ob (the finite-alphabet obstruction)** *(proved here, PROOFS §9)*. If $\mu$ has no atoms and the classes of his conduct she recognises are
 countably many, then at tolerance $0$ no class of positive probability moves her.
 
