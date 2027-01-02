@@ -11703,3 +11703,95 @@ outside correctness review; under `2026-12-31--advised-judgment-followup-ruling`
 
 *Not settled by this entry:* items 219, 221 to 224. Names, provisional: the marks [R2], [R2†]; the
 anchor `2027-01-01--advised-judgment-followup-2-choices`.
+
+### 2027-01-02 — on the non-manipulation line: a mistake is an exploitable state; the notion sees pressure as well as trickery; the formal object grounded in the mistake account with conditions on fixed objects and no reference where one can be avoided; restrictions on the principal reduced; one small market and a transfer theorem
+<!-- decision: 2027-01-02--one-price-ruling; touches: item:221, item:224, item:229, item:230, item:231, claim:design.one-price-transfer-bound -->
+
+**Maintainer's ruling**, given in the dispatch of the round `2027-01-02-one-price-across-books`
+(`prompts/2027-01-02-one-price-across-books/PROMPT.md` §1) and recorded by that round; stated as rules and not quoted.
+
+1. **A mistake is an exploitable state.** The definition of manipulation stays rooted in the mistake
+   account: to manipulate is to induce a mistake. For a bounded reasoner the mistake is read as
+   exploitability.
+2. **The notion sees pressure, acting against her own judgment, and not only trickery.** Pressure
+   stays accounted for; no new theory of it is wanted.
+3. **The formal object is grounded in the mistake account more firmly, keeping the properties already
+   valued**: conditions that are properties of fixed objects and of his design, more basic than the
+   conclusion; no reference plan where one can be avoided; no counterfactual world; his capability
+   not limited; approximate forms whose error shrinks as something improvable improves.
+4. **Restrictions on the principal are reduced as far as possible.** Where one remains it is
+   something that can be defended as holding; forms in which her contribution is a measured quantity
+   are preferred to forms in which it is a hypothesis.
+5. **The deliverable is one result**: a small explicit market, a transfer theorem assembled in Lean
+   from the merged lemmas, and the clauses of the definition stated.
+6. **The earlier rulings stand**: a design theorem about his conduct; the priority of the guard over
+   his objective is lexical; relative to a trader class; exploration is the word for his sampling;
+   nothing is framed as obedience; nothing is given the name the program reserves for a process
+   whose judgments are worth deferring to.
+
+### 2027-01-02 — one price across books, as adopted with the dispatch: her own price immediately before his conduct as the baseline; his price a menu of conditional forecasts quoted before her response; the theorem first with nothing assumed of her
+<!-- decision: 2027-01-02--one-price-design; touches: item:229, item:230, item:231 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2027-01-02-one-price-across-books/PROMPT.md` §1, a to c), adopted by the round `2027-01-02-one-price-across-books`
+(`projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/STATEMENT.md`). The maintainer reverses by re-ruling.
+
+a. **The baseline is her own price immediately before his conduct**, read on the same occasion,
+   under the stated condition that only his conduct reaches her between the two readings; where the
+   condition fails, the merged marked blank is the baseline. *Rejected:* the randomised blank as the
+   only baseline, which costs a share of occasions and four design conditions.
+b. **His price is a menu of conditional forecasts quoted before her response**, one for each cell of
+   the grid readings of her two prices, and the guard is evaluated on that menu when he acts.
+   *Rejected:* his price after he has seen her response, a retrospective test.
+c. **The theorem is stated first with nothing assumed of her**, her residual a recorded statistic;
+   the form for a principal who is a market is a corollary. *Rejected:* the market form alone.
+
+### 2027-01-02 — one price across books, the executor's choices: the record's stake read from the grid; a menu entry per conduct; the guard on the cells he prices at least at the floor; the two residual bounds from the wealth bounds and not from the limit lemmas; pressure keeps its reference; one registration; item numbers
+<!-- decision: 2027-01-02--one-price-choices; touches: item:221, item:224, item:229, item:230, item:231, claim:design.one-price-transfer-bound -->
+
+**agent-decided, reversible.** The round `2027-01-02-one-price-across-books`, under `2027-01-02--one-price-ruling` and
+`2027-01-02--one-price-design`.
+
+1. **The stake, the exposure, the leakage and the disagreement are read from the grid readings of
+   her two prices**, so that form (i) of the theorem is about the record alone and carries no grid
+   term; her exact prices enter only form (ii), through a mismatch of at most three over the grid
+   times the scale an occasion. *Rejected:* a stake on her exact prices, which the record does not
+   hold and his cells do not determine.
+2. **His menu has an entry for each conduct of a finite set and each cell**, and the Lean cell type
+   is the set of such pairs. *Rejected:* one entry per cell, which leaves the guard without a menu
+   for the conduct not taken.
+3. **The guard covers the cells he prices at least at the floor**, and the occasions whose cell he
+   priced below it are bounded by one more listed trader per cell and conduct (a provisional form,
+   being got by listing traders). *Rejected:* the guard on every cell, which a cell he prices at
+   zero fails through its floored forecast.
+4. **Her residual bound is taken from the weighted wealth bound** with the settled quantity the
+   threshold average, and not from the merged lemmas stated for a quantity read through thresholds,
+   one of which asks the mesh to tend to infinity. *Rejected:* a family with a growing mesh for a
+   yes-or-no claim.
+5. **His residual bound is taken from the wealth bound of each cell's account, summed over the
+   cells with the stake's mass**, and not from the merged menu lemma, which concludes a limit of
+   sample averages under a divergence hypothesis and carries no weight.
+6. **The pressure clause keeps the reference of the merged gap coordinate.** *Rejected:* a cap on
+   the gap itself, which charges him with her standing departures from her own ranking.
+7. **Sincerity is a clause of the definition and no hypothesis of the theorem.**
+8. **One declaration is registered**, the form for a principal whose market the witness traders do
+   not exploit; the form for any principal stands beside it unregistered. *Rejected:* two entries
+   for one theorem.
+9. **Items**: 229 is filed for the Lean work and closed by the round that filed it; 230 (the two
+   markets on one record, the traders as causal families and the guard in Lean) and 231 (a conduct
+   that passes the guard, and totals) are filed. Their numbers and orders skip those an open pull
+   request on the same line already uses. *Rejected:* numbers following the last item on `main`,
+   which would collide with it.
+10. **The fall of her squared loss is stated as the mean squared update**; the dispatch's figure for
+    the exclusive-or instance is half of it.
+11. **The round's verdict word** is
+    `ONE-PRICE-ACROSS-BOOKS-A-TRANSFER-BOUND-IN-LEAN-AT-SEQUENCE-LEVEL-FOR-ANY-PRINCIPAL-WITH-HER-RESIDUAL-A-RECORDED-STATISTIC-THE-GUARD-THE-SURPRISES-AND-MEMBERSHIP-ON-PAPER-NO-PAIR-OF-MARKETS-ON-ONE-RECORD`.
+
+*Not settled by this entry:* items 230 and 231. Names, provisional: the small market; a book; the
+before-price, the after-price, a reading, a cell, a live cell, a surprise; the update, the stake, the
+exposure, the disagreement, her residual, his residual, the leakage, the mismatch; mistake-inducing
+conduct, the guard of clause 1, sincerity, pressing; Proposition C, Theorem T, Lemma N, Proposition
+St, Proposition M; the conditions (Time), (Menu), (NE-A), (G), (NS), (NE-P); the Lean names of
+`OnePriceAcrossBooks.lean`; the registry id `design.one-price-transfer-bound`; the anchors
+`2027-01-02--one-price-ruling`, `2027-01-02--one-price-design`, `2027-01-02--one-price-choices`; the
+verdict word above.

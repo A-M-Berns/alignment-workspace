@@ -22,6 +22,8 @@ work:
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
   - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books}
+  - {kind: decision, ref: 2027-01-02--one-price-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md"]
 author: "@claude-fable-5-2"
 size: M
@@ -61,6 +63,14 @@ a bettor against offers read by a hard comparison of her price to be bounded by 
 the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
 covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
 such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
+
+**What the round `2027-01-02-one-price-across-books` settles and leaves** (`STATEMENT.md` §§3, 4 and `PROOFS.md` §§3, 7 there). For the
+first target, which asks that a bettor's gain against offers read by a hard comparison of her price be bounded by gains of traders whose stakes are
+continuous in her prices: on the occasions his conduct moves her price, any stakes no larger than a multiple of one stake continuous in her two
+prices earn at her recorded prices what they earn at his, up to that multiple of a sum the round bounds, in Lean at sequence level. That is a
+comparison of her book with his under his guard, on the occasions he moves her; it is not the first target, which concerns a bettor of her own
+class with no guard, and it does not say that her book is unexploitable by his class. Left: parts (a) to (d), none for a constructed pair; both
+targets.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

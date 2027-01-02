@@ -351,6 +351,7 @@ of thing this file exists to make visible.
 | `2026-12-30-advised-judgment-and-act` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-30-advised-judgment-and-act/PROMPT.md`) | Claude Fable 5.2 (Anthropic); no subagent | 2026-12-31 |
 | `2026-12-30-advised-judgment-and-act` (first follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-30-advised-judgment-and-act/PROMPT-followup.md`) | Claude Fable 5.2 (Anthropic); no subagent | 2026-12-31 |
 | `2026-12-30-advised-judgment-and-act` (second follow-up) | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2026-12-30-advised-judgment-and-act/PROMPT-followup-2.md`) | Claude Fable 5.2 (Anthropic); no subagent | 2027-01-01 |
+| `2027-01-02-one-price-across-books` | Claude Fable 5.2 (Anthropic), in a session with the maintainer, kept verbatim (`prompts/2027-01-02-one-price-across-books/PROMPT.md`) | Claude Fable 5.2 (Anthropic); no subagent | 2027-01-02 |
 
 Rounds predating this repository's provenance discipline — the consolidation and
 completing passes now frozen under `projects/normativity/consolidation-aug9/` — have

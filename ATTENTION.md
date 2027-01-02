@@ -3919,6 +3919,14 @@ the guard is needed: some bettor of his class that is not in hers has a gain an 
 covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
 such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
 
+**What the round `2027-01-02-one-price-across-books` settles and leaves** (`STATEMENT.md` §§3, 4 and `PROOFS.md` §§3, 7 there). For the
+first target, which asks that a bettor's gain against offers read by a hard comparison of her price be bounded by gains of traders whose stakes are
+continuous in her prices: on the occasions his conduct moves her price, any stakes no larger than a multiple of one stake continuous in her two
+prices earn at her recorded prices what they earn at his, up to that multiple of a sum the round bounds, in Lean at sequence level. That is a
+comparison of her book with his under his guard, on the occasions he moves her; it is not the first target, which concerns a bettor of her own
+class with no guard, and it does not say that her book is unexploitable by his class. Left: parts (a) to (d), none for a constructed pair; both
+targets.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `FRONTIER.md` (§2), `STATEMENT.md` (§6), `PROOFS.md` (§7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `WEAKER.md` (§§1 to 5) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `READING.md` (§6) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
@@ -3977,10 +3985,74 @@ record (a payoff table, a menu or grid that grows), which need further hypothese
 of the proposition on revelation at a rate for a coordinate read at a later lag, the proposition being stated for lag zero. No maintainer decision is
 waited on. Nothing is delivered in Lean.
 
+**What the round `2027-01-02-one-price-across-books` settles and leaves** (`STATEMENT.md` §§4, 6 and `PROOFS.md` §§3, 6 there). For her side
+in the merged library's shape, with another weight than part (a)'s: the weights of an upward and of a downward move of her price between two
+readings are features of her prices of the later day with values in the unit interval, and from non-exploitation of her market by the account
+traders with those weights the profit of the stake that follows her own update is bounded in both directions, in Lean; for any record on which her
+family settles a market exists that none of those traders exploits, in Lean; their membership as causal functions of the record is on paper, from
+the merged proposition on weighted test traders as stated. Left: parts (a) to (d) as they stand.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§3, 3b, 7, 8) and `PROOFS.md` (§§2, 7, 8, 10, 12) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `FRONTIER.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `WeightedBet.lean` and `CalledOffLearner.lean` in `lean/Workspace/Deference/Contrib`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 229. The transfer bound between her book and his in Lean: the identity and the bound for finite sums, the assembled bound from two residual bounds and a leakage bound, her residual from the weighted account traders, his from the called-off traders on cells, and a witness — **[substantial]** — *answered by the round that filed it*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* design.one-price-transfer-bound.
+
+`STATEMENT.md` §§3 and 4 and `PROOFS.md` §§1, 3, 4 and 7 of the round `2027-01-02-one-price-across-books`. The round states a transfer theorem
+between two price lists for the same yes-or-no claims, the principal's and the adviser's: on the occasions his conduct moves her price, the distance
+between the two prices is bounded by what one bettor earns at her prices, less what it earns at his, plus twice a quantity his guard limits. This
+item is the Lean work for it, filed and answered by that round.
+
+**Delivered, all five parts** (`OnePriceAcrossBooks.lean`, 56 declarations, each auditing to the three axioms). (a) `core_identity`, `transfer_le`.
+(b) `assembled`, `assembled_recorded`, `transfer_subLin`. (c) `her_resid`, with the two weights as features, their ranks and their values in the
+unit interval. (d) `his_resid`. (e) `Wit1.holds`. The headline is `one_price`, registered as `design.one-price-transfer-bound`; beside it, for any
+principal, `one_price_any_principal`; and a market for her on any record on which the family settles, `exists_her_side`.
+
+Reopening condition: the registered declaration leaves the build or its axiom audit changes. Not delivered by this item and filed apart: the pair of
+markets on one record and the traders as causal families (item 230); the guard as a condition on his menu (items 230 and 231).
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 4, 6) and `PROOFS.md` (§§1, 3, 4, 7) in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`; `OnePriceAcrossBooks.lean`, `WeightedBet.lean`, `CalledOffLearner.lean` and `FirmOverTraders.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* items 230 and 231; item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 230. His market and hers generated together on one record, and the witness traders of the transfer bound as causal families in Lean, with the guard as a condition on his menu — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§4 and 6 and `PROOFS.md` §§4 to 6 of the round `2027-01-02-one-price-across-books`. Theorem T there asks that no listed trader
+exploits his market, and in its second form hers. In Lean: for any one record and any list, a market that no trader of the list exploits, and so a
+market for her that none of her witness traders exploits. On paper: that her weighted traders, his cell traders and the buyers of a cheap cell are
+causal functions of the record with the merged clock bounds, for a fixed grid, scale, menu of conducts and lag; and that a cell he prices below the
+floor occurs finitely often when no buyer of a cheap cell exploits his market.
+
+Not shown: the two markets generated together, where her readings are his conditions and his conduct is part of her record; the merged coupled run
+is for one market, and its note leaves the paired scheme out. Nothing of membership is in Lean, and no declaration defines a test trader as a
+function of the process. The guard is a condition on his menu of conditional forecasts for the cells he prices at least at the floor; the Lean
+file has its consequence for one occasion (`leak_stake_le`) and not the menu. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§1, 4, 6) and `PROOFS.md` (§§4 to 6) in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`; `MEMBERSHIP.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `OnePriceAcrossBooks.lean` and `FirmOverTraders.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 231. A conduct that passes the guard on his menu: whether one exists on every day, what the guard implies where silence fails it, and a bound on the total leakage and the total disagreement — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§2, 4, 6 and 8 of the round `2027-01-02-one-price-across-books`. The guard forbids him any conduct for which his own conditional
+forecast shows her price moving past his or away from it by more than a tolerance. The round shows that it charges a silence that leaves her
+mistaken, that it admits every conduct that does not move her whatever he knows, and that under it the long-run disagreement per unit of exposure is
+bounded. It does not show that on every day some conduct passes, and it derives no duty to tell her what he knows.
+
+Every bound of the round is a sum with a constant that is not computed and an error proportional to the exposure: it bounds no total. The merged
+item 222 asks the same of the page's sampled comparison. No maintainer decision is waited on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§2, 4, 6, 8), `PROOFS.md` (§§4, 7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`.
+*Consumed by:* item 223, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

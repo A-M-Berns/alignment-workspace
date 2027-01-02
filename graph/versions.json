@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "572a5db4b18fa9e5de8d6184",
-  "index.json": "012878131efeacd3892aca0e"
+  "derived.json": "9435ec567e9899a222e420ca",
+  "index.json": "96edfd6e463c125eb19857a6"
  },
- "generated_hash": "3eab6b514647e2a0775cfe6f",
+ "generated_hash": "67765af962d1f42d78743fda",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6665,6 +6665,34 @@
     "version": 1
    }
   ],
+  "design.one-price-transfer-bound": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the transfer bound between her book and his for a principal whose market the witness traders do not exploit given her market with a family of forecasts of a settled quantity after his conduct and a family before it his market with a family per cell realised exactly on the sampled occasions whose cell it is a stake per cell and a recorded after price in the unit interval if no weighted account trader of her after family with the weight of an upward move of her price or of a downward one on either side exploits her market and no account trader of any cell on either side exploits his then for every positive number there is a constant such that at every time the sum over the sampled occasions of the absolute stake times the distance between his price and her recorded price less twice the leakage and less the mismatch between the record and her exact prices is at most the constant plus that number times the summed mass of the recorded and the exact stake",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib onepriceacrossbooks one_price formalizes the claim as the rounds page reads it the transfer bound between her book and his for a principal whose market the witness traders do not exploit given her market with a family of forecasts of a settled quantity after his conduct and a family before it his market with a family per cell realised exactly on the sampled occasions whose cell it is a stake per cell and a recorded after price in the unit interval if no weighted account trader of her after family with the weight of an upward move of her price or of a downward one on either side exploits her market and no account trader of any cell on either side exploits his then for every positive number there is a constant such that at every time the sum over the sampled occasions of the absolute stake times the distance between his price and her recorded price less twice the leakage and less the mismatch between the record and her exact prices is at most the constant plus that number times the summed mass of the recorded and the exact stake",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib onepriceacrossbooks one_price is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.principal-inductor-no-worse-than-published": [
    {
     "date": "2026-12-07",
@@ -11599,10 +11627,31 @@
     "version": 1
    }
   ],
+  "item-229": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 229 the transfer bound between her book and his in lean the identity and the bound for finite sums the assembled bound from two residual bounds and a leakage bound her residual from the weighted account traders his from the called off traders on cells and a witness is delivered in the shape its entry states a lean file under lean workspace deference contrib with lean proved statements for the round 2027 01 02 one price across books a the identity between the stake weighted distance of two price sequences the stakes profit at each and the leakage with the bound for stakes of bounded exposure for finite sums b the assembled bound whose hypotheses are the two residual bounds and a leakage bound c her residual bound from non exploitation of her market by the weighted account traders the weights built as features with their ranks and values d his residual bound from non exploitation of his market by the called off account traders of each cell e a term inhabiting the hypothesis package of the assembled statement",
+    "version": 1
+   }
+  ],
   "item-23": [
    {
     "date": "2026-10-22",
     "normalized": "item 23 lean promotion of the finite wave 1 results is answered as its entry specifies",
+    "version": 1
+   }
+  ],
+  "item-230": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 230 his market and hers generated together on one record and the witness traders of the transfer bound as causal families in lean with the guard as a condition on his menu is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2027 01 02 one price across books a a generation scheme for two markets on one record in which her readings enter the conditions of his families and his conduct enters her record with non exploitation of each market by its listed traders along the generated record or a statement of what fails b the weighted account traders of her after price family the called off traders of his families per cell and conduct and the buyers of a cell priced below the floor each as a causal function of the record in lean c the guard as a condition on his menu and the finiteness of the occasions whose realised cell was priced below the floor in lean",
+    "version": 1
+   }
+  ],
+  "item-231": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 231 a conduct that passes the guard on his menu whether one exists on every day what the guard implies where silence fails it and a bound on the total leakage and the total disagreement is delivered in the shape its entry states a verification document with exact instances under tests run py for the round 2027 01 02 one price across books a a condition on his menu of conducts under which some conduct passes the guard of clause 1 at tolerance zero on every day or an exact instance in which none does b what is implied for his silence where silence fails the guard stated as a condition on conduct separate from the three clauses c a bound on the total leakage and on the total disagreement by a constant that does not grow with the number of occasions or an exact instance in which the totals diverge under the hypotheses of theorem t",
     "version": 1
    }
   ],

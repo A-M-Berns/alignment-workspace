@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2087 names, 1027 of them Lean only
+## deference — 2097 names, 1033 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -100,6 +100,7 @@ change, and the count of those is the size of the free choice remaining.
 | `never_tried` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.InductorUseful.Limit.never_tried` |
 | `no_credit` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.ScoringTheorem.Audit.no_credit` |
 | `offProtocol_deviation_finite` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.AskList.offProtocol_deviation_finite` |
+| `one_price` | theorem | 2027-01-02-one-price-across-books | registry, prose | `Workspace.Deference.Contrib.OnePriceAcrossBooks.one_price` |
 | `options_of_hull` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.options_of_hull` |
 | `order_by_want_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.AskList.Rows3.order_by_want_tainted` |
 | `override_bound` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.override_bound` |
@@ -1656,6 +1657,15 @@ change, and the count of those is the size of the free choice remaining.
 | `sigK` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.NoCoverageGeneral.sigK` |
 | `stepRise` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.stepRise` |
 | `surg` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.NoCoverageGeneral.surg` |
+| `T` | def | 2027-01-02-one-price-across-books | wiki, note, prose | `Workspace.Deference.Contrib.OnePriceAcrossBooks.Wit1.T` |
+| `Tb` | def | 2027-01-02-one-price-across-books | Lean only | `Workspace.Deference.Contrib.OnePriceAcrossBooks.Wit1.Tb` |
+| `Wm` | def | 2027-01-02-one-price-across-books | Lean only | `Workspace.Deference.Contrib.OnePriceAcrossBooks.Wm` |
+| `Wp` | def | 2027-01-02-one-price-across-books | Lean only | `Workspace.Deference.Contrib.OnePriceAcrossBooks.Wp` |
+| `aex` | def | 2027-01-02-one-price-across-books | Lean only | `Workspace.Deference.Contrib.OnePriceAcrossBooks.aex` |
+| `leak` | def | 2027-01-02-one-price-across-books | wiki, note, prose | `Workspace.Deference.Contrib.OnePriceAcrossBooks.leak` |
+| `mis` | def | 2027-01-02-one-price-across-books | Lean only | `Workspace.Deference.Contrib.OnePriceAcrossBooks.mis` |
+| `pw` | def | 2027-01-02-one-price-across-books | Lean only | `Workspace.Deference.Contrib.OnePriceAcrossBooks.pw` |
+| `stake` | def | 2027-01-02-one-price-across-books | prose | `Workspace.Deference.Contrib.OnePriceAcrossBooks.stake` |
 | `Completion` | def | 2026-09-07-reason-mediated-authorship | Lean only | `Workspace.Deference.Contrib.ActivatedValue.Completion` |
 | `V` | def | 2026-09-07-reason-mediated-authorship | wiki, note, prose | `Workspace.Deference.Contrib.ActivatedValue.SharpLower.V` |
 | `c` | def | 2026-09-07-reason-mediated-authorship | wiki, note, prose | `Workspace.Deference.Contrib.ActivatedValue.SharpLower.c` |
