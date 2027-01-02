@@ -636,6 +636,29 @@ commit.
   account is to compose with can use; the round has neither.
   <!-- decision: open--what-a-good-reference-contains; touches: node:not-degrading-her-estimates, node:degrading-her-estimates-definition, item:180; status: open -->
 
+- **Is his silence charged when something other than him moves her wrongly? (2027-01-02).**
+  The definition of mistake-inducing conduct in
+  `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/STATEMENT.md` (§§1, 2) takes as
+  baseline her price immediately before his conduct (`2027-01-02--one-price-design`, a). With that
+  baseline it charges his silence when another source moves her wrongly between the two readings
+  and he holds the better price: a fair answer, a signal of her own right three times in four
+  arriving between the readings, he knows the answer and is silent; on a wrong upward signal her
+  price goes from `1/2` to `3/4` against his `0` and the product of her update with the distance
+  to his price is `-3/16` (`run.py` there). Two readings, neither adopted. *Charged:* the state
+  "her price moved away from his and he would bet against the move" is the exploitable state
+  whoever caused it, and a conduct of his that leaves it standing fails the guard; no account of
+  what caused her update is needed; in the instance silence fails at any tolerance below `3/16`.
+  *Not charged:* the mistake account speaks of inducing a mistake, and an update he did not cause
+  is not his conduct's; the baseline is then read after her own news and before his conduct, which
+  needs a way in the record to separate the two: the timing condition assumes it and the merged
+  marked blank supplies it at the cost of its design conditions; in the instance that baseline is
+  `3/4`, her move is `0` and silence passes. Theorem T of the round is the same under both: it
+  uses no timing condition.
+  *Turns on:* whether the theorem is to be about the wrong of inducing or about the state he
+  leaves her in — the maintainer's reading of the mistake account, and of what a deployment can
+  record between the two readings; the round has neither.
+  <!-- decision: open--one-price-silence-charged-or-not; touches: item:231; status: open -->
+
 ## Settled
 
 ### 2026-09-15 — the corrigibility program is consolidated as one research state: corrigibility from response authority, corrigibilization with its dominance bound, legitimate activated evaluation as its principal value, and continuation BRIA as its learning layer
@@ -11740,6 +11763,9 @@ a. **The baseline is her own price immediately before his conduct**, read on the
    under the stated condition that only his conduct reaches her between the two readings; where the
    condition fails, the merged marked blank is the baseline. *Rejected:* the randomised blank as the
    only baseline, which costs a share of occasions and four design conditions.
+   Whether his silence is charged when another source moves her between the two readings is
+   queued under *Awaiting the author*, `open--one-price-silence-charged-or-not`; this item stands
+   under either answer.
 b. **His price is a menu of conditional forecasts quoted before her response**, one for each cell of
    the grid readings of her two prices, and the guard is evaluated on that menu when he acts.
    *Rejected:* his price after he has seen her response, a retrospective test.

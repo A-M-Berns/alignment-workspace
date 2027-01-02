@@ -3,7 +3,7 @@
 **Standing.** Proofs of every statement of `STATEMENT.md` marked *proved here*, and the matching of its small market to the hypotheses of the Lean
 declarations its Theorem T cites. "The file" is `lean/Workspace/Deference/Contrib/OnePriceAcrossBooks.lean`; **WB** is `WeightedBet.lean` and **COL**
 `CalledOffLearner.lean` beside it; **MEMB** is `../2026-12-07-existence/MEMBERSHIP.md`; **EXIST** is `EXISTENCE.md` of
-`../2026-12-05-two-inductor-representation/`. Notation is the statement's. No outside review has read any of it. Provenance `ci-only`.
+`../2026-12-05-two-inductor-representation/`. Notation is the statement's. An outside correctness review has read this file and the statement, not the Lean. Provenance `ci-only`.
 
 ## 1. Proposition C (the deterministic core)
 
@@ -80,7 +80,9 @@ $X_k$ is that of the pair that occurs. `hy`: on a held occasion `(Tm (cell k)).Y
 
 **The bound** *(Lean: `cell_side`, `cell_pm`, `sum_cells`, `subLin_sum`, `his_resid`)*. For one pair and one side `COL.TBet.Hyp.sum_le` with
 `WB.SubLin.of_eps` gives, for every $\gamma$, $\pm\sum_{k<n}\iota^c_k(y_k-X^c_k)\le B_c+\gamma N^c_n$, with $\iota^c$ the indicator and $N^c_n$ the
-count of the pair's occasions. Multiply by $|{\rm st}(c)|$, taking the side by the sign of ${\rm st}(c)$, and sum over the pairs: since
+count of the pair's occasions. For the upper bound on $A_n$ multiply by $|{\rm st}(c)|$, taking for each pair the side given by the sign of ${\rm st}(c)$ (the upper side where
+the stake is positive, the lower where it is negative), and sum over the pairs; **the bound on $-A_n$ reverses the choice of side at every pair**, which
+is why (NE-A) asks both sides of each. Since
 $A_n=\sum_c{\rm st}(c)\sum_{k<n}\iota^c_k(y_k-X^c_k)$ and $\sum_c|{\rm st}(c)|N^c_n=W_n$,
 $$|A_n|\le\sum_c|{\rm st}(c)|B_c+\gamma\,W_n .$$
 The masses add to $W_n$, so $\gamma$ is not divided among the pairs, and a pair that occurs finitely often costs a constant. `COL.menu_unbiased` and
@@ -140,7 +142,10 @@ gives one for him over his list. (iv) Efficient computability of any trader beyo
 
 **(i).** `one_price_any_principal`, with the objects of §4, `Qh` $=\hat Q$ and `y` the answers: for every $\gamma>0$ there is $C$ with, for all $n$,
 $D_n-H_n-2L_n\le C+\gamma W_n$. It is `his_resid`'s lower side and the identity of §1 at each occasion. The bound on $L_n$ is §4's with Lemma N. The
-sentence on strategies is Proposition C. $D_n\ge0$ and $A_n\ge-(C+\gamma W_n)$ give $H_n=D_n+A_n-2L_n\ge-(C+\gamma W_n+2L_n)$.
+sentence on strategies is Proposition C. $D_n\ge0$ and $A_n\ge-(C+\gamma W_n)$ give $H_n=D_n+A_n-2L_n\ge-(C+\gamma W_n+2L_n)$. With $W_n\le n$ and $L_n\le\delta^{-1}\sum_{k<n}\tau_k+N^0$:
+$\liminf_nH_n/n\ge-\gamma-2\bar\tau/\delta$ for every $\gamma$. And $H_n-D_n=A_n-2L_n$ with $|A_n|\le C+\gamma W_n$: if $W_n\to\infty$ and $L_n=o(W_n)$,
+$(H_n-D_n)/W_n\to0$. The guard at a positive tolerance does not exclude an overshoot at every occasion: $p^-=0$, $Q=1$, $X=y=0$, $\delta=\tau=1$ gives
+$-d\,e=1\le\tau$, stake $1$ and $H_n=-n$; there $A_n=0$, $D_n=L_n=n$.
 
 **(ii).** `one_price`, with the objects of §§3 and 4: for every $\gamma>0$ there is $C$ with
 $D_n-2L_n-\sum_{k<n}{\rm mis}_k\le C+\gamma\bigl(W_n+\sum_{k<n}|a^{\rm ex}_k|\bigr)$. By §3, $\sum_{k<n}{\rm mis}_k\le n(\tfrac1{G\delta}+\tfrac1G)$ and
@@ -152,7 +157,14 @@ $|e_k|$ over those before $n$ is at most $D_n$; divide by $K_n\ge\kappa n$; $\ga
 
 **What transfers.** `transfer_subLin` with $\mu=w$ (and the exact exposure added, in form (ii)), $t_k$ the leakage plus half the mismatch: a strategy
 with $|s_k|\le Mw_k$ and $\sum_{k<n}s_k(y_k-X_k)\le B_\gamma+\gamma W_n$ for every $\gamma$ has
-$\sum_{k<n}s_k(y_k-\hat Q_k)\le B'_\gamma+\gamma\,(\text{the mass})+2M\sum_{k<n}t_k$.
+$\sum_{k<n}s_k(y_k-\hat Q_k)\le B'_\gamma+\gamma\,(\text{the mass})+2M\sum_{k<n}t_k$; in form (i), directly from Proposition C and (i), the added
+term is $M(H_n+2L_n)$. The bound on the profit at his prices is a hypothesis. Non-exploitation of his market by the strategy's trader (its plausible
+net worth not both bounded below and unbounded above) does not give it: the profit path $+1,-1,-1,+1,+1,+1,+1,\dots$, in blocks of lengths $2^j$ with
+sign $(-1)^j$, stands at $(1-(-2)^{j+1})/3$ after block $j$ and at exposure $2^{j+1}-1$; it is unbounded below, and after every even block it exceeds
+a third of the exposure. Nor is $\sum_kw_k|e_k|<\infty$ needed for her book to be unexploited: with $y_k=\hat Q_k=1$, $\hat p_k=0$, $X_k=\tfrac12$ every
+stake earns $0$ at her prices and $D_n=\tfrac n2$ (his market is then exploited; the instance is of the implication only).
 
-**The policy of the statement's §6.** On every occasion $X_k=\hat Q_k$, so $D_n=L_n=0$ and $H_n=A_n=\sum a_k(y_k-Q_k)$ with $a_k=\pm1$ a function of
+**The policy of the statement's §6.** His price of each cell under his conduct is $\tfrac12$ (her bit is fair and independent of his), so the cell is
+live and his forecast is $\tfrac34$ or $\tfrac14$ when $\eta_k\le\tfrac12$; at a floor $1$ the floored forecast of the upper cell is
+$\tfrac12\cdot\tfrac34/1=\tfrac38$. The noise is drawn afresh and independently on each occasion. On every occasion $X_k=\hat Q_k$, so $D_n=L_n=0$ and $H_n=A_n=\sum a_k(y_k-Q_k)$ with $a_k=\pm1$ a function of
 the two bits and $\mathbb E[y_k-Q_k\mid\text{the bits}]=0$: independent, bounded, mean zero; $H_n/n\to0$ almost surely (*classical*, the strong law).

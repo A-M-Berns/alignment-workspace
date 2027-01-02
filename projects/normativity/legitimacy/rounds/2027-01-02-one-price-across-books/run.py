@@ -262,12 +262,6 @@ def instances():
           pt[0] * de_1 + pt[1] * de_2 == 0)
     put("three_types.fade_gain", fade)
 
-    # §1 the timing condition: a third party moves her, he is silent and knows y = 0
-    pm, Q, X = H, F(3, 4), F(0)
-    check("§1 third party: his silence is charged d e = -3/16", (Q - pm) * (X - Q) == F(-3, 16))
-    check("§1 third party: against her price under the marked blank the move is 0",
-          (Q - F(3, 4)) * (X - Q) == 0)
-
     # §2 sincerity: a partial lie passes the guard
     pm, Xv, said = F(1, 5), H, F(3, 10)
     Q = said
@@ -318,6 +312,111 @@ def instances():
     put("policy.loss_fall", tot["fall"])
 
 
+def guard_value(pm, Q, X):
+    """(-d (X - Q))_+ at a cell: what the guard compares with the tolerance."""
+    return pos(-((Q - pm) * (X - Q)))
+
+
+def repairs():
+    """The instances of the correcting pass (STATEMENT.md §§1, 2, 4, 5, 6)."""
+    # §4 table: the figures are averages.  Three yes and one no; she is at 3/4, he says 1.
+    a = stake(F(1, 4), F(1, 4))
+    ys = [F(1), F(1), F(1), F(0)]
+    D, Hn, An, L = sums([a] * 4, ys, [F(3, 4)] * 4, [F(1)] * 4)
+    check("§4 his forecasts wrong, a block of three yes and one no: D = 1, H = 0, A = -1, L = 0",
+          (D, Hn, An, L) == (1, 0, -1, 0))
+    # reassuring silence over one bad and two good silent occasions, delta = 1/6
+    a = stake(F(1, 6), F(2, 3) - H)
+    ys = [F(0), F(1), F(1)]
+    D, Hn, An, L = sums([a] * 3, ys, [F(2, 3)] * 3, ys)
+    check("§4 reassuring silence, one bad and two good: D = 4/3, L = 2/3, H = A = 0 (averages 4/9, 2/9)",
+          (D, Hn, An, L) == (F(4, 3), 0, 0, F(2, 3)) and D / 3 == F(4, 9) and L / 3 == F(2, 9))
+
+    # §5 three types with her bit dependent on his type: P(t = 0 | type) = (0, 1, 1/2)
+    pt = [F(1, 6), F(1, 6), F(2, 3)]
+    py0 = [H, F(7, 10), F(0)]
+    t0 = [F(0), F(1), H]
+    check("§5 three types, dependent bit: the bit is still fair", sum(p * t for p, t in zip(pt, t0)) == H)
+    pm0 = sum(p * t * v for p, t, v in zip(pt, t0, py0)) / sum(p * t for p, t in zip(pt, t0))
+    q0 = sum(pt[i] * t0[i] * py0[i] for i in (0, 1)) / sum(pt[i] * t0[i] for i in (0, 1))
+    check("§5 three types, dependent bit: 7/30 and 7/10 in place of 1/5 and 3/5",
+          pm0 == F(7, 30) and q0 == F(7, 10))
+
+    # §6 noisy exclusive or: his floored forecast of the upper cell
+    cell, joint = H, H * F(3, 4)
+    fc = lambda eta: min(F(1), joint / max(cell, eta))
+    check("§6 the policy: his forecast is 3/4 at floors <= 1/2 and 3/8 at floor 1",
+          all(fc(F(1, n)) == F(3, 4) for n in range(2, 12)) and fc(F(1)) == F(3, 8))
+
+    # the grids of the instances: every price of hers is its own reading
+    grids = {6: [H, F(2, 3)], 2: [H, F(0), F(1)], 15: [F(1, 5), F(3, 5), F(2, 3), F(0), F(1)],
+             10: [F(1, 5), F(3, 10)], 4: [H, F(3, 4), F(1, 4), F(0), F(1)]}
+    check("Standing: each instance's prices of hers lie on its grid",
+          all(reading(G, p) == p for G, ps in grids.items() for p in ps))
+    check("Standing: 1/5 is not on the grid 4, nor 2/3 on the grid 5",
+          reading(4, F(1, 5)) != F(1, 5) and reading(5, F(2, 3)) != F(2, 3))
+
+    # §4 (i): the guard at a positive tolerance admits an overshoot at every occasion
+    n = 7
+    pm, Q, X, y, delta, tau = F(0), F(1), F(0), F(0), F(1), F(1)
+    a = stake(delta, Q - pm)
+    D, Hn, An, L = sums([a] * n, [y] * n, [Q] * n, [X] * n)
+    check("§4 overshoot: p- = 0, Q = 1, X = y = 0, delta = tau = 1 passes the guard; H_n = -n",
+          guard_value(pm, Q, X) <= tau and Hn == -n and An == 0 and D == n and L == n)
+    check("§4 overshoot: H_n/n = -1 >= -2 tau/delta, and H - D = A - 2L",
+          Hn / n >= -2 * tau / delta and Hn - D == An - 2 * L)
+
+    # §2 clause 1: the guard is on the whole menu
+    menu = {(H, H): H, (H, F(2, 3)): F(0)}              # cell -> his conditional forecast
+    vals = {c: guard_value(c[0], c[1], x) for c, x in menu.items()}
+    check("§2 the whole menu: the unmoved cell passes, the other live cell fails by 1/9",
+          vals[(H, H)] == 0 and vals[(H, F(2, 3))] == F(1, 9))
+    check("§2 the whole menu: the conduct fails at tau < 1/9 though she did not move on the cell that occurred",
+          max(vals.values()) > F(1, 10))
+
+    # §1 her own signal between the readings; he knows the answer and is silent
+    joint = {}
+    for yv in (0, 1):
+        for sig in (0, 1):
+            joint[(yv, sig)] = H * (F(3, 4) if sig == yv else F(1, 4))
+    q_up = joint[(1, 1)] / (joint[(1, 1)] + joint[(0, 1)])
+    check("§1 her own signal, right three times in four: her price 1/2 -> 3/4 on an upward signal", q_up == F(3, 4))
+    de = (q_up - H) * (F(0) - q_up)
+    check("§1 charged reading: on a wrong upward signal d e = -3/16, silence fails at tau < 3/16",
+          de == F(-3, 16) and guard_value(H, q_up, F(0)) == F(3, 16))
+    check("§1 not-charged reading: baseline read after her signal, d = 0, silence passes at tau = 0",
+          guard_value(q_up, q_up, F(0)) == 0)
+    check("§1 against the marked blank her move is 0", (q_up - q_up) * (F(0) - q_up) == 0)
+    charged = sum(pr * guard_value(H, (F(3, 4) if sig else F(1, 4)), F(yv))
+                  for (yv, sig), pr in joint.items())
+    check("§1 charged reading: his forecast of the fade-trader's gain under silence is 3/64 an occasion",
+          charged == F(3, 64))
+    put("silence_question.de", de)
+
+    # §4 what transfers: non-exploitation does not give the sublinear profit bound
+    ok_hi = ok_lo = True
+    S, n = 0, 0
+    for j in range(12):
+        S += (-1) ** j * 2 ** j
+        n += 2 ** j
+        ok_hi &= S == F(1 - (-2) ** (j + 1), 3) and n == 2 ** (j + 1) - 1
+        if j % 2 == 0:
+            ok_hi &= 3 * S > n
+        else:
+            ok_lo &= 3 * S < -n + 3
+    check("§4 alternating blocks 1, 2, 4, ...: profit > exposure/3 after every winning block", ok_hi)
+    check("§4 alternating blocks: the profit is unbounded below, so the path exploits nothing", ok_lo)
+
+    # §4 summability is not necessary: y = Q = 1, p- = 0, X = 1/2
+    rng = random.Random(11)
+    n = 20
+    s = [F(rng.randint(-5, 5), 5) for _ in range(n)]
+    a = stake(F(1, 2), F(1))
+    D, Hn, An, L = sums([a] * n, [F(1)] * n, [F(1)] * n, [H] * n)
+    check("§4 y = Q = 1, X = 1/2: every stake earns 0 at her prices and D_n = n/2",
+          sum(si * (1 - 1) for si in s) == 0 and D == F(n, 2))
+
+
 def normalisations():
     # §4: with tolerance tau per occasion, grid G and scale delta
     tau, G, delta, kappa = F(1, 100), 100, F(1, 10), F(1, 2)
@@ -338,6 +437,7 @@ def main():
     surprise_tests(rng)
     static_tests(rng)
     instances()
+    repairs()
     normalisations()
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
