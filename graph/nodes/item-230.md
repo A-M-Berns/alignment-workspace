@@ -57,6 +57,14 @@ the least worst value on his menu), a second condition on the cells, that her ac
 the finiteness of the occasions whose cell he priced below the floor is used for those cells as it stands. Left: parts (a) to (c) as they stand,
 part (c) now to cover the rule and the condition on her act.
 
+**What the follow-up of that round settles and leaves** (`LEAKAGE.md`, the section on this item, and `LeakageHarm.lean`). The follow-up's theorem
+asks nothing of her, so for it one market suffices and part (a) is not needed: her readings and his conduct enter as a record rule. In Lean:
+`sound_on_coupled_run` gives, for a causal family that lists the weighted account traders and a causal rule whose runs settle his families, a
+record generated from his own prices along which a bettor's gain is bounded by the leakage; `exists_market_weighted` gives a market for any
+countable list on a given record. That the weighted account traders, with the realised values read off the record, are causal is a hypothesis
+of that declaration and is argued on paper only; its witness uses a rule that ignores the prices. Left: part (b) for the weighted account
+traders, in Lean; part (c); part (a) only for the one-price round's second form.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§1, 4, 6) and `PROOFS.md` (§§4 to 6) in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`; `MEMBERSHIP.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `OnePriceAcrossBooks.lean` and `FirmOverTraders.lean` in `lean/Workspace/Deference/Contrib`.

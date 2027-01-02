@@ -59,6 +59,13 @@ the tolerance in force is the least worst value on his menu, so where silence fa
 where none passes one of least worst value; no duty to tell her what he knows follows. *Part (c):* untouched. Left: part (b) under the maintainer's
 ruling on the silence question; part (c); whether his own earlier conduct can bring about the days on which nothing passes (item 234).
 
+**What the follow-up of that round settles and leaves** (`LEAKAGE.md` §§2.2, 2.4 and `STATEMENT.md` there). The guard's value is now the leakage,
+what the worst bet on the claim loses by his book: a conduct complies at tolerance zero exactly when every live cell leaves her between her old
+price and his, and such a cell leaves her expected squared-error score by his book no lower. In the instance in which no conduct passes the
+leakages are `1/2`, `1/2`, `3/2`. Without exploration his menu for a conduct he never takes is unconstrained, so the guard can exclude a conduct
+on a wrong entry for ever (an exact instance); with exploration the total leakage is at most twice the number of exploration occasions plus the
+tolerances (`leakage_explore`, Lean). Left: as before, and what the guard admits when its menus are tested by exploration (item 236).
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§2, 4, 6, 8), `PROOFS.md` (§§4, 7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`.

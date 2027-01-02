@@ -4041,6 +4041,14 @@ the least worst value on his menu), a second condition on the cells, that her ac
 the finiteness of the occasions whose cell he priced below the floor is used for those cells as it stands. Left: parts (a) to (c) as they stand,
 part (c) now to cover the rule and the condition on her act.
 
+**What the follow-up of that round settles and leaves** (`LEAKAGE.md`, the section on this item, and `LeakageHarm.lean`). The follow-up's theorem
+asks nothing of her, so for it one market suffices and part (a) is not needed: her readings and his conduct enter as a record rule. In Lean:
+`sound_on_coupled_run` gives, for a causal family that lists the weighted account traders and a causal rule whose runs settle his families, a
+record generated from his own prices along which a bettor's gain is bounded by the leakage; `exists_market_weighted` gives a market for any
+countable list on a given record. That the weighted account traders, with the realised values read off the record, are causal is a hypothesis
+of that declaration and is argued on paper only; its witness uses a rule that ignores the prices. Left: part (b) for the weighted account
+traders, in Lean; part (c); part (a) only for the one-price round's second form.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§1, 4, 6) and `PROOFS.md` (§§4 to 6) in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`; `MEMBERSHIP.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `OnePriceAcrossBooks.lean` and `FirmOverTraders.lean` in `lean/Workspace/Deference/Contrib`.
@@ -4068,6 +4076,13 @@ zero on every day and the least tolerance at which one passes is `1/8`. *Part (b
 the tolerance in force is the least worst value on his menu, so where silence fails and another conduct passes he takes a passing conduct, and
 where none passes one of least worst value; no duty to tell her what he knows follows. *Part (c):* untouched. Left: part (b) under the maintainer's
 ruling on the silence question; part (c); whether his own earlier conduct can bring about the days on which nothing passes (item 234).
+
+**What the follow-up of that round settles and leaves** (`LEAKAGE.md` §§2.2, 2.4 and `STATEMENT.md` there). The guard's value is now the leakage,
+what the worst bet on the claim loses by his book: a conduct complies at tolerance zero exactly when every live cell leaves her between her old
+price and his, and such a cell leaves her expected squared-error score by his book no lower. In the instance in which no conduct passes the
+leakages are `1/2`, `1/2`, `3/2`. Without exploration his menu for a conduct he never takes is unconstrained, so the guard can exclude a conduct
+on a wrong entry for ever (an exact instance); with exploration the total leakage is at most twice the number of exploration occasions plus the
+tolerances (`leakage_explore`, Lean). Left: as before, and what the guard admits when its menus are tested by exploration (item 236).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -4114,6 +4129,9 @@ his exploration into doing nothing: it is the merged comparison with a reference
 exploration, or that none exists. The part that charges what another source does later waits on the maintainer's ruling on the silence question
 (`DECISIONS.md`, `open--one-price-silence-charged-or-not`); parts (a) and (b) as stated wait on no decision.
 
+**The follow-up of that round** (`LEAKAGE.md`, `STATEMENT.md` there) states its theorem on the leakage of the cell that occurs, which reads her
+price at the two readings of the declared window and no later one; this item is unchanged by it.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `QUESTIONS.md` (Q1, Q3), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `STATEMENT.md` (§§1, 3) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`.
@@ -4135,10 +4153,58 @@ verdict. Separately, in an exact instance of the round every conduct on his menu
 says; nothing shown excludes that his earlier conduct, each occasion of which passed, taught her that misreading. No maintainer decision is waited
 on.
 
+**The follow-up of that round** (`LEAKAGE.md` §2.5, `STATEMENT.md` there) judges her act by his forecast of the settled difference between the act
+she takes and the act her first reading ranked first, and proves that the realised difference agrees with that forecast in the long run in both
+directions; it needs her sentences settled exactly as before, and this item is unchanged by it.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `QUESTIONS.md` (Q2, Q4), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `STATEMENT.md` (§§1 to 3, 11) in `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`.
 *Consumed by:* item 219, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 235. The leakage as the harm in Lean: the worst bet on a claim, the bound of a bettor's gain by the leakage, the bettor that attains it, the bound with exploration, and the first bound along a record his prices feed, each with a witness — **[substantial]** — *answered by the round that filed it*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* design.leakage-attained, design.leakage-on-coupled-run, design.leakage-sound, design.leakage-with-exploration, design.leakage-worst-bet.
+
+`LEAKAGE.md` and `STATEMENT.md` of the round `2027-01-02-conduct-window-and-her-act`. The follow-up of that round asks whether the harm a bettor
+of the adviser's class can do the principal through the changes his conduct makes in her bets is the leakage his own record shows, in both
+directions. This item is the Lean work for it, filed and answered by that follow-up.
+
+**Delivered, all six parts** (`LeakageHarm.lean`, 65 declarations, each auditing to the three axioms). (a) `dval_neg_iff`, registered as
+`design.leakage-worst-bet`, with `dval_ge`, `dval_approach` and `dval_guard`; it has no hypothesis. (b) `leakage_sound`, registered as
+`design.leakage-sound`; witness `LkWit.sound`. (c) `leakage_attained`, registered as `design.leakage-attained`; witness `LkWit.attained`, where
+the leakage is `1/2` an occasion. (d) `leakage_explore`, registered as `design.leakage-with-exploration`; witness `LkWit.explore`. (e)
+`sound_on_coupled_run`, registered as `design.leakage-on-coupled-run`; witness `RunWit.holds`, whose rule ignores the prices.
+
+Reopening condition: a registered declaration leaves the build or its axiom audit changes. Not delivered by this item: that the weighted account
+traders are causal functions of the record, and the guard as a condition on his menu, in Lean (item 230); the leakage he forecasts before she
+responds and the guard under exploration (item 236); what settles her sentences (item 234).
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `LEAKAGE.md` and `STATEMENT.md` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `LeakageHarm.lean` and `WeightedBet.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* items 230 and 236; item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 236. The leakage he forecasts before she responds, and the guard with menus that exploration tests: what it admits and what the exploration costs — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`LEAKAGE.md` (§§2.3, 2.4) of the round `2027-01-02-conduct-window-and-her-act`. The follow-up of that round proves, at sequence level in Lean, that
+a bettor whose weighted account traders do not exploit the adviser's market gains from the changes his conduct makes in the principal's bets at
+most the leakage his record shows, and that one such bettor gains that much up to a stated allowance. Both statements are about the cell that
+occurs. Left open there:
+
+(a) the same for the leakage he forecasts of the conduct he takes, a number he holds before she responds: it needs his prices of the cells to be
+right on average against the leakage of each cell, which is discontinuous in his conditional price; (b) without exploration his menu for a
+conduct he never takes is unconstrained (an exact instance: any conditional price, no trader exploits), so the guard that consults it can exclude
+a conduct for ever on a wrong entry; with exploration the merged calibration on the exploration occasions tests the entry, and what is not proved
+is that the guard then admits what is in fact within the tolerance; (c) the total leakage is at most twice the number of exploration occasions
+plus the guarded term, and the share of exploration occasions that usefulness needs is not bounded below by anything proved; (d) the equality of
+the largest long-run average gain with the long-run average leakage is proved on paper from the two Lean statements.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `LEAKAGE.md` (§§2.3, 2.4), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `LeakageHarm.lean` and `WeightedBet.lean` (`MixedExplorer`) in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

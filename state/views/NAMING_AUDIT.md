@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2108 names, 1037 of them Lean only
+## deference — 2124 names, 1044 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -65,6 +65,7 @@ change, and the count of those is the size of the free choice remaining.
 | `delegation_bridge` | theorem | 2026-08-11-phase-ii-promotion | registry, prose | `Workspace.Deference.Contrib.DelegationBridge.delegation_bridge` |
 | `delegation_bridge_unconditional` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.DelegationBridge.delegation_bridge_unconditional` |
 | `discount_defeats_exchange_rate` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.discount_defeats_exchange_rate` |
+| `dval_neg_iff` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.LeakageHarm.dval_neg_iff` |
 | `exchange_rate_queue` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.exchange_rate_queue` |
 | `exists_coupled_run` | theorem | 2026-12-07-existence | registry, prose | `Workspace.Deference.Contrib.FirmOverTraders.exists_coupled_run` |
 | `exploration_rate` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.KernelExtension.exploration_rate` |
@@ -88,6 +89,9 @@ change, and the count of those is the size of the free choice remaining.
 | `inherit` | theorem | 2026-12-07-composition | registry, prose | `Workspace.Deference.Contrib.TrustPreservation.inherit` |
 | `keep_counted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.keep_counted` |
 | `keep_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.keep_tainted` |
+| `leakage_attained` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.LeakageHarm.leakage_attained` |
+| `leakage_explore` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.LeakageHarm.leakage_explore` |
+| `leakage_sound` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.LeakageHarm.leakage_sound` |
 | `learned_weight_no_guarantee_at` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.learned_weight_no_guarantee_at` |
 | `line3Old_le_line3` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.AccountJoin.ValueChange.line3Old_le_line3` |
 | `m1` | theorem | 2026-12-03-in-fact-calibration | registry, wiki, prose | `Workspace.Deference.Contrib.ReferenceMeasurement.TwoArm.m1` |
@@ -134,6 +138,7 @@ change, and the count of those is the size of the free choice remaining.
 | `signed_bddAbove_of_bddBelow_rpn` | theorem | 2026-08-11-stage-v-li-native | registry, note | `Workspace.Deference.Contrib.MagnitudePrediction.signed_bddAbove_of_bddBelow_rpn` |
 | `sim_depends_only_on_inducedChoice` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.SubstitutionSeparation.sim_depends_only_on_inducedChoice` |
 | `sole_authority_eval_eq` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.sole_authority_eval_eq` |
+| `sound_on_coupled_run` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.LeakageHarm.sound_on_coupled_run` |
 | `sq_error_split` | theorem | 2026-08-11-phase-ii-prediction | registry | `Workspace.Deference.Contrib.MagnitudePrediction.sq_error_split` |
 | `stable_counted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.AskList.Rows3.stable_counted` |
 | `stable_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.AskList.Rows3.stable_tainted` |
@@ -1303,6 +1308,17 @@ change, and the count of those is the size of the free choice remaining.
 | `MediatedPair.syntaxOf` | def | 2026-09-15-li-corrigibility | wiki, prose | `Workspace.Deference.Contrib.LICorrigibility.MediatedPair.syntaxOf` |
 | `coefOf` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.coefOf` |
 | `luvOf` | def | 2026-09-15-li-corrigibility | Lean only | `Workspace.Deference.Contrib.LICorrigibility.luvOf` |
+| `R` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.LeakageHarm.RunWit.R` |
+| `W` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.LeakageHarm.LkWit.W` |
+| `W` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.LeakageHarm.RunWit.W` |
+| `Wat` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.Wat` |
+| `dval` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.dval` |
+| `enum` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.RunWit.enum` |
+| `hsw` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.hsw` |
+| `lk` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.lk` |
+| `rule` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.LeakageHarm.RunWit.rule` |
+| `sgn` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.sgn` |
+| `tat` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.LeakageHarm.tat` |
 | `External` | structure | 2026-09-25-legitimacy-internal-external | wiki, note, prose | `Workspace.Deference.Contrib.Legitimacy.External` |
 | `Frame` | structure | 2026-09-25-legitimacy-internal-external | note | `Workspace.Deference.Contrib.Legitimacy.Frame` |
 | `Handling` | inductive | 2026-09-25-legitimacy-internal-external | wiki | `Workspace.Deference.Contrib.Legitimacy.Handling` |

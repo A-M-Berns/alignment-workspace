@@ -51,6 +51,9 @@ his exploration into doing nothing: it is the merged comparison with a reference
 exploration, or that none exists. The part that charges what another source does later waits on the maintainer's ruling on the silence question
 (`DECISIONS.md`, `open--one-price-silence-charged-or-not`); parts (a) and (b) as stated wait on no decision.
 
+**The follow-up of that round** (`LEAKAGE.md`, `STATEMENT.md` there) states its theorem on the leakage of the cell that occurs, which reads her
+price at the two readings of the declared window and no later one; this item is unchanged by it.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `QUESTIONS.md` (Q1, Q3), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `STATEMENT.md` (§§1, 3) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`.

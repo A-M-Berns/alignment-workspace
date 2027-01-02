@@ -469,7 +469,7 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 60 node(s)
+- frame owner @A-M-Berns; holds 65 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 60 node(s)
+Owner @A-M-Berns; holds 65 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1248,6 +1248,11 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - design.one-price-window (and)
 - design.no-profit-against-her-moves (and)
 - design.act-switch-not-worse (and)
+- design.leakage-worst-bet (and)
+- design.leakage-sound (and)
+- design.leakage-attained (and)
+- design.leakage-with-exploration (and)
+- design.leakage-on-coupled-run (and)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4269,6 +4274,11 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - design.inductor-usefulness-one-estimate.menu-with-inadmissible-plans: Extend the mixed rule to a menu with a plan that is not admissible at every episode, by letting the margin of admissibility enter the choice distribution continuously, and prove the usefulness bound for plans whose margin stays away from zero; or give the obstruction. Part of work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/WeightedBet.lean, lean/Workspace/Deference/Contrib/DesignExploration.lean
 - design.inductor-usefulness-one-estimate.transfers-from-draw: Put the transfers, balance and the two densities from the exploration draw under a machine check or an outside mathematical reading (Lemma T and its three applications), with the identification of the structure's fields with the coupled run; and state exactly which designs meet the hypothesis that the label is not seen. Part of work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/BALANCE.md, lean/Workspace/Deference/Contrib/WeightedBet.lean
 - design.inductor-usefulness-one-estimate.vanishing-exploration: Prove in full the comparison weighted by the exploration probability for a vanishing exploration share (Proposition V), and settle what form of the unweighted statement survives for environments that are stationary in a stated sense. Part of work order 189. (who: agent); files: projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/USEFULNESS.md, lean/Workspace/Deference/Contrib/WeightedBet.lean
+- design.leakage-attained: round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; work order: ATTENTION #235; decision: 2027-01-02--leakage-ruling
+- design.leakage-on-coupled-run: round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; work order: ATTENTION #235; decision: 2027-01-02--leakage-ruling
+- design.leakage-sound: round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; work order: ATTENTION #235; decision: 2027-01-02--leakage-ruling
+- design.leakage-with-exploration: round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; work order: ATTENTION #235; decision: 2027-01-02--leakage-ruling
+- design.leakage-worst-bet: round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; work order: ATTENTION #235; decision: 2027-01-02--leakage-ruling
 - design.market-for-causal-traders-coupled-run: round: projects/normativity/legitimacy/rounds/2026-12-07-existence; work order: ATTENTION #91; decision: 2026-12-07--real-existence-rulings
 - design.no-profit-against-her-moves: round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; work order: ATTENTION #232; decision: 2027-01-02--conduct-window-ruling
 - design.one-price-transfer-bound: round: projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books; work order: ATTENTION #229; decision: 2027-01-02--one-price-ruling
@@ -4518,6 +4528,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-232: Execute item 232 per its deliverable shape and acceptance check: The transfer bound with her two reading days as parameters, the bound on bets against her moves, and the theorem for a finite list of acts, in Lean, each with a witness. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; decision: 2027-01-02--conduct-window-ruling; decision: 2027-01-02--conduct-window-choices
 - item-233: Execute item 233 per its deliverable shape and acceptance check: A message she digests over time: what of her later movement is his conduct's, without his exploring into doing nothing. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; decision: 2027-01-02--conduct-window-ruling; decision: 2027-01-02--conduct-window-choices; decision: open--one-price-silence-charged-or-not
 - item-234: Execute item 234 per its deliverable shape and acceptance check: What settles her sentences naming an act as the one to take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; decision: 2027-01-02--conduct-window-ruling; decision: 2027-01-02--conduct-window-choices
+- item-235: Execute item 235 per its deliverable shape and acceptance check: The leakage as the harm in Lean: the worst bet on a claim, the bound of a bettor's gain by the leakage, the bettor that attains it, the bound with exploration, and the first bound along a record his prices feed, each with a witness. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; decision: 2027-01-02--leakage-ruling; decision: 2027-01-02--leakage-choices
+- item-236: Execute item 236 per its deliverable shape and acceptance check: The leakage he forecasts before she responds, and the guard with menus that exploration tests: what it admits and what the exploration costs. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act; decision: 2027-01-02--leakage-ruling; decision: 2027-01-02--leakage-choices
 - item-24: Execute item 24 per its deliverable shape and acceptance check: Selective validity of low-error self-assessment. (who: agent)
 - item-25: Execute item 25 per its deliverable shape and acceptance check: Bound the near-indifference leakage, or show it cannot be bounded. (who: agent)
 - item-26: Execute item 26 per its deliverable shape and acceptance check: Admissibility red team, rerun under skeleton v2. (who: agent)
@@ -5807,6 +5819,26 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.inductor-usefulness-one-estimate.residual | leaf/route | 2 (both) | given design.inductor-usefulness-one-estimate@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.inductor-usefulness-one-estimate.transfers-from-draw | leaf/route | 2 (both) | given design.inductor-usefulness-one-estimate@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.inductor-usefulness-one-estimate.vanishing-exploration | leaf/route | 2 (both) | given design.inductor-usefulness-one-estimate@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| design.leakage-attained.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-attained.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.leakage-attained | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.leakage-attained.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-on-coupled-run.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-on-coupled-run.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.leakage-on-coupled-run | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.leakage-on-coupled-run.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-sound.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-sound.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.leakage-sound | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.leakage-sound.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-with-exploration.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-with-exploration.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.leakage-with-exploration | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.leakage-with-exploration.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-worst-bet.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| design.leakage-worst-bet.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| design.leakage-worst-bet | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| design.leakage-worst-bet.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
 | design.market-for-causal-traders-coupled-run.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
 | design.market-for-causal-traders-coupled-run.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
 | design.market-for-causal-traders-coupled-run | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
@@ -5831,11 +5863,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 40 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 40 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 42 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 42 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 40 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 40 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 42 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 42 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -6361,6 +6393,8 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-232 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-233 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-234 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-235 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-236 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-24 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-25 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-26 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -8064,4 +8098,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: b743ce5fb1407d03090f21a2 -->
+<!-- generated_hash: d797ba729c5cf6b449cadc91 -->

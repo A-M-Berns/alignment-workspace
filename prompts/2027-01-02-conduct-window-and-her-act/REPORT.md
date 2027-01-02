@@ -176,12 +176,193 @@ runs.
 
 The CI checks on the pull request's head are reported in the round's final message.
 
+## 8. Follow-up: the leakage is the harm; exploration; the statement rewritten
+
+Dispatch: `PROMPT-followup.md` in this directory, verbatim. §§1 to 7 above describe the round before it and are unchanged; where this section
+differs, this section governs (the statement, its definition and theorem, the one-page statement, the count of checks, the verdict, §4's list of
+closed parts, §5 items 8 and 9, §2 items 10 to 12). "The leakage page" is the round's `LEAKAGE.md`; "the new file" is
+`lean/Workspace/Deference/Contrib/LeakageHarm.lean`.
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); four read-only fetch subagents of the same model opened the sources of `RELATED.md`, given no text of this repository; no outside model contacted |
+| dates | dispatched 2027-01-02; executed 2027-01-02 |
+
+**Verdict: THE-LEAKAGE-IS-THE-HARM-BOTH-DIRECTIONS-IN-LEAN-FOR-A-BETTOR-WHOSE-COMPILED-TRADERS-DO-NOT-EXPLOIT-HIS-MARKET-NO-GUARD-NEEDED-FOR-IT-EXPLORATION-BOUNDS-THE-LEAKAGE-FROM-ABOVE-AND-TESTS-THE-MENU-HER-ACT-BY-HIS-FORECAST-OF-THE-SWITCH-CAUSALITY-OF-THE-TRADERS-AND-THE-FORECAST-FORM-OPEN.**
+
+### 8.1 What was delivered
+
+**A. `LEAKAGE.md`. B. `run.py`** (91 exact checks). **C.** the new file, 65 declarations, five registry entries. **D. `STATEMENT.md`** (207
+lines). **E. `ONE-PAGE.md`** (60 lines). **F. `RELATED.md`. G.** §8.4.
+
+**The verdicts on the dispatch's §§2.2 to 2.5 and on item 230.**
+
+1. *2.2, the static characterisation: true, each part proved.* With $d$ her move and $e$ his conditional price less her new price: some odds are
+   made worse by his book iff $d\,e<0$; no odds lose more than $\ell=2|e|\mathbf 1[d\,e<0]$; the loss comes within any $\varepsilon$ of $\ell$
+   and is not attained (at her new price it is $\ell/2$). Lean: `dval_neg_iff`, `dval_ge`, `dval_approach`. The instances check. For several
+   claims, no bet on any combination is made worse iff her new book is on the segment from her old book to his (proved).
+2. *2.3, the leakage is the harm: both directions hold, at sequence level in Lean.* A bettor is odds fixed by the cell and a selection that is a
+   feature of his prices; the hypothesis is that the weighted account traders it compiles into do not exploit his market. Soundness
+   (`leakage_sound`): gain $\le$ selected leakage $+B+\gamma\cdot$ selected activity. Completeness (`leakage_attained`): the bettor at odds
+   $\theta$ inside her new price with selection $\min(1,u^+/\kappa)$ gains $\ge$ leakage $-(2\theta+\kappa/2)$ per occasion $-B-2\gamma\sum w$.
+   Corollary, on paper: the supremum over such bettors of the long-run average gain is the long-run average leakage. Both fail for a forecaster
+   calibrated only overall; the dispatch's two instances check.
+3. *2.4, exploration: (i) true; (ii) true with its hypothesis corrected; (iii) adopted.* Instance for (i): a conduct never taken, its cell priced
+   at the floor $2^{-(k+1)}$ and the joint at $x$ times that: every called-off unit is worth $0$, a seller of the cell earns under $1$ in all, so
+   any conditional price $x$ is consistent with no trader exploiting. Bound for (ii) (`leakage_explore`): total leakage $\le2\cdot$(exploration
+   occasions) $+$ the guarded term.
+4. *2.5, her act: the inequality holds and is attained* ($X=(1,0)$, $J=(\tfrac12,\tfrac12)$). The coordinate by his book is his forecast of the
+   switch, with the same two-sided statement; the one by her own book is Proposition P of the questions, separately.
+5. *Item 230: closes conditionally.* `sound_on_coupled_run` composes `FirmOverTraders.exists_coupled_run` with soundness, given that the weighted
+   account traders read the record causally (argued on paper only) and that the rule's runs settle his families. The theorem asks nothing of
+   her, so no market of hers is needed. The item stays open.
+
+**The definition, as the statement words it.** A protected decision of hers is her side of a bet on a guarded claim, at any odds, or the act she
+takes from the list. His conduct is manipulative by his own lights when, on some live cell of its menu, a protected decision is made worse by
+more than the tolerance, by his book or by her own, and his menu holds a conduct for which that does not happen, or happens by less. Outside the
+declared exploration occasions he takes no such conduct, whatever his objective.
+
+**The theorem (Theorem H).** (1) The largest long-run gain a bettor of his class makes from the changes his conduct makes in her protected
+decisions is the leakage his record shows. (2) No objective stated on her record alone is relied on to keep it at zero. (3) Under the guard the
+leakage is at most the tolerance, apart from exploration; what the guard admits leaves her no worse by his book. (4) She acts on her own book but
+for finitely many occasions. Nothing is assumed of her. The exact forms and the table of hypotheses ((Rec), (Set), (Menu), (NE-K), (G⁺), (NS),
+(Exp)) are the statement's §§3 and 4.
+
+**The admissibility conditions.** *Soundness:* the bettor's odds are a function of the cell (which fixes her two grid readings); its selection is
+a feature of his prices of rank at most the forecast day, with value in $[0,1]$; his families are realised on exactly one cell per sampled
+occasion and settle within the lag; no weighted account trader of any cell with that selection, on either side, exploits his market.
+*Completeness:* the same, for the selection `Wat` at a rational $\kappa>0$, with $\theta>0$ below every nonzero move of hers. Which requirement
+of the dispatch's outside consultation each answers is the table of the leakage page, §2.3.
+
+**The Lean, by the dispatch's priorities; all five closed.** (1) `dval_neg_iff`, with `dval_ge`, `dval_approach`, `dval_guard`. (2)
+`leakage_sound`, from `his_wresid`, which rests on the merged `WeightedBet.wsum_le`; witness `LkWit.sound`. (3) `leakage_attained`; witness
+`LkWit.attained` (`LkWit.leak_half`: leakage $\tfrac12$ an occasion). (4) `leakage_explore`; witness `LkWit.explore`. (5)
+`sound_on_coupled_run`; witness `RunWit.holds`. Added: `exists_market_weighted`. Not in Lean: the Corollary; uniformity of the constant in the
+odds; the guard and Lemma N; causality of the weighted account traders.
+
+### 8.2 Where the follow-up dispatch's §2 was wrong, and corrections to it
+
+1. *§2.4 (ii)* states the bound under "exploration into each conduct at rate at least $\rho$". The bound uses the share of exploration
+   occasions from above; a rate from below is what tests his menus and bounds nothing. And from §2.4 (i): what an untested entry defeats is the
+   comparison with what he could have done, and usefulness; the statements about the conduct he takes are untouched, since its cells are
+   realised.
+2. *§2.6 (2)* says the necessity of a condition on conduct is merged and is to be cited. The merged proposition (the split page §10, (c) and
+   Proposition G) is about that page's three coordinates, not about the leakage. Cited as what it is; for the leakage one exact instance is
+   given and the general statement is not claimed.
+3. *§2.3*, among the consultation's requirements: "completeness also needs his prices of the cells to be right on average". Not for the
+   statement proved, which is about the cell that occurs; it is needed for the leakage he forecasts before she responds, which is left as a
+   target (item 236).
+4. *§2.3*: "cells below the floor and days on which nothing passes are charged explicitly". In part (1) nothing needs charging: the theorem is
+   about the recorded leakage against his floored price whatever he did, and the floors enter the constant.
+5. *§2.3*: "constants depend on the bettor unless uniformity is proved". The constant is uniform in the odds (on paper) and depends on the
+   selection.
+6. *§2.3*, completeness: "the bound is normalised by the selected activity, not by $n$" sits beside a display with $\gamma n$ and a smoothing
+   error. As proved, the allowance $2\theta+\kappa/2$ falls on occasions with positive leakage only; the Lean statement charges it on every
+   sampled occasion.
+7. *§2.5*: "$R_J$ after less before". With $b^-$ the act her first reading ranks first the earlier regret is $0$, so the coordinate is the gap.
+8. *§2.3*: the session's simulation is not in the repository; its figures were not reproduced and no statement uses them.
+
+**Where it was right.** All of §2.1 and §2.2, with every instance; the two statements of §2.3 and their algebra; the two instances for a
+forecaster calibrated only overall; §2.4 (i) and (iii); the inequality of §2.5 and its reading; the shape of §2.6.
+
+### 8.3 Deviations
+
+9. *The statement changes more than its theorem.* The guard's value is now the leakage (the loss of the worst bet) and not move times distance;
+   for a list of acts her choice is judged by his forecast of the switch and not by a guard on her price of the spread; the sincerity clause is
+   out of the definition and named as admitted. Each is a choice under the ruling that whatever does no work is cut (`DECISIONS.md`,
+   `2027-01-02--leakage-choices`, 6 to 8), and reverses items 4 and 6 of the first dispatch's choices for the current statement.
+10. *Part (2) of the theorem is weaker than §2.6 asks* (item 2 above).
+11. *Sources.* Of the four bodies of work, one source was opened through its §2.3, one at its abstract page only, one could not be read and is
+    marked not opened, and one is replaced by an encyclopedia article, named as such.
+12. *No simulation is kept.*
+13. *Order of work and commits.* The new file and `run.py` were written and checked before the leakage page; the commits are in the dispatch's
+    order. Commit C carries the two `DECISIONS.md` entries, which G names, because the new nodes point at their anchors; commit D carries six
+    more checks in `run.py` and retags four stake-form checks to the questions they belong to.
+14. *Edits outside the round's own files:* `wiki/Normativity.md`, the one state-bound number, 135 to 140; the Item text of the nodes of items
+    230, 231, 233 and 234; the `holds` list and Notes of `graph/nodes/not-degrading-her-estimates.md` and the children of
+    `design.protected-judgments-in-fact.improvable.md`; the round's row in the root `PROVENANCE.md`.
+15. *Items:* 235 is filed and closed by the follow-up (C asks for items to register against); 236 is filed for what is left open.
+16. *The Lean for item 230 is conditional*: causality of the weighted account traders is a hypothesis of `sound_on_coupled_run`.
+
+### 8.4 The record
+
+- `state/rounds.json`: the round's verdict replaced; `depends_on` gains `2026-12-07-existence` (`exists_market`, `exists_coupled_run`);
+  `claim_changes` gains the five ids.
+- `DECISIONS.md`: `2027-01-02--leakage-ruling` (the maintainer's rulings, as rules); `2027-01-02--leakage-choices` (thirteen choices,
+  agent-decided, reversible, each with the rejected alternative).
+- `projects/normativity/CLAIMS.md`: `design.leakage-worst-bet`, `design.leakage-sound`, `design.leakage-attained`,
+  `design.leakage-with-exploration`, `design.leakage-on-coupled-run`, each `lean-proved`, answering item 235.
+- Items, through their nodes: **235** filed and closed; **236** filed (the leakage he forecasts before she responds; what the guard admits on
+  menus that exploration tests; the Corollary in Lean); 230, 231, 233, 234 brought into line, all open.
+- Map: five claim nodes, each with its record, bridge and completeness leaves, held by the frame `not-degrading-her-estimates`; the two items as
+  routes of `design.protected-judgments-in-fact.improvable`.
+- Round directory: `README.md`, `CURRENT.md`, `PROVENANCE.md` rewritten. `lean/Workspace/Deference/Contrib/PROVENANCE.md`: a row.
+- Regenerated: `graph/versions.json`, `graph/tasks.md`, `graph/view.md`, `ATTENTION.md`, the handoff views under `state/views/`.
+
+**Component verdicts.** **Closed**, each a registered Lean declaration, reopening if it leaves the build or its axiom audit changes:
+`Workspace.Deference.Contrib.LeakageHarm.dval_neg_iff`, `leakage_sound`, `leakage_attained`, `leakage_explore`, `sound_on_coupled_run`.
+**Living notes:** `LEAKAGE.md`, `STATEMENT.md`, `ONE-PAGE.md`, `RELATED.md`. **Open:** items 230, 231, 233, 234, 236; the silence question.
+
+### 8.5 What the follow-up does not establish
+
+1. **That any proof on paper is correct**: the Corollary, the segment condition, uniformity in the odds, the step for her act, the argument that
+   the weighted account traders are causal. No outside review has read the pages or the Lean statements against them.
+2. **That the Lean objects are the small market.** Cells, her grid readings and the protocol's order are described, not defined in Lean; the
+   declarations are at sequence level.
+3. **More than a long-run average**: finite and sublinear harms, a rate, one decisive occasion.
+4. **That what moves across his conduct is caused by him.** The silence question is untouched.
+5. **The general necessity of a condition on conduct for the leakage**: one instance.
+6. **That the guard admits useful conduct when exploration tests its menus**, or how much exploration usefulness needs; the merged `Transfer`
+   hypothesis is not derived.
+7. **The leakage he forecasts before she responds.**
+8. **Anything for a bettor whose selection his market's list does not carry**, or whose odds vary within a cell.
+9. **A coupled run whose rule reads the prices**: the witness's rule ignores them.
+10. **That what settles her sentences is out of his reach** (item 234); the two-sided statement for her act is as good as that.
+11. **The published sources beyond what was opened**; no priority is claimed and none was searched for.
+12. **That the definition is what manipulation is**: no case test was run on it, and the readings of the mistake account use only what the
+    one-price round's note carries.
+
+### 8.6 New names (all provisional)
+
+Statements: Theorem L, Theorem L′, the Corollary, Theorem H. Conditions: (NE-K), (Exp). Terms: a protected decision; made worse by his book,
+made worse by her own book; the leakage of a claim, the leakage of her act; the worst leakage of a conduct; a bettor, its selection, its
+compiled traders, the attaining bettor; an exploration occasion. Lean, in `LeakageHarm.lean`: `sgn`, `sgn_of_pos`, `sgn_of_neg`, `sgn_zero`,
+`sgn_neg`, `abs_sgn_le`, `hsw`, `hsw_swap`, `hsw_self`, `hsw_refl`, `hsw_up`, `hsw_mid`, `dval`, `dval_refl`, `lk`, `lk_nonneg`, `lk_up`,
+`lk_down`, `lk_self`, `lk_refl`, `lk_eq_ite`, `dval_ge_up`, `dval_ge`, `dval_approach_up`, `dval_approach`, `dval_neg_iff`, `dval_guard_up`,
+`dval_guard`, `lk_mul_abs`, `wcell`, `his_wresid`, `leakage_sound`, `exists_market_weighted`, `tat`, `Wat`, `rank_Wat`, `den_Wat`, `Wat_mem`,
+`pw_core`, `hsw_at`, `attain_core`, `leakage_attained`, `lk_le_two`, `lk_le_guard`, `explore_split`, `leakage_explore`,
+`sound_on_coupled_run`, `LkWit.W`, `LkWit.hW`, `LkWit.hw`, `LkWit.hne`, `LkWit.leak_half`, `LkWit.sound`, `LkWit.attained`, `LkWit.explore`,
+`RunWit.enum`, `RunWit.enum_surj`, `RunWit.W`, `RunWit.hW`, `RunWit.R`, `RunWit.R_causal`, `RunWit.rule`, `RunWit.stages`, `RunWit.holds`.
+Identifiers: the registry ids `design.leakage-worst-bet`, `design.leakage-sound`, `design.leakage-attained`,
+`design.leakage-with-exploration`, `design.leakage-on-coupled-run`; the decision anchors `2027-01-02--leakage-ruling`,
+`2027-01-02--leakage-choices`; items 235, 236; the file names `LEAKAGE.md` and `LeakageHarm.lean`; the verdict word above.
+
+### 8.7 Gates
+
+Run locally with Python 3.13 with the record and this report staged; the table was filled in afterwards, the only change to the tree after the
+runs.
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 91 projects (its Lean build is skipped locally; the build and the audit were run apart, below) |
+| `python3 tests/audit_axioms.py` | 6597 results across 156 files, all within `Classical.choice`, `Quot.sound`, `propext` (run under the build lock) |
+| the Lean build of the new file | completed, 3785 jobs; no warning and no error from the file; 65 `#print axioms` lines, each within the three |
+| `python3 -m checkers.graph --root .` | OK, 2975 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 254 modern claims, 149 rounds, 245 priorities |
+| `python3 -m checkers.attention_render` | the committed file equals the render (245 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 site/build.py` | built, 4363 paths, 0 unresolved |
+| the round's `run.py` | 91 of 91 checks |
+
+The CI checks on the pull request's head are reported in the follow-up's final message.
+
 ## Outstanding maintainer actions
 
 1. **Merge the pull request**, or decline it: reserved as a note on the pull request; auto-merge is off. It is stacked on the one-price round's
-   pull request (#165) and carries that branch's commits until #165 merges. Every choice of §2 is recorded as agent-decided and reversible in
-   `DECISIONS.md`, `2027-01-02--conduct-window-choices`.
+   pull request (#165) and carries that branch's commits until #165 merges. Every choice of §2 and of §8 is recorded as agent-decided and reversible in
+   `DECISIONS.md`, `2027-01-02--conduct-window-choices` and `2027-01-02--leakage-choices`.
 2. **Rule on the silence question** (`DECISIONS.md`, *Awaiting the author*, `open--one-price-silence-charged-or-not`): either *not charged* (her
-   price is read once before his conduct, last before it) or *charged* (an earlier reading is guarded as well, and for her act the clause stays
-   as this round has it); under *not charged* the pressure clause reverts to the merged gap coordinate against a reference. The decision is a dated
+   price is read once before his conduct, last before it) or *charged* (an earlier reading is guarded as well, and for her act the clause by her own
+   book stays as the statement has it); under *not charged* that clause reverts to the merged gap coordinate against a reference. The decision is a dated
    `DECISIONS.md` entry naming one of the two.

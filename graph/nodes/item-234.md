@@ -49,6 +49,10 @@ verdict. Separately, in an exact instance of the round every conduct on his menu
 says; nothing shown excludes that his earlier conduct, each occasion of which passed, taught her that misreading. No maintainer decision is waited
 on.
 
+**The follow-up of that round** (`LEAKAGE.md` §2.5, `STATEMENT.md` there) judges her act by his forecast of the settled difference between the act
+she takes and the act her first reading ranked first, and proves that the realised difference agrees with that forecast in the long run in both
+directions; it needs her sentences settled exactly as before, and this item is unchanged by it.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `QUESTIONS.md` (Q2, Q4), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `STATEMENT.md` (§§1 to 3, 11) in `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`.
