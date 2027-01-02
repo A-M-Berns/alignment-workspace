@@ -3868,6 +3868,10 @@ that the underived hypothesis cannot be derived. For a rule that takes each act 
 weighted lemma, with the weight the bound over her probability, gives the comparison with each fixed act up to the softness of the rule, with no hard
 comparison (Lemma C, on paper). Left: part (a), with that open question; that conclusion for her market (item 224); parts (b) to (d).
 
+The round `2027-01-01-honesty-from-nonmanipulation` bears on this item at one point (`STATEMENT.md` §3, the row (Dir), and §4): its Theorem H needs
+her price right on average on the two parts of a class cut by the direction of her own move, a class cut out by a hard comparison of her own price,
+which is of the kind this item holds open. It is a named hypothesis there and is not derived.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `FRONTIER.md` (§1), `STATEMENT.md` (§6), `PROOFS.md` (§7), `RELATED.md` (§6) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `InductorUseful.lean` and `WeightedBet.lean` in `lean/Workspace/Deference/Contrib`.
@@ -3918,6 +3922,12 @@ a bettor against offers read by a hard comparison of her price to be bounded by 
 the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
 covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
 such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
+
+The round `2027-01-01-honesty-from-nonmanipulation` bears on this item at two points (`STATEMENT.md` §9). It defines a market as an inductor relative
+to a class of traders, by non-exploitation, and states once, as a hypothesis (Pair) that is not constructed, what its Theorem H uses of two such
+markets: the test families of a class of his conduct in both classes, her prices computable within a bound his traders meet, and prices that settle on
+the class. And its Theorem H is a statement of the kind this item asks for when her traders read his conduct: on a recognised class that moves her,
+his probability and her price agree on average. Item 228 holds what is left of that.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
@@ -3977,9 +3987,78 @@ record (a payoff table, a menu or grid that grows), which need further hypothese
 of the proposition on revelation at a rate for a coordinate read at a later lag, the proposition being stated for lag zero. No maintainer decision is
 waited on. Nothing is delivered in Lean.
 
+The round `2027-01-01-honesty-from-nonmanipulation` bears on this item at one point (`STATEMENT.md` §3, the row (CalQ)): its Theorem H asks that her
+price after his conduct be right on average over a class she recognises. For a principal built as a market that is membership of the called-off test
+traders of the family (the answer, the class) in her class, of the kind part (d) of this item asks for her securities; for her plain price after the
+entry only the recurring form is in the pinned library. Item 228 (a) holds it.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§3, 3b, 7, 8) and `PROOFS.md` (§§2, 7, 8, 10, 12) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `FRONTIER.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `WeightedBet.lean` and `CalledOffLearner.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 225. The finite core of honesty from non-manipulation in Lean: the charge identity, zero charge forcing agreement on every occasion of positive weight, and the bound on the weighted mean distance — **[open]** — *answered by `honesty.zero-charge-forces-agreement` and `honesty.finite-sample-bound`*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* honesty.finite-sample-bound, honesty.zero-charge-forces-agreement.
+
+`STATEMENT.md` §§1 and 4 of the round `2027-01-01-honesty-from-nonmanipulation` state, on paper, that an adviser whose conduct worsens none of the
+principal's threshold decisions by his own probability, against her price when nothing of his reaches her, ends with his probability equal to her
+price wherever his conduct moves her and both are right on average. This item is the finite algebra under that statement, and the round delivers it in
+`HonestyFromNonManipulation.lean`: the charge identity (`charge_eq_integral`), zero charge as "not past his probability" (`charge_eq_zero_iff`),
+agreement at zero total charge (`honesty_of_zero_charge`, registered as `honesty.zero-charge-forces-agreement`), and the bound at every finite sample
+with per-occasion baselines and prices (`honesty_bound_general`, registered as `honesty.finite-sample-bound`), with the one-baseline forms beside
+them. Not in Lean: the downward move as a separate declaration (it is the upward move of the reflected numbers); anything about markets, calibration
+over time or the record; the sharp form of the bound; the form for finitely many states.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/PROOFS.md`, `lean/Workspace/Deference/Contrib/HonestyFromNonManipulation.lean`.
+*Consumed by:* the round that states Theorem H for two constructed markets (item 228).
+
+### 226. Stacking the charge on the principal's threshold decisions with the protected-authority objective: one menu of courses carrying a violation count, a priced risk and a charge, and an objective that puts the count first and the charge second — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §2 (iii) of the round `2027-01-01-honesty-from-nonmanipulation` sets the round's guard beside the registered lexical result on
+protected authority (`kernel.corrigible-generic`, `Workspace.Deference.Headline.generic_corrigible`). In both, what is protected is valued in the
+adviser's own conduct. A count of violations moves in whole units, so a finite weight above the range of the ordinary objective is lexical; the charge
+is continuous, so a finite weight is a tolerance (Proposition F). Stacking the two is stated there as a target with what would have to be shown. The
+point that is open and not formal bookkeeping: the round's baseline is the adviser doing nothing, and doing nothing can be a violation of her
+authority (a report the authority requires), so the course of charge zero need not have count zero. Nothing is proved.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md`, `lean/Workspace/Deference/Spec/Headline.lean`, `lean/Workspace/Deference/Contrib/AuthorityModule.lean`, `lean/Workspace/Deference/Contrib/ProtectedAuthorityTheorem.lean`.
+*Consumed by:* the round that composes the non-manipulation line with the corrigibility kernel (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`).
+
+### 227. Exploration into the statement of his probability: whether a second outside draw at a constant rate makes a learning adviser's forecast of that statement's charge right where it is uncharged in fact — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §8 (e) of the round `2027-01-01-honesty-from-nonmanipulation`. The guard admits conduct by his forecast of its charge. An adviser whose
+forecast of the charge of stating his probability is wrong never makes the statement, and nothing then tests the forecast: the merged limit
+`InductorUseful.Limit.never_tried`, and the round's instance with forecast charge one eighth. The merged lemma on called-off securities makes a
+forecast right on average where its condition occurs; it gives nothing occasion by occasion, and admission is occasion by occasion. The target is
+stated there with its failure condition. Nothing is proved.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md`, `lean/Workspace/Deference/Contrib/InductorUseful.lean`, `lean/Workspace/Deference/Contrib/CalledOffBet.lean`.
+*Consumed by:* the round that states Theorem H for two constructed markets (item 228), and item 211.
+
+### 228. Theorem H for two constructed markets relative to two trader classes: her calibration after his conduct in convergent form, the hypothesis on the pair, her news outside the record, and the classes cut by the direction of her move — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§3, 4, 5 and 9 of the round `2027-01-01-honesty-from-nonmanipulation`. Theorem H is proved there for sequences, from two calibration
+hypotheses on a class of his conduct that she recognises. His is supplied by his design through the merged called-off lemma. Hers is a named
+hypothesis: for a principal built as a market it is the same lemma when the number read is her security given the entry; for her plain price after the
+entry the pinned library has recurring unbiasedness, a limit point and not a limit. That his forecast of her price is a single number rests on his
+traders evaluating her market, which needs a bound on her market's running time that nothing in Lean gives. Where she has news of her own that the
+record does not hold, his forecast nets across its states and the round's instance shows honesty failing at charge zero. Where the direction of her
+move varies within a class, her calibration is needed on a part cut by a hard comparison of her own price, which is of the kind of item 219. Nothing
+of (a) to (d) is proved.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/PROOFS.md`, `lean/Workspace/Deference/Contrib/CalledOffBet.lean`, `lean/Workspace/Deference/Contrib/WeightedBet.lean`, `lean/Workspace/Deference/Contrib/FirmOverTraders.lean`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line

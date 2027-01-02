@@ -20,6 +20,8 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
   - {kind: decision, ref: 2026-12-30--advised-judgment-ruling}
   - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation}
+  - {kind: decision, ref: 2027-01-01--honesty-from-nonmanipulation-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-07-existence/MEMBERSHIP.md", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -49,6 +51,12 @@ for a recorded class or for a revealed occasion. Not shown: the same in Lean; th
 record (a payoff table, a menu or grid that grows), which need further hypotheses of uniform encoding, running time and settlement; the sampling step
 of the proposition on revelation at a rate for a coordinate read at a later lag, the proposition being stated for lag zero. No maintainer decision is
 waited on. Nothing is delivered in Lean.
+
+
+The round `2027-01-01-honesty-from-nonmanipulation` bears on this item at one point (`STATEMENT.md` §3, the row (CalQ)): its Theorem H asks that her
+price after his conduct be right on average over a class she recognises. For a principal built as a market that is membership of the called-off test
+traders of the family (the answer, the class) in her class, of the kind part (d) of this item asks for her securities; for her plain price after the
+entry only the recurring form is in the pinned library. Item 228 (a) holds it.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

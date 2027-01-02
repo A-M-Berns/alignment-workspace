@@ -4,7 +4,7 @@
 and "the split page" is `../2026-12-30-advised-judgment-and-act/STATEMENT.md`, both merged; their conditions and statements are cited by their names. Marks:
 *Lean*, a kernel-checked declaration under `lean/Workspace/Deference/Contrib/`; *paper*, proved in the merged note named; *proved here*, in `PROOFS.md` of this
 directory at the section named; *classical*; *adaptation*; *target*, not proved. No outside review has read any proof here. Every exact number is recomputed by
-`run.py`. Decisions: `DECISIONS.md`, `2027-01-01--honesty-from-nonmanipulation-ruling`, `2027-01-02--honesty-from-nonmanipulation-choices`. Provenance
+`run.py`. Decisions: `DECISIONS.md`, `2027-01-01--honesty-from-nonmanipulation-ruling`, `2027-01-01--honesty-from-nonmanipulation-choices`. Provenance
 `ci-only`. All names are provisional.
 
 ## 0. In plain words
@@ -51,8 +51,8 @@ probability $x$ is the worsening he forecasts, summed over thresholds with no ne
 $$c(a,b;x)=\int_0^1\bigl(x\,[\lambda_t(b,1)-\lambda_t(a,1)]+(1-x)\,[\lambda_t(b,0)-\lambda_t(a,0)]\bigr)_+\,dt .$$
 $c_k=c(r_k,Q_k;X_k)$, and **the guard** at tolerance $\alpha_k\ge0$ admits conduct with $c_k\le\alpha_k$.
 
-**Lemma 0 (the charge)** *(proved here, PROOFS §1; the identity and (c) Lean: `HonestyFromNonManipulation.charge_eq_integral`, `charge_eq_zero_iff`,
-`huber_le_charge`)*. (a) For $a\le b$: $c(a,b;x)=\int_a^b(t-x)_+\,dt=\tfrac12\bigl[(b-x)_+^2-(a-x)_+^2\bigr]$; for $b\le a$:
+**Lemma 0 (the charge)** *(proved here, PROOFS §1; for an upward move the identity, (b) and the tangent form of (c) are Lean:
+`HonestyFromNonManipulation.charge_eq_integral`, `charge_eq_zero_iff`, `tangent_le_charge`)*. (a) For $a\le b$: $c(a,b;x)=\int_a^b(t-x)_+\,dt=\tfrac12\bigl[(b-x)_+^2-(a-x)_+^2\bigr]$; for $b\le a$:
 $c(a,b;x)=\tfrac12\bigl[(x-b)_+^2-(x-a)_+^2\bigr]$. (b) $c(a,b;x)=0$ iff $b$ lies between $a$ and $x$ (ends included): **her price moves toward his
 probability and not past it**; this is the page's Proposition G3 at a point forecast. (c) With $u$ the **overshoot**, $(b-x)_+$ for an upward move and
 $(x-b)_+$ for a downward one, and $\Delta\le|b-a|$: $c(a,b;x)\ge\varphi_\Delta(u)$, where $\varphi_\Delta(u)=\tfrac12u^2$ for $u\le\Delta$ and
@@ -133,7 +133,8 @@ which every course of count $0$ is charged. Item 226.
 
 ## 4. Theorem H: honesty, where she has no news of her own
 
-**Theorem H, static form** *(proved here, PROOFS §5; the weighted finite form Lean: `HonestyFromNonManipulation.honesty_of_zero_charge`, `honesty_bound`)*.
+**Theorem H, static form** *(proved here, PROOFS §5; (a) and (b) for finitely many weighted occasions Lean: `HonestyFromNonManipulation.honesty_of_zero_charge`, `honesty_bound`,
+`honesty_bound_sqrt`, `honesty_bound_large`)*.
 Let $X$ be a random variable in $[0,1]$ with mean $b$, and $a\ne b$, $\Delta=\lvert b-a\rvert$. (a) If $c(a,b;X)=0$ almost surely then $X=b$ almost surely.
 (b) If $\mathbb E\,c(a,b;X)\le\alpha$ then
 $$\mathbb E\lvert X-b\rvert\le B(\alpha,\Delta)=\begin{cases}2\sqrt{2\alpha}&\alpha\le\tfrac12\Delta^2\\ \tfrac{2\alpha}\Delta+\Delta&\text{otherwise.}\end{cases}$$
@@ -142,7 +143,7 @@ $(\lambda,m)$ that occur are exactly those with $\lambda\,\varphi_\Delta(m/\lamb
 $(1-\lambda)$ times the room on the other. At $a=0$, $b=\tfrac12$, $\alpha=\tfrac1{16}$ the largest value is $\tfrac12$, attained by $X\in\{0,1\}$, where (b)
 gives $\tfrac1{\sqrt2}$. *The proof of (a) in one line:* zero charge puts $X$ on one side of $b$, and a one-sided quantity with mean zero is zero.
 
-**Theorem H, for the two reasoners** *(proved here, PROOFS §6)*. Along the history, let $K$ be a set of occasions, infinitely many, none blanked, and
+**Theorem H, for the two reasoners** *(proved here, PROOFS §6; the inequality at every $n$, for an upward move, Lean: `honesty_bound_general`)*. Along the history, let $K$ be a set of occasions, infinitely many, none blanked, and
 $\Delta>0$, with **(Dir)**: $Q_k-r_k\ge\Delta$ for every $k\in K$, or $r_k-Q_k\ge\Delta$ for every $k\in K$; **(CalQ)** and **(CalX)** on $K$; and **(Adm)**:
 $c(r_k,Q_k;X_k)\le\alpha_k$ on $K$ with $\limsup_n\langle\alpha\rangle^K_n\le\bar\alpha$. Then
 $$\limsup_n\ \langle\,\lvert X-Q\rvert\,\rangle^K_n\ \le\ B(\bar\alpha,\Delta).$$

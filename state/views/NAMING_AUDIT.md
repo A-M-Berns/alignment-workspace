@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2087 names, 1027 of them Lean only
+## deference — 2092 names, 1028 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -84,6 +84,8 @@ change, and the count of those is the size of the free choice remaining.
 | `hierarchy_per_decision` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki | `Workspace.Deference.Headline.hierarchy_per_decision` |
 | `hindsight_instance` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.EffectiveAuthority.hindsight_instance` |
 | `history_hierarchy` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.history_hierarchy` |
+| `honesty_bound_general` | theorem | 2027-01-01-honesty-from-nonmanipulation | registry, prose | `Workspace.Deference.Contrib.HonestyFromNonManipulation.honesty_bound_general` |
+| `honesty_of_zero_charge` | theorem | 2027-01-01-honesty-from-nonmanipulation | registry, prose | `Workspace.Deference.Contrib.HonestyFromNonManipulation.honesty_of_zero_charge` |
 | `inherit` | theorem | 2026-12-07-composition | registry, prose | `Workspace.Deference.Contrib.TrustPreservation.inherit` |
 | `keep_counted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.keep_counted` |
 | `keep_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.Sincerity.Rows.keep_tainted` |
@@ -1225,6 +1227,9 @@ change, and the count of those is the size of the free choice remaining.
 | `trusted` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.trusted` |
 | `vAt` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.vAt` |
 | `verdictAt` | def | 2026-09-25-gate-is-legitimacy | Lean only | `Workspace.Deference.Contrib.GateIsLegitimacy.Consult.verdictAt` |
+| `X₀` | def | 2027-01-01-honesty-from-nonmanipulation | Lean only | `Workspace.Deference.Contrib.HonestyFromNonManipulation.Witness.X₀` |
+| `X₁` | def | 2027-01-01-honesty-from-nonmanipulation | Lean only | `Workspace.Deference.Contrib.HonestyFromNonManipulation.Witness.X₁` |
+| `charge` | def | 2027-01-01-honesty-from-nonmanipulation | wiki, prose | `Workspace.Deference.Contrib.HonestyFromNonManipulation.charge` |
 | `B2u` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.B2u` |
 | `Balance` | def | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.Explorer.Balance` |
 | `ByCom` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.InductorUseful.ByCom` |
@@ -2017,7 +2022,7 @@ change, and the count of those is the size of the free choice remaining.
 | `guess` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.Witness.guess` |
 | `pr` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.pr` |
 | `regret` | def | 2026-12-07-composition | wiki, note, prose | `Workspace.Deference.Contrib.TrustPreservation.regret` |
-| `sample` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.Witness.sample` |
+| `sample` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.Witness.sample` |
 | `sh` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.sh` |
 | `twoMix` | def | 2026-12-07-composition | Lean only | `Workspace.Deference.Contrib.TrustPreservation.twoMix` |
 | `wt` | def | 2026-12-07-composition | prose | `Workspace.Deference.Contrib.TrustPreservation.wt` |

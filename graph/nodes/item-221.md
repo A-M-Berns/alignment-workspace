@@ -22,6 +22,8 @@ work:
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
   - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation}
+  - {kind: decision, ref: 2027-01-01--honesty-from-nonmanipulation-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md"]
 author: "@claude-fable-5-2"
 size: M
@@ -61,6 +63,13 @@ a bettor against offers read by a hard comparison of her price to be bounded by 
 the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
 covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
 such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
+
+
+The round `2027-01-01-honesty-from-nonmanipulation` bears on this item at two points (`STATEMENT.md` §9). It defines a market as an inductor relative
+to a class of traders, by non-exploitation, and states once, as a hypothesis (Pair) that is not constructed, what its Theorem H uses of two such
+markets: the test families of a class of his conduct in both classes, her prices computable within a bound his traders meet, and prices that settle on
+the class. And its Theorem H is a statement of the kind this item asks for when her traders read his conduct: on a recognised class that moves her,
+his probability and her price agree on average. Item 228 holds what is left of that.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

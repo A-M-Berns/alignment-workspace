@@ -469,7 +469,7 @@ Owner @A-M-Berns, @abramdemski; holds 119 node(s)
 - rests on AI numbers (no human judgment yet): degrading-her-estimates-definition
 - safety margin: no established leaves
 - load-bearing shared leaves: none
-- frame owner @A-M-Berns; holds 56 node(s)
+- frame owner @A-M-Berns; holds 59 node(s)
 - a programme: informs through its steps
 - best next unit: none
 
@@ -1113,7 +1113,7 @@ Owner @A-M-Berns, @abramdemski
 - best next unit: re-examine legitimacy-as-local-rules
 
 ## Sub-frame not-degrading-her-estimates (in legitimacy): Does an adviser paid less a charge for every estimate of hers he makes worse, with no credit for the ones he improves, leave her estimates and her choice no worse than under the reference act, and what does an outside scorer need in order to compute the charge?
-Owner @A-M-Berns; holds 56 node(s)
+Owner @A-M-Berns; holds 59 node(s)
 
 ### Shared claims
 #### degrading-her-estimates-definition
@@ -1244,6 +1244,9 @@ Nodes this frame is about that are no goals of the ranking (held, not roots): li
 - design.chain-from-judgment-to-act (and)
 - design.chain-with-opportunity-allowance (and)
 - design.market-for-causal-traders-coupled-run (and)
+- item-225 (leaf/task)
+- honesty.zero-charge-forces-agreement (and)
+- honesty.finite-sample-bound (and)
 - plain-telling-gap (and)
 - plain-telling-gap.improvable (or)
 - plain-telling-reward-capped (and)
@@ -4344,6 +4347,8 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - graph-represents-the-agenda: Read the By goal table of graph/tasks.md against the agenda's sources and say which lines stand, which are misplaced and which are missing. (who: human); files: graph/tasks.md, graph/view.md
 - grouping-austerity-divergence-located: Locate, from the sl-workflow's inputs D1 to D10 and Herrmann's thesis (S15), where the formal core's account of decision problems and that thesis diverge: how decision points are grouped into policies, or the austerity condition on acts of probability zero. (who: agent)
 - hc-commitment: Add the faithful-state clause, divergence in state true and nonnegative weight to HcCommitment, then attempt an inhabitant of HcRealized with normalised tables or show it unsatisfiable. (who: agent); files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-exo-trader
+- honesty.finite-sample-bound: round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; work order: ATTENTION #225; decision: 2027-01-01--honesty-from-nonmanipulation-ruling
+- honesty.zero-charge-forces-agreement: round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; work order: ATTENTION #225; decision: 2027-01-01--honesty-from-nonmanipulation-ruling
 - hull-condition-total-trust: Prove finite-dimensional Minkowski-Weyl (or finitely generated Farkas) in Lean once and close Hull.hullCondition_of_defers. (who: agent); open statement: `Hull.hullCondition_of_defers`; files: projects/deference/faf-cleanroom-2026-10-02/packages/corr-three-step-facts
 - illegitimate-world-ever-better: Answer: is an illegitimate world ever better, in the humans' judgment, than the worst legitimate one? Record the answer as a weight on the lexical picture. (who: human)
 - indirect-route-impossibility: Attempt the necessity half of P1-prime and a version for any learner with subsequence-optimality guarantees, in a new round under the decision-theory line. (who: agent); files: projects/decision-theory/rounds/
@@ -4496,13 +4501,17 @@ Task leaves and actioned claims (the work to do, who does it) and pointers to th
 - item-216: Execute item 216 per its deliverable shape and acceptance check: The finite statements of the decomposition theorem in Lean: incentive, the largest menu on which no objective has a harmful maximiser, the guard at his information, the three-term identity, and what a narrower family protects. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices
 - item-217: Execute item 217 per its deliverable shape and acceptance check: The no-catastrophe companion: a class and a charge an inductor adviser can hold, which decisive mistake to list, and a budget that evidence replenishes. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-rulings; decision: 2026-12-29--decomposition-theorem-choices
 - item-218: Execute item 218 per its deliverable shape and acceptance check: Coherence of an inductor adviser's securities in the limit: that his day's securities for an action taken infinitely often approach those of a law, that his security before an item of information approaches the average of his securities with it, and that his securities for payoff, opportunity and regret add up. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-corrections-design; decision: 2026-12-29--decomposition-theorem-corrections-choices
-- item-219: Execute item 219 per its deliverable shape and acceptance check: A principal who chooses by her own expected-value securities with exploration: the traders that make her securities right on the takes that were not her choice, the comparison with a fixed act at a vanishing rate of exploring, and the lemma in Lean. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-securities-design; decision: 2026-12-29--decomposition-theorem-securities-choices; round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-31--advised-judgment-choices
+- item-219: Execute item 219 per its deliverable shape and acceptance check: A principal who chooses by her own expected-value securities with exploration: the traders that make her securities right on the takes that were not her choice, the comparison with a fixed act at a vanishing rate of exploring, and the lemma in Lean. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-securities-design; decision: 2026-12-29--decomposition-theorem-securities-choices; round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-31--advised-judgment-choices; round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-choices
 - item-22: Execute item 22 per its deliverable shape and acceptance check: The weakest protected-authority interface. (who: agent)
 - item-220: Execute item 220 per its deliverable shape and acceptance check: An adviser who acts: that the merged theorem on sampled comparisons covers an act as it covers a message, and a bound on what he does to her opportunities. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-securities-design; decision: 2026-12-29--decomposition-theorem-securities-choices
-- item-221: Execute item 221 per its deliverable shape and acceptance check: Comparative strengths of the two markets: what follows when her traders read his choice or his price, the bounds class by class when his family of classes contains hers, and whether inclusion of lists gives either. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-securities-design; decision: 2026-12-29--decomposition-theorem-securities-choices; round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-31--advised-judgment-choices
+- item-221: Execute item 221 per its deliverable shape and acceptance check: Comparative strengths of the two markets: what follows when her traders read his choice or his price, the bounds class by class when his family of classes contains hers, and whether inclusion of lists gives either. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement; decision: 2026-12-29--decomposition-theorem-securities-design; decision: 2026-12-29--decomposition-theorem-securities-choices; round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-31--advised-judgment-choices; round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-choices
 - item-222: Execute item 222 per its deliverable shape and acceptance check: A bound on the systematic part of the total worsening of a protected variable: by a budgeted trader's constant plus the summed tolerance, and whether the constant can be uniform in the starting time. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-30--advised-judgment-ruling; decision: 2026-12-31--advised-judgment-choices
 - item-223: Execute item 223 per its deliverable shape and acceptance check: The later stage of the statement on her advised judgment and her act: the same statement with a named place each for force, for coercion and bribery, and for her opportunities. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-30--advised-judgment-ruling; decision: 2026-12-31--advised-judgment-choices
-- item-224: Execute item 224 per its deliverable shape and acceptance check: Her side in the merged library's shape: the weight of a rule with full support as a feature of her day's prices, membership of the weighted test traders for her market, and membership of the test traders of the three new coordinates and of her securities on the two kinds of start. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-30--advised-judgment-ruling; decision: 2026-12-31--advised-judgment-choices
+- item-224: Execute item 224 per its deliverable shape and acceptance check: Her side in the merged library's shape: the weight of a rule with full support as a feature of her day's prices, membership of the weighted test traders for her market, and membership of the test traders of the three new coordinates and of her securities on the two kinds of start. (who: agent); round: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act; decision: 2026-12-30--advised-judgment-ruling; decision: 2026-12-31--advised-judgment-choices; round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-choices
+- item-225: Execute item 225 per its deliverable shape and acceptance check: The finite core of honesty from non-manipulation in Lean: the charge identity, zero charge forcing agreement on every occasion of positive weight, and the bound on the weighted mean distance. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-ruling; decision: 2027-01-01--honesty-from-nonmanipulation-choices
+- item-226: Execute item 226 per its deliverable shape and acceptance check: Stacking the charge on the principal's threshold decisions with the protected-authority objective: one menu of courses carrying a violation count, a priced risk and a charge, and an objective that puts the count first and the charge second. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-ruling; decision: 2027-01-01--honesty-from-nonmanipulation-choices
+- item-227: Execute item 227 per its deliverable shape and acceptance check: Exploration into the statement of his probability: whether a second outside draw at a constant rate makes a learning adviser's forecast of that statement's charge right where it is uncharged in fact. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-ruling; decision: 2027-01-01--honesty-from-nonmanipulation-choices
+- item-228: Execute item 228 per its deliverable shape and acceptance check: Theorem H for two constructed markets relative to two trader classes: her calibration after his conduct in convergent form, the hypothesis on the pair, her news outside the record, and the classes cut by the direction of her move. (who: agent); round: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation; decision: 2027-01-01--honesty-from-nonmanipulation-ruling; decision: 2027-01-01--honesty-from-nonmanipulation-choices
 - item-23: Execute item 23 per its deliverable shape and acceptance check: Lean promotion of the finite wave-1 results. (who: agent)
 - item-24: Execute item 24 per its deliverable shape and acceptance check: Selective validity of low-error self-assessment. (who: agent)
 - item-25: Execute item 25 per its deliverable shape and acceptance check: Bound the near-indifference leakage, or show it cannot be bounded. (who: agent)
@@ -5801,11 +5810,11 @@ The outside option and the undescribed failure, each a cases node over the outco
 | design.principal-inductor-no-worse-than-published.pair-existence-checked | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | design.principal-inductor-no-worse-than-published.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 4 |
 | design.principal-inductor-no-worse-than-published.residual | leaf/route | 2 (both) | given design.principal-inductor-no-worse-than-published@valid, given: conditionals not judged, no belief | open | 0 | 2 |
-| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 34 |
-| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 34 |
+| design.protected-judgments-in-fact.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted, stale | open | 0 | 37 |
+| design.protected-judgments-in-fact.complete | leaf/completeness | 2 (both) |  | open | 0 | 37 |
 | design.protected-judgments-in-fact.improvable | or | 2 (both) | held by not-degrading-her-estimates, improvement claim on design.protected-judgments-in-fact (reality: an adviser that is a trained system advising a human principal whose judgment a corrigibility design relies on) | open | 0 | 1 |
-| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 34 |
-| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 34 |
+| design.protected-judgments-in-fact | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 37 |
+| design.protected-judgments-in-fact.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 37 |
 | design.protected-judgments-in-fact.residual | leaf/route | 2 (both) | AI number, given design.protected-judgments-in-fact@valid, given: conditionals not judged | open | 0 | 2 |
 | design.protected-judgments-on-sampled-stretches.bridge | leaf/bridge | 2 (both) | AI number, attribution unvetted | open | 0 | 6 |
 | design.protected-judgments-on-sampled-stretches.complete | leaf/completeness | 2 (both) |  | open | 0 | 6 |
@@ -6090,6 +6099,14 @@ The outside option and the undescribed failure, each a cases node over the outco
 | hedged-value-unconditional | and | 2 (both) | AI number, refinement of li-deference-collapse | open | 1 | 3 |
 | hedged-value-unconditional.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 1 | 3 |
 | higher-order-game-theory-route | leaf/question | 2 (both) | AI number | open | 0 | 1 |
+| honesty.finite-sample-bound.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| honesty.finite-sample-bound.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| honesty.finite-sample-bound | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| honesty.finite-sample-bound.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
+| honesty.zero-charge-forces-agreement.bridge | leaf/bridge | 2 (both) | attribution unvetted, no belief | open | 0 | 0 (informs no goal) |
+| honesty.zero-charge-forces-agreement.complete | leaf/completeness | 2 (both) |  | open | 0 | 0 (informs no goal) |
+| honesty.zero-charge-forces-agreement | and | 2 (both) | held by not-degrading-her-estimates, hypotheses unread | open | 0 | 0 (informs no goal) |
+| honesty.zero-charge-forces-agreement.record | leaf/record | 2 (ref) | hypotheses unread, no belief | open | 0 | 0 (informs no goal) |
 | hull-condition-total-trust | leaf/step | 2 (both) | AI number | open | 2 | 1 |
 | humans-benefit-quantity | leaf/question | 2 (both) | AI number | open | 0 | 1 |
 | hundred-percent-split-is-li-deference | cases | 2 (both) | AI number, given bridging-theorem-attempted, no belief, under attack | open | 1 | 1 |
@@ -6324,6 +6341,10 @@ The outside option and the undescribed failure, each a cases node over the outco
 | item-222 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-223 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-224 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-225 | leaf/task | 2 (both) | held by not-degrading-her-estimates, no belief | open | 0 | 0 (informs no goal) |
+| item-226 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-227 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
+| item-228 | leaf/route | 2 (both) | given design.protected-judgments-in-fact@valid, given: conditionals not judged, no belief | open | 0 | 2 |
 | item-23 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-24 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
 | item-25 | leaf/task | 2 (both) | held by deference-and-trust, no belief | open | 0 | 0 (informs no goal) |
@@ -8028,4 +8049,4 @@ The outside option and the undescribed failure, each a cases node over the outco
 | wirehead-iff-finite.record | leaf/record | 2 (both) | AI number, not in a claims registry | open | 0 | 1 |
 | wirehead-iff-finite.setting | leaf/hypothesis | 2 (both) | AI number | open | 0 | 1 |
 | worlds-and-points-companion | leaf/question | 2 (both) | AI number | open | 0 | 8 |
-<!-- generated_hash: 5c8c838b5e5895d0a5741f13 -->
+<!-- generated_hash: 6a2942c4944abb6a48364327 -->

@@ -3752,3 +3752,55 @@ the note of each says what it does not establish.
   "note": "Theorem E2 (d) of MEMBERSHIP.md §1.2. Objects of the pinned library (LogicalInduction): Sentence, Valuation (Sentence → ℝ), History (ℕ → Valuation), DeductiveProcess (D : ℕ → Finset Sentence with D n ⊆ D (n + 1), no computability in the type), Trader (a Strategy n for each day n), Trader.Exploits (the plausible assessments, net worth through day n in the worlds consistent with D n, are bounded below and not bounded above). Of this file: Causal R, for R : ℕ → DeductiveProcess → Trader, says that for all j, n and processes DP, DP' with DP.D m = DP'.D m for every m ≤ n, (R j DP).strat n = (R j DP').strat n; marketOf R DP = history DP (fun j => R j DP), where history DP S is the market whose day-n belief state is the library's MarketMaker, with allowance 2^-(n+1), against the day-n strategy of the trading firm over the sequence S on the prefix already produced. Statement (exists_coupled_run): for R with Causal R, D₀ : Finset Sentence and E : ℕ → (ℕ → Finset Sentence) → Valuation → Finset Sentence such that E n D = E n D' whenever D m = D' m for every m ≤ n, there is DP : DeductiveProcess with DP.D 0 = D₀, DP.D (n + 1) = DP.D n ∪ E n DP.D (marketOf R DP n) for every n, and ¬ (R j DP).Exploits (marketOf R DP) DP for every j. Beside it, kernel-checked and not registered: dominance (on a market with prices in [0,1] given by a rational table, if some S j exploits it relative to DP, so does the firm over S, for an arbitrary sequence S : ℕ → Trader, where the library's trading_firm_dominance_of_covered is for its own enumeration); no_trader_exploits and exists_market (for every DP and every S, with no hypothesis, no S j exploits history DP S relative to DP, and its prices lie in [0,1]); states_congr (two processes that agree through day n and two sequences whose first n + 1 traders agree on their strategies through day n have the same belief state on day n); marketOf_no_exploit and marketOf_causal (for a causal family, two processes that agree through day n have the same prices on day n). The proofs of the firm, the dominance and the market are the library's Construction/TradingFirm.lean and Construction/LIA.lean with its enumerated trader replaced by an arbitrary one; its Budgeter.lean and MarketMaker.lean lemmas are used as stated. Not in the file: uniqueness of the process; computability of the market from the stages (MEMBERSHIP.md §1.2 (e), on paper); traders that compute on earlier prices before writing their strategy; any enumeration of machines; that any test trader of CalledOffLearner.lean or WeightedBet.lean is the realisation of a causal family (MEMBERSHIP.md §2, on paper), so no hypothesis of Learner.T1 or of weighted_unbiased is discharged in Lean by this entry; the composed rule as a record rule E. Inhabited by Wit.coupled: a family whose first trader buys one share of an atom on the days whose stage holds it (Wit.fam_causal), the empty initial stage, and a rule that reveals the atom once the market prices it at most one half. Wit.exploits_zero: a trader of the witness's sequence exploits the market that prices everything at zero, so the conclusion is not true of every market."
 }
 ```
+
+### honesty.zero-charge-forces-agreement
+
+```json
+{
+  "project": "normativity",
+  "short_name": "zero charge forces agreement: for finitely many occasions with non-negative weights, his probabilities of weighted mean b, and a baseline a below b, with the charge of an occasion the integral over the thresholds between a and b of the positive part of the threshold less his probability, if the weighted total charge is zero then his probability equals b on every occasion of positive weight",
+  "origin_round": "2027-01-01-honesty-from-nonmanipulation",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.HonestyFromNonManipulation.honesty_of_zero_charge"
+  },
+  "answers_item": "225",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-01-honesty-from-nonmanipulation",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/PROOFS.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md"
+  },
+  "note": "Theorem H (a) of STATEMENT.md §4 in a finite weighted form. charge a b x = ((b − x)₊² − (a − x)₊²)/2 with y₊ = max y 0. Statement (honesty_of_zero_charge): for an index type ι; s : Finset ι; w, X : ι → ℝ; reals a < b; 0 ≤ w i for i ∈ s; Σ_{i ∈ s} w i · X i = b · Σ_{i ∈ s} w i; and Σ_{i ∈ s} w i · charge a b (X i) = 0: then X i = b for every i ∈ s with 0 < w i. No hypothesis asks X i to lie in the unit interval or the weights to sum to one. Beside it, kernel-checked and not registered: charge_eq_integral (for a ≤ b, the interval integral of max (t − x) 0 over t from a to b is charge a b x); charge_nonneg; charge_eq_zero_iff (for a < b, charge a b x = 0 iff b ≤ x); tangent_le_charge. Not in the file: the move downward as a separate declaration; that the numbers are prices of any market; that the weighted mean of his probabilities equals her price, which on the page is the two calibration hypotheses of Theorem H; the statement for sequences; the form for finitely many states. Inhabited by Witness.zero_charge_hypotheses (one occasion of weight 1, his probability 1/2, a = 0, b = 1/2) with Witness.zero_charge_conclusion."
+}
+```
+
+### honesty.finite-sample-bound
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the finite-sample bound: for finitely many occasions with non-negative weights, each with a baseline, a price at least Δ above it and a probability of his, if the weighted total charge is at most α times the total weight and 0 < σ ≤ Δ, then the weighted total of the distance between his probability and the price is at most 2(α/σ + σ/2) times the total weight plus the absolute value of the weighted total of his probability less the price",
+  "origin_round": "2027-01-01-honesty-from-nonmanipulation",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.HonestyFromNonManipulation.honesty_bound_general"
+  },
+  "answers_item": "225",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-01-honesty-from-nonmanipulation",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/PROOFS.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md"
+  },
+  "note": "The inequality at every n of Theorem H for the two reasoners, STATEMENT.md §4, for an upward move, through the tangent lines of the charge's convex lower bound in place of Jensen's inequality. charge a b x = ((b − x)₊² − (a − x)₊²)/2. Statement (honesty_bound_general): for an index type ι; s : Finset ι; w, r, q, X : ι → ℝ; reals Δ, σ, α; 0 ≤ w i and Δ ≤ q i − r i for i ∈ s; 0 < σ ≤ Δ; and Σ_{i ∈ s} w i · charge (r i) (q i) (X i) ≤ α · Σ_{i ∈ s} w i: then Σ_{i ∈ s} w i · |X i − q i| ≤ 2 (α/σ + σ/2) · Σ_{i ∈ s} w i + |Σ_{i ∈ s} w i · (X i − q i)|. Beside it, kernel-checked and not registered: tangent_le_charge (for 0 ≤ s ≤ b − a, s · max (b − x) 0 − s²/2 ≤ charge a b x); honesty_bound (one baseline a and one price b with the weighted mean of X equal to b: the last term is zero); honesty_bound_sqrt (for 0 < α and 2α ≤ (b − a)², the bound 2 √(2α) times the total weight); honesty_bound_large (for a < b, the bound 2α/(b − a) + (b − a) times the total weight). Not in the file: the move downward; the limit along a sequence, and that the last term tends to zero, which on the page is the two calibration hypotheses; the sharp form of the bound; Jensen's form with the function φ_Δ. Inhabited by Witness.bound_hypotheses (two occasions of weight 1, his probabilities 0 and 1, a = 0, b = 1/2, mean charge 1/16, σ = 1/2) with Witness.bound_conclusion, which inhabit honesty_bound and through it this declaration at r ≡ a, q ≡ b."
+}
+```

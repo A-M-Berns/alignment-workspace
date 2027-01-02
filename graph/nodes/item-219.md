@@ -22,6 +22,8 @@ work:
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
   - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation}
+  - {kind: decision, ref: 2027-01-01--honesty-from-nonmanipulation-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/RELATED.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "lean/Workspace/Deference/Contrib/InductorUseful.lean", "lean/Workspace/Deference/Contrib/WeightedBet.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -58,6 +60,11 @@ the gaps between her two prices are not summable. Whether a market unexploited b
 that the underived hypothesis cannot be derived. For a rule that takes each act with a probability bounded below, the conclusion of the merged
 weighted lemma, with the weight the bound over her probability, gives the comparison with each fixed act up to the softness of the rule, with no hard
 comparison (Lemma C, on paper). Left: part (a), with that open question; that conclusion for her market (item 224); parts (b) to (d).
+
+
+The round `2027-01-01-honesty-from-nonmanipulation` bears on this item at one point (`STATEMENT.md` §3, the row (Dir), and §4): its Theorem H needs
+her price right on average on the two parts of a class cut by the direction of her own move, a class cut out by a hard comparison of her own price,
+which is of the kind this item holds open. It is a named hypothesis there and is not derived.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

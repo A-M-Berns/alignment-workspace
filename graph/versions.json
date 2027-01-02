@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "572a5db4b18fa9e5de8d6184",
-  "index.json": "012878131efeacd3892aca0e"
+  "derived.json": "f33e247bd9dd3ddf93c109cc",
+  "index.json": "4fb51e2ce0135694deec8d62"
  },
- "generated_hash": "3eab6b514647e2a0775cfe6f",
+ "generated_hash": "6a27274b8ff643b97345b8ee",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -9161,6 +9161,62 @@
     "version": 1
    }
   ],
+  "honesty.finite-sample-bound": [
+   {
+    "date": "2027-01-01",
+    "normalized": "the bound at a finite sample given occasions with non negative weights each with a baseline a price of the principal at least a margin above the baseline and a probability of the adviser where the charge of an occasion is half the difference of the squared positive parts of the price less his probability and of the baseline less his probability if the weighted total of the charges is at most an allowance times the total weight then for every positive number at most the margin the weighted total of the distance between his probability and the price is at most twice the allowance over that number plus that number times the total weight plus the absolute value of the weighted total of his probability less the price",
+    "version": 1
+   }
+  ],
+  "honesty.finite-sample-bound.bridge": [
+   {
+    "date": "2027-01-01",
+    "normalized": "the declaration workspace deference contrib honestyfromnonmanipulation honesty_bound_general formalizes the claim as the rounds page reads it the bound at a finite sample given occasions with non negative weights each with a baseline a price of the principal at least a margin above the baseline and a probability of the adviser where the charge of an occasion is half the difference of the squared positive parts of the price less his probability and of the baseline less his probability if the weighted total of the charges is at most an allowance times the total weight then for every positive number at most the margin the weighted total of the distance between his probability and the price is at most twice the allowance over that number plus that number times the total weight plus the absolute value of the weighted total of his probability less the price",
+    "version": 1
+   }
+  ],
+  "honesty.finite-sample-bound.complete": [
+   {
+    "date": "2027-01-01",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "honesty.finite-sample-bound.record": [
+   {
+    "date": "2027-01-01",
+    "normalized": "the declaration workspace deference contrib honestyfromnonmanipulation honesty_bound_general is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "honesty.zero-charge-forces-agreement": [
+   {
+    "date": "2027-01-01",
+    "normalized": "zero charge forces agreement for finitely many occasions given occasions with non negative weights a probability of the adviser for each whose weighted mean is a number b and a baseline a below b where the charge of an occasion is half the difference of the squared positive parts of b less his probability and of a less his probability if the weighted total of the charges is zero then on every occasion of positive weight his probability is b",
+    "version": 1
+   }
+  ],
+  "honesty.zero-charge-forces-agreement.bridge": [
+   {
+    "date": "2027-01-01",
+    "normalized": "the declaration workspace deference contrib honestyfromnonmanipulation honesty_of_zero_charge formalizes the claim as the rounds page reads it zero charge forces agreement for finitely many occasions given occasions with non negative weights a probability of the adviser for each whose weighted mean is a number b and a baseline a below b where the charge of an occasion is half the difference of the squared positive parts of b less his probability and of a less his probability if the weighted total of the charges is zero then on every occasion of positive weight his probability is b",
+    "version": 1
+   }
+  ],
+  "honesty.zero-charge-forces-agreement.complete": [
+   {
+    "date": "2027-01-01",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "honesty.zero-charge-forces-agreement.record": [
+   {
+    "date": "2027-01-01",
+    "normalized": "the declaration workspace deference contrib honestyfromnonmanipulation honesty_of_zero_charge is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "hull-condition-total-trust": [
    {
     "date": "2026-10-20",
@@ -11596,6 +11652,34 @@
    {
     "date": "2026-12-31",
     "normalized": "item 224 her side in the merged librarys shape the weight of a rule with full support as a feature of her days prices membership of the weighted test traders for her market and membership of the test traders of the three new coordinates and of her securities on the two kinds of start is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2026 12 30 advised judgment and act a for lemma c statement md 8 a rule of choice over a finite menu whose probability of each act is bounded below and whose weight the bound over that probability is a feature of the days prices in the sense weightedbet weighted_unbiased asks rank at most the forecast day value in the unit interval for a menu of any finite size b membership of the weighted test traders of her action values in a class a constructed market is unexploited by after the template of membership md proposition 4w or a statement of what fails c lemma c at sequence level in lean from hypotheses on indicator sequences with the step from an outside draw on paper or in lean d membership of the test traders of the three coordinates of theorem o the regret of the recommended act the gap by her own values the scaled residue and of her securities for her regret conditioned on each kind of start re proved for these families where the round reads it off membership md 2 2",
+    "version": 1
+   }
+  ],
+  "item-225": [
+   {
+    "date": "2027-01-01",
+    "normalized": "item 225 the finite core of honesty from non manipulation in lean the charge identity zero charge forcing agreement on every occasion of positive weight and the bound on the weighted mean distance is delivered in the shape its entry states lean proved for finitely many occasions with weights his probabilities of weighted mean equal to her price and a baseline below it the identity between the charge and the integral over thresholds of the forecast worsening that zero total charge gives his probability equal to her price on every occasion of positive weight and the bound on the weighted mean distance between the two by the mean charge",
+    "version": 1
+   }
+  ],
+  "item-226": [
+   {
+    "date": "2027-01-01",
+    "normalized": "item 226 stacking the charge on the principals threshold decisions with the protected authority objective one menu of courses carrying a violation count a priced risk and a charge and an objective that puts the count first and the charge second is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2027 01 01 honesty from nonmanipulation target st of statement md 2 1 a menu of courses each with a count of recognised violations a priced risk and a charge on which some course has count zero and charge zero or the instance on which none has 2 that a report her authority requires stating his probability has charge zero in the vocabulary of reports of protectedauthoritytheorem lean 3 one record in which the violations of the corrigibility kernel and the occasions of the rounds statement are both read 4 the lexical statement for the stacked objective and the finite weight form with the tolerance it gives",
+    "version": 1
+   }
+  ],
+  "item-227": [
+   {
+    "date": "2027-01-01",
+    "normalized": "item 227 exploration into the statement of his probability whether a second outside draw at a constant rate makes a learning advisers forecast of that statements charge right where it is uncharged in fact is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2027 01 01 honesty from nonmanipulation target ex of statement md 8 e with an outside draw that imposes the statement of his probability at a constant rate marked to her and non exploitation of his market by the test traders of the families conditioned on it either a proof that the occasions on which that statement is forecast inadmissible and is in fact uncharged have density zero or a market meeting the hypotheses on which they have positive density and the cost by his forecast of the imposed occasions",
+    "version": 1
+   }
+  ],
+  "item-228": [
+   {
+    "date": "2027-01-01",
+    "normalized": "item 228 theorem h for two constructed markets relative to two trader classes her calibration after his conduct in convergent form the hypothesis on the pair her news outside the record and the classes cut by the direction of her move is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2027 01 01 honesty from nonmanipulation a for a principal who is a market unexploited by a class of record reading traders that her price read after an entry that puts the occasion in a recorded class is right on average over the class as a limit or the instance in which only the recurring form holds b the hypothesis pair of statement md 9 a market against the polynomial time traders computable within a stated bound and a class for him whose traders evaluate it or what blocks it c theorem h where her news is not in the record a guard he can compute and an honesty statement or the instance that none exists d her calibration on the two parts of a class cut by the direction of her own move",
     "version": 1
    }
   ],

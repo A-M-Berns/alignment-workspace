@@ -26,7 +26,7 @@ $\varphi_\Delta(u)\le\tfrac12u^2$ for every $u\ge0$ (for $u\ge\Delta$, $\tfrac12
 $c=\tfrac12[u^2-(u-d)^2]=du-\tfrac12d^2$; and $du-\tfrac12d^2-(\Delta u-\tfrac12\Delta^2)=(d-\Delta)(u-\tfrac{d+\Delta}2)\ge0$ since $u>d\ge\tfrac{d+\Delta}2$.
 $\varphi_\Delta$ is convex and increasing: its derivative is $\min(u,\Delta)\ge0$, non-decreasing. The downward move is the upward move of $1-a$, $1-b$,
 $1-x$. When $\Delta=\lvert b-a\rvert$ exactly, the three cases give $c(a,b;x)=\varphi_\Delta(u)$. [`charge.huber`, on a grid of rationals; *Lean*:
-`huber_le_charge` in the tangent-line form $s\,u-\tfrac12s^2\le c$ for $0\le s\le\Delta$, which is what §§5, 6 use.]
+`tangent_le_charge`, the tangent-line form $s\,u-\tfrac12s^2\le c$ for $0\le s\le\Delta$, which is what §§5, 6 use.]
 
 ## 2. The design conditions: the instances
 
@@ -118,7 +118,7 @@ $\varphi_\Delta^{-1}$ is continuous and increasing, so $\limsup_n\langle\lvert X
 The second case of (Dir) is the first for $1-r$, $1-Q$, $1-X$, $1-y$. At $\bar\alpha=0$: $\langle\lvert X-Q\rvert\rangle^K_n\to0$, and the share of
 $K\cap[0,n)$ with $\lvert X_k-Q_k\rvert>\varepsilon$ is at most $\langle\lvert X-Q\rvert\rangle^K_n/\varepsilon$ (Markov). *With weights:* replace every
 average by $\sum_{k<n}w_kx_k/\sum_{k<n}w_k$; Jensen holds for weighted averages, and the argument uses (Dir) only where $w_k>0$. [`H.sequence`: the finite-$n$
-inequality on random sequences; *Lean*: `honesty_bound`.] *That $c(r_k,Q_k;X_k)$ is the charge his securities compute:* under (Fac) and (Coh) his securities
+inequality on random sequences; *Lean*: `honesty_bound_general`.] *That $c(r_k,Q_k;X_k)$ is the charge his securities compute:* under (Fac) and (Coh) his securities
 for $\lambda_t$ under a conduct are the expectations, under one law, of $\lambda_t$(her reading, the answer) with the reading and the answer independent and
 the answer of probability $X_k$; under (Pt) her reading is a point; so the forecast worsening at threshold $t$ is the integrand $g_t$ of §1.
 

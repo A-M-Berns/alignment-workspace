@@ -11703,3 +11703,88 @@ outside correctness review; under `2026-12-31--advised-judgment-followup-ruling`
 
 *Not settled by this entry:* items 219, 221 to 224. Names, provisional: the marks [R2], [R2†]; the
 anchor `2027-01-01--advised-judgment-followup-2-choices`.
+
+### 2027-01-01 — on legitimacy: non-manipulation against one baseline, the adviser doing nothing by an outside draw that she is told of; honesty to be proved from it; usefulness by negative results each with its next-best positive result; the two parties inductors relative to different trader classes
+<!-- decision: 2027-01-01--honesty-from-nonmanipulation-ruling; touches: item:219, item:221, item:224, item:225, item:226, item:227, item:228 -->
+
+**Maintainer's ruling**, given in the dispatch of the round `2027-01-01-honesty-from-nonmanipulation`
+(`prompts/2027-01-01-honesty-from-nonmanipulation/PROMPT.md` §1) and recorded by that round; stated as
+rules and not quoted.
+
+1. **The framing** is stated cleanly: no objective specified only in terms of the principal (her
+   approval, her choices, her beliefs, her results) is inherently non-manipulative; an agent can be
+   made to value non-manipulation inherently by an objective over his own conduct, as the deference
+   line needed an inherent value on respect for authority and not one derived from his beliefs. The
+   definition of manipulation is rooted in the mistake account, cited by author, title and section
+   only, with no case of the book restated.
+2. **One baseline: he does nothing.** Every occasion is eligible; an outside draw at a fixed
+   positive rate replaces whatever he would have done by nothing; she is told, before her view is
+   read, that this blank was the draw's; the baseline for an occasion is her judgment on it under
+   that marked blank. His own choice to stay silent is an action, assessed like a message. No second
+   baseline is introduced. Candour is proved as a consequence of non-manipulation, in whatever form
+   it holds.
+3. **The main theorem is that non-manipulation implies honesty**, in two versions: she has no news
+   of the answer but through him; she has information of her own.
+4. **Usefulness** is squared with non-manipulation by negative results, each with the next-best
+   positive result beside it; the worry to answer is that the agent is constrained to do nothing.
+5. **The two parties are logical inductors relative to different classes of traders.** The existence
+   of such a pair with the separation a statement needs may be a named hypothesis; a construction
+   that looks impossible is not pursued: what blocks it is said. The idea is called "relative to a
+   trader class".
+6. **Pressure stays accounted for** through the merged coordinates; no new theory of it.
+7. **Every hypothesis is a clear, justifiable, intelligible condition** argued to be met in practice
+   or by the design of the adviser, or is named underived and kept out of the theorem.
+8. **Lean wherever it is easy and valuable.**
+9. **The rate of the blank is any constant strictly between zero and one**, however small; a
+   vanishing rate is a remark with what it costs.
+
+### 2027-01-01 — honesty from non-manipulation: the executor's choices
+<!-- decision: 2027-01-01--honesty-from-nonmanipulation-choices; touches: item:219, item:221, item:224, item:225, item:226, item:227, item:228 -->
+
+**agent-decided, reversible.** The round `2027-01-01-honesty-from-nonmanipulation`, under
+`2027-01-01--honesty-from-nonmanipulation-ruling`
+(`projects/normativity/legitimacy/rounds/2027-01-01-honesty-from-nonmanipulation/STATEMENT.md`).
+
+1. **The charge is written with a threshold at every price, at unit density**; the page's grid
+   enters as a correction of at most one over eight times the square of the grid count
+   (`STATEMENT.md` §8 (a)). *Rejected:* the grid throughout, under which zero charge on a moved
+   class needs her price to sit on a grid point.
+2. **On an occasion that is not blanked the baseline enters through his forecast** of her reading
+   under the marked blank, a single number under the hypothesis (Pt). *Rejected:* reading her price
+   a second time on every occasion before his conduct, which is a second baseline.
+3. **His probability is his security for the answer conditioned on his own recorded conduct.**
+   *Rejected:* one probability used whatever he chooses, which a chooser outside the forecaster's
+   class defeats (Proposition FC (c)).
+4. **Theorem H is stated for sequences**, with the two calibrations as hypotheses on a class with a
+   constant direction of move; his is derived from his design, hers is named and underived for a
+   principal not built as a market. *Rejected:* deriving hers from the pinned library's recurring
+   unbiasedness, which gives a limit point and not a limit.
+5. **Theorem H′ is for a guard conditioned on her recorded news.** *Rejected:* the statement for his
+   unconditioned forecast, which Proposition N refutes by an instance.
+6. **The stability notion of Proposition U includes taking up an unused class**; under it the
+   dispatched conjecture of full disclosure is corrected: it holds above the baseline and fails with
+   two probabilities at or below it. *Rejected:* stability among classes in use only, under which
+   constant silence is stable and nothing unravels.
+7. **Two Lean declarations are registered against item 225**: zero charge forcing agreement, and the
+   finite-sample bound with per-occasion baselines and prices, proved through tangent lines.
+   *Rejected:* registering the one-baseline bound alone, which is a corollary.
+8. **Items filed**: 225 (the finite core, answered), 226 (Target St, stacking with the protected-
+   authority objective), 227 (Target Ex, exploration into the statement of his probability), 228
+   (the two constructed markets: her calibration in convergent form, the pair, her news outside the
+   record, the direction classes). Items 219, 221 and 224 carry a paragraph each on what the round
+   bears on. *Rejected:* one item for all targets.
+9. **"Relative to a trader class" is defined as non-exploitation by the class**, and the hypothesis
+   (Pair) is stated once and not constructed. *Rejected:* a construction of the pair, for which
+   nothing in Lean bounds a market's running time.
+10. **No outside text was opened.** `RELATED.md` cites a work only where a merged note verifies the
+    citation, and otherwise states the content with the label marked unverified. *Rejected:* citing
+    from memory.
+11. **The registered-claims count on the wiki page `Normativity` is raised by two**, the one edit
+    outside the round's write scope, because the binding gate fails otherwise. *Rejected:* leaving
+    the gate red.
+12. **The verdict word** is `HONESTY-FROM-NON-MANIPULATION-ON-PAPER-FOR-SEQUENCES-WITH-HER-
+    CALIBRATION-A-NAMED-HYPOTHESIS-THE-FINITE-CORE-IN-LEAN-FORTHCOMINGNESS-NOT-IMPLIED`.
+
+*Not settled by this entry:* items 219, 221, 224, 226 to 228. Names, provisional: those listed in
+`prompts/2027-01-01-honesty-from-nonmanipulation/REPORT.md` §6; the anchors
+`2027-01-01--honesty-from-nonmanipulation-ruling`, `2027-01-01--honesty-from-nonmanipulation-choices`; the verdict word above.
