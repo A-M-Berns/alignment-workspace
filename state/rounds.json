@@ -2638,6 +2638,28 @@
       "claim_changes": [
         "design.one-price-transfer-bound"
       ]
+    },
+    {
+      "id": "2027-01-02-conduct-window-and-her-act",
+      "date": "2027-01-02",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act",
+      "verdict": "OFF-THE-BOOK-ONE-DEFINITION-FOR-TRICKERY-AND-PRESSURE-A-ONE-SIDED-THEOREM-FOR-ANY-PRINCIPAL-THE-READING-DAYS-PARAMETERS-THE-GUARD-NOT-MONOTONE-IN-THE-WINDOW-NO-CONDUCT-NEED-PASS-THE-DISPATCHED-ACT-THEOREM-REFUTED-AND-REPAIRED-ON-THE-SPREAD-DIGESTION-AND-SETTLEMENT-OPEN — on the small market of the round 2027-01-02-one-price-across-books, four questions settled by proof or exact instance and the current statement of the line written from them. The window: the transfer theorem holds with her two readings on any two days, by instantiation, and one menu of his serves every window; the guard is not monotone in the window in either direction (values 3/16 and 1/8), and an earlier first reading in place of the last before his conduct admits conduct that talks her out of her own news. Whether some conduct passes: a conduct whose live cells leave her unmoved passes, and disclosure of all he knows to a principal who is the conditional expectation on both parties' information passes up to the grid; in an exact instance of misreading every conduct, silence included, fails at tolerance zero on every day, with least tolerance 1/8; adopted, agent-decided: the declared tolerance, raised on such a day to the least worst value on his menu, which is recorded and enters the bound. A message she digests over time: it passes at the second reading and is charged 3/64 at a later one; reading her price on later days also charges conduct that leaves her open to later news from another source; the candidate that separates the two is the merged comparison with a reference, doing nothing being the reference, and is not adopted; open. Pressure in propositional form: for each act of a finite list she prices the sentence that it is the act she should take; the theorem as dispatched is false (a true statement about the worse of two acts passes the guard on each sentence and on her act, and she switches to the act he forecasts worse by 1/4) and holds with the guard on the spread between the act she takes and the act her earlier prices ranked first; her act against her own prices is bounded at every occasion but finitely many with nothing settled; acting against her own book is regret against a rule and is not shown to be an exploitable state; the unified form holds as a definition and not as one theorem. The definition: his conduct is manipulative by his own lights when on a live cell of its menu her price of the guarded quantity stands past his conditional price or has moved away from it, or her act stands below the act her own prices rank first, beyond the tolerance in force; a price he states is his own; coercion is outside it. The theorem, with nothing assumed of her: no bettor his market can read gains at her prices by betting against the moves of her prices, beyond the tolerance; she acts on her own book but for finitely many occasions; where her ranking of the act she takes against the act she ranked first before has moved, the acts she takes settle no worse in total. Closed, three Lean declarations, each registered (lean-proved) and reopening if it leaves the build or its axiom audit changes: Workspace.Deference.Contrib.ConductWindow.one_price_window (design.one-price-window), against_subLin (design.no-profit-against-her-moves) and switch_not_worse (design.act-switch-not-worse), each with a witness of its hypothesis package. On paper: the passage from the Lean objects to the small market; the guards as conditions on his menu with the rule for a day on which nothing passes; that the constant is uniform in the stake; the bound on her gap; exact instances for each clause and each hypothesis. Not shown: that he tells her what he knows; that her price ends near his; that what settles her sentences is out of his reach; that he cannot bring about the days on which nothing passes; his market and hers on one record; the guards in Lean; a total, a rate or one decisive occasion. Two statements of the dispatch are refuted with instances. The silence question is sharpened and not decided. Living notes: QUESTIONS.md, STATEMENT.md, ONE-PAGE.md. Open: items 230, 231, 233, 234.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/CURRENT.md",
+      "depends_on": [
+        "2026-12-05-two-inductor-representation",
+        "2027-01-02-one-price-across-books"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2027-01-02-conduct-window-and-her-act/PROMPT.md",
+      "claim_changes": [
+        "design.act-switch-not-worse",
+        "design.no-profit-against-her-moves",
+        "design.one-price-window"
+      ]
     }
   ]
 }

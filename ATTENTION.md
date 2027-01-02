@@ -4033,6 +4033,14 @@ is for one market, and its note leaves the paired scheme out. Nothing of members
 function of the process. The guard is a condition on his menu of conditional forecasts for the cells he prices at least at the floor; the Lean
 file has its consequence for one occasion (`leak_stake_le`) and not the menu. No maintainer decision is waited on.
 
+**What the round `2027-01-02-conduct-window-and-her-act` settles and leaves** (`QUESTIONS.md`, Q1, Q2 and Q4, and `STATEMENT.md` there). In Lean
+at sequence level, in `ConductWindow.lean`: the transfer bound for one family of her market read on any two sequences of days; that a stake per
+cell against her move earns at her recorded prices at most a constant plus any positive multiple of its mass plus the leakage, with nothing assumed
+of her; and the bound for a finite list of acts. On paper: the guard now has a rule for a day on which no conduct passes (the tolerance in force is
+the least worst value on his menu), a second condition on the cells, that her act is one her own prices rank first, and cells that record her act;
+the finiteness of the occasions whose cell he priced below the floor is used for those cells as it stands. Left: parts (a) to (c) as they stand,
+part (c) now to cover the rule and the condition on her act.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§1, 4, 6) and `PROOFS.md` (§§4 to 6) in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`; `MEMBERSHIP.md` (§§1, 2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `OnePriceAcrossBooks.lean` and `FirmOverTraders.lean` in `lean/Workspace/Deference/Contrib`.
@@ -4051,10 +4059,86 @@ item 222 asks the same of the page's sampled comparison. With her own earlier pr
 source moves her wrongly between the two readings and he holds the better price; whether it should is queued for the maintainer (`DECISIONS.md`,
 `open--one-price-silence-charged-or-not`), and part (b) is delivered under both readings. Parts (a) and (c) wait on no decision.
 
+**What the round `2027-01-02-conduct-window-and-her-act` settles and leaves** (`QUESTIONS.md`, Q2, and `run.py` there; on paper with exact
+instances, no Lean declaration standing for it). *Part (a):* a conduct whose live cells all leave her reading where it was passes at tolerance zero,
+so a silence into which, by his forecast, she reads nothing always passes; disclosure of all he knows to a principal who is the conditional
+expectation on both parties' information passes exactly, and on the grid at tolerance one over the grid; and in an exact instance with three
+conducts, in which she takes his silence and one message as certainty of yes and the other as certainty of no, every conduct fails at tolerance
+zero on every day and the least tolerance at which one passes is `1/8`. *Part (b), in part:* the round adopts a rule for such a day, agent-decided:
+the tolerance in force is the least worst value on his menu, so where silence fails and another conduct passes he takes a passing conduct, and
+where none passes one of least worst value; no duty to tell her what he knows follows. *Part (c):* untouched. Left: part (b) under the maintainer's
+ruling on the silence question; part (c); whether his own earlier conduct can bring about the days on which nothing passes (item 234).
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `STATEMENT.md` (§§2, 4, 6, 8), `PROOFS.md` (§§4, 7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books`.
 *Consumed by:* item 223, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 232. The transfer bound with her two reading days as parameters, the bound on bets against her moves, and the theorem for a finite list of acts, in Lean, each with a witness — **[substantial]** — *answered by the round that filed it*
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=no -->
+*Registered results bearing on this item:* design.act-switch-not-worse, design.no-profit-against-her-moves, design.one-price-window.
+
+`QUESTIONS.md` (Q1 and Q4) and `STATEMENT.md` of the round `2027-01-02-conduct-window-and-her-act`. The round asks whether the transfer theorem
+between the principal's price list and the adviser's holds whatever two days her price is read on, and what the theorem is when she chooses among
+a finite list of acts and prices, for each, the sentence that it is the act she should take. This item is the Lean work for it, filed and answered
+by that round.
+
+**Delivered, all four parts** (`ConductWindow.lean`, 31 declarations, each auditing to the three axioms). (a) `one_price_window`, registered as
+`design.one-price-window`; witness `WinWit.holds`, with the readings on days `2k` and `2k + 1`. (b) `against_subLin`, registered as
+`design.no-profit-against-her-moves`, with `against_le` for one occasion and `resid_lower` for the stake opposite to her move; witness
+`AgainstWit.holds`. (c) `switch_not_worse`, registered as `design.act-switch-not-worse`; witness `ActWit.holds`, with two acts and stake one.
+
+Reopening condition: a registered declaration leaves the build or its axiom audit changes. Not delivered by this item: the guards as conditions on
+his menu and the finiteness of the occasions whose cell he priced below the floor, in Lean (item 230); what is read after his conduct on later
+days (item 233); what settles her sentences (item 234).
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `QUESTIONS.md` (Q1, Q4) and `STATEMENT.md` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `ConductWindow.lean` and `OnePriceAcrossBooks.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* items 230, 233 and 234; item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 233. A message she digests over time: what of her later movement is his conduct's, without his exploring into doing nothing — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`QUESTIONS.md` (Q1 and Q3) of the round `2027-01-02-conduct-window-and-her-act`. The guard of that round reads the principal's price once before the
+adviser's conduct and once after it. A reasoner who cannot know everything may keep moving after the second reading because of what he said: in the
+round's instance his conduct passes at the second reading (she goes from `1/2` to `5/8` toward his `3/4`) and she later stands at `7/8` with no
+further input, a move he would bet against (value `3/64`).
+
+Shown there: reading her price on later days as well, with his conditional prices for those days quoted when he acts, charges that instance, and
+the transfer theorem holds for each such day from one menu; but the same guard charges every conduct that leaves her open to news from another
+source that he forecasts will mislead her later (value `3/16` for silence), which is the silence question on the later side. A candidate that
+separates the two attributes to his conduct the difference between his forecast of her later price under that conduct and under doing nothing; it
+is a comparison of two entries of his own menu, and the entry for doing nothing is tested only on occasions on which he does nothing, so it needs
+his exploration into doing nothing: it is the merged comparison with a reference. Not shown: any condition that separates the two without that
+exploration, or that none exists. The part that charges what another source does later waits on the maintainer's ruling on the silence question
+(`DECISIONS.md`, `open--one-price-silence-charged-or-not`); parts (a) and (b) as stated wait on no decision.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `QUESTIONS.md` (Q1, Q3), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `STATEMENT.md` (§§1, 3) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`.
+*Consumed by:* the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 234. What settles her sentences naming an act as the one to take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`QUESTIONS.md` (Q2 and Q4) of the round `2027-01-02-conduct-window-and-her-act`. The round states pressure with no utilities: for each act of a
+finite list the principal prices the sentence that it is the act she should take, and the adviser's conduct is guarded on the spread of those prices
+between two acts and on her act against her own prices. The bound on her act against her own prices reads nothing that settles. The theorem that
+the acts she switches to are no worse than the acts her earlier prices ranked first needs the sentences settled within the lag.
+
+Two candidates are examined there. Her own later recorded verdict settles by construction, and an adviser who moves her price and then her verdict
+is not caught (in the round's instance the guard's value is `0` while the act she takes pays `1` less by the declared payoffs). A threshold of the
+declared payoff of the act settles under the merged conditions that the payoffs are declared beforehand and the two payoffs are recorded whatever she
+does, and brings those conditions back. Not shown: a settlement out of his reach that needs neither, or a condition on his conduct toward the
+verdict. Separately, in an exact instance of the round every conduct on his menu fails the guard at tolerance zero because she misreads what he
+says; nothing shown excludes that his earlier conduct, each occasion of which passed, taught her that misreading. No maintainer decision is waited
+on.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `QUESTIONS.md` (Q2, Q4), `STATEMENT.md` and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act`; `STATEMENT.md` (§§1 to 3, 11) in `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`.
+*Consumed by:* item 219, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
 Context for all three: `projects/deference/note-dump-2026-08-11/`, in particular

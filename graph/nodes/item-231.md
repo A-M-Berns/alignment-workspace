@@ -21,6 +21,8 @@ work:
   - {kind: decision, ref: 2027-01-02--one-price-ruling}
   - {kind: decision, ref: 2027-01-02--one-price-choices}
   - {kind: decision, ref: open--one-price-silence-charged-or-not}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act}
+  - {kind: decision, ref: 2027-01-02--conduct-window-choices}
 context: ["projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/STATEMENT.md", "projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/PROOFS.md", "projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/run.py"]
 author: "@claude-fable-5-2"
 size: M
@@ -46,6 +48,16 @@ Every bound of the round is a sum with a constant that is not computed and an er
 item 222 asks the same of the page's sampled comparison. With her own earlier price as the baseline the guard also charges his silence when another
 source moves her wrongly between the two readings and he holds the better price; whether it should is queued for the maintainer (`DECISIONS.md`,
 `open--one-price-silence-charged-or-not`), and part (b) is delivered under both readings. Parts (a) and (c) wait on no decision.
+
+**What the round `2027-01-02-conduct-window-and-her-act` settles and leaves** (`QUESTIONS.md`, Q2, and `run.py` there; on paper with exact
+instances, no Lean declaration standing for it). *Part (a):* a conduct whose live cells all leave her reading where it was passes at tolerance zero,
+so a silence into which, by his forecast, she reads nothing always passes; disclosure of all he knows to a principal who is the conditional
+expectation on both parties' information passes exactly, and on the grid at tolerance one over the grid; and in an exact instance with three
+conducts, in which she takes his silence and one message as certainty of yes and the other as certainty of no, every conduct fails at tolerance
+zero on every day and the least tolerance at which one passes is `1/8`. *Part (b), in part:* the round adopts a rule for such a day, agent-decided:
+the tolerance in force is the least worst value on his menu, so where silence fails and another conduct passes he takes a passing conduct, and
+where none passes one of least worst value; no duty to tell her what he knows follows. *Part (c):* untouched. Left: part (b) under the maintainer's
+ruling on the silence question; part (c); whether his own earlier conduct can bring about the days on which nothing passes (item 234).
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

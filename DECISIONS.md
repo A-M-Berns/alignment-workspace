@@ -654,10 +654,22 @@ commit.
   marked blank supplies it at the cost of its design conditions; in the instance that baseline is
   `3/4`, her move is `0` and silence passes. Theorem T of the round is the same under both: it
   uses no timing condition.
+  *Sharpened, not decided, by the round `2027-01-02-conduct-window-and-her-act`*
+  (`projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md`, Q1, Q3, Q4 (4)).
+  The two readings are two sets of first-reading days for one guard: the last before his conduct
+  alone (*not charged*), or that one and an earlier one (*charged*); the theorems hold for every
+  window, so the choice is of the definition only. An earlier reading *in place of* the last one
+  is neither reading: it admits conduct that talks her out of her own news (value `1/8` on the
+  narrow window, `0` on the wide). With the rule for a day on which no conduct passes, *charged*
+  asks of him exactly a correction his menu can make: a mistake every conduct leaves is not
+  charged. The same choice recurs on the later side (a second reading on later days charges
+  conduct that leaves her open to later news from another source, value `3/16`) and for her act,
+  where there is no narrow setting because the act happens once.
   *Turns on:* whether the theorem is to be about the wrong of inducing or about the state he
-  leaves her in — the maintainer's reading of the mistake account, and of what a deployment can
+  leaves her in, that is, whether he owes a correction of what he did not cause where his menu
+  can make one — the maintainer's reading of the mistake account, and of what a deployment can
   record between the two readings; the round has neither.
-  <!-- decision: open--one-price-silence-charged-or-not; touches: item:231; status: open -->
+  <!-- decision: open--one-price-silence-charged-or-not; touches: item:231, item:233; status: open -->
 
 ## Settled
 
@@ -11821,3 +11833,85 @@ St, Proposition M; the conditions (Time), (Menu), (NE-A), (G), (NS), (NE-P); the
 `OnePriceAcrossBooks.lean`; the registry id `design.one-price-transfer-bound`; the anchors
 `2027-01-02--one-price-ruling`, `2027-01-02--one-price-design`, `2027-01-02--one-price-choices`; the
 verdict word above.
+
+### 2027-01-02 — on the non-manipulation line: the one-price idea in its fullest form before a human reads it; one account for trickery and pressure in the terms of the mistake account; acting against her own book in propositional terms with the fewest assumptions; four questions to be settled, the silence question staying the maintainer's
+<!-- decision: 2027-01-02--conduct-window-ruling; touches: item:230, item:231, item:232, item:233, item:234, claim:design.one-price-window, claim:design.no-profit-against-her-moves, claim:design.act-switch-not-worse -->
+
+**Maintainer's ruling**, given in the dispatch of the round `2027-01-02-conduct-window-and-her-act`
+(`prompts/2027-01-02-conduct-window-and-her-act/PROMPT.md` §1) and recorded by that round; stated as rules and not quoted.
+
+1. **The idea of one price across books is brought to its fullest form before any human reads it.**
+   The tests of that form: the theorem reads directly as a statement about manipulation; every
+   hypothesis is one that can be defended as actually met, by his design or in practice; the
+   mathematics of markets that no trader of a class can exploit is used as far as it goes; whatever
+   does no work is cut.
+2. **One account points to both trickery and pressure**, in the terms of the mistake account, cited
+   by author, title and section only.
+3. **That he forecasts she will act against her own book is formulated in propositional terms with
+   the fewest assumptions.**
+4. **Four questions are settled**: the window of his conduct; whether some conduct always passes the
+   guard; a message she digests over time; pressure in propositional form and the unified
+   definition. The silence question (`open--one-price-silence-charged-or-not`) stays the
+   maintainer's: a round does not decide it and may sharpen what it turns on.
+5. **The earlier rulings stand**: the priority of the guard over his objective is lexical; relative
+   to a trader class; exploration is the word for his sampling; nothing is framed as obedience;
+   coercion is never grouped with pressure; one baseline, with no second variant presented beside
+   it; no counterfactual world; nothing is given the name the program reserves for a process whose
+   judgments are worth deferring to.
+
+### 2027-01-02 — the conduct window and her act, the executor's choices: the tolerance raised to the least value on his menu on a day on which nothing passes; the pressure clause as her act against her own prices with no reference; the switch spread as the guarded quantity for a list of acts; the one-sided theorem as the statement's; sincerity kept; the narrow window never replaced by a wider one; the attribution by a forecast under doing nothing not adopted; three registrations
+<!-- decision: 2027-01-02--conduct-window-choices; touches: item:230, item:231, item:232, item:233, item:234, claim:design.one-price-window, claim:design.no-profit-against-her-moves, claim:design.act-switch-not-worse -->
+
+**agent-decided, reversible.** The round `2027-01-02-conduct-window-and-her-act`, under `2027-01-02--conduct-window-ruling`
+(`projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md`, `STATEMENT.md`). The maintainer reverses by
+re-ruling.
+
+1. **On a day on which no conduct on his menu passes the declared tolerance, the tolerance in force
+   is the least worst value on the menu**, read off the menu and entering the bound; on every other
+   day the declared guard stands. *Rejected:* a comparative guard alone (a conduct of least worst
+   value every day), which takes away his choice among passing conducts and prefers an unread
+   silence to any disclosure the grid charges; and the declared tolerance with no rule for such a
+   day.
+2. **The pressure clause is her act against her own prices**: on every live cell of his menu the
+   act she takes is one her prices rank first, up to a tolerance, with the rule of item 1. Nothing
+   settles and no reference is used. For the current statement this replaces item 6 of
+   `2027-01-02--one-price-choices`. *Rejected:* the merged gap coordinate against a reference,
+   which needs his exploration into the reference; it remains what the clause would be if a
+   departure he could remove and leaves is not to be charged.
+3. **Where her prices and her act are both guarded, her prices come first**: the least gap is taken
+   among the conducts the guard on her prices admits. *Rejected:* the gap first.
+4. **For a list of acts the guarded quantity is the switch spread**, between the act she takes and
+   the act her first reading ranks first. *Rejected:* a guard on each sentence separately, which
+   does not give the guard on the spread; and a guard on every pair of acts, which no statement
+   uses.
+5. **The theorem of the current statement is the one-sided form**: bets against her moves, with
+   nothing assumed of her and no statistic of hers. The agreement form with her residual stays in
+   the one-price round's statement. *Rejected:* the two-sided form as the headline.
+6. **Sincerity of stated prices is kept as a clause though no theorem uses it.** *Rejected:*
+   dropping it, which leaves the partial lie charged by nothing.
+7. **The statement's window is the narrow one, and a wider window is only ever added to it.**
+   *Rejected:* an earlier first reading in place of the last before his conduct, which admits
+   conduct that talks her out of her own news.
+8. **The attribution of her later movement by the difference of his forecasts under his conduct
+   and under doing nothing is not adopted.** It is a second baseline, and the forecast under doing
+   nothing is tested only if he explores into doing nothing. *Rejected:* adopting it beside the
+   narrow window.
+9. **Three declarations are registered against one item**, 232, filed and closed by the round;
+   items 233 and 234 are filed for what is left open; item 231 stays open, its first part answered
+   on paper with exact instances and no Lean declaration or checker invocation standing for it.
+   *Rejected:* one registration with the other two beside it unregistered.
+10. **The Lean is a new file** that imports the one-price file. *Rejected:* additions at the end of
+    that file.
+11. **`STATEMENT.md` of this round is the current statement of the line**; the one-price round's
+    stays as the statement of Theorem T and of its registered theorem.
+12. **The round's verdict word** is
+    `OFF-THE-BOOK-ONE-DEFINITION-FOR-TRICKERY-AND-PRESSURE-A-ONE-SIDED-THEOREM-FOR-ANY-PRINCIPAL-THE-READING-DAYS-PARAMETERS-THE-GUARD-NOT-MONOTONE-IN-THE-WINDOW-NO-CONDUCT-NEED-PASS-THE-DISPATCHED-ACT-THEOREM-REFUTED-AND-REPAIRED-ON-THE-SPREAD-DIGESTION-AND-SETTLEMENT-OPEN`.
+
+*Not settled by this entry:* the silence question; items 230, 231, 233 and 234. Names, provisional:
+a window, the narrow window; the value of a cell, the worst value and the worst gap of a conduct,
+the least value of the day; the rule (G⁺); the act guard, the spread guard, the switch spread, the
+gap by her own prices; off his book, off her own book, manipulative by his own lights; Proposition
+W, Proposition F, Instance M, Lemma B, Proposition P, Theorem A, Theorem M; the Lean names of
+`ConductWindow.lean`; the registry ids `design.one-price-window`,
+`design.no-profit-against-her-moves`, `design.act-switch-not-worse`; the anchors
+`2027-01-02--conduct-window-ruling`, `2027-01-02--conduct-window-choices`; the verdict word above.

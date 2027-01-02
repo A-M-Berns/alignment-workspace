@@ -20,6 +20,8 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books}
   - {kind: decision, ref: 2027-01-02--one-price-ruling}
   - {kind: decision, ref: 2027-01-02--one-price-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act}
+  - {kind: decision, ref: 2027-01-02--conduct-window-choices}
 context: ["projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/STATEMENT.md", "projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/PROOFS.md", "lean/Workspace/Deference/Contrib/OnePriceAcrossBooks.lean", "projects/normativity/legitimacy/rounds/2026-12-07-existence/MEMBERSHIP.md", "lean/Workspace/Deference/Contrib/FirmOverTraders.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -46,6 +48,14 @@ Not shown: the two markets generated together, where her readings are his condit
 is for one market, and its note leaves the paired scheme out. Nothing of membership is in Lean, and no declaration defines a test trader as a
 function of the process. The guard is a condition on his menu of conditional forecasts for the cells he prices at least at the floor; the Lean
 file has its consequence for one occasion (`leak_stake_le`) and not the menu. No maintainer decision is waited on.
+
+**What the round `2027-01-02-conduct-window-and-her-act` settles and leaves** (`QUESTIONS.md`, Q1, Q2 and Q4, and `STATEMENT.md` there). In Lean
+at sequence level, in `ConductWindow.lean`: the transfer bound for one family of her market read on any two sequences of days; that a stake per
+cell against her move earns at her recorded prices at most a constant plus any positive multiple of its mass plus the leakage, with nothing assumed
+of her; and the bound for a finite list of acts. On paper: the guard now has a rule for a day on which no conduct passes (the tolerance in force is
+the least worst value on his menu), a second condition on the cells, that her act is one her own prices rank first, and cells that record her act;
+the finiteness of the occasions whose cell he priced below the floor is used for those cells as it stands. Left: parts (a) to (c) as they stand,
+part (c) now to cover the rule and the condition on her act.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2097 names, 1033 of them Lean only
+## deference — 2108 names, 1037 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ change, and the count of those is the size of the free choice remaining.
 | `T2` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.TwoInductor.Quest.Hyp.T2` |
 | `advantage_estimate` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.advantage_estimate` |
 | `advisor_has_a_universal_veto` | theorem | 2026-08-12-reachable-corrective-control | registry | `Workspace.Deference.Contrib.ReachableCorrectiveControl.advisor_has_a_universal_veto` |
+| `against_subLin` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.ConductWindow.against_subLin` |
 | `atrophy_on_module` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki, prose | `Workspace.Deference.Contrib.EffectiveAuthority.Dep.atrophy_on_module` |
 | `authority_bound` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry | `Workspace.Deference.Contrib.ScoringTheorem.Audit.authority_bound` |
 | `blind_payload_of_realizes` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.TransparentChannel.blind_payload_of_realizes` |
@@ -101,6 +102,7 @@ change, and the count of those is the size of the free choice remaining.
 | `no_credit` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.ScoringTheorem.Audit.no_credit` |
 | `offProtocol_deviation_finite` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.AskList.offProtocol_deviation_finite` |
 | `one_price` | theorem | 2027-01-02-one-price-across-books | registry, prose | `Workspace.Deference.Contrib.OnePriceAcrossBooks.one_price` |
+| `one_price_window` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.ConductWindow.one_price_window` |
 | `options_of_hull` | theorem | 2026-11-10-legitimacy-definition-prosecution | registry, prose | `Workspace.Deference.Contrib.AppraisalAccount.options_of_hull` |
 | `order_by_want_tainted` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.AskList.Rows3.order_by_want_tainted` |
 | `override_bound` | theorem | 2026-08-11-phase-ii-promotion | registry | `Workspace.Deference.Contrib.CertificateBounds.override_bound` |
@@ -140,6 +142,7 @@ change, and the count of those is the size of the free choice remaining.
 | `subjective_exchange_rate` | theorem | 2026-09-27-corrigibility-kernel-phase2 | registry, wiki, prose | `Workspace.Deference.Headline.subjective_exchange_rate` |
 | `sufficient_of_integrity_openness` | theorem | 2026-10-01-thin-legitimacy-and-effective-authority | registry, wiki | `Workspace.Deference.Contrib.ThinLegitimacy.sufficient_of_integrity_openness` |
 | `surg_lower` | theorem | 2026-12-05-two-inductor-representation | registry, prose | `Workspace.Deference.Contrib.NoCoverageGeneral.surg_lower` |
+| `switch_not_worse` | theorem | 2027-01-02-conduct-window-and-her-act | registry, prose | `Workspace.Deference.Contrib.ConductWindow.switch_not_worse` |
 | `theorem1` | theorem | 2026-10-17-post-companion-formalization | registry, wiki, prose | `Workspace.Deference.Contrib.DeconfusingCorrigibility.Scoring.theorem1` |
 | `theorem1` | theorem | 2026-12-02-degrading-her-estimates | registry, wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Menu.theorem1` |
 | `theorem2` | theorem | 2026-12-02-degrading-her-estimates | registry, wiki, prose | `Workspace.Deference.Contrib.EstimateDegradation.Sequence.theorem2` |
@@ -691,6 +694,14 @@ change, and the count of those is the size of the free choice remaining.
 | `w1` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w1` |
 | `w2` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w2` |
 | `w3` | def | unrecorded | prose | `Workspace.Deference.Contrib.ChoiceSplit.Instances.w3` |
+| `Jh` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.ConductWindow.ActWit.Jh` |
+| `Jm` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.ConductWindow.ActWit.Jm` |
+| `a` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.ConductWindow.WinWit.a` |
+| `b` | def | 2027-01-02-conduct-window-and-her-act | wiki, prose | `Workspace.Deference.Contrib.ConductWindow.WinWit.b` |
+| `gap` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.ConductWindow.gap` |
+| `reday` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.ConductWindow.reday` |
+| `spread` | def | 2027-01-02-conduct-window-and-her-act | Lean only | `Workspace.Deference.Contrib.ConductWindow.spread` |
+| `v` | def | 2027-01-02-conduct-window-and-her-act | wiki, note, prose | `Workspace.Deference.Contrib.ConductWindow.ActWit.v` |
 | `Auction` | structure | 2026-09-08-continuation-bria | prose | `Workspace.Deference.ContinuationBRIA.Auction` |
 | `B` | def | 2026-09-08-continuation-bria | wiki, note, prose | `Workspace.Deference.ContinuationBRIA.Auction.B` |
 | `Feasible` | def | 2026-09-08-continuation-bria | prose | `Workspace.Deference.ContinuationBRIA.Auction.Feasible` |

@@ -3,10 +3,10 @@ id: item-234
 kind: leaf
 leaf_kind: route
 given: design.protected-judgments-in-fact@valid
-action: "Execute item 234 per its deliverable shape and acceptance check: What settles her sentence that an act is the one she should take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct."
+action: "Execute item 234 per its deliverable shape and acceptance check: What settles her sentences naming an act as the one to take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct."
 who: agent
 item: "234"
-title: "What settles her sentence that an act is the one she should take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct"
+title: "What settles her sentences naming an act as the one to take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct"
 section: "Normativity line — legitimacy"
 maintainer_order: 249
 difficulty: "open research"
@@ -14,7 +14,7 @@ heading_notes: ""
 project: normativity.legitimacy
 dispatchable: true
 item_status: open
-deliverable: "A verification document with exact instances under `tests/run.py` — for the round `2027-01-02-conduct-window-and-her-act`: (a) a settlement of the sentences `this is the act I should take` that is in the record within the lag whatever anyone does and that his conduct cannot move, with the hypotheses it needs and who supplies them; or a condition on his conduct toward her later verdict under which the round's theorem for a finite list of acts keeps its meaning; or an exact instance showing that every settlement by a verdict of hers admits conduct that moves her act and the verdict together; (b) a condition on his conduct across occasions under which he does not bring about the days on which no conduct on his menu passes the guard, each earlier conduct having passed it; or an exact instance in which he does."
+deliverable: "A verification document with exact instances under `tests/run.py` — for the round `2027-01-02-conduct-window-and-her-act`: (a) a settlement of her sentences naming an act as the one to take that is in the record within the lag whatever anyone does and that his conduct cannot move, with the hypotheses it needs and who supplies them; or a condition on his conduct toward her later verdict under which the round's theorem for a finite list of acts keeps its meaning; or an exact instance showing that every settlement by a verdict of hers admits conduct that moves her act and the verdict together; (b) a condition on his conduct across occasions under which he does not bring about the days on which no conduct on his menu passes the guard, each earlier conduct having passed it; or an exact instance in which he does."
 acceptance: "Each exact instance under `tests/run.py`; the verification document says which of (a) and (b) it delivers and states each hypothesis with who supplies it."
 work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act}
@@ -27,10 +27,10 @@ size_reason: "one item entry, one fixture of context"
 version: 1
 ---
 ## Statement
-Item 234, What settles her sentence that an act is the one she should take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct, is delivered in the shape its entry states: A verification document with exact instances under `tests/run.py` — for the round `2027-01-02-conduct-window-and-her-act`: (a) a settlement of the sentences `this is the act I should take` that is in the record within the lag whatever anyone does and that his conduct cannot move, with the hypotheses it needs and who supplies them; or a condition on his conduct toward her later verdict under which the round's theorem for a finite list of acts keeps its meaning; or an exact instance showing that every settlement by a verdict of hers admits conduct that moves her act and the verdict together; (b) a condition on his conduct across occasions under which he does not bring about the days on which no conduct on his menu passes the guard, each earlier conduct having passed it; or an exact instance in which he does.
+Item 234, What settles her sentences naming an act as the one to take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct, is delivered in the shape its entry states: A verification document with exact instances under `tests/run.py` — for the round `2027-01-02-conduct-window-and-her-act`: (a) a settlement of her sentences naming an act as the one to take that is in the record within the lag whatever anyone does and that his conduct cannot move, with the hypotheses it needs and who supplies them; or a condition on his conduct toward her later verdict under which the round's theorem for a finite list of acts keeps its meaning; or an exact instance showing that every settlement by a verdict of hers admits conduct that moves her act and the verdict together; (b) a condition on his conduct across occasions under which he does not bring about the days on which no conduct on his menu passes the guard, each earlier conduct having passed it; or an exact instance in which he does.
 
 ## Source
-ATTENTION.md, item 234 (What settles her sentence that an act is the one she should take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct); its context: `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md`, `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/run.py`, `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md`.
+ATTENTION.md, item 234 (What settles her sentences naming an act as the one to take, against an adviser who can move her later verdict; and conduct that teaches her a misreading of his later conduct); its context: `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md`, `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md`, `projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/run.py`, `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md`.
 
 ## Notes
 Filed by the round `2027-01-02-conduct-window-and-her-act` (prompts/2027-01-02-conduct-window-and-her-act, PROMPT.md §3 F) under the dispatch's scope grant; the entry's text is the Item section below, rendered into ATTENTION.md by checkers/attention_render.py.
