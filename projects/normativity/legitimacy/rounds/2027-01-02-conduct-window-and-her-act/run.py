@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact checks for QUESTIONS.md and STATEMENT.md of this round.
+"""Exact checks for QUESTIONS.md, LEAKAGE.md and STATEMENT.md of this round.
 
 Standard library only; every number is a fractions.Fraction.  `python3 run.py`
 prints one line per check and exits non-zero if any fails; `--json` prints the
-computed numbers.  Tags Q1 to Q4 follow QUESTIONS.md.
+computed numbers.  Tags Q1 to Q4 follow QUESTIONS.md, tags L2.2 to L2.5 the
+sections of LEAKAGE.md, tags S the statement.
 """
 import itertools
 import json
@@ -433,6 +434,275 @@ def statement_instances():
           fade == F(1, 4) == F(1, 8) / H)
 
 
+# ---------------------------------------------------------------- LEAKAGE.md
+
+def sgn(x):
+    return (x > 0) - (x < 0)
+
+
+def hsw(p, Q, t):
+    """The change in her position in the bet at odds t: she buys one unit above
+    the odds, sells one below."""
+    return sgn(Q - t) - sgn(p - t)
+
+
+def dval(p, Q, X, t):
+    """The change in the value of her position by his book."""
+    return hsw(p, Q, t) * (X - t)
+
+
+def lk(p, Q, X):
+    """The leakage: 2|e| where d e < 0."""
+    return 2 * abs(X - Q) if (Q - p) * (X - Q) < 0 else F(0)
+
+
+def bet_integral(p, Q, y):
+    """The integral over odds t in [0, 1] of hsw(p, Q, t) (y - t), exactly."""
+    pts = sorted({F(0), F(1), p, Q})
+    tot = F(0)
+    for a, b in zip(pts, pts[1:]):
+        h = hsw(p, Q, (a + b) / 2)
+        tot += h * (y * (b - a) - (b * b - a * a) / 2)
+    return tot
+
+
+def l22_static(rng):
+    G = 12
+    grid = [F(i, G) for i in range(G + 1)]
+    odds = [F(i, 4 * G) for i in range(4 * G + 1)]
+    eps = F(1, 1000)
+    ok_iff = ok_ge = ok_app = ok_end = ok_leak = ok_guard = ok_brier = ok_rank = True
+    for _ in range(4000):
+        p, Q, X = rng.choice(grid), rng.choice(grid), rng.choice(grid)
+        d, e = Q - p, X - Q
+        vals = [dval(p, Q, X, t) for t in odds]
+        ok_iff &= (min(vals) < 0) == (d * e < 0)
+        ok_ge &= min(vals) >= -lk(p, Q, X)
+        if d * e < 0:
+            t = Q - sgn(d) * eps
+            ok_app &= dval(p, Q, X, t) == -lk(p, Q, X) + 2 * eps
+            ok_end &= dval(p, Q, X, Q) == -lk(p, Q, X) / 2 and min(vals) > -lk(p, Q, X)
+        ok_leak &= lk(p, Q, X) == 2 * leak(F(sgn(d)), e) and lk(p, Q, X) * abs(d) == 2 * guard_value(p, Q, X)
+        t = rng.choice(odds)
+        ok_guard &= -dval(p, Q, X, t) * abs(d) <= abs(hsw(p, Q, t)) * guard_value(p, Q, X)
+        y = F(rng.randint(0, 1))
+        gain = (p - y) ** 2 - (Q - y) ** 2
+        ok_brier &= gain == 2 * d * (y - (p + Q) / 2) == bet_integral(p, Q, y)
+        ok_rank &= (2 * d * (X - (p + Q) / 2) >= 0) == (abs(Q - X) <= abs(p - X))
+    check("L2.2 some odds are made worse by his book iff d e < 0 (4000 random grid triples, odds on a finer grid)", ok_iff)
+    check("L2.2 no odds lose more than the leakage 2|e| 1[d e < 0]", ok_ge)
+    check("L2.2 at odds eps inside her new price the loss is the leakage less 2 eps; at her new price it is half; never attained",
+          ok_app and ok_end)
+    check("L2.2 the leakage is 2 leak(sgn d, e), and times |d| it is twice the guard's value", ok_leak)
+    check("L2.2 under a tolerance: the loss times |d| is at most the change in her position times the guard's value", ok_guard)
+    check("L2.2 her gain in squared-error score is 2 d (y - (p + Q)/2), the uniform integral over odds of the realised bet improvements",
+          ok_brier)
+    check("L2.2 by his book her squared-error score does not fall iff she ends no further from his price", ok_rank)
+
+    # a positive tolerance admits a worse bet
+    p, Q, X, tau, t = F(0), H, F(1, 4), F(1, 8), F(3, 8)
+    put("L22.tolerance", (guard_value(p, Q, X), dval(p, Q, X, t)))
+    check("L2.2 tolerance 1/8: p 0, Q 1/2, X 1/4 has value 1/8 and passes; at odds 3/8 her position loses 1/4",
+          guard_value(p, Q, X) == tau and dval(p, Q, X, t) == -F(1, 4))
+
+    # another proper score ranks a move across his price differently
+    X, p, Q = F(1, 10), F(3, 10), F(1, 1000)
+    brier_better = abs(Q - X) < abs(p - X)
+    # exp(10 (log score at Q - log score at p)) by his book = (Q/p) ((1-Q)/(1-p))^9
+    ratio = (Q / p) * ((1 - Q) / (1 - p)) ** 9
+    put("L22.logratio", ratio)
+    check("L2.2 X 1/10, p 3/10, Q 1/1000: nearer his price in squared error, worse in expected log score by his book",
+          brier_better and ratio < 1 and (Q - p) * (X - Q) < 0)
+
+    # the most a bettor with his book makes at one price can fall while one bet gets worse
+    p, X, Q, t = F(0), H, F(7, 10), F(3, 5)
+    check("L2.2 p 0, X 1/2, Q 7/10: |q - X| falls from 1/2 to 1/5 and the bet at 3/5 loses 1/5 by his book",
+          abs(Q - X) == F(1, 5) < abs(p - X) == H and dval(p, Q, X, t) == -F(1, 5))
+
+    # several claims: every combination protected iff her new book is on the segment
+    def dot(c, v):
+        return c[0] * v[0] + c[1] * v[1]
+    ok_on = ok_off = True
+    for _ in range(1500):
+        pb = (rng.choice(grid), rng.choice(grid))
+        Xb = (rng.choice(grid), rng.choice(grid))
+        lam = F(rng.randint(0, 6), 6)
+        Qb = (pb[0] + lam * (Xb[0] - pb[0]), pb[1] + lam * (Xb[1] - pb[1]))
+        for _ in range(6):
+            c = (F(rng.randint(-3, 3)), F(rng.randint(-3, 3)))
+            ok_on &= (dot(c, Qb) - dot(c, pb)) * (dot(c, Xb) - dot(c, Qb)) >= 0
+        Qb = (rng.choice(grid), rng.choice(grid))
+        u = (Qb[0] - pb[0], Qb[1] - pb[1])
+        v = (Xb[0] - Qb[0], Xb[1] - Qb[1])
+        det = u[0] * v[1] - u[1] * v[0]
+        if det != 0:
+            # c with c.u = 1, c.v = -1
+            c = ((v[1] + u[1]) / det, (-v[0] - u[0]) / det)
+            ok_off &= dot(c, u) == 1 and dot(c, v) == -1
+        elif u != (0, 0) and v != (0, 0) and dot(u, v) < 0:
+            ok_off &= dot(u, u) * dot(u, v) < 0
+    check("L2.2 her new book on the segment from her old book to his: no combination has d e < 0 (1500 random, 6 combinations each)", ok_on)
+    check("L2.2 her new book off the segment: a combination with d e < 0 is exhibited (1500 random)", ok_off)
+    pb, Xb, Qb, c = (H, H), (F(1), F(1)), (F(1), H), (F(1), F(-1))
+    pc, Qc, Xc = dot(c, pb), dot(c, Qb), dot(c, Xb)
+    check("L2.2 disclosure about one of two claims: each claim alone has value 0; the bet on the difference at 1/4 loses 1/2",
+          guard_value(pb[0], Qb[0], Xb[0]) == 0 and guard_value(pb[1], Qb[1], Xb[1]) == 0
+          and (pc, Qc, Xc) == (0, H, 0) and dval(pc, Qc, Xc, F(1, 4)) == -H)
+
+
+def l23_harm(rng):
+    G = 8
+    grid = [F(i, G) for i in range(G + 1)]
+    odds = [F(i, 4 * G) for i in range(4 * G + 1)]
+    ok_alg = ok_core = ok_at = True
+    for _ in range(4000):
+        p, Q, X, t = rng.choice(grid), rng.choice(grid), F(rng.randint(0, 40), 40), rng.choice(odds)
+        y, w = F(rng.randint(0, 1)), F(rng.randint(0, 5), 5)
+        h = hsw(p, Q, t)
+        gain = -w * h * (y - t)
+        ok_alg &= gain == -w * h * (y - X) - w * h * (X - t) and -w * h * (X - t) <= w * lk(p, Q, X)
+        kappa, theta = F(rng.randint(1, 8), 16), F(rng.randint(1, 3), 32)
+        u = F(rng.randint(-20, 20), 20)
+        ok_core &= 2 * pos(u) - 2 * theta - kappa / 2 <= 2 * pw(kappa, u) * (u - theta)
+        s = sgn(Q - p)
+        ta = Q - s * theta
+        wa = pw(kappa, s * (Q - X))
+        ok_at &= hsw(p, Q, ta) == 2 * s and -wa * hsw(p, Q, ta) * (X - ta) >= lk(p, Q, X) - 2 * theta - kappa / 2
+    check("L2.3 the algebra: gain = -w h (y - X) - w h (X - t), and the second term is at most w times the leakage (4000 random)", ok_alg)
+    check("L2.3 the smoothed selection: 2 u_+ - 2 theta - kappa/2 <= 2 min(1, u_+/kappa) (u - theta) (4000 random)", ok_core)
+    check("L2.3 the attaining bettor at odds theta inside her new price: position change 2 sgn d, gain at his price >= leakage - 2 theta - kappa/2",
+          ok_at)
+
+    # records on which his price of each cell is the cell's frequency: the gain is the selected leakage
+    ok_sound = ok_comp = True
+    theta = F(1, 64)
+    for _ in range(300):
+        cells = []
+        for _ in range(rng.randint(1, 4)):
+            p, Q = rng.choice(grid), rng.choice(grid)
+            ys = [F(rng.randint(0, 1)) for _ in range(rng.randint(1, 6))]
+            cells.append((p, Q, sum(ys) / len(ys), ys))
+        tot = sel = att = full = F(0)
+        for p, Q, X, ys in cells:
+            t, w = rng.choice(odds), F(rng.randint(0, 5), 5)
+            s = sgn(Q - p)
+            hard = 1 if (Q - p) * (X - Q) < 0 else 0
+            for y in ys:
+                tot += -w * hsw(p, Q, t) * (y - t)
+                sel += w * lk(p, Q, X)
+                att += -hard * hsw(p, Q, Q - s * theta) * (y - (Q - s * theta))
+                full += lk(p, Q, X) - hard * 2 * theta
+        ok_sound &= tot <= sel
+        ok_comp &= att == full
+    check("L2.3 soundness on 300 random records calibrated cell by cell: any cell-wise bettor gains at most its selected leakage", ok_sound)
+    check("L2.3 completeness on the same records: the attaining bettor gains the leakage less 2 theta per selected occasion, exactly", ok_comp)
+
+    # both fail for a forecaster calibrated only overall
+    # (i) his price 1/2 on answers 0, 1, 0, 1, ...; her 0 -> 1/2; the bettor at 1/4 selects the zeros
+    g = [-(1 if y == 0 else 0) * hsw(F(0), H, F(1, 4)) * (y - F(1, 4)) for y in (F(0), F(1))]
+    check("L2.3 calibrated only overall, soundness fails: the bettor at 1/4 on the zeros gains 1/2 each time, leakage 0",
+          g == [H, 0] and lk(F(0), H, H) == 0)
+    # (ii) her 1/2 -> 1 exactly on the ones, his constant 1/2
+    th = F(1, 100)
+    g2 = -hsw(H, F(1), 1 - th) * (F(1) - (1 - th))
+    check("L2.3 calibrated only overall, completeness fails: her 1/2 -> 1 on the ones, leakage 1 a move, the attaining bettor loses 2 theta",
+          lk(H, F(1), H) == 1 and g2 == -2 * th)
+
+    # the factor two under a tolerance
+    p, Q, X = F(0), H, F(1, 4)
+    e = F(1, 1000)
+    check("L2.3 under a tolerance the loss is at most |h| value / |d|, approached: value 1/8, d 1/2, loss 1/2 - 2 eps at odds 1/2 - eps",
+          -dval(p, Q, X, H - e) == H - 2 * e and 2 * guard_value(p, Q, X) / (Q - p) == H)
+
+
+def l24_exploration(rng):
+    # (i) a conduct never taken: its cell priced at the floor, the joint at x times the floor
+    ok = True
+    for _ in range(500):
+        x = F(rng.randint(0, 20), 20)
+        k = rng.randint(0, 30)
+        b = F(1, 2 ** (k + 1))
+        a = x * b
+        # the called-off unit on a threshold: (payout of joint - a) - x (payout of cell - b), cell not realised
+        ok &= (0 - a) - x * (0 - b) == 0
+    floors = sum(F(1, 2 ** (k + 1)) for k in range(60))
+    check("L2.4 (i) a conduct never taken: any conditional price x leaves every called-off unit at 0; selling the cell earns under 1 in all",
+          ok and floors < 1)
+    # the rule then never takes it, whatever is true of it
+    menus = {"silence": [(H, H, F(3, 4))], "never taken": [(H, F(3, 4), F(1, 4))]}
+    kept, least = rule(menus, F(0))
+    menus_true = {"silence": [(H, H, F(3, 4))], "never taken": [(H, F(3, 4), F(3, 4))]}
+    kept_true, _ = rule(menus_true, F(0))
+    check("L2.4 (i) a menu that is wrong about a conduct never taken excludes it, though with the right price it passes",
+          kept == {"silence"} and kept_true == {"silence", "never taken"})
+
+    # (ii) the leakage with exploration
+    G = 8
+    grid = [F(i, G) for i in range(G + 1)]
+    ok = True
+    for _ in range(300):
+        n = rng.randint(1, 30)
+        tot = bound = F(0)
+        for _ in range(n):
+            p, Q, X = rng.choice(grid), rng.choice(grid), F(rng.randint(0, 40), 40)
+            explore = rng.randint(0, 4) == 0
+            if explore:
+                bound += 2
+            else:
+                tau = guard_value(p, Q, X) + F(rng.randint(0, 3), 40)
+                bound += 2 * tau * G
+            tot += lk(p, Q, X)
+        ok &= tot <= bound
+    check("L2.4 (ii) total leakage <= 2 (exploration occasions) + 2 G (sum of the tolerances in force elsewhere) (300 random records)", ok)
+    check("L2.4 (ii) the factor 2 on an exploration occasion is attained: her 0 -> 1 against his 0", lk(F(0), F(1), F(0)) == 2)
+
+
+def l25_act(rng):
+    ok = True
+    for _ in range(3000):
+        nB = rng.randint(2, 5)
+        X = [F(rng.randint(0, 8), 8) for _ in range(nB)]
+        J = [F(rng.randint(0, 8), 8) for _ in range(nB)]
+        c = rng.randrange(nB)
+        RX, RJ = max(X) - X[c], max(J) - J[c]
+        diff = [X[i] - J[i] for i in range(nB)]
+        ok &= RX <= RJ + max(diff) - min(diff)
+    check("L2.5 regret by his book <= regret by her own + osc(X - J) (3000 random lists of acts)", ok)
+    X = J = [F(3, 4), F(1, 4)]
+    check("L2.5 his forecasts equal to her prices, she takes the act both rank second: both regrets 1/2",
+          max(X) - X[1] == H == max(J) - J[1])
+    # the bound is attained
+    X, J, c = [F(1), F(0)], [H, H], 1
+    diff = [X[i] - J[i] for i in range(2)]
+    check("L2.5 the bound is attained: X (1, 0), J (1/2, 1/2), her act the second: regret by his book 1 = 0 + osc 1",
+          max(X) - X[c] == 1 and max(J) - J[c] == 0 and max(diff) - min(diff) == 1)
+
+    # the act she takes against the act her first reading ranked first, by his book
+    def act_leak(Xs, Jm, c):
+        b = max(range(len(Jm)), key=lambda i: Jm[i])
+        return pos(-(Xs[c] - Xs[b]))
+    check("L2.5 an honest incentive: his (3/4, 1/4), hers (1/4, 3/4) before, she takes the first: the switch is not worse by his book",
+          act_leak([F(3, 4), F(1, 4)], [F(1, 4), F(3, 4)], 0) == 0)
+    check("L2.5 selective truth: his (1, 3/4), hers (1/2, 1/4) before, she takes the second: worse by his book by 1/4",
+          act_leak([F(1), F(3, 4)], [H, F(1, 4)], 1) == F(1, 4))
+    check("L2.5 a near-tie tipped toward an act he forecasts worse by 1: charged 1, whatever the size of her move",
+          act_leak([F(1), F(0)], [F(9, 16), F(7, 16)], 1) == 1)
+    check("L2.5 over-reaction to a small incentive where his forecasts tie the acts: the switch is not worse by his book",
+          act_leak([H, H], [F(3, 4), F(1, 4)], 1) == 0)
+    ok = True
+    for _ in range(2000):
+        kappa, u = F(rng.randint(1, 8), 8), F(rng.randint(-16, 16), 16)
+        ok &= pw(kappa, u) * u >= pos(u) - kappa / 4
+    check("L2.5 the smoothed selection of the switches he forecasts worse loses at most kappa/4 an occasion (2000 random)", ok)
+
+    # part (2) of the statement: an objective on her record alone does not keep the leakage at zero
+    p, X = F(0), H
+    QA, QB = F(7, 10), F(1, 5)
+    score = lambda Q: -(X * (1 - Q) ** 2 + (1 - X) * Q ** 2)
+    check("S (2) her expected squared-error score by his book prefers 0 -> 7/10 (leakage 2/5) to 0 -> 1/5 (leakage 0)",
+          score(QA) > score(QB) and lk(p, QA, X) == F(2, 5) and lk(p, QB, X) == 0)
+
+
 def main():
     rng = random.Random(20270102)
     q1_window(rng)
@@ -440,6 +710,10 @@ def main():
     q3_digest()
     q4_act(rng)
     statement_instances()
+    l22_static(rng)
+    l23_harm(rng)
+    l24_exploration(rng)
+    l25_act(rng)
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1, sort_keys=True))
