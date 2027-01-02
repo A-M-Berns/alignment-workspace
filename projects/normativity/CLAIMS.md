@@ -3778,3 +3778,81 @@ the note of each says what it does not establish.
   "note": "Theorem T, form (ii), of STATEMENT.md §4, at sequence level; PROOFS.md §§3, 4 and 7 match its objects to the small market. Objects of the pinned library (LogicalInduction): Sentence, History (prices by day), DeductiveProcess, Trader, Trader.Exploits, EF (expressible features of prices, with a rank). Of CalledOffLearner.lean: TBet, a family of called-off bets on a quantity in [0, 1] with a forecast day d k, a condition realised where r k holds, thresholds, a floor and a settlement lag; T.forecast P k, the average over thresholds of the floored, capped conditional prices on day d k; T.Ym k, the threshold average of the settled quantity; T.Hyp P DP (the floor summable, the prices used nonnegative, settlement within the lag, every stage consistent); T.acct up j, the settlement account of side up betting at the episodes congruent to j modulo lag + 1, and its trader at stake fraction ε. Of WeightedBet.lean: wacct, an account with each unit trade multiplied by a feature of rank at most the forecast day; WNoExploit T W hW P DP up (for every j < lag + 1 and rational ε in (0, 1/6], the trader of the weighted account does not exploit P relative to DP); SubLin μ u (for every γ > 0 there is B with Σ_{k<n} u k ≤ B + γ · Σ_{k<n} μ k for all n); ι s k, the indicator of s k. Of this file: pw δ d = min 1 (δ⁻¹ · max 0 d); stake δ d = pw δ d − pw δ (−d), that is d/δ cut to [−1, 1]; leak a e = max 0 (−(a · e)); Wp T Tb δ k and Wm T Tb δ k, the features eMin (const 1) (mul (const δ⁻¹) (max (const 0) (eSub ·  ·))) of the forecasts of T and Tb in the two orders, of rank at most T.d k when Tb.d k ≤ T.d k (rank_Wp, rank_Wm), with values pw δ (Q − p⁻) and pw δ (p⁻ − Q) in [0, 1] (den_Wp, den_Wm, Wp_mem, Wm_mem); aex T Tb δ P k = stake δ (T.forecast P k − Tb.forecast P k), her exact stake; mis T Tb δ P a Qh k = |a k − aex k| + |Qh k − T.forecast P k|. Statement (one_price): for a finite type A of cells with decidable equality; families T, Tb and a rational δ > 0 with T.Hyp P DP and Tb.d k ≤ T.d k for all k; WNoExploit for T with the weight Wp and with the weight Wm, each on both sides; a sample s with T.r k = s k; families Tm c with (Tm c).Hyp PA DPA, (Tm c).r k true exactly when s k and cell k = c, and for every c, side, j < lag + 1 and rational ε in (0, 1/6] the trader of (Tm c).acct up j not exploiting PA relative to DPA; a stake st : A → ℝ; Qh with 0 ≤ Qh k ≤ 1; and (Tm (cell k)).Ym k = T.Ym k on the sample: SubLin (fun k => ι s k · (|st (cell k)| + |aex k|)) (fun k => ι s k · (|st (cell k)| · |X k − Qh k|) − 2 · (ι s k · leak (st (cell k)) (X k − Qh k)) − ι s k · mis k), with X k = (Tm (cell k)).forecast PA k. No hypothesis asks that any mass diverge, that a cell occur infinitely often, or anything of a mesh. Beside it, kernel-checked and not registered: core_identity (for any real sequences, Σ|a||X − Q| = Σ a (y − Q) − Σ a (y − X) + 2 Σ leak a (X − Q)) and transfer_le (stakes with |s k| ≤ Mc · |a k| earn at Q what they earn at X up to Mc times that sum); leak_stake_le (leak (stake δ d) e ≤ δ⁻¹ · leak d e); assembled, assembled_recorded and transfer_subLin (the same from two SubLin residual bounds and a leakage bound, and its transfer to a strategy of bounded exposure whose profit at his prices is SubLin); her_resid (the profit of her exact stake at her after-prices is SubLin in both directions, from WeightedBet.wsum_le); his_resid (the profit of the cells' stake at his prices is SubLin in both directions, from CalledOffLearner.TBet.Hyp.sum_le on each cell); one_price_any_principal (with no hypothesis on her market: the recorded disagreement less the stake's recorded profit at any recorded after-price Qh and less twice the leakage is SubLin against the stake's mass), which is Theorem T, form (i); exists_her_market and exists_her_side (for every deductive process and pair of families there is a market with prices in [0, 1] that no weighted account trader with either weight exploits, by FirmOverTraders.exists_market over the countable family). Not in the file: the guard as a condition on his menu, and that a leakage is at most the tolerance over δ at an occasion whose cell passed it (STATEMENT.md §3 with leak_stake_le; PROOFS.md §4); that the occasions whose cell he priced below the floor are finitely many (PROOFS.md §5, on paper); the bound of the mismatch by the grid (PROOFS.md §3, on paper); membership of any trader in a listed class (PROOFS.md §6, on paper); a market for him on a record that her prices feed; anything with probability; a rate. Inhabited by Wit1.holds: the market and process of CalledOffLearner.Wit for both parties, her after-family the score family of WeightedBet.WWit (forecast 0 on day 0 and 1/2 afterwards), her before-family the family with forecast 0, δ = 1/2, one cell with stake 1 and his family equal to her after-family; Wit1.aex_one and Wit1.aex_zero: her exact stake is 1 at every occasion from 1 on and 0 at occasion 0. In the witness his price equals her recorded price, so the disagreement is zero."
 }
 ```
+
+### design.one-price-window
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the transfer bound between her book and his with her two reading days as parameters: for one family of her market read on two sequences of days, the first reading no later than the second, the hypotheses and the conclusion of the transfer bound hold for the two re-dated families",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ConductWindow.one_price_window"
+  },
+  "answers_item": "232",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Proposition W (b) of QUESTIONS.md, Q1. Objects as in the entry design.one-price-transfer-bound, which this entry instantiates. Of this file: reday T d hd, the family T with its forecast days replaced by a strictly increasing d (reday_a, reday_b: its joint price and its condition's price at occasion k are P (d k) of the same sentences). Statement (one_price_window): for a family T₀, strictly increasing a and b with b k ≤ a k, a rational δ > 0, (reday T₀ a).Hyp P DP, WNoExploit for reday T₀ a with the weights Wp and Wm built from reday T₀ a and reday T₀ b, each on both sides, a sample s with T₀.r k = s k, and his families, stake and recorded price as in one_price with (Tm (cell k)).Ym k = T₀.Ym k on the sample: the conclusion of one_price for T = reday T₀ a and Tb = reday T₀ b. The proof is one_price applied. Not in the file: a first reading on one fixed day for every occasion (each sequence of days is strictly increasing, a field of TBet); that nothing but his conduct reaches her between the two readings; the guard. Inhabited by WinWit.holds: the second reading on day 2k + 1 and the first on day 2k (WinWit.b_lt_a), her family the score family of WeightedBet.WWit re-dated (hyp_reday: a family that settles on its own days settles when read on later days), her market given by OnePriceAcrossBooks.exists_her_side, his the market of CalledOffLearner.Wit with one cell. Her market in the witness comes from an existence theorem, so the witness exhibits no move of her price."
+}
+```
+
+### design.no-profit-against-her-moves
+
+```json
+{
+  "project": "normativity",
+  "short_name": "no bettor his market can read profits at her recorded prices by betting against her moves, beyond the leakage: for his market with a family per cell that no called-off account trader exploits, a stake per cell and a second stake per cell of opposite sign and at most a multiple of its size, the second stake's profit at her recorded price, less that multiple of the leakage, is at most a constant plus any positive multiple of its mass, with nothing assumed of her",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ConductWindow.against_subLin"
+  },
+  "answers_item": "232",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Lemma B of QUESTIONS.md, Q4, at sequence level and for one stake at a time; that the constant can be taken the same for every second stake within the multiple is argued on paper there. Objects as in the entry design.one-price-transfer-bound; leak a e = max 0 (−(a · e)). Statement (against_subLin): in the setting of OnePriceAcrossBooks.one_price_any_principal, for st sc : A → ℝ and Mc ≥ 0 with |sc c| ≤ Mc · |st c| and sc c · st c ≤ 0 for every cell c, and (Tm (cell k)).Ym k = y k on the sample: SubLin (fun k => ι s k · |sc (cell k)|) (fun k => ι s k · (sc (cell k) · (y k − Qh k)) − Mc · (ι s k · leak (st (cell k)) (X k − Qh k))), with X k = (Tm (cell k)).forecast PA k. No hypothesis on her market or on Qh. Beside it, kernel-checked and not registered: against_le (for reals with s · a ≤ 0, |s| ≤ Mc · |a| and Mc ≥ 0: s · (y − Q) ≤ s · (y − X) + Mc · leak a (X − Q)); resid_lower (the case sc = −st: the stake's loss at her recorded price less the leakage is SubLin against the stake's mass). Not in the file: the guard as a condition on his menu and the bound of the leakage by the tolerance (QUESTIONS.md, Q2, with OnePriceAcrossBooks.leak_stake_le); a stake that is not a function of the cell, for which against_le gives the comparison with its profit at his prices and nothing bounds that profit. Inhabited by AgainstWit.holds: the market of CalledOffLearner.Wit with one cell, the stake 1, the opposite stake −1, Mc = 1, her recorded price equal to his forecast, so the leakage there is zero."
+}
+```
+
+### design.act-switch-not-worse
+
+```json
+{
+  "project": "normativity",
+  "short_name": "where his conduct changed what she does, the act she takes is not worse than the act her earlier prices ranked first: for a finite list of acts, her prices of them before and after his conduct, her act, and his market with a family per cell forecasting the settled spread between the act taken and an act her earlier prices rank first, if no called-off account trader of any cell exploits his market then the stake-weighted settled spread and the stake-weighted gap by her own prices, halved, plus the leakage, are at least minus a constant and any positive multiple of the stake's mass, the stake being her move in that spread over a scale, cut to size one",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.ConductWindow.switch_not_worse"
+  },
+  "answers_item": "232",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/QUESTIONS.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Theorem A of QUESTIONS.md, Q4, at sequence level. Objects as in the entry design.one-price-transfer-bound. Of this file: spread J c b = J c − J b; gap J c = (⨆ a, J a) − J c, with J a − J c ≤ gap J c (le_gap) and 0 ≤ gap J c (gap_nonneg). Statement (switch_not_worse): for a finite type B, Jm Jh v : ℕ → B → ℝ, c b : ℕ → B with Jm k a ≤ Jm k (b k) for all k and a, δ > 0, his families as in one_price_any_principal, st (cell k) = stake δ (spread (Jh k) (c k) (b k) − spread (Jm k) (c k) (b k)) and (Tm (cell k)).Ym k = (1 + spread (v k) (c k) (b k)) / 2 on the sample: SubLin (fun k => ι s k · |st (cell k)|) (fun k => ι s k · (−(st (cell k) · spread (v k) (c k) (b k)) / 2 − |st (cell k)| · gap (Jh k) (c k) / 2) − ι s k · leak (st (cell k)) (X k − (1 + spread (Jh k) (c k) (b k)) / 2)). Nothing is assumed of her prices or of v beyond what his families read. Beside it, kernel-checked and not registered: stake_mul_ge (with the earlier spread at most 0 and the later at least −g, the stake on the move times the later spread is at least minus its size times g); stake_nonneg, stake_nonpos. Not in the file: the guard on the spread and the act guard as conditions on his menu, the rule for a day on which no conduct passes, and the bound of the gap at an occasion whose cell he priced at least at the floor (QUESTIONS.md, Q2 and Q4, on paper); what settles the values v (QUESTIONS.md, Q4 (2)). Inhabited by ActWit.holds: two acts, her prices 0 and 0 before and 1/2 and 0 after, the first act taken, δ = 1/2, so the stake is 1 at every occasion (ActWit.stake_one); his family the score family of WeightedBet.WWit on the market of CalledOffLearner.Wit with one cell, the settled values chosen so that the family's quantity is the halved, shifted spread."
+}
+```
