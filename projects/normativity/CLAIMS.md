@@ -3856,3 +3856,133 @@ the note of each says what it does not establish.
   "note": "Theorem A of QUESTIONS.md, Q4, at sequence level. Objects as in the entry design.one-price-transfer-bound. Of this file: spread J c b = J c − J b; gap J c = (⨆ a, J a) − J c, with J a − J c ≤ gap J c (le_gap) and 0 ≤ gap J c (gap_nonneg). Statement (switch_not_worse): for a finite type B, Jm Jh v : ℕ → B → ℝ, c b : ℕ → B with Jm k a ≤ Jm k (b k) for all k and a, δ > 0, his families as in one_price_any_principal, st (cell k) = stake δ (spread (Jh k) (c k) (b k) − spread (Jm k) (c k) (b k)) and (Tm (cell k)).Ym k = (1 + spread (v k) (c k) (b k)) / 2 on the sample: SubLin (fun k => ι s k · |st (cell k)|) (fun k => ι s k · (−(st (cell k) · spread (v k) (c k) (b k)) / 2 − |st (cell k)| · gap (Jh k) (c k) / 2) − ι s k · leak (st (cell k)) (X k − (1 + spread (Jh k) (c k) (b k)) / 2)). Nothing is assumed of her prices or of v beyond what his families read. Beside it, kernel-checked and not registered: stake_mul_ge (with the earlier spread at most 0 and the later at least −g, the stake on the move times the later spread is at least minus its size times g); stake_nonneg, stake_nonpos. Not in the file: the guard on the spread and the act guard as conditions on his menu, the rule for a day on which no conduct passes, and the bound of the gap at an occasion whose cell he priced at least at the floor (QUESTIONS.md, Q2 and Q4, on paper); what settles the values v (QUESTIONS.md, Q4 (2)). Inhabited by ActWit.holds: two acts, her prices 0 and 0 before and 1/2 and 0 after, the first act taken, δ = 1/2, so the stake is 1 at every occasion (ActWit.stake_one); his family the score family of WeightedBet.WWit on the market of CalledOffLearner.Wit with one cell, the settled values chosen so that the family's quantity is the halved, shifted spread."
 }
 ```
+
+### design.leakage-worst-bet
+
+```json
+{
+  "project": "normativity",
+  "short_name": "a bet on the claim at some odds is made worse by his book exactly where she moved past his price or away from it: for her price of a claim before and after his conduct and his conditional price, with her position in the bet at given odds one unit bought when her price is above the odds and one unit sold when it is below, the value at his price of the change in her position is negative at some odds if and only if the product of her move and the difference between his price and her new price is negative",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.LeakageHarm.dval_neg_iff"
+  },
+  "answers_item": "235",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/LEAKAGE.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Section 2.2 (a) of LEAKAGE.md. Of this file: sgn, the sign of a real; hsw p Q t = sgn (Q − t) − sgn (p − t), the change in her position at odds t; dval p Q X t = hsw p Q t · (X − t); lk p Q X = 2 · leak (sgn (Q − p)) (X − Q), equal to 2 |X − Q| where (Q − p)(X − Q) < 0 and to 0 elsewhere (lk_eq_ite). Statement (dval_neg_iff): for reals p, Q, X, (∃ t, dval p Q X t < 0) ↔ (Q − p) · (X − Q) < 0. No hypothesis, so the statement is about every triple of reals and needs no witness. Beside it, kernel-checked and not registered: dval_ge (−lk p Q X ≤ dval p Q X t for every t); dval_approach (where (Q − p)(X − Q) < 0, for every ε > 0 some t has dval p Q X t < −lk p Q X + ε); dval_guard (−dval p Q X t · |Q − p| ≤ |hsw p Q t| · leak (Q − p) (X − Q)); lk_mul_abs (lk p Q X · |Q − p| = 2 · leak (Q − p) (X − Q)). Not in the file: several claims and the segment condition, the squared-error identity, the instances (LEAKAGE.md, §2.2 (b) to (e), on paper with exact checks)."
+}
+```
+
+### design.leakage-sound
+
+```json
+{
+  "project": "normativity",
+  "short_name": "no bettor his market reads gains more than the leakage from the changes his conduct makes in her bets: given his market with a family per cell realised exactly on the sampled occasions whose cell it is, her two prices of the claim and the bettor's odds fixed by the cell, and for each cell a selection that is a feature of his prices through the forecast day with value between zero and one; if no weighted account trader of any cell with that selection, on either side, exploits his market; then for every positive number there is a constant such that, at every time, the bettor's summed gain from the change in her position, less the summed selected leakage, is at most the constant plus that number times the summed selected size of the change in her position",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.LeakageHarm.leakage_sound"
+  },
+  "answers_item": "235",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/LEAKAGE.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Theorem L of LEAKAGE.md, §2.3, at sequence level. Objects as in the entries design.one-price-transfer-bound and design.leakage-worst-bet; WNoExploit and wacct are WeightedBet's. Statement (leakage_sound): cells A (a Fintype), Tm : A → TBet with (Tm c).r k = true ↔ (s k = true ∧ cell k = c) and (Tm c).Hyp PA DPA; W : A → ℕ → EF with (W c k).rank ≤ (Tm c).d k and 0 ≤ (W c k).denote PA ≤ 1; WNoExploit (Tm c) (W c) PA DPA up for every cell and side; pc Qc tc : A → ℝ; (Tm (cell k)).Ym k = y k on the sample. Conclusion, with w k = (W (cell k) k).denote PA, h k = hsw (pc (cell k)) (Qc (cell k)) (tc (cell k)) and X k = (Tm (cell k)).forecast PA k: SubLin (fun k => ι s k · (|h k| · w k)) (fun k => ι s k · (−(w k · h k) · (y k − tc (cell k))) − ι s k · (w k · lk (pc (cell k)) (Qc (cell k)) (X k))). No hypothesis on her and no guard. Beside it, kernel-checked and not registered: wcell and his_wresid (the weighted residual for a stake per cell, from WeightedBet.wsum_le through OnePriceAcrossBooks.wside); exists_market_weighted (for every deductive process, finite family of cells and family of weights, a market with prices in [0, 1] that no weighted account trader of any cell exploits). Not in the file: that the constant is uniform in the odds (LEAKAGE.md, on paper); that any weighted account trader is efficiently computable or a member of a listed class. Inhabited by LkWit.sound: the market of CalledOffLearner.Wit with one cell, her price from 0 to 3/4, the odds 1/2, the weight Wat Wit1.T (1/4) 0 (3/4); from occasion 1 on his forecast is 1/2 and the leakage is 1/2 (LkWit.leak_half)."
+}
+```
+
+### design.leakage-attained
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the leakage is attained by a bettor his market reads: given his market with a family per cell realised exactly on the sampled occasions whose cell it is and her two prices of the claim fixed by the cell, the bettor who offers odds a fixed small amount inside her new price and selects by how far she stands past his price, smoothed at a fixed scale; if no weighted account trader of any cell with that selection, on either side, exploits his market; then for every positive number there is a constant such that, at every time, the summed leakage less a fixed allowance per sampled occasion, less the bettor's summed gain, is at most the constant plus that number times its summed selection",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.LeakageHarm.leakage_attained"
+  },
+  "answers_item": "235",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/LEAKAGE.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Theorem L′ of LEAKAGE.md, §2.3, at sequence level. Objects as in the entry design.leakage-sound. Of this file: tat p Q θ = Q − sgn (Q − p) · θ; Wat T κ p Q k, a feature of rank at most T.d k with denotation pw κ (sgn (Q − p) · (Q − T.forecast P k)) (rank_Wat, den_Wat, Wat_mem). Statement (leakage_attained): cells and families as in leakage_sound; pc Qc : A → ℚ; κ : ℚ with 0 < κ; θ : ℝ with 0 < θ and θ < |Qc c − pc c| wherever pc c ≠ Qc c; WNoExploit (Tm c) (Wat (Tm c) κ (pc c) (Qc c)) PA DPA up for every cell and side; (Tm (cell k)).Ym k = y k on the sample. Conclusion, with w k the denotation of the weight of the occasion's cell and X k his forecast: SubLin (fun k => ι s k · (2 · w k)) (fun k => ι s k · (lk (pc (cell k)) (Qc (cell k)) (X k) − 2 · θ − κ / 2) − ι s k · (−(w k · hsw (pc (cell k)) (Qc (cell k)) (tat …)) · (y k − tat …))). Beside it, kernel-checked and not registered: pw_core (2 · max 0 u − 2 θ − κ/2 ≤ 2 · pw κ u · (u − θ)); hsw_at (at the attaining odds her position changes by 2 · sgn (Q − p)); attain_core. Not in the file: that the allowance is incurred only where the leakage is positive, and the corollary that the supremum over bettors of the long-run average gain is the long-run average leakage (LEAKAGE.md, on paper). Inhabited by LkWit.attained: the market of CalledOffLearner.Wit with one cell, her price from 0 to 3/4, κ = 1/4, θ = 1/4; the leakage is 1/2 from occasion 1 on (LkWit.leak_half)."
+}
+```
+
+### design.leakage-with-exploration
+
+```json
+{
+  "project": "normativity",
+  "short_name": "with exploration the leakage is at most that of the exploration occasions plus the guarded term: for her prices of a claim before and after his conduct and his conditional price at each occasion, all between zero and one, with her moves, where she moves, at least a fixed size, some occasions marked as exploration occasions, and on every other occasion the leakage of her move at most that occasion's tolerance; at every time the summed leakage is at most twice the number of exploration occasions plus the sum over occasions of twice the tolerance over the fixed size",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.LeakageHarm.leakage_explore"
+  },
+  "answers_item": "235",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/LEAKAGE.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "Section 2.4 (ii) of LEAKAGE.md, for real sequences. Objects as in the entry design.leakage-worst-bet; cnt x n is the number of k < n with x k = true. Statement (leakage_explore): x : ℕ → Bool, p Q X τ : ℕ → ℝ, g > 0, 0 ≤ Q k ≤ 1, 0 ≤ X k ≤ 1, g ≤ |Q k − p k| wherever p k ≠ Q k, 0 ≤ τ k, and leak (Q k − p k) (X k − Q k) ≤ τ k wherever x k = false: for every n, ∑ k < n, lk (p k) (Q k) (X k) ≤ 2 · cnt x n + ∑ k < n, 2 · τ k / g. Beside it, kernel-checked and not registered: lk_le_two, lk_le_guard, explore_split. Not in the file: that the guard holds on the realised cell at every occasion but finitely many (the one-price round's Lemma N, on paper); that exploration into each conduct tests his menu (WeightedBet.MixedExplorer.cal, merged, under its transfer hypothesis); anything about the conducts the guard admits. Inhabited by LkWit.explore: every third occasion an exploration occasion on which her price goes from 0 to 1 against his 1/2, no move elsewhere, tolerance 0, g = 1."
+}
+```
+
+### design.leakage-on-coupled-run
+
+```json
+{
+  "project": "normativity",
+  "short_name": "the bound on a bettor's gain by the leakage holds along a record that his own prices feed: given families, selections, sampled occasions and cells that are functions of the record, a family of traders that read the record causally and list every weighted account trader, an initial stage and a causal rule for what the record adds after each day's prices; if every record generated by the rule from the market's own prices settles the families, realises the cells and keeps the selections between zero and one; then there is such a record, and along it the bettor's summed gain less the summed selected leakage is at most a constant plus any positive multiple of the summed selected size of the change in her position",
+  "origin_round": "2027-01-02-conduct-window-and-her-act",
+  "status": "active",
+  "class": "lean-proved",
+  "statement_of_record": {
+    "kind": "lean",
+    "declaration": "Workspace.Deference.Contrib.LeakageHarm.sound_on_coupled_run"
+  },
+  "answers_item": "235",
+  "provenance": {
+    "generator": "maintainer's round 2027-01-02-conduct-window-and-her-act",
+    "review_status": "ci-only"
+  },
+  "docs": {
+    "verification": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/LEAKAGE.md",
+    "context": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/STATEMENT.md"
+  },
+  "note": "The section on item 230 of LEAKAGE.md. Objects as in the entry design.leakage-sound; Causal, marketOf and exists_coupled_run are FirmOverTraders'. Statement (sound_on_coupled_run): Tm : DeductiveProcess → A → TBet, W : DeductiveProcess → A → ℕ → EF of rank at most the forecast day, R : ℕ → DeductiveProcess → Trader with Causal R and, for every process, cell, side, account and stake fraction, some R i DP equal to the weighted account trader; D₀; a record rule E with E n D = E n D' whenever D and D' agree through day n; s and cell functions of the process; for every DP with DP.D 0 = D₀ and DP.D (n + 1) = DP.D n ∪ E n DP.D (marketOf R DP n): (Tm DP c).Hyp (marketOf R DP) DP, the cell condition, and the weights in [0, 1] on marketOf R DP. Conclusion: a DP with those two equations along which the conclusion of leakage_sound holds for PA = marketOf R DP and y k = (Tm DP (cell DP k)).Ym k. The proof is exists_coupled_run and leakage_sound. Not in the file: that the weighted account traders, with the realised values read off the record, are causal (a hypothesis here; argued on paper in LEAKAGE.md); the same composition for leakage_attained; the guard. Inhabited by RunWit.holds: the family Wit1.T whatever the process, the weight 1, the traders enumerated by a surjection chosen by Classical.choose, and a rule that writes the stages of CalledOffLearner.Wit.process whatever the prices, so the witness exhibits no dependence of the record on his prices."
+}
+```

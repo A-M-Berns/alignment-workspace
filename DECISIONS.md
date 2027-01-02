@@ -11915,3 +11915,80 @@ W, Proposition F, Instance M, Lemma B, Proposition P, Theorem A, Theorem M; the 
 `ConductWindow.lean`; the registry ids `design.one-price-window`,
 `design.no-profit-against-her-moves`, `design.act-switch-not-worse`; the anchors
 `2027-01-02--conduct-window-ruling`, `2027-01-02--conduct-window-choices`; the verdict word above.
+
+### 2027-01-02 — on the non-manipulation line: the theorem uses that he is a market no trader of a class exploits; the definition framed through what a bettor could do against her; one strong overall theorem with whatever does no work cut
+<!-- decision: 2027-01-02--leakage-ruling; touches: item:230, item:231, item:233, item:234, item:235, item:236, claim:design.leakage-worst-bet, claim:design.leakage-sound, claim:design.leakage-attained, claim:design.leakage-with-exploration, claim:design.leakage-on-coupled-run -->
+
+**Maintainer's ruling**, given in the follow-up dispatch of the round `2027-01-02-conduct-window-and-her-act`
+(`prompts/2027-01-02-conduct-window-and-her-act/PROMPT-followup.md` §1) and recorded by that follow-up; stated as rules and not
+quoted.
+
+1. **The theorem uses that he is a market no trader of a class K can exploit**, and not only that
+   his forecasts are calibrated.
+2. **The definition is framed through what a bettor could do against her.** His conduct is
+   manipulative when it makes a decision of hers worse: by his own book, which is how trickery
+   works and pressure that changes her mind for a time; or by her own, when she acts against a
+   judgment she keeps. Both are in the terms of the mistake account, cited by author, title and
+   section only.
+3. **The target is one strong overall theorem** that is clearly a statement about manipulation,
+   with every hypothesis defensibly met and whatever does no work cut.
+4. **Every earlier ruling stands.**
+
+### 2027-01-02 — the leakage is the harm, the executor's choices: the protected decisions; the theorem on the recorded leakage with no guard among its hypotheses; the hypothesis placed on a bettor's compiled traders; her act judged by his forecast of the switch; the scale, the stake and the sincerity clause dropped from the statement; five registrations
+<!-- decision: 2027-01-02--leakage-choices; touches: item:230, item:231, item:233, item:234, item:235, item:236, claim:design.leakage-worst-bet, claim:design.leakage-sound, claim:design.leakage-attained, claim:design.leakage-with-exploration, claim:design.leakage-on-coupled-run -->
+
+**agent-decided, reversible.** The follow-up of the round `2027-01-02-conduct-window-and-her-act`, under `2027-01-02--leakage-ruling`
+(`projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/LEAKAGE.md`, `STATEMENT.md`). The maintainer reverses by
+re-ruling.
+
+1. **The protected decisions are her bets on each guarded claim alone, at every odds, and the
+   choices she actually faces.** *Rejected:* her bets on every combination of the guarded claims,
+   which holds exactly when her new book is on the segment from her old book to his and so
+   forbids honest disclosure about one of two claims.
+2. **The theorem is stated on the recorded leakage, with no guard and no condition on his conduct
+   among the hypotheses of its first part**; the guard and exploration are what keep the leakage
+   small. *Rejected:* the bound by the tolerance as the headline, which says nothing on a day on
+   which nothing passes and nothing of the conduct he could have taken.
+3. **The hypothesis on his market is on the traders a bettor compiles into**, the weighted account
+   traders of each cell with the bettor's selection, and not on the bettor. *Rejected:* membership
+   of the bettor in the class, which does not give membership of those traders.
+4. **A bettor is odds fixed by the cell and a selection that is a feature of his prices.**
+   *Rejected:* odds that vary within a cell, for which the comparison with her two prices is
+   discontinuous and no statement is proved.
+5. **The attaining bettor offers odds a fixed amount inside her new price and selects with a
+   smoothed weight**, with the allowance stated. *Rejected:* the selection by the sign of his
+   price against hers, which is not a feature his market's traders can carry.
+6. **For a list of acts, her choice is made worse by his book when his forecast of the switch
+   spread is negative**; her prices of the sentences enter only through the act her first reading
+   ranks first and through the gap by her own prices. For the current statement this replaces
+   item 4 of `2027-01-02--conduct-window-choices`. *Rejected:* the guard on her price of the
+   spread, which admitted a small move that tips a near-tie whatever he forecasts of the act.
+7. **The scale, the stake cut to size one and the multiple M are dropped from the statement.**
+   *Rejected:* keeping the stake form, which is the case of one selection.
+8. **The sincerity clause is not part of the definition.** A stated price that is not his own and
+   moves her toward his price makes no protected decision worse; the statement names it as
+   admitted and as a separate condition. For the current statement this replaces item 6 of
+   `2027-01-02--conduct-window-choices`. *Rejected:* keeping a clause that no part of the theorem
+   uses.
+9. **That a condition on conduct is necessary is cited to the merged page and shown for the
+   leakage by one exact instance**; the general statement for the leakage is not claimed.
+   *Rejected:* restating the merged proposition as a proposition about the leakage.
+10. **Five declarations are registered against one item**, 235, filed and closed by the follow-up;
+    item 236 is filed for what is left open; items 230, 231, 233 and 234 stay open.
+    *Rejected:* registering the two directions only.
+11. **The Lean is a new file** that imports the round's file. *Rejected:* additions at its end.
+12. **No simulation is kept.** The dispatching session's was not in the repository; the exact
+    checks on records calibrated cell by cell stand in its place. *Rejected:* a floating-point
+    file beside `run.py`.
+13. **The follow-up's verdict word** is
+    `THE-LEAKAGE-IS-THE-HARM-BOTH-DIRECTIONS-IN-LEAN-FOR-A-BETTOR-WHOSE-COMPILED-TRADERS-DO-NOT-EXPLOIT-HIS-MARKET-NO-GUARD-NEEDED-FOR-IT-EXPLORATION-BOUNDS-THE-LEAKAGE-FROM-ABOVE-AND-TESTS-THE-MENU-HER-ACT-BY-HIS-FORECAST-OF-THE-SWITCH-CAUSALITY-OF-THE-TRADERS-AND-THE-FORECAST-FORM-OPEN`.
+
+*Not settled by this entry:* the silence question; which conducts he explores into and at what
+share; items 230, 231, 233, 234 and 236. Names, provisional: a protected decision, made worse by
+his book, made worse by her own book; the leakage of a claim, the leakage of her act; a bettor,
+its selection, its compiled traders, the attaining bettor; an exploration occasion; Theorem L,
+Theorem L′, the Corollary, Theorem H; (NE-K), (Exp); the Lean names of `LeakageHarm.lean`; the
+registry ids `design.leakage-worst-bet`, `design.leakage-sound`, `design.leakage-attained`,
+`design.leakage-with-exploration`, `design.leakage-on-coupled-run`; the anchors
+`2027-01-02--leakage-ruling`, `2027-01-02--leakage-choices`; items 235 and 236; the verdict word
+above.
