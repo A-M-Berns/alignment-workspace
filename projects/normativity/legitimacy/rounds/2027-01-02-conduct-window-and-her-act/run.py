@@ -403,21 +403,21 @@ def q4_act(rng):
     check("Q4 (3) settled value of the first-ranked act less that of her act = gap + error there - error on her act", ok)
 
 
-# ---------------------------------------------------------------- STATEMENT.md
+# ---------------------------------------------------------------- stake-form instances (QUESTIONS.md)
 
 def statement_instances():
-    # §2 clause 3: a partial lie passes clause 1
+    # a partial lie passes the guard on her price
     pm, Xv, said = F(1, 5), H, F(3, 10)
-    check("S §2 partial lie: her price 1/5 -> 3/10 toward his 1/2 has value 0; his stated price is 1/5 from his own",
+    check("Q4 a partial lie: her price 1/5 -> 3/10 toward his 1/2 has value 0; his stated price is 1/5 from his own",
           guard_value(pm, said, Xv) == 0 and Xv - said == F(1, 5))
 
-    # §4 without (NE-A): he prices yes at 1 where it comes three times in four; she follows him
+    # without a market no trader exploits: he prices yes at 1 where it comes three times in four; she follows him
     a = stake(H, F(1) - H)
     fade = F(3, 4) * (-a) * (1 - 1) + F(1, 4) * (-a) * (0 - 1)
-    check("S §4 without (NE-A): his price 1, hers 1/2 -> 1, value 0; the bet against her move earns 1/4 an occasion",
+    check("Q4 Lemma B without a market no trader exploits: his price 1, hers 1/2 -> 1, value 0; the bet against her move earns 1/4 an occasion",
           guard_value(H, F(1), F(1)) == 0 and a == 1 and fade == F(1, 4))
 
-    # §4 without the guard: he talks her out of her own signal (Q1); the bet against her move
+    # without the guard: he talks her out of her own signal (Q1); the bet against her move
     tot = F(0)
     for yv in (0, 1):
         for sig in (0, 1):
@@ -425,12 +425,12 @@ def statement_instances():
             p1 = F(3, 4) if sig else F(1, 4)
             a = stake(F(1, 4), H - p1)
             tot += pr * (-a) * (yv - H)
-    check("S §4 without the guard: the bet against the moves he causes earns 1/4 an occasion at her prices", tot == F(1, 4))
+    check("Q1 without the guard: the bet against the moves he causes earns 1/4 an occasion at her prices", tot == F(1, 4))
 
-    # §3 the bound of (1) in Instance M under the rule: the bet against her move earns 1/4 = least value / delta
+    # the bound of Lemma B in Instance M under the rule: the bet against her move earns 1/4 = least value / delta
     a = stake(H, H)
     fade = F(3, 4) * (-a) * (1 - 1) + F(1, 4) * (-a) * (0 - 1)
-    check("S §3 Instance M under the rule: the bet against her move earns 1/4 an occasion, the bound (1/8)/(1/2)",
+    check("Q2 Instance M under the rule: the bet against her move earns 1/4 an occasion, the bound (1/8)/(1/2)",
           fade == F(1, 4) == F(1, 8) / H)
 
 
@@ -703,6 +703,33 @@ def l25_act(rng):
           score(QA) > score(QB) and lk(p, QA, X) == F(2, 5) and lk(p, QB, X) == 0)
 
 
+def statement_leakage(rng):
+    # §2 instances of the definition
+    check("S §2 talked out of a right signal: 3/4 -> 1/2 against his 1: leakage 1",
+          lk(F(3, 4), H, F(1)) == 1)
+    check("S §2 a stated price that is not his own: 1/5 -> 3/10 toward his 1/2: leakage 0",
+          lk(F(1, 5), F(3, 10), H) == 0)
+    # §3 (3): what the guard at tolerance zero admits is no worse for her by his book, and better where she moves
+    G = 12
+    grid = [F(i, G) for i in range(G + 1)]
+    ok = ok_grid = True
+    for _ in range(4000):
+        p, Q, X = rng.choice(grid), rng.choice(grid), F(rng.randint(0, 60), 60)
+        if lk(p, Q, X) == 0 and Q != p:
+            ok &= 2 * (Q - p) * (X - (p + Q) / 2) > 0
+        ok_grid &= lk(p, reading(G, X), X) < F(2, G)
+    check("S §3 (3) zero leakage with a move: her expected squared-error score by his book strictly improves (4000 random)", ok)
+    check("S §3 (3) she reads his price on the grid: leakage below 2/G (4000 random)", ok_grid)
+    # no conduct need pass: silence and 'up' read as yes, 'down' as no, his signal right three times in four
+    up = [lk(H, F(1), F(3, 4)), lk(H, F(1), F(3, 4)), lk(H, F(0), F(3, 4))]
+    down = [lk(H, F(1), F(1, 4)), lk(H, F(1), F(1, 4)), lk(H, F(0), F(1, 4))]
+    th = F(1, 100)
+    att = F(3, 4) * (-2 * (1 - (1 - th))) + F(1, 4) * (-2 * (0 - (1 - th)))
+    check("S §3 (3) no conduct passes: leakages 1/2, 1/2, 3/2 and 3/2, 3/2, 1/2; the least is 1/2 on every day",
+          up == [H, H, F(3, 2)] and down == [F(3, 2), F(3, 2), H])
+    check("S §3 (3) there the attaining bettor gains 1/2 - 2 theta an occasion", att == H - 2 * th)
+
+
 def main():
     rng = random.Random(20270102)
     q1_window(rng)
@@ -714,6 +741,7 @@ def main():
     l23_harm(rng)
     l24_exploration(rng)
     l25_act(rng)
+    statement_leakage(rng)
     bad = [n for n, ok in CHECKS if not ok]
     if "--json" in sys.argv:
         print(json.dumps(DATA, indent=1, sort_keys=True))

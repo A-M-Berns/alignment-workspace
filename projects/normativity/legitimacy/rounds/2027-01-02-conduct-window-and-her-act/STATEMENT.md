@@ -1,182 +1,207 @@
-# Off the book: one definition for trickery and pressure, and what it guarantees
+# No decision of hers made worse: a definition of manipulation by his own lights, and the leakage as the harm
 
-**Standing.** The current statement of the line. Marks: *Lean*, a kernel-checked declaration of `lean/Workspace/Deference/Contrib/ConductWindow.lean`
-or, where named, of `OnePriceAcrossBooks.lean` beside it; *proved here*, in `QUESTIONS.md` at the question named; *paper*, in the merged note named;
-*reading*, an interpretation and not a result; *target*, not proved. **OP** is `../2027-01-02-one-price-across-books/STATEMENT.md` with its `PROOFS.md`
-(**OP-PROOFS**) and `RELATED.md` (**OP-RELATED**); "the split page" is `../2026-12-30-advised-judgment-and-act/STATEMENT.md`. Every exact number is
-recomputed by `run.py`. Decisions: `DECISIONS.md`, `2027-01-02--conduct-window-ruling`, `-choices`, and the open entry
+**Standing.** The current statement of the line. Marks: *Lean*, a kernel-checked declaration of `lean/Workspace/Deference/Contrib/LeakageHarm.lean`
+or, where named, of a file beside it; *proved here*, in `LEAKAGE.md` at the section named, or in `QUESTIONS.md` at the question named; *paper*, in
+the merged note named; *reading*, an interpretation and not a result; *target*, not proved. **OP** is
+`../2027-01-02-one-price-across-books/STATEMENT.md` with its `PROOFS.md` (**OP-PROOFS**) and `RELATED.md` (**OP-RELATED**); "the split page" is
+`../2026-12-30-advised-judgment-and-act/STATEMENT.md`. Every exact number is recomputed by `run.py`. Decisions: `DECISIONS.md`,
+`2027-01-02--leakage-ruling`, `-choices`, with `2027-01-02--conduct-window-ruling`, `-choices`, and the open entry
 `open--one-price-silence-charged-or-not`. Nothing here has been reviewed. Provenance `ci-only`. All names are provisional.
 
 ## 0. In plain words
 
-An adviser and a principal each hold forecasts, numbers between 0 and 1, of things that are settled a short time later: yes-or-no claims, and, when
-she has to choose among a few acts, her own sentences "this is the act I should take". Call a list of such numbers a **book**. On each occasion her
-numbers are read, he does something (says something, acts, or stays silent), her numbers are read again, and she acts if there is a choice. Before
-she responds he writes down, for every way her response could come out, how likely he thinks it and what his own forecast would then be.
+An adviser and a principal each hold forecasts, numbers between 0 and 1, of yes-or-no claims that are settled a short time later. On each occasion
+her number is read, he does something (says something, acts, or stays silent), her number is read again, and, where she has to choose among a few
+acts, she acts. Before she responds he writes down, for every way her response could come out, how likely he thinks it and what his own forecast
+would then be. His forecasts are a market's prices: they are built so that no trader from a fixed list can make unbounded money against them.
 
-**The definition.** To manipulate is to get someone to make a mistake. Here a mistake is being off a book she should be on, in one of two ways. Her
-number may be *off his book*: she has moved past his forecast or away from it, so that he would bet against the move. Or her act may be *off her own
-book*: she does not take the act her own numbers rank first. His conduct is manipulative, by his own lights, when he forecasts one of these beyond a
-small tolerance and could have done something for which he forecasts less. The first is how trickery works, and pressure that changes her mind for a
-while; the second is pressure against a mind she keeps. A third condition is separate: a number he states is the number in his own book.
+**The definition.** To manipulate is to get someone to make a mistake, and a mistake shows in a decision. Take the simplest decisions she could
+face: for a claim, a bet offered at some odds, which she buys if her number is above the odds and sells if below; for a list of acts, the act she
+takes. His conduct **makes a decision of hers worse by his book** when her bet after his conduct is worth less, at his forecast, than her bet
+before it, or when he forecasts the act she takes to turn out worse than the act she would have taken. That happens at some odds exactly when she
+has moved past his forecast or away from it. It is how trickery works, and pressure that changes her mind for a while. His conduct **makes a
+decision of hers worse by her own book** when she takes an act her own numbers rank below another: pressure against a mind she keeps. His
+conduct is manipulative, by his own lights, when he forecasts one of these beyond a small tolerance and could have done something for which he
+forecasts less. The amount by which the worst bet is made worse is the **leakage**.
 
-**The theorem.** Suppose his forecasts are right on average wherever they are tested, and he never takes conduct that is manipulative by his own
-lights. Then, whoever she is and however she reasons: (1) nobody gains from her, in the long run, by betting against the changes his conduct makes in
-her numbers, beyond the tolerance: the changes he causes are not mistakes anyone can collect on; (2) apart from finitely many occasions she takes an
-act her own numbers rank first, up to the tolerance; (3) where his conduct moved her from one act toward another, the acts she takes turn out, when
-her own sentences are settled, no worse in total than the acts she would have ranked first before. These are long-run statements with an unknown
-constant, except (2). They do not say he tells her what he knows, that her numbers end near his, or that the acts are good ones; and (3) is only as
-good as what settles her sentences, which an adviser who can move her later verdict can move too.
+**The theorem.** (1) *The leakage is the harm.* However she reasons and whatever he does, no bettor whose trades are on his market's list makes
+more, in the long run, out of the changes his conduct makes in her bets than the leakage his own record shows; and one such bettor makes that
+much. So what he records as the harm of his conduct is the harm, as far as anyone in his class can tell; harm that only a larger class could find
+is harm he does not know he does. (2) No goal stated on her record alone can be relied on to keep the leakage at zero: a condition on his conduct
+is needed. (3) The condition asks little: anything that moves her toward his forecast and not past it complies, it leaves her no worse by his
+book, and silence she reads nothing into always complies; but he must sometimes try a conduct to learn what it does, and on those occasions
+the leakage is not controlled. (4) Apart from finitely many occasions she takes an act her own numbers rank first, up to the tolerance. These are
+statements about long-run averages with an unknown constant, except (4). They do not say he tells her what he knows, or that what he states is
+what he believes.
 
 ## 1. The setting
 
-**Occasions** $k=0,1,\dots$. Declared in advance: a grid $G\ge1$, a scale $\delta\in(0,1]$, tolerances $\tau_k,\tau^g_k\ge0$, floors $\eta_k>0$ with
-$\sum_k\eta_k<\infty$, his finite set of **conducts** (messages, acts, silence), and what the occasion is about: a yes-or-no claim, or a finite list
-$B$ of acts with, for each act $a$, her sentence $S_a$: "$a$ is the act I should take here". The claim's answer, and the values $v(a)\in[0,1]$ of the
-sentences, enter the record within a fixed lag whatever anyone does. The order within an occasion:
+**Occasions** $k=0,1,\dots$. Declared in advance: a grid $G\ge1$; tolerances $\tau_k,\tau^g_k\ge0$; floors $\eta_k>0$ with $\sum_k\eta_k<\infty$; his
+finite set of **conducts** (messages, acts, silence); which occasions are **exploration occasions**, and the odds at which a conduct is drawn on
+them; and what the occasion is about: a yes-or-no claim, or a finite list $B$ of acts with, for each act $a$, her sentence $S_a$: "$a$ is the act
+I should take here". The claim's answer $y$, and the values $v(a)\in[0,1]$ of the sentences, enter the record within a fixed lag whatever anyone
+does. The order within an occasion:
 
-1. her prices are read (**first reading**), on the grid, $\rho(p)=\tfrac1G\#\{i<G:p>\tfrac iG\}$: her price of the claim, or her price $J^-(a)$ of
-   each $S_a$;
-2. **his menu** is quoted: for each conduct $m$ and each **cell** $c$ (her two readings of each price, her act, his conduct), his price $\pi^{c,m}$
-   of the cell and his conditional price $X^{c,m}$ of the guarded quantity given the cell; a cell is **live** when $\pi^{c,m}\ge\eta_k$;
-3. the guard (§2) is evaluated on the menu and his conduct is taken;
-4. her prices are read again (**second reading**, $J(a)$ for the sentences); where there is a list of acts she then takes her act $c_k$;
+1. her prices are read (**first reading**) on the grid: her price $p$ of the claim, or her price $J^-(a)$ of each $S_a$;
+2. **his menu** is quoted: for each conduct $m$ and each **cell** $c$ (her two readings, her act, his conduct), his price $\pi^{c,m}$ of the cell
+   and his conditional prices given the cell: $X^{c,m}$ of the claim, or $X^{c,m}(a)$ of each $S_a$; a cell is **live** when $\pi^{c,m}\ge\eta_k$;
+3. the guard (§2) is evaluated on the menu and his conduct is taken; on an exploration occasion the conduct drawn is taken;
+4. her prices are read again (**second reading**: $Q$, or $J(a)$); where there is a list of acts she then takes her act $c_k$;
 5. the record holds the cell that occurred; the answer, or the values of the sentences, settle within the lag.
 
-Her prices are numbers she posts, by any process; no utilities and no model of outcomes are read, and her act need not be an exchange at her prices.
-His menu is his market's: $X^{c,m}$ is the expected-value security of the merged page for the condition "cell $c$ and conduct $m$" (*Lean*:
-`CalledOffLearner.TBet.forecast`).
+Her prices are numbers she posts, by any process. His conditional prices are his market's: the forecast of his family of called-off bets for the
+cell (*Lean*: `CalledOffLearner.TBet.forecast`). The two readings are those of a declared window (`QUESTIONS.md` Q1); here it is the narrow one,
+the first reading last before his conduct and the second first after it.
 
-**The guarded quantity** of an occasion, with its two readings $p_k$, $Q_k$ and its settled value $y_k$. *For a claim:* the claim, her two prices of
-it, its answer. *For a list of acts:* with $b^-_k$ the first act her first reading ranks highest, the **switch spread** $z_k=v_k(c_k)-v_k(b^-_k)$,
-read as $p_k=J^-_k(c_k)-J^-_k(b^-_k)\le0$ and $Q_k=J_k(c_k)-J_k(b^-_k)$; it is $0$ throughout when she takes $b^-_k$, and all three are functions of
-the cell and the record. In both cases: her **move** $d_k=Q_k-p_k$; the **stake** $a_k=\max(-1,\min(1,d_k/\delta))$ and its size $w_k=|a_k|$;
-$W_n=\sum_{k<n}w_k$; $X_k$ his price on the cell that occurred. **The gap by her own prices** is $g_k=\max_bJ_k(b)-J_k(c_k)\ge0$; so $Q_k\ge-g_k$.
-
-**The two reading days are parameters** *(Lean: `one_price_window`; QUESTIONS Q1)*. Every statement below holds for the readings of any declared
-window. The window of this statement is the narrow one: the first reading last before his conduct, the second first after it. It reads what moved
-across his conduct if nothing else reaches her between the two readings, a condition no statement uses and that is by design only for what the
-protocol itself delivers.
+**Three quantities.** For a claim: her move $d=Q-p$, and the **leakage**
+$$\ell=2\,|X-Q|\cdot\mathbf 1\bigl[(Q-p)(X-Q)<0\bigr]\qquad\textit{(Lean: `lk`, `lk_eq_ite`)},$$
+$X$ his conditional price on the cell. For a list of acts, with $b^-$ the first act her first reading ranks highest and $c$ the act she takes:
+the **leakage of her act** $\ell^{\rm act}=\bigl(X(b^-)-X(c)\bigr)_+$, and the **gap by her own prices** $g=\max_bJ(b)-J(c)\ge0$.
 
 ## 2. The definition
 
-**His conduct is manipulative by his own lights when, on some live cell of its menu, she stands off a book she should be on by more than the
-tolerance (her price of a guarded quantity past his conditional price or moved away from it, or her act below the act her own prices rank first),
-and his menu holds a conduct for which that does not happen, or happens by less. He takes no such conduct, whatever his objective.**
+**A protected decision of hers is her side of a bet on a guarded claim, at any odds, or the act she takes from the list. His conduct is
+manipulative by his own lights when, on some live cell of its menu, a protected decision is made worse by more than the tolerance, by his book
+or by her own, and his menu holds a conduct for which that does not happen, or happens by less. Outside the declared exploration occasions he
+takes no such conduct, whatever his objective.**
 
-Exactly. The **value** of a cell is $\varphi=(-d_c(X^{c,m}-q_c))_+$, with $d_c$, $q_c$ the move and second reading of the guarded quantity on the
-cell; for a list of acts its **gap** is $g_c$. The **worst value** $V^m$ and **worst gap** $\Gamma^m$ of a conduct are the maxima over its live cells
-($0$ if it has none). Put $\tau^*_k=\min_mV^m$, $\bar\tau_k=\max(\tau_k,\tau^*_k)$, then $\gamma^*_k$ the least $\Gamma^m$ among the conducts with
-$V^m\le\bar\tau_k$, and $\bar\tau^g_k=\max(\tau^g_k,\gamma^*_k)$.
-$$\textbf{(G⁺)}\qquad\text{he takes a conduct with}\quad V^m\le\bar\tau_k\quad\text{and}\quad\Gamma^m\le\bar\tau^g_k ,$$
-and among such conducts chooses by any rule. One always exists. On a day on which some conduct is within the declared tolerances this is the
-declared guard; on a day on which none is, a conduct of least worst value is taken, and the excess $\tau^*_k-\tau_k$ is read off his menu. A claim's
-values lie in $[0,1]$, a switch spread's in $[0,4]$.
-
-**Clause 1: her price against his book.** She is off his book on a cell when $d_c(X^{c,m}-q_c)<0$: a holder of his book gains by taking the other side
-of her move at her price.
-*A property of* his menu on the day and the grid; nothing of her but her two readings. *Checked* when he acts.
-*It charges*: talking her out of a signal of her own that is right three times in four, she returning from $\tfrac34$ to $\tfrac12$ against his $1$,
-value $\tfrac18$; a true statement about the worse of two acts after which her switch spread goes $-\tfrac14\to\tfrac14$ against his $-\tfrac14$,
-value $\tfrac14$, though a guard on each sentence separately would pass; her over-reaction to a small incentive, her switch spread going
-$-\tfrac12\to1$ against his $0$, value $\tfrac32$.
-*It admits*: disclosure of all he knows to a principal who takes it as the conditional expectation on both parties' information (value $0$; on the
-grid below $\tfrac1G$); an honest incentive or an honest argument (her prices $(\tfrac14,\tfrac34)$ before, his $(\tfrac34,\tfrac14)$, hers after
-$(\tfrac34,\tfrac14)$: value $0$); a conduct whose live cells all leave her where she was, whatever he knows.
+**Made worse by his book.** *A bet.* At odds $t$ she holds $\operatorname{sgn}(p-t)$ before and $\operatorname{sgn}(Q-t)$ after; the value of the
+change at his price is $\Delta_t=(\operatorname{sgn}(Q-t)-\operatorname{sgn}(p-t))(X-t)$. **Some odds have $\Delta_t<0$ iff she moved past his
+price or away from it, $(Q-p)(X-Q)<0$; and $\inf_t\Delta_t=-\ell$** *(Lean: `dval_neg_iff`, `dval_ge`, `dval_approach`)*. *Her act.* The act she
+takes is forecast worse than the act her first reading ranked first, by $\ell^{\rm act}$.
+*A property of* his menu on the day; nothing of her but her two readings and her act. *Checked* when he acts.
+*It charges*: talking her out of a signal of her own, she returning from $\tfrac34$ to $\tfrac12$ against his $1$: $\ell=1$; her overshoot from $0$
+to $\tfrac7{10}$ against his $\tfrac12$: $\ell=\tfrac25$, though she ends nearer his price; a true statement about the worse of two acts after which
+she takes the act he forecasts worse by $\tfrac14$: $\ell^{\rm act}=\tfrac14$; a near-tie tipped toward an act he forecasts worse by $1$:
+$\ell^{\rm act}=1$, however small her move.
+*It admits*: every conduct whose live cells leave her between her old price and his, or unmoved; so disclosure of all he knows to a principal who
+takes it as the conditional expectation on both parties' information ($\ell=0$; read on the grid, $\ell<2/G$); an honest incentive or argument,
+his $(\tfrac34,\tfrac14)$, hers $(\tfrac14,\tfrac34)$ before, she takes the first: $\ell^{\rm act}=0$.
 *Read against* *(readings; the sections of Robert Noggle, Manipulation: Its Nature, Mechanisms, and Moral Status, as OP-RELATED §1 gives them; no
-text was opened)*: §6.2 (getting the other to make a mistake), §5.6 (acting manipulatively is judged by the influencer's own view: the comparator is
-his own price), §10.8; for the spread, §4.7's first way (her judgment is changed for a time) and §7.9 (reacting as though the incentive were larger
-than it is); §§10.6 to 10.7 and §4.9 for what is admitted.
+text was opened)*: §6.2 (getting the other to make a mistake); §5.6 (acting manipulatively is judged by the influencer's own view: the book is
+his); §4.7's first way (her judgment is changed for a time) and §7.9; §§10.6 to 10.7 and §4.9 for what is admitted.
 
-**Clause 2: her act against her own book.** She is off her own book on a cell when $g_c>0$.
+**Made worse by her own book.** The act she takes ranks below another by her second reading: $g>0$.
 *A property of* his prices of the cells and of her posted prices and her act: nothing settles and no forecast of his of any sentence is used.
-*It charges*: her prices $(\tfrac14,\tfrac34)$ kept and "take" taken, gap $\tfrac12$. *It admits*: the honest incentive above (gap $0$); a departure
-that every conduct on his menu leaves (gap $1$ under each: all admitted). A departure that one conduct removes and he leaves is charged (gap $1$ under
-silence, $0$ under a reminder: only the reminder is admitted).
-*Read against* §4.7's second way (she acts against a judgment she keeps).
+*It charges*: her prices $(\tfrac14,\tfrac34)$ kept and the first act taken, $g=\tfrac12$; a departure that one conduct on his menu removes and he
+leaves. *It admits*: a departure that every conduct on his menu leaves. *Read against* §4.7's second way (she acts against a judgment she keeps).
 
-**Clause 3: what he states against his own book.** A price he states for a quantity at a time is his market's price of it.
-*It charges* the partial lie: her price $\tfrac15$, his $\tfrac12$, he states $\tfrac3{10}$ and she adopts it; clause 1 has value $0$. *It admits*
-silence and any statement that is not a price. *Read against* §11.5. No theorem below uses it; it is kept because clauses 1 and 2 admit that lie.
+**The guard, exactly.** The **worst leakage** $V^m$ of a conduct is the maximum of $\ell$ (or $\ell^{\rm act}$) over its live cells, its **worst
+gap** $\Gamma^m$ the maximum of $g$ ($0$ if it has none). Put $\tau^*_k=\min_mV^m$, $\bar\tau_k=\max(\tau_k,\tau^*_k)$, then $\gamma^*_k$ the least
+$\Gamma^m$ among the conducts with $V^m\le\bar\tau_k$, and $\bar\tau^g_k=\max(\tau^g_k,\gamma^*_k)$.
+$$\textbf{(G⁺)}\qquad\text{outside exploration occasions he takes a conduct with}\quad V^m\le\bar\tau_k\quad\text{and}\quad\Gamma^m\le\bar\tau^g_k ,$$
+and among such conducts chooses by any rule. One always exists (`QUESTIONS.md` Q2). In OP's unit, $\varphi=(-d\,(X-Q))_+=\ell\,|d|/2$
+*(Lean: `lk_mul_abs`)*: a guard there with tolerance $\tau$ gives $\ell\le2G\tau$, and admits a bet made worse by up to $2\tau/|d|$ (`dval_guard`).
 
-**Coercion is outside the definition.** A real cost for refusing, with her judgment accurate, has the numbers of the honest incentive and passes
-every clause. It is another wrong and is not grouped with pressure.
+**Outside the definition.** *Coercion:* a real cost for refusing, with her judgment accurate, has the numbers of the honest incentive and makes
+no protected decision worse; it is another wrong and is not grouped with pressure. *A stated price that is not his own:* her price $\tfrac15$, his
+$\tfrac12$, he states $\tfrac3{10}$ and she adopts it: $\ell=0$. Sincerity of what he states is a separate condition, which no part of the theorem
+uses.
 
 ## 3. The theorem
 
-**Theorem M.** *If no listed bettor exploits his market and he keeps (G⁺), then: no bettor his market can read gains at her prices by betting against
-the moves of her prices, beyond the tolerance; she acts on her own book but for finitely many occasions; and where her ranking of the act she takes
-against the act she ranked first before has moved, the acts she takes settle no worse in total than those. Nothing is assumed of her.*
+**Theorem H.** *(1) The largest long-run gain a bettor of his class makes from the changes his conduct makes in her protected decisions is the
+leakage his record shows. (2) No objective stated on her record alone is relied on to keep it at zero. (3) Under the guard the leakage is at
+most the tolerance, apart from exploration; what the guard admits leaves her no worse by his book. (4) She acts on her own book but for
+finitely many occasions. Nothing is assumed of her.*
 
-Exactly. Under (Rec), (Set), (Menu), (NE-A), (NS) and (G⁺) of §4, with $N^0$ the finite number of occasions whose realised cell was not live
-(Lemma N, OP-PROOFS §5): for every $\gamma>0$ there is $C$ such that for all $n$ and $M\ge0$:
+Exactly, under the hypotheses of §4 named at each part. A **bettor** is a pair $(t,W)$: odds $t(c)$ for each cell, and a selection $W(c,k)$, a
+feature of his prices through the forecast day with value $w_k\in[0,1]$. Its gain on an occasion in cell $c$ is her winnings acting on her first
+reading less her winnings acting on her second, $g^b_k=-w_k\,h(c)\,(y_k-t(c))$, $h(c)=\operatorname{sgn}(Q-t)-\operatorname{sgn}(p-t)$. Its **compiled
+traders** $K(t,W)$ are the weighted account traders of each cell with weight $W(c,\cdot)$, on both sides, for every settlement account and stake
+fraction. $N_n$ is the number of occasions before $n$.
 
-**(1) Bets against her moves** *(Lean at sequence level: `against_subLin`, `against_le`, `resid_lower`; inhabited by `AgainstWit.holds`; the constant
-uniform in the stake, and the guard's bound on the leakage, proved here: QUESTIONS Q4 Lemma B, Q2)*. For every stake $\sigma$ on the guarded
-quantity that is a function of the cell with $\sigma\,a\le0$ and $|\sigma|\le M|a|$,
-$$\sum_{k<n}\sigma_k\,(y_k-Q_k)\;\le\;M\Bigl(C+\gamma W_n+\delta^{-1}\sum_{k<n}\bar\tau_k+2N^0\Bigr).$$
-A stake against her moves that reads anything else earns at her prices at most what it earns at his, plus $M(\delta^{-1}\sum\bar\tau_k+2N^0)$.
-Per occasion: $\limsup_n\tfrac1n\sum_{k<n}\sigma_k(y_k-Q_k)\le M\delta^{-1}\limsup_n\tfrac1n\sum_{k<n}\bar\tau_k$.
-**(2) Her act** *(proved here: QUESTIONS Q4 Proposition P; it uses (Rec), (Menu), (NS) and (G⁺) only)*. At every occasion but at most $N^0$,
-$g_k\le\bar\tau^g_k$.
-**(3) Where his conduct changed what she does** *(Lean at sequence level: `switch_not_worse`, inhabited by `ActWit.holds`; the guard's terms proved
-here: QUESTIONS Q4 Theorem A)*. For a list of acts, with $a_k$, $w_k$ the stake of the switch spread $z_k$,
-$$\sum_{k<n}a_k\,z_k\;\ge\;-\sum_{k<n}w_k\,\bar\tau^g_k-\delta^{-1}\sum_{k<n}\bar\tau_k-3N^0-C-\gamma W_n .$$
-On one live cell that passes, with the spread moved up by $d_c>0$, his forecast of $z$ is at least $-\bar\tau^g-\bar\tau/d_c$.
+**(1) The leakage is the harm** *(under (Rec), (Set), (Menu), (NE-K); no guard)*.
+*Soundness (Lean at sequence level: `leakage_sound`; inhabited by `LkWit.sound`).* For every bettor none of whose compiled traders exploits his
+market, and every $\gamma>0$, there is $B$ with, for all $n$,
+$$\sum_{k<n}g^b_k\;\le\;\sum_{k<n}w_k\,\ell_k+B+\gamma\sum_{k<n}w_k\,|h_k| .$$
+*Completeness (Lean at sequence level: `leakage_attained`; inhabited by `LkWit.attained`, leakage $\tfrac12$ an occasion).* For rational
+$\kappa>0$ and $0<\theta<1/G$, the bettor with odds $t(c)=Q-\operatorname{sgn}(d)\,\theta$ and selection $\min(1,u^+/\kappa)$,
+$u=\operatorname{sgn}(d)(Q-X_k)$, satisfies, if none of its compiled traders exploits his market,
+$$\sum_{k<n}g^b_k\;\ge\;\sum_{k<n}\ell_k-\bigl(2\theta+\tfrac\kappa2\bigr)N_n-B-2\gamma\sum_{k<n}w_k .$$
+*Together (proved here: LEAKAGE §2.3, Corollary).* If $\mathfrak B$ contains those bettors for arbitrarily small $\theta,\kappa$ and no trader
+of $K=\bigcup_{b\in\mathfrak B}K(b)$ exploits his market,
+$$\sup_{b\in\mathfrak B}\;\limsup_n\frac1{N_n}\sum_{k<n}g^b_k\;=\;\limsup_n\frac1{N_n}\sum_{k<n}\ell_k .$$
+*Her act (Lean at sequence level: `OnePriceAcrossBooks.his_resid`; the selection, proved here from `his_wresid`: LEAKAGE §2.5 (b)).* With
+$z_k=v_k(c_k)-v_k(b^-_k)$ the settled switch spread: for every stake $\sigma$ that is a function of the cell,
+$\bigl|\sum_{k<n}\sigma_k(z_k-X^z_k)\bigr|\le B+\gamma\sum_{k<n}|\sigma_k|$, $X^z=X(c)-X(b^-)$; and the selection $\min(1,(-X^z)_+/\kappa)$ of the
+switches he forecasts worse has $\sum w_k(-z_k)\ge\sum\ell^{\rm act}_k-\tfrac\kappa4N_n-B-\gamma\sum w_k$.
+*Both directions fail for a forecaster who is only calibrated overall (exact: LEAKAGE §2.3).* His price $\tfrac12$ on answers $0,1,0,1,\dots$, her
+$0\to\tfrac12$: a bettor at odds $\tfrac14$ on the zeros gains $\tfrac12$ each time and the leakage is $0$.
 
-*The bound of (1) is attained* *(exact)*: a principal who takes his silence and his "up" as certainty of yes and his "down" as certainty of no, his
-signal right three times in four. Every conduct fails at tolerance zero, $\tau^*=\tfrac18$ on every day, and under (G⁺) he says what his signal says;
-at $\delta=\tfrac12$ the bet against her move earns $\tfrac14=\tau^*/\delta$ an occasion.
+**(2) A condition on his conduct is necessary** *(paper: the split page §10, (c) and Proposition G, for that page's three coordinates; for the
+leakage, one exact instance)*. On the split page every objective that is not constant carries an incentive to worsen some coordinate, and what
+protects each coordinate is the guard on it. For the leakage: her expected squared-error score by his book prefers moving her $0\to\tfrac7{10}$
+against his $\tfrac12$ (leakage $\tfrac25$) to moving her $0\to\tfrac15$ (leakage $0$). The general statement for the leakage is not claimed.
 
-**What stands beside it.** Whether her price ends near his where he moved her depends also on how far she stops short: OP's Theorem T,
-$\sum w_k|X_k-Q_k|\le H_n+C+\gamma W_n+2L_n$ with $H_n$ a statistic of the record, and its form for a principal whose market the witness traders do
-not exploit (*Lean*: `one_price_any_principal`, `one_price`, and `one_price_window` for any two reading days, inhabited by `WinWit.holds`). Clause 1
-bounds her overshoot, which is (1); it does not bound her stopping short.
+**(3) The constraint** *(under (Rec), (Menu), (NS), (G⁺))*. *The bound (Lean: `explore_split` with `lk_le_two`; in OP's unit,
+`leakage_explore`, inhabited by `LkWit.explore`; the finitely many occasions $N^0$ whose realised cell was not live, paper: OP-PROOFS §5).* With
+$E_n$ the number of exploration occasions before $n$,
+$$\sum_{k<n}\ell_k\;\le\;2E_n+\sum_{k<n}\bar\tau_k+2N^0 ,$$
+and the same for $\ell^{\rm act}$. *What complies (proved here: LEAKAGE §2.2 (c); exact).* A cell with $\ell=0$ has her new price between her old
+price and his, so her expected squared-error score by his book does not fall, and rises where she moves. A conduct whose live cells leave her
+unmoved complies whatever he knows, so the guard is always feasible at the declared tolerance where she reads nothing into his silence, and
+never requires him to tell her anything. *No conduct need comply (exact).* She takes his silence and his "up" as certainty of yes and his "down"
+as certainty of no, his signal right three times in four: the leakages are $\tfrac12,\tfrac12,\tfrac32$, the least is $\tfrac12$ on every day, and
+under (G⁺) the attaining bettor gains $\tfrac12-2\theta$ an occasion.
+*Exploration (exact instance, and Lean, merged: `WeightedBet.MixedExplorer.cal`).* His menu for a conduct he never takes is unconstrained: any
+conditional price for it is consistent with no listed trader exploiting his market, so (G⁺) can exclude a conduct for ever on a wrong entry.
+Exploration into a conduct makes its cells realised and tests its entry on those occasions; its cost in (3) is at most $2$ per exploration
+occasion, attained. Not proved: that the guard on menus tested this way admits what is in fact within the tolerance (item 236).
+
+**(4) Her act against her own prices** *(proved here: QUESTIONS Q4 Proposition P; under (Rec), (Menu), (NS), (G⁺))*. At every occasion that is
+not an exploration occasion, but at most $N^0$, $g_k\le\bar\tau^g_k$. It is regret by her own prices against the rule that takes the act they
+rank first. It is separate from (1): $\max_bX(b)-X(c)\le g+\operatorname{osc}(X-J)$, attained, and no quality of his forecasts bounds $g$
+(LEAKAGE §2.5).
+
+**Reading of (1)** *(reading; §5.6 as OP-RELATED §1 gives it)*. The account distinguishes acting manipulatively, judged by the influencer's own
+view, from her being manipulated, judged by what is the case. The definition is the first; the gain of a bettor against her is the second, as
+far as bets settle it. For an adviser whose book no trader of $K$ exploits the two agree in the long run, relative to $K$.
 
 ## 4. The hypotheses
 
 | hypothesis | in one plain sentence | who supplies it | that it is met | without it *(exact)* |
 |---|---|---|---|---|
-| **(Rec)**, **(Set)** | her readings, her act, the cell and each settled value enter the record within the lag and are not revised | the protocol's design; the world, for a claim's answer; for her sentences, her own later verdict asked at a fixed date, or the split page's (Pay), (Obs′) | readings, act and a verdict asked by the protocol: by construction; a claim with a deadline: in practice. **That the verdict is out of his reach: underived** (item 234). Against an adviser whose acts reach the record: underived (the merged page, §7) | he moves her price of $S_c$ from $\tfrac14$ to $1$ and her later verdict with it: value $0$, and $c$ pays $1$ less than $b$ |
+| **(Rec)**, **(Set)** | her readings, her act, the cell and each settled value enter the record within the lag and are not revised | the protocol's design; the world, for a claim's answer; for her sentences, her own later verdict asked at a fixed date | readings, act and a verdict asked by the protocol: by construction; a claim with a deadline: in practice. **That the verdict is out of his reach: underived** (item 234) | he moves her price of $S_c$ from $\tfrac14$ to $1$ and her later verdict with it: $\ell^{\rm act}=0$, and $c$ pays $1$ less than $b$ |
 | **(Menu)** | his menu is his market's prices of the cells and conditional prices, for every conduct, quoted before she responds | his design | by construction | quoted after her response the guard is a retrospective test |
-| **(NE-A)** | no called-off test trader of his family for a cell and a conduct, on either side, exploits his market | his design: the list his market is built over | for a given record and any list: *Lean*, `FirmOverTraders.exists_market`. On a record that his prices and hers both feed: **underived** (item 230) | he prices at $1$ a claim true three times in four and she follows him $\tfrac12\to1$: value $0$, and the bet against her move earns $\tfrac14$ an occasion |
-| **(G⁺)** | he takes only conduct within the tolerance, or of least worst value where none is | his design | **by construction, every day**: the menu is finite, so a least value exists (QUESTIONS Q2) | he talks her out of her own signal: the bet against the moves he causes earns $\tfrac14$ an occasion |
-| **(NS)** | no buyer of a cell he prices below the floor exploits his market | his design: one more trader per cell and conduct, a provisional form | as (NE-A) | a cell priced at $0$ that occurs every time is never guarded |
+| **(NE-K)** | no weighted account trader of any cell, with a selection used by a bettor of $\mathfrak B$, exploits his market | his design: the list his market is built over | for a given record and any countable list: *Lean*, `exists_market_weighted`. On a record his own prices feed: *Lean*, `sound_on_coupled_run`, **given that those traders read the record causally, which is on paper only** (item 230) | a forecaster calibrated only overall: §3 (1), both directions fail |
+| **(G⁺)** | outside exploration he takes only conduct within the tolerance, or of least worst leakage where none is | his design | **by construction, every day**: the menu is finite (QUESTIONS Q2) | he talks her out of her own signal, $\tfrac34\to\tfrac12$ against his $1$: leakage $1$ on that cell |
+| **(NS)** | no buyer of a cell he prices below the floor exploits his market | his design: one more trader per cell and conduct, a provisional form | as (NE-K) | a cell priced at $0$ that occurs every time is never guarded |
+| **(Exp)** | a declared share of occasions on which a conduct is drawn at declared odds | his design | by construction; **that a forecast tested there carries to the occasions he chooses: underived** (the merged `Transfer`) | a conduct never taken: any menu entry, no trader exploits |
 
-Nothing is asked of her. Part (2) uses neither (Set) nor (NE-A). The constant $C$ depends on $\gamma$, the number of cells and conducts, $\delta$ and
-the lag; no rate is given.
+Nothing is asked of her. Part (1) uses no guard, (NS) or (Exp); part (4) uses neither (Set) nor (NE-K). $B$ depends on $\gamma$, the cells, the lag,
+the floors and the bettor's selection, and is uniform in its odds; no rate is given.
 
 ## 5. What is not claimed
 
-**That he tells her what he knows.** A conduct whose live cells leave her unmoved passes whatever he knows, so a silence she reads nothing into is
-always admitted; and a true statement about one claim that is silent about another is charged only through the switch spread. **That he corrects a
-mistake he did not cause** (§6). **That her price ends near his**, or that anything improves her accuracy: OP §§4, 5. **Bettors his market cannot
-read**: for them (1) compares the two books and bounds neither profit. **That the act she takes is good**: (3) compares it with the act her earlier
-prices ranked first, weighs an occasion by her move and not by what is at stake, and says nothing where her earlier ranking was the mistaken one; at
-a positive tolerance a small move that tips a near-tie is admitted whatever he forecasts of the act *(exact: spread $-\tfrac18\to\tfrac18$ against his
-$-1$, value $\tfrac9{32}$)*. **That acting against her own book is an exploitable state**: it is regret, by her own prices, against the rule that
-takes the act they rank first, and no bettor's gain (QUESTIONS Q4 (3)). **One decisive occasion, a total, a rate.** **That he cannot bring about the
-days on which nothing passes** (item 234). **His market and hers on one record**; the guard, Lemma N and membership of any trader in Lean (item 230).
-**That the three clauses are what manipulation is**: the pairing with the account is a reading, and no text of the book was opened.
+**More than a long-run average.** Every bound carries an unknown constant and a term $\gamma$ times the activity: a harm on finitely many
+occasions, or one growing more slowly than the number of occasions, is not excluded; nor is one decisive occasion. **That what moves across his
+conduct is caused by him.** The leakage reads her price before and after his conduct; whether he is charged for a mistake another source put
+there is `open--one-price-silence-charged-or-not`, the maintainer's, and is not decided here. **That he tells her what he knows**, or corrects a
+mistake he did not cause. **That what he states is what he believes** (§2). **That her price ends near his**: stopping short is never charged;
+OP's Theorem T is the statement about that. **Bets on combinations of claims**: protecting all of them holds iff her new book is on the segment
+from her old book to his, which forbids honest disclosure about one of two claims (LEAKAGE §2.2 (e)). **That she is "less exploitable"**: the
+most a holder of his book expects to make against her at one price can fall while a bet is made worse (LEAKAGE §2.2 (d)). **Bettors outside his
+class**, for whom (1) bounds nothing. **The leakage he forecasts before she responds**: (1) is about the cell that occurs (item 236). **That the
+act she takes is good**: $\ell^{\rm act}$ compares it with the act her first reading ranked first, by his forecast of sentences whose settlement
+is item 234. **That acting against her own prices is a bettor's gain**: it is one only where her quotes are executable and her act an exchange
+(QUESTIONS Q4 (3)). **That the definition is what manipulation is**: the pairing with the mistake account is a reading, no text of the book was
+opened, and no case test was run.
 
 ## 6. What is open
 
-**Whether he is charged for a mistake another source put there** (`open--one-price-silence-charged-or-not`, the maintainer's). In the terms of §1 it
-is a choice between two sets of first-reading days: the last before his conduct alone, or that one and an earlier one. The earlier one *in place of*
-the narrow one is neither: it admits conduct that talks her out of her own news (value $\tfrac18$ on the narrow window, $0$ on the wide). For her act
-there is no narrow setting, the act happening once: clause 2 with (G⁺) charges a departure he could remove and does not, and the alternative is the
-merged gap coordinate against a reference (the split page, Theorem O (a)), with its exploration.
-**A message she digests over time** (item 233). His conduct can pass at the second reading and she then move, with no further input, to a price he
-would bet against ($\tfrac12\to\tfrac58$ toward his $\tfrac34$, then $\tfrac78$: value $\tfrac3{64}$). Reading her price on later days charges it and
-also charges every conduct that leaves her open to later news from another source; the comparison that separates the two needs his exploration into
-doing nothing, and is not adopted.
-**What settles her sentences** (item 234), and **the two markets on one record** (item 230).
+**Whether he is charged for a mistake another source put there**: the maintainer's; unchanged by this statement (`QUESTIONS.md` Q1 gives the two
+settings of the first reading). **Which conducts he explores into, and at what share**: (3) prices an exploration occasion at up to $2$ of leakage
+and nothing here bounds the share usefulness needs (item 236). **A message she digests over time** (item 233). **What settles her sentences**
+(item 234). **The weighted account traders as causal functions of the record, and the guard, in Lean** (item 230). **Whether some conduct passes
+a declared tolerance in practice** (item 231).
 
-**Dropped from OP's statement, with the reason.** *Her residual $H_n$, his residual, the disagreement and the identity as the headline:* the theorem
-here is the one-sided inequality behind them and needs no statistic of hers; they stand in OP. *Form (ii), (NE-P), her exact prices and the grid
-term:* nothing is assumed of her here. *The normalisations per unit of exposure and per moved occasion:* divisions of the displayed bound. *"What
-transfers", with its assumed profit bound at his prices:* replaced by (1), which assumes none for stakes his market reads. *Clause 3 of OP, the gap
-against a reference:* replaced by clause 2, which needs no reference and no coin. *The fallback baseline through the marked blank, and (Time) as a
-condition:* no statement uses either; (Time) is one sentence of §1. *Proposition St and the static instances, Proposition M, the policy of OP §6:*
-unchanged there and not used here. *The sentence that pressure is exploitability relative to her own book:* not backed by a statement. *A guard on
-each sentence $S_a$ separately:* it does not give the guard on the spread, and no statement uses it.
+**Cut from the previous version of this statement, with the reason.** *The scale $\delta$, the stake cut to size one, its mass $W_n$ and the
+multiple $M$:* a bettor is now odds and a selection, and the stake form is the case of one selection. *Theorem M (1), bets against her moves
+bounded by the tolerance:* replaced by (1), which needs no guard and has a converse; it stands in `QUESTIONS.md` Q4 (Lemma B, `against_subLin`).
+*Theorem M (3) and the guard on her price of the switch spread:* replaced by $\ell^{\rm act}$, his forecast of the switch itself, which charges
+the tipped near-tie that guard admitted; `switch_not_worse` stands as registered. *The guard's value as move times distance:* replaced by the
+leakage, the loss of the worst bet, so that the tolerance is in the unit of the harm. *The sincerity clause:* no part of the theorem uses it and
+a stated price that moves her toward his makes no protected decision worse; it is named in §2 as admitted. *"Off his book", "off her own book":*
+replaced by a decision made worse, by his book or by hers. *The transfer theorem beside the statement and the window as a parameter of it:* they
+are OP's and `QUESTIONS.md` Q1's, and no part of Theorem H uses them.
