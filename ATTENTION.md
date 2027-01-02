@@ -4043,11 +4043,13 @@ file has its consequence for one occasion (`leak_stake_le`) and not the menu. No
 
 `STATEMENT.md` §§2, 4, 6 and 8 of the round `2027-01-02-one-price-across-books`. The guard forbids him any conduct for which his own conditional
 forecast shows her price moving past his or away from it by more than a tolerance. The round shows that it charges a silence that leaves her
-mistaken, that it admits every conduct that does not move her whatever he knows, and that under it the long-run disagreement per unit of exposure is
+mistaken, that a conduct passes exactly when every live cell of its menu does (so one whose live cells all leave her price where it was passes whatever he knows), and that under it the long-run disagreement per unit of exposure is
 bounded. It does not show that on every day some conduct passes, and it derives no duty to tell her what he knows.
 
 Every bound of the round is a sum with a constant that is not computed and an error proportional to the exposure: it bounds no total. The merged
-item 222 asks the same of the page's sampled comparison. No maintainer decision is waited on.
+item 222 asks the same of the page's sampled comparison. With her own earlier price as the baseline the guard also charges his silence when another
+source moves her wrongly between the two readings and he holds the better price; whether it should is queued for the maintainer (`DECISIONS.md`,
+`open--one-price-silence-charged-or-not`), and part (b) is delivered under both readings. Parts (a) and (c) wait on no decision.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

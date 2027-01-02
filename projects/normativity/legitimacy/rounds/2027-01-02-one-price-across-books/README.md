@@ -12,7 +12,7 @@ when it is checked, an instance it charges and one it admits (§2); the identity
 forms, for any principal with her residual a statistic of the record, and for a principal whose market the witness traders do not exploit, with
 one table of hypotheses and the normalisations (§4); the static form and the instances (§5); non-vacuity (§6); the relation to the merged results
 (§7); what is not claimed (§8). **`PROOFS.md`** proves every statement marked as proved here and matches the small market to the hypotheses of the
-Lean declarations. **`RELATED.md`** reads the mistake account and four literatures against the statement. `CURRENT.md` says where each part
+Lean declarations. **`RELATED.md`** reads the mistake account, the nearest work and four background families against the statement, each work marked with what was opened of it. **`ONE-PAGE.md`** is the statement on one page for a reader outside the repository. `CURRENT.md` says where each part
 stands. The report is under `prompts/2027-01-02-one-price-across-books/`. All names are provisional.
 
 **Rerun.** `python3 run.py` (exact rationals, standard library; `--json` for the computed numbers); `python3 tests/run.py` runs it. The Lean:

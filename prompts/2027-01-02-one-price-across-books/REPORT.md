@@ -197,8 +197,126 @@ afterwards, the only change to the tree after the runs.
 
 The CI checks on the pull request's head are reported in the round's final message.
 
+## 8. Follow-up: repairs after the outside correctness review, the literature, a one-page statement
+
+Dispatch: `PROMPT-followup.md` in this directory, verbatim. §§1 to 7 above describe the round before
+it and are unchanged; where this section differs, this section governs (the statement's line count,
+the count of checks, §5 items 1 and 9, item 17 of §2).
+
+| | |
+|---|---|
+| prompt author | Claude Fable 5.2 (Anthropic), in a session with the maintainer; `PROMPT-followup.md` verbatim |
+| executor | Claude Fable 5.2 (Anthropic); five reading subagents of the same model opened the sources of `RELATED.md`; no outside model contacted |
+| dates | dispatched 2027-01-02; executed 2027-01-02 |
+
+**The repairs** (each re-derived; each instance in `run.py`, now 55 checks). None of the eleven
+items was found wrong.
+
+1. *His side.* `PROOFS.md` §4 says that the bound on $-A_n$ reverses the choice of side at every
+   pair, which is why (NE-A) asks both sides.
+2. *What transfers.* The strategy's profit bound at his prices is stated as an assumption, derived
+   for no class; the transferred bounds carry $M(H_n+2L_n)$ in form (i) and
+   $M(2L_n+\tfrac3{G\delta}n)$ in form (ii). Instance: profits of $+1$ and $-1$ in alternating
+   blocks of lengths $1,2,4,\dots$ are unbounded below and exceed a third of the exposure after
+   every winning block.
+3. *The table.* The two figures are marked as averages, with the blocks: $D=1$, $H=0$, $A=-1$ over
+   three yes and one no; $D=\tfrac43$, $L=\tfrac23$, $H=A=0$ over one bad and two good silent
+   occasions.
+4. *Three types.* Her bit is independent of his type; otherwise, at $P(t=0\mid\text{type})=(0,1,\tfrac12)$,
+   the prices are $\tfrac7{30}$ and $\tfrac7{10}$.
+5. *The noisy exclusive-or.* Floors at most $\tfrac12$ (at floor $1$ his forecast is $\tfrac38$)
+   and fresh independent noise.
+6. *Proposition M* is cited with a rational $\delta$, the merged representation conditions and
+   computable floors for the buyers.
+7. *Grids.* The statement's Standing names the grid of each instance: 6, 2, 15, 10, and 4 for the
+   others.
+8. *Overshoot.* What holds is $\liminf H_n/n\ge-2\bar\tau/\delta$, and $(H_n-D_n)/W_n\to0$ when
+   $W_n\to\infty$ and $L_n=o(W_n)$; instance $p^-=0$, $Q=1$, $X=y=0$, $\delta=\tau=1$, $H_n=-n$.
+9. *The whole menu.* A conduct passes exactly when every live cell of its menu does; instance:
+   silence with live cells $\tfrac12\to\tfrac12$ and $\tfrac12\to\tfrac23$ against his $0$ fails at
+   $\tau<\tfrac19$. The sentence on his being forthcoming is repaired the same way.
+10. *Her own news.* It is charged when it moves her wrongly between the readings and he holds the
+    better price ($-\tfrac3{16}$); the exclusive-or exemption is of that instance; the cancellation
+    under the marked blank needs its design conditions.
+11. *Summability* suffices for bounded differences of profit and is not necessary for her book to
+    be unexploited; instance $y=Q=1$, $p^-=0$, $X=\tfrac12$, $D_n=\tfrac n2$ (his market is then
+    exploited: the instance is of the implication only).
+
+**The silence question** is stated under both readings in the statement's §1 and listed in its §8,
+undecided, and queued as `open--one-price-silence-charged-or-not`.
+
+**In the dispatch, what did not check out, and deviations.**
+
+1. *"Open each source yourself."* The sources were opened by reading subagents, not in the
+   executor's own context, and through a fetch tool that returns a small model's extract of a
+   page: no formula was seen in a page's own typesetting. `RELATED.md` says so and marks each work.
+2. *Where a source says something other than the dispatch reports.* (a) Defensive forecasting:
+   Theorem 1 has the sceptic's capital never increase (the dispatch: kept bounded), and the bound
+   of the form constant over $\varepsilon$ plus $\varepsilon$ times the exposure is an unnumbered
+   derivation of its §4, not a theorem. (b) Merging of opinions: "symmetric" holds of its first
+   part; its second part and its absolute-continuity condition are one-sided. (c) The journal
+   version of "Don't Bet on It" has the authors as Sebenius and Geanakoplos. (d) Kong and
+   co-authors and Arieli and co-authors relate arbitrage across two forecasters' books to their
+   joint calibration, under a distribution; the dispatch's list of what was not found elsewhere
+   is narrowed in the closing judgement to the pathwise form with a conduct term. (e) His side of
+   Theorem T is itself a cross-conditioning, on the cells of her readings; the one-sided condition
+   replaces only hers, and `RELATED.md` says that. (f) Sobel's definition of deception is
+   Definition 4 in the author's working copy opened; the merged note cites the published
+   numbering.
+3. *Opened at the abstract only*, so that nothing beyond the abstract is said: Foster and Hart;
+   Feinberg and Stewart; Aumann; Geanakoplos and Polemarchakis; Milgrom and Stokey (from a secondary
+   page); Sebenius and Geanakoplos; Dawid 1985; Crawford and Sobel; Milgrom 1981; Kamenica and
+   Gentzkow; Kartik; Kyle; Hanson (two papers); Ostrovsky. *Full text, in the part `RELATED.md`
+   names:* Collina and co-authors; Roth and co-authors; the three papers of Vovk; Sobel (working
+   copy, pages 1 to 17); Kong and co-authors; Arieli and co-authors; Aaronson; the logical-induction
+   paper. *Not opened:* Grossman 1981; Dawid 1982; and the book.
+4. *Dawid 1985.* Only the abstract was reached, so whether its agreement theorem overlaps the
+   static form is not settled; `RELATED.md` gives what the abstract supports.
+5. One reading subagent read the fetched bytes of Sobel's working copy from the session's
+   download directory after its brief said to read no local file; nothing of the repository was
+   involved.
+6. *Beyond the eleven items:* the clause readings in the statement's §2 and the two standing lines
+   on review were brought into line with the dispatch's §3 and with the review having happened;
+   the round's verdict paragraph (`CURRENT.md`, `state/rounds.json`) gained three clauses and
+   `ONE-PAGE.md` among the living notes; item 231's Item text and pointers were brought into line,
+   its Statement unchanged.
+7. `ONE-PAGE.md` gives the two bounds with the tolerance term in place of $2L_n$, the finitely many
+   surprises folded into the constant, and says which part is in Lean.
+
+**What the follow-up does not establish.** That the repaired paper proofs are correct: the review
+preceded the repairs and nothing has read them since. That the review's verdict covers the Lean: it
+did not see it. Any source's content beyond the part marked as opened, or the fidelity of the
+extracts the fetch tool relayed. The readings of the mistake account: the executor opened no text
+of the book. Either answer to the silence question. A profit bound at his prices for any class of
+strategies. The closing judgement of `RELATED.md` is from a targeted search.
+
+**New names (provisional).** The anchor `open--one-price-silence-charged-or-not`; the file name
+`ONE-PAGE.md`; "charged" and "not charged" for the two readings.
+
+**Gates after the follow-up.**
+
+| gate | result |
+|---|---|
+| `python3 tests/run.py` | ALL GREEN, 90 projects (its Lean build is skipped locally) |
+| `python3 tests/audit_axioms.py` | 6502 results across 154 files, all within `Classical.choice`, `Quot.sound`, `propext` (run under the build lock); the Lean file is unchanged |
+| `python3 -m checkers.graph --root .` | OK, 2938 nodes, 2687 events |
+| `python3 -m checkers.workspace_state --check` | valid: 246 modern claims, 148 rounds, 240 priorities |
+| `python3 -m checkers.attention_render` | the committed file equals the render (240 items) |
+| `python3 -m checkers.wiki_state_bindings` | clean over 35 pages; 3 bindings verified |
+| `python3 site/build.py` | built, 4308 paths, 0 unresolved |
+| the round's `run.py` | 55 of 55 checks |
+
+Run with the record and this report staged; this table was filled in afterwards. The CI checks on
+the pull request's head are reported in the follow-up's final message.
+
 ## Outstanding maintainer actions
 
 1. **Merge the pull request**, or decline it: reserved as a note on the pull request; auto-merge is
-   off. Nothing else is reserved: every choice of §2 is recorded as agent-decided and reversible in
-   `DECISIONS.md`, `2027-01-02--one-price-choices`.
+   off. Every choice of §2 is recorded as agent-decided and reversible in `DECISIONS.md`,
+   `2027-01-02--one-price-choices`.
+2. **Rule on the silence question** (`DECISIONS.md`, *Awaiting the author*,
+   `open--one-price-silence-charged-or-not`): either *charged* (the baseline stays her price
+   immediately before his conduct, and a conduct that leaves standing a mistake another source
+   induced fails the guard) or *not charged* (the baseline is read after her own news and before
+   his conduct, with the record needed to separate them). The decision is a dated `DECISIONS.md`
+   entry naming one of the two.
