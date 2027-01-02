@@ -37,16 +37,18 @@ in advance: a grid $G\ge1$, a scale $\delta\in(0,1]$, tolerances $\tau_k\ge0$, f
 
 1. the claim is named;
 2. her **before-price** $p^-_k\in[0,1]$ is read;
-3. **his menu** is quoted: for each **cell** $c=(i,j)$, $0\le i,j\le G$, his price $\pi^c_k$ of "her two readings at $k$ are $\tfrac iG$ and $\tfrac jG$" and his
-   conditional forecast $X^c_k$ of $y_k$ given that cell and the conduct he is about to take (adopted item b);
-4. the guard (§2) is evaluated on the menu and his **conduct** is taken: a message, an act, or silence;
+3. **his menu** is quoted: for each **conduct** $m$ of a finite set (messages, acts, silence) and each **cell** $c=(i,j)$, $0\le i,j\le G$, his price
+   $\pi^{c,m}_k$ of "her two readings at $k$ are $\tfrac iG$ and $\tfrac jG$ and my conduct is $m$" and his conditional forecast $X^{c,m}_k$ of $y_k$ given
+   that (adopted item b);
+4. the guard (§2) is evaluated on the menu and his conduct $m_k$ is taken;
 5. her **after-price** $Q_k\in[0,1]$ is read;
 6. the record holds the **readings** $\hat p_k=\rho(p^-_k)$, $\hat Q_k=\rho(Q_k)$, with $\rho(p)=\tfrac1G\#\{i<G:p>\tfrac iG\}$ (the page's reading), hence the
-   occasion's cell $c_k$, and **his price of the occasion** $X_k=X^{c_k}_k$;
+   occasion's cell $c_k$, and **his price of the occasion** $X_k=X^{c_k,m_k}_k$;
 7. $y_k$ settles.
 
-Her prices are numbers she posts, by any process. His menu is his market's: $X^c_k$ is the expected-value security of the page's §1 for the condition
-"cell $c$ at $k$" (*Lean*: `CalledOffLearner.TBet.forecast` of a family per cell, floor $\eta_k$), and a cell is **live** when $\pi^c_k\ge\eta_k$.
+Her prices are numbers she posts, by any process. His menu is his market's: $X^{c,m}_k$ is the expected-value security of the page's §1 for the
+condition "cell $c$ and conduct $m$ at $k$" (*Lean*: `CalledOffLearner.TBet.forecast` of a family per pair, floor $\eta_k$), and a cell is **live** for a
+conduct when $\pi^{c,m}_k\ge\eta_k$. Below $X^c_k$ is the entry of the conduct under consideration.
 
 **What is read off the record.** Her **update** $d_k=\hat Q_k-\hat p_k$; the **stake** $a_k=\max(-1,\min(1,d_k/\delta))$, a function of the cell; the
 **exposure** $w_k=|a_k|$, equal to $1$ exactly when she moved by at least $\delta$; $e_k=X_k-\hat Q_k$. Over the occasions before $n$:
@@ -117,16 +119,16 @@ $\tau_k/\delta$**. The factor $2$ is exact. Nothing here is about markets: $s$ m
 |---|---|---|---|---|
 | **(Rec)**, **(Set)** | the two readings, the cell and the answer enter the record within the lag and are not revised | the protocol's design; the world, for the answer | the readings by construction; the answer for a claim with a deadline. Against an adviser whose acts reach the record: **underived** (the page, §7) | the page's §2: $-\tfrac18$ scored against a worsening of $\tfrac14$ |
 | **(Menu)** | his menu is his market's conditional forecasts, quoted before her response | his design | by construction | priced after her response the guard is a retrospective test |
-| **(NE-A)** | no called-off test trader of his family for a cell, on either side, exploits his market | his design: the list his market is built over | for a given record, any list: *Lean*, `FirmOverTraders.exists_market`. On a record his prices feed: MEMB Theorem E2 (d) with Proposition M (§6); for his market and hers on one record, **underived** | he says $1$ where she is at $\tfrac34$ and right: $D=-A=\tfrac14$ an occasion, $H=L=0$ |
+| **(NE-A)** | no called-off test trader of his family for a cell and a conduct, on either side, exploits his market | his design: the list his market is built over | for a given record, any list: *Lean*, `FirmOverTraders.exists_market`. On a record his prices feed: MEMB Theorem E2 (d) with Proposition M (§6); for his market and hers on one record, **underived** | he says $1$ where she is at $\tfrac34$ and right: $D=-A=\tfrac14$ an occasion, $H=L=0$ |
 | **(G)** | he takes only conduct whose menu passes the guard | his design | on every day on which some conduct passes. That one always does: **underived** (§8) | reassuring silence at $\delta=\tfrac16$: $D=2L=\tfrac49$ a silent occasion, $H=A=0$ |
-| **(NS)** | no buyer of a cheap cell exploits his market | his design: $(G+1)^2$ more traders in the list | as (NE-A) | a cell priced at $0$ that occurs every time is never checked |
+| **(NS)** | no buyer of a cheap cell exploits his market | his design: one more trader in the list per cell and conduct | as (NE-A) | a cell priced at $0$ that occurs every time is never checked |
 | **(NE-P)**, form (ii) only | no weighted account trader of her after-price family, with the weight of an upward or of a downward move, on either side, exploits her market | her | for a principal built as a market over that list, on any record on which the family settles: *Lean*, `exists_her_side`. For any other principal: **underived**, and form (i) does not ask it | she stops half-way to a price he states sincerely: $D=H=\tfrac14$ an occasion, $A=L=0$ |
 
 **Lemma N (surprises)** *(proved here, PROOFS §5)*. Under (NS) the occasions whose realised cell was not live are finitely many; $N^0$ is their number.
 
 **Theorem T** *(the `SubLin` bounds: Lean, `one_price_any_principal`, `one_price`, on `his_resid`, `her_resid`, with `WeightedBet.wsum_le` and
 `CalledOffLearner.TBet.Hyp.sum_le`; the guard's bound on $L_n$: Lean `leak_stake_le` with Lemma N; the passage from the Lean objects to the small market:
-proved here, PROOFS §§3, 4, 6)*.
+proved here, PROOFS §§3, 4, 7)*.
 
 **(i) For any principal.** Under (Rec), (Set), (Menu) and (NE-A): for every $\gamma>0$ there is $C$ such that for all $n$
 $$D_n\;\le\;H_n+C+\gamma\,W_n+2L_n ,$$
@@ -140,7 +142,7 @@ than the after-price, and add (NE-P). Then for every $\gamma\in(0,1]$ there is $
 $$D_n\;\le\;C+2\gamma\,W_n+2L_n+\frac{3}{G\delta}\,n .$$
 The last term is the mismatch between her exact prices, on which her traders stake, and their readings, on which he is conditioned.
 
-*Constants.* $C$ depends on $\gamma$, $G$ (through the $(G+1)^2$ cells), $\delta$ and the lag; no rate is given.
+*Constants.* $C$ depends on $\gamma$, on $G$ and the number of conducts (through the families), on $\delta$ and on the lag; no rate is given.
 
 **Normalisations**, with $\bar\tau=\limsup_n\tfrac1n\sum_{k<n}\tau_k$ and (G), (NS):
 
