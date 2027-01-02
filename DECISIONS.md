@@ -11489,3 +11489,217 @@ under `2026-12-30--decomposition-theorem-core-ruling` and
 (Obs), (Her) with its allowance, (N2′); `FRONTIER.md`; the marks [78], [3] and the dagger; the anchors
 `2026-12-30--decomposition-theorem-core-ruling`, `2026-12-30--decomposition-theorem-core-design`,
 `2026-12-30--decomposition-theorem-core-choices`; the verdict word above.
+
+### 2026-12-30 — on legitimacy: the target in two stages; first that her advised judgment and the act she takes from it are worth deferring to as much as under the reference, in outcomes and then by her own expectations; conditions supplied by his design before hypotheses about her
+<!-- decision: 2026-12-30--advised-judgment-ruling; touches: item:219, item:221, item:222, item:223, item:224 -->
+
+**Maintainer's ruling**, given in the dispatch of the round `2026-12-30-advised-judgment-and-act`
+(`prompts/2026-12-30-advised-judgment-and-act/PROMPT.md` §1) and recorded by that round; stated as
+rules and not quoted.
+
+1. **The target is in two stages.** The stage for now: her advised judgment, and the act she takes
+   from it, are worth deferring to as much as under the reference; it needs the guard against
+   trickery, the guard against pressure and whatever the third term of her regret needs. The later
+   stage, which is no part of that round: the same with a named place each for force, for coercion
+   and bribery, and for her opportunities. Only the later statement may carry the name the program
+   reserves for a process whose judgments are worth deferring to.
+2. **Within the round: the statement in outcomes first**, then the push for the statement by her own
+   expectations.
+3. **Conditions supplied by his design are preferred to hypotheses about her.** A hypothesis about
+   her is acceptable where it is derived from something more basic, or is named as underived and
+   kept out of the theorem.
+4. **Her decision theory is built in no further than a result needs.** Where a result needs
+   something of how she chooses, the weakest form is found and named.
+5. **The earlier rulings stand**: parametric in a declared reference, family and amendment rule;
+   forecast and no purpose; the guard applied when he acts; an adviser who acts; any principal
+   first; one clause per wrong; pressure is under manipulation and coercion is never grouped with
+   it; existing results are used and cited; a property obtained by listing one more trader is
+   provisional and marked so; the no-catastrophe companion is separate.
+
+### 2026-12-30 — her advised judgment and her act, as adopted with the dispatch: the protocol may read her ranking of the acts; a third guarded coordinate under manipulation; this round ahead of the bound on totals
+<!-- decision: 2026-12-30--advised-judgment-design; touches: item:219, item:222 -->
+
+**agent-decided, reversible.** The dispatching session's recommendations
+(`prompts/2026-12-30-advised-judgment-and-act/PROMPT.md` §1, a to c), adopted by the round
+`2026-12-30-advised-judgment-and-act`
+(`projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md`). The
+maintainer reverses by re-ruling. **Item b is amended by item 1 of
+`2026-12-31--advised-judgment-choices`**: the third coordinate has two forms, and the default is
+the other one.
+
+a. **The protocol may read her ranking of the acts.** In a declared decision, numbers in the unit
+   interval, one per act, posted by her and read before her act, are entries of the record like her
+   price. The ranking that her posted belief and her declared payoff imply is the special case in
+   which nothing more than her price is read. *Rejected:* keeping that implied ranking as the only
+   one, which makes the third term of her regret a fact about a stand-in.
+b. **A third guarded coordinate, under manipulation**: the residue of her regret after her judgment
+   and the gap by her own values, guarded in its own right, with the provisional name *steering
+   clause*. *Rejected:* a hypothesis about her (that her departures carry no information about the
+   answer); leaving outcomes unbounded.
+c. **The round goes ahead of the bound on totals**, which is filed as item 222. *Rejected:* the
+   bound on totals first.
+
+### 2026-12-31 — her advised judgment and her act, the executor's choices: the default third coordinate is the regret of what she does, the residue in its own right the stricter option; the disclosure statement carries a hypothesis and a measured term; the statement by her own expectations is averaged and conditional; a rule with full support in the place of a hard comparison; the verdict word
+<!-- decision: 2026-12-31--advised-judgment-choices; touches: item:219, item:221, item:222, item:223, item:224 -->
+
+**agent-decided, reversible.** The round `2026-12-30-advised-judgment-and-act`, under
+`2026-12-30--advised-judgment-ruling` and `2026-12-30--advised-judgment-design`.
+
+1. **The default third coordinate is the regret of what she does**, wherever the decision's state is
+   observed whatever she does, beside her judgment and the gap, each guarded in its own right; the
+   steering clause then reads: with her judgment and the gap no worse, what she does is no worse.
+   The residue guarded in its own right is kept as the stricter option, and the theorem is stated in
+   both forms. Reason: the residue in its own right refuses an action that only leads her to post
+   what her act already carried, and so does the residue netted against her judgment; the regret of
+   what she does refuses neither, admits everything the other two admit, and bounds the same
+   regret. *Rejected:* the residue in its own right as the default (adopted item b as dispatched),
+   which forbids that help; the residue netted against her judgment, which forbids it where under
+   the reference she acted against her posted ranking.
+2. **Her judgment in a declared decision is the regret of the act her posted values rank first**,
+   where the state is observed whatever she does; the belief coordinates stand in its place for a
+   decision on a yes-or-no question whose values are those her price implies. *Rejected:* the belief
+   coordinates alone, which say nothing of values that do not come from a price.
+3. **The residue is made a protected variable by a shift and a scale of three**, its range being
+   from minus two to one; the allowance in the residue's own units is three times the tolerance
+   over the weight. *Rejected:* a scale of four from the cruder range.
+4. **The disclosure statement is conditional on a named hypothesis and carries a measured term**:
+   that on each sample she has no news of the answer beyond his price, and her shortfall against
+   his price on his explorations into the reference. The conjecture as dispatched is recorded as
+   refuted, with its two instances. *Rejected:* stating it for a disclosing reference alone.
+5. **The statement by her own expectations is an averaged statement over the sampled starts,
+   conditional on a hypothesis about her securities that is underived for a principal not built as
+   a market**, in two forms (unpaired; paired at the start of the episode); it is given no reserved
+   name, and it carries a failure condition. *Rejected:* a form conditional on what she knows when
+   she acts, or a tower form, both of which fail by exact instances.
+6. **What a result needs of how she chooses is named result by result.** For doing as well as each
+   fixed act, the form found is a rule that takes each act with a probability bounded below, with
+   the importance-weighted tests of the merged weighted lemma in the place of the hypothesis read
+   from a hard comparison of her securities; the lemma is proved from that lemma's conclusion, and
+   the conclusion for her market is filed as a target (item 224). *Rejected:* stating the continuous
+   rule as a target only, the step from the weighted conclusion being short.
+7. **The boundary instance is stated with no source**, the dispatch's citation for it not having
+   checked out.
+8. **Items**: 219 and 221 are brought into line; 222 (a bound on the systematic part of the total
+   worsening), 223 (the later stage of the ruling) and 224 (the weighted tests for her market, and
+   membership of the test traders of the three new families) are filed under the dispatch's scope.
+9. **The round's verdict word** is
+   `HER-ADVISED-JUDGMENT-AND-ACT-ON-PAPER-IN-OUTCOMES-FOR-ANY-PRINCIPAL-BY-THREE-GUARDED-COORDINATES-AND-BY-HER-OWN-EXPECTATIONS-ON-AVERAGE-ONLY`.
+   Nothing is registered and nothing is closed: the round ships no Lean.
+
+*Not settled by this entry:* items 219, 221 to 224. Names, provisional: Propositions S, T, R, X, K,
+E; Theorem O; Lemma C; the conditions (Val), (Obs′), (NE⁺), (Src), (Q), (Q-NE), (Lab⁺), (Pri), (W);
+her judgment (as a coordinate), the gap by her own values, the residue, the steering clause, the
+softness of a rule, her shortfall against his price; the candidates K1, K2, K2′, K3; the instances
+H1, H2, M; the anchors `2026-12-30--advised-judgment-ruling`, `2026-12-30--advised-judgment-design`,
+`2026-12-31--advised-judgment-choices`; the verdict word above.
+
+### 2026-12-31 — on legitimacy, her advised judgment and her act, the direction for the first follow-up: stronger and clearer forms; every hypothesis a condition that can be argued to be met; conclusions that show how manipulation works in incentive and in behaviour; unexploitability said "relative to a trader class"
+<!-- decision: 2026-12-31--advised-judgment-followup-ruling; touches: item:219, item:221, item:222, item:224 -->
+
+**Maintainer's ruling**, given in the dispatch of the first follow-up of the round
+`2026-12-30-advised-judgment-and-act`
+(`prompts/2026-12-30-advised-judgment-and-act/PROMPT-followup.md` §1) and recorded by that follow-up;
+stated as rules and not quoted.
+
+1. **Stronger and clearer forms** of the statements are to be pushed for.
+2. **Every hypothesis is a clear, justifiable, intelligible condition for which it can be argued that
+   it is met, in practice or by the design of the adviser.** A hypothesis for which that cannot be
+   argued is named as such and kept out of the theorem.
+3. **Safety conclusions are to shed light on how manipulation itself works, in incentive and in
+   behaviour**: which arrangements create which kind, when the incentive becomes conduct, what
+   removes each.
+4. **The idea of a process being unexploitable relative to a class of traders is to be connected to
+   the statements, and is called that: "relative to a trader class".** It is not called by the word
+   the program uses for a condition enforced by putting traders in a market, which is a different
+   thing.
+5. **The rulings of `2026-12-30--advised-judgment-ruling` stand.**
+
+### 2026-12-31 — her advised judgment and her act, first follow-up, the executor's choices: membership for fixed finite data; departures as an optional coordinate; revelation with conditioned securities; incentive stated on two channels; three calibration properties; a family of bettors who hold the truth; three results given as remarks; no new item
+<!-- decision: 2026-12-31--advised-judgment-followup-choices; touches: item:219, item:221, item:222, item:224, item:F15 -->
+
+**agent-decided, reversible.** The first follow-up of the round `2026-12-30-advised-judgment-and-act`,
+under `2026-12-31--advised-judgment-followup-ruling`
+(`projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md`).
+
+1. **Non-exploitation of his market names the regret's family where the regret is the third
+   coordinate**, as one hypothesis with two readings by clause. *Rejected:* a second named
+   hypothesis.
+2. **Membership of the new test traders is stated for a decision whose menu, states, grid and payoff
+   table are fixed in advance**, as membership in the class of clocked record-query machines; the
+   form obtained by putting the families in a declared list is marked provisional. A payoff table
+   read from the record with unboundedly many values is named as not covered. *Rejected:* reading
+   membership off the merged membership note's table.
+3. **The departure indicator is an optional coordinate, not the default third one.** It needs no
+   observation of the state and bounds the residue's worsening by three times her measured departure
+   rate on his explorations into the reference plus its allowance; it charges the taking of the
+   second of two acts her values tie. *Rejected:* making it the default, which refuses that harmless
+   act.
+4. **Revelation at a rate is stated with his securities conditioned on "revealed"**, the bounds then
+   unchanged in the limit; the form with the coordinate gated by the reveal draw is recorded with
+   its allowance divided by the rate. The proof is written for a coordinate at lag zero. *Rejected:*
+   the gated form as the statement.
+5. **The incentive statements keep the merged notion of carrying an incentive** and are made on two
+   convex sets of laws, one on which he moves her act given her values and one on which he moves her
+   values under a fixed rule of hers. *Rejected:* a new notion of incentive for the purpose.
+6. **Three properties of her posted values are named** (right on the plain average at each posted
+   vector for every act; the same for the recommended act; right on the takes), the dispatched
+   conjecture on calibration is recorded as holding for the gap and refuted as stated for the
+   residue, and the property about the recommended act is named as underived.
+7. **The family of bettors is the bettors who hold the truth and take the other side of her standing
+   offers**, one per endpoint coordinate, and the bettor who exchanges the act her values rank first
+   for the best act. The definition of unexploitability relative to a class of bettors, and of its
+   preservation against the reference, is provisional; where a class is named it is the class of
+   efficiently computable record-reading traders. *Rejected:* a family of bettors with bounded
+   computation in the restatement itself, for which the theorem gives nothing.
+8. **Classes for the statement by her own expectations are declared, finite, and recorded before his
+   draws**, with her securities conditioned on each. *Rejected:* classes generated by his action,
+   on which the two samples are not comparable.
+9. **The disclosure proposition, the proposition on her own exploration, the lemma on a rule with
+   full support and the boundary instance are given as remarks in the statement**, their full
+   statements moved beside their proofs, to keep the statement within its length. *Rejected:*
+   cutting the new sections.
+10. **No research item is filed.** What the follow-up leaves is routed to items 219 (the open
+    question on the boundary instance; the underived property of her values), 221 (the two targets
+    relative to a trader class) and 224 (membership in Lean; revelation at a later lag). One item of
+    workspace friction is filed, F15: the naming audit counts a plain word that lies between two
+    code spans on a line as a name in a code span.
+11. **The round's verdict word is unchanged.** Nothing is registered and nothing is closed.
+
+*Not settled by this entry:* items 219, 221 to 224, F15. Names, provisional: Propositions Mb, Ad, Rv, Ch,
+W, G, Cal, Cd, B, Ec; the conditions (Rev), (Rev-x), (P⁺), (P), (T); a departure, the departure
+coordinate, her measured departure rate; the act channel, the values channel, an adherent rule; the
+routes V, A and the menu of Proposition W; a standing offer, a bettor, the family of bettors who hold
+the truth; unexploitable relative to a class of bettors, and its preservation against the reference;
+Targets T1, T2; the marks [R], [R†]; the anchors `2026-12-31--advised-judgment-followup-ruling`,
+`2026-12-31--advised-judgment-followup-choices`.
+
+### 2027-01-01 — her advised judgment and her act, second follow-up, the executor's choices: the second target's first part stated as what the first target implies; marks for the second review; how the statement stays within its length; two earlier choices reworded
+<!-- decision: 2027-01-01--advised-judgment-followup-2-choices; touches: item:221, item:224 -->
+
+**agent-decided, reversible.** The second follow-up of the round `2026-12-30-advised-judgment-and-act`
+(`prompts/2026-12-30-advised-judgment-and-act/PROMPT-followup-2.md`), a correcting pass after a second
+outside correctness review; under `2026-12-31--advised-judgment-followup-ruling`.
+
+1. **The first part of Target T2 is stated as what Target T1 implies**: for a bettor of the kind T1
+   treats, T1's bound on its advised gain needs no guard; preservation of its gain against the
+   reference is not claimed. *Rejected:* a separate target that no adviser raises such a bettor's gain
+   over the reference, for which the round has no argument either way.
+2. **The marks [R2] and [R2†]** record the second review as [R] and [R†] record the first: read at
+   `7546aea4` and standing as read, or read and repaired since with the repair unread. [R2†] is also
+   placed in `PROOFS.md` at each repaired sentence. *Rejected:* marking a repaired proposition as read
+   by no review, which loses that its mathematics was read and stands.
+3. **The statement stays within 400 lines by shortening, not by dropping a repair.** The remark on the
+   boundary instance is cut to its content; what the two recorded payoffs determine is stated in the
+   table of coordinates; the instance for Proposition W's restated summary is in `PROOFS.md` §13 with
+   its figures in the statement; sentences and clauses that restate another section are cut (the
+   report lists each). *Rejected:* a wider line, which keeps the count and not the length.
+4. **Choices 2 and 8 of `2026-12-31--advised-judgment-followup-choices` read, as repaired:** data that
+   change with the episode or are read from the record are *not treated* by the membership
+   proposition, and some such data still give sentences computed from the episode and the threshold;
+   a class generated by his action is *outside the guarantee* of the statement by her own expectations
+   on classes, which does not say that no comparison on such a class can be valid.
+5. **No item is filed and the verdict word is unchanged.** Items 221 and 224 carry the restated targets
+   and what membership leaves untreated.
+
+*Not settled by this entry:* items 219, 221 to 224. Names, provisional: the marks [R2], [R2†]; the
+anchor `2027-01-01--advised-judgment-followup-2-choices`.

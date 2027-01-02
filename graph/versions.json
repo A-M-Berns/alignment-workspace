@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "4eaf65da053b8ae2aeb1ba5e",
-  "index.json": "31d3c6af23283816af79986b"
+  "derived.json": "572a5db4b18fa9e5de8d6184",
+  "index.json": "012878131efeacd3892aca0e"
  },
- "generated_hash": "e9f4185441dafb9539569ffa",
+ "generated_hash": "3eab6b514647e2a0775cfe6f",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -11578,6 +11578,27 @@
     "version": 2
    }
   ],
+  "item-222": [
+   {
+    "date": "2026-12-31",
+    "normalized": "item 222 a bound on the systematic part of the total worsening of a protected variable by a budgeted traders constant plus the summed tolerance and whether the constant can be uniform in the starting time is delivered in the shape its entry states a verification document with exact models under tests run py and lean proved statements where they are in lean for the protected variables of the rounds 2026 12 25 nonmanipulation statement and 2026 12 30 advised judgment and act a a decomposition of the realised total worsening over the sampled starts before a horizon into a systematic part and a mean zero part of the order of the square root of the number of sampled starts with the definition of each stated on the record b a bound on the systematic part by a constant the wealth a budgeted test trader of the listed family can win plus the summed tolerance or an exact instance in which no such bound holds c whether that constant can be taken uniform in the starting time with a proof or an instance d how the bound stands to the merged cap on a listed event exposuregate world cap",
+    "version": 1
+   }
+  ],
+  "item-223": [
+   {
+    "date": "2026-12-31",
+    "normalized": "item 223 the later stage of the statement on her advised judgment and her act the same statement with a named place each for force for coercion and bribery and for her opportunities is delivered in the shape its entry states a statement of record on paper with full proofs and exact instances under tests run py and lean proved statements where they are in lean extending theorem o and proposition e of the round 2026 12 30 advised judgment and act a one clause per wrong with force coercion and bribery and her opportunities each given a named coordinate or condition coercion never grouped with pressure b for each clause what it needs of the record what it buys and a necessity instance c the theorem in outcomes for the enlarged family with the opportunity term of the merged page bounded or stated d which predicate of the statement if any entails the repositorys trust property thinlegitimacy value with the proof or the instance that separates them only a statement that entails it may carry the name the program reserves for a process whose judgments are worth deferring to",
+    "version": 1
+   }
+  ],
+  "item-224": [
+   {
+    "date": "2026-12-31",
+    "normalized": "item 224 her side in the merged librarys shape the weight of a rule with full support as a feature of her days prices membership of the weighted test traders for her market and membership of the test traders of the three new coordinates and of her securities on the two kinds of start is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2026 12 30 advised judgment and act a for lemma c statement md 8 a rule of choice over a finite menu whose probability of each act is bounded below and whose weight the bound over that probability is a feature of the days prices in the sense weightedbet weighted_unbiased asks rank at most the forecast day value in the unit interval for a menu of any finite size b membership of the weighted test traders of her action values in a class a constructed market is unexploited by after the template of membership md proposition 4w or a statement of what fails c lemma c at sequence level in lean from hypotheses on indicator sequences with the step from an outside draw on paper or in lean d membership of the test traders of the three coordinates of theorem o the regret of the recommended act the gap by her own values the scaled residue and of her securities for her regret conditioned on each kind of start re proved for these families where the round reads it off membership md 2 2",
+    "version": 1
+   }
+  ],
   "item-23": [
    {
     "date": "2026-10-22",
@@ -12189,6 +12210,13 @@
    {
     "date": "2026-12-04",
     "normalized": "item f14 the naming audit reports the lean names of four rounds as of no recorded round is answered as its entry specifies",
+    "version": 1
+   }
+  ],
+  "item-f15": [
+   {
+    "date": "2026-12-31",
+    "normalized": "item f15 the naming audit counts a plain word between two code spans as a name in a code span is answered as its entry specifies",
     "version": 1
    }
   ],

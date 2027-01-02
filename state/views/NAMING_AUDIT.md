@@ -13,7 +13,7 @@ diff; `wiki` means it has reached the human register; `note` a living note;
 `prose` `ATTENTION.md` or `DECISIONS.md`. `Lean only` is the cheapest to
 change, and the count of those is the size of the free choice remaining.
 
-## deference — 2087 names, 1028 of them Lean only
+## deference — 2087 names, 1027 of them Lean only
 
 | name | kind | round | propagates | declaration |
 |---|---|---|---|---|
@@ -550,7 +550,7 @@ change, and the count of those is the size of the free choice remaining.
 | `wealth` | def | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffBet.Bet.wealth` |
 | `world` | def | 2026-12-05-two-inductor-representation | wiki, note, prose | `Workspace.Deference.Contrib.CalledOffBet.Witness.world` |
 | `z` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffBet.Bet.z` |
-| `Acct` | structure | 2026-12-05-two-inductor-representation | Lean only | `Workspace.Deference.Contrib.CalledOffLearner.Acct` |
+| `Acct` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffLearner.Acct` |
 | `G` | def | 2026-12-05-two-inductor-representation | wiki, prose | `Workspace.Deference.Contrib.CalledOffLearner.Acct.G` |
 | `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffLearner.Acct.Hyp` |
 | `Hyp` | structure | 2026-12-05-two-inductor-representation | prose | `Workspace.Deference.Contrib.CalledOffLearner.TBet.Hyp` |

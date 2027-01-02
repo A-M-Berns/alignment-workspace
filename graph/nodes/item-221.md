@@ -20,6 +20,8 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement}
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-design}
   - {kind: decision, ref: 2026-12-29--decomposition-theorem-securities-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
+  - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/run.py", "projects/normativity/legitimacy/rounds/2026-12-07-composition/WEAKER.md", "projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation/READING.md"]
 author: "@claude-fable-5-2"
 size: M
@@ -44,6 +46,21 @@ class-conditioned test traders. That a larger list reads the other market's pric
 claimed: a market's prices are not its traders'. Not done: any of these for a constructed pair; the
 well-foundedness of mutual reading; the independence of the allowance from the gap. No maintainer
 decision is waited on.
+
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §§7, 12 and `PROOFS.md` §§7, 15, 16 there). If her market
+holds securities for her own regret that are right on average on his two kinds of sampled start, her expected regret on his sampled actions exceeds
+that on his explorations into the reference by at most the allowance of line IV, on average over the sampled starts, and on each class of a declared
+finite family recorded before his draws when both markets hold the tests conditioned on it. An exact instance with two recorded bits has securities
+right on every row and column of both samples and her regret one against zero on a cell: tests for two classes are not tests for their intersection.
+For her judgment the theorem in outcomes reads as a statement about bettors who hold the truth and take the other side of offers read from her posted
+numbers: none gains more on his sampled actions than on his explorations into the reference, on average, by more than the allowance. Her process of
+judgment is called unexploitable relative to a class of bettors up to an allowance when none of the class gains more than that per occasion on
+average, a provisional definition. Two targets are stated with what would have to be proved and what would refute each, over the class of efficiently
+computable record-reading traders: that what a trader of her own class can read of his action she corrects without the guard, which needs the gain of
+a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and where
+the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
+covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
+such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

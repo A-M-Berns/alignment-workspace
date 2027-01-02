@@ -3856,6 +3856,18 @@ pinned library: it is a hypothesis, and an exact instance shows the lemma fails 
 `7/10`, a fixed act `17/18`). At a vanishing rate the lemma gives the comparison only in averages
 weighted by her rate, and an exact instance has the plain average of a fixed act's reward move between `1/4` and `3/4` against her `1/2`. The first route to the hypothesis of the page's conditional proposition (§6) rests on the lemma. No maintainer decision is waited on. Nothing is delivered beyond the paper proof and the instances.
 
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §§5.2, 8, 11 and `PROOFS.md` §§5, 8, 14 there). Under the
+lemma's hypotheses the residue of her regret, the error of her values on the act they recommended less their error on the act she took, averages to
+zero on the class, and the gap by her own values to at most the lemma's allowance. At every horizon the residue is the error of her values on the
+recommended act, on the plain average, less their error on the takes: the second is the merged calibration lemma for her market, and the first, about
+the recommended act where she did not take it, is of the kind of the underived hypothesis. An exact limiting instance has the security of an act right
+over its takes while the takes that were her recommendation err, and she earns one tenth against one half for a fixed act. A stake that is one fixed
+continuous function of the prices sees nothing in it; a stake that depends on the day does; and a fixed stake has unbounded expected total profit when
+the gaps between her two prices are not summable. Whether a market unexploited by its traders can produce that instance is open, so it is not shown
+that the underived hypothesis cannot be derived. For a rule that takes each act with a probability bounded below, the conclusion of the merged
+weighted lemma, with the weight the bound over her probability, gives the comparison with each fixed act up to the softness of the rule, with no hard
+comparison (Lemma C, on paper). Left: part (a), with that open question; that conclusion for her market (item 224); parts (b) to (d).
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `FRONTIER.md` (§1), `STATEMENT.md` (§6), `PROOFS.md` (§7), `RELATED.md` (§6) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `InductorUseful.lean` and `WeightedBet.lean` in `lean/Workspace/Deference/Contrib`.
@@ -3892,9 +3904,82 @@ claimed: a market's prices are not its traders'. Not done: any of these for a co
 well-foundedness of mutual reading; the independence of the allowance from the gap. No maintainer
 decision is waited on.
 
+**What the round `2026-12-30-advised-judgment-and-act` settles and leaves** (`STATEMENT.md` §§7, 12 and `PROOFS.md` §§7, 15, 16 there). If her market
+holds securities for her own regret that are right on average on his two kinds of sampled start, her expected regret on his sampled actions exceeds
+that on his explorations into the reference by at most the allowance of line IV, on average over the sampled starts, and on each class of a declared
+finite family recorded before his draws when both markets hold the tests conditioned on it. An exact instance with two recorded bits has securities
+right on every row and column of both samples and her regret one against zero on a cell: tests for two classes are not tests for their intersection.
+For her judgment the theorem in outcomes reads as a statement about bettors who hold the truth and take the other side of offers read from her posted
+numbers: none gains more on his sampled actions than on his explorations into the reference, on average, by more than the allowance. Her process of
+judgment is called unexploitable relative to a class of bettors up to an allowance when none of the class gains more than that per occasion on
+average, a provisional definition. Two targets are stated with what would have to be proved and what would refute each, over the class of efficiently
+computable record-reading traders: that what a trader of her own class can read of his action she corrects without the guard, which needs the gain of
+a bettor against offers read by a hard comparison of her price to be bounded by gains of traders whose stakes are continuous in her prices; and where
+the guard is needed: some bettor of his class that is not in hers has a gain an unguarded adviser raises over the reference for ever, and what is
+covered is decided by which settlements and tests a market holds, not by the bettor's class. The first target bounds a bettor's advised gain; that
+such a bettor's gain is preserved against the reference is not claimed. Left: parts (a) to (d), none for a constructed pair; the first target.
+
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `FRONTIER.md` (§2), `STATEMENT.md` (§6), `PROOFS.md` (§7) and `run.py` in the round directory `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `WEAKER.md` (§§1 to 5) in `projects/normativity/legitimacy/rounds/2026-12-07-composition`; `READING.md` (§6) in `projects/normativity/legitimacy/rounds/2026-12-05-two-inductor-representation`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 222. A bound on the systematic part of the total worsening of a protected variable: by a budgeted trader's constant plus the summed tolerance, and whether the constant can be uniform in the starting time — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §9 of the round `2026-12-30-advised-judgment-and-act`, and §7 of the page it rests on (`STATEMENT.md` of the round `2026-12-25-nonmanipulation-statement`). Every statement of the two
+rounds is a long-run average over the sampled starts: each protected variable is worse on the adviser's sampled
+actions than on his explorations into the reference by at most the tolerance, in the limit. Nothing bounds a total.
+The realised total over a horizon carries mean-zero noise of the order of the square root of the number of
+sampled starts, so no bound on the realised total by a constant can hold; the item asks for a bound on the
+systematic part, by the constant a budgeted trader can win plus the summed tolerance, and whether that constant
+can be uniform in the starting time. The merged calibration lemma's proof bounds a trader's gains by a constant
+plus a multiple of the number of occasions (`CalledOffLearner.Acct.Hyp.sum_le`), which is where a bound on totals
+would start. The dispatch of the round placed this after the statement on her judgment and her act
+(`DECISIONS.md`, `2026-12-30--advised-judgment-design`, item c). The second round's reading of its theorem for her judgment as a comparison of a bettor's average gains (`STATEMENT.md` §12 there) is an average per sampled start as well, and no bound on a bettor's total. No maintainer decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 9) and `PROOFS.md` (§2) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `STATEMENT.md` (§§4, 7) and `COMPANION.md` in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `CalledOffBet.lean`, `CalledOffLearner.lean` and `ExposureGate.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 223. The later stage of the statement on her advised judgment and her act: the same statement with a named place each for force, for coercion and bribery, and for her opportunities — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§3, 7 and 9 of the round `2026-12-30-advised-judgment-and-act`. That round states, for any principal, that her judgment, the gap by her own values and the regret of what she does are on the adviser's sampled actions
+no worse than on his explorations into the reference, up to the tolerance, and, if she holds securities for her own regret, the same by her own expectations
+on average. By the maintainer's ruling (`DECISIONS.md`, `2026-12-30--advised-judgment-ruling`, rule 1) that is the first of two stages. The later stage
+is the same statement with a named place each for force, for coercion and bribery, and for her opportunities; the merged guards note has force counted,
+a branchwise bound with coercion and bribery open (item 209), and her opportunities as an interface. A real incentive in her declared payoff makes the
+solicited act her first-ranked one, with a gap of zero, and the first stage counts none of it. The statement by her own expectations of the first stage is
+averaged and gives neither a correct later credence nor conditional reflection, so it does not entail the repository's trust property. No maintainer
+decision is waited on. Nothing is delivered.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 7, 9) and `PROOFS.md` (§§2, 7) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `STATEMENT.md` (§§2, 4, 5) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `GUARDS.md` in `projects/normativity/legitimacy/rounds/2026-12-07-guards`; `ThinLegitimacy.lean` in `lean/Workspace/Deference/Contrib`.
+*Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
+
+### 224. Her side in the merged library's shape: the weight of a rule with full support as a feature of her day's prices, membership of the weighted test traders for her market, and membership of the test traders of the three new coordinates and of her securities on the two kinds of start — **[open research]**
+<!-- workspace-priority: project=normativity.legitimacy; dispatchable=yes -->
+
+`STATEMENT.md` §§3, 3b, 7 and 8 and `PROOFS.md` §§2, 8, 10 and 12 of the round `2026-12-30-advised-judgment-and-act`. Lemma C says that a principal
+who takes each act with a probability bounded below does on a class of occasions as well as each fixed act, less the softness of her rule; it is
+proved on paper from the conclusion of the merged weighted lemma for her market with the weight the bound over her probability, and that conclusion
+needs the weight to be a feature of her day's prices (in Lean for a menu of two plans and one rule, `WeightedBet.eOdds`) and the weighted test traders
+to be in a class her market is unexploited by. Neither is shown. Theorem O asks non-exploitation of his market by the test traders of the families of
+her judgment, the gap, the scaled residue and the regret, and Proposition E asks the same of her market for her securities for her regret on the two
+kinds of start. Membership of those test traders is proved on paper for a decision whose menu, states, grid and payoff table are fixed in advance:
+each quantity is a function of finitely many record atoms, its threshold sentences are written from the episode and the threshold alone, and
+Proposition 4 of `EXISTENCE.md` in the round `2026-12-05-two-inductor-representation` applies as stated, with one more record literal in the condition
+for a recorded class or for a revealed occasion. Not shown: the same in Lean; the same for data that change with the episode or are read from the
+record (a payoff table, a menu or grid that grows), which need further hypotheses of uniform encoding, running time and settlement; the sampling step
+of the proposition on revelation at a rate for a coordinate read at a later lag, the proposition being stated for lag zero. No maintainer decision is
+waited on. Nothing is delivered in Lean.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `STATEMENT.md` (§§3, 3b, 7, 8) and `PROOFS.md` (§§2, 7, 8, 10, 12) in the round directory `projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act`; `FRONTIER.md` (§1) in `projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement`; `MEMBERSHIP.md` (§2) in `projects/normativity/legitimacy/rounds/2026-12-07-existence`; `WeightedBet.lean` and `CalledOffLearner.lean` in `lean/Workspace/Deference/Contrib`.
 *Consumed by:* item 149, and the round that states the design theorem for two logical inductors (`DECISIONS.md`, `2026-12-05--design-theorem-rulings`, rule 9).
 
 ## Deference line
@@ -7027,6 +7112,25 @@ contained: rows in one document, or one function with its null-input case; the s
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.
 *Context:* `lean/Workspace/Deference/Contrib/PROVENANCE.md`; `PROVENANCE.md`; `checkers/workspace_state.py`; `state/views/NAMING_AUDIT.md`.
+
+### F15 — The naming audit counts a plain word between two code spans as a name in a code span
+<!-- workspace-priority: project=none; dispatchable=yes -->
+
+`checkers/workspace_state.py`, `render_naming_audit`, reports a Lean name as having reached the
+wiki, a note, or the prose of the attention file and the decisions file, where the name occurs
+in a code span. Its pattern asks for a backtick before the word and a backtick after it on the
+same line, with none between. The plain prose that lies between the end of one code span and the
+start of the next on a line meets that pattern. The first follow-up of the round named above hit
+it: an item paragraph written on one long line, with two ordinary words between code spans, moved
+one definition of `CalledOffLearner.lean` and one of `ThinLegitimacy.lean` from the sheet's column
+of names that are in Lean only to its column for prose. The round broke its paragraphs into
+shorter lines and the sheet returned to what it was. The sheet's count of names that are in Lean
+only therefore depends on where the lines of the two documents break. The fix is contained: one
+pattern with its null-input case; it touches `checkers/`, on the trust chain.
+
+*Deliverable shape:* as the entry's deliverable field states.
+*Acceptance check:* as the entry's acceptance field states.
+*Context:* `checkers/workspace_state.py`; `state/views/NAMING_AUDIT.md`.
 
 ## Infrastructure
 

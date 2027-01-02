@@ -2597,6 +2597,25 @@
       "registered_classes": [],
       "prompt": "prompts/2026-12-25-nonmanipulation-statement/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2026-12-30-advised-judgment-and-act",
+      "date": "2026-12-30",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act",
+      "verdict": "HER-ADVISED-JUDGMENT-AND-ACT-ON-PAPER-IN-OUTCOMES-FOR-ANY-PRINCIPAL-BY-THREE-GUARDED-COORDINATES-AND-BY-HER-OWN-EXPECTATIONS-ON-AVERAGE-ONLY — on paper, adding no Lean, on the merged core of the round 2026-12-25-nonmanipulation-statement; as it stands after the second follow-up. With her ranking of the acts read before her act, her regret in a declared decision is exactly the regret of the act her values rank first, plus the gap by her own values, plus a residue; each is a protected variable, and on his sampled actions each is worse than on his explorations into the reference by at most its allowance, and so is the regret of what she does, for any principal. One outside correctness review read the first pass: every theorem stands, nine statements are repaired, and one claim, that every test with a stake continuous in the day's prices vanishes in the boundary instance, is withdrawn, with whether an unexploited market can produce that instance left open; a second outside correctness review read the first follow-up: the mathematics of every proposition stands, and eleven repairs of scope, quantifiers and wording are made. Every hypothesis is examined for who supplies it: non-exploitation of his market for the new families is supplied by construction, their test traders being realised traders of clocked record-query machines for a decision with fixed finite data, on paper; that her posted numbers are her judgment is underived, and what the record checks is her departure rate, which bounds the residue; a decision whose outcome is seen only if she acts is covered by revelation at a rate fixed beforehand, for a coordinate read in the episode of the start, with the securities conditioned on it and the bounds unchanged in the limit, where the outcome can be had without the act. Through incentive: on the channel of her act and on the channel of her values an objective is harmless for a coordinate that is not constant there exactly in stated forms; every objective that is not constant carries an incentive to harm at least two of the three coordinates, so the dispatched claim that the objectives harmless coordinate by coordinate are those harmless for what she does is refuted; among his actions with one law of her act and the state the harm to what she does is fixed, and his costs decide which clause carries it. In behaviour: calibration of her numbers gives a judgment no worse than her prior's and neither eliminates the gap nor prevents its increase; the residue is the error of her values on the recommended act less their error on the takes, so the dispatched claim that no calibration bounds it is refuted as stated and holds for each calibration alone. For her judgment the theorem reads as a statement about bettors who hold the truth; unexploitability relative to a class of traders is defined, provisionally, with two targets. By her own expectations the averaged statement holds on each declared class recorded before his draws, does not cover a class his action generates, and fails on a single episode and in the tower form. Living notes: STATEMENT.md, PROOFS.md, RELATED.md, REVIEWS.md. Open: items 219, 221, 222, 223, 224.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/CURRENT.md",
+      "depends_on": [
+        "2026-12-25-nonmanipulation-statement",
+        "2026-12-05-design-theorem",
+        "2026-12-05-two-inductor-representation",
+        "2026-12-07-composition",
+        "2026-12-07-existence"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [],
+      "prompt": "prompts/2026-12-30-advised-judgment-and-act/PROMPT.md",
+      "claim_changes": []
     }
   ]
 }
