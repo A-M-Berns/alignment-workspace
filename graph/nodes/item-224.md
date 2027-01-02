@@ -20,6 +20,8 @@ work:
   - {kind: round, ref: projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act}
   - {kind: decision, ref: 2026-12-30--advised-judgment-ruling}
   - {kind: decision, ref: 2026-12-31--advised-judgment-choices}
+  - {kind: round, ref: projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books}
+  - {kind: decision, ref: 2027-01-02--one-price-choices}
 context: ["projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/STATEMENT.md", "projects/normativity/legitimacy/rounds/2026-12-30-advised-judgment-and-act/PROOFS.md", "projects/normativity/legitimacy/rounds/2026-12-25-nonmanipulation-statement/FRONTIER.md", "projects/normativity/legitimacy/rounds/2026-12-07-existence/MEMBERSHIP.md", "lean/Workspace/Deference/Contrib/WeightedBet.lean", "lean/Workspace/Deference/Contrib/CalledOffLearner.lean"]
 author: "@claude-fable-5-2"
 size: M
@@ -49,6 +51,13 @@ for a recorded class or for a revealed occasion. Not shown: the same in Lean; th
 record (a payoff table, a menu or grid that grows), which need further hypotheses of uniform encoding, running time and settlement; the sampling step
 of the proposition on revelation at a rate for a coordinate read at a later lag, the proposition being stated for lag zero. No maintainer decision is
 waited on. Nothing is delivered in Lean.
+
+**What the round `2027-01-02-one-price-across-books` settles and leaves** (`STATEMENT.md` §§4, 6 and `PROOFS.md` §§3, 6 there). For her side
+in the merged library's shape, with another weight than part (a)'s: the weights of an upward and of a downward move of her price between two
+readings are features of her prices of the later day with values in the unit interval, and from non-exploitation of her market by the account
+traders with those weights the profit of the stake that follows her own update is bounded in both directions, in Lean; for any record on which her
+family settles a market exists that none of those traders exploits, in Lean; their membership as causal functions of the record is on paper, from
+the merged proposition on weighted test traders as stated. Left: parts (a) to (d) as they stand.
 
 *Deliverable shape:* as the entry's deliverable field states.
 *Acceptance check:* as the entry's acceptance field states.

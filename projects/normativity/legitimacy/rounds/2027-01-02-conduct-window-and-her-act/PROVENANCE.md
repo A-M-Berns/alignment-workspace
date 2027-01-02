@@ -1,0 +1,18 @@
+# Provenance — the conduct window and her act
+
+The two dispatches were written by Claude Fable 5.2 (Anthropic) sessions with the maintainer and are kept verbatim as
+`prompts/2027-01-02-conduct-window-and-her-act/PROMPT.md` and `PROMPT-followup.md`. The executor of both is Claude Fable 5.2 (Anthropic); no
+outside model contacted. For the follow-up's `RELATED.md` four read-only fetch subagents of the same model opened published sources; no text of
+this repository was sent to them.
+
+| file | generator | review status | date | round |
+|---|---|---|---|---|
+| `QUESTIONS.md` | Claude Fable 5.2 (Anthropic), executor; prompt author Claude Fable 5.2 (Anthropic). The dispatch gives the four questions, each with what its session had, stated there as not established: the window claim; three cases of whether a conduct passes; the digested message and a candidate attribution; the objects of pressure in propositional form, two ways it works, a unified form and a theorem to test. Each was judged: the window claim holds for the theorem and fails for the guard; the theorem to test is false as worded. The executor's: the two instances on the window and the set-of-windows form; Proposition F's proofs; Instance M and the rule (G⁺); the assessment of the candidate; Lemma B, Proposition P, the refuting instance, Theorem A with the switch spread; the table against the merged form; the identities on regret | `ci-only`; no outside review | 2027-01-02 | `prompts/2027-01-02-conduct-window-and-her-act/` |
+| `LEAKAGE.md` | Claude Fable 5.2 (Anthropic), executor; prompt author Claude Fable 5.2 (Anthropic). The follow-up dispatch (`PROMPT-followup.md` §2) gives the bet, the static characterisation with its instances, the two-sided statement to prove or refute with its algebra and a list of what an outside consultation of its session said it needs, the two instances for a forecaster calibrated only overall, the exploration claims, and the two regrets of her act; all stated there as not established. Each was judged and proved or corrected. The executor's: the proofs; the form of a bettor as odds per cell and a selection that is a feature; its compiled traders; the smoothed selection and the allowance; the Corollary; the segment proof; the correction that the exploration bound uses an upper share; the leakage of her act; the section on item 230 | `ci-only`; no outside review | 2027-01-02 | `prompts/2027-01-02-conduct-window-and-her-act/` |
+| `STATEMENT.md`, `ONE-PAGE.md` | Claude Fable 5.2 (Anthropic), executor; written from `LEAKAGE.md`, `QUESTIONS.md`, `run.py` and the Lean, in the shape the follow-up dispatch's §2.6 gives. The readings against the mistake account use only the sections and contents that the related-work note of the round `2027-01-02-one-price-across-books` carries; the executor opened no text of the book | `ci-only`; no outside review | 2027-01-02 | `prompts/2027-01-02-conduct-window-and-her-act/` |
+| `RELATED.md` | Claude Fable 5.2 (Anthropic), executor; each source's standing (opened, and how far, or not opened) is stated in the file | `ci-only`; no outside review | 2027-01-02 | `prompts/2027-01-02-conduct-window-and-her-act/` |
+| `run.py`, `tests/run.py` | Claude Fable 5.2 (Anthropic), executor; the instances the dispatches name re-derived, the rest the executor's | `ci-only` | 2027-01-02 | `prompts/2027-01-02-conduct-window-and-her-act/` |
+| `README.md`, `CURRENT.md` | Claude Fable 5.2 (Anthropic), executor; prompt author Claude Fable 5.2 (Anthropic) | `ci-only` | 2027-01-02 | `prompts/2027-01-02-conduct-window-and-her-act/` |
+
+The Lean files of the round, `lean/Workspace/Deference/Contrib/ConductWindow.lean` and `LeakageHarm.lean`, have their rows in `PROVENANCE.md` of
+that directory.

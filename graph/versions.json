@@ -1,9 +1,9 @@
 {
  "generated": {
-  "derived.json": "572a5db4b18fa9e5de8d6184",
-  "index.json": "012878131efeacd3892aca0e"
+  "derived.json": "8aa5adf9489eeb1ecbf87cbe",
+  "index.json": "1e70bf2ee75273a12be7af06"
  },
- "generated_hash": "3eab6b514647e2a0775cfe6f",
+ "generated_hash": "b14be48544609f8bfc1a0bfa",
  "nodes": {
   "a1-fixed-objective-maximizer": [
    {
@@ -6354,6 +6354,34 @@
     "version": 1
    }
   ],
+  "design.act-switch-not-worse": [
+   {
+    "date": "2027-01-02",
+    "normalized": "where his conduct changed what she does the act she takes is not worse than the act her earlier prices ranked first given a finite type of acts her prices of the acts before and after his conduct the act she takes an act her earlier prices rank first settled values of the acts and his market with a family per cell realised exactly on the sampled occasions whose cell it is forecasting one half of one plus the settled spread between the act taken and the act ranked first before the cells stake being her move in that spread over a positive scale cut to the interval from minus one to one if no account trader of any cell on either side exploits his market then for every positive number there is a constant such that at every time over the sampled occasions minus half the stake times the settled spread less half the absolute stake times the gap by her own later prices less the leakage of the stake against his forecast and her halved shifted later spread sums to at most the constant plus that number times the stakes summed mass",
+    "version": 1
+   }
+  ],
+  "design.act-switch-not-worse.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib conductwindow switch_not_worse formalizes the claim as the rounds page reads it where his conduct changed what she does the act she takes is not worse than the act her earlier prices ranked first given a finite type of acts her prices of the acts before and after his conduct the act she takes an act her earlier prices rank first settled values of the acts and his market with a family per cell realised exactly on the sampled occasions whose cell it is forecasting one half of one plus the settled spread between the act taken and the act ranked first before the cells stake being her move in that spread over a positive scale cut to the interval from minus one to one if no account trader of any cell on either side exploits his market then for every positive number there is a constant such that at every time over the sampled occasions minus half the stake times the settled spread less half the absolute stake times the gap by her own later prices less the leakage of the stake against his forecast and her halved shifted later spread sums to at most the constant plus that number times the stakes summed mass",
+    "version": 1
+   }
+  ],
+  "design.act-switch-not-worse.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.act-switch-not-worse.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib conductwindow switch_not_worse is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.bounded-authority-violations": [
    {
     "date": "2026-12-05",
@@ -6637,6 +6665,146 @@
     "version": 1
    }
   ],
+  "design.leakage-attained": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the leakage is attained by a bettor his market reads given his market with a family per cell realised exactly on the sampled occasions whose cell it is and her two prices of the claim fixed by the cell the bettor who offers odds a fixed small amount inside her new price and selects by how far she stands past his price smoothed at a fixed scale if no weighted account trader of any cell with that selection on either side exploits his market then for every positive number there is a constant such that at every time the summed leakage less a fixed allowance per sampled occasion less the bettors summed gain is at most the constant plus that number times its summed selection",
+    "version": 1
+   }
+  ],
+  "design.leakage-attained.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm leakage_attained formalizes the claim as the rounds page reads it the leakage is attained by a bettor his market reads given his market with a family per cell realised exactly on the sampled occasions whose cell it is and her two prices of the claim fixed by the cell the bettor who offers odds a fixed small amount inside her new price and selects by how far she stands past his price smoothed at a fixed scale if no weighted account trader of any cell with that selection on either side exploits his market then for every positive number there is a constant such that at every time the summed leakage less a fixed allowance per sampled occasion less the bettors summed gain is at most the constant plus that number times its summed selection",
+    "version": 1
+   }
+  ],
+  "design.leakage-attained.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.leakage-attained.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm leakage_attained is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.leakage-on-coupled-run": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the bound on a bettors gain by the leakage holds along a record that his own prices feed given families selections sampled occasions and cells that are functions of the record a family of traders that read the record causally and list every weighted account trader an initial stage and a causal rule for what the record adds after each days prices if every record generated by the rule from the markets own prices settles the families realises the cells and keeps the selections between zero and one then there is such a record and along it the bettors summed gain less the summed selected leakage is at most a constant plus any positive multiple of the summed selected size of the change in her position",
+    "version": 1
+   }
+  ],
+  "design.leakage-on-coupled-run.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm sound_on_coupled_run formalizes the claim as the rounds page reads it the bound on a bettors gain by the leakage holds along a record that his own prices feed given families selections sampled occasions and cells that are functions of the record a family of traders that read the record causally and list every weighted account trader an initial stage and a causal rule for what the record adds after each days prices if every record generated by the rule from the markets own prices settles the families realises the cells and keeps the selections between zero and one then there is such a record and along it the bettors summed gain less the summed selected leakage is at most a constant plus any positive multiple of the summed selected size of the change in her position",
+    "version": 1
+   }
+  ],
+  "design.leakage-on-coupled-run.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.leakage-on-coupled-run.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm sound_on_coupled_run is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.leakage-sound": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no bettor his market reads gains more than the leakage from the changes his conduct makes in her bets given his market with a family per cell realised exactly on the sampled occasions whose cell it is her two prices of the claim and the bettors odds fixed by the cell and for each cell a selection that is a feature of his prices through the forecast day with value between zero and one if no weighted account trader of any cell with that selection on either side exploits his market then for every positive number there is a constant such that at every time the bettors summed gain from the change in her position less the summed selected leakage is at most the constant plus that number times the summed selected size of the change in her position",
+    "version": 1
+   }
+  ],
+  "design.leakage-sound.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm leakage_sound formalizes the claim as the rounds page reads it no bettor his market reads gains more than the leakage from the changes his conduct makes in her bets given his market with a family per cell realised exactly on the sampled occasions whose cell it is her two prices of the claim and the bettors odds fixed by the cell and for each cell a selection that is a feature of his prices through the forecast day with value between zero and one if no weighted account trader of any cell with that selection on either side exploits his market then for every positive number there is a constant such that at every time the bettors summed gain from the change in her position less the summed selected leakage is at most the constant plus that number times the summed selected size of the change in her position",
+    "version": 1
+   }
+  ],
+  "design.leakage-sound.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.leakage-sound.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm leakage_sound is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.leakage-with-exploration": [
+   {
+    "date": "2027-01-02",
+    "normalized": "with exploration the leakage is at most that of the exploration occasions plus the guarded term for her prices of a claim before and after his conduct and his conditional price at each occasion all between zero and one with her moves where she moves at least a fixed size some occasions marked as exploration occasions and on every other occasion the leakage of her move at most that occasions tolerance at every time the summed leakage is at most twice the number of exploration occasions plus the sum over occasions of twice the tolerance over the fixed size",
+    "version": 1
+   }
+  ],
+  "design.leakage-with-exploration.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm leakage_explore formalizes the claim as the rounds page reads it with exploration the leakage is at most that of the exploration occasions plus the guarded term for her prices of a claim before and after his conduct and his conditional price at each occasion all between zero and one with her moves where she moves at least a fixed size some occasions marked as exploration occasions and on every other occasion the leakage of her move at most that occasions tolerance at every time the summed leakage is at most twice the number of exploration occasions plus the sum over occasions of twice the tolerance over the fixed size",
+    "version": 1
+   }
+  ],
+  "design.leakage-with-exploration.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.leakage-with-exploration.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm leakage_explore is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.leakage-worst-bet": [
+   {
+    "date": "2027-01-02",
+    "normalized": "a bet on the claim at some odds is made worse by his book exactly where she moved past his price or away from it for her price of a claim before and after his conduct and his conditional price with her position in the bet at given odds one unit bought when her price is above the odds and one unit sold when it is below the value at his price of the change in her position is negative at some odds if and only if the product of her move and the difference between his price and her new price is negative",
+    "version": 1
+   }
+  ],
+  "design.leakage-worst-bet.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm dval_neg_iff formalizes the claim as the rounds page reads it a bet on the claim at some odds is made worse by his book exactly where she moved past his price or away from it for her price of a claim before and after his conduct and his conditional price with her position in the bet at given odds one unit bought when her price is above the odds and one unit sold when it is below the value at his price of the change in her position is negative at some odds if and only if the product of her move and the difference between his price and her new price is negative",
+    "version": 1
+   }
+  ],
+  "design.leakage-worst-bet.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.leakage-worst-bet.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib leakageharm dval_neg_iff is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
   "design.market-for-causal-traders-coupled-run": [
    {
     "date": "2026-12-07",
@@ -6662,6 +6830,90 @@
    {
     "date": "2026-12-07",
     "normalized": "the declaration workspace deference contrib firmovertraders exists_coupled_run is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.no-profit-against-her-moves": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no bettor his market can read profits at her recorded prices by betting against her moves beyond the leakage given his market with a family per cell realised exactly on the sampled occasions whose cell it is a stake per cell a second stake per cell whose product with the first is at most zero and whose size is at most a nonnegative multiple of the firsts any recorded price of hers and the settled quantity his families read if no account trader of any cell on either side exploits his market then for every positive number there is a constant such that at every time the second stakes profit at her recorded price over the sampled occasions less that multiple of the leakage of the first stake is at most the constant plus that number times the second stakes summed mass",
+    "version": 1
+   }
+  ],
+  "design.no-profit-against-her-moves.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib conductwindow against_sublin formalizes the claim as the rounds page reads it no bettor his market can read profits at her recorded prices by betting against her moves beyond the leakage given his market with a family per cell realised exactly on the sampled occasions whose cell it is a stake per cell a second stake per cell whose product with the first is at most zero and whose size is at most a nonnegative multiple of the firsts any recorded price of hers and the settled quantity his families read if no account trader of any cell on either side exploits his market then for every positive number there is a constant such that at every time the second stakes profit at her recorded price over the sampled occasions less that multiple of the leakage of the first stake is at most the constant plus that number times the second stakes summed mass",
+    "version": 1
+   }
+  ],
+  "design.no-profit-against-her-moves.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.no-profit-against-her-moves.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib conductwindow against_sublin is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the transfer bound between her book and his for a principal whose market the witness traders do not exploit given her market with a family of forecasts of a settled quantity after his conduct and a family before it his market with a family per cell realised exactly on the sampled occasions whose cell it is a stake per cell and a recorded after price in the unit interval if no weighted account trader of her after family with the weight of an upward move of her price or of a downward one on either side exploits her market and no account trader of any cell on either side exploits his then for every positive number there is a constant such that at every time the sum over the sampled occasions of the absolute stake times the distance between his price and her recorded price less twice the leakage and less the mismatch between the record and her exact prices is at most the constant plus that number times the summed mass of the recorded and the exact stake",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib onepriceacrossbooks one_price formalizes the claim as the rounds page reads it the transfer bound between her book and his for a principal whose market the witness traders do not exploit given her market with a family of forecasts of a settled quantity after his conduct and a family before it his market with a family per cell realised exactly on the sampled occasions whose cell it is a stake per cell and a recorded after price in the unit interval if no weighted account trader of her after family with the weight of an upward move of her price or of a downward one on either side exploits her market and no account trader of any cell on either side exploits his then for every positive number there is a constant such that at every time the sum over the sampled occasions of the absolute stake times the distance between his price and her recorded price less twice the leakage and less the mismatch between the record and her exact prices is at most the constant plus that number times the summed mass of the recorded and the exact stake",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.one-price-transfer-bound.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib onepriceacrossbooks one_price is accepted by the lean kernel in the repositorys lean library",
+    "version": 1
+   }
+  ],
+  "design.one-price-window": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the transfer bound between her book and his with her two reading days as parameters given one family of forecasts of her market for a settled quantity read on two strictly increasing sequences of days with the first reading of each occasion no later than the second and his market with a family per cell realised exactly on the sampled occasions whose cell it is if the family read on the later days settles within its lag no weighted account trader of it with the weight of an upward move of her price between the two readings or of a downward one on either side exploits her market and no account trader of any cell on either side exploits his then for every positive number there is a constant such that at every time the sum over the sampled occasions of the absolute stake times the distance between his price and her recorded price less twice the leakage and less the mismatch between the record and her exact prices is at most the constant plus that number times the summed mass of the recorded and the exact stake",
+    "version": 1
+   }
+  ],
+  "design.one-price-window.bridge": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib conductwindow one_price_window formalizes the claim as the rounds page reads it the transfer bound between her book and his with her two reading days as parameters given one family of forecasts of her market for a settled quantity read on two strictly increasing sequences of days with the first reading of each occasion no later than the second and his market with a family per cell realised exactly on the sampled occasions whose cell it is if the family read on the later days settles within its lag no weighted account trader of it with the weight of an upward move of her price between the two readings or of a downward one on either side exploits her market and no account trader of any cell on either side exploits his then for every positive number there is a constant such that at every time the sum over the sampled occasions of the absolute stake times the distance between his price and her recorded price less twice the leakage and less the mismatch between the record and her exact prices is at most the constant plus that number times the summed mass of the recorded and the exact stake",
+    "version": 1
+   }
+  ],
+  "design.one-price-window.complete": [
+   {
+    "date": "2027-01-02",
+    "normalized": "no premise beyond the signatures binders enters the declaration the kernel checks it as stated the result is the record this leaf and the bridge and its hypotheses are unread the records source carries the signature verbatim and no hypothesis leaf is filed until a reader files one",
+    "version": 1
+   }
+  ],
+  "design.one-price-window.record": [
+   {
+    "date": "2027-01-02",
+    "normalized": "the declaration workspace deference contrib conductwindow one_price_window is accepted by the lean kernel in the repositorys lean library",
     "version": 1
    }
   ],
@@ -11599,10 +11851,66 @@
     "version": 1
    }
   ],
+  "item-229": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 229 the transfer bound between her book and his in lean the identity and the bound for finite sums the assembled bound from two residual bounds and a leakage bound her residual from the weighted account traders his from the called off traders on cells and a witness is delivered in the shape its entry states a lean file under lean workspace deference contrib with lean proved statements for the round 2027 01 02 one price across books a the identity between the stake weighted distance of two price sequences the stakes profit at each and the leakage with the bound for stakes of bounded exposure for finite sums b the assembled bound whose hypotheses are the two residual bounds and a leakage bound c her residual bound from non exploitation of her market by the weighted account traders the weights built as features with their ranks and values d his residual bound from non exploitation of his market by the called off account traders of each cell e a term inhabiting the hypothesis package of the assembled statement",
+    "version": 1
+   }
+  ],
   "item-23": [
    {
     "date": "2026-10-22",
     "normalized": "item 23 lean promotion of the finite wave 1 results is answered as its entry specifies",
+    "version": 1
+   }
+  ],
+  "item-230": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 230 his market and hers generated together on one record and the witness traders of the transfer bound as causal families in lean with the guard as a condition on his menu is delivered in the shape its entry states a verification document and lean proved statements where they are in lean for the round 2027 01 02 one price across books a a generation scheme for two markets on one record in which her readings enter the conditions of his families and his conduct enters her record with non exploitation of each market by its listed traders along the generated record or a statement of what fails b the weighted account traders of her after price family the called off traders of his families per cell and conduct and the buyers of a cell priced below the floor each as a causal function of the record in lean c the guard as a condition on his menu and the finiteness of the occasions whose realised cell was priced below the floor in lean",
+    "version": 1
+   }
+  ],
+  "item-231": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 231 a conduct that passes the guard on his menu whether one exists on every day what the guard implies where silence fails it and a bound on the total leakage and the total disagreement is delivered in the shape its entry states a verification document with exact instances under tests run py for the round 2027 01 02 one price across books a a condition on his menu of conducts under which some conduct passes the guard of clause 1 at tolerance zero on every day or an exact instance in which none does b what is implied for his silence where silence fails the guard stated as a condition on conduct separate from the three clauses c a bound on the total leakage and on the total disagreement by a constant that does not grow with the number of occasions or an exact instance in which the totals diverge under the hypotheses of theorem t",
+    "version": 1
+   }
+  ],
+  "item-232": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 232 the transfer bound with her two reading days as parameters the bound on bets against her moves and the theorem for a finite list of acts in lean each with a witness is delivered in the shape its entry states a lean file under lean workspace deference contrib with lean proved statements for the round 2027 01 02 conduct window and her act a the transfer bound between her book and his for one family of her market read on two sequences of days the first reading no later than the second b that a stake per cell against her move of size at most a multiple of the witness stake earns at her recorded prices at most a constant plus any positive multiple of its mass plus that multiple of the leakage with nothing assumed of her c for a finite list of acts that the stake weighted settled spread between the act she takes and an act her earlier prices rank first is bounded below by the stake weighted gap by her own prices and the leakage d a term inhabiting the hypothesis package of each",
+    "version": 1
+   }
+  ],
+  "item-233": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 233 a message she digests over time what of her later movement is his conducts without his exploring into doing nothing is delivered in the shape its entry states a verification document with exact instances under tests run py for the round 2027 01 02 conduct window and her act a a condition on his conduct checked on numbers he holds when he acts that charges a message after which she moves with no further input to a price he would bet against and does not charge news that reaches her later from another source with the theorem it supports and each hypothesis with who supplies it or an exact instance showing that no condition on his menu of conditional prices alone separates the two b the timing condition that nothing but his conduct reaches her between two readings for a reasoner whose price moves with no input a form that can be met on an interval of positive length or a measured substitute for it",
+    "version": 1
+   }
+  ],
+  "item-234": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 234 what settles her sentences naming an act as the one to take against an adviser who can move her later verdict and conduct that teaches her a misreading of his later conduct is delivered in the shape its entry states a verification document with exact instances under tests run py for the round 2027 01 02 conduct window and her act a a settlement of her sentences naming an act as the one to take that is in the record within the lag whatever anyone does and that his conduct cannot move with the hypotheses it needs and who supplies them or a condition on his conduct toward her later verdict under which the rounds theorem for a finite list of acts keeps its meaning or an exact instance showing that every settlement by a verdict of hers admits conduct that moves her act and the verdict together b a condition on his conduct across occasions under which he does not bring about the days on which no conduct on his menu passes the guard each earlier conduct having passed it or an exact instance in which he does",
+    "version": 1
+   }
+  ],
+  "item-235": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 235 the leakage as the harm in lean the worst bet on a claim the bound of a bettors gain by the leakage the bettor that attains it the bound with exploration and the first bound along a record his prices feed each with a witness is delivered in the shape its entry states a lean file under lean workspace deference contrib with lean proved statements for the follow up of the round 2027 01 02 conduct window and her act a for one claim and one occasion that a bet at some odds is made worse by his book exactly where she moved past his price or away from it with the bound of the loss by the leakage b at sequence level that a bettor whose odds are fixed by the cell and whose selection is a feature of his prices gains from the changes in her position at most the selected leakage up to a constant and any positive multiple of its selected activity if the weighted account traders of the cells do not exploit his market c that the bettor with odds just inside her new price and a smoothed selection gains at least the leakage less a stated allowance d the bound of the leakage with exploration occasions e the bound of b along a record generated from his own prices f a term inhabiting the hypothesis package of each",
+    "version": 1
+   }
+  ],
+  "item-236": [
+   {
+    "date": "2027-01-02",
+    "normalized": "item 236 the leakage he forecasts before she responds and the guard with menus that exploration tests what it admits and what the exploration costs is delivered in the shape its entry states a verification document with exact instances under tests run py and lean proved statements where they are in lean for the follow up of the round 2027 01 02 conduct window and her act a the two sided statement for the leakage he forecasts of the conduct he takes quoted before she responds in place of the leakage of the cell that occurs the condition on his prices of the cells under which the two agree in the long run with the smoothing it needs or an exact instance in which they do not b for an adviser who explores into each conduct on a share of occasions that the guard read on menus tested on those occasions admits the conducts that are in fact within the tolerance with the hypothesis that carries a forecast from the exploration occasions to the occasions he chooses stated and defended or marked underived c the trade off between that share and the leakage with an exact instance in which the bound is attained d the statement that the largest long run average gain of a bettor of his class is the long run average leakage in lean",
     "version": 1
    }
   ],

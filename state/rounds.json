@@ -2616,6 +2616,56 @@
       "registered_classes": [],
       "prompt": "prompts/2026-12-30-advised-judgment-and-act/PROMPT.md",
       "claim_changes": []
+    },
+    {
+      "id": "2027-01-02-one-price-across-books",
+      "date": "2027-01-02",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books",
+      "verdict": "ONE-PRICE-ACROSS-BOOKS-A-TRANSFER-BOUND-IN-LEAN-AT-SEQUENCE-LEVEL-FOR-ANY-PRINCIPAL-WITH-HER-RESIDUAL-A-RECORDED-STATISTIC-THE-GUARD-THE-SURPRISES-AND-MEMBERSHIP-ON-PAPER-NO-PAIR-OF-MARKETS-ON-ONE-RECORD — a small market of two price lists for the same yes-or-no claims, the principal's and the adviser's, with her price read before and after his conduct and his conditional forecasts quoted for each cell of her two readings before she responds; a mistake is read as an exploitable price. The definition has three clauses, each read against sections of the mistake account that the dispatching session checked against the book: his conduct is mistake-inducing where, by his own conditional forecast, her price has moved past his or away from it, and the guard refuses conduct for which that forecast exceeds a tolerance on a cell he prices at least at the floor, with her own earlier price as the baseline and no reference; a price he states is his own price; and his conduct does not widen the gap by her own values, which is the merged gap coordinate and keeps its reference. Closed, one Lean declaration, registered (lean-proved) and reopening if it leaves the build or its axiom audit changes: Workspace.Deference.Contrib.OnePriceAcrossBooks.one_price (design.one-price-transfer-bound), that if no weighted account trader of her after-price family with the weight of an upward or of a downward move of her price exploits her market on either side, and no called-off account trader of his family for any cell exploits his, then over the sampled occasions the stake-weighted distance between his price and her recorded price, less twice the leakage and the mismatch between the record and her exact prices, is at most a constant plus any positive multiple of the stake's mass. Kernel-checked beside it and not registered: the identity that the distance is the stake's profit at her prices less its profit at his plus twice the leakage, and the bound by which any stakes of bounded exposure earn at her prices what they earn at his up to that distance; the form for any principal, in which nothing is assumed of her and the stake's profit at her recorded prices stays on the right-hand side as a statistic of the record; the two residual bounds; that the stake's leakage is at most the leakage of her move over the scale; a market for her, on any record on which her family settles, that none of the witness traders exploits; a witness of the hypothesis package. On paper: the passage from the Lean objects to the small market with the mismatch constant three over the grid times the scale; that under the guard the leakage is at most the summed tolerance over the scale plus the number of occasions whose cell he priced below the floor, finite when no buyer of a cheap cell exploits his market; the static form under one probability, in which wherever she moved her price is his, with news of her own allowed and the fall of her squared loss coming from her calibration alone; membership of the witness traders as causal functions of the record; exact instances for each clause and for each hypothesis. A conduct passes the guard exactly when every live cell of its menu does. With her own earlier price as the baseline the definition charges his silence when another source moves her wrongly between the two readings and he holds the better price; whether it should is queued for the maintainer (open--one-price-silence-charged-or-not). What transfers is long-run performance per unit of exposure on the occasions he moves her. Not shown: that her book is unexploitable by his class; a profit bound at his prices for any class of strategies, which the transfer assumes; that she does not overshoot at a positive tolerance; his market and hers generated together on one record; membership in Lean; that some conduct always passes the guard; any duty to tell her what he knows; a bound on a total or on one occasion; that her residual is small for a principal who is not a market. Four statements of the dispatch about the merged Lean are corrected. Living notes: STATEMENT.md, PROOFS.md, RELATED.md, ONE-PAGE.md. Open: items 230, 231; items 221 and 224 brought into line.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2027-01-02-one-price-across-books/CURRENT.md",
+      "depends_on": [
+        "2026-12-05-two-inductor-representation",
+        "2026-12-07-existence",
+        "2026-12-25-nonmanipulation-statement",
+        "2026-12-30-advised-judgment-and-act"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2027-01-02-one-price-across-books/PROMPT.md",
+      "claim_changes": [
+        "design.one-price-transfer-bound"
+      ]
+    },
+    {
+      "id": "2027-01-02-conduct-window-and-her-act",
+      "date": "2027-01-02",
+      "project": "normativity",
+      "path": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act",
+      "verdict": "THE-LEAKAGE-IS-THE-HARM-BOTH-DIRECTIONS-IN-LEAN-FOR-A-BETTOR-WHOSE-COMPILED-TRADERS-DO-NOT-EXPLOIT-HIS-MARKET-NO-GUARD-NEEDED-FOR-IT-EXPLORATION-BOUNDS-THE-LEAKAGE-FROM-ABOVE-AND-TESTS-THE-MENU-HER-ACT-BY-HIS-FORECAST-OF-THE-SWITCH-CAUSALITY-OF-THE-TRADERS-AND-THE-FORECAST-FORM-OPEN — on the small market of the round 2027-01-02-one-price-across-books, the first dispatch's four questions settled by proof or exact instance, the follow-up's four claims settled the same way with five Lean declarations, and the current statement of the line written from them. The definition: a protected decision of hers is her side of a bet on a guarded claim at any odds, or the act she takes; his conduct is manipulative by his own lights when on a live cell of its menu one is made worse beyond the tolerance in force, by his book or by her own, and his menu holds a conduct for which that happens by less; coercion and a stated price that is not his own are outside it. The leakage of a claim is twice the distance from her new price to his conditional price where she moved past his price or away from it: a bet at some odds is made worse by his book exactly there, no odds lose more than the leakage, and the loss comes within any positive amount of it. The theorem, with nothing assumed of her and no condition on his conduct: a bettor whose odds are fixed by the cell and whose selection is a feature of his prices gains from the changes in her position at most the selected leakage, up to a constant and any positive multiple of its selected activity, if the weighted account traders it compiles into do not exploit his market; the bettor at odds just inside her new price with a smoothed selection gains at least the leakage less a stated allowance; so the largest long-run average gain of a bettor of his class is the long-run average leakage; both directions fail, with exact instances, for a forecaster calibrated only overall. A condition on his conduct is necessary: cited to the merged page for its coordinates, and shown for the leakage by one exact instance. The constraint: the guard with the leakage as its value is always feasible with the rule for a day on which nothing passes; what it admits at tolerance zero leaves her between her old price and his and no less accurate by his book; without exploration his menu for a conduct never taken is unconstrained and the guard can exclude it on a wrong entry; with exploration the total leakage is at most twice the number of exploration occasions plus the tolerances. Her act: by his book it is judged by his forecast of the settled difference between the act she takes and the act her first reading ranked first, with the same two-sided statement; by her own book it is bounded at every occasion but finitely many with nothing settled, separately. From the first dispatch, standing: the transfer theorem holds with her two readings on any two days and the guard is not monotone in the window; no conduct need pass; a message she digests over time is open; the dispatched theorem for acts was refuted. Closed, eight Lean declarations, each registered (lean-proved) and reopening if it leaves the build or its axiom audit changes: Workspace.Deference.Contrib.LeakageHarm.dval_neg_iff (design.leakage-worst-bet), leakage_sound (design.leakage-sound), leakage_attained (design.leakage-attained), leakage_explore (design.leakage-with-exploration), sound_on_coupled_run (design.leakage-on-coupled-run), and Workspace.Deference.Contrib.ConductWindow.one_price_window (design.one-price-window), against_subLin (design.no-profit-against-her-moves) and switch_not_worse (design.act-switch-not-worse), each with a witness of its hypothesis package where it has one. On paper: the corollary from the two directions; that the constant is uniform in the odds; the guard as a condition on his menu and the finitely many occasions whose cell he priced below the floor; the bound on her gap; that the weighted account traders are causal functions of the record; exact instances for each clause and each hypothesis. Not shown: more than a long-run average; that what moves across his conduct is caused by him; that he tells her what he knows or states what he believes; the leakage he forecasts before she responds; what the guard admits when exploration tests its menus; that what settles her sentences is out of his reach. The silence question is not decided. Living notes: LEAKAGE.md, QUESTIONS.md, STATEMENT.md, ONE-PAGE.md, RELATED.md. Open: items 230, 231, 233, 234, 236.",
+      "verdict_source": "projects/normativity/legitimacy/rounds/2027-01-02-conduct-window-and-her-act/CURRENT.md",
+      "depends_on": [
+        "2026-12-05-two-inductor-representation",
+        "2026-12-07-existence",
+        "2027-01-02-one-price-across-books"
+      ],
+      "depends_on_source": "report",
+      "registered_classes": [
+        "lean-proved"
+      ],
+      "prompt": "prompts/2027-01-02-conduct-window-and-her-act/PROMPT.md",
+      "claim_changes": [
+        "design.act-switch-not-worse",
+        "design.leakage-attained",
+        "design.leakage-on-coupled-run",
+        "design.leakage-sound",
+        "design.leakage-with-exploration",
+        "design.leakage-worst-bet",
+        "design.no-profit-against-her-moves",
+        "design.one-price-window"
+      ]
     }
   ]
 }
